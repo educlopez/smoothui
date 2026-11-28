@@ -28,6 +28,7 @@ const CATEGORY_ICONS: Record<string, string> = {
   "Get started": "Rocket",
   // Shared
   Guide: "BookOpen",
+  Guides: "BookOpen",
   Loaders: "LoaderCircle",
   "Media & Gallery": "Images",
   More: "RectangleEllipsis",
@@ -50,6 +51,33 @@ const CATEGORY_ICONS: Record<string, string> = {
 const separatorLabel = (node: Separator): string =>
   typeof node.name === "string" ? node.name : "";
 
+// Group these existing pages only in the sidebar; their source paths stay flat.
+const groupGuideReference = (children: Node[]): Node[] => {
+  const start = children.findIndex(
+    (child) =>
+      child.type === "separator" && separatorLabel(child) === "Reference"
+  );
+  const separator = children[start];
+  if (separator?.type !== "separator") {
+    return children;
+  }
+  const rest = children.slice(start + 1);
+  const next = rest.findIndex((child) => child.type === "separator");
+  const end = next < 0 ? rest.length : next;
+  return [
+    ...children.slice(0, start),
+    {
+      $id: separator.$id,
+      children: rest.slice(0, end),
+      defaultOpen: false,
+      icon: resolveIcon("FileText"),
+      name: separator.name,
+      type: "folder",
+    },
+    ...rest.slice(end),
+  ];
+};
+
 const decorateNode = (node: Node): Node => {
   if (node.type === "separator") {
     const label = separatorLabel(node);
@@ -62,9 +90,13 @@ const decorateNode = (node: Node): Node => {
   }
 
   if (node.type === "folder") {
+    const children =
+      node.root && node.name === "Guides"
+        ? groupGuideReference(node.children)
+        : node.children;
     return {
       ...node,
-      children: node.children.map(decorateNode),
+      children: children.map(decorateNode),
     } as Folder;
   }
 
