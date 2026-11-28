@@ -1,6 +1,6 @@
 ---
 title: AI Orb Face
-description: A cartoon character whose expression carries the AI state — gaze that follows the cursor, natural blinks, thinking saccades, happy arcs and spiral eyes.
+description: The portfolio’s animated agent mascot, with eight poses, reactive gaze and a waveform when it talks.
 icon: Smile
 dependencies: []
 installer: ai-orb-face
@@ -8,35 +8,26 @@ installer: ai-orb-face
 
 ## Features
 
-- Gaze follows the pointer with a spring, and looks *away* while thinking
-- Blinks on a natural cadence — snap shut, ease open, occasionally a double
-- Squints while thinking, widens while listening, half-closes while streaming
-- Happy arc eyes and a squash-and-stretch hop when it finishes
-- Spiral eyes and a woozy wobble on error, then it recovers on its own
-- Body breathes with the voice, driven from a `MotionValue` so audio never re-renders React
-
-## Expression instead of iconography
-
-Status here is carried by the face, which is the thing humans read fastest. That
-is also why the other orbs in this family carry state in their *material* rather
-than wearing a badge: a checkmark stuck onto a decorative orb looks like a
-sticker. A character can simply be pleased.
-
-| State | Expression |
-| --- | --- |
-| `idle` | Eyes open, follows the cursor, occasional blink |
-| `listening` | Eyes widen, body breathes with the voice |
-| `thinking` | Squints and looks away in saccades, off-centre "hmm" mouth |
-| `streaming` | Eyes half-closed and focused |
-| `done` | Happy arc eyes, curved smile, a small hop |
-| `error` | Spiral eyes, woozy mouth, one wobble — confused, not scolding |
-
-The gaze and blink timings are lifted from the SmoothUI moai in the site header,
-so the two read as the same creature.
+- Eight poses: idle, listening, thinking, speaking, paused, review, done and blocked
+- Framerate-independent pointer gaze, reset on pointer exit or hidden tabs
+- Speaking adds a synthetic waveform. The demo does not use the microphone or speech recognition.
+- The orb stays pink and uses a clipped CSS material without a WebGL canvas
+- Existing custom `expression`, `amplitude` and color props still use the original renderer; an explicit `pose` opts into the portfolio renderer
 
 ## Usage
 
-```tsx
+<Diagram
+  label="Agent turn: listening, thinking, speaking, then done, review, or blocked"
+  chart={`flowchart TD
+    L(Listening) --> T(Thinking)
+    T --> S(Speaking)
+    S --> D(Done)
+    S --> R(Review)
+    S --> B(Blocked)`}
+  caption="useOrbFaceTurn takes the mascot through listening, thinking, and speaking before settling on the chosen outcome."
+/>
+
+```tsx title="companion.tsx"
 "use client";
 
 import type { AIState } from "@/components/smoothui/ai-core";
@@ -49,7 +40,7 @@ export const Companion = ({ state }: { state: AIState }) => (
 
 Turn the gaze off where many instances would compete for attention:
 
-```tsx
+```tsx title="companion.tsx"
 <AIOrbFace gaze={false} size={32} state={state} />
 ```
 
@@ -57,10 +48,7 @@ Turn the gaze off where many instances would compete for attention:
 
 ### Reduced Motion
 
-Uses `useReducedMotion`. Blinking, saccades, the hop and the dizzy wobble are all
-disabled; expressions still change, they just arrive instantly. Pointer tracking
-is also disabled, since involuntary following motion is exactly what motion
-sensitivity is about.
+Uses `useReducedMotion`. Reduced motion disables gestures and pointer tracking, and keeps the speech waveform static. Pose changes still communicate state.
 
 ### Labelling
 

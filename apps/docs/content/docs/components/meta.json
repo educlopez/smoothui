@@ -127,6 +127,7 @@
     "orb",
     "pixel-flow-field",
     "progressive-blur",
+    "shader-tint",
     "squircle",
     "---Data Viz---",
     "dither-chart",
@@ -202,6 +203,9 @@
     "social-hover-card",
     "swap-panel",
     "unlock-face-id",
-    "wallet-card"
+    "wallet-card",
+    "---Experiments---",
+    "breakable-vinyl",
+    "peelable-sticker"
   ]
 }

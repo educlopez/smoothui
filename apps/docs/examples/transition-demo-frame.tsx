@@ -4,6 +4,7 @@ import { cn } from "@repo/shadcn-ui/lib/utils";
 import { ArrowRight } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { DemoOptionsPanel, demoOptionPill } from "./demo-options";
 
 export type TransitionDemoScene = "editorial" | "subject" | "signal";
 
@@ -37,9 +38,6 @@ const scenes = {
     { id: "seal", label: "Seal" },
   ],
 } as const;
-
-const controlClass =
-  "rounded-full border px-2.5 py-1 font-medium text-xs shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const EditorialScene = ({ night }: { night: boolean }) => (
   <div
@@ -207,6 +205,30 @@ export const TransitionDemoFrame = ({
     setIndex(nextIndex);
   };
 
+  const controls = (
+    <div className="flex flex-wrap items-center justify-end gap-1.5">
+      {states.map((state, stateIndex) => (
+        <button
+          aria-pressed={index === stateIndex}
+          className={demoOptionPill}
+          key={state.id}
+          onClick={() => goTo(stateIndex)}
+          type="button"
+        >
+          {state.label}
+        </button>
+      ))}
+      <button
+        className={demoOptionPill}
+        onClick={() => goTo((index + 1) % states.length)}
+        type="button"
+      >
+        Show {next.label}
+        <ArrowRight aria-hidden="true" className="size-3" />
+      </button>
+    </div>
+  );
+
   return (
     <div
       className="flex w-full max-w-[720px] flex-col items-center gap-3"
@@ -217,40 +239,12 @@ export const TransitionDemoFrame = ({
         className: STAGE_CLASS,
         transitionKey: `${scene}-${current.id}`,
       })}
-      {toolbar ? (
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
-          {toolbar}
-        </div>
-      ) : null}
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
-        {states.map((state, stateIndex) => (
-          <button
-            aria-pressed={index === stateIndex}
-            className={cn(
-              controlClass,
-              index === stateIndex
-                ? "border-brand bg-brand text-[#1a1612]"
-                : "bg-background text-muted-foreground hover:bg-muted"
-            )}
-            key={state.id}
-            onClick={() => goTo(stateIndex)}
-            type="button"
-          >
-            {state.label}
-          </button>
-        ))}
-        <button
-          className={cn(
-            controlClass,
-            "inline-flex items-center gap-1.5 bg-background px-3 py-1.5 text-foreground hover:bg-muted"
-          )}
-          onClick={() => goTo((index + 1) % states.length)}
-          type="button"
-        >
-          Show {next.label}
-          <ArrowRight aria-hidden="true" className="size-3" />
-        </button>
-      </div>
+      <DemoOptionsPanel>
+        {toolbar ? (
+          <div className="flex flex-wrap justify-end gap-1.5">{toolbar}</div>
+        ) : null}
+        {controls}
+      </DemoOptionsPanel>
     </div>
   );
 };

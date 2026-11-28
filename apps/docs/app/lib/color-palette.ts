@@ -28,7 +28,7 @@ function updateShadowCustomCandy(candySecondary: string) {
     return;
   }
 
-  document.body.style.setProperty(
+  document.documentElement.style.setProperty(
     "--shadow-custom-brand",
     `0px 1px 2px #0006, 0px 0px 0px 1px ${candySecondary}, inset 0px .75px 0px #fff3`
   );
@@ -99,18 +99,18 @@ export function applyColorPalette(
   }
 
   const palette = generateColorPalette(primaryColor, secondaryColor);
-  const { body } = document;
+  const root = document.documentElement;
 
-  body.style.setProperty("--color-brand", palette.primary);
-  body.style.setProperty("--color-fd-primary", palette.primary);
-  body.style.setProperty("--color-brand-light", palette.primaryLight);
-  body.style.setProperty("--color-brand-lighter", palette.primaryLighter);
-  body.style.setProperty("--color-brand-secondary", palette.secondary);
-  body.style.setProperty(
+  root.dataset.customAccent = "";
+  root.style.setProperty("--color-brand", palette.primary);
+  root.style.setProperty("--color-brand-light", palette.primaryLight);
+  root.style.setProperty("--color-brand-lighter", palette.primaryLighter);
+  root.style.setProperty("--color-brand-secondary", palette.secondary);
+  root.style.setProperty(
     "--color-brand-secondary-light",
     palette.secondaryLight
   );
-  body.style.setProperty(
+  root.style.setProperty(
     "--color-brand-secondary-lighter",
     palette.secondaryLighter
   );
@@ -123,10 +123,10 @@ export function resetColorPalette() {
     return;
   }
 
-  const { body } = document;
+  const root = document.documentElement;
+  delete root.dataset.customAccent;
   const variablesToRemove = [
     "--color-brand",
-    "--color-fd-primary",
     "--color-brand-light",
     "--color-brand-lighter",
     "--color-brand-secondary",
@@ -136,15 +136,7 @@ export function resetColorPalette() {
   ];
 
   for (const variable of variablesToRemove) {
-    body.style.removeProperty(variable);
-  }
-
-  const computedSecondary = getComputedStyle(body)
-    .getPropertyValue("--color-brand-secondary")
-    .trim();
-
-  if (computedSecondary) {
-    updateShadowCustomCandy(computedSecondary);
+    root.style.removeProperty(variable);
   }
 }
 

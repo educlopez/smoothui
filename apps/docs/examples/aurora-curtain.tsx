@@ -80,13 +80,6 @@ export default function AuroraCurtainDemo() {
           />
 
           <div className="relative flex flex-col items-start gap-4">
-            <h2 className="max-w-[22ch] text-balance font-semibold text-[2.25rem] text-[oklch(0.97_0.005_265)] leading-[1.05] tracking-tight sm:text-[2.75rem]">
-              Northern lights that cost one draw call.
-            </h2>
-            <p className="max-w-[48ch] text-[oklch(0.84_0.02_265)] text-sm sm:text-base">
-              Five ribbons fold through value noise and the film grain is
-              re-seeded every frame, from a single WebGL2 canvas.
-            </p>
             <SmoothButton
               color="accent"
               onClick={() => setIsFrozen((previous) => !previous)}

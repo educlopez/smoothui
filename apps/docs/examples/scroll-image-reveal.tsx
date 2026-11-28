@@ -3,7 +3,6 @@
 import type { ScrollImageRevealMask } from "@repo/smoothui/components/scroll-image-reveal";
 import ScrollImageReveal from "@repo/smoothui/components/scroll-image-reveal";
 import { sceneById } from "@smoothui/data/scenes";
-import { ArrowDown } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useRef } from "react";
 
@@ -72,10 +71,6 @@ export default function ScrollImageRevealDemo() {
     <div className="relative flex h-[520px] w-full flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-background">
       <div className="flex shrink-0 items-center justify-between gap-4 border-foreground/10 border-b px-6 py-3">
         <p className="font-semibold text-foreground text-sm">Five masks</p>
-        <p className="inline-flex items-center gap-1.5 text-muted-foreground text-xs">
-          <ArrowDown aria-hidden="true" className="size-3.5" />
-          Scroll the panel
-        </p>
       </div>
 
       {/* The scroller is a direct child and nothing positioned sits between it
@@ -97,17 +92,7 @@ export default function ScrollImageRevealDemo() {
                 fully hidden by definition, so any frame that is only half past
                 the fold at rest reads as an empty box rather than as something
                 waiting to be scrolled into view. */}
-          <header className="flex h-[400px] max-w-xl flex-col justify-center gap-3">
-            <h2 className="font-semibold text-2xl text-foreground leading-tight tracking-tight">
-              Every reveal is a claim about where the eye should land first
-            </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              The five masks below are driven by this panel&rsquo;s own scroll,
-              not the page&rsquo;s. Each image also travels against the scroll
-              direction, so the frame and its contents never move at the same
-              speed.
-            </p>
-          </header>
+          <header className="flex h-[400px] max-w-xl flex-col justify-center gap-3" />
 
           {FRAMES.map((frame) => (
             <figure className="flex flex-col gap-4" key={frame.id}>

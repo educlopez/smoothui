@@ -26,10 +26,6 @@ const Example = () => (
     >
       {ANSWER}
     </AIMessage>
-
-    <p className="text-center text-muted-foreground text-xs">
-      Hover a message — or tab into it — to reveal its actions.
-    </p>
   </div>
 );
 

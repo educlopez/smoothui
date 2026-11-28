@@ -27,9 +27,6 @@ export default function RansomNoteDemo() {
           stagger={0.04}
           text="WE HAVE YOUR CAT"
         />
-        <p className="text-muted-foreground text-xs">
-          Scraps fly in from seeded offsets and settle into place.
-        </p>
       </div>
 
       <div className="flex flex-col items-center gap-4 text-center">
@@ -41,9 +38,6 @@ export default function RansomNoteDemo() {
           stagger={0.05}
           text="DO NOT FOLLOW US"
         />
-        <p className="text-muted-foreground text-xs">
-          Scraps stay put and idly wobble, like loose paper cut-outs.
-        </p>
       </div>
 
       <div className="flex gap-3">

@@ -25,9 +25,6 @@ export default function PerspectiveText3DDemo() {
       >
         Replay
       </button>
-      <p className="text-center text-muted-foreground text-xs">
-        Move your pointer over the box — each line tilts on its own Z plane.
-      </p>
     </div>
   );
 }

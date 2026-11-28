@@ -61,6 +61,7 @@ export { default as Book } from "./book";
 export { default as BorderBeam } from "./border-beam";
 export { default as BottomUpLetters } from "./bottom-up-letters";
 export { default as Breadcrumb } from "./breadcrumb";
+export { default as BreakableVinyl } from "./breakable-vinyl";
 export { default as BreakpointIndicator } from "./breakpoint-indicator";
 export { default as ButtonCopy } from "./button-copy";
 export { default as Calendar } from "./calendar";
@@ -248,6 +249,7 @@ export {
 } from "./page-preloader";
 export { default as Pagination } from "./pagination";
 export { default as ParallaxLayers } from "./parallax-layers";
+export { default as PeelableSticker } from "./peelable-sticker";
 export { default as PerCharacterRise } from "./per-character-rise";
 export { default as PerWordCrossfade } from "./per-word-crossfade";
 export { default as PerspectiveText3D } from "./perspective-text-3d";
@@ -325,6 +327,7 @@ export { default as ShaderRevealStripesTransition } from "./shader-reveal-stripe
 export { default as ShaderRevealTransition } from "./shader-reveal-transition";
 export { default as ShaderRevealWipeTransition } from "./shader-reveal-wipe-transition";
 export { default as ShaderRevealZoomTransition } from "./shader-reveal-zoom-transition";
+export { default as ShaderTint } from "./shader-tint";
 export { default as SharedAxisX } from "./shared-axis-x";
 export { default as SharedAxisY } from "./shared-axis-y";
 export { default as SharedAxisZ } from "./shared-axis-z";

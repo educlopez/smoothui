@@ -153,11 +153,6 @@ const GlassCardDemo = () => {
             >
               refraction 30
             </p>
-            <p
-              className={`mt-0.5 text-[0.6875rem] text-white/85 leading-relaxed ${SHADOWED}`}
-            >
-              The rim bends the stripes.
-            </p>
           </GlassCard>
           <GlassCard
             className="min-w-0 flex-1"

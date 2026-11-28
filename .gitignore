@@ -62,6 +62,7 @@ planning/
 !.agents/skills/
 .agents/skills/*
 !.agents/skills/capture-component-posters/
+!.agents/skills/smoothui-demo-craft/
 node-compile-cache/
 skills-lock.json
 .claude/skills/*

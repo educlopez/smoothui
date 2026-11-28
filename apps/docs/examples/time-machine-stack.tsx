@@ -66,8 +66,7 @@ export default function TimeMachineStackDemo() {
       </div>
 
       <p className="shrink-0 text-center text-muted-foreground text-xs tabular-nums">
-        {index + 1} of {items.length} &middot; scroll, drag, or use Arrow Up /
-        Down inside the stack
+        {index + 1} of {items.length}
       </p>
     </div>
   );

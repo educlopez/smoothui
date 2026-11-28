@@ -37,7 +37,7 @@ export const sameHeading = (a: string, b: string): boolean => {
 };
 
 /**
- * Prose sections that should dim with the marker but never drive the demo.
+ * Prose sections that never drive the demo.
  * Installation, props tables and a11y notes stay in the column; the panel
  * keeps whatever scene the last matching heading set.
  */

@@ -21,7 +21,7 @@ export const BundleSizeBadge = ({ slug, className }: BundleSizeBadgeProps) => {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 font-medium text-muted-foreground text-xs",
+        "inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 font-medium text-muted-foreground text-xs tabular-nums",
         className
       )}
       title={`Minified: ${formatSize(size.minified)} / Gzipped: ${formatSize(size.gzipped)}`}

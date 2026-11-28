@@ -17,8 +17,6 @@ import {
   DEMO_SCENES_REQUEST,
   isDemoScenesReadyMessage,
 } from "@docs/lib/demo-scenes";
-import { Button } from "@repo/shadcn-ui/components/ui/button";
-import { Separator } from "@repo/shadcn-ui/components/ui/separator";
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -82,6 +80,8 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const PANE_DURATION = 0.22;
 /** Distance the incoming pane travels. Small enough to read as a lift, not a slide. */
 const PANE_OFFSET = 14;
+const PREVIEW_TOOL =
+  "float-trigger preview-tool focus-ring state-transition flex cursor-pointer items-center justify-center text-popover-foreground outline-none hover:bg-accent";
 
 export type SplitPreviewShellProps = {
   /** The info column: title, description, install command, MDX body. */
@@ -181,9 +181,19 @@ export const SplitPreviewShell = ({
 
   const sync = useMemo(() => ({ showSection }), [showSection]);
 
+  const requestScenes = useCallback(() => {
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: DEMO_SCENES_REQUEST },
+      window.location.origin
+    );
+  }, []);
+
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (event.origin !== window.location.origin) {
+      if (
+        event.origin !== window.location.origin ||
+        event.source !== iframeRef.current?.contentWindow
+      ) {
         return;
       }
       if (!isDemoScenesReadyMessage(event.data)) {
@@ -197,15 +207,10 @@ export const SplitPreviewShell = ({
     };
 
     window.addEventListener("message", onMessage);
+    // The iframe can load and announce before the parent hydrates.
+    requestScenes();
     return () => window.removeEventListener("message", onMessage);
-  }, [applyScene]);
-
-  const requestScenes = useCallback(() => {
-    iframeRef.current?.contentWindow?.postMessage(
-      { type: DEMO_SCENES_REQUEST },
-      window.location.origin
-    );
-  }, []);
+  }, [applyScene, requestScenes]);
 
   const paneTransition = shouldReduceMotion
     ? { duration: 0 }
@@ -226,63 +231,36 @@ export const SplitPreviewShell = ({
           // row starts where it will end up once pinned instead of travelling
           // down to the navbar on the first scroll.
           "lg:-mt-14",
-          // Viewport-relative section rhythm: h2 ~14vh, h3 ~6vh, so the
-          // reading marker's groups have room to activate one at a time
-          // instead of stacking as a dense patch.
-          "[&_h2]:mt-[14vh] [&_h2]:mb-5 [&_h3]:mt-[6vh] [&_h3]:mb-3",
-          "[&_h2:first-child]:mt-0 [&_p]:mb-4 [&_p]:leading-relaxed",
-          "[&_ol]:mb-4 [&_p:last-child]:mb-0 [&_ul]:mb-4"
+          "split-reading reading-gutters",
+          pane === "info" && "split-reading-info"
         )}
       >
         {/* The crumb and the pane switch follow the scroll: on a page this long
             you should never have to scroll back up to change what you are
             reading, or to find your way out. */}
-        {/* The gap under the row is deliberate: the blur reaches 170px down from
-            the navbar, so content starting right under the crumb would open
-            already smudged. It begins past the fade instead. */}
         <div
           className={cn(
-            // Below Fumadocs' sidebar wrapper (z-20): the revealed catalogue is an
-            // overlay and has to cover this row, not slide under it.
-            // `top-16` rather than `top-14` (the navbar's height): 8px lower, which
-            // lines the crumb up with the centre of the stage's floating controls
-            // opposite it.
-            "not-prose sticky top-16 z-10 mb-6 flex items-center justify-start gap-3 py-2 lg:justify-between",
-            // Prose scrolls under the blur, so it starts past it. The code panel
-            // has its own scroll and never passes underneath, so it can start
-            // right away and use the full height.
-            pane === "info" ? "lg:mb-36" : "bg-background lg:mb-4"
+            "not-prose sticky top-14 z-10 flex items-center justify-start gap-3 py-3 lg:justify-between",
+            pane === "info" ? "mb-6" : "mb-3 bg-background"
           )}
         >
-          {/* The blur lives inside the row, so it spans this column and nothing
-              else — a viewport-wide fixed blur also washed over the stage, which
-              is the one thing on the page that must stay sharp. */}
-          {/* The module paints nothing on the top/bottom sides — it only blurs —
-              so text stayed legible-but-smudged instead of fading out. Painting
-              the page colour under the mask is what makes it dissolve. */}
-          {/* Only in the reading pane. `backdrop-filter` blurs whatever paints
-              beneath it, and the row is a stacking context above the pane, so in
-              code mode it was smudging the top of the editor — which has its own
-              scroll and never passes underneath anyway. */}
           {pane === "info" && (
             <BlurMagic
-              background="var(--color-background)"
+              background="var(--reading-surface)"
               blur="6px"
-              className="absolute! inset-x-0! -top-2! -z-10 h-[178px]! w-auto!"
+              className="reading-veil reading-veil-top"
               side="top"
-              stop="25%"
+              stop="72%"
               style={{
                 background:
-                  "linear-gradient(to bottom, var(--color-background), transparent)",
+                  "linear-gradient(to bottom, var(--reading-surface) 72%, transparent)",
               }}
             />
           )}
 
           <div className="hidden lg:block">{nav}</div>
-          {/* No background on the row: the blur underneath is what separates it
-              from the content, and a second surface on top of that reads as a
-              toolbar the page does not need. */}
-          <div className="inline-flex items-center gap-1">
+          <fieldset className="docs-mode-switch">
+            <legend className="sr-only">Component detail view</legend>
             <PaneTab
               icon={<FileText aria-hidden="true" size={14} />}
               isActive={pane === "info"}
@@ -295,7 +273,7 @@ export const SplitPreviewShell = ({
               label="Code"
               onClick={() => setPane("source")}
             />
-          </div>
+          </fieldset>
         </div>
 
         {/* Keyed on the pane, no `AnimatePresence`: waiting for an exit
@@ -313,21 +291,20 @@ export const SplitPreviewShell = ({
         >
           {pane === "info" ? (
             <DemoSyncProvider value={sync}>
-              {/* Room under the last section so atEnd can still paint it. */}
-              <div className="pb-32">{children}</div>
+              <div className="split-reading-content pb-4">{children}</div>
             </DemoSyncProvider>
           ) : (
-            <div className="not-prose flex min-w-0 flex-col lg:sticky lg:top-[9.75rem] lg:h-[calc(100dvh-11rem)]">
+            <div className="docs-panel docs-source-panel not-prose flex min-w-0 flex-col lg:sticky lg:top-[9.75rem] lg:h-[calc(100dvh-11rem)]">
               {/* Tabs, not the blocks pages' file tree: the reading column is
                   under half the viewport, and a 16rem sidebar next to the source
                   would leave the code itself too narrow to read. A component's
                   file list is short enough that a strip of names does the job. */}
-              <div className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-t-lg border border-b-0 bg-muted/40 px-1 pt-1">
+              <div className="docs-tab-rail flex min-w-0 items-center gap-1 overflow-x-auto rounded-t-[inherit] border-border border-b bg-muted/40">
                 {files.map((entry, index) => (
                   <button
                     aria-pressed={index === activeFile}
                     className={cn(
-                      "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-t-md px-3 py-1.5 font-mono text-xs transition-colors",
+                      "docs-inset-control focus-ring state-transition flex shrink-0 cursor-pointer items-center gap-1.5 px-3 py-1.5 font-mono text-xs outline-none focus-visible:ring-inset",
                       index === activeFile
                         ? "bg-background text-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -344,7 +321,7 @@ export const SplitPreviewShell = ({
               {/* Fumadocs' code block caps its scroller at 600px, so inside a
                   full-height panel the code stopped halfway and left the rest of
                   the box empty. Let it fill and scroll on its own. */}
-              <div className="code-explorer-lines min-h-0 w-full min-w-0 flex-1 overflow-auto rounded-b-lg border bg-background [&>div]:h-full [&_.fd-scroll-container]:h-full [&_.fd-scroll-container]:max-h-none! [&_figure]:h-full [&_figure]:bg-background! [&_pre]:min-h-full [&_pre]:bg-background!">
+              <div className="code-explorer-lines min-h-0 w-full min-w-0 flex-1 overflow-auto rounded-b-[inherit] bg-background [&>div]:h-full [&_.fd-scroll-container]:h-full [&_.fd-scroll-container]:max-h-none! [&_figure]:h-full [&_figure]:bg-background! [&_pre]:min-h-full">
                 {file ? (
                   <PreviewCode
                     code={file.code}
@@ -367,19 +344,19 @@ export const SplitPreviewShell = ({
           <div
             aria-hidden
             className={cn(
-              "not-prose pointer-events-none sticky bottom-0 z-20 hidden h-[120px] transition-opacity duration-200 lg:block",
+              "not-prose pointer-events-none sticky bottom-0 z-20 hidden h-10 transition-opacity duration-200 lg:block",
               veilClear ? "opacity-0" : "opacity-100"
             )}
           >
             <BlurMagic
-              background="var(--color-background)"
+              background="var(--reading-surface)"
               blur="6px"
-              className="absolute! inset-x-0! bottom-0! h-[120px]! w-auto!"
+              className="reading-veil reading-veil-bottom"
               side="bottom"
               stop="25%"
               style={{
                 background:
-                  "linear-gradient(to top, var(--color-background), transparent)",
+                  "linear-gradient(to top, var(--reading-surface), transparent)",
               }}
             />
           </div>
@@ -416,7 +393,7 @@ export const SplitPreviewShell = ({
             this looks like SmoothUI and not like a second design. On a phone the
             column sits mid-article, where a radius keeps it from bleeding into the
             prose; on desktop it runs edge to edge. */}
-        <div className="frame-box relative mb-20 flex h-[calc(100dvh-11rem)] max-h-[36rem] items-center justify-center overflow-hidden rounded-xl lg:mb-0 lg:h-full lg:max-h-none lg:rounded-none">
+        <div className="preview-measure-stage frame-box relative mb-20 flex h-[calc(100dvh-11rem)] max-h-[36rem] items-center justify-center overflow-hidden rounded-xl lg:mb-0 lg:h-full lg:max-h-none lg:rounded-none">
           {/* Sized with `max-width`, not `width`: as a flex item the stage's used
               width comes from the layout, so an inline `width` was ignored while a
               `max-width` constrains it — which is what makes the switcher real.
@@ -438,6 +415,19 @@ export const SplitPreviewShell = ({
               src={`${popOutHref}?embed=1`}
               title={`${title} preview`}
             />
+            {viewport === "desktop" ? null : (
+              <div
+                aria-hidden="true"
+                className="preview-measure-guides pointer-events-none absolute inset-0 z-2"
+                data-preview-guides={viewport}
+              >
+                <div className="preview-measure-ruler">
+                  <span className="rounded-sm bg-card px-1.5 py-0.5 text-brand-ink text-xs tabular-nums leading-none">
+                    {VIEWPORT_WIDTH[viewport].replace("px", " px")}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
 
           <SceneTabs
@@ -452,20 +442,25 @@ export const SplitPreviewShell = ({
           {/* Desktop only: on a phone the stage is the width of the screen, so a
               viewport switcher is meaningless and the rest is chrome over the one
               thing you came to see. */}
-          <div className="absolute top-3 right-3 z-10 hidden items-center gap-0.5 rounded-xl border border-border/60 bg-background/80 p-1 shadow-black/5 shadow-sm backdrop-blur lg:flex">
+          <div className="overlay-surface portfolio-float-surface absolute top-3 right-3 z-10 hidden items-center gap-1 rounded-lg border border-border bg-popover p-[var(--portfolio-float-padding)] text-popover-foreground lg:flex">
             <ToggleGroup
-              className="hidden gap-0.5 sm:flex"
+              aria-label="Preview viewport"
+              className="flex gap-1"
               onValueChange={(value) => {
                 if (value) {
                   setViewport(value as Viewport);
                 }
               }}
+              role="radiogroup"
               type="single"
               value={viewport}
             >
               {VIEWPORTS.map(({ icon, label, value }) => (
                 <ToggleGroupItem
-                  className="size-7 p-0 data-[state=on]:bg-fd-primary/10 data-[state=on]:text-fd-primary"
+                  className={cn(
+                    PREVIEW_TOOL,
+                    "data-[state=on]:bg-[var(--portfolio-float-selected)] data-[state=on]:text-popover-foreground"
+                  )}
                   key={value}
                   title={label}
                   value={value}
@@ -475,28 +470,22 @@ export const SplitPreviewShell = ({
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
-            <Separator
-              className="mx-1 hidden h-5 sm:block"
-              orientation="vertical"
-            />
-            <Button
-              asChild
-              className="size-7 p-0"
-              size="icon-sm"
-              variant="ghost"
+            <Link
+              className={PREVIEW_TOOL}
+              href={popOutHref}
+              rel="noopener noreferrer"
+              target="_blank"
+              title="Open preview in a new tab"
             >
-              <Link href={popOutHref} rel="noopener noreferrer" target="_blank">
-                <span className="sr-only">Open preview in a new tab</span>
-                <SquareArrowOutUpRight aria-hidden="true" size={15} />
-              </Link>
-            </Button>
-            <Button
+              <span className="sr-only">Open preview in a new tab</span>
+              <SquareArrowOutUpRight aria-hidden="true" size={15} />
+            </Link>
+            <button
               aria-pressed={isInfoHidden}
-              className="size-7 p-0"
+              className={PREVIEW_TOOL}
               onClick={() => setIsInfoHidden((hidden) => !hidden)}
-              size="icon-sm"
               title={isInfoHidden ? "Show the docs" : "Preview full width"}
-              variant="ghost"
+              type="button"
             >
               <span className="sr-only">
                 {isInfoHidden ? "Show the docs" : "Preview full width"}
@@ -506,7 +495,7 @@ export const SplitPreviewShell = ({
               ) : (
                 <Maximize2 aria-hidden="true" size={15} />
               )}
-            </Button>
+            </button>
           </div>
         </div>
       </div>
@@ -528,10 +517,10 @@ const PaneTab = ({
   <button
     aria-pressed={isActive}
     className={cn(
-      "flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-sm transition-colors",
+      "docs-inset-control focus-ring state-transition flex min-h-7 pointer-coarse:min-h-10 cursor-pointer items-center gap-1.5 px-2 font-medium text-xs outline-none",
       isActive
         ? "text-foreground"
-        : "text-muted-foreground/70 hover:text-foreground"
+        : "text-muted-foreground hover:text-foreground"
     )}
     onClick={onClick}
     type="button"

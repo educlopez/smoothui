@@ -16,7 +16,7 @@ export default function RollingTextDemo() {
           text="042,918"
         />
         <button
-          className="rounded-full border border-foreground/15 bg-background px-4 py-2 text-foreground text-sm transition-colors hover:bg-foreground/5"
+          className="focus-ring state-transition min-h-10 rounded-lg border border-foreground/15 bg-background px-4 text-foreground text-sm outline-none hover:bg-muted"
           onClick={() => setRunId((id) => id + 1)}
           type="button"
         >
@@ -29,11 +29,8 @@ export default function RollingTextDemo() {
           className="font-semibold text-2xl"
           key={`hover-${runId}`}
           trigger="hover"
-          text="Hover to roll"
+          text="Smooth Motion"
         />
-        <p className="text-muted-foreground text-xs">
-          Hover-capable devices only — try it with a mouse
-        </p>
       </div>
     </div>
   );

@@ -40,11 +40,6 @@ const Example = () => (
       />
       . In practice the frame budget is the first thing to agree on.
     </p>
-
-    <p className="text-muted-foreground text-xs">
-      Hover or tab to a marker — the card grows out of the pill it belongs to.
-      Escape closes it.
-    </p>
   </div>
 );
 

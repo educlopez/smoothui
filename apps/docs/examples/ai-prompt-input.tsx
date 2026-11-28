@@ -55,10 +55,8 @@ const Example = () => {
         </button>
       </AIPromptInput>
 
-      <p className="text-muted-foreground text-xs">
-        {lastSent
-          ? `Sent: “${lastSent}”`
-          : "Type and press Enter. Shift+Enter breaks the line."}
+      <p className="sr-only" role="status">
+        {lastSent ? `Sent: “${lastSent}”` : null}
       </p>
     </div>
   );

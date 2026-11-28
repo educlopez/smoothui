@@ -70,12 +70,12 @@ export const TemplateShowcase = ({
     <div className="not-prose">
       {/* Two columns, because the name and the actions are two different
           questions: what is this, and can I try it. */}
-      <header className="grid gap-6 border-b pb-10 md:grid-cols-2 md:items-end md:gap-10">
+      <header className="docs-intro grid gap-4 border-border border-b pb-5 md:grid-cols-2 md:items-end md:gap-8">
         <div>
           <span className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
             Template
           </span>
-          <h1 className="mt-2 font-bold text-3xl tracking-tight md:text-4xl">
+          <h1 className="docs-page-title font-allo-display font-semibold tracking-tight">
             {title}
           </h1>
           {/* Named with its isotype, the way the landing lists the stack. Only
@@ -117,7 +117,7 @@ export const TemplateShowcase = ({
         // is scaled to that height rather than to a column width, so the wide
         // shot and the phone line up top and bottom and neither is clipped.
         // Stacked below `md`, where two of them side by side would be thumbnails.
-        <div className="mt-10 flex flex-col gap-8 md:h-[30rem] md:flex-row md:items-stretch md:gap-6">
+        <div className="mt-6 flex flex-col gap-5 md:h-[30rem] md:flex-row md:items-stretch">
           {shots.map((shot) => (
             <figure
               className={cn(
@@ -126,10 +126,10 @@ export const TemplateShowcase = ({
               )}
               key={shot.alt}
             >
-              <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-muted/40 p-3 ring-1 ring-border">
+              <div className="docs-panel docs-media-inset flex min-h-0 flex-1 items-center justify-center overflow-hidden p-3 [--docs-panel-fill:color-mix(in_oklab,var(--color-muted)_40%,transparent)]">
                 <Image
                   alt={shot.alt}
-                  className="max-h-full w-auto max-w-full rounded-lg object-contain shadow-black/10 shadow-md"
+                  className="docs-media-inset max-h-full w-auto max-w-full rounded-md object-contain"
                   placeholder="blur"
                   sizes={
                     shot.narrow
@@ -139,7 +139,7 @@ export const TemplateShowcase = ({
                   src={shot.image}
                 />
               </div>
-              <figcaption className="text-center text-muted-foreground text-xs">
+              <figcaption className="text-pretty text-center text-muted-foreground text-xs">
                 {shot.caption}
               </figcaption>
             </figure>
@@ -147,7 +147,7 @@ export const TemplateShowcase = ({
         </div>
       )}
 
-      <div className="mt-12 grid gap-8 border-y py-8 sm:grid-cols-3 sm:gap-0">
+      <div className="docs-panel mt-6 grid gap-4 p-4 sm:grid-cols-3">
         {FACTS.map((fact, index) => (
           <div
             className={cn(

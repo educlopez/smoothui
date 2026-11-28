@@ -17,7 +17,7 @@ export function LastModified({ lastModified, className }: LastModifiedProps) {
   });
 
   return (
-    <p className={cn("text-foreground/70 text-sm", className)}>
+    <p className={cn("text-foreground/70 text-sm tabular-nums", className)}>
       Last updated: {formattedDate}
     </p>
   );

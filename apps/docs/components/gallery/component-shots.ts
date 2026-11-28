@@ -35,6 +35,7 @@ import book from "./covers/components/book.webp";
 import borderBeam from "./covers/components/border-beam.webp";
 import bottomUpLetters from "./covers/components/bottom-up-letters.webp";
 import breadcrumb from "./covers/components/breadcrumb.webp";
+import breakableVinyl from "./covers/components/breakable-vinyl.webp";
 import breakpointIndicator from "./covers/components/breakpoint-indicator.webp";
 import buttonCopy from "./covers/components/button-copy.webp";
 import cardSwipeDeck from "./covers/components/card-swipe-deck.webp";
@@ -110,6 +111,7 @@ import otpSlots from "./covers/components/otp-slots.webp";
 import pagePreloader from "./covers/components/page-preloader.webp";
 import pagination from "./covers/components/pagination.webp";
 import parallaxLayers from "./covers/components/parallax-layers.webp";
+import peelableSticker from "./covers/components/peelable-sticker.webp";
 import perCharacterRise from "./covers/components/per-character-rise.webp";
 import perWordCrossfade from "./covers/components/per-word-crossfade.webp";
 import perspectiveText3d from "./covers/components/perspective-text-3d.webp";
@@ -147,6 +149,7 @@ import shaderRevealStripesTransition from "./covers/components/shader-reveal-str
 import shaderRevealTransition from "./covers/components/shader-reveal-transition.webp";
 import shaderRevealWipeTransition from "./covers/components/shader-reveal-wipe-transition.webp";
 import shaderRevealZoomTransition from "./covers/components/shader-reveal-zoom-transition.webp";
+import shaderTint from "./covers/components/shader-tint.webp";
 import sharedAxisX from "./covers/components/shared-axis-x.webp";
 import sharedAxisY from "./covers/components/shared-axis-y.webp";
 import sharedAxisZ from "./covers/components/shared-axis-z.webp";
@@ -222,6 +225,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "border-beam": borderBeam,
   "bottom-up-letters": bottomUpLetters,
   breadcrumb,
+  "breakable-vinyl": breakableVinyl,
   "breakpoint-indicator": breakpointIndicator,
   "button-copy": buttonCopy,
   "card-swipe-deck": cardSwipeDeck,
@@ -297,6 +301,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "page-preloader": pagePreloader,
   pagination,
   "parallax-layers": parallaxLayers,
+  "peelable-sticker": peelableSticker,
   "per-character-rise": perCharacterRise,
   "per-word-crossfade": perWordCrossfade,
   "perspective-text-3d": perspectiveText3d,
@@ -334,6 +339,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "shader-reveal-transition": shaderRevealTransition,
   "shader-reveal-wipe-transition": shaderRevealWipeTransition,
   "shader-reveal-zoom-transition": shaderRevealZoomTransition,
+  "shader-tint": shaderTint,
   "shared-axis-x": sharedAxisX,
   "shared-axis-y": sharedAxisY,
   "shared-axis-z": sharedAxisZ,

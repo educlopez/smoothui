@@ -171,6 +171,12 @@ Harnesses that load skills on demand read the same policy from
 `.claude/skills/friction-log/SKILL.md` or
 `.cursor/skills/friction-log/SKILL.md`.
 
+## Demo craft
+
+Before adding or changing an example in `apps/docs/examples/`, read
+`.agents/skills/smoothui-demo-craft/SKILL.md`. Keep explanatory copy in the docs,
+not the demo stage; keep real component copy and accessible labels.
+
 ## Component index posters
 
 The `/docs/components` index uses static WebP posters, not the live example. Updating a component is not done until its poster matches the example.

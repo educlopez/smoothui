@@ -17,6 +17,7 @@ import {
 } from "../ai-core";
 
 const SIZE_THRESHOLD_SMALL = 50;
+const PIXEL_SIZE = /^\d+(?:\.\d+)?px$/;
 const SIZE_THRESHOLD_TINY = 30;
 const SIZE_THRESHOLD_MEDIUM = 100;
 const BLUR_MULTIPLIER_SMALL = 0.008;
@@ -51,8 +52,7 @@ const AMPLITUDE_SCALE_GAIN = 0.12;
 const ERROR_SHAKE_KEYFRAMES = [0, -3, 3, 0];
 const ERROR_SHAKE_DURATION = 0.18;
 const EASE_IN_OUT = [0.645, 0.045, 0.355, 1] as const;
-const GLOW_BLUR_RATIO = 0.28;
-const GLOW_MAX_OPACITY = 0.7;
+const GLOW_MAX_OPACITY = 0.55;
 /** Depth rim, as a fraction of the orb size. */
 const RIM_RATIO = 0.06;
 const RIM_MIN = 1.5;
@@ -89,14 +89,15 @@ export interface SiriOrbProps {
   state?: AIState;
 }
 
-const SiriOrb: React.FC<SiriOrbProps> = ({
+const OrbRenderer = ({
   size = "192px",
   className,
   colors,
   animationDuration = 20,
   amplitude,
   state = "idle",
-}) => {
+  surfaceOnly = false,
+}: SiriOrbProps & { surfaceOnly?: boolean }) => {
   const shouldReduceMotion = useReducedMotion();
   const amplitudeValue = useAmplitudeValue(amplitude);
   const stateMotion = getAIStateMotion(state);
@@ -109,11 +110,11 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
    * saturate() pass to the mesh is what makes the colour survive all that.
    */
   const defaultColors = {
-    bg: "oklch(92% 0.03 300)",
-    c1: "oklch(68% 0.21 350)", // Pink
-    c2: "oklch(70% 0.18 210)", // Blue
-    c3: "oklch(66% 0.2 285)", // Violet
-    c4: "oklch(72% 0.19 325)", // Magenta, the fourth stop for variety
+    bg: "oklch(94% 0.04 348)",
+    c1: "oklch(72% 0.22 350)", // Pink
+    c2: "oklch(83% 0.13 350)", // Blush
+    c3: "oklch(60% 0.23 350)", // Raspberry
+    c4: "oklch(75% 0.20 340)", // Magenta, the fourth stop for variety
   };
 
   const finalColors = { ...defaultColors, ...colors };
@@ -121,7 +122,7 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
   const glowColor = finalColors.c2;
 
   // Extract numeric value from size for calculations
-  const sizeValue = Number.parseInt(size.replace("px", ""), 10);
+  const sizeValue = PIXEL_SIZE.test(size) ? Number.parseFloat(size) : 128;
 
   // Responsive calculations based on size
   const blurAmount =
@@ -202,7 +203,7 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
   const driftDuration = (DRIFT_BASE_SECONDS / (1 + stateMotion.speed)) * 2;
 
   const getRootAnimate = (): TargetAndTransition => {
-    if (shouldReduceMotion) {
+    if (shouldReduceMotion || surfaceOnly) {
       return { scale: 1, x: 0 };
     }
     if (state === "error") {
@@ -215,7 +216,7 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
   };
 
   const getRootTransition = (): Transition => {
-    if (shouldReduceMotion) {
+    if (shouldReduceMotion || surfaceOnly) {
       return { duration: 0 };
     }
     if (state === "error") {
@@ -251,53 +252,73 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
         animate={{ opacity: stateMotion.glow * GLOW_MAX_OPACITY }}
         className="absolute rounded-full"
         style={{
-          background: `radial-gradient(circle at 50% 50%, ${glowColor} 0%, transparent 64%)`,
-          filter: `blur(calc(var(--orb-size) * ${GLOW_BLUR_RATIO}))`,
-          inset: "-12%",
+          background: `radial-gradient(circle closest-side, ${glowColor} 0%, color-mix(in srgb, ${glowColor} 20%, transparent) 58%, transparent 100%)`,
+          inset: "-24%",
+          pointerEvents: "none",
         }}
         transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
       />
 
       <motion.div
-        className="siri-orb"
-        style={
-          {
-            "--animation-duration": `${loopDuration}s`,
-            "--bg": finalColors.bg,
-            "--blur-amount": reactiveBlur,
-            "--c1": finalColors.c1,
-            "--c2": finalColors.c2,
-            "--c3": finalColors.c3,
-            "--c4": finalColors.c4,
-            "--contrast-amount": finalContrast,
-            "--dot-size": `${dotSize}px`,
-            "--drift-duration": `${driftDuration}s`,
-            "--mask-radius": maskRadius,
-            "--rim": `${rim}px`,
-            "--shadow-spread": `${shadowSpread}px`,
-            // Saturation and hue only affect the gradient disc. Applying them
-            // to the whole component would desaturate the semantic accent too,
-            // and `error` would lose the very red that identifies it.
-            filter: `saturate(${stateMotion.saturation}) hue-rotate(${stateMotion.hueRotate}deg)`,
-            height: "100%",
-            scale: reactiveScale,
-            width: "100%",
-          } as MotionStyle
-        }
+        className="siri-orb-clip"
+        data-siri-orb-clip=""
+        style={{ scale: surfaceOnly ? 1 : reactiveScale }}
       >
-        {/* Specular sheen and depth rim. The mesh alone reads as a flat blurred
+        <motion.div
+          className="siri-orb"
+          style={
+            {
+              "--animation-duration": `${loopDuration}s`,
+              "--bg": finalColors.bg,
+              "--blur-amount": reactiveBlur,
+              "--c1": finalColors.c1,
+              "--c2": finalColors.c2,
+              "--c3": finalColors.c3,
+              "--c4": finalColors.c4,
+              "--contrast-amount": finalContrast,
+              "--dot-mask":
+                maskRadius === "0%"
+                  ? "none"
+                  : `radial-gradient(black ${maskRadius}, transparent 75%)`,
+              "--dot-size": `${dotSize}px`,
+              "--drift-duration": `${driftDuration}s`,
+              "--rim": `${rim}px`,
+              "--shadow-spread": `${shadowSpread}px`,
+              // Saturation and hue only affect the gradient disc. Applying them
+              // to the whole component would desaturate the semantic accent too,
+              // and `error` would lose the very red that identifies it.
+              filter: `saturate(${stateMotion.saturation}) hue-rotate(${stateMotion.hueRotate}deg)`,
+              height: "100%",
+              width: "100%",
+            } as MotionStyle
+          }
+        >
+          {/* Specular sheen and depth rim. The mesh alone reads as a flat blurred
             disc; a drifting highlight plus a lit top edge and shaded bottom are
             what make it read as a sphere. */}
-        <span aria-hidden="true" className="siri-orb-layer siri-orb-sheen" />
-        <span aria-hidden="true" className="siri-orb-layer siri-orb-rim" />
-        <style>{`
-        @property --angle {
+          <span aria-hidden="true" className="siri-orb-layer siri-orb-sheen" />
+          <span aria-hidden="true" className="siri-orb-layer siri-orb-rim" />
+          <style>{`
+        @property --smoothui-siri-angle {
           syntax: "<angle>";
           inherits: false;
           initial-value: 0deg;
         }
 
+        /* Keep the compositor clip separate from the animated filters. A
+           border radius alone does not clip promoted children in WebKit. */
+        .siri-orb-clip {
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          overflow: hidden;
+          -webkit-clip-path: circle(50% at 50% 50%);
+          clip-path: circle(50% at 50% 50%);
+          isolation: isolate;
+        }
+
         .siri-orb {
+          background: var(--bg);
           display: grid;
           grid-template-areas: "stack";
           overflow: hidden;
@@ -344,43 +365,43 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
         .siri-orb::before {
           background:
             conic-gradient(
-              from calc(var(--angle) * 2) at 25% 70%,
+              from calc(var(--smoothui-siri-angle) * 2) at 25% 70%,
               var(--c3),
               transparent 20% 80%,
               var(--c3)
             ),
             conic-gradient(
-              from calc(var(--angle) * 2) at 45% 75%,
+              from calc(var(--smoothui-siri-angle) * 2) at 45% 75%,
               var(--c2),
               transparent 30% 60%,
               var(--c2)
             ),
             conic-gradient(
-              from calc(var(--angle) * -3) at 80% 20%,
+              from calc(var(--smoothui-siri-angle) * -3) at 80% 20%,
               var(--c1),
               transparent 40% 60%,
               var(--c1)
             ),
             conic-gradient(
-              from calc(var(--angle) * 1.5) at 60% 35%,
+              from calc(var(--smoothui-siri-angle) * 1.5) at 60% 35%,
               var(--c4),
               transparent 25% 75%,
               var(--c4)
             ),
             conic-gradient(
-              from calc(var(--angle) * 2) at 15% 5%,
+              from calc(var(--smoothui-siri-angle) * 2) at 15% 5%,
               var(--c2),
               transparent 10% 90%,
               var(--c2)
             ),
             conic-gradient(
-              from calc(var(--angle) * 1) at 20% 80%,
+              from calc(var(--smoothui-siri-angle) * 1) at 20% 80%,
               var(--c1),
               transparent 10% 90%,
               var(--c1)
             ),
             conic-gradient(
-              from calc(var(--angle) * -2) at 85% 10%,
+              from calc(var(--smoothui-siri-angle) * -2) at 85% 10%,
               var(--c3),
               transparent 20% 80%,
               var(--c3)
@@ -391,7 +412,7 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
              and the overlaid dot pattern have both eaten into it. */
           filter: blur(var(--blur-amount)) contrast(var(--contrast-amount))
             saturate(1.4);
-          animation: rotate var(--animation-duration) linear infinite;
+          animation: smoothui-siri-spin var(--animation-duration) linear infinite;
         }
 
         .siri-orb::after {
@@ -401,26 +422,14 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
             transparent var(--dot-size)
           );
           background-size: calc(var(--dot-size) * 2) calc(var(--dot-size) * 2);
-          backdrop-filter: blur(calc(var(--blur-amount) * 2))
-            contrast(calc(var(--contrast-amount) * 2));
-          mix-blend-mode: overlay;
+          opacity: 0.24;
+          pointer-events: none;
+          mask-image: var(--dot-mask);
         }
 
-        /* Apply mask only when radius is greater than 0 */
-        .siri-orb[style*="--mask-radius: 0%"]::after {
-          mask-image: none;
-        }
-
-        .siri-orb:not([style*="--mask-radius: 0%"])::after {
-          mask-image: radial-gradient(
-            black var(--mask-radius),
-            transparent 75%
-          );
-        }
-
-        @keyframes rotate {
+        @keyframes smoothui-siri-spin {
           to {
-            --angle: 360deg;
+            --smoothui-siri-angle: 360deg;
           }
         }
 
@@ -431,9 +440,17 @@ const SiriOrb: React.FC<SiriOrbProps> = ({
           }
         }
       `}</style>
+        </motion.div>
       </motion.div>
     </motion.div>
   );
 };
 
-export default SiriOrb;
+/** Painted orb without the outer motion, for compositions that own their pose. */
+export function SiriOrbSurface(props: SiriOrbProps) {
+  return <OrbRenderer {...props} surfaceOnly />;
+}
+
+export default function SiriOrb(props: SiriOrbProps) {
+  return <OrbRenderer {...props} />;
+}

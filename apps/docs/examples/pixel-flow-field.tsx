@@ -27,10 +27,6 @@ export default function PixelFlowFieldDemo() {
         text="smooth"
       >
         <div className="flex h-full flex-col justify-between p-5">
-          <p className="max-w-[16rem] text-muted-foreground text-xs">
-            Every cell samples one pixel of the word, then flows back into it.
-          </p>
-
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="flex items-center gap-1 rounded-full border border-foreground/10 bg-background/70 p-1 backdrop-blur-sm">
               {SHAPES.map(({ label, value }) => (

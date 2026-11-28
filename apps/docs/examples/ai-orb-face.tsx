@@ -1,71 +1,99 @@
 "use client";
 
-import {
-  type AIState,
-  useSimulatedAmplitude,
-} from "@repo/smoothui/components/ai-core";
-import AIOrbFace from "@repo/smoothui/components/ai-orb-face";
+import AIOrbFace, {
+  DEFAULT_SIZE,
+  MAX_SIZE,
+  MIN_SIZE,
+  POSES,
+  type Pose,
+  useOrbFaceTurn,
+} from "@repo/smoothui/components/ai-orb-face";
 import { useState } from "react";
+import {
+  DemoOptionButton,
+  DemoOptionRange,
+  DemoOptionSelect,
+  DemoOptionsPanel,
+} from "./demo-options";
 
-const STATES: AIState[] = [
-  "idle",
-  "listening",
-  "thinking",
-  "streaming",
-  "done",
-  "error",
-];
+const POSE_OPTIONS = POSES.map((pose) => ({
+  label: pose[0].toUpperCase() + pose.slice(1),
+  value: pose,
+}));
 
-const StateSample = ({ state }: { state: AIState }) => {
-  const amplitude = useSimulatedAmplitude(state);
-
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <AIOrbFace amplitude={amplitude} gaze={false} size={72} state={state} />
-      <span className="text-muted-foreground text-xs capitalize">{state}</span>
-    </div>
-  );
-};
-
-const Example = () => {
-  const [state, setState] = useState<AIState>("idle");
-  const amplitude = useSimulatedAmplitude(state);
+export default function AIOrbFaceDemo() {
+  const [manual, setManual] = useState<Pose>("idle");
+  const [size, setSize] = useState(DEFAULT_SIZE);
+  const turn = useOrbFaceTurn();
+  const pose = turn.pose ?? manual;
 
   return (
-    <div className="flex flex-col items-center gap-8 p-8">
-      {/* Gaze is off in the grid: six characters all tracking the cursor at
-          once is noise. The big one below tracks it. */}
-      <div className="grid grid-cols-3 gap-x-8 gap-y-6 sm:grid-cols-6">
-        {STATES.map((option) => (
-          <StateSample key={option} state={option} />
-        ))}
+    <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4">
+      <div className="grid min-h-72 w-full place-items-center rounded-xl bg-smooth-100">
+        <AIOrbFace pose={pose} size={size} />
       </div>
-
-      <div className="h-px w-full max-w-md bg-border" />
-
-      <AIOrbFace amplitude={amplitude} size={150} state={state} />
-      <p className="text-muted-foreground text-xs">
-        Move your cursor — it watches. Switch to thinking and it looks away.
-      </p>
-
-      <div className="flex flex-wrap justify-center gap-2">
-        {STATES.map((option) => (
-          <button
-            className={`rounded-full border px-3 py-1.5 text-xs capitalize transition-colors ${
-              state === option
-                ? "border-foreground bg-foreground text-background"
-                : "border-border text-muted-foreground hover:text-foreground"
-            }`}
-            key={option}
-            onClick={() => setState(option)}
-            type="button"
-          >
-            {option}
-          </button>
-        ))}
-      </div>
+      <DemoOptionsPanel>
+        <DemoOptionSelect
+          aria-label="Agent pose"
+          label="Pose"
+          options={POSE_OPTIONS}
+          value={pose}
+          onChange={(event) => {
+            turn.stop();
+            setManual(event.target.value as Pose);
+          }}
+        />
+        <DemoOptionRange
+          aria-label="Orb size"
+          label="Size"
+          unit="px"
+          max={MAX_SIZE}
+          min={MIN_SIZE}
+          onChange={(event) => setSize(event.currentTarget.valueAsNumber)}
+          step={4}
+          value={size}
+        />
+        <DemoOptionButton
+          type="button"
+          onClick={() => {
+            setManual("idle");
+            if (turn.playing) {
+              turn.stop();
+            } else {
+              turn.play();
+            }
+          }}
+        >
+          {turn.playing ? "Stop" : "Play turn"}
+        </DemoOptionButton>
+        <DemoOptionButton
+          aria-label="Randomize"
+          onClick={() => {
+            turn.stop();
+            setManual(
+              POSES[Math.floor(Math.random() * POSES.length)] ?? "idle"
+            );
+            setSize(
+              MIN_SIZE +
+                4 * Math.floor(Math.random() * ((MAX_SIZE - MIN_SIZE) / 4 + 1))
+            );
+          }}
+          type="button"
+        >
+          Randomize
+        </DemoOptionButton>
+        <DemoOptionButton
+          aria-label="Reset"
+          onClick={() => {
+            turn.stop();
+            setManual("idle");
+            setSize(DEFAULT_SIZE);
+          }}
+          type="button"
+        >
+          Reset
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
-};
-
-export default Example;
+}

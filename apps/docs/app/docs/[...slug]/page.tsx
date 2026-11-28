@@ -8,6 +8,8 @@ import { BundleSizeBadge } from "@docs/components/bundle-size-badge";
 import { ChangelogEntry } from "@docs/components/changelog-entry";
 import { ComponentSchema } from "@docs/components/component-schema";
 import { Contributor } from "@docs/components/contributor";
+import { DocsDiagram } from "@docs/components/docs-diagram";
+import { DocsFooterContent } from "@docs/components/docs-footer";
 import { ReadingMarker } from "@docs/components/docs-reading/reading-marker";
 import { DocsStageFigure } from "@docs/components/docs-stage-figure";
 import { DocsStagePanel } from "@docs/components/docs-stage-panel";
@@ -23,7 +25,6 @@ import {
 import { Installer } from "@docs/components/installer";
 import { BgLines } from "@docs/components/landing/bg-lines";
 import Divider from "@docs/components/landing/divider";
-import { FooterBody } from "@docs/components/landing/footer";
 import { LastModified } from "@docs/components/last-modified";
 import { PackageManagerTabs } from "@docs/components/package-manager-tabs";
 import { PageActions } from "@docs/components/page-actions";
@@ -71,7 +72,7 @@ const REPO_SOURCE_IMPORT = /@repo\//g;
 // Wrapper component for AutoTypeTable with typeGenerator
 const AutoTypeTableWithGenerator = (
   props: React.ComponentProps<typeof AutoTypeTable>
-) => <AutoTypeTable {...props} generator={typeGenerator} />;
+) => <AutoTypeTable {...props} data-docs-props="" generator={typeGenerator} />;
 
 // Renders BodyText as div to avoid <p>-in-<p> hydration errors when MDX wraps content in <p>
 const BodyTextAsDiv = (props: React.ComponentProps<typeof BodyText>) => (
@@ -233,10 +234,10 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
       //
       // `!` on purpose: `full: true` pages are un-capped by an unlayered rule in
       // global.css, which beats a layered utility.
-      // `bg-background` on the column is what makes the decoration read as a
+      // `bg-card` on the column is what makes the decoration read as a
       // gutter: the striped layer behind covers the whole track, and the column
       // masks it over its own width.
-      contentWidth = "relative mx-auto min-w-0 max-w-7xl! bg-background";
+      contentWidth = "relative mx-auto min-w-0 max-w-7xl! bg-card";
     }
   }
 
@@ -265,22 +266,17 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
     ) : undefined;
 
   const heading = (
-    <>
-      <DocsTitle>{brandify(page.data.heading ?? page.data.title)}</DocsTitle>
-      {isSplit ? null : (
-        <DocsDescription className="mb-2 max-w-[70ch] text-pretty text-foreground/70 text-md">
+    <header className="docs-intro">
+      <DocsTitle className="docs-page-title font-allo-display font-semibold">
+        {brandify(page.data.heading ?? page.data.title)}
+      </DocsTitle>
+      {page.data.description ? (
+        <DocsDescription className="text-base leading-relaxed">
           {brandify(page.data.description)}
         </DocsDescription>
-      )}
-    </>
+      ) : null}
+    </header>
   );
-
-  const introCopy =
-    isSplit && page.data.description ? (
-      <p className="mb-[9vh] max-w-[70ch] text-pretty text-foreground/70 text-md leading-relaxed">
-        {brandify(page.data.description)}
-      </p>
-    ) : null;
 
   const mdxBody = (
     <MDX
@@ -294,6 +290,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         BodyText: BodyTextAsDiv,
         ChangelogEntry,
         Contributor,
+        Diagram: DocsDiagram,
         Divider,
         DocsStageFigure,
         DocsStagePanel,
@@ -324,7 +321,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   );
 
   const actionRow = (
-    <div className="flex flex-wrap items-center gap-2 border-b pt-2 pb-6">
+    <div className="docs-page-tools not-prose flex flex-wrap items-center gap-2 py-2">
       <PageActions
         githubUrl={`https://github.com/educlopez/smoothui/blob/${process.env.NEXT_PUBLIC_GITHUB_BRANCH ?? "monorepo"}/apps/docs/content/docs/${page.slugs.join("/")}.mdx`}
         markdownUrl={`${page.url}.mdx`}
@@ -352,10 +349,13 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 
   const pageNav =
     neighbours.previous || neighbours.next ? (
-      <nav className="not-prose mt-10 grid gap-3 border-t pt-6 sm:grid-cols-2">
+      <nav
+        aria-label="Adjacent documentation pages"
+        className="not-prose mt-4 grid grid-cols-2 gap-2"
+      >
         {neighbours.previous ? (
           <Link
-            className="flex flex-col gap-0.5 rounded-xl border p-3 transition-colors hover:bg-muted"
+            className="docs-panel focus-ring state-transition flex min-w-0 flex-col gap-0.5 px-3 py-2 outline-none hover:bg-muted"
             href={neighbours.previous.url}
           >
             <span className="text-muted-foreground text-xs">Previous</span>
@@ -368,7 +368,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         )}
         {neighbours.next ? (
           <Link
-            className="flex flex-col gap-0.5 rounded-xl border p-3 text-right transition-colors hover:bg-muted sm:items-end"
+            className="docs-panel focus-ring state-transition flex min-w-0 flex-col items-end gap-0.5 px-3 py-2 text-end outline-none hover:bg-muted"
             href={neighbours.next.url}
           >
             <span className="text-muted-foreground text-xs">Next</span>
@@ -379,10 +379,10 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
     ) : null;
 
   const installSection = installer ? (
-    <>
+    <section aria-labelledby="installation" className="docs-install-section">
       <h2 id="installation">Installation</h2>
       <Installer addToKit={false} packageName={installer} />
-    </>
+    </section>
   ) : null;
 
   return (
@@ -431,8 +431,8 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
                       not spanning the full width underneath the stage. The layout's
                       own copy is suppressed by SplitDocsChrome. Past the bottom
                       veil so the copyright bar stays sharp. */}
-                  <div className="not-prose mt-10 border-t pt-6">
-                    <FooterBody showMark={false} />
+                  <div className="mt-5">
+                    <DocsFooterContent />
                   </div>
                 </>
               }
@@ -451,9 +451,8 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
             >
               {heading}
               {actionRow}
-              <ReadingMarker>
+              <ReadingMarker className="docs-editorial">
                 <div>
-                  {introCopy}
                   {installSection}
                   {mdxBody}
                 </div>
@@ -462,7 +461,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
                   live in its footer — contributors, dependencies and references
                   would have vanished. It ends the reading column instead. */}
               {footerContent ? (
-                <div className="not-prose mt-10 flex flex-col gap-4 border-t pt-6">
+                <div className="not-prose mt-6 flex flex-col gap-3 border-t pt-4">
                   {footerContent}
                 </div>
               ) : null}
@@ -486,21 +485,19 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
                     that is only collapsed on wide screens; on a phone the navbar
                     already carries the drawer toggle, and showing both would
                     offer the same sidebar twice. */}
-                <div
-                  className={`not-prose sticky top-16 z-10 mb-6 hidden items-center py-2 lg:-mt-14 lg:flex ${isBlocksIndex ? "lg:mb-12" : "lg:mb-36"}`}
-                >
+                <div className="reading-gutters not-prose sticky top-14 z-10 mb-6 hidden items-center py-3 lg:-mt-14 lg:flex">
                   {/* The module only blurs; painting the page colour under the
                       mask is what makes the text dissolve instead of staying
                       legible-but-smudged. */}
                   <BlurMagic
-                    background="var(--color-background)"
+                    background="var(--docs-page-surface)"
                     blur="6px"
-                    className={`absolute! inset-x-0! -top-2! -z-10 w-auto! ${isBlocksIndex ? "h-20!" : "h-[178px]!"}`}
+                    className="reading-veil reading-veil-top"
                     side="top"
-                    stop="25%"
+                    stop="72%"
                     style={{
                       background:
-                        "linear-gradient(to bottom, var(--color-background), transparent)",
+                        "linear-gradient(to bottom, var(--docs-page-surface) 72%, transparent)",
                     }}
                   />
                   <DocsBreadcrumb
@@ -514,8 +511,14 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
                 screens — so the docs title block and the copy/open row would be
                 a second, weaker version of it. */}
             {!isTemplateDetail && heading}
-            {!isTemplateDetail && actionRow}
-            <DocsBody>
+            {!(isTemplateDetail || isGalleryIndex) && actionRow}
+            <DocsBody
+              className={
+                isGalleryIndex || isTemplateDetail
+                  ? undefined
+                  : "docs-editorial"
+              }
+            >
               {/* The landing's gutters: the surface tone plus its diagonal
                   lines behind everything, and a rule down each edge of the
                   column. Fixed rather than absolute so the stripes do not stop

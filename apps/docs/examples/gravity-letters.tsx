@@ -10,9 +10,6 @@ export default function GravityLettersDemo() {
         text="Gravity Letters"
         trigger="hover"
       />
-      <p className="text-muted-foreground text-sm">
-        Hover the headline above to watch it fall — move away to reform it.
-      </p>
     </div>
   );
 }

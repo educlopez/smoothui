@@ -42,6 +42,7 @@
     "nucleo-core-fill-24": "^1.1.3",
     "nucleo-social-media": "^1.0.2",
     "oxc-transform": "^0.126.0",
+    "pele": "1.13.0",
     "popmotion": "^11.0.3",
     "postcss-nested": "^7.0.2",
     "react": "^19.2.1",

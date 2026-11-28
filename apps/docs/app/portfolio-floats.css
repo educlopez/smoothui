@@ -1,0 +1,39 @@
+/* Docs floats mirror the portfolio without recolouring the menus and toasts
+   that also use overlay-surface. The safe-area offsets live on each dock. */
+.portfolio-float-surface {
+  --portfolio-float-padding: 4px;
+  --portfolio-float-control-height: 2rem;
+  --portfolio-float-selected: oklch(0.5 0 0);
+  --overlay: oklch(0.371 0 0);
+  --overlay-raised: oklch(0.42 0 0);
+  --overlay-fg: oklch(0.946 0 0);
+  --muted-foreground: oklch(0.845 0 0);
+  --accent-foreground: var(--overlay-fg);
+  --border: rgb(255 255 255 / 0.12);
+  box-shadow: none;
+}
+
+.dark .portfolio-float-surface {
+  --portfolio-float-selected: oklch(0.439 0 0);
+  --overlay: oklch(0.293 0 0);
+  --overlay-raised: oklch(0.341 0 0);
+}
+
+.portfolio-float-surface .float-trigger {
+  position: relative;
+  min-width: 2.5rem;
+  min-height: var(--portfolio-float-control-height);
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+}
+
+.portfolio-float-surface .float-trigger::after {
+  position: absolute;
+  inset: -4px 0;
+  content: "";
+}
+
+.portfolio-float-surface .float-trigger[aria-expanded="true"] {
+  color: var(--color-popover-foreground);
+  background-color: var(--portfolio-float-selected);
+}

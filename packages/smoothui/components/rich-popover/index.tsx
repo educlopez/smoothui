@@ -24,6 +24,8 @@ export interface RichTooltipProps {
   icon?: React.ReactNode;
   meta?: string;
   onActionClick?: () => void;
+  /** An optional screenshot or image, supplied by the caller. */
+  preview?: React.ReactNode;
   side?: "top" | "bottom" | "left" | "right";
   title: string;
   trigger: React.ReactNode;
@@ -59,6 +61,7 @@ export default function RichTooltip({
   actionLabel,
   actionHref,
   onActionClick,
+  preview,
   meta,
   className = "",
   side = "top",
@@ -67,7 +70,7 @@ export default function RichTooltip({
   const shouldReduceMotion = useReducedMotion();
   const Title = (
     <div className="flex items-center gap-2 font-medium text-sm">
-      {icon ?? <YouTubeIcon />}
+      {icon ?? (preview ? null : <YouTubeIcon />)}
       {href ? (
         <a
           className="inline-flex items-center gap-1 hover:underline"
@@ -163,6 +166,11 @@ export default function RichTooltip({
                   }
             }
           >
+            {preview ? (
+              <div className="mb-3 aspect-[8/5] w-[min(16rem,calc(100vw-4rem))] overflow-hidden rounded-lg bg-muted [&>*]:size-full [&>img]:object-cover [&>img]:object-top">
+                {preview}
+              </div>
+            ) : null}
             {Title}
             {description ? (
               <p className="mt-3 max-w-xs text-balance text-base text-white/90 leading-relaxed">

@@ -23,12 +23,12 @@ export const DocsBreadcrumb = ({ section, title }: DocsBreadcrumbProps) => {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="not-prose flex items-center gap-1.5 text-sm"
+      className="not-prose flex min-w-0 items-center gap-1.5 text-xs"
     >
       {/* Icon and section name are one control: the crumb *is* the handle, so
           there is nothing to aim at separately. */}
       <button
-        className="-ml-1.5 flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="focus-ring state-transition -ms-1.5 flex min-h-8 pointer-coarse:min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-1.5 text-muted-foreground outline-none hover:bg-muted hover:text-foreground"
         aria-expanded={!collapsed}
         onClick={() => setCollapsed(!collapsed)}
         type="button"
@@ -36,8 +36,16 @@ export const DocsBreadcrumb = ({ section, title }: DocsBreadcrumbProps) => {
         <PanelLeft aria-hidden="true" size={15} />
         {section}
       </button>
-      <span className="text-muted-foreground/50">/</span>
-      <span className="text-foreground">{title}</span>
+      <span aria-hidden="true" className="text-muted-foreground/60">
+        /
+      </span>
+      <span
+        aria-current="page"
+        className="truncate font-medium text-foreground"
+        title={title}
+      >
+        {title}
+      </span>
     </nav>
   );
 };

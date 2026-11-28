@@ -1,12 +1,21 @@
 "use client";
 
 import { AddToKitButton } from "@docs/components/add-to-kit-button";
+import { FloatCopyAction } from "@docs/components/float-copy-action";
+import {
+  PackageManagerIcon,
+  packageManagers,
+} from "@docs/components/package-manager-icons";
 import { useInstallCli } from "@docs/hooks/use-install-cli";
+import type { PackageManager } from "@docs/hooks/use-package-manager";
 import { usePackageManager } from "@docs/hooks/use-package-manager";
 import { prettify } from "@docs/lib/kit-context";
 import { cn } from "@repo/shadcn-ui/lib/utils";
-import ButtonCopy from "@repo/smoothui/components/button-copy";
+import { DURATION_INSTANT, SPRING_SNAPPY } from "@repo/smoothui/lib/animation";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
+import { ChevronDown } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { type ComponentPropsWithoutRef, useId } from "react";
 
 interface InstallerProps {
   /** Show the "Add to bundle" button (default true). */
@@ -16,6 +25,7 @@ interface InstallerProps {
 
 export const SmoothUIIcon = () => (
   <svg
+    aria-hidden="true"
     className="size-4"
     fill="currentColor"
     viewBox="0 0 512 512"
@@ -27,6 +37,7 @@ export const SmoothUIIcon = () => (
 
 export const ShadcnIcon = () => (
   <svg
+    aria-hidden="true"
     className="size-4"
     viewBox="0 0 256 256"
     xmlns="http://www.w3.org/2000/svg"
@@ -50,108 +61,43 @@ export const ShadcnIcon = () => (
   </svg>
 );
 
-const PnpmIcon = ({ colored }: { colored?: boolean }) => (
-  <svg
-    className="size-3.5"
-    viewBox="0 0 256 256"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path
-      d="M0 0v85h85V0H0Zm93.5 0v85h85V0h-85Zm93.5 0v85h85V0h-85ZM93.5 93.5v85h85v-85h-85Zm93.5 0v85h85v-85h-85ZM0 187v85h85v-85H0Zm93.5 0v85h85v-85h-85Zm93.5 0v85h85v-85h-85Z"
-      fill={colored ? "#f9ad00" : "currentColor"}
-    />
-  </svg>
-);
-
-const NpmIcon = ({ colored }: { colored?: boolean }) => (
-  <svg
-    className="size-3.5"
-    viewBox="0 0 256 256"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M0 0h256v256H0z" fill={colored ? "#c00" : "currentColor"} />
-    <path
-      className={colored ? "" : "hidden"}
-      d="M48 48h160v160h-32V80h-48v128H48z"
-      fill={colored ? "#fff" : "currentColor"}
-    />
-    <path
-      className={colored ? "hidden" : ""}
-      d="M48 48h160v160h-32V80h-48v128H48z"
-      fill="currentColor"
-    />
-  </svg>
-);
-
-const YarnIcon = ({ colored }: { colored?: boolean }) => (
-  <svg
-    className="size-3.5"
-    viewBox="0 0 256 256"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <circle
-      cx="128"
-      cy="128"
-      fill={colored ? "#2c8ebb" : "currentColor"}
-      r="128"
-    />
-    <path
-      className={colored ? "" : "invert"}
-      d="M203 160c-7.5.2-14.3 3.5-21.8 8.3-12.5 8-25 12.4-25 12.4s-1.4 2.1-5.4 3-33 3.1-35.4 3.2c-6.4 0-10.3-1.6-11.4-4.3-3.3-7.9 4.8-11.4 4.8-11.4s-1.8-1.1-2.8-2.1c-1-.9-2-2.8-2.3-2.1-1.2 3-1.9 10.4-5.2 13.7-4.6 4.6-13.2 3.1-18.3.4-5.6-3 .4-10 .4-10s-3 1.8-5.4-1.9c-2.2-3.4-4.2-9.1-3.7-16.2.6-8.1 9.6-15.9 9.6-15.9s-1.6-11.9 3.6-24.2c4.7-11.1 17.4-20.1 17.4-20.1s-10.7-11.8-6.7-22.4c2.6-6.9 3.6-6.9 4.5-7.2 3-1.1 5.8-2.4 8-4.7 10.6-11.5 24.2-9.3 24.2-9.3s6.4-19.6 12.4-15.8c1.8 1.2 8.4 15.9 8.4 15.9s7-4.1 7.8-2.6c4.3 8.3 4.8 24.1 2.9 33.7-3.2 15.9-11.1 24.4-14.3 29.7-.7 1.2 8.5 5.2 14.4 21.4 5.4 14.8.6 27.3 1.4 28.6.2.2.2.3.2.3s6.2.5 18.6-7.2c6.6-4.1 14.5-8.7 23.5-8.8 8.6-.2 9.1 10 2.6 11.6-7.9 1.9-12 3.6-21.8 10-11.2 7.5-22.5 10.7-28.5 12.5"
-      fill={colored ? "#fff" : "currentColor"}
-    />
-  </svg>
-);
-
-const BunIcon = ({ colored }: { colored?: boolean }) => (
-  <svg
-    className="size-3.5"
-    viewBox="0 0 80 70"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    {colored ? (
-      <>
-        <path
-          d="M73 35.7c0 15.21-15.67 27.54-35 27.54S3 50.91 3 35.7C3 26.27 9 17.94 18.22 13S33.18 3 38 3s8.94 4.13 19.78 10C67 17.94 73 26.27 73 35.7Z"
-          fill="#fbf0df"
-        />
-        <path
-          d="M73 35.7a21.67 21.67 0 0 0-.8-5.78c-2.73 33.3-43.35 34.9-59.32 24.94A40 40 0 0 0 38 63.24c19.3 0 35-12.35 35-27.54Z"
-          fill="#f6dece"
-        />
-        <ellipse cx="25.7" cy="33.29" rx="5.51" ry="5.51" />
-        <ellipse cx="50.47" cy="33.29" rx="5.51" ry="5.51" />
-        <circle cx="24" cy="31.57" fill="#fff" r="2.07" />
-        <circle cx="48.77" cy="31.57" fill="#fff" r="2.07" />
-        <ellipse cx="53.22" cy="40.18" fill="#febbd0" rx="5.85" ry="3.44" />
-        <ellipse cx="22.95" cy="40.18" fill="#febbd0" rx="5.85" ry="3.44" />
-        <path
-          d="M45.05 43a8.93 8.93 0 0 1-2.92 4.71 6.81 6.81 0 0 1-4 1.88 6.84 6.84 0 0 1-4.13-1.88A8.93 8.93 0 0 1 31.12 43a.72.72 0 0 1 .8-.81h12.34a.72.72 0 0 1 .79.81Z"
-          fill="#b71422"
-        />
-      </>
-    ) : (
-      <path
-        d="M38 65.75C17.32 65.75.5 52.27.5 35.7c0-10 6.18-19.33 16.53-24.92 3-1.6 5.57-3.21 7.86-4.62 1.26-.78 2.45-1.51 3.6-2.19C32 1.89 35 .5 38 .5s5.62 1.2 8.9 3.14c1 .57 2 1.19 3.07 1.87 2.49 1.54 5.3 3.28 9 5.27C69.32 16.37 75.5 25.69 75.5 35.7c0 16.57-16.82 30.05-37.5 30.05ZM38 3c-2.42 0-5 1.25-8.25 3.13-1.13.66-2.3 1.39-3.54 2.15-2.33 1.44-5 3.07-8 4.7C8.69 18.13 3 26.62 3 35.7c0 15.19 15.7 27.55 35 27.55S73 50.89 73 35.7c0-9.08-5.69-17.57-15.22-22.7-3.78-2-6.73-3.88-9.12-5.36-1.09-.67-2.09-1.29-3-1.84C42.63 4 40.42 3 38 3Z"
-        fill="currentColor"
-      />
-    )}
-  </svg>
-);
-
-const packageManagers = [
-  { icon: PnpmIcon, id: "pnpm" },
-  { icon: NpmIcon, id: "npm" },
-  { icon: YarnIcon, id: "yarn" },
-  { icon: BunIcon, id: "bun" },
+const CLI_TABS = [
+  { Icon: SmoothUIIcon, id: "smoothui", label: "SmoothUI CLI" },
+  { Icon: ShadcnIcon, id: "shadcn", label: "shadcn CLI" },
 ] as const;
-type PackageManager = (typeof packageManagers)[number]["id"];
+
+const CommandPre = ({
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"pre">) => (
+  <section
+    aria-label="Install command"
+    className="focus-ring min-w-0 flex-1 overflow-x-auto outline-none focus-visible:ring-inset"
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: make long commands horizontally scrollable by keyboard.
+    tabIndex={0}
+  >
+    <pre
+      {...props}
+      className={cn(
+        "m-0 py-1 font-mono text-foreground text-xs leading-5",
+        className
+      )}
+    />
+  </section>
+);
+
+const COMMAND_HIGHLIGHT_OPTIONS = {
+  components: { pre: CommandPre },
+  themes: { dark: "github-dark", light: "github-light" },
+};
 
 export const Installer = ({ packageName, addToKit = true }: InstallerProps) => {
   // Shared with each block's toolbar rather than local: both are answering
   // "how do I install this", and they should not disagree.
   const [activeTab, setActiveTab] = useInstallCli();
   const [activePm, setActivePm] = usePackageManager();
+  const reduceMotion = useReducedMotion();
+  const selectionId = useId();
 
   const smoothuiCommand = `npx smoothui-cli add ${packageName}`;
 
@@ -161,114 +107,91 @@ export const Installer = ({ packageName, addToKit = true }: InstallerProps) => {
     pnpm: `pnpm dlx shadcn add @smoothui/${packageName}`,
     yarn: `yarn dlx shadcn add @smoothui/${packageName}`,
   };
+  const command =
+    activeTab === "smoothui" ? smoothuiCommand : shadcnCommands[activePm];
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border">
-      {/* Main tabs header */}
-      <div className="flex flex-col gap-2 rounded-t-lg bg-muted/50 px-2 py-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
-        <div className="flex items-center gap-1">
-          <button
-            className={cn(
-              "state-transition flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 font-medium text-sm",
-              activeTab === "smoothui"
-                ? "border-border bg-background text-foreground shadow-sm"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            )}
-            onClick={() => setActiveTab("smoothui")}
-            type="button"
-          >
-            <SmoothUIIcon />
-            SmoothUI CLI
-          </button>
-          <button
-            className={cn(
-              "state-transition flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 font-medium text-sm",
-              activeTab === "shadcn"
-                ? "border-border bg-background text-foreground shadow-sm"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            )}
-            onClick={() => setActiveTab("shadcn")}
-            type="button"
-          >
-            <ShadcnIcon />
-            shadcn CLI
-          </button>
-        </div>
+    <div className="docs-panel not-prose w-full min-w-0">
+      <div className="docs-tab-rail flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-t-[inherit] bg-card">
+        <fieldset className="flex min-w-0 items-center gap-0.5">
+          <legend className="sr-only">Install CLI</legend>
+          {CLI_TABS.map(({ Icon, id, label }) => (
+            <button
+              aria-pressed={activeTab === id}
+              className="docs-inset-control install-tab install-cli-tab state-transition relative isolate text-muted-foreground hover:text-foreground aria-pressed:text-foreground"
+              key={id}
+              onClick={() => setActiveTab(id)}
+              type="button"
+            >
+              {activeTab === id ? (
+                <motion.span
+                  aria-hidden="true"
+                  className="docs-inset-control pointer-events-none absolute inset-0 -z-10 border border-border bg-card"
+                  data-install-selection=""
+                  layoutId={selectionId}
+                  transition={reduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
+                />
+              ) : null}
+              <Icon />
+              {label}
+            </button>
+          ))}
+        </fieldset>
 
-        <div className="flex items-center gap-2">
-          {/* Package manager tabs - always render but hide when not shadcn.
-              `inert` keeps the invisible (opacity-0) buttons out of the tab order. */}
-          <div
-            inert={activeTab !== "shadcn"}
-            className={cn(
-              "flex items-center gap-0.5 transition-opacity",
-              activeTab === "shadcn"
-                ? "opacity-100"
-                : "pointer-events-none hidden opacity-0 sm:flex"
-            )}
-          >
-            {packageManagers.map((pm) => {
-              const isActive = activePm === pm.id;
-              return (
-                <button
-                  className={cn(
-                    "state-transition flex cursor-pointer items-center gap-1 rounded border px-2 py-1 font-medium text-xs",
-                    isActive
-                      ? "border-border bg-background text-foreground shadow-sm"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
-                  )}
-                  key={pm.id}
-                  onClick={() => setActivePm(pm.id)}
-                  type="button"
-                >
-                  <pm.icon colored={isActive} />
-                  {pm.id}
-                </button>
-              );
-            })}
-          </div>
-          {addToKit ? (
-            <AddToKitButton
-              className="shrink-0"
-              size="xs"
-              slug={packageName}
-              title={prettify(packageName)}
+        {addToKit ? (
+          <AddToKitButton
+            className={activeTab === "smoothui" ? "ms-auto" : undefined}
+            size="xs"
+            slug={packageName}
+            title={prettify(packageName)}
+          />
+        ) : null}
+        {activeTab === "shadcn" ? (
+          <div className="relative ms-auto flex shrink-0 items-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute start-2 flex items-center"
+            >
+              <PackageManagerIcon id={activePm} />
+            </span>
+            <select
+              aria-label="Package manager"
+              className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 cursor-pointer appearance-none rounded-md border border-border bg-background ps-7 pe-6 text-foreground text-xs outline-none hover:bg-muted"
+              onChange={(event) => {
+                const id = packageManagers.find(
+                  (pm) => pm === event.target.value
+                );
+                if (id) {
+                  setActivePm(id);
+                }
+              }}
+              value={activePm}
+            >
+              {packageManagers.map((id) => (
+                <option key={id} value={id}>
+                  {id}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute end-1.5 size-3.5 text-muted-foreground"
             />
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
 
-      {/* Code block */}
-      <div className="[&_figure]:!my-0 [&_figure]:!rounded-none [&_pre]:!rounded-none relative border-border border-t bg-fd-card pr-14 [&_figure]:border-0">
-        <div
-          className="absolute top-2 right-2 z-10"
-          title="Copy install command"
-        >
-          <ButtonCopy
-            className="size-8! min-h-8! min-w-8! rounded-md! border-0! bg-transparent! p-0! text-muted-foreground shadow-none! ring-0! hover:bg-muted! hover:text-foreground"
-            key={
-              activeTab === "smoothui"
-                ? smoothuiCommand
-                : shadcnCommands[activePm]
-            }
-            loadingDuration={0}
-            onCopy={() =>
-              navigator.clipboard.writeText(
-                activeTab === "smoothui"
-                  ? smoothuiCommand
-                  : shadcnCommands[activePm]
-              )
-            }
-          />
-        </div>
+      <div className="flex min-w-0 items-center gap-1 rounded-b-[inherit] border-border border-t bg-muted/40 py-0.5 ps-2.5 pe-1">
         <DynamicCodeBlock
-          codeblock={{ allowCopy: false }}
-          code={
-            activeTab === "smoothui"
-              ? smoothuiCommand
-              : shadcnCommands[activePm]
-          }
+          code={command}
           lang="bash"
+          options={COMMAND_HIGHLIGHT_OPTIONS}
+        />
+        <FloatCopyAction
+          key={command}
+          label="Copy install command"
+          value={command}
+          variant="ghost-icon"
         />
       </div>
     </div>

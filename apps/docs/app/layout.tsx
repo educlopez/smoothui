@@ -6,6 +6,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
 import "./global.css";
+import "./docs-detail.css";
+import "./portfolio-floats.css";
 import { allo } from "./fonts";
 import { smoothUISchema } from "./utils/schema";
 

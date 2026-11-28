@@ -1,7 +1,10 @@
 "use client";
 
+import {
+  DemoOptionSelect,
+  DemoOptionsPanel,
+} from "@docs/examples/demo-options";
 import { cn } from "@repo/shadcn-ui/lib/utils";
-import Select from "@repo/smoothui/components/select";
 
 /**
  * Headings that drive the demo via scroll but should not become picker options.
@@ -30,8 +33,7 @@ export interface SceneTabsProps {
 }
 
 /**
- * Scene picker for the sticky preview. SmoothUI Select at the bottom-right —
- * clear of the float-nav; the library Select flips open above when needed.
+ * Keep scene selection in the same dock as other demo controls.
  */
 export const SceneTabs = ({
   scenes,
@@ -45,23 +47,27 @@ export const SceneTabs = ({
   }
 
   const active = activeScene && chips.includes(activeScene) ? activeScene : "";
+  const hasDefault = scenes.includes("default");
+  const options = chips.map((scene) => ({ label: scene, value: scene }));
+  if (hasDefault) {
+    options.unshift({ label: "Default", value: "default" });
+  }
 
   return (
     <div
       className={cn(
-        "absolute right-3 bottom-16 z-20 w-36 lg:bottom-3",
+        "absolute right-4 bottom-16 z-20 max-w-[calc(100%-2rem)] lg:bottom-6",
         className
       )}
     >
-      <Select
-        aria-label="Examples"
-        className="w-full border-border/60 bg-background/85 shadow-black/5 shadow-sm backdrop-blur-md"
-        onValueChange={onSelect}
-        options={chips.map((scene) => ({ label: scene, value: scene }))}
-        placeholder="Example"
-        size="sm"
-        value={active}
-      />
+      <DemoOptionsPanel includeChildFrames label="Examples">
+        <DemoOptionSelect
+          label="Scene"
+          onChange={(event) => onSelect(event.currentTarget.value)}
+          options={options}
+          value={active || (hasDefault ? "default" : (chips[0] ?? ""))}
+        />
+      </DemoOptionsPanel>
     </div>
   );
 };

@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@repo/shadcn-ui/components/ui/popover";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { useTheme } from "next-themes";
 import {
@@ -7,7 +12,32 @@ import {
   IconMoonFill24,
   IconSunFill24,
 } from "nucleo-core-fill-24";
-import { ColorPickerFloatNav } from "./color-picker-float-nav";
+import { useId, useState } from "react";
+import { useColorPickerFloatNav } from "./color-picker-float-nav";
+
+function BlogThemeSettings() {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const theme = useColorPickerFloatNav({
+    onToggle: () => undefined,
+    open,
+    panelId,
+  });
+  return (
+    <Popover onOpenChange={setOpen} open={open}>
+      <PopoverTrigger asChild>{theme.trigger}</PopoverTrigger>
+      <PopoverContent
+        aria-label="Theme settings"
+        className="overlay-surface w-auto rounded-xl p-0"
+        id={panelId}
+        side="top"
+        sideOffset={12}
+      >
+        {theme.content}
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 function ThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -55,7 +85,7 @@ export function BlogFloatNav() {
       <div className="flex items-center gap-0.5">
         <SearchButton />
         <ThemeSwitch />
-        <ColorPickerFloatNav />
+        <BlogThemeSettings />
       </div>
     </nav>
   );

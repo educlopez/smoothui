@@ -1,13 +1,15 @@
 "use client";
 
+import { ChangelogPopover } from "@docs/components/changelog-popover";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import { usePathname } from "fumadocs-core/framework";
 import Link from "fumadocs-core/link";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
+import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { useNotebookLayout } from "fumadocs-ui/layouts/notebook";
 import { isLayoutTabActive, type LayoutTab } from "fumadocs-ui/layouts/shared";
-import { Languages, Sidebar } from "lucide-react";
-import { type ComponentProps, useMemo } from "react";
+import { Languages, Search, Sidebar } from "lucide-react";
+import { type ComponentProps, useEffect, useMemo, useRef } from "react";
 
 /**
  * Single-row docs header: logo + section tabs + right actions (search, then
@@ -79,9 +81,8 @@ export function DocsHeader(props: ComponentProps<"header">) {
 
         <div className="relative z-10 ms-auto flex shrink-0 items-center justify-end md:gap-2">
           <div className="flex items-center md:hidden">
-            {slots.searchTrigger ? (
-              <slots.searchTrigger.sm className="p-2" hideIfDisabled />
-            ) : null}
+            <DocsSearchTrigger compact />
+            <ChangelogPopover />
             {slots.sidebar ? (
               <slots.sidebar.trigger
                 className={cn(
@@ -102,12 +103,7 @@ export function DocsHeader(props: ComponentProps<"header">) {
                 <Languages className="size-4.5 text-fd-muted-foreground" />
               </slots.languageSelect.root>
             ) : null}
-            {slots.searchTrigger ? (
-              <slots.searchTrigger.full
-                className="my-auto w-48 max-w-[12rem]"
-                hideIfDisabled
-              />
-            ) : null}
+            <DocsSearchTrigger />
             {slots.themeSwitch ? <slots.themeSwitch /> : null}
             {sidebarCollapsible && slots.sidebar && navMode === "top" ? (
               <slots.sidebar.collapseTrigger
@@ -125,6 +121,67 @@ export function DocsHeader(props: ComponentProps<"header">) {
     </header>
   );
 }
+
+const DocsSearchTrigger = ({ compact = false }: { compact?: boolean }) => {
+  const { enabled, hotKey, open, setOpenSearch } = useSearchContext();
+  const button = useRef<HTMLButtonElement>(null);
+  const openedHere = useRef(false);
+
+  useEffect(() => {
+    if (open || !openedHere.current) {
+      return;
+    }
+
+    openedHere.current = false;
+    const frame = requestAnimationFrame(() =>
+      button.current?.focus({ preventScroll: true })
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
+  if (!enabled) {
+    return null;
+  }
+
+  return (
+    <button
+      aria-expanded={open}
+      aria-haspopup="dialog"
+      aria-label="Open Search"
+      className={cn(
+        "focus-ring state-transition flex cursor-pointer items-center gap-2 rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground",
+        compact
+          ? "size-10 justify-center"
+          : "docs-layout-search docs-panel min-h-8 w-44 px-2 text-xs"
+      )}
+      data-search={compact ? "" : undefined}
+      data-search-full={compact ? undefined : ""}
+      onClick={() => {
+        openedHere.current = true;
+        setOpenSearch(true);
+      }}
+      ref={button}
+      type="button"
+    >
+      <Search aria-hidden="true" className="size-4" />
+      {compact ? null : (
+        <>
+          <span aria-hidden="true">Search</span>
+          <span aria-hidden="true" className="ms-auto inline-flex gap-0.5">
+            {hotKey.map(({ display, key }) => (
+              <kbd
+                className="rounded-sm bg-muted px-1 font-sans text-xs"
+                key={typeof key === "string" ? key : "modifier"}
+              >
+                {display}
+              </kbd>
+            ))}
+          </span>
+        </>
+      )}
+    </button>
+  );
+};
 
 const DocsHeaderTabs = ({
   tabs,
@@ -146,7 +203,7 @@ const DocsHeaderTabs = ({
 
   return (
     <div
-      className={cn("flex flex-row items-center gap-6", className)}
+      className={cn("flex flex-row items-center gap-1.5", className)}
       data-header-tabs=""
       {...props}
     >
@@ -160,14 +217,15 @@ const DocsHeaderTabs = ({
         const isSelected = selectedIdx === i;
         return (
           <Link
+            aria-current={isSelected ? "page" : undefined}
             className={cn(
-              "pointer-events-auto inline-flex items-center text-nowrap font-medium text-fd-muted-foreground text-sm transition-colors hover:text-fd-accent-foreground",
+              "docs-global-section focus-ring state-transition pointer-events-auto inline-flex min-h-8 items-center text-nowrap rounded-md px-2.5 font-medium text-fd-muted-foreground text-sm outline-none hover:text-fd-accent-foreground",
               unlisted && !isSelected && "hidden",
               isSelected && "text-fd-primary",
               tabClassName
             )}
             href={url}
-            key={i}
+            key={url}
             {...rest}
           >
             {title}
