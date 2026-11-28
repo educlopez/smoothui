@@ -1,0 +1,31 @@
+---
+title: Breakable Vinyl
+description: Pull a record out of its sleeve, throw it, and break it into separate draggable pieces.
+icon: Disc3
+dependencies:
+  - motion.dev
+installer: breakable-vinyl
+---
+
+Pull along the open edge of the sleeve, then flick the disc to break it.
+
+<Diagram
+  label="Vinyl interaction: pull the record free, then release it gently to land intact or flick it to break into pieces"
+  chart={`flowchart TD
+    S(In the sleeve) --> P(Pull along the opening)
+    P --> F(Free disc)
+    F -->|Gentle release| I(Lands intact)
+    F -->|Fast flick| B(Breaks into draggable pieces)`}
+  caption="Release speed only determines the outcome once the disc is free of the sleeve."
+/>
+
+## Accessibility
+
+Keyboard users can pull out and break the disc with its focusable action. Under reduced motion, drag stays direct without inertial flight. Sound is off by default.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/breakable-vinyl/index.tsx"
+  name="BreakableVinylProps"
+/>

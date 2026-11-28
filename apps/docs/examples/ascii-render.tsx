@@ -35,9 +35,6 @@ const AsciiRenderDemo = () => {
             fontSize={9}
             source={PORTRAIT}
           />
-          <figcaption className="text-muted-foreground text-xs">
-            Mono · 72 columns · default ramp
-          </figcaption>
         </figure>
 
         <figure className="flex flex-col gap-2">
@@ -49,9 +46,6 @@ const AsciiRenderDemo = () => {
             fontSize={8}
             source={LANDSCAPE}
           />
-          <figcaption className="text-muted-foreground text-xs">
-            Source colour · 96 columns
-          </figcaption>
         </figure>
 
         <figure className="flex flex-col gap-2">
@@ -64,9 +58,6 @@ const AsciiRenderDemo = () => {
             fontSize={10}
             source={PORTRAIT}
           />
-          <figcaption className="text-muted-foreground text-xs">
-            Block ramp · inverted off
-          </figcaption>
         </figure>
 
         <figure className="flex flex-col gap-2">

@@ -23,6 +23,17 @@ and quietly suggests the choice can be taken back.
 
 ## Usage
 
+<Diagram
+  label="An approval can start with options or a saved decision. A new decision calls onDecide; a saved decision renders directly."
+  chart={`flowchart TD
+    A(Approval card) -->|No saved decision| B(Show options)
+    B --> C(User chooses once)
+    C --> D(Call onDecide)
+    C --> E(Show chosen option)
+    A -->|resolvedId provided| E`}
+  caption="Use resolvedId to replay the outcome in a transcript without asking the user to decide again."
+/>
+
 ```tsx
 <AIApproval
   onDecide={(option) => resumeAgent(option.id)}

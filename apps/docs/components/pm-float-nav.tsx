@@ -1,105 +1,65 @@
 "use client";
 
-import { packageManagers } from "@docs/components/package-manager-tabs";
+import {
+  PackageManagerIcon,
+  packageManagers,
+} from "@docs/components/package-manager-icons";
 import { usePackageManager } from "@docs/hooks/use-package-manager";
 import { cn } from "@repo/shadcn-ui/lib/utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
+import type { FloatPanelTrigger } from "./float-nav";
 
-export function PmFloatNav() {
+export function usePmFloatNav({
+  open,
+  panelId,
+  onToggle,
+  onSelect,
+}: FloatPanelTrigger & { onSelect: () => void }) {
   const [activePm, setActivePm] = usePackageManager();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
 
-  const current = packageManagers.find((pm) => pm.id === activePm);
-  const CurrentIcon = current?.icon;
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const onClickOutside = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClickOutside);
-    document.addEventListener("keydown", onEscape);
-    return () => {
-      document.removeEventListener("mousedown", onClickOutside);
-      document.removeEventListener("keydown", onEscape);
-    };
-  }, [open]);
-
-  return (
-    <div className="relative" ref={ref}>
+  return {
+    content: (
+      <fieldset className="grid grid-cols-2 gap-1 p-0.5">
+        <legend className="sr-only">Choose a package manager</legend>
+        {packageManagers.map((id) => (
+          <button
+            aria-pressed={id === activePm}
+            className="focus-ring state-transition flex min-h-10 min-w-[5.5rem] cursor-pointer items-center gap-1.5 rounded-md px-2 text-sm outline-none hover:bg-accent aria-pressed:bg-accent"
+            key={id}
+            onClick={() => {
+              setActivePm(id);
+              onSelect();
+            }}
+            type="button"
+          >
+            <PackageManagerIcon id={id} />
+            {id}
+            <Check
+              aria-hidden="true"
+              className={cn(
+                "ml-auto size-3 shrink-0",
+                id !== activePm && "invisible"
+              )}
+            />
+          </button>
+        ))}
+      </fieldset>
+    ),
+    trigger: (
       <button
+        aria-controls={open ? panelId : undefined}
+        aria-expanded={open}
         aria-label={`Package manager: ${activePm}`}
-        className="float-trigger grid size-9! cursor-pointer place-items-center p-0!"
-        onClick={() => setOpen((v) => !v)}
+        className="float-trigger"
+        onClick={onToggle}
         type="button"
       >
-        {CurrentIcon ? <CurrentIcon colored /> : null}
+        <PackageManagerIcon id={activePm} />
+        <span aria-hidden="true" className="hidden sm:inline">
+          {activePm}
+        </span>
+        <ChevronDown aria-hidden="true" className="hidden size-3 sm:block" />
       </button>
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            animate={
-              shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: 1, scale: 1, y: 0 }
-            }
-            className="absolute bottom-10 left-1/2 z-50 flex min-w-[140px] -translate-x-1/2 flex-col gap-0.5 rounded-xl border bg-background p-1 shadow-lg"
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0, transition: { duration: 0 } }
-                : { opacity: 0, scale: 0.95, y: 12 }
-            }
-            initial={
-              shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, scale: 0.95, y: 12 }
-            }
-            role="menu"
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { damping: 30, stiffness: 300, type: "spring" }
-            }
-          >
-            {packageManagers.map((pm) => {
-              const Icon = pm.icon;
-              const active = pm.id === activePm;
-              return (
-                <button
-                  className={cn(
-                    "flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left font-medium text-sm transition-colors",
-                    active
-                      ? "bg-muted text-foreground"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  )}
-                  key={pm.id}
-                  onClick={() => {
-                    setActivePm(pm.id);
-                    setOpen(false);
-                  }}
-                  role="menuitem"
-                  type="button"
-                >
-                  <Icon colored={active} />
-                  {pm.id}
-                </button>
-              );
-            })}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </div>
-  );
+    ),
+  };
 }

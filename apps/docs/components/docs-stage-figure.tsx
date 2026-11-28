@@ -62,13 +62,8 @@ export function DocsStageFigure({
   const Drawing = ILLUSTRATIONS[illustration];
 
   return (
-    <div
-      className={cn(
-        "not-prose my-8 overflow-hidden rounded-2xl border bg-card shadow-sm",
-        className
-      )}
-    >
-      <div className="relative flex min-h-56 items-center justify-center overflow-hidden sm:min-h-64">
+    <div className={cn("docs-panel not-prose my-6 overflow-hidden", className)}>
+      <div className="docs-media-inset relative flex min-h-48 items-center justify-center overflow-hidden rounded-t-[inherit] sm:min-h-56">
         <Image
           alt=""
           aria-hidden
@@ -84,7 +79,7 @@ export function DocsStageFigure({
           <Drawing active />
         </div>
       </div>
-      <div className="border-t bg-background p-5 sm:p-6">
+      <div className="bg-background p-4">
         <p className="m-0 font-semibold text-foreground text-sm tracking-tight">
           {title}
         </p>

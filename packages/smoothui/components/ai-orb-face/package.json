@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "lucide-react": "^0.545.0",
     "@repo/ai-core": "workspace:*",
     "motion": "^12.23.25",
     "react": "^19.2.0",

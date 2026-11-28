@@ -5,8 +5,6 @@ import ScrambleHover from "@repo/smoothui/components/scramble-hover";
 const Example = () => (
   <div className="flex min-h-[300px] flex-col items-center justify-center space-y-8">
     <div className="space-y-6 text-center">
-      <h2 className="mb-4 font-bold text-2xl">Scramble Hover Examples</h2>
-
       <div className="space-y-4">
         <div className="font-bold text-3xl">
           <ScrambleHover duration={800} speed={50}>

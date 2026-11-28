@@ -42,8 +42,8 @@ export default async function ExamplePreviewPage({
   const isEmbedded = embed === "1";
 
   try {
-    const Example = await import(`@docs/examples/${exampleId}.tsx`).then(
-      (mod) => mod.default
+    const { default: Example, fullCanvas } = await import(
+      `@docs/examples/${exampleId}.tsx`
     );
 
     // Shared helpers live in `examples/` too and export nothing by default;
@@ -54,9 +54,10 @@ export default async function ExamplePreviewPage({
 
     return (
       <div
-        className={`flex min-h-dvh w-full items-center justify-center p-4 text-foreground ${
+        className={`flex min-h-dvh w-full items-center justify-center text-foreground ${fullCanvas ? "" : "p-4"} ${
           isEmbedded ? "bg-transparent" : "bg-background"
         }`}
+        data-live-demo-preview=""
       >
         {isEmbedded && (
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a static, local stylesheet with no interpolation

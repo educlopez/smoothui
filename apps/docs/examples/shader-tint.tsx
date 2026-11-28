@@ -1,0 +1,55 @@
+"use client";
+
+import ShaderTint, {
+  type ShaderTintItem,
+} from "@repo/smoothui/components/shader-tint";
+import { useTheme } from "next-themes";
+
+const ITEMS: ShaderTintItem[] = (
+  [
+    {
+      id: "smoothui",
+      label: "SmoothUI",
+      palette: ["#ff7a59", "#ff4fa3", "#8b5cf6"],
+    },
+    {
+      id: "sparkbites",
+      label: "Sparkbites",
+      palette: ["#ffb020", "#ff5a36", "#e0368a"],
+    },
+    {
+      id: "wingtics",
+      label: "Wingtics",
+      palette: ["#335cff", "#3fb6ff", "#7c5cff"],
+    },
+    {
+      id: "diorama",
+      label: "Diorama",
+      palette: ["#2fd5a0", "#9be15d", "#3aa0ff"],
+    },
+  ] as const
+).map(({ id, label, palette }) => ({
+  id,
+  label,
+  mark: (
+    // biome-ignore lint/performance/noImgElement: Unoptimized local SVG marks.
+    <img
+      alt=""
+      className="size-full dark:invert"
+      draggable={false}
+      height={32}
+      src={`/shader-tint/${id}.svg`}
+      width={32}
+    />
+  ),
+  palette,
+}));
+
+export default function ShaderTintDemo() {
+  const { resolvedTheme } = useTheme();
+  return (
+    <div className="grid min-h-64 place-items-center px-4">
+      <ShaderTint dark={resolvedTheme === "dark"} items={ITEMS} />
+    </div>
+  );
+}

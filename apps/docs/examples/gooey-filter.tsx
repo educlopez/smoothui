@@ -57,40 +57,31 @@ const anchorStyle = (size: number, top: string) => ({
 
 const Panel = ({
   children,
-  description,
   enabled,
   onToggle,
   title,
 }: {
   children: ReactNode;
-  description: string;
   enabled: boolean;
   onToggle: () => void;
   title: string;
 }) => (
   <section className="flex h-full min-h-[280px] flex-col gap-3 rounded-xl border border-foreground/10 bg-background p-4">
-    <header className="flex flex-col gap-1.5">
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="font-medium text-[14px] text-foreground tracking-tight">
-          {title}
-        </h3>
-        <SmoothButton
-          aria-pressed={enabled}
-          color="accent"
-          onClick={onToggle}
-          shape="pill"
-          size="xs"
-          variant={enabled ? "solid" : "outline"}
-        >
-          {enabled ? "Goo on" : "Goo off"}
-        </SmoothButton>
-      </div>
-      <p className="text-[12px] text-muted-foreground leading-snug">
-        {description}
-      </p>
-    </header>
     <div className="relative min-h-0 flex-1 overflow-hidden rounded-lg bg-foreground/[0.03]">
       {children}
+    </div>
+    <div className="flex justify-center">
+      <SmoothButton
+        aria-label={`Goo effect: ${title}`}
+        aria-pressed={enabled}
+        color="accent"
+        onClick={onToggle}
+        shape="pill"
+        size="sm"
+        variant={enabled ? "solid" : "outline"}
+      >
+        {title}
+      </SmoothButton>
     </div>
   </section>
 );
@@ -112,7 +103,6 @@ export default function GooeyFilterDemo() {
   return (
     <div className="grid h-full w-full grid-cols-1 gap-4 overflow-y-auto md:grid-cols-3">
       <Panel
-        description="Child actions pull out of the trigger and visibly un-merge as they travel."
         enabled={fabGoo}
         onToggle={() => setFabGoo((value) => !value)}
         title="Fluid action button"
@@ -195,7 +185,6 @@ export default function GooeyFilterDemo() {
       </Panel>
 
       <Panel
-        description="Dots crossing the same point fuse into one blob and split again."
         enabled={loaderGoo}
         onToggle={() => setLoaderGoo((value) => !value)}
         title="Merging loader"
@@ -243,7 +232,6 @@ export default function GooeyFilterDemo() {
       </Panel>
 
       <Panel
-        description="Drag the badge off its host: the goo holds a bridge until it snaps."
         enabled={badgeGoo}
         onToggle={() => setBadgeGoo((value) => !value)}
         title="Elastic badge"
@@ -308,7 +296,7 @@ export default function GooeyFilterDemo() {
           </motion.span>
         </div>
         <p className="absolute inset-x-0 bottom-4 text-center text-[11px] text-muted-foreground">
-          3 unread — drag the badge with a pointer
+          3 unread
         </p>
       </Panel>
     </div>

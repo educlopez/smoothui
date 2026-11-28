@@ -38,6 +38,7 @@ const isActivePath = (href: string, pathname: string): boolean =>
 export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
   const pathname = usePathname();
   const depth = useFolderDepth();
+  const active = isActivePath(item.url, pathname);
   const style = { paddingInlineStart: getItemOffset(depth) };
   // Matches separator `[&_svg]:size-4` + `gap-2` so text lines up under
   // section labels that carry a real icon.
@@ -61,7 +62,8 @@ export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
 
   return (
     <SidebarItem
-      active={isActivePath(item.url, pathname)}
+      active={active}
+      aria-current={active ? "page" : undefined}
       className={itemClassName}
       external={item.external}
       href={item.url}

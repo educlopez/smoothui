@@ -8,8 +8,6 @@ import { isDemoHeading, useDemoSync } from "./demo-sync";
 /** How far down the column the reading line sits. */
 const BAND = 0.32;
 
-/** What the sections that are not being read fade back to. */
-
 /** How much of the top of the window the navbar covers. */
 const BAR = 96;
 
@@ -77,21 +75,11 @@ export interface ReadingMarkerProps {
 }
 
 /**
- * Marks which section of a long column is being read, and stands the rest of
- * it down.
- *
- * Sections are delimited by the `h2`s and `h3`s the column already has, so
- * nothing in the content needs marking up. A column with no headings gets
- * neither the rule nor the dimming.
- *
- * Nothing here is React state. A scroll handler that sets state renders the
- * whole column on every frame of a scroll, and each render re-applies the
- * same transform mid-transition — the rule restarts its travel forever and
- * never arrives.
+ * Syncs the demo with the heading at the reading position without changing
+ * the appearance of the article.
  */
 export const ReadingMarker = ({ children, className }: ReadingMarkerProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const ruleRef = useRef<HTMLSpanElement>(null);
 
   const { showSection } = useDemoSync();
   const showSectionRef = useRef(showSection);
@@ -103,13 +91,11 @@ export const ReadingMarker = ({ children, className }: ReadingMarkerProps) => {
       return;
     }
 
-    const column = root;
     const scroller = scrollerOf(root);
     const source: HTMLElement | Window = scroller ?? window;
 
     const own = Array.from(root.children).filter(
-      (el): el is HTMLElement =>
-        el instanceof HTMLElement && el !== ruleRef.current
+      (el): el is HTMLElement => el instanceof HTMLElement
     );
     const host = own.length === 1 && own[0] ? own[0] : root;
 
@@ -128,33 +114,17 @@ export const ReadingMarker = ({ children, className }: ReadingMarkerProps) => {
       groups.at(-1)?.push(block);
     }
 
-    const rule = ruleRef.current;
     if (groups.length < 2) {
-      if (rule) {
-        rule.style.opacity = "0";
-      }
       return;
-    }
-
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const ease = "cubic-bezier(0.32, 0.72, 0, 1)";
-
-    if (rule) {
-      rule.style.transition = motion.matches
-        ? "opacity 200ms linear"
-        : `transform 420ms ${ease}, height 420ms ${ease}, opacity 200ms linear`;
     }
 
     let current = -1;
 
-    const paint = (index: number) => {
+    const activate = (index: number) => {
       if (index === current) {
         return;
       }
       current = index;
-
-      // The rule alone marks the reading position. Dimming the other blocks
-      // pushed visible text below 4.5:1 (axe: 337 contrast failures).
 
       // Prefer the deepest heading in the group (h3 over h2) so a Variants
       // section that already named a leaf like "Orb" drives that leaf, not the
@@ -176,31 +146,16 @@ export const ReadingMarker = ({ children, className }: ReadingMarkerProps) => {
       if (label && isDemoHeading(label)) {
         showSectionRef.current(label);
       }
-
-      const group = groups[index];
-      const first = group?.[0];
-      const last = group?.at(-1);
-      if (!(rule && first && last)) {
-        return;
-      }
-
-      const origin = column.getBoundingClientRect().top;
-      const top = first.getBoundingClientRect().top - origin;
-      const height = last.getBoundingClientRect().bottom - origin - top;
-
-      rule.style.transform = `translateY(${top}px)`;
-      rule.style.height = `${height}px`;
-      rule.style.opacity = "1";
     };
 
     const measure = () => {
       const { atStart, atEnd } = endsOf(scroller);
       if (atStart) {
-        paint(0);
+        activate(0);
         return;
       }
       if (atEnd) {
-        paint(groups.length - 1);
+        activate(groups.length - 1);
         return;
       }
 
@@ -220,19 +175,13 @@ export const ReadingMarker = ({ children, className }: ReadingMarkerProps) => {
         index = i;
       }
 
-      paint(index);
-    };
-
-    const remeasure = () => {
-      const index = current;
-      current = -1;
-      paint(index === -1 ? 0 : index);
+      activate(index);
     };
 
     measure();
     source.addEventListener("scroll", measure, { passive: true });
 
-    const observer = new ResizeObserver(remeasure);
+    const observer = new ResizeObserver(measure);
     observer.observe(host);
     if (scroller) {
       observer.observe(scroller);
@@ -246,11 +195,6 @@ export const ReadingMarker = ({ children, className }: ReadingMarkerProps) => {
 
   return (
     <div className={cn("relative", className)} ref={ref}>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 -left-4 w-0.5 rounded-full bg-foreground opacity-0"
-        ref={ruleRef}
-      />
       {children}
     </div>
   );

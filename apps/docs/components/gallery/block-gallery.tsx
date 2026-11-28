@@ -1,9 +1,7 @@
 "use client";
 
 import type { BlockCategoryMeta } from "@docs/lib/blocks-gallery";
-import { motion, useReducedMotion } from "motion/react";
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
 
 import ctaCover from "./covers/cta.webp";
 import faqsCover from "./covers/faqs.webp";
@@ -15,6 +13,7 @@ import pricingCover from "./covers/pricing.webp";
 import statsCover from "./covers/stats.webp";
 import teamCover from "./covers/team-sections.webp";
 import testimonialCover from "./covers/testimonial.webp";
+import { DocsCatalogueTile } from "./docs-catalogue-tile";
 import { MasonryGrid } from "./masonry-grid";
 
 export interface BlockGalleryProps {
@@ -43,35 +42,20 @@ const COVERS: Record<string, StaticImageData> = {
   testimonial: testimonialCover,
 };
 
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-const MAX_STAGGER = 0.24;
-const STAGGER_STEP = 0.03;
-
 /**
  * The blocks index: one card per category, led by a real block from it.
  */
 export const BlockGallery = ({ categories }: BlockGalleryProps) => {
-  const shouldReduceMotion = useReducedMotion();
-
-  const tiles = categories.map((category, index) => {
+  const tiles = categories.map((category) => {
     const cover = COVERS[category.slug];
 
     return {
       key: category.slug,
       node: (
-        <motion.article
-          animate={{ opacity: 1, y: 0 }}
-          className="relative flex h-full flex-col overflow-hidden rounded-xl bg-muted"
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : {
-                  delay: Math.min(index * STAGGER_STEP, MAX_STAGGER),
-                  duration: 0.25,
-                  ease: EASE_OUT,
-                }
-          }
+        <DocsCatalogueTile
+          href={category.href}
+          label={`${category.title}, ${category.count} blocks`}
+          title={category.title}
         >
           {cover ? (
             <Image
@@ -82,15 +66,7 @@ export const BlockGallery = ({ categories }: BlockGalleryProps) => {
               src={cover}
             />
           ) : null}
-          <p className="mt-auto flex h-11 items-center px-4 font-medium text-foreground text-sm">
-            <span className="truncate">{category.title}</span>
-          </p>
-          <Link
-            aria-label={`${category.title}, ${category.count} blocks`}
-            className="absolute inset-0 z-10 rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/80 focus-visible:ring-inset"
-            href={category.href}
-          />
-        </motion.article>
+        </DocsCatalogueTile>
       ),
     };
   });

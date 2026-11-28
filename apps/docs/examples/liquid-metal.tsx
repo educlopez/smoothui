@@ -45,14 +45,7 @@ export default function LiquidMetalDemo() {
         speed={0.9}
         variant={variant}
       >
-        <div className="flex min-h-[280px] flex-col justify-end gap-2 p-8">
-          <h2 className="font-semibold text-2xl text-white drop-shadow-lg">
-            Poured, not printed
-          </h2>
-          <p className="max-w-sm text-sm text-white/80 drop-shadow">
-            A domain-warped WebGL2 surface that reacts to your pointer.
-          </p>
-        </div>
+        <div className="flex min-h-[280px] flex-col justify-end gap-2 p-8" />
       </LiquidMetal>
 
       <div className="rounded-2xl border border-foreground/20 bg-background p-8 text-center">
@@ -63,10 +56,6 @@ export default function LiquidMetalDemo() {
         >
           Liquid Metal
         </LiquidMetal>
-        <p className="mt-3 text-muted-foreground text-sm">
-          The same palette clipped to the text with{" "}
-          <code className="text-foreground">maskText</code>.
-        </p>
       </div>
     </div>
   );

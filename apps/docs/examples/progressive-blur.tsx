@@ -75,12 +75,6 @@ export default function ProgressiveBlurDemo() {
         </div>
         <ProgressiveBlur blur={20} direction={direction} layers={layers} />
       </div>
-
-      <p className="text-muted-foreground text-xs">
-        The overlay is <code className="text-foreground">aria-hidden</code> and{" "}
-        <code className="text-foreground">pointer-events: none</code>, so the
-        list underneath stays scrollable and readable by screen readers.
-      </p>
     </div>
   );
 }

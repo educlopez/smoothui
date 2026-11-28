@@ -53,11 +53,6 @@ export default function InlineTestimonialsDemo() {
           testimonials={TESTIMONIALS}
           text={STORY}
         />
-
-        <p className="text-muted-foreground text-xs">
-          Hover a name, or tab to it — the quote card opens from the name it
-          belongs to.
-        </p>
       </div>
     </div>
   );

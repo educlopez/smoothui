@@ -54,14 +54,7 @@ export default function ParallaxLayersDemo() {
     },
     {
       content: (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2">
-          <h2 className="font-semibold text-4xl text-white tracking-tight">
-            Depth on scroll
-          </h2>
-          <p className="font-medium text-sm text-white/85">
-            Three layers, three speeds
-          </p>
-        </div>
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2" />
       ),
       depth: 1,
       id: "title",
@@ -81,16 +74,7 @@ export default function ParallaxLayersDemo() {
         {/* Lead-in tall enough that the scene starts at zero separation with
             the panel at rest, so the whole ["start 0.95", "end 0.6"] sweep is
             something you scroll through rather than land in the middle of. */}
-        <div className="flex h-[400px] items-end justify-center px-6 pb-6">
-          <p className="max-w-sm text-center text-muted-foreground text-sm leading-relaxed">
-            Scroll the panel and the three layers travel at speeds set by their
-            <code className="mx-1 rounded bg-foreground/8 px-1 py-0.5 font-mono text-xs">
-              depth
-            </code>
-            . With a mouse, hovering the scene adds a second, pointer-driven
-            layer of parallax.
-          </p>
-        </div>
+        <div className="flex h-[400px] items-end justify-center px-6 pb-6" />
 
         <div className="px-6">
           <ParallaxLayers
@@ -102,12 +86,7 @@ export default function ParallaxLayersDemo() {
           />
         </div>
 
-        <div className="flex h-[320px] items-start justify-center px-6 pt-8">
-          <p className="max-w-sm text-center text-muted-foreground/70 text-sm leading-relaxed">
-            The background barely shifts, the color field follows, the title
-            leads — which is what reads as distance.
-          </p>
-        </div>
+        <div className="flex h-[320px] items-start justify-center px-6 pt-8" />
       </div>
 
       <div

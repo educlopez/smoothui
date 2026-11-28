@@ -1,7 +1,7 @@
 "use client";
 
 import type { GalleryComponentMeta } from "@docs/lib/gallery";
-import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
@@ -47,25 +47,14 @@ export const ComponentCard = ({
   priority = false,
   shot,
 }: ComponentCardProps) => {
-  const shouldReduceMotion = useReducedMotion();
   const isPlanned = component.status === "planned";
 
   return (
-    <motion.div
-      animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      className={
-        isPlanned
-          ? "group relative flex h-full flex-col overflow-hidden rounded-xl bg-muted opacity-55"
-          : "group relative flex h-full flex-col overflow-hidden rounded-xl bg-muted"
-      }
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-      transition={
-        shouldReduceMotion
-          ? { duration: 0 }
-          : { bounce: 0.1, duration: 0.25, type: "spring" }
-      }
+    <div
+      className="docs-panel docs-catalogue-card group relative flex h-full flex-col overflow-hidden data-[planned]:opacity-55"
+      data-planned={isPlanned ? "" : undefined}
     >
-      <div className="flex flex-1 items-center justify-center p-6">
+      <div className="docs-media-inset flex flex-1 items-center justify-center rounded-t-[inherit] bg-muted p-6">
         {shot && !isPlanned ? (
           <Image
             alt=""
@@ -93,13 +82,18 @@ export const ComponentCard = ({
           </div>
         )}
       </div>
-      <p className="flex h-11 items-center gap-2 px-6 font-medium text-foreground text-sm">
+      <p className="flex h-11 items-center justify-between gap-2 px-4 font-medium text-foreground text-sm">
         <span className="truncate">{component.title}</span>
         {isPlanned ? (
           <span className="shrink-0 rounded-full bg-background/60 px-1.5 py-0.5 text-[10px] text-muted-foreground">
             Soon
           </span>
-        ) : null}
+        ) : (
+          <ArrowUpRight
+            aria-hidden="true"
+            className="docs-card-arrow size-3.5 shrink-0 text-muted-foreground"
+          />
+        )}
       </p>
       {isPlanned ? (
         <span
@@ -111,10 +105,10 @@ export const ComponentCard = ({
         <Link
           aria-label={`View ${component.title} component`}
           // Inset ring: the card clips overflow, so an outer ring would be cut.
-          className="absolute inset-0 z-10 rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/80 focus-visible:ring-inset"
+          className="focus-ring absolute inset-0 z-10 rounded-[inherit] outline-none focus-visible:ring-inset"
           href={component.href}
         />
       )}
-    </motion.div>
+    </div>
   );
 };

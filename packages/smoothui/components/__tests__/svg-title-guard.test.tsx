@@ -11,7 +11,7 @@ const TITLE_TAG = /<title[\s>]/;
  * inside a control whose own name already says what it is.
  */
 const ALLOWED_TITLE_FILES: Record<string, string> = {
-  "ai-orb-face/index.tsx":
+  "ai-orb-face/legacy.tsx":
     "the SVG is a standalone character illustration named by its aria-label",
   "app-download-stack/index.tsx":
     "checkmark inside a showcase illustration, not an interactive control",

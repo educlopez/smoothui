@@ -167,10 +167,6 @@ export default function CardSwipeDeckDemo() {
             <RotateCcw />
           </SmoothButton>
         </div>
-
-        <p className="text-[11px] text-muted-foreground leading-snug">
-          Drag the card, or use the buttons — both run the same gesture.
-        </p>
       </div>
     </div>
   );
