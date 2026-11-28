@@ -3,27 +3,9 @@ title: Installation
 description: Learn how to install SmoothUI components using the SmoothUI CLI, shadcn CLI, or manual installation methods.
 ---
 
-<FeatureCard title="Framework Integration Guides" variant="info">
-SmoothUI works with any React-compatible framework. Check out the dedicated setup guides:
-
-- **[Vite + React](/docs/guides/vite)** — The simplest setup for client-side React apps
-- **[Astro](/docs/guides/astro)** — Islands architecture with selective hydration
-- **[Remix](/docs/guides/remix)** — Full-stack SSR with React Router v7
-- **[TanStack Start](/docs/guides/tanstack-start)** — Type-safe full-stack with streaming SSR
-</FeatureCard>
+Use the SmoothUI CLI to browse and install components, or use the shadcn CLI if you already use it in your project. For a first install and render, follow [Getting Started](/docs/guides/getting-started).
 
 ## Installation (SmoothUI CLI)
-
-<BodyText>
-The SmoothUI CLI provides an interactive way to browse and install components with automatic dependency resolution.
-</BodyText>
-
-<FeatureCard title="Base UI by default" variant="info">
-Owned SmoothUI primitives (button, dialog, checkbox, …) ship on **Base UI** by
-default (`/r/{name}.json` and `base-*` styles). Radix projects set a non-`base-*`
-style and point at `https://smoothui.dev/r/{style}/{name}.json`. See
-[Primitives](/docs/primitives).
-</FeatureCard>
 
 ### Add Components
 
@@ -45,6 +27,8 @@ style and point at `https://smoothui.dev/r/{style}/{name}.json`. See
 
 ### Interactive Mode
 
+Run `add` without arguments to browse and select multiple components.
+
 <PackageManagerTabs
   pnpm="pnpm dlx smoothui-cli@latest add"
   npm="npx smoothui-cli@latest add"
@@ -61,39 +45,20 @@ style and point at `https://smoothui.dev/r/{style}/{name}.json`. See
   bun="bunx smoothui-cli@latest list"
 />
 
-<FeatureCard title="Interactive Mode" variant="info">
-Run the add command without arguments to launch an interactive picker. Search and browse components by category, then select multiple components to install at once.
-</FeatureCard>
-
----
-
 ## Installation (shadcn Registry)
 
-<BodyText>
-SmoothUI is an official shadcn registry. Use the `@smoothui{:js}` namespace.
-Owned primitives ship on **Base UI** by default; Radix projects should use the
-style-aware registry URL.
-</BodyText>
+Use the `@smoothui` namespace. SmoothUI [primitives](/docs/primitives) use Base UI by default. For Radix, set a non-`base-*` style and use the style-aware registry URL in `components.json`:
 
 ```json
 {
-  "style": "base-nova",
+  "style": "radix-nova",
   "registries": {
     "@smoothui": "https://smoothui.dev/r/{style}/{name}.json"
   }
 }
 ```
 
-<FeatureCard title="Base by default" variant="info">
-Plain `@smoothui/...` installs get the Base twin. Set a non-`base-*` style plus
-the style-aware URL above for Radix — see [Primitives](/docs/primitives).
-</FeatureCard>
-
 ### Install Components
-
-<BodyText>
-Install SmoothUI components using the shadcn CLI with the `@smoothui{:js}` namespace:
-</BodyText>
 
 <PackageManagerTabs
   pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb"
@@ -113,20 +78,8 @@ Install SmoothUI components using the shadcn CLI with the `@smoothui{:js}` names
 
 ### Use Components
 
-<BodyText>
-Import and use the installed components in your React application:
-</BodyText>
+The CLI copies source into your project. See [render Siri Orb](/docs/guides/getting-started#step-4-use-the-component) for a working import and example.
 
-```tsx
-import { SiriOrb } from "@/components/smoothui/ui/SiriOrb"
-import { RichPopover } from "@/components/smoothui/ui/RichPopover"
+## Framework setup
 
-export default function App() {
-  return (
-    <div>
-      <SiriOrb size="200px" />
-      <RichPopover />
-    </div>
-  )
-}
-```
+[Next.js](/docs/guides/nextjs) · [Vite + React](/docs/guides/vite) · [Astro](/docs/guides/astro) · [Remix](/docs/guides/remix) · [TanStack Start](/docs/guides/tanstack-start)

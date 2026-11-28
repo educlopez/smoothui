@@ -127,3 +127,56 @@ test("guide prose fills the code column without a sidebar separator", async ({
     "0px"
   );
 });
+
+test("guides keep primary links visible and fold technical reference", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await page.goto("/docs/guides");
+  const sidebar = page.locator("#nd-sidebar");
+  const reference = sidebar.getByRole("button", {
+    exact: true,
+    name: "Reference",
+  });
+  await expect(reference).toHaveAttribute("aria-expanded", "false");
+  await Promise.all(
+    ["Installation", "Themes", "MCP Server"].map((name) =>
+      expect(sidebar.getByRole("link", { exact: true, name })).toBeVisible()
+    )
+  );
+  await reference.click();
+  await expect(reference).toHaveAttribute("aria-expanded", "true");
+  await Promise.all(
+    ["nextjs", "api", "hooks", "utilities", "design-principles"].map((slug) =>
+      expect(sidebar.locator(`a[href="/docs/guides/${slug}"]`)).toBeVisible()
+    )
+  );
+  await page.goto("/docs/guides/nextjs");
+  await expect(reference).toHaveAttribute("aria-expanded", "true");
+});
+
+test("shortened onboarding keeps install anchors and links to MCP setup", async ({
+  page,
+}) => {
+  await page.goto("/docs/guides/getting-started#step-4-use-the-component");
+  const render = page.getByRole("heading", { name: "Render it" });
+  await expect(render).toHaveAttribute("id", "step-4-use-the-component");
+  await expect(render).toHaveAttribute("data-fd-step", "3");
+  await expect(
+    page.locator("#nd-page pre code").filter({
+      hasText: 'from "@/components/smoothui/siri-orb"',
+    })
+  ).toBeVisible();
+
+  await page.goto("/docs/guides/installation#add-multiple-components");
+  await expect(
+    page.getByRole("heading", { name: "Add Multiple Components" })
+  ).toHaveAttribute("id", "add-multiple-components");
+
+  await page.goto("/docs/guides/ai-integration");
+  const content = page.locator("#nd-page");
+  await expect(
+    content.getByRole("link", { name: "MCP guide" })
+  ).toHaveAttribute("href", "/docs/guides/mcp");
+  await expect(content.getByText("mcp init", { exact: false })).toHaveCount(0);
+});
