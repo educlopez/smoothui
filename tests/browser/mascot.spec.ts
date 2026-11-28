@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
-const SELECTED_CLI = /shadow-sm/;
+const COPY_INSTALL_COMMAND = "Copy install command";
 
 function gazeX(gaze: Locator) {
   return gaze.evaluate(
@@ -143,7 +143,7 @@ async function readyInstaller(page: Page) {
   await expect(async () => {
     const cli = page.getByRole("button", { exact: true, name: "shadcn CLI" });
     await cli.click();
-    await expect(cli).toHaveClass(SELECTED_CLI);
+    await expect(cli).toHaveAttribute("aria-pressed", "true");
   }).toPass();
 }
 
@@ -173,14 +173,11 @@ test("inline copy announces success without a mascot popup", async ({
   });
   await page.goto("/docs/components/siri-orb");
   await readyInstaller(page);
-  await page.getByRole("button", { exact: true, name: "Copy" }).click();
-  await expect(
-    page.getByRole("button", { exact: true, name: "Copied" })
-  ).toBeVisible();
+  const copy = page.getByRole("button", { name: COPY_INSTALL_COMMAND });
+  await copy.click();
+  await expect(copy.locator("[aria-live]")).toHaveText("Copied");
   await expect(page.getByText("Yours now. Make it your own.")).toBeHidden();
-  await expect(
-    page.getByRole("button", { exact: true, name: "Copy" })
-  ).toBeEnabled();
+  await expect(copy).toBeEnabled();
 });
 
 test("copy failure never celebrates", async ({ page }) => {
@@ -194,18 +191,14 @@ test("copy failure never celebrates", async ({ page }) => {
   });
   await page.goto("/docs/components/siri-orb");
   await readyInstaller(page);
-  const copy = page.getByRole("button", { exact: true, name: "Copy" });
+  const copy = page.getByRole("button", { name: COPY_INSTALL_COMMAND });
   await copy.click();
-  const retry = page.getByRole("button", {
-    exact: true,
-    name: "Copy failed. Try again",
-  });
-  await expect(retry).toBeEnabled();
-  await expect(
-    page.getByRole("button", { exact: true, name: "Copied" })
-  ).toHaveCount(0);
-  await retry.click();
-  await expect(retry).toBeEnabled();
+  await expect(copy.locator("[aria-live]")).toHaveText(
+    "Couldn’t copy. Try again."
+  );
+  await expect(copy).toBeEnabled();
+  await copy.click();
+  await expect(copy).toBeEnabled();
 });
 
 test("changing command invalidates a pending clipboard result", async ({
@@ -227,14 +220,11 @@ test("changing command invalidates a pending clipboard result", async ({
   await page.goto("/docs/components/siri-orb");
   await readyInstaller(page);
   await page.getByRole("button", { exact: true, name: "SmoothUI CLI" }).click();
-  await page.getByRole("button", { exact: true, name: "Copy" }).click();
+  const copy = page.getByRole("button", { name: COPY_INSTALL_COMMAND });
+  await copy.click();
   await page.getByRole("button", { exact: true, name: "shadcn CLI" }).click();
   await page.evaluate(() => window.dispatchEvent(new Event("resolve-copy")));
-  await expect(
-    page.getByRole("button", { exact: true, name: "Copy" })
-  ).toBeEnabled();
+  await expect(copy).toBeEnabled();
   await expect(page.getByText("Yours now. Make it your own.")).toBeHidden();
-  await expect(
-    page.getByRole("button", { exact: true, name: "Copied" })
-  ).toHaveCount(0);
+  await expect(copy.locator("[aria-live]")).toBeEmpty();
 });
