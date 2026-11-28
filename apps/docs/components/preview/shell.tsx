@@ -1,6 +1,7 @@
 "use client";
 
 import { AddToKitButton } from "@docs/components/add-to-kit-button";
+import { FloatCopyAction } from "@docs/components/float-copy-action";
 import { ShadcnIcon, SmoothUIIcon } from "@docs/components/installer";
 import { OpenInV0Button } from "@docs/components/open-in-v0-button";
 import {
@@ -165,7 +166,7 @@ export const PreviewShell = ({
   return (
     <div
       className={cn(
-        "not-prose size-full overflow-hidden rounded-xl border bg-background",
+        "docs-panel docs-inline-demo not-prose size-full overflow-hidden",
         // Nothing separates one block from the next any more — no heading, no
         // description — so the gap between the frames has to do that work.
         type === "block" && "my-8 h-auto",
@@ -177,10 +178,10 @@ export const PreviewShell = ({
         className
       )}
     >
-      <div className="flex flex-col gap-2 border-b bg-muted/30 px-2 py-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="docs-tab-rail flex flex-wrap items-center justify-between gap-2 border-border border-b bg-muted/30">
         {/* Two words, no icons: the pair is the control, and an eye next to
             "Preview" only says the same thing again. */}
-        <div className="inline-flex items-center gap-0.5 self-start rounded-lg bg-muted/60 p-0.5">
+        <div className="docs-mode-switch self-start">
           <ViewTab
             isActive={view === "preview"}
             label="Preview"
@@ -281,6 +282,13 @@ export const PreviewShell = ({
                   <span className="sr-only">Copy the install command</span>
                 </button>
               </div>
+              <FloatCopyAction
+                className="md:hidden"
+                key={installCommand(cli, packageManager, blockPath)}
+                label="Copy install command"
+                value={installCommand(cli, packageManager, blockPath)}
+                variant="ghost-icon"
+              />
               <AddToKitButton
                 iconOnly
                 size="xs"
@@ -355,7 +363,7 @@ const CliTab = ({
   <button
     aria-pressed={isActive}
     className={cn(
-      "flex size-6 cursor-pointer items-center justify-center rounded-md transition-colors",
+      "docs-inset-control focus-ring state-transition flex size-6 cursor-pointer items-center justify-center rounded-md outline-none",
       isActive
         ? "bg-muted text-foreground"
         : "text-muted-foreground/60 hover:text-foreground"
@@ -381,9 +389,9 @@ const ViewTab = ({
   <button
     aria-pressed={isActive}
     className={cn(
-      "cursor-pointer rounded-md px-3 py-1 font-medium text-sm transition-colors",
+      "docs-inset-control focus-ring state-transition min-h-7 pointer-coarse:min-h-10 cursor-pointer rounded-md px-2.5 font-medium text-xs outline-none",
       isActive
-        ? "bg-background text-foreground shadow-black/5 shadow-sm"
+        ? "text-foreground"
         : "text-muted-foreground hover:text-foreground"
     )}
     onClick={onClick}

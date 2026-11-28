@@ -41,7 +41,7 @@ export function DocsStagePanel({
   return (
     <div
       className={cn(
-        "not-prose relative my-8 overflow-hidden rounded-2xl border",
+        "docs-panel docs-media-inset not-prose relative my-6 overflow-hidden",
         className
       )}
     >
@@ -61,7 +61,7 @@ export function DocsStagePanel({
         className="pointer-events-none absolute inset-0 bg-black/15"
       />
 
-      <div className="relative z-10 m-3 rounded-xl border border-border bg-background p-5 shadow-lg sm:m-4 sm:p-6">
+      <div className="docs-inset-control relative z-10 m-1 rounded-md bg-background p-4">
         {title ? (
           <p className="m-0 mb-3 font-semibold text-foreground text-sm tracking-tight">
             {title}

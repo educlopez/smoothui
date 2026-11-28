@@ -86,10 +86,6 @@ const HolographicFoilDemo = () => {
             );
           })}
         </div>
-
-        <p className="text-muted-foreground text-xs">
-          Hover the card to tilt the print and move the foil.
-        </p>
       </div>
     </div>
   );

@@ -10,21 +10,19 @@ for (const width of [390, 1440]) {
     });
     await page.goto("/docs/components/number-flow");
     const installer = page
-      .locator("div.rounded-lg.border")
-      .filter({
-        has: page.getByRole("button", { exact: true, name: "SmoothUI CLI" }),
-      })
-      .first();
+      .getByRole("group", { name: "Install CLI" })
+      .locator("../..");
     await installer
       .getByRole("button", { exact: true, name: "SmoothUI CLI" })
       .click();
-    const copy = installer.getByRole("button", { exact: true, name: "Copy" });
+    const copy = installer.getByRole("button", {
+      name: "Copy install command",
+    });
+    const feedback = copy.locator("[aria-live]");
     await copy.focus();
     await expect(copy).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(
-      installer.getByRole("button", { exact: true, name: "Copied" })
-    ).toBeVisible();
+    await expect(feedback).toHaveText("Copied");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "npx smoothui-cli add number-flow"
     );
@@ -32,27 +30,25 @@ for (const width of [390, 1440]) {
     await installer
       .getByRole("button", { exact: true, name: "shadcn CLI" })
       .click();
-    await installer.getByRole("button", { exact: true, name: "pnpm" }).click();
+    await installer
+      .getByRole("combobox", { name: "Package manager" })
+      .selectOption("pnpm");
     await copy.click();
-    await expect(
-      installer.getByRole("button", { exact: true, name: "Copied" })
-    ).toBeVisible();
+    await expect(feedback).toHaveText("Copied");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "pnpm dlx shadcn add @smoothui/number-flow"
     );
-    const backgrounds = await installer.locator("div.pr-14").evaluate((row) => {
-      const figure = row.querySelector("figure");
-      return {
-        code: figure ? getComputedStyle(figure).backgroundColor : null,
-        row: getComputedStyle(row).backgroundColor,
-      };
-    });
-    expect(backgrounds.row).toBe(backgrounds.code);
+    const command = installer.getByRole("region", { name: "Install command" });
+    await expect(command.locator("code")).toHaveText(
+      "pnpm dlx shadcn add @smoothui/number-flow"
+    );
+    await expect(command.locator("pre")).toHaveCSS(
+      "background-color",
+      "rgba(0, 0, 0, 0)"
+    );
     await installer.screenshot({
       path: `/tmp/smoothui-installer-copy-${width}.png`,
     });
-    await expect(
-      installer.getByRole("button", { exact: true, name: "Copy command" })
-    ).toHaveCount(0);
+    await expect(copy).toHaveCount(1);
   });
 }

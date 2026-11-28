@@ -11,7 +11,7 @@ export function OpenInV0Button({
     <a
       aria-label="Open in v0"
       className={cn(
-        "inline-flex h-8 shrink-0 items-center justify-center rounded-full border border-border bg-card px-2.5 text-foreground shadow-sm transition-colors hover:bg-muted/60",
+        "inline-flex h-8 shrink-0 items-center justify-center rounded-full border border-border bg-card px-2.5 text-foreground transition-colors hover:bg-muted/60",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
         className
       )}

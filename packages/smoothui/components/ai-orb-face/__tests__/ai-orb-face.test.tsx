@@ -33,41 +33,35 @@ describe("AIOrbFace", () => {
     }
   });
 
-  it("closes the eyes into wide lozenges when it is pleased", () => {
-    // Every expression is the same two capsules; "done" is short and wide
-    // rather than a different shape entirely.
-    const idle = render(<AIOrbFace state="idle" />);
+  it("draws two happy arcs for the done state", () => {
     const done = render(<AIOrbFace state="done" />);
-    expect(countEyeRects(done.container)).toBe(2);
-
-    const h = (c: HTMLElement) =>
-      Number(c.querySelector("rect")?.getAttribute("height") ?? 0);
-    const w = (c: HTMLElement) =>
-      Number(c.querySelector("rect")?.getAttribute("width") ?? 0);
-    expect(h(done.container)).toBeLessThan(h(idle.container));
-    expect(w(done.container)).toBeGreaterThan(w(idle.container));
+    expect(countEyeRects(done.container)).toBe(0);
+    expect(done.container.querySelectorAll("g path")).toHaveLength(2);
   });
 
-  it("shows spiral eyes while broken, and keeps them for as long as the state lasts", () => {
-    const { container } = render(<AIOrbFace state="error" />);
+  it("still exposes spiral eyes through the custom expression API", () => {
+    const { container } = render(
+      <AIOrbFace expression="cross" state="error" />
+    );
     expect(countEyeRects(container)).toBe(0);
     expect(container.querySelectorAll("path").length).toBeGreaterThan(0);
   });
 
-  it("narrows while streaming and widens while listening", () => {
-    const streaming = render(<AIOrbFace state="streaming" />);
+  it("widens while listening and puts a waveform beside the speaking pose", () => {
+    const speaking = render(<AIOrbFace state="streaming" />);
     const idle = render(<AIOrbFace state="idle" />);
     const listening = render(<AIOrbFace state="listening" />);
-
     const heightOf = (container: HTMLElement) =>
       Number(container.querySelector("rect")?.getAttribute("height") ?? 0);
-
-    expect(heightOf(streaming.container)).toBeLessThan(
-      heightOf(idle.container)
-    );
+    expect(
+      listening.container.querySelector("[data-pose=listening]")
+    ).not.toBeNull();
     expect(heightOf(idle.container)).toBeLessThan(
       heightOf(listening.container)
     );
+    expect(
+      speaking.container.querySelector(".sui-agent-orb-cue-wave path")
+    ).not.toBeNull();
   });
 
   it("is asymmetric while thinking", () => {
@@ -100,21 +94,16 @@ describe("AIOrbFace", () => {
     );
   });
 
-  it("renders the body through Orb, beneath the face", () => {
+  it("paints the clipped portfolio material below the SVG eyes without WebGL", () => {
     const { container } = render(<AIOrbFace />);
-    // jsdom has no WebGL2, so Orb falls back to a CSS stand-in. What matters
-    // is that the body comes before the SVG: painted after, it would cover the
-    // shader on every machine that can run it.
-    const root = container.firstElementChild;
-    const [body, face] = [...(root?.children ?? [])];
-    expect(body?.tagName.toLowerCase()).toBe("div");
-    expect(face?.tagName.toLowerCase()).toBe("svg");
+    const body = container.querySelector(".sui-agent-orb-face-acting");
+    expect(body?.querySelector("[data-siri-orb-clip]")).not.toBeNull();
+    expect(body?.querySelector("svg.sui-agent-orb-face-eyes")).not.toBeNull();
+    expect(container.querySelector("canvas")).toBeNull();
   });
 
   it("has no mouth", () => {
     const { container } = render(<AIOrbFace state="idle" />);
-    // The eyes carry the expression. A drawn mouth over a shader body read as
-    // a sticker stuck on it.
     expect(container.querySelectorAll("path, line")).toHaveLength(0);
   });
 

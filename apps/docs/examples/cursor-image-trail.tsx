@@ -27,14 +27,7 @@ export default function CursorImageTrailDemo() {
       className="flex h-80 w-full items-center justify-center rounded-2xl border border-foreground/10 bg-background"
       images={trailImages}
     >
-      <div className="pointer-events-none flex flex-col items-center gap-2 px-6 text-center">
-        <p className="font-semibold text-foreground text-xl">
-          Move your cursor around
-        </p>
-        <p className="text-muted-foreground text-sm">
-          Images spawn along the path and fade out behind it.
-        </p>
-      </div>
+      <div className="pointer-events-none flex flex-col items-center gap-2 px-6 text-center" />
     </CursorImageTrail>
   );
 }

@@ -1,6 +1,7 @@
 import { DocsFloatNav } from "@docs/components/docs-float-nav";
 import DocsFooter from "@docs/components/docs-footer";
 import { DocsHeader } from "@docs/components/docs-header";
+import { DocsSidebarFluidHover } from "@docs/components/docs-sidebar-fluid-hover";
 import { DocsSidebarItem } from "@docs/components/docs-sidebar-item";
 import { NavSponsorCard } from "@docs/components/nav-sponsor-card";
 import { decorateNewPages } from "@docs/lib/decorate-new";
@@ -29,10 +30,12 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
         tree={tree}
         {...options}
         containerProps={{
+          className: "docs-type",
           style: { "--fd-layout-width": "100%" } as React.CSSProperties,
         }}
         nav={{ ...options.nav, mode: "top" }}
         sidebar={{
+          className: "docs-sidebar",
           // Collapsible so component and block pages can start with it closed and
           // reach it as an overlay — the stage there is worth more than a permanent
           // 240px column. Prose pages keep it open; see SplitDocsChrome.
@@ -50,6 +53,7 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
         tabMode="navbar"
       >
         {children}
+        <DocsSidebarFluidHover />
         <DocsFloatNav key="float-nav" />
         {/* SEO footer inside the scroll flow, spanning the full grid width so it
           lands at the bottom without breaking the 100dvh layout. DocsFooter

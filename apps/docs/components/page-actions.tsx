@@ -210,24 +210,32 @@ export function PageActions({
   }, [githubUrl, markdownUrl, registryUrl]);
 
   return (
-    <div className="inline-flex h-8 items-stretch overflow-hidden rounded-full border border-border bg-card text-foreground text-sm shadow-sm">
+    <div className="docs-panel inline-flex min-h-8 pointer-coarse:min-h-10 items-stretch overflow-hidden text-foreground text-sm">
       <button
         className={cn(
           "inline-flex items-center gap-1.5 px-3 transition-colors hover:bg-muted/60",
           "disabled:pointer-events-none disabled:opacity-50",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+          "focus-ring outline-none focus-visible:ring-inset"
         )}
         disabled={isLoading}
         onClick={onClick}
         type="button"
       >
-        {checked ? (
-          <IconCheckFill24 className="size-3.5" />
-        ) : (
-          <IconCopy2Fill24 className="size-3.5" />
-        )}
+        <span aria-hidden="true" className="docs-icon-swap size-3.5">
+          <IconCopy2Fill24
+            className="size-3.5"
+            data-hidden={checked ? "" : undefined}
+          />
+          <IconCheckFill24
+            className="size-3.5"
+            data-hidden={checked ? undefined : ""}
+          />
+        </span>
         <span className="font-medium">Copy Markdown</span>
       </button>
+      <span aria-live="polite" className="sr-only">
+        {checked ? "Markdown copied" : ""}
+      </span>
 
       <div aria-hidden className="w-px self-stretch bg-border" />
 
@@ -237,7 +245,7 @@ export function PageActions({
             aria-label="More page actions"
             className={cn(
               "inline-flex items-center px-2 transition-colors hover:bg-muted/60",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+              "focus-ring outline-none focus-visible:ring-inset",
               "data-[state=open]:bg-muted/60"
             )}
             type="button"
@@ -247,13 +255,13 @@ export function PageActions({
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="w-72 rounded-xl p-1.5 shadow-lg"
+          className="w-64 max-w-[calc(100vw-2rem)] rounded-lg p-1 shadow-none"
           sideOffset={8}
         >
           {items.map((item) => (
             <DropdownMenuItem
               asChild
-              className="cursor-pointer items-start rounded-lg px-2.5 py-2"
+              className="cursor-pointer items-center rounded-md px-2 py-1.5"
               key={`${item.title}-${item.href}`}
             >
               <a
@@ -262,16 +270,14 @@ export function PageActions({
                   ? { rel: "noreferrer noopener", target: "_blank" }
                   : {})}
               >
-                <span className="mt-0.5 text-muted-foreground">
+                <span aria-hidden="true" className="text-muted-foreground">
                   {item.icon}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium text-foreground text-sm leading-tight">
                     {item.title}
                   </span>
-                  <span className="mt-0.5 block text-muted-foreground text-xs leading-snug">
-                    {item.description}
-                  </span>
+                  <span className="sr-only">{item.description}</span>
                 </span>
                 {item.external ? (
                   <IconExternalLinkFill24 className="mt-0.5 size-3.5 text-muted-foreground" />

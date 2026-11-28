@@ -35,7 +35,7 @@ export function AddToKitButton({
       }
       aria-pressed={inKit}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border bg-card font-medium text-foreground shadow-sm transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border bg-card font-medium text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
         size === "sm" && "h-8 px-3 text-sm [&_svg]:size-3.5",
         size === "xs" && "h-7 px-2.5 text-xs [&_svg]:size-3.5",
         iconOnly && size === "sm" && "size-8 px-0",

@@ -206,20 +206,7 @@ const rectFromPoints = (origin: Point, current: Point) => ({
   y: Math.min(origin.y, current.y),
 });
 
-const PEN_HINT = "Click to place points, then click the first point to close.";
-const RECT_HINT = "Drag on the canvas to draw a rectangle.";
-
 // The parent ids are reachable too, both by shortcut and by clicking the cell.
-const HINTS: Record<string, string> = {
-  move: "Drag any shape to move it.",
-  pen: PEN_HINT,
-  "pen-curve": "Click to place points; they connect with a smooth curve.",
-  "pen-line": PEN_HINT,
-  select: "Click a shape to select it. Backspace deletes it.",
-  shape: RECT_HINT,
-  "shape-ellipse": "Drag on the canvas to draw an ellipse.",
-  "shape-rectangle": RECT_HINT,
-};
 
 /** Controlled number inputs go NaN the moment the field is cleared. */
 const clampNumber = (
@@ -674,16 +661,6 @@ export default function VectorEditorToolbarDemo() {
             </g>
           ) : null}
         </svg>
-
-        {shapes.length === 0 && penPoints.length === 0 ? (
-          <p className="pointer-events-none absolute inset-x-0 bottom-1/2 text-center text-foreground/35 text-sm">
-            Pick a tool and draw something.
-          </p>
-        ) : null}
-
-        <p className="pointer-events-none absolute bottom-3 left-4 text-foreground/45 text-xs">
-          {HINTS[activeTool] ?? "Pick a tool to start."}
-        </p>
 
         <VectorEditorToolbar
           activeTool={activeTool}

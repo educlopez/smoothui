@@ -8,9 +8,7 @@ installer: siri-orb
 
 ## Features
 
-Six layered conic gradients animated through a registered `--angle` property. Reads the shared `AIState` contract and reacts to a live `amplitude` signal.
-
-Scroll the sections below — the panel shows one state at a time with simulated amplitude.
+Six conic gradients share a CSS `--angle` property. The preview uses simulated amplitude; pass a live `amplitude` signal to react to audio.
 
 ## States
 
@@ -43,6 +41,18 @@ Desaturates and shakes once, under 200ms.
 `amplitude` accepts a plain number or the `MotionValue` returned by `useAudioAmplitude`.
 Prefer the `MotionValue`: it updates outside React, so a 60fps audio signal never triggers
 a re-render.
+
+<Diagram
+  label="Microphone or simulated audio supplies amplitude. Siri Orb combines it with the current AI state."
+  chart={`flowchart TD
+    M(Microphone) --> A(useAudioAmplitude)
+    S(Preview without a microphone) --> B(useSimulatedAmplitude)
+    A --> C(Amplitude)
+    B --> C
+    C --> E(Siri Orb)
+    D(AI state) --> E`}
+  caption="Amplitude and AI state are separate inputs: the state decides how strongly the orb responds to the signal."
+/>
 
 ```tsx
 "use client";

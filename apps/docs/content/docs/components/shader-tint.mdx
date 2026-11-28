@@ -1,0 +1,32 @@
+---
+title: Shader Tint
+description: A two-layer WebGL light that glides between marks, colors them and swells on press.
+icon: Palette
+dependencies:
+  - motion.dev
+installer: shader-tint
+---
+
+## Usage
+
+Pass a list of marks and three hexadecimal shader stops per mark. Set `dark` to match your canvas so the upper layer tints the marks rather than painting over them.
+
+<Diagram
+  label="A pointer or keyboard action changes the active mark and drives the two shader layers"
+  chart={`flowchart TD
+    A(Pointer or keyboard) --> B(Active mark)
+    B --> C(Glow underneath)
+    B --> D(Tint above)`}
+  caption="Both shader layers follow the same active mark: one lights the canvas and the other tints the foreground."
+/>
+
+## Accessibility
+
+Each mark is a labelled button. Focus, click, tap and arrow keys can change the active mark. Reduced motion swaps the glow without a glide or swirl. The marks stay usable without WebGL.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/shader-tint/index.tsx"
+  name="ShaderTintProps"
+/>

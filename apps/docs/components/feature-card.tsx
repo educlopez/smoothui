@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 
 const featureCardVariants = cva(
-  "not-prose relative flex gap-3 overflow-hidden rounded-xl border border-border bg-card px-4 py-3.5 shadow-sm",
+  "not-prose relative flex gap-3 overflow-hidden rounded-xl border border-border bg-card px-4 py-3.5",
   {
     defaultVariants: {
       variant: "info",

@@ -99,15 +99,7 @@ export default function PinnedListDemo() {
       </div>
 
       <aside className="hidden w-52 shrink-0 flex-col gap-3 rounded-xl border border-border bg-background/70 p-3 sm:flex">
-        <div>
-          <p className="font-medium text-foreground text-sm">Try it</p>
-          <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
-            Click a row, or tab into the list and use the keys below. Pinning
-            launches the row into the pinned group on an overshooting spring,
-            the pin snaps 45°, and the rows underneath close the gap one after
-            another.
-          </p>
-        </div>
+        <div />
 
         <ul className="flex flex-col gap-1.5 text-muted-foreground text-xs">
           <li className="flex items-center gap-1.5">

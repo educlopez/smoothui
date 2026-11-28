@@ -3,10 +3,10 @@ import { FloatNav } from "@docs/components/float-nav";
 import Navbar from "@docs/components/landing/navbar/navbar";
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
-    <div className="relative isolate bg-background transition">
+    <div className="home-page-shell relative isolate bg-[var(--home-page-surface,var(--color-background))] transition">
       <main className="relative min-h-screen w-full overflow-y-auto">
         <BlurMagic
-          background="var(--color-background)"
+          background="var(--home-page-surface, var(--color-background))"
           blur="4px"
           className="left-1/2! z-20 h-[120px]! w-full! max-w-[inherit]! -translate-x-1/2!"
           side="top"
@@ -15,7 +15,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
         <Navbar className="mx-auto max-w-7xl" />
         <section className="flex flex-col overflow-hidden">{children}</section>
         <BlurMagic
-          background="var(--color-background)"
+          background="var(--home-page-surface, var(--color-background))"
           className="left-1/2! z-20 h-[120px]! w-full! max-w-[inherit]! -translate-x-1/2!"
           side="bottom"
         />

@@ -49,10 +49,6 @@ export default function PagePreloaderDemo() {
       <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-foreground/15">
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-muted p-6 text-center">
           <p className="font-semibold text-foreground text-sm">Page content</p>
-          <p className="max-w-xs text-muted-foreground text-xs">
-            This box represents your page. The preloader plays once inside it
-            and then uncovers this content.
-          </p>
         </div>
 
         <PagePreloader

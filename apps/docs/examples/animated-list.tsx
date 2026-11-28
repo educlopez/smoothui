@@ -66,9 +66,7 @@ export default function AnimatedListDemo() {
         pauseOnHover
       />
       <p aria-live="polite" className="mt-4 text-muted-foreground text-xs">
-        {lastClicked
-          ? `You selected: ${lastClicked}`
-          : "Hover the list to pause the feed, click a row to select it."}
+        {lastClicked ? `You selected: ${lastClicked}` : null}
       </p>
     </div>
   );

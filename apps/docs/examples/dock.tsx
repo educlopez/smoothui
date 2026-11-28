@@ -104,10 +104,6 @@ export default function DockDemo() {
         <p className="font-medium text-2xl text-white tracking-tight">
           {openApp}
         </p>
-        <p className="max-w-sm text-[13px] text-white/65">
-          The icons either side of the cursor grow too, tapering off over three
-          tiles. Click one to bounce it.
-        </p>
       </div>
 
       <div className="absolute top-1/2 right-2 -translate-y-1/2 max-lg:hidden">

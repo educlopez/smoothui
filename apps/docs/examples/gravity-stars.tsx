@@ -87,13 +87,6 @@ export default function GravityStarsDemo() {
             className="pointer-events-none absolute inset-0"
             style={{ backgroundImage: VIGNETTE }}
           />
-          <h2 className="relative max-w-xl text-balance font-semibold text-4xl text-[oklch(0.97_0.005_265)] tracking-tight sm:text-5xl">
-            The whole sky leans towards your cursor.
-          </h2>
-          <p className="relative max-w-md text-[oklch(0.79_0.012_265)] text-sm sm:text-base">
-            Move your pointer through the field: stars fall in, swirl past, and
-            get flung back out.
-          </p>
           <div className="relative pt-1">
             <SmoothButton
               color="accent"
@@ -147,13 +140,6 @@ export default function GravityStarsDemo() {
             className="pointer-events-none absolute inset-0"
             style={{ backgroundImage: VIGNETTE }}
           />
-          <p className="relative font-medium text-[oklch(0.96_0.005_265)] text-sm">
-            Constellation preset
-          </p>
-          <p className="relative max-w-sm text-[oklch(0.76_0.012_265)] text-xs">
-            460 smaller stars at a 165px link reach and stronger gravity — the
-            uniform grid keeps the link pass linear instead of quadratic.
-          </p>
         </div>
       </GravityStars>
     </div>

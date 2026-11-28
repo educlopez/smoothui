@@ -42,8 +42,7 @@ export default function FloatingNavbarDemo() {
                 className="rounded-xl border border-foreground/10 bg-background p-4 text-muted-foreground text-sm"
                 key={index}
               >
-                Section {index + 1} — scroll down to see the navbar hide and
-                shrink, scroll up to reveal it again.
+                Section {index + 1}
               </div>
             ))}
           </div>

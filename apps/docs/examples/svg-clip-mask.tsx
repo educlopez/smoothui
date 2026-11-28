@@ -36,9 +36,6 @@ export default function SvgClipMaskDemo() {
         ref={scrollRef}
       >
         <div className="flex flex-col items-center gap-4 px-6 pt-8 pb-6">
-          <p className="max-w-sm text-center text-muted-foreground text-sm leading-relaxed">
-            The blob morphs on a loop of its own, with no scrolling involved.
-          </p>
           <SvgClipMask animate="morph" morphPaths={MORPH_PATHS} shape="blob">
             <img
               alt="Amber and violet abstract color fields"
@@ -48,12 +45,7 @@ export default function SvgClipMaskDemo() {
           </SvgClipMask>
         </div>
 
-        <div className="flex h-[280px] items-end justify-center px-6 pb-4">
-          <p className="max-w-sm text-center text-muted-foreground text-sm leading-relaxed">
-            The wave below is different — its mask is bound to this
-            panel&rsquo;s scroll position, so the crest moves as you scroll.
-          </p>
-        </div>
+        <div className="flex h-[280px] items-end justify-center px-6 pb-4" />
 
         <div className="px-6">
           <SvgClipMask
@@ -71,12 +63,7 @@ export default function SvgClipMaskDemo() {
           </SvgClipMask>
         </div>
 
-        <div className="flex h-[300px] items-start justify-center px-6 pt-10">
-          <p className="max-w-sm text-center text-muted-foreground/70 text-sm leading-relaxed">
-            Scroll back up and the crest retraces its path — the shape is bound
-            to scroll position, not to a one-shot trigger.
-          </p>
-        </div>
+        <div className="flex h-[300px] items-start justify-center px-6 pt-10" />
       </div>
 
       <div

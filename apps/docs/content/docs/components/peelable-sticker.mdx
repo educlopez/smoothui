@@ -1,0 +1,31 @@
+---
+title: Peelable Sticker
+description: A physical two-sided sticker with a 3D fold, paper tearing, and optional procedural sound.
+icon: Sticker
+dependencies:
+  - motion.dev
+installer: peelable-sticker
+---
+
+The front is supplied as children, and the back is a separate React node. Drag from an edge to peel it, then lift and drop it. Set `tearable` for paper that tears when yanked.
+
+<Diagram
+  label="Sticker interaction: lift an edge, keep pulling to carry it, or yank while attached to tear it if tearing is enabled"
+  chart={`flowchart TD
+    A(Attached sticker) --> B(Lift an edge)
+    B -->|Keep peeling| C(Carry the whole sticker)
+    C --> D(Drop it)
+    B -->|Yank if tearable| E(Tear off a piece)`}
+  caption="Tearing happens while part of the sticker is still attached, not after it has lifted off."
+/>
+
+## Accessibility
+
+The sticker is a button. Enter, Space, or a tap flips it without needing to drag. Sound is off by default. Supply a descriptive `label` and alternative text for meaningful images.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/peelable-sticker/index.tsx"
+  name="PeelableStickerProps"
+/>

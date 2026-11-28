@@ -89,7 +89,7 @@ const DEFAULTS = {
   balance: 0.5,
   blobScale: 3,
   chroma: 1,
-  colors: ["#f25aed", "#ffffff"],
+  colors: ["#ff5aab", "#ffd4e9", "#d93088"],
   contrast: 1,
   duration: 7,
   flow: 0.6,

@@ -86,9 +86,6 @@ const DitherImageDemo = () => (
           src="https://ik.imagekit.io/16u211libb/smoothui/scenes/amber-violet.webp?tr=w-640,h-440,f-auto"
           width={SAMPLE_WIDTH}
         />
-        <figcaption className="text-muted-foreground text-xs">
-          Custom four-stop palette
-        </figcaption>
       </figure>
 
       <figure className="flex flex-col gap-2">
@@ -103,9 +100,6 @@ const DitherImageDemo = () => (
           src="https://ik.imagekit.io/16u211libb/smoothui/scenes/cobalt-pink.webp?tr=w-640,h-440,f-auto"
           width={SAMPLE_WIDTH}
         />
-        <figcaption className="text-muted-foreground text-xs">
-          Progressive reveal on scroll
-        </figcaption>
       </figure>
     </div>
   </div>

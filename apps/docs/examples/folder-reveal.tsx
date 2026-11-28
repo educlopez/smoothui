@@ -138,7 +138,6 @@ export default function FolderRevealDemo() {
             trigger="hover"
           />
         </div>
-        <p className="text-[11px] text-muted-foreground">Hover to open</p>
       </div>
 
       <div className="hidden flex-col items-center gap-3 sm:flex">
@@ -153,7 +152,6 @@ export default function FolderRevealDemo() {
             trigger="click"
           />
         </div>
-        <p className="text-[11px] text-muted-foreground">Controlled — click</p>
       </div>
 
       <div className="hidden flex-col items-center gap-3 md:flex">
@@ -168,7 +166,6 @@ export default function FolderRevealDemo() {
             trigger="click"
           />
         </div>
-        <p className="text-[11px] text-muted-foreground">Click to toggle</p>
       </div>
     </div>
   );

@@ -42,13 +42,7 @@ export default function KineticTypeScrollDemo() {
               line already peeking in, so the panel never reads as an empty box,
               but the scroll window still starts at zero rather than halfway
               through the wave. */}
-          <div className="flex h-[380px] items-center justify-center px-6">
-            <p className="max-w-sm text-center text-muted-foreground text-sm leading-relaxed">
-              Each word owns a slice of this panel&rsquo;s scroll range. Keep
-              scrolling and the wave travels through the phrase, one word at a
-              time.
-            </p>
-          </div>
+          <div className="flex h-[380px] items-center justify-center px-6" />
 
           <div className="flex h-[340px] items-center justify-center px-6">
             <KineticTypeScroll
@@ -66,12 +60,7 @@ export default function KineticTypeScrollDemo() {
 
           {/* Tail room: the wave finishes with the phrase parked near the top
               of the panel, and this holds it there long enough to read. */}
-          <div className="flex h-[340px] items-start justify-center px-6 pt-14">
-            <p className="max-w-sm text-center text-muted-foreground/70 text-sm leading-relaxed">
-              Scroll back up and the wave runs in reverse — the effect is bound
-              to position, not to a one-shot trigger.
-            </p>
-          </div>
+          <div className="flex h-[340px] items-start justify-center px-6 pt-14" />
         </div>
 
         {/* Rest-state affordance: the fade says the panel continues, the pill

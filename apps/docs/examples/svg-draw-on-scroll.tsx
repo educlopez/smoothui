@@ -24,12 +24,7 @@ export default function SvgDrawOnScrollDemo() {
             rest, and tall enough that the whole ["start 0.9", "end 0.6"] range
             fits inside the available scroll — the line now finishes drawing
             while the artwork is still mid-panel, not on its way out. */}
-        <div className="flex h-[420px] items-end justify-center px-6 pb-6">
-          <p className="max-w-sm text-center text-muted-foreground text-sm leading-relaxed">
-            Scroll the panel and the line draws itself, with the dot riding the
-            tip of the stroke.
-          </p>
-        </div>
+        <div className="flex h-[420px] items-end justify-center px-6 pb-6" />
 
         <div className="px-6">
           <SvgDrawOnScroll
@@ -44,15 +39,7 @@ export default function SvgDrawOnScrollDemo() {
           />
         </div>
 
-        <div className="flex h-[340px] items-start justify-center px-6 pt-10">
-          <p className="max-w-sm text-center text-muted-foreground/70 text-sm leading-relaxed">
-            Scroll back up and the line undraws. Pass{" "}
-            <code className="rounded bg-foreground/8 px-1 py-0.5 font-mono text-xs">
-              once
-            </code>{" "}
-            to keep it drawn instead.
-          </p>
-        </div>
+        <div className="flex h-[340px] items-start justify-center px-6 pt-10" />
       </div>
 
       <div
