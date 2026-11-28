@@ -41,7 +41,7 @@ describe("AIOrbFace", () => {
 
   it("still exposes spiral eyes through the custom expression API", () => {
     const { container } = render(
-      <AIOrbFace expression="dizzy" state="error" />
+      <AIOrbFace expression="cross" state="error" />
     );
     expect(countEyeRects(container)).toBe(0);
     expect(container.querySelectorAll("path").length).toBeGreaterThan(0);
