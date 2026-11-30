@@ -1,4 +1,5 @@
 const OKLCH_REGEX = /oklch\(([^)]+)\)/;
+const COLOR_WHITESPACE = /\s+/;
 const MAX_LIGHTNESS = 1.0;
 const LIGHT_ADJUSTMENT = 0.1;
 const LIGHTER_ADJUSTMENT = 0.2;
@@ -6,6 +7,7 @@ const CHROMA_LIGHT_ADJUSTMENT = 0.05;
 const CHROMA_LIGHTER_ADJUSTMENT = 0.1;
 const OPACITY_LIGHT = 0.7;
 const OPACITY_LIGHTER = 0.5;
+const PINK_ART_HUE = 352.53;
 
 export const COLOR_STORAGE_KEY = "smoothui-colors";
 
@@ -103,6 +105,14 @@ export function applyColorPalette(
 
   root.dataset.customAccent = "";
   root.style.setProperty("--color-brand", palette.primary);
+  const hue = Number.parseFloat(
+    OKLCH_REGEX.exec(palette.primary)?.[1]?.trim().split(COLOR_WHITESPACE)[2] ??
+      ""
+  );
+  root.style.setProperty(
+    "--landing-art-hue",
+    Number.isFinite(hue) ? `${hue - PINK_ART_HUE}deg` : "0deg"
+  );
   root.style.setProperty("--color-brand-light", palette.primaryLight);
   root.style.setProperty("--color-brand-lighter", palette.primaryLighter);
   root.style.setProperty("--color-brand-secondary", palette.secondary);
@@ -127,6 +137,7 @@ export function resetColorPalette() {
   delete root.dataset.customAccent;
   const variablesToRemove = [
     "--color-brand",
+    "--landing-art-hue",
     "--color-brand-light",
     "--color-brand-lighter",
     "--color-brand-secondary",

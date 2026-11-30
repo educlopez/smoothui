@@ -1,310 +1,88 @@
 ---
 title: MCP Server
-description: Enable AI assistants to discover and install SmoothUI components via MCP server integration with the shadcn-compatible registry.
+description: Connect the SmoothUI registry to Claude Code, Cursor, VS Code, or Codex using the shadcn MCP server. See what is available in ChatGPT.
 ---
 
-<BodyText>
-MCP support for registry developers - Enable AI assistants to discover and use SmoothUI components.
-</BodyText>
+Use the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) to find and install SmoothUI components without leaving your coding assistant.
 
-<BodyText>
-The **shadcn MCP server** works out of the box with any shadcn-compatible registry. You do not need to do anything special to enable MCP support for your SmoothUI registry.
-</BodyText>
+## Configure the registry
 
-<Divider orientation="horizontal" className="relative" />
-
-## Prerequisites
-
-<BodyText>
-The MCP server works by requesting your registry index. Make sure you have a registry item file at the root of your registry named `registry.json{:js}`.
-</BodyText>
-
-<BodyText>
-For example, if your registry is hosted at `https://smoothui.dev/r/[name].json{:js}`, you should have a file at `https://smoothui.dev/r/registry.json{:js}`.
-</BodyText>
-
-<BodyText>
-This file must be a valid JSON file that conforms to the registry schema.
-</BodyText>
-
-<Divider orientation="horizontal" className="relative" />
-
-## Configuring MCP
-
-<BodyText>
-Ask your registry consumers to configure your registry in their `components.json{:js}` file and install the shadcn MCP server:
-</BodyText>
-
-<Tabs items={['Claude Code', 'Cursor', 'VS Code']} defaultIndex={0}>
-
-<Tab value="Claude Code">
-
-<div className="space-y-4">
-
-<BodyText>
-**Configure your registry** in your `components.json{:js}` file:
-</BodyText>
+For local clients, add SmoothUI to the `registries` object in your project's `components.json`. If the file does not exist yet, run `npx shadcn@latest init` first.
 
 ```json title="components.json"
 {
   "registries": {
-    // [!code highlight]
     "@smoothui": "https://smoothui.dev/r/{name}.json"
   }
 }
 ```
 
-<BodyText>
-**Run the following command** in your project:
-</BodyText>
+## Connect your client
 
-<Tabs items={['pnpm', 'npm', 'yarn', 'bun']} defaultIndex={0}>
+<McpClientTabs>
 
-<Tab value="pnpm">
+<McpClientPanel value="claude">
 
-```shell title="Terminal"
-pnpm dlx shadcn@latest mcp init --client claude
-```
+Run this command from your project root:
 
-</Tab>
-
-<Tab value="npm">
-
-```shell title="Terminal"
+```bash title="Terminal"
 npx shadcn@latest mcp init --client claude
 ```
 
-</Tab>
+Restart Claude Code, approve the project server if prompted, and run `/mcp` to check its status.
 
-<Tab value="yarn">
+</McpClientPanel>
 
-```shell title="Terminal"
-yarn dlx shadcn@latest mcp init --client claude
-```
+<McpClientPanel value="cursor">
 
-</Tab>
+Run this command from your project root:
 
-<Tab value="bun">
-
-```shell title="Terminal"
-bunx shadcn@latest mcp init --client claude
-```
-
-</Tab>
-
-</Tabs>
-
-<BodyText>
-**Restart Claude Code** and try the following prompts:
-</BodyText>
-
-- Show me the components in the smoothui registry
-- Create a landing page using items from the smoothui registry
-- Install the SiriOrb component from smoothui
-
-<BodyText>
-**Note:** You can use `/mcp{:js}` command in Claude Code to debug the MCP server.
-</BodyText>
-
-</div>
-
-</Tab>
-
-<Tab value="Cursor">
-
-<div className="space-y-4">
-
-<BodyText>
-**Configure your registry** in your `components.json{:js}` file:
-</BodyText>
-
-```json title="components.json"
-{
-  "registries": {
-    // [!code highlight]
-    "@smoothui": "https://smoothui.dev/r/{name}.json"
-  }
-}
-```
-
-<BodyText>
-**Run the following command** in your project:
-</BodyText>
-
-<Tabs items={['pnpm', 'npm', 'yarn', 'bun']} defaultIndex={0}>
-
-<Tab value="pnpm">
-
-```shell title="Terminal"
-pnpm dlx shadcn@latest mcp init --client cursor
-```
-
-</Tab>
-
-<Tab value="npm">
-
-```shell title="Terminal"
+```bash title="Terminal"
 npx shadcn@latest mcp init --client cursor
 ```
 
-</Tab>
+Open **Cursor Settings → Tools & MCP** and enable the project’s shadcn server.
 
-<Tab value="yarn">
+</McpClientPanel>
 
-```shell title="Terminal"
-yarn dlx shadcn@latest mcp init --client cursor
-```
+<McpClientPanel value="vscode">
 
-</Tab>
+Run this command from your project root:
 
-<Tab value="bun">
-
-```shell title="Terminal"
-bunx shadcn@latest mcp init --client cursor
-```
-
-</Tab>
-
-</Tabs>
-
-<BodyText>
-Open **Cursor Settings** and **Enable the MCP server** for shadcn. Then try the following prompts:
-</BodyText>
-
-- Show me the components in the smoothui registry
-- Create a landing page using items from the smoothui registry
-- Install the SiriOrb component from smoothui
-
-</div>
-
-</Tab>
-
-<Tab value="VS Code">
-
-<div className="space-y-4">
-
-<BodyText>
-**Configure your registry** in your `components.json{:js}` file:
-</BodyText>
-
-```json title="components.json"
-{
-  "registries": {
-    // [!code highlight]
-    "@smoothui": "https://smoothui.dev/r/{name}.json"
-  }
-}
-```
-
-<BodyText>
-**Run the following command** in your project:
-</BodyText>
-
-<Tabs items={['pnpm', 'npm', 'yarn', 'bun']} defaultIndex={0}>
-
-<Tab value="pnpm">
-
-```shell title="Terminal"
-pnpm dlx shadcn@latest mcp init --client vscode
-```
-
-</Tab>
-
-<Tab value="npm">
-
-```shell title="Terminal"
+```bash title="Terminal"
 npx shadcn@latest mcp init --client vscode
 ```
 
-</Tab>
+Open `.vscode/mcp.json`, start the shadcn server, then enable its tools in GitHub Copilot Chat.
 
-<Tab value="yarn">
+</McpClientPanel>
 
-```shell title="Terminal"
-yarn dlx shadcn@latest mcp init --client vscode
+<McpClientPanel value="codex">
+
+Use the [Codex CLI](https://developers.openai.com/codex/mcp) to register the local server:
+
+```bash title="Terminal"
+codex mcp add shadcn -- npx -y shadcn@latest mcp
 ```
 
-</Tab>
+Restart Codex, then start a session from the project with `components.json`. Use `codex mcp list` to check the registration.
 
-<Tab value="bun">
+</McpClientPanel>
 
-```shell title="Terminal"
-bunx shadcn@latest mcp init --client vscode
-```
+<McpClientPanel value="chatgpt">
 
-</Tab>
+[ChatGPT custom MCP plugins](https://developers.openai.com/api/docs/guides/custom-mcp-server) connect to a remote server over HTTP. The shadcn server above is a local command, and SmoothUI does not host a ChatGPT MCP endpoint. The registry URL is not an MCP server URL.
 
-</Tabs>
+In ChatGPT, share the [SmoothUI documentation index](/llms.txt) or [full documentation](/llms-full.txt) as context. To install components directly into a local project, use Codex or one of the editor clients instead.
 
-<BodyText>
-Open `.vscode/mcp.json{:js}` and click **Start** next to the shadcn server. Then try the following prompts with GitHub Copilot:
-</BodyText>
+</McpClientPanel>
 
-- Show me the components in the smoothui registry
-- Create a landing page using items from the smoothui registry
-- Install the SiriOrb component from smoothui
+</McpClientTabs>
 
-</div>
+## Try a prompt
 
-</Tab>
+- Show me the components in the `@smoothui` registry.
+- Install `@smoothui/siri-orb` in this project.
+- Show me how to use the component you installed.
 
-</Tabs>
-
-<Divider orientation="horizontal" className="relative" />
-
-## Example Prompts
-
-<BodyText>
-Once MCP is configured, you can use these prompts with your AI assistant:
-</BodyText>
-
-<div className="space-y-4">
-
-<div className="bg-primary/50 rounded-lg border p-4">
-  <h3 className="mb-2 font-semibold">Component Discovery</h3>
-  <ul className="list-inside space-y-1">
-    <li>&ldquo;Show me all available components in the smoothui registry&rdquo;</li>
-    <li>&ldquo;What animation components are available in smoothui?&rdquo;</li>
-    <li>&ldquo;List all interactive components from smoothui&rdquo;</li>
-  </ul>
-</div>
-
-<div className="bg-primary/50 rounded-lg border p-4">
-  <h3 className="mb-2 font-semibold">Component Installation</h3>
-  <ul className="list-inside space-y-1">
-    <li>&ldquo;Install the SiriOrb component from smoothui&rdquo;</li>
-    <li>&ldquo;Add the RichPopover component to my project&rdquo;</li>
-    <li>&ldquo;Install multiple components: SiriOrb, FloatInput, and ScrollableCardStack&rdquo;</li>
-  </ul>
-</div>
-
-<div className="bg-primary/50 rounded-lg border p-4">
-  <h3 className="mb-2 font-semibold">Component Usage</h3>
-  <ul className="list-inside space-y-1">
-    <li>&ldquo;Create a landing page using the SiriOrb component&rdquo;</li>
-    <li>&ldquo;Show me how to use the ScrollableCardStack component&rdquo;</li>
-    <li>&ldquo;Build a dashboard with smoothui components&rdquo;</li>
-  </ul>
-</div>
-
-</div>
-
-<Divider orientation="horizontal" className="relative" />
-
-## Learn More
-
-<Cards className="md:grid-cols-2">
-
-<Card title="AI Integration" href="/docs/guides/ai-integration">
-  Full overview of all AI integration options — MCP, REST API, and machine-readable catalogs.
-</Card>
-
-<Card title="REST API" href="/docs/guides/api">
-  Complete API reference for programmatic access to the component catalog.
-</Card>
-
-</Cards>
-
-<BodyText>
-You can also read more about the shadcn MCP protocol in the <a href="https://ui.shadcn.com/docs/mcp" target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">shadcn MCP documentation</a>.
-</BodyText>
+For a different way to browse the catalog, see the [AI integration guide](/docs/guides/ai-integration) or [REST API](/docs/guides/api).

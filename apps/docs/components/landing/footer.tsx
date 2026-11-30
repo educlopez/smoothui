@@ -146,7 +146,7 @@ function PinkAtmosphere({
   return (
     <div
       aria-hidden
-      className="mask-t-from-0% mask-t-to-18% mask-b-from-48% mask-b-to-82% dark:mask-t-to-22% pointer-events-none absolute inset-0"
+      className="landing-accent-art mask-t-from-0% mask-t-to-18% mask-b-from-48% mask-b-to-82% dark:mask-t-to-22% pointer-events-none absolute inset-0"
       ref={bandRef}
     >
       {showPhoto ? (

@@ -1,6 +1,7 @@
 "use client";
 
 import { AddToKitButton } from "@docs/components/add-to-kit-button";
+import { DocsTabButton } from "@docs/components/docs-tab-button";
 import { FloatCopyAction } from "@docs/components/float-copy-action";
 import {
   PackageManagerIcon,
@@ -11,10 +12,8 @@ import type { PackageManager } from "@docs/hooks/use-package-manager";
 import { usePackageManager } from "@docs/hooks/use-package-manager";
 import { prettify } from "@docs/lib/kit-context";
 import { cn } from "@repo/shadcn-ui/lib/utils";
-import { DURATION_INSTANT, SPRING_SNAPPY } from "@repo/smoothui/lib/animation";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { ChevronDown } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { type ComponentPropsWithoutRef, useId } from "react";
 
 interface InstallerProps {
@@ -96,7 +95,6 @@ export const Installer = ({ packageName, addToKit = true }: InstallerProps) => {
   // "how do I install this", and they should not disagree.
   const [activeTab, setActiveTab] = useInstallCli();
   const [activePm, setActivePm] = usePackageManager();
-  const reduceMotion = useReducedMotion();
   const selectionId = useId();
 
   const smoothuiCommand = `npx smoothui-cli add ${packageName}`;
@@ -116,25 +114,16 @@ export const Installer = ({ packageName, addToKit = true }: InstallerProps) => {
         <fieldset className="flex min-w-0 items-center gap-0.5">
           <legend className="sr-only">Install CLI</legend>
           {CLI_TABS.map(({ Icon, id, label }) => (
-            <button
+            <DocsTabButton
               aria-pressed={activeTab === id}
-              className="docs-inset-control install-tab install-cli-tab state-transition relative isolate text-muted-foreground hover:text-foreground aria-pressed:text-foreground"
               key={id}
               onClick={() => setActiveTab(id)}
-              type="button"
+              selected={activeTab === id}
+              selectionId={selectionId}
             >
-              {activeTab === id ? (
-                <motion.span
-                  aria-hidden="true"
-                  className="docs-inset-control pointer-events-none absolute inset-0 -z-10 border border-border bg-card"
-                  data-install-selection=""
-                  layoutId={selectionId}
-                  transition={reduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
-                />
-              ) : null}
               <Icon />
               {label}
-            </button>
+            </DocsTabButton>
           ))}
         </fieldset>
 

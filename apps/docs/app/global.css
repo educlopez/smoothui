@@ -45,6 +45,7 @@
 }
 
 :root {
+  --landing-art-hue: 0deg;
   --color-bt-gray: var(--bt-gray);
   --color-contrast-higher: #fff;
   --color-contrast-highest: #fff;
@@ -165,16 +166,71 @@ h1 .text-muted-foreground {
 #nd-page :is(p, li) strong {
   font-weight: 500;
   color: var(--color-foreground);
-  text-decoration-color: var(--color-smooth-600);
 }
 
-/* Fumadocs prose paints link underlines with --color-fd-primary (brand).
-   Keep link text ink; underlines use the DS mid gray. */
-.prose
-:where(a:not([data-card])):not(
-  :where([class~="not-prose"], [class~="not-prose"] *)
-) {
-  text-decoration-color: var(--color-smooth-600);
+#nd-page .prose a:not([data-card], :where(.not-prose, .not-prose *)) {
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 36%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+#nd-page
+  .prose
+  a:not([data-card], :where(.not-prose, .not-prose *)):is(
+    :hover,
+    :focus-visible
+  ) {
+  text-decoration-color: currentColor;
+}
+
+/* Only the Fumadocs prose accordions: keep its keyboard, anchors and copy. */
+#nd-page
+  .prose
+  [data-orientation="vertical"]:has(> [data-state] > [data-accordion-value]) {
+  background: transparent;
+  border: 0;
+}
+
+#nd-page .prose [data-accordion-value] {
+  min-height: 44px;
+  margin: 0;
+  border-radius: var(--radius-md);
+}
+
+#nd-page .prose [data-accordion-value]:hover {
+  background-color: var(--color-muted);
+}
+
+#nd-page .prose [data-accordion-value] > button[aria-expanded] {
+  min-height: 44px;
+  padding-block: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+#nd-page .prose [data-accordion-value] > button[aria-label="Copy Link"] {
+  min-width: 40px;
+  min-height: 40px;
+  margin-inline-end: 0.125rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #nd-page
+    .prose
+    [data-accordion-value]:not(:hover, :focus-within)
+    > button[aria-label="Copy Link"] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nd-page .prose [data-accordion-value] + [role="region"] {
+    animation: none;
+  }
+}
+
+.landing-accent-art {
+  filter: hue-rotate(var(--landing-art-hue, 0deg));
 }
 
 .group:hover h3 {
