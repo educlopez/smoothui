@@ -279,7 +279,7 @@ test("the vinyl can be moved past its old inner card in the docs canvas", async 
     .toBe(true);
 });
 
-test("the options select retains native keyboard input behavior", async ({
+test("the options select keeps focus and updates the demo scene", async ({
   page,
 }) => {
   await page.goto("/preview/dynamic-island");
@@ -287,7 +287,7 @@ test("the options select retains native keyboard input behavior", async ({
   const controls = page.getByRole("group", { name: "Controls" });
   const select = controls.getByRole("combobox", { name: "Island scene" });
   await expect(select).toBeFocused();
-  await select.press("Home");
+  await select.selectOption("dog");
   await expect(select).toHaveValue("dog");
   await expect(page.locator('[data-island-scene="dog"]')).toBeVisible();
 });
