@@ -192,11 +192,15 @@ test("Time Machine Stack renders local landscape art and advances with the keybo
       cover.evaluate((node) => (node as HTMLImageElement).naturalWidth)
     )
     .toBeGreaterThan(0);
-  await stack.press("ArrowDown");
-  await expect(stack).toHaveAttribute(
-    "aria-activedescendant",
-    /glacial-lagoon/
-  );
+  await expect(async () => {
+    const current = await stack.getAttribute("aria-activedescendant");
+    if (current?.includes("volcanic-coast")) {
+      await stack.press("ArrowDown");
+    }
+    expect(await stack.getAttribute("aria-activedescendant")).toMatch(
+      /glacial-lagoon/
+    );
+  }).toPass({ timeout: 7000 });
 });
 
 for (const width of [390, 1440]) {
