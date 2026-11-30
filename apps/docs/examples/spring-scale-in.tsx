@@ -2,15 +2,12 @@
 
 import SpringScaleIn from "@repo/smoothui/components/spring-scale-in";
 
-const SpringScaleInDemo = () => (
-  <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 text-center">
-    <SpringScaleIn className="font-bold text-4xl tracking-tight">
-      Think different.
-    </SpringScaleIn>
-    <SpringScaleIn className="text-lg text-muted-foreground" delay={400}>
-      Per-word spring scale reveal.
-    </SpringScaleIn>
-  </div>
-);
-
-export default SpringScaleInDemo;
+export default function SpringScaleInDemo() {
+  return (
+    <div className="grid min-h-56 w-full place-items-center px-4 text-center">
+      <SpringScaleIn className="font-allo-display font-semibold text-4xl tracking-tight sm:text-5xl">
+        Nothing stands still.
+      </SpringScaleIn>
+    </div>
+  );
+}

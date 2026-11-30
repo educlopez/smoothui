@@ -2,16 +2,25 @@
 
 import type { OrbitalImageWheelItem } from "@repo/smoothui/components/orbital-image-wheel";
 import OrbitalImageWheel from "@repo/smoothui/components/orbital-image-wheel";
-import { approvedAbstracts } from "@smoothui/data/scenes";
+import { GALLERY_ART } from "./shared/gallery-art";
 
-const items: OrbitalImageWheelItem[] = approvedAbstracts
-  .slice(0, 8)
-  .map((scene) => ({
-    alt: scene.alt,
-    id: scene.id,
-    image: `${scene.src}?tr=w-160,h-160,f-auto`,
-    label: scene.id.split("-").join(" "),
-  }));
+const MOTIFS = [
+  "alpine",
+  "forest",
+  "coast",
+  "glacier",
+  "terraces",
+  "dunes",
+  "estuary",
+  "river",
+] as const;
+
+const items: OrbitalImageWheelItem[] = MOTIFS.map((id) => ({
+  alt: GALLERY_ART[id].alt,
+  id,
+  image: GALLERY_ART[id].src,
+  label: id,
+}));
 
 export default function OrbitalImageWheelDemo() {
   return (

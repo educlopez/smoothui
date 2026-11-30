@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ShaderRevealNoiseTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["wind", "alpine"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ShaderRevealNoiseTransition
         className={className}
@@ -13,7 +14,6 @@ const ShaderRevealNoiseTransitionDemo = () => (
         {children}
       </ShaderRevealNoiseTransition>
     )}
-    scene="signal"
   />
 );
 

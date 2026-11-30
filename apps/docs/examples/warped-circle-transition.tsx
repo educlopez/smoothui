@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const WarpedCircleTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["yoga", "canyon"]}
     renderTransition={({ children, className, transitionKey }) => (
       <WarpedCircleTransition
         className={className}
@@ -13,7 +14,6 @@ const WarpedCircleTransitionDemo = () => (
         {children}
       </WarpedCircleTransition>
     )}
-    scene="subject"
   />
 );
 

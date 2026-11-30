@@ -21,9 +21,6 @@ const INPUT_AREA =
 const INPUT_FOCUS =
   "focus-ring outline-none has-focus-visible:ring-inset has-focus-visible:ring-ring/80 has-focus-visible:ring-[3px]";
 
-export const demoOptionPill =
-  "focus-ring state-transition inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-foreground/12 bg-card px-3.5 font-medium text-foreground text-sm shadow-sm outline-none hover:bg-muted aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-smooth-1000 dark:aria-pressed:text-smooth-50";
-
 interface OptionsSize {
   closedHeight: number;
   closedWidth: number;

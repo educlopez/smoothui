@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const PrismSweepTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["canyon", "river"]}
     renderTransition={({ children, className, transitionKey }) => (
       <PrismSweepTransition
         className={className}
@@ -15,7 +16,6 @@ const PrismSweepTransitionDemo = () => (
         {children}
       </PrismSweepTransition>
     )}
-    scene="signal"
   />
 );
 

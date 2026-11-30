@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ShaderRevealLumaTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["cinema", "supper"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ShaderRevealLumaTransition
         className={className}
@@ -13,7 +14,6 @@ const ShaderRevealLumaTransitionDemo = () => (
         {children}
       </ShaderRevealLumaTransition>
     )}
-    scene="editorial"
   />
 );
 

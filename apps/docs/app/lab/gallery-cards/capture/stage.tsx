@@ -7,6 +7,7 @@ import BreakableVinyl from "@repo/smoothui/components/breakable-vinyl";
 import { StatusIsland } from "@repo/smoothui/components/dynamic-island";
 import { Music2 } from "lucide-react";
 import { useRef } from "react";
+import { CaptureReady } from "./ready";
 
 const SONG = {
   albumImageUrl: "/examples/dynamic-island/hybrid-theory.webp",
@@ -19,11 +20,14 @@ export function CaptureStage({ scene }: { scene: SceneSlug }) {
   const bounds = useRef<HTMLDivElement>(null);
   return (
     <div
-      className="light relative isolate grid h-[280px] w-[480px] place-items-center overflow-hidden bg-muted"
+      className="light relative isolate grid min-h-dvh w-full place-items-center overflow-hidden bg-muted"
       data-clip-stage=""
     >
+      <style>{"nextjs-portal { display: none !important }"}</style>
+      <CaptureReady />
       {scene === "dynamic-island" && (
         <StatusIsland
+          className="scale-125"
           detail={<SongView song={SONG} />}
           label="Now playing"
           pill={

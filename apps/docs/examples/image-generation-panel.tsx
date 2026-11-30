@@ -4,53 +4,49 @@ import ImageGenerationPanel, {
   type ImageGenerationImage,
   type ImageGenerationStatus,
 } from "@repo/smoothui/components/image-generation-panel";
-import { sceneById } from "@smoothui/data/scenes";
-import { useInView } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { GALLERY_ART } from "./shared/gallery-art";
 
-const SCRIPTED_PROMPT =
-  "saturated color fields, heavy optical blur, fine film grain";
+const SCRIPTED_PROMPT = "An isolated coast in warm evening light";
 
 const ASPECT_RATIO = "16 / 9";
-const RESULT_WIDTH = 1024;
-const RESULT_HEIGHT = 576;
-/** Small enough that `image-rendering: pixelated` gives real chunky blocks. */
-const PREVIEW_WIDTH = 32;
-const PREVIEW_HEIGHT = 18;
-
 /** Start replaying once a quarter of the panel is on screen. */
 const IN_VIEW_AMOUNT = 0.25;
 
-const TYPE_MS = 26;
+const TYPE_MS = 22;
 const LEAD_IN_MS = 400;
 const QUEUE_MS = 500;
-const RAMP_MS = 3200;
+const RAMP_MS = 2300;
 const HOLD_MS = 2600;
 
 /** Two decimals is all the resolve needs — it caps the ramp at ~100 renders. */
 const PROGRESS_QUANTUM = 100;
 
 /** Cycled per run, so re-generating returns a different picture each time. */
-const RESULTS = [
-  sceneById("coral-lavender"),
-  sceneById("amber-violet"),
-  sceneById("cobalt-pink"),
-  sceneById("cyan-tangerine"),
-].filter((scene): scene is NonNullable<typeof scene> => scene !== undefined);
+const RESULTS = ["volcanic-coast", "tidal-cove", "turquoise-canyon"] as const;
+const SCENES = [
+  GALLERY_ART.coast,
+  GALLERY_ART.cove,
+  GALLERY_ART.river,
+] as const;
 
 const makeImage = (batch: number): ImageGenerationImage[] => {
-  const scene = RESULTS[batch % RESULTS.length];
+  const index = batch % SCENES.length;
+  const scene = SCENES[index] ?? SCENES[0];
+  const result = RESULTS[index] ?? RESULTS[0];
   return [
     {
       alt: scene.alt,
-      id: `${batch}`,
-      preview: `${scene.src}?tr=w-${PREVIEW_WIDTH},h-${PREVIEW_HEIGHT},f-auto`,
-      src: `${scene.src}?tr=w-${RESULT_WIDTH},h-${RESULT_HEIGHT},f-auto`,
+      id: String(batch),
+      preview: `/examples/gallery-art/preview-${result}.webp`,
+      src: scene.src,
     },
   ];
 };
 
 export default function ImageGenerationPanelDemo() {
+  const reduced = useReducedMotion();
   const [prompt, setPrompt] = useState("");
   const [typing, setTyping] = useState(true);
   const [status, setStatus] = useState<ImageGenerationStatus>("idle");
@@ -79,8 +75,15 @@ export default function ImageGenerationPanelDemo() {
   // The panel is worthless as a still frame, so the demo plays the whole cycle
   // and loops it: prompt types into the bar, request queues, the tile resolves
   // out of its mosaic under the scan sweep. Nobody has to press anything.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `run` is a restart token — bumping it must tear the loop down and start a fresh cycle, so it belongs in the deps even though the body never reads it
   useEffect(() => {
+    if (reduced) {
+      setPrompt(SCRIPTED_PROMPT);
+      setImages(makeImage(run));
+      setProgress(1);
+      setStatus("done");
+      setTyping(false);
+      return;
+    }
     if (!isPlaying) {
       return;
     }
@@ -135,8 +138,8 @@ export default function ImageGenerationPanelDemo() {
 
     const cycle = async () => {
       while (!cancelled) {
-        batchRef.current += 1;
         const batch = batchRef.current;
+        batchRef.current += 1;
 
         setStatus("idle");
         setTyping(true);
@@ -183,7 +186,7 @@ export default function ImageGenerationPanelDemo() {
         window.clearTimeout(id);
       }
     };
-  }, [isPlaying, run]);
+  }, [isPlaying, reduced, run]);
 
   return (
     <div className="flex w-full justify-center px-4 py-8" ref={stageRef}>
