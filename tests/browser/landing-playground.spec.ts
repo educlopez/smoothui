@@ -340,9 +340,11 @@ for (const width of [390, 1440]) {
     await expect(avatar.getByRole("button").first()).toBeFocused();
     const island = page.locator('[data-showcase="dynamic-island"]');
     await island.scrollIntoViewIfNeeded();
-    for (const state of ["ring", "timer", "idle"]) {
-      await island.getByRole("button", { exact: true, name: state }).click();
-    }
+    await expect(island.locator("[data-island-scene]")).toHaveAttribute(
+      "inert",
+      ""
+    );
+    await expect(island.getByRole("button")).toHaveCount(0);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBeLessThanOrEqual(width);
