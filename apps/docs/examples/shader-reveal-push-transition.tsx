@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ShaderRevealPushTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["alpine", "forest"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ShaderRevealPushTransition
         className={className}
@@ -13,7 +14,6 @@ const ShaderRevealPushTransitionDemo = () => (
         {children}
       </ShaderRevealPushTransition>
     )}
-    scene="editorial"
   />
 );
 

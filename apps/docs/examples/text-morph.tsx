@@ -1,131 +1,67 @@
 "use client";
 
-import SmoothButton from "@repo/smoothui/components/smooth-button";
 import TextMorph from "@repo/smoothui/components/text-morph";
-import { useEffect, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  DemoOptionButton,
+  DemoOptionSelect,
+  DemoOptionsPanel,
+} from "./demo-options";
 
-type Step = {
-  detail: string;
-  id: string;
-  progress: number;
-  status: string;
-};
-
-const STEPS: Step[] = [
-  {
-    detail: "Waiting for a free build runner",
-    id: "queued",
-    progress: 0,
-    status: "Queued",
-  },
-  {
-    detail: "Waiting for the bundler to finish",
-    id: "building",
-    progress: 38,
-    status: "Building",
-  },
-  {
-    detail: "Waiting for the edge to pick it up",
-    id: "deploying",
-    progress: 76,
-    status: "Deploying",
-  },
-  {
-    detail: "Waiting is over, the build is live",
-    id: "deployed",
-    progress: 100,
-    status: "Deployed",
-  },
+const WORDS: readonly string[] = [
+  "Queued",
+  "Building",
+  "Deploying",
+  "Deployed",
 ];
-
-const STEP_INTERVAL_MS = 2200;
-const PERCENT = 100;
+const OPTIONS = WORDS.map((value) => ({ label: value, value }));
 
 export default function TextMorphDemo() {
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root, { amount: 0.65 });
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [playing, setPlaying] = useState(true);
+  const word = WORDS[index] ?? "Queued";
 
   useEffect(() => {
-    if (!isPlaying) {
+    if (!visible || reduceMotion || !playing || index === WORDS.length - 1) {
       return;
     }
-    const intervalId = setInterval(() => {
-      setIndex((prev) => (prev + 1) % STEPS.length);
-    }, STEP_INTERVAL_MS);
-    return () => clearInterval(intervalId);
-  }, [isPlaying]);
-
-  const step = STEPS[index] ?? STEPS[0];
-
-  const handlePick = (nextIndex: number) => {
-    setIndex(nextIndex);
-    setIsPlaying(false);
-  };
+    const timeout = window.setTimeout(() => setIndex(index + 1), 780);
+    return () => window.clearTimeout(timeout);
+  }, [index, playing, reduceMotion, visible]);
 
   return (
-    <div className="flex h-full w-full flex-col justify-between gap-6">
-      <div className="flex flex-col gap-3">
-        <span className="font-medium text-[11px] text-muted-foreground uppercase tracking-[0.14em]">
-          Deployment
-        </span>
-
-        <TextMorph
-          as="p"
-          className="font-semibold text-5xl text-foreground tracking-tight sm:text-6xl"
-          text={step.status}
+    <div className="grid min-h-56 w-full place-items-center" ref={root}>
+      <TextMorph
+        as="p"
+        className="font-allo-display font-semibold text-5xl text-foreground tracking-tight sm:text-6xl"
+        text={word}
+      />
+      <DemoOptionsPanel>
+        <DemoOptionSelect
+          label="State"
+          onChange={(event) => {
+            const next = WORDS.indexOf(event.currentTarget.value);
+            if (next >= 0) {
+              setPlaying(false);
+              setIndex(next);
+            }
+          }}
+          options={OPTIONS}
+          value={word}
         />
-
-        <TextMorph
-          as="p"
-          className="max-w-md text-lg text-muted-foreground"
-          mode="words"
-          text={step.detail}
-        />
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex items-baseline justify-between">
-          <span className="text-muted-foreground text-sm">Progress</span>
-          <TextMorph
-            align="end"
-            className="font-semibold text-3xl text-foreground tabular-nums"
-            text={`${step.progress}%`}
-          />
-        </div>
-
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
-          <div
-            className="h-full origin-left rounded-full bg-brand transition-transform duration-[400ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
-            style={{ transform: `scaleX(${step.progress / PERCENT})` }}
-          />
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        {STEPS.map((entry, entryIndex) => (
-          <SmoothButton
-            aria-pressed={entryIndex === index}
-            color={entryIndex === index ? "accent" : "neutral"}
-            key={entry.id}
-            onClick={() => handlePick(entryIndex)}
-            shape="pill"
-            size="sm"
-            variant={entryIndex === index ? "solid" : "soft"}
-          >
-            {entry.status}
-          </SmoothButton>
-        ))}
-
-        <SmoothButton
-          className="ml-auto"
-          onClick={() => setIsPlaying((playing) => !playing)}
-          shape="pill"
-          size="sm"
-          variant="ghost"
+        <DemoOptionButton
+          onClick={() => {
+            setIndex(reduceMotion ? (index + 1) % WORDS.length : 0);
+            setPlaying(true);
+          }}
         >
-          <TextMorph text={isPlaying ? "Pause" : "Play"} />
-        </SmoothButton>
-      </div>
+          {reduceMotion ? "Next state" : "Replay"}
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

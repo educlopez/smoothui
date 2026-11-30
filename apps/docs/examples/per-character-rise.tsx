@@ -2,15 +2,12 @@
 
 import PerCharacterRise from "@repo/smoothui/components/per-character-rise";
 
-const PerCharacterRiseDemo = () => (
-  <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 text-center">
-    <PerCharacterRise className="font-bold text-4xl tracking-tight">
-      Think different.
-    </PerCharacterRise>
-    <PerCharacterRise className="text-lg text-muted-foreground" delay={400}>
-      Crisp per-character rise.
-    </PerCharacterRise>
-  </div>
-);
-
-export default PerCharacterRiseDemo;
+export default function PerCharacterRiseDemo() {
+  return (
+    <div className="grid min-h-56 w-full place-items-center px-4 text-center">
+      <PerCharacterRise className="font-allo-display font-semibold text-5xl tracking-tight">
+        Type in flight.
+      </PerCharacterRise>
+    </div>
+  );
+}

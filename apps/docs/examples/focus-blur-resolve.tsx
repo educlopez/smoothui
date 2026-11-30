@@ -2,15 +2,12 @@
 
 import FocusBlurResolve from "@repo/smoothui/components/focus-blur-resolve";
 
-const FocusBlurResolveDemo = () => (
-  <div className="flex min-h-[300px] flex-col items-center justify-center gap-6 text-center">
-    <FocusBlurResolve className="font-bold text-5xl tracking-tight">
-      Clarity from chaos.
-    </FocusBlurResolve>
-    <FocusBlurResolve className="text-lg text-muted-foreground" delay={400}>
-      Focus pull from heavy blur to crisp.
-    </FocusBlurResolve>
-  </div>
-);
-
-export default FocusBlurResolveDemo;
+export default function FocusBlurResolveDemo() {
+  return (
+    <div className="grid min-h-56 w-full place-items-center px-4 text-center">
+      <FocusBlurResolve className="font-allo-display font-semibold text-4xl tracking-tight">
+        The coast is clear.
+      </FocusBlurResolve>
+    </div>
+  );
+}

@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ShaderRevealStripesTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["terraces", "river"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ShaderRevealStripesTransition
         className={className}
@@ -13,7 +14,6 @@ const ShaderRevealStripesTransitionDemo = () => (
         {children}
       </ShaderRevealStripesTransition>
     )}
-    scene="editorial"
   />
 );
 

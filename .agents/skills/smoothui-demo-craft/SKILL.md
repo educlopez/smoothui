@@ -16,6 +16,11 @@ and control panel; do not copy portfolio application state into a library demo.
    instructions, captions, repeated state samples, or marketing copy inside
    the stage. Preserve the component's actual content and accessible names.
    Put explanations in the docs. Check the default without reading the docs.
+   For transitions use two distinct states of the same subject at the same
+   size. Skip mock dashboards, explanatory labels and decorative toolbars.
+   Browse the static catalogue as well as the clips. Give every transition a
+   distinct opening image, use local reviewed images or original fictitious
+   marks for visual examples, and avoid numbering rows just to fill a stage.
 2. **Separate the controls.** Use one compact token-based panel separate from the
    stage. Use segmented buttons for a few modes, a select for a longer list,
    switches for toggles, and labelled sliders for continuous values. Use text
@@ -23,9 +28,15 @@ and control panel; do not copy portfolio application state into a library demo.
    Randomize only when the number of independent settings makes them useful.
    Pick a good default; if a demo runs itself, stop when the visitor takes over
    and don't autoplay with reduced motion.
+   Record only the stage, without Options. Check the poster and moving frames
+   at card size; a non-empty recording can still show the fallback or crop the
+   main interaction.
+   Wait for imagery to decode and check the composition at actual card size.
+   For marks in round or square buttons, constrain both dimensions and leave
+   optical padding around the path.
 3. **Use real interactions.** Provide keyboard and touch equivalents. Keep
    focus visible, click targets at least 40 px, and test a 375 px viewport.
-   Use the shared `DemoOptionsPanel`, row controls or `demoOptionPill` in
+   Use the shared `DemoOptionsPanel` and its row controls in
    `apps/docs/examples/demo-options.tsx`. Dock them at the bottom right of
    the live canvas using the shared portfolio float surface (graphite, 10 px
    outer radius, 4 px trigger radius). Every

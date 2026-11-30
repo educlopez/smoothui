@@ -2,15 +2,12 @@
 
 import PerWordCrossfade from "@repo/smoothui/components/per-word-crossfade";
 
-const PerWordCrossfadeDemo = () => (
-  <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 text-center">
-    <PerWordCrossfade className="font-bold text-4xl tracking-tight">
-      Think different.
-    </PerWordCrossfade>
-    <PerWordCrossfade className="text-lg text-muted-foreground" delay={400}>
-      Per-word crossfade reveal.
-    </PerWordCrossfade>
-  </div>
-);
-
-export default PerWordCrossfadeDemo;
+export default function PerWordCrossfadeDemo() {
+  return (
+    <div className="grid min-h-56 w-full place-items-center px-4 text-center">
+      <PerWordCrossfade className="font-allo-display font-semibold text-3xl tracking-tight sm:text-5xl">
+        Good things take time.
+      </PerWordCrossfade>
+    </div>
+  );
+}

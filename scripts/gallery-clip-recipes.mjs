@@ -260,7 +260,7 @@ for (const slug of timed) {
   recipes.set(slug, { kind: "auto" });
 }
 for (const slug of transitions) {
-  recipes.set(slug, { kind: "auto", ms: 2700 });
+  recipes.set(slug, { kind: "auto", ms: 2900, poster: 0 });
 }
 
 for (const slug of [
@@ -429,12 +429,10 @@ for (const [slug, step] of [
   [
     "apple-invites",
     {
-      dx: 120,
-      dy: 0,
-      kind: "drag",
-      ms: 3100,
-      selector: ".cursor-grab, [data-gallery-capture] img",
-      zoom: 0.66,
+      kind: "auto",
+      ms: 3300,
+      poster: 0,
+      waitForImages: '[data-gallery-capture] img[width="400"]',
     },
   ],
   ["book", { kind: "hoverText", name: "The art of smooth interfaces" }],
@@ -494,7 +492,18 @@ recipes.set(
   "orbital-image-wheel",
   decisive({ kind: "auto", ms: 3200, zoom: 0.78 })
 );
-recipes.set("aurora-curtain", decisive(click(/^Ember palette$/)));
+recipes.set("aurora-curtain", {
+  kind: "auto",
+  ms: 4400,
+  requireWebgl: true,
+});
+recipes.set("content-skeleton", { kind: "auto", ms: 2450, poster: 0 });
+recipes.set("emoji-reaction", decisive(click(/^Love\b/i)));
+recipes.set("dynamic-island", {
+  ...click(/^Now playing$/),
+  mode: "stage",
+  ms: 2800,
+});
 recipes.set(
   "tilt-card",
   decisive({ kind: "pointer", selector: "[data-gallery-tilt] > div" })
@@ -506,4 +515,26 @@ recipes.set("toggle", {
 recipes.set(
   "toolbar",
   decisive({ key: "ArrowRight", kind: "key", name: /^Bold$/, role: "button" })
+);
+recipes.set("text-morph", { kind: "auto", ms: 3300, poster: 0 });
+recipes.set("infinite-slider", { kind: "auto", ms: 3000, poster: 0 });
+recipes.set("page-preloader", { kind: "auto", ms: 3300 });
+recipes.set(
+  "parallax-layers",
+  decisive({
+    kind: "pointer",
+    ms: 2800,
+    selector: '[aria-label="Layered landscape"]',
+  })
+);
+recipes.set("shader-tint", decisive({ ...click(/^Sparkbites$/), ms: 3000 }));
+recipes.set(
+  "time-machine-stack",
+  decisive({ key: "ArrowDown", kind: "key", selector: '[role="listbox"]' })
+);
+recipes.set("image-generation-panel", { kind: "auto", ms: 4450 });
+recipes.set("svg-clip-mask", { kind: "auto", ms: 2900 });
+recipes.set(
+  "kinetic-type-scroll",
+  decisive({ kind: "scroll", ms: 3000, scrollStep: 26 })
 );

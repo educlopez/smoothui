@@ -205,6 +205,14 @@ async function act(page, recipe) {
     }
     case "scroll": {
       await page.mouse.move(255, 195);
+      if (recipe.scrollStep) {
+        for (let step = 0; step < 7; step += 1) {
+          // biome-ignore lint/performance/noAwaitInLoops: spread the scroll across distinct frames.
+          await page.mouse.wheel(0, recipe.scrollStep);
+          await sleep(130);
+        }
+        break;
+      }
       await page.mouse.wheel(0, 275);
       await sleep(350);
       await page.mouse.wheel(0, 180);
@@ -236,7 +244,7 @@ async function act(page, recipe) {
 
 async function capture(page, slug, recipe, folder) {
   const response = await page.goto(
-    `${BASE}/lab/gallery-cards/capture?mode=example&scene=${slug}${recipe.variant ? `&variant=${encodeURIComponent(recipe.variant)}` : ""}`,
+    `${BASE}/lab/gallery-cards/capture?mode=${recipe.mode ?? "example"}&scene=${slug}${recipe.variant ? `&variant=${encodeURIComponent(recipe.variant)}` : ""}`,
     {
       timeout: 8500,
       waitUntil: "domcontentloaded",
@@ -248,6 +256,29 @@ async function capture(page, slug, recipe, folder) {
   await page
     .locator("[data-capture-ready]")
     .waitFor({ state: "attached", timeout: 3300 });
+  if (recipe.requireWebgl) {
+    await page.locator("[data-gallery-capture] canvas").waitFor({
+      timeout: 2400,
+    });
+  }
+  if (recipe.waitForImages) {
+    await page.waitForFunction(
+      (selector) => {
+        const images = [...document.querySelectorAll(selector)];
+        return (
+          images.length > 0 &&
+          images.every(
+            (image) =>
+              image instanceof HTMLImageElement &&
+              image.complete &&
+              image.naturalWidth > 0
+          )
+        );
+      },
+      recipe.waitForImages,
+      { timeout: 4500 }
+    );
+  }
   if (recipe.kind === "reflow") {
     await page
       .locator("[data-responsive-block]")
@@ -392,7 +423,13 @@ async function main() {
   }, 52_000);
   try {
     server = await chromium.launchServer({
-      args: ["--enable-webgl", "--enable-unsafe-swiftshader"],
+      args: [
+        "--enable-webgl",
+        "--enable-unsafe-swiftshader",
+        ...(slugs.some((slug) => recipes.get(slug)?.requireWebgl)
+          ? ["--use-angle=swiftshader"]
+          : []),
+      ],
       channel: "chrome",
       timeout: 8000,
     });

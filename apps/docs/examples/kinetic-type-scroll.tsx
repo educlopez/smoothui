@@ -1,9 +1,8 @@
 "use client";
 
 import KineticTypeScroll from "@repo/smoothui/components/kinetic-type-scroll";
-import SmoothButton from "@repo/smoothui/components/smooth-button";
-import { ArrowDown, RotateCcw } from "lucide-react";
 import { useRef, useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
 const WORDS = [
   "Design",
@@ -21,7 +20,7 @@ export default function KineticTypeScrollDemo() {
   const [runId, setRunId] = useState(0);
 
   const handleReplay = () => {
-    containerRef.current?.scrollTo({ behavior: "smooth", top: 0 });
+    containerRef.current?.scrollTo({ behavior: "instant", top: 0 });
     setRunId((id) => id + 1);
   };
 
@@ -35,16 +34,16 @@ export default function KineticTypeScrollDemo() {
           // to the page and every offset is shifted by the panel's distance
           // down the document — which is why the wave used to run out of range
           // before it reached the last word.
-          className="relative h-[520px] overflow-y-auto overscroll-contain"
+          className="relative h-80 overflow-y-auto overscroll-contain"
           ref={containerRef}
         >
           {/* Sized so the phrase sits just below the fold at rest — its first
               line already peeking in, so the panel never reads as an empty box,
               but the scroll window still starts at zero rather than halfway
               through the wave. */}
-          <div className="flex h-[380px] items-center justify-center px-6" />
+          <div className="flex h-12 items-center justify-center px-6" />
 
-          <div className="flex h-[340px] items-center justify-center px-6">
+          <div className="flex h-48 items-center justify-center px-6">
             <KineticTypeScroll
               className="max-w-xl font-semibold text-[2.75rem] text-foreground leading-[1.15] tracking-tight sm:text-6xl"
               container={containerRef}
@@ -62,33 +61,11 @@ export default function KineticTypeScrollDemo() {
               of the panel, and this holds it there long enough to read. */}
           <div className="flex h-[340px] items-start justify-center px-6 pt-14" />
         </div>
-
-        {/* Rest-state affordance: the fade says the panel continues, the pill
-            says the panel is the thing you scroll. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-background to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center"
-        >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground/12 bg-background/90 px-3 py-1 font-medium text-muted-foreground text-xs shadow-black/5 shadow-sm backdrop-blur">
-            <ArrowDown className="size-3.5" />
-            Scroll inside the panel
-          </span>
-        </div>
       </div>
 
-      <SmoothButton
-        onClick={handleReplay}
-        shape="pill"
-        size="sm"
-        variant="outline"
-      >
-        <RotateCcw />
-        Replay
-      </SmoothButton>
+      <DemoOptionsPanel>
+        <DemoOptionButton onClick={handleReplay}>Reset scroll</DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

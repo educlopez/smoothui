@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const RadialCirclesTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["estuary", "cove"]}
     renderTransition={({ children, className, transitionKey }) => (
       <RadialCirclesTransition
         className={className}
@@ -13,7 +14,6 @@ const RadialCirclesTransitionDemo = () => (
         {children}
       </RadialCirclesTransition>
     )}
-    scene="subject"
   />
 );
 

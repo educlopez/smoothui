@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const OrganicMergeTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["forest", "terraces"]}
     renderTransition={({ children, className, transitionKey }) => (
       <OrganicMergeTransition
         className={className}
@@ -13,7 +14,6 @@ const OrganicMergeTransitionDemo = () => (
         {children}
       </OrganicMergeTransition>
     )}
-    scene="subject"
   />
 );
 

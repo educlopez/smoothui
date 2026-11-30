@@ -35,7 +35,11 @@ const ITEMS: ShaderTintItem[] = (
     // biome-ignore lint/performance/noImgElement: Unoptimized local SVG marks.
     <img
       alt=""
-      className="size-full dark:invert"
+      className={
+        id === "smoothui"
+          ? "size-5 object-contain dark:invert"
+          : "size-6 object-contain dark:invert"
+      }
       draggable={false}
       height={32}
       src={`/shader-tint/${id}.svg`}

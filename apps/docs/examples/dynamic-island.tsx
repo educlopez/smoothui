@@ -105,15 +105,11 @@ export default function PortfolioIslandDemo() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4">
+    <div className="mx-auto flex w-full max-w-lg flex-col items-center">
       <div
-        className="relative grid h-[260px] w-full place-items-center overflow-hidden rounded-xl bg-smooth-100 px-4 ring-1 ring-foreground/8"
+        className="grid min-h-60 w-full place-items-center px-4"
         data-island-scene={scene}
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[length:14px_14px] bg-[radial-gradient(currentColor_1px,transparent_1px)] text-foreground/10"
-        />
         <StatusIsland
           className="sm:scale-125"
           detail={
@@ -171,9 +167,29 @@ export default function PortfolioIslandDemo() {
 }
 
 function ViewsDemo() {
+  const [view, setView] = useState("idle");
+  const options = [
+    { label: "Weather", value: "idle" },
+    { label: "Call", value: "ring" },
+    { label: "Timer", value: "timer" },
+    { label: "Notification", value: "notification" },
+    { label: "Music", value: "music" },
+  ] as const;
+
   return (
-    <div className="flex min-h-64 items-center justify-center">
-      <DynamicIsland />
+    <div className="flex min-h-64 w-full flex-col items-center justify-center">
+      <DynamicIsland
+        showControls={false}
+        view={options.find(({ value }) => value === view)?.value ?? "idle"}
+      />
+      <DemoOptionsPanel>
+        <DemoOptionSelect
+          label="Island view"
+          onChange={(event) => setView(event.currentTarget.value)}
+          options={options}
+          value={view}
+        />
+      </DemoOptionsPanel>
     </div>
   );
 }
