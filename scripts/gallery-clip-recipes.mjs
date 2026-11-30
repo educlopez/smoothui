@@ -494,3 +494,16 @@ recipes.set(
   "orbital-image-wheel",
   decisive({ kind: "auto", ms: 3200, zoom: 0.78 })
 );
+recipes.set("aurora-curtain", decisive(click(/^Ember palette$/)));
+recipes.set(
+  "tilt-card",
+  decisive({ kind: "pointer", selector: "[data-gallery-tilt] > div" })
+);
+recipes.set("toggle", {
+  ...decisive(click(/^Italic$/)),
+  minDelta: 0.004,
+});
+recipes.set(
+  "toolbar",
+  decisive({ key: "ArrowRight", kind: "key", name: /^Bold$/, role: "button" })
+);

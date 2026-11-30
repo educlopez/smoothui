@@ -2,10 +2,12 @@
 
 import EmbossSurface from "@repo/smoothui/components/emboss-surface";
 import Squircle from "@repo/smoothui/components/squircle";
+import TiltCard from "@repo/smoothui/components/tilt-card";
 import {
   SmoothTweet,
   TweetSkeleton,
 } from "@repo/smoothui/components/tweet-card";
+import Image from "next/image";
 import { type ComponentProps, useEffect, useState } from "react";
 import tweet from "./tweet-fixture.json";
 
@@ -59,6 +61,30 @@ export function SurfaceScene({ slug }: { slug: string }) {
 
   if (slug === "tweet-card") {
     return <TweetScene />;
+  }
+
+  if (slug === "tilt-card") {
+    return (
+      <div data-gallery-tilt="">
+        <TiltCard
+          className="aspect-[4/3] w-72 overflow-hidden rounded-2xl"
+          glareOpacity={0.45}
+          maxTilt={22}
+          parallax
+          scale={1.08}
+        >
+          <Image
+            alt="Dunes at dusk"
+            className="scale-110 object-cover"
+            data-tilt-depth="0.25"
+            fill
+            sizes="288px"
+            src="/hero/pink-dunes.jpg"
+            unoptimized
+          />
+        </TiltCard>
+      </div>
+    );
   }
 
   if (slug === "emboss-surface") {
