@@ -20,7 +20,7 @@ import { type Ref, useEffect, useRef, useState } from "react";
 
 const PRIMARY_AGENTS = [
   { href: "/docs/guides/mcp", icon: "claude.png", name: "Claude Code" },
-  { href: "/docs/guides/mcp", icon: "cursor.png", name: "Cursor" },
+  { href: "/docs/guides/mcp", icon: "cursor.png", name: "Grok Build" },
   { href: "https://chatgpt.com/", icon: "chatgpt.png", name: "ChatGPT" },
   {
     href: "https://docs.x.ai/grok-bot/computer-and-apps",

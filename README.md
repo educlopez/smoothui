@@ -261,7 +261,7 @@ SmoothUI is fully compatible with the **shadcn MCP server**, enabling AI assista
 
 ### 🤖 AI Assistant Integration
 
-With MCP support, AI assistants like **Claude**, **Cursor**, and **GitHub Copilot** can:
+With MCP support, AI assistants like **Claude**, **Grok Build**, and **GitHub Copilot** can:
 
 - **Discover Components**: Browse all available SmoothUI components
 - **Install Components**: Automatically install components with dependencies
@@ -284,7 +284,7 @@ With MCP support, AI assistants like **Claude**, **Cursor**, and **GitHub Copilo
 
 ```bash
 npx shadcn@latest mcp init --client claude
-# or for Cursor: npx shadcn@latest mcp init --client cursor
+# or for Grok Build: npx shadcn@latest mcp init --client cursor
 # or for VS Code: npx shadcn@latest mcp init --client vscode
 ```
 
