@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.4.0](https://github.com/educlopez/smoothui/compare/v4.3.0...v4.4.0) (2026-11-30)
+
+
+### Features
+
+* promote refined component demos and catalogue clips ([f4add44](https://github.com/educlopez/smoothui/commit/f4add441f72361e6a1b5f28be5a2d26d47342c8e))
+* refine component demos and catalogue clips ([055be73](https://github.com/educlopez/smoothui/commit/055be734335276290fb29a667f2969f412fc61e6))
+* refine component demos and catalogue clips ([09b45f0](https://github.com/educlopez/smoothui/commit/09b45f05707f82ecc61db02faeafc39931994b8a))
+
 ## [4.3.0](https://github.com/educlopez/smoothui/compare/v4.2.0...v4.3.0) (2026-11-28)
 
 
