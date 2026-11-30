@@ -37,7 +37,7 @@ export function SkillsSection() {
     <section className="relative overflow-hidden bg-background px-8 py-32 md:py-40">
       <div
         aria-hidden
-        className="mask-t-from-35% mask-t-to-65% mask-b-from-55% mask-b-to-75% dark:mask-t-to-55% pointer-events-none absolute inset-y-0 left-1/2 w-screen max-w-none -translate-x-1/2"
+        className="landing-accent-art mask-t-from-35% mask-t-to-65% mask-b-from-55% mask-b-to-75% dark:mask-t-to-55% pointer-events-none absolute inset-y-0 left-1/2 w-screen max-w-none -translate-x-1/2"
         data-landing-background="uicraft"
         ref={bandRef}
       >
