@@ -3,32 +3,20 @@
 import type { CoverflowCarouselItem } from "@repo/smoothui/components/coverflow-carousel";
 import CoverflowCarousel from "@repo/smoothui/components/coverflow-carousel";
 
-const items: CoverflowCarouselItem[] = [
-  {
-    alt: "Amber and violet abstract color fields",
-    id: "amber-violet",
-    image:
-      "https://ik.imagekit.io/16u211libb/smoothui/scenes/amber-violet.webp?tr=w-600,h-500,f-auto",
-  },
-  {
-    alt: "Cobalt blue and pink abstract color fields",
-    id: "cobalt-pink",
-    image:
-      "https://ik.imagekit.io/16u211libb/smoothui/scenes/cobalt-pink.webp?tr=w-600,h-500,f-auto",
-  },
-  {
-    alt: "Coral and lavender abstract color fields",
-    id: "coral-lavender",
-    image:
-      "https://ik.imagekit.io/16u211libb/smoothui/scenes/coral-lavender.webp?tr=w-600,h-500,f-auto",
-  },
-  {
-    alt: "Cyan and tangerine abstract color fields",
-    id: "cyan-tangerine",
-    image:
-      "https://ik.imagekit.io/16u211libb/smoothui/scenes/cyan-tangerine.webp?tr=w-600,h-500,f-auto",
-  },
+import { GALLERY_ART } from "./shared/gallery-art";
+
+const ART = [
+  GALLERY_ART.terraces,
+  GALLERY_ART.cove,
+  GALLERY_ART.glacier,
+  GALLERY_ART.terracotta,
 ];
+
+const items: CoverflowCarouselItem[] = ART.map(({ alt, src }) => ({
+  alt,
+  id: src,
+  image: src,
+}));
 
 export default function CoverflowCarouselDemo() {
   return (

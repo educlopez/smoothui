@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ApertureBlurTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["terracotta", "dunes"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ApertureBlurTransition
         className={className}
@@ -13,7 +14,6 @@ const ApertureBlurTransitionDemo = () => (
         {children}
       </ApertureBlurTransition>
     )}
-    scene="signal"
   />
 );
 

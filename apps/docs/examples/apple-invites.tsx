@@ -8,6 +8,7 @@ import {
 import AppleInvites, {
   type Event,
 } from "@repo/smoothui/components/apple-invites";
+import { useReducedMotion } from "motion/react";
 
 const AVATAR_SIZE = 72;
 
@@ -25,19 +26,19 @@ const demoEvents: Event[] = INVITES.map((invite, index) => ({
   title: invite.title,
 }));
 
-const Example = () => (
-  <div className="flex min-h-[500px] items-center justify-center">
-    <AppleInvites
-      cardWidth={{
-        base: 100,
-        lg: 220,
-        md: 180,
-        sm: 140,
-        xl: 260,
-      }}
-      events={demoEvents}
-    />
-  </div>
-);
+function Example() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <div className="flex min-h-80 w-full items-center justify-center">
+      <AppleInvites
+        activeIndex={reduceMotion ? 0 : undefined}
+        cardWidth={{ base: 132, lg: 200, md: 180, sm: 152 }}
+        events={demoEvents}
+        interval={1900}
+      />
+    </div>
+  );
+}
 
 export default Example;

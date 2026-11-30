@@ -462,7 +462,8 @@ const createAuroraController = (
         gl.deleteBuffer(buffer);
       }
       gl.deleteProgram(program);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      // Strict Mode reuses this canvas when it re-runs the effect.
+      // Losing its context here would make the second controller fail.
     },
     render: () => {
       resize();

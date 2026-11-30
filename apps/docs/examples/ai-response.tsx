@@ -1,7 +1,9 @@
 "use client";
 
 import AIResponse from "@repo/smoothui/components/ai-response";
+import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
 const TEXT =
   "Transformers scale well with data and compute [1], though attention is quadratic in sequence length [2]. In practice that means the context window is the first thing to budget for.";
@@ -24,10 +26,15 @@ const CITATIONS = [
 const INTERVAL_MS = 55;
 
 const Example = () => {
+  const reduceMotion = useReducedMotion();
   const [text, setText] = useState("");
   const [runId, setRunId] = useState(0);
 
   useEffect(() => {
+    if (reduceMotion) {
+      setText(TEXT);
+      return;
+    }
     setText("");
     const words = TEXT.split(" ");
     let index = 0;
@@ -39,7 +46,7 @@ const Example = () => {
       }
     }, INTERVAL_MS);
     return () => clearInterval(interval);
-  }, [runId]);
+  }, [reduceMotion, runId]);
 
   const isStreaming = text.split(" ").length < TEXT.split(" ").length;
 
@@ -47,13 +54,11 @@ const Example = () => {
     <div className="mx-auto flex w-full max-w-lg flex-col gap-4 p-8">
       <AIResponse citations={CITATIONS} isStreaming={isStreaming} text={text} />
 
-      <button
-        className="w-fit rounded-full border border-border px-3 py-1.5 text-muted-foreground text-xs transition-colors hover:text-foreground"
-        onClick={() => setRunId((current) => current + 1)}
-        type="button"
-      >
-        Replay stream
-      </button>
+      <DemoOptionsPanel>
+        <DemoOptionButton onClick={() => setRunId((current) => current + 1)}>
+          Replay stream
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 };

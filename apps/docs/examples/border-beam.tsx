@@ -1,9 +1,22 @@
 "use client";
 
 import BorderBeam from "@repo/smoothui/components/border-beam";
-import SmoothButton from "@repo/smoothui/components/smooth-button";
-import { Pause, Play } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
+import { GALLERY_ART } from "./shared/gallery-art";
+
+const BeamArt = () => (
+  <div className="relative aspect-[16/9] w-56 overflow-hidden rounded-[inherit]">
+    <Image
+      {...GALLERY_ART.terraces}
+      className="object-cover"
+      fill
+      sizes="224px"
+      unoptimized
+    />
+  </div>
+);
 
 const beamInner =
   "flex min-h-[120px] min-w-[180px] items-center justify-center p-6";
@@ -11,7 +24,7 @@ const beamInner =
 const TightCornersDemo = () => (
   <div className="flex items-center justify-center p-8">
     <BorderBeam className="bg-background" duration={5} radius={6} size={84}>
-      <div className={beamInner} />
+      <BeamArt />
     </BorderBeam>
   </div>
 );
@@ -81,20 +94,13 @@ const ReverseDemo = () => {
         radius={20}
         reverse
       >
-        <div className={`${beamInner} flex-col gap-3`}>
-          <SmoothButton
-            aria-pressed={isActive}
-            color="accent"
-            onClick={() => setIsActive((value) => !value)}
-            prefix={isActive ? <Pause /> : <Play />}
-            shape="pill"
-            size="xs"
-            variant="outline"
-          >
-            {isActive ? "Stop" : "Start"}
-          </SmoothButton>
-        </div>
+        <BeamArt />
       </BorderBeam>
+      <DemoOptionsPanel>
+        <DemoOptionButton onClick={() => setIsActive((value) => !value)}>
+          {isActive ? "Pause beam" : "Resume beam"}
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 };

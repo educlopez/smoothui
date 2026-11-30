@@ -5,6 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ShaderRevealWipeTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["coast", "dawn"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ShaderRevealWipeTransition
         className={className}
@@ -13,7 +14,6 @@ const ShaderRevealWipeTransitionDemo = () => (
         {children}
       </ShaderRevealWipeTransition>
     )}
-    scene="editorial"
   />
 );
 

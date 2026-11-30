@@ -179,6 +179,8 @@ export interface DynamicIslandProps {
   idleContent?: ReactNode;
   onViewChange?: (view: View) => void;
   ringContent?: ReactNode;
+  /** Hide the built-in switcher when controls are provided elsewhere. */
+  showControls?: boolean;
   timerContent?: ReactNode;
   view?: View;
 }
@@ -189,6 +191,7 @@ export default function DynamicIsland({
   idleContent,
   ringContent,
   timerContent,
+  showControls = true,
   className = "",
 }: DynamicIslandProps) {
   const [internalView, setInternalView] = useState<View>("idle");
@@ -251,40 +254,42 @@ export default function DynamicIsland({
           {content}
         </IslandSurface>
 
-        <fieldset className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 justify-center gap-0.5 rounded-xl border border-border bg-background p-1">
-          <legend className="sr-only">Island views</legend>
-          {VIEWS.map(({ id, icon: Icon }) => (
-            <button
-              aria-label={id}
-              aria-pressed={view === id}
-              className="focus-ring state-transition relative grid size-10 cursor-pointer place-items-center rounded-lg text-muted-foreground outline-none hover:text-foreground aria-pressed:text-foreground"
-              key={id}
-              onClick={(event) => {
-                playPress(event);
-                handleViewChange(id);
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Escape" && view !== "idle") {
-                  event.stopPropagation();
-                  handleViewChange("idle");
-                }
-              }}
-              type="button"
-            >
-              {view === id ? (
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-lg bg-accent"
-                  layoutId={shouldReduceMotion ? undefined : selectionId}
-                  transition={
-                    shouldReduceMotion ? DURATION_INSTANT : spring.fast
+        {showControls ? (
+          <fieldset className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 justify-center gap-0.5 rounded-xl border border-border bg-background p-1">
+            <legend className="sr-only">Island views</legend>
+            {VIEWS.map(({ id, icon: Icon }) => (
+              <button
+                aria-label={id}
+                aria-pressed={view === id}
+                className="focus-ring state-transition relative grid size-10 cursor-pointer place-items-center rounded-lg text-muted-foreground outline-none hover:text-foreground aria-pressed:text-foreground"
+                key={id}
+                onClick={(event) => {
+                  playPress(event);
+                  handleViewChange(id);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && view !== "idle") {
+                    event.stopPropagation();
+                    handleViewChange("idle");
                   }
-                />
-              ) : null}
-              <Icon aria-hidden="true" className="relative size-4" />
-            </button>
-          ))}
-        </fieldset>
+                }}
+                type="button"
+              >
+                {view === id ? (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-accent"
+                    layoutId={shouldReduceMotion ? undefined : selectionId}
+                    transition={
+                      shouldReduceMotion ? DURATION_INSTANT : spring.fast
+                    }
+                  />
+                ) : null}
+                <Icon aria-hidden="true" className="relative size-4" />
+              </button>
+            ))}
+          </fieldset>
+        ) : null}
       </div>
     </div>
   );

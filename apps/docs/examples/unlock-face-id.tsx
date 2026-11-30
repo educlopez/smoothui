@@ -1,9 +1,9 @@
 "use client";
 
-import SmoothButton from "@repo/smoothui/components/smooth-button";
 import type { UnlockStatus } from "@repo/smoothui/components/unlock-face-id";
 import UnlockFaceId from "@repo/smoothui/components/unlock-face-id";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
 const SCAN_DURATION = 1700;
 const GLYPH_SIZE = 176;
@@ -58,25 +58,12 @@ export default function UnlockFaceIdDemo() {
         status={status}
       />
 
-      <div className="flex items-center gap-2">
-        <SmoothButton
-          onClick={handleReplay}
-          shape="pill"
-          size="xs"
-          variant="outline"
-        >
-          Replay
-        </SmoothButton>
-        <SmoothButton
-          color="destructive"
-          onClick={() => runScan("error")}
-          shape="pill"
-          size="xs"
-          variant="soft"
-        >
+      <DemoOptionsPanel>
+        <DemoOptionButton onClick={handleReplay}>Reset scan</DemoOptionButton>
+        <DemoOptionButton onClick={() => runScan("error")}>
           Simulate failure
-        </SmoothButton>
-      </div>
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

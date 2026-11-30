@@ -1,19 +1,12 @@
 import ScrollRevealParagraph from "@repo/smoothui/components/scroll-reveal-paragraph";
-// TODO: Fix this component
-export default function ScrollRevealParagraphDemo() {
-  const longParagraph = `Lorem ipsum dolor sit amet,
-  consectetur adipiscing elit. Sed do eiusmod tempor
-  incididunt ut labore et dolore magna aliqua.
-  Ut enim ad minim veniam, quis nostrud exercitation
-   ullamco laboris nisi ut aliquip ex ea commodo
-   consequat. Duis aute irure dolor in reprehenderit`;
 
+const PASSAGE =
+  "At low tide, the coastline turns into a map of shallow pools and black stone. The water moves quietly through the gaps, leaving a thin line of silver on every ledge.";
+
+export default function ScrollRevealParagraphDemo() {
   return (
-    <div className="mt-44 w-full p-8">
-      <ScrollRevealParagraph
-        className="text-foreground"
-        paragraph={longParagraph}
-      />
+    <div className="flex min-h-[26rem] w-full max-w-lg flex-col justify-center px-4">
+      <ScrollRevealParagraph className="text-foreground" paragraph={PASSAGE} />
     </div>
   );
 }

@@ -158,7 +158,6 @@ for (const demo of [
   "photo-stack",
   "hover-expand",
   "hover-image-list",
-  "time-machine-stack",
 ]) {
   test(`${demo} renders imported cast imagery`, async ({ page }) => {
     await page.goto(`/preview/${demo}`);
@@ -179,6 +178,26 @@ for (const demo of [
       .toBeGreaterThan(0);
   });
 }
+
+test("Time Machine Stack renders local landscape art and advances with the keyboard", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/preview/time-machine-stack");
+  const stack = page.getByRole("listbox", { name: "Time machine stack" });
+  const cover = stack.locator('img[src$="/volcanic-coast.webp"]');
+  await expect(cover).toBeVisible();
+  await expect
+    .poll(() =>
+      cover.evaluate((node) => (node as HTMLImageElement).naturalWidth)
+    )
+    .toBeGreaterThan(0);
+  await stack.press("ArrowDown");
+  await expect(stack).toHaveAttribute(
+    "aria-activedescendant",
+    /glacial-lagoon/
+  );
+});
 
 for (const width of [390, 1440]) {
   test(`generated products render in square demos and gallery crops at ${width}px`, async ({

@@ -5,12 +5,12 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const SdfCircleTransitionDemo = () => (
   <TransitionDemoFrame
+    artwork={["dawn", "glacier"]}
     renderTransition={({ children, className, transitionKey }) => (
       <SdfCircleTransition className={className} transitionKey={transitionKey}>
         {children}
       </SdfCircleTransition>
     )}
-    scene="subject"
   />
 );
 

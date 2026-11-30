@@ -2,60 +2,30 @@
 
 import RansomNote from "@repo/smoothui/components/ransom-note";
 import { useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
 export default function RansomNoteDemo() {
   const [seed, setSeed] = useState(1);
   const [runId, setRunId] = useState(0);
 
-  const reseed = () => {
-    setSeed((current) => current + 1);
-    setRunId((id) => id + 1);
-  };
-
-  const replay = () => {
-    setRunId((id) => id + 1);
-  };
-
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-10 px-4 py-8">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <RansomNote
-          animate="assemble"
-          className="text-3xl"
-          key={`assemble-${seed}-${runId}`}
-          seed={seed}
-          stagger={0.04}
-          text="WE HAVE YOUR CAT"
-        />
-      </div>
-
-      <div className="flex flex-col items-center gap-4 text-center">
-        <RansomNote
-          animate="jitter"
-          className="text-3xl"
-          key={`jitter-${seed}-${runId}`}
-          seed={seed}
-          stagger={0.05}
-          text="DO NOT FOLLOW US"
-        />
-      </div>
-
-      <div className="flex gap-3">
-        <button
-          className="rounded-full border border-foreground/15 bg-background px-4 py-2 text-foreground text-sm transition-colors hover:bg-foreground/5"
-          onClick={reseed}
-          type="button"
-        >
-          Re-seed
-        </button>
-        <button
-          className="rounded-full border border-foreground/15 bg-background px-4 py-2 text-foreground text-sm transition-colors hover:bg-foreground/5"
-          onClick={replay}
-          type="button"
-        >
+    <div className="grid min-h-56 w-full place-items-center text-center">
+      <RansomNote
+        animate="assemble"
+        className="text-3xl"
+        key={`${seed}-${runId}`}
+        seed={seed}
+        stagger={0.04}
+        text="CUT AND PASTE"
+      />
+      <DemoOptionsPanel>
+        <DemoOptionButton onClick={() => setSeed((value) => value + 1)}>
+          Shuffle letters
+        </DemoOptionButton>
+        <DemoOptionButton onClick={() => setRunId((value) => value + 1)}>
           Replay
-        </button>
-      </div>
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

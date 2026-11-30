@@ -4,7 +4,7 @@ import ShaderRevealTransition, {
   type ShaderRevealVariant,
 } from "@repo/smoothui/components/shader-reveal-transition";
 import { useState } from "react";
-import { demoOptionPill } from "./demo-options";
+import { DemoOptionSelect } from "./demo-options";
 import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const VARIANTS: { label: string; value: ShaderRevealVariant }[] = [
@@ -23,6 +23,7 @@ const ShaderRevealTransitionDemo = () => {
 
   return (
     <TransitionDemoFrame
+      artwork={["dunes", "meadow"]}
       renderTransition={({ children, className, transitionKey }) => (
         <ShaderRevealTransition
           className={className}
@@ -32,18 +33,21 @@ const ShaderRevealTransitionDemo = () => {
           {children}
         </ShaderRevealTransition>
       )}
-      scene="editorial"
-      toolbar={VARIANTS.map((item) => (
-        <button
-          aria-pressed={variant === item.value}
-          className={demoOptionPill}
-          key={item.value}
-          onClick={() => setVariant(item.value)}
-          type="button"
-        >
-          {item.label}
-        </button>
-      ))}
+      toolbar={
+        <DemoOptionSelect
+          label="Effect"
+          onChange={(event) => {
+            const next = VARIANTS.find(
+              ({ value }) => value === event.currentTarget.value
+            );
+            if (next) {
+              setVariant(next.value);
+            }
+          }}
+          options={VARIANTS}
+          value={variant}
+        />
+      }
     />
   );
 };

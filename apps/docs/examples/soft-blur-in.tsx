@@ -2,15 +2,12 @@
 
 import SoftBlurIn from "@repo/smoothui/components/soft-blur-in";
 
-const SoftBlurInDemo = () => (
-  <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 text-center">
-    <SoftBlurIn className="font-bold text-4xl tracking-tight">
-      Think different.
-    </SoftBlurIn>
-    <SoftBlurIn className="text-lg text-muted-foreground" delay={400}>
-      Per-character blur reveal.
-    </SoftBlurIn>
-  </div>
-);
-
-export default SoftBlurInDemo;
+export default function SoftBlurInDemo() {
+  return (
+    <div className="grid min-h-56 w-full place-items-center px-4 text-center">
+      <SoftBlurIn className="font-allo-display font-semibold text-5xl tracking-tight">
+        Out of focus.
+      </SoftBlurIn>
+    </div>
+  );
+}

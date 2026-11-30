@@ -3,9 +3,9 @@
 import ArcadePixel, {
   ARCADE_SPRITES,
 } from "@repo/smoothui/components/arcade-pixel";
-import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
 /**
  * Phosphor palettes. Each ramp is authored in oklch and keeps one hue from end
@@ -235,9 +235,11 @@ export default function ArcadePixelDemo() {
           })}
         </div>
 
-        <SmoothButton color="accent" onClick={handleReplay} variant="candy">
-          Replay reveal
-        </SmoothButton>
+        <DemoOptionsPanel>
+          <DemoOptionButton onClick={handleReplay}>
+            Replay reveal
+          </DemoOptionButton>
+        </DemoOptionsPanel>
       </div>
     </div>
   );

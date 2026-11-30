@@ -4,7 +4,14 @@ import PagePreloader, {
   PAGE_PRELOADER_VARIANTS,
   type PagePreloaderVariant,
 } from "@repo/smoothui/components/page-preloader";
+import Image from "next/image";
 import { useState } from "react";
+import {
+  DemoOptionButton,
+  DemoOptionSelect,
+  DemoOptionsPanel,
+} from "./demo-options";
+import { GALLERY_ART } from "./shared/gallery-art";
 
 const VARIANT_LABELS: Record<PagePreloaderVariant, string> = {
   curtain: "Curtain",
@@ -12,62 +19,60 @@ const VARIANT_LABELS: Record<PagePreloaderVariant, string> = {
   stairs: "Stairs",
   words: "Words",
 };
+const OPTIONS = PAGE_PRELOADER_VARIANTS.map((value) => ({
+  label: VARIANT_LABELS[value],
+  value,
+}));
+const WORDS = ["Fieldwork", "Journal"];
 
 export default function PagePreloaderDemo() {
   const [variant, setVariant] = useState<PagePreloaderVariant>("curtain");
-  const [runId, setRunId] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-
-  const handleReplay = () => {
-    setIsPlaying(true);
-    setRunId((id) => id + 1);
+  const [run, setRun] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const replay = () => {
+    setPlaying(true);
+    setRun((id) => id + 1);
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-8">
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {PAGE_PRELOADER_VARIANTS.map((item) => (
-          <button
-            className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
-              variant === item
-                ? "border-brand bg-brand text-white"
-                : "border-foreground/15 bg-background text-foreground hover:bg-foreground/5"
-            }`}
-            key={item}
-            onClick={() => {
-              setVariant(item);
-              setRunId((id) => id + 1);
-              setIsPlaying(true);
-            }}
-            type="button"
-          >
-            {VARIANT_LABELS[item]}
-          </button>
-        ))}
-      </div>
-
-      <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-foreground/15">
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-muted p-6 text-center">
-          <p className="font-semibold text-foreground text-sm">Page content</p>
-        </div>
-
+    <div className="w-full max-w-lg">
+      <div className="relative isolate aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted">
+        <Image
+          {...GALLERY_ART.cove}
+          className="object-cover"
+          fill
+          loading="eager"
+          sizes="(min-width: 640px) 512px, 100vw"
+          unoptimized
+        />
         <PagePreloader
           container
           duration={1400}
-          key={runId}
-          onComplete={() => setIsPlaying(false)}
+          key={run}
+          onComplete={() => setPlaying(false)}
           variant={variant}
+          words={WORDS}
         />
       </div>
-
-      <button
-        className="mx-auto rounded-full border border-foreground/15 bg-background px-4 py-2 text-foreground text-sm transition-colors hover:bg-foreground/5 disabled:cursor-not-allowed disabled:opacity-50"
-        disabled={isPlaying}
-        onClick={handleReplay}
-        type="button"
-      >
-        Replay
-      </button>
+      <DemoOptionsPanel>
+        <DemoOptionSelect
+          label="Style"
+          onChange={(event) => {
+            const next = PAGE_PRELOADER_VARIANTS.find(
+              (item) => item === event.currentTarget.value
+            );
+            if (next) {
+              setVariant(next);
+              replay();
+            }
+          }}
+          options={OPTIONS}
+          value={variant}
+        />
+        <DemoOptionButton disabled={playing} onClick={replay}>
+          Replay
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

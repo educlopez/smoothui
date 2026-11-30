@@ -1,130 +1,61 @@
 "use client";
 
-import type { ScrollImageRevealMask } from "@repo/smoothui/components/scroll-image-reveal";
-import ScrollImageReveal from "@repo/smoothui/components/scroll-image-reveal";
-import { sceneById } from "@smoothui/data/scenes";
-import type { ComponentProps } from "react";
-import { useRef } from "react";
+import ScrollImageReveal, {
+  type ScrollImageRevealMask,
+} from "@repo/smoothui/components/scroll-image-reveal";
+import { useRef, useState } from "react";
+import { DemoOptionSelect, DemoOptionsPanel } from "./demo-options";
+import { GALLERY_ART } from "./shared/gallery-art";
 
-type Frame = {
-  caption: string;
-  direction?: ComponentProps<typeof ScrollImageReveal>["direction"];
-  id: string;
-  mask: ScrollImageRevealMask;
-  scene: string;
-  parallax?: number;
-  title: string;
-};
-
-const FRAMES: Frame[] = [
-  {
-    caption:
-      "A single edge travels across the frame. The most literal reveal there is, and the one that survives being used twice on the same page.",
-    id: "wipe",
-    mask: "wipe",
-    scene: "golden-ridge",
-    title: "Wipe",
-  },
-  {
-    caption:
-      "The mask opens from the top edge downward, so the image reads as arriving rather than uncovering. Best where the subject sits low in the crop.",
-    direction: "down",
-    id: "curtain",
-    mask: "curtain",
-    scene: "cloud-meadow",
-    title: "Curtain",
-  },
-  {
-    caption:
-      "An expanding circle puts the centre of the frame first. It rewards a photograph with a real subject and punishes one without.",
-    id: "circle",
-    mask: "circle",
-    scene: "maple-golden",
-    title: "Circle",
-  },
-  {
-    caption:
-      "Forty-pixel bands widen in parallel. Mechanical, deliberate, and the only mask here that reads as an instrument rather than a curtain.",
-    id: "blinds",
-    mask: "blinds",
-    scene: "blue-ridge-night",
-    title: "Blinds",
-  },
-  {
-    caption:
-      "Scale and opacity together, settling from a slight overscan down to its natural size. No hard edge anywhere — the quietest of the five.",
-    id: "scale",
-    mask: "scale",
-    parallax: 40,
-    scene: "dune-shadow",
-    title: "Scale",
-  },
-];
+const MASKS = [
+  { label: "Wipe", value: "wipe" },
+  { label: "Curtain", value: "curtain" },
+  { label: "Circle", value: "circle" },
+  { label: "Blinds", value: "blinds" },
+  { label: "Scale", value: "scale" },
+] as const;
 
 export default function ScrollImageRevealDemo() {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scroll = useRef<HTMLDivElement>(null);
+  const [mask, setMask] = useState<ScrollImageRevealMask>("circle");
 
   return (
-    // An explicit height, not `h-full`: the docs preview frame sizes itself to
-    // its content, so a percentage height here resolves to `auto`, the scroller
-    // grows to fit all five figures at once, and no mask ever animates.
-    <div className="relative flex h-[520px] w-full flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-background">
-      <div className="flex shrink-0 items-center justify-between gap-4 border-foreground/10 border-b px-6 py-3">
-        <p className="font-semibold text-foreground text-sm">Five masks</p>
-      </div>
-
-      {/* The scroller is a direct child and nothing positioned sits between it
-          and the frames inside. Motion resolves a `target`'s position by walking
-          `offsetParent` up to the scroll container, so wrapping the content in a
-          `relative` div — for a fade overlay, say — terminates that walk early
-          and every frame reports zero progress no matter where it actually is.
-          The fade is therefore a sibling, positioned against the panel root. */}
+    <div className="w-full max-w-lg">
       <div
-        // `relative` is load-bearing: Motion walks `offsetParent` from each
-        // frame up to the scroll container, so the container has to be one.
-        // Without it every frame's offsets are shifted by the panel's distance
-        // down the document and the masks open outside the visible range.
-        className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain"
-        ref={scrollRef}
+        aria-label="Photo reveal"
+        className="focus-ring relative h-72 overflow-y-auto overscroll-contain rounded-xl outline-none"
+        ref={scroll}
+        role="region"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: allow keyboard access to the nested scroll viewport.
+        tabIndex={0}
       >
-        <div className="flex flex-col gap-16 px-6 pb-24">
-          {/* A lead-in tall enough to own the panel at rest. Each mask starts
-                fully hidden by definition, so any frame that is only half past
-                the fold at rest reads as an empty box rather than as something
-                waiting to be scrolled into view. */}
-          <header className="flex h-[400px] max-w-xl flex-col justify-center gap-3" />
-
-          {FRAMES.map((frame) => (
-            <figure className="flex flex-col gap-4" key={frame.id}>
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-semibold text-foreground text-lg tracking-tight">
-                  {frame.title}
-                </h3>
-                <span className="shrink-0 rounded-full border border-foreground/12 px-2.5 py-0.5 font-medium font-mono text-[11px] text-muted-foreground">
-                  mask=&quot;{frame.mask}&quot;
-                </span>
-              </div>
-              <ScrollImageReveal
-                alt={sceneById(frame.scene)?.alt ?? ""}
-                className="h-[260px] w-full"
-                container={scrollRef}
-                direction={frame.direction}
-                mask={frame.mask}
-                parallax={frame.parallax}
-                src={`${sceneById(frame.scene)?.src}?tr=w-1400,h-900,f-auto`}
-              />
-              <figcaption className="max-w-xl text-muted-foreground text-sm leading-relaxed">
-                {frame.caption}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <div aria-hidden="true" className="h-20" />
+        <ScrollImageReveal
+          {...GALLERY_ART.river}
+          className="h-52 w-full"
+          container={scroll}
+          mask={mask}
+          offset={["start 0.8", "end 0.75"]}
+          parallax={18}
+        />
+        <div aria-hidden="true" className="h-36" />
       </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-background to-transparent"
-      />
+      <DemoOptionsPanel>
+        <DemoOptionSelect
+          label="Mask"
+          onChange={(event) => {
+            const selected = MASKS.find(
+              ({ value }) => value === event.currentTarget.value
+            );
+            if (selected) {
+              setMask(selected.value);
+              scroll.current?.scrollTo({ top: 0 });
+            }
+          }}
+          options={MASKS}
+          value={mask}
+        />
+      </DemoOptionsPanel>
     </div>
   );
 }
