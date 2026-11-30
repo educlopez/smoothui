@@ -43,7 +43,7 @@ export function Hero() {
     <section className="relative overflow-hidden bg-background">
       <div
         aria-hidden
-        className="mask-t-from-35% mask-t-to-65% mask-b-from-55% mask-b-to-75% dark:mask-t-to-55% pointer-events-none absolute inset-0 opacity-45 dark:opacity-55"
+        className="landing-accent-art mask-t-from-35% mask-t-to-65% mask-b-from-55% mask-b-to-75% dark:mask-t-to-55% pointer-events-none absolute inset-0 opacity-45 dark:opacity-55"
         ref={bandRef}
       >
         {showPhoto ? (

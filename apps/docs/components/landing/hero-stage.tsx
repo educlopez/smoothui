@@ -753,7 +753,7 @@ function LandingView() {
         <div className="mask-t-from-25% absolute inset-0 overflow-hidden">
           <img
             alt=""
-            className="absolute inset-0 size-full scale-110 object-cover object-top blur-xl dark:opacity-50"
+            className="absolute inset-0 size-full scale-110 object-cover object-top blur-xl hue-rotate-(--landing-art-hue) dark:opacity-50"
             height={900}
             src={heroUrl}
             width={1600}
@@ -1327,7 +1327,7 @@ function ExperimentView() {
     <div className="relative flex h-full items-center justify-center overflow-hidden">
       <img
         alt=""
-        className="absolute inset-0 size-full scale-110 object-cover blur-xl"
+        className="absolute inset-0 size-full scale-110 object-cover blur-xl hue-rotate-(--landing-art-hue)"
         height={900}
         src={sceneSrc(EXPERIMENT_SCENE.id, "w-1400")}
         width={1400}

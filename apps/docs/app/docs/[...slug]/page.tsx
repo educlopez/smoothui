@@ -26,6 +26,10 @@ import { Installer } from "@docs/components/installer";
 import { BgLines } from "@docs/components/landing/bg-lines";
 import Divider from "@docs/components/landing/divider";
 import { LastModified } from "@docs/components/last-modified";
+import {
+  McpClientPanel,
+  McpClientTabs,
+} from "@docs/components/mcp-client-tabs";
 import { PackageManagerTabs } from "@docs/components/package-manager-tabs";
 import { PageActions } from "@docs/components/page-actions";
 import { PoweredBy } from "@docs/components/powered-by";
@@ -298,6 +302,8 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         FeatureCardHover,
         GalleryPage,
         Installer,
+        McpClientPanel,
+        McpClientTabs,
         PackageManagerTabs,
         PoweredBy,
         Preview,
