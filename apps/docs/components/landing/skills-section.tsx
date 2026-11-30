@@ -80,11 +80,11 @@ export function SkillsSection() {
             UI Craft
           </span>
 
-          <h2 className="max-w-2xl text-balance font-allo-display font-semibold text-3xl text-foreground md:text-4xl">
+          <h2 className="max-w-2xl text-balance font-allo-display font-semibold text-[1.625rem] text-foreground leading-tight md:text-3xl">
             The system behind design taste
           </h2>
 
-          <p className="max-w-xl text-balance text-muted-foreground">
+          <p className="max-w-xl text-balance text-[0.9375rem] text-muted-foreground leading-relaxed">
             Anti-slop detection, a scored quality gate, and a convergence loop —
             so your agent ships UI you&apos;d actually put in production.
           </p>

@@ -184,7 +184,7 @@ const resourceGroups = [
     title: "Getting started",
   },
   {
-    href: "/docs/guides/themes",
+    href: "/themes",
     icon: <IconColorPaletteFill24 size={16} />,
     text: "Palettes and dark mode.",
     title: "Themes",

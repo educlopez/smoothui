@@ -1,91 +1,44 @@
 "use client";
 
-import AsciiRender, {
-  type AsciiRenderSource,
-} from "@repo/smoothui/components/ascii-render";
-import { castAnimals, castPeople } from "@smoothui/data/cast";
+import AsciiRender from "@repo/smoothui/components/ascii-render";
+import Image from "next/image";
 import { useState } from "react";
 
-const PORTRAIT: AsciiRenderSource = {
-  src: `${castPeople[3].src}?tr=w-720,h-720,f-auto`,
-  type: "image",
-};
+const IMAGE = "/examples/dynamic-island/aren.webp";
 
-const LANDSCAPE: AsciiRenderSource = {
-  src: `${castAnimals[0].src}?tr=w-960,h-540,f-auto`,
-  type: "image",
-};
-
-const BLOCK_CHARSET = "█▓▒░ ";
-const DENSE_CHARSET =
-  '$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI;:,"^`. ';
-
-const AsciiRenderDemo = () => {
-  const [isPaused, setIsPaused] = useState(false);
+export default function AsciiRenderDemo() {
+  const [ascii, setAscii] = useState(false);
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-8">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <figure className="flex flex-col gap-2">
+    <div className="flex flex-col items-center gap-3">
+      <div className="grid size-52 place-items-center overflow-hidden">
+        {ascii ? (
           <AsciiRender
-            alt="A portrait photograph rendered as monochrome ASCII characters"
-            className="border border-foreground/20 p-3"
+            alt="Portrait converted to ASCII"
+            className="max-h-full max-w-full"
             color="mono"
-            columns={72}
-            fontSize={9}
-            source={PORTRAIT}
+            columns={46}
+            fontSize={5}
+            source={{ src: IMAGE, type: "image" }}
           />
-        </figure>
-
-        <figure className="flex flex-col gap-2">
-          <AsciiRender
-            alt="An animal portrait rendered as ASCII characters tinted with the source colours"
-            className="border border-foreground/20 p-3"
-            color="source"
-            columns={96}
-            fontSize={8}
-            source={LANDSCAPE}
+        ) : (
+          <Image
+            alt="Original portrait"
+            className="size-full rounded-lg object-cover"
+            height={208}
+            src={IMAGE}
+            width={208}
           />
-        </figure>
-
-        <figure className="flex flex-col gap-2">
-          <AsciiRender
-            alt="A portrait photograph rendered with Unicode block characters"
-            charset={BLOCK_CHARSET}
-            className="border border-foreground/20 p-3"
-            color="mono"
-            columns={64}
-            fontSize={10}
-            source={PORTRAIT}
-          />
-        </figure>
-
-        <figure className="flex flex-col gap-2">
-          <AsciiRender
-            alt="An animal portrait rendered with a dense 68 character ramp, inverted"
-            charset={DENSE_CHARSET}
-            className="border border-foreground/20 p-3"
-            color="mono"
-            columns={110}
-            fontSize={7}
-            invert
-            paused={isPaused}
-            source={LANDSCAPE}
-          />
-          <figcaption className="flex items-center justify-between gap-3 text-muted-foreground text-xs">
-            <span>Dense ramp · inverted</span>
-            <button
-              className="rounded-full border border-foreground/20 px-3 py-1 font-medium text-foreground"
-              onClick={() => setIsPaused((previous) => !previous)}
-              type="button"
-            >
-              {isPaused ? "Resume" : "Pause"}
-            </button>
-          </figcaption>
-        </figure>
+        )}
       </div>
+      <button
+        aria-pressed={ascii}
+        className="focus-ring rounded-full bg-card px-3 py-2 text-sm outline-none hover:bg-secondary"
+        onClick={() => setAscii((value) => !value)}
+        type="button"
+      >
+        ASCII
+      </button>
     </div>
   );
-};
-
-export default AsciiRenderDemo;
+}
