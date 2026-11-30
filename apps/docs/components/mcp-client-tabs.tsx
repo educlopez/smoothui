@@ -12,7 +12,7 @@ import { DocsTabButton } from "./docs-tab-button";
 
 const CLIENTS = [
   { icon: "claude-app.png", label: "Claude Code", value: "claude" },
-  { icon: "cursor-app.png", label: "Cursor", value: "cursor" },
+  { icon: "cursor-app.png", label: "Grok Build", value: "cursor" },
   { icon: "vscode.svg", label: "VS Code", value: "vscode" },
   { icon: "codex.png", label: "Codex", value: "codex" },
   { icon: "chatgpt-app.png", label: "ChatGPT", value: "chatgpt" },
