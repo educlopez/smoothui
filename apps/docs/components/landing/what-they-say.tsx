@@ -15,15 +15,16 @@ import {
 } from "nucleo-core-fill-24";
 import { useState } from "react";
 
-type Testimonial = {
+interface Testimonial {
+  handle: string;
   id: string;
   name: string;
-  handle: string;
   quote: string;
   tweetUrl: string;
-};
+}
 
-const username = (handle: string) => handle.replace(/^@/, "");
+const HANDLE_PREFIX = /^@/;
+const username = (handle: string) => handle.replace(HANDLE_PREFIX, "");
 const avatarUrl = (handle: string) =>
   `https://unavatar.io/x/${username(handle)}`;
 
@@ -63,22 +64,16 @@ const CENTERS: { image: string; data: Testimonial }[] = [
   },
 ];
 
-// Four side slots. Each holds one testimonial and is a card on its activePage,
-// otherwise a small square. The two slots in a column swap card/square on page
-// change.
-const SIDE_SLOTS: { activePage: number; data: Testimonial }[] = [
+// Each filled side slot is a card on its active page and a square otherwise.
+// A slot without a verified source stays decorative on every page.
+interface TestimonialSlot {
+  activePage: number;
+  data: Testimonial;
+}
+
+const SIDE_SLOTS: (TestimonialSlot | null)[] = [
   // left column: top, bottom
-  {
-    activePage: 0,
-    data: {
-      handle: "@Lucas_Moveset",
-      id: "lucas",
-      name: "Lucas",
-      quote:
-        "Great resource! UI libraries like SmoothUI simplify your workflow and boost your design aesthetic.",
-      tweetUrl: "https://x.com/Lucas_Moveset/status/1990155654019887348",
-    },
-  },
+  null,
   {
     activePage: 1,
     data: {
@@ -186,53 +181,56 @@ const FeatureCard = ({ data, image }: { data: Testimonial; image: string }) => (
 
 const SideTile = ({
   slot,
-  active,
+  page,
   reduce,
   align,
 }: {
-  slot: { data: Testimonial };
-  active: boolean;
+  slot: TestimonialSlot | null;
+  page: number;
   reduce: boolean | null;
   align: "start" | "end";
-}) => (
-  <motion.div
-    className={cn(
-      "relative min-h-0 overflow-hidden rounded-2xl",
-      active
-        ? "w-full flex-[1.7]"
-        : cn(
-            "aspect-square flex-1",
-            align === "end" ? "self-end" : "self-start"
-          )
-    )}
-    layout
-    transition={reduce ? { duration: 0 } : morphSpring}
-  >
-    <AnimatePresence initial={false}>
-      {active ? (
-        <motion.div
-          animate={{ opacity: 1 }}
-          className="absolute inset-0"
-          exit={{ opacity: 0 }}
-          initial={{ opacity: 0 }}
-          key="card"
-          transition={reduce ? { duration: 0 } : fadeTween}
-        >
-          <PlainCard compact data={slot.data} />
-        </motion.div>
-      ) : (
-        <motion.div
-          animate={{ opacity: 1 }}
-          className="absolute inset-0 rounded-2xl bg-smooth-200/60"
-          exit={{ opacity: 0 }}
-          initial={{ opacity: 0 }}
-          key="square"
-          transition={reduce ? { duration: 0 } : fadeTween}
-        />
+}) => {
+  const active = slot?.activePage === page;
+  return (
+    <motion.div
+      className={cn(
+        "relative min-h-0 overflow-hidden rounded-2xl",
+        active
+          ? "w-full flex-[1.7]"
+          : cn(
+              "aspect-square flex-1",
+              align === "end" ? "self-end" : "self-start"
+            )
       )}
-    </AnimatePresence>
-  </motion.div>
-);
+      layout
+      transition={reduce ? { duration: 0 } : morphSpring}
+    >
+      <AnimatePresence initial={false}>
+        {active && slot ? (
+          <motion.div
+            animate={{ opacity: 1 }}
+            className="absolute inset-0"
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            key="card"
+            transition={reduce ? { duration: 0 } : fadeTween}
+          >
+            <PlainCard compact data={slot.data} />
+          </motion.div>
+        ) : (
+          <motion.div
+            animate={{ opacity: 1 }}
+            className="absolute inset-0 rounded-2xl bg-smooth-200/60"
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            key="square"
+            transition={reduce ? { duration: 0 } : fadeTween}
+          />
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
 
 export function WhatTheySay() {
   const [page, setPage] = useState(0);
@@ -243,7 +241,9 @@ export function WhatTheySay() {
 
   const center = CENTERS[page];
   const [lt, lb, rt, rb] = SIDE_SLOTS;
-  const mobileSlots = SIDE_SLOTS.filter((s) => s.activePage === page);
+  const mobileSlots = SIDE_SLOTS.filter(
+    (slot): slot is TestimonialSlot => slot?.activePage === page
+  );
 
   const arrowClass =
     "flex size-10 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted/50";
@@ -272,10 +272,11 @@ export function WhatTheySay() {
           <div className="max-w-2xl">
             {/* Static: the heading should be readable the moment it scrolls in. */}
             <h2 className="text-balance font-allo-display font-semibold text-[1.625rem] text-foreground leading-tight md:text-3xl">
-              From people who shipped with it
+              What the community says
             </h2>
             <p className="mt-3 text-balance text-[0.9375rem] text-muted-foreground leading-relaxed">
-              What developers and designers say after building with SmoothUI.
+              Public reactions from developers and designers who explored
+              SmoothUI.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -302,13 +303,13 @@ export function WhatTheySay() {
         <div className="hidden items-stretch justify-center gap-3 md:flex">
           <div className="flex w-[210px] flex-col gap-3">
             <SideTile
-              active={lt.activePage === page}
+              page={page}
               align="end"
               reduce={shouldReduceMotion}
               slot={lt}
             />
             <SideTile
-              active={lb.activePage === page}
+              page={page}
               align="end"
               reduce={shouldReduceMotion}
               slot={lb}
@@ -317,13 +318,13 @@ export function WhatTheySay() {
           <div className="h-80 w-[360px] shrink-0">{renderCenter}</div>
           <div className="flex w-[210px] flex-col gap-3">
             <SideTile
-              active={rt.activePage === page}
+              page={page}
               align="start"
               reduce={shouldReduceMotion}
               slot={rt}
             />
             <SideTile
-              active={rb.activePage === page}
+              page={page}
               align="start"
               reduce={shouldReduceMotion}
               slot={rb}
@@ -331,7 +332,7 @@ export function WhatTheySay() {
           </div>
         </div>
 
-        {/* Mobile: simple stacked fade of the active page's three cards */}
+        {/* Mobile: simple stacked fade of the active page's cards */}
         <div className="md:hidden">
           <AnimatePresence initial={false} mode="popLayout">
             <motion.div
