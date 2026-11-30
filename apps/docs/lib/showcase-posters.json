@@ -1,0 +1,352 @@
+{
+  "chat-template": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "cta-1": {
+    "desktop": {
+      "height": 904,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 880,
+      "width": 780
+    }
+  },
+  "cta-2": {
+    "desktop": {
+      "height": 1108,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1550,
+      "width": 780
+    }
+  },
+  "cta-3": {
+    "desktop": {
+      "height": 508,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 596,
+      "width": 780
+    }
+  },
+  "faq-1": {
+    "desktop": {
+      "height": 1218,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "faq-2": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "faq-3": {
+    "desktop": {
+      "height": 1708,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "faq-4": {
+    "desktop": {
+      "height": 1198,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1358,
+      "width": 780
+    }
+  },
+  "features-1": {
+    "desktop": {
+      "height": 1662,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "features-2": {
+    "desktop": {
+      "height": 1560,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "features-3": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "footer-1": {
+    "desktop": {
+      "height": 732,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "footer-2": {
+    "desktop": {
+      "height": 1096,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "footer-3": {
+    "desktop": {
+      "height": 820,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "footer-4": {
+    "desktop": {
+      "height": 154,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 330,
+      "width": 780
+    }
+  },
+  "header-1": {
+    "desktop": {
+      "height": 1008,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1024,
+      "width": 780
+    }
+  },
+  "header-2": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1412,
+      "width": 780
+    }
+  },
+  "header-3": {
+    "desktop": {
+      "height": 1634,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "header-4": {
+    "desktop": {
+      "height": 1008,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1024,
+      "width": 780
+    }
+  },
+  "header-5": {
+    "desktop": {
+      "height": 1200,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1200,
+      "width": 780
+    }
+  },
+  "header-6": {
+    "desktop": {
+      "height": 1000,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1000,
+      "width": 780
+    }
+  },
+  "logo-cloud-1": {
+    "desktop": {
+      "height": 824,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1264,
+      "width": 780
+    }
+  },
+  "logo-cloud-2": {
+    "desktop": {
+      "height": 992,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1160,
+      "width": 780
+    }
+  },
+  "logo-cloud-3": {
+    "desktop": {
+      "height": 912,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 960,
+      "width": 780
+    }
+  },
+  "logo-cloud-4": {
+    "desktop": {
+      "height": 1412,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "pricing-1": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "pricing-2": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "pricing-3": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "stats-1": {
+    "desktop": {
+      "height": 972,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "stats-2": {
+    "desktop": {
+      "height": 1056,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "team-1": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "team-2": {
+    "desktop": {
+      "height": 1662,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "testimonials-1": {
+    "desktop": {
+      "height": 756,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 816,
+      "width": 780
+    }
+  },
+  "testimonials-2": {
+    "desktop": {
+      "height": 760,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 984,
+      "width": 780
+    }
+  },
+  "testimonials-3": {
+    "desktop": {
+      "height": 1280,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  }
+}

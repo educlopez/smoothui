@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 
 const BLOCKS_CARD = /^Blocks/;
 const BLOCK_PREVIEW_LINK = /^\/docs\/blocks\/.+#.+$/;
+const TEMPLATE_LINK = /^\/docs\/templates\/.+$/;
+const LIVE_PREVIEW_LINK = /^\/blocks\/preview\/[a-z0-9-]+$/;
+const LIVE_PREVIEW = /^Open live preview of /;
 const comparison = 'a[href="/blog/best-react-animation-libraries"]';
 
 for (const viewport of [
@@ -47,19 +50,26 @@ for (const viewport of [
     }) => {
       await page.goto("/docs/blocks");
       const article = page.locator("#nd-page");
-      const gallery = article.locator("ul.not-prose");
+      const gallery = article.locator("[data-block-showcase]");
       const title = article.getByRole("heading", {
         level: 1,
         name: "UI Blocks",
       });
       await expect(title).toBeInViewport();
-      const previews = gallery.locator("[data-motion-preview]");
+      const previews = gallery.locator("[data-showcase-preview]");
       await expect(previews).toHaveCount(34);
-      await expect(gallery.getByRole("link").first()).toHaveAttribute(
+      await expect(previews.first().getByRole("link").first()).toHaveAttribute(
         "href",
         BLOCK_PREVIEW_LINK
       );
-      await expect(gallery.locator("video")).toHaveCount(0);
+      await expect(gallery.locator("video, iframe")).toHaveCount(0);
+      await expect(previews.locator("picture")).toHaveCount(34);
+      await expect(
+        gallery.getByRole("navigation", { name: "Block categories" })
+      ).toBeVisible();
+      await expect(
+        previews.first().getByRole("link", { name: LIVE_PREVIEW })
+      ).toHaveAttribute("href", LIVE_PREVIEW_LINK);
       await expect(gallery.getByRole("link").first()).toBeInViewport();
       await expect(
         page.locator("[data-toc-popover], #nd-toc-popover")
@@ -72,6 +82,10 @@ for (const viewport of [
       const galleryBox = await gallery.boundingBox();
       const titleBox = await title.boundingBox();
       expect(galleryBox?.width).toBeCloseTo(titleBox?.width ?? 0, 0);
+      const firstPreview = await previews.first().boundingBox();
+      expect(firstPreview?.width ?? 0).toBeGreaterThan(
+        (galleryBox?.width ?? 0) * (viewport.width === 390 ? 0.95 : 0.45)
+      );
       await expect
         .poll(async () => {
           const grid = await gallery.boundingBox();
@@ -79,6 +93,31 @@ for (const viewport of [
           return grid && copy ? copy.y - (grid.y + grid.height) : -1;
         })
         .toBeGreaterThan(0);
+    });
+
+    test("the template preview takes the full catalogue width with visible controls", async ({
+      page,
+    }) => {
+      await page.goto("/docs/templates");
+      const gallery = page.locator("[data-template-showcase]");
+      const card = gallery.locator("[data-showcase-preview]").first();
+      await expect(card.getByRole("link").first()).toHaveAttribute(
+        "href",
+        TEMPLATE_LINK
+      );
+      await expect(card.locator("video, iframe")).toHaveCount(0);
+      expect((await card.boundingBox())?.width).toBeCloseTo(
+        (await gallery.boundingBox())?.width ?? 0,
+        0
+      );
+      const image = card.locator("picture img");
+      await expect(image).toBeVisible();
+      await expect
+        .poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth))
+        .toBe(viewport.width === 390 ? 780 : 2400);
+      await expect(
+        card.getByRole("link", { name: LIVE_PREVIEW })
+      ).toHaveAttribute("href", "/blocks/preview/chat-template");
     });
   });
 }
