@@ -23,6 +23,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 const VIEWS = [
@@ -32,6 +33,10 @@ const VIEWS = [
 ] as const;
 
 type ViewId = (typeof VIEWS)[number]["id"];
+
+const subscribeToHydration = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
 
 const EXPERIMENT_SCENE = landscapes[4] ?? landscapes[0];
 const LANDING_HERO_SCENE =
@@ -570,6 +575,11 @@ function StudioLogo({
 
 export function HeroStage() {
   const shouldReduceMotion = useReducedMotion();
+  const ready = useSyncExternalStore(
+    subscribeToHydration,
+    clientReady,
+    serverReady
+  );
   const playClick = useUiSound("/sounds/button.wav", 0.4);
   const [view, setView] = useState<ViewId>("landing");
 
@@ -617,6 +627,7 @@ export function HeroStage() {
                   aria-controls="hero-panel"
                   aria-selected={selected}
                   className="group flex cursor-pointer items-center justify-center px-2 outline-none [&:focus-visible>span]:ring-[3px] [&:focus-visible>span]:ring-ring/80"
+                  disabled={!(ready || selected)}
                   id={`hero-tab-${item.id}`}
                   key={item.id}
                   onClick={() => selectView(item.id)}

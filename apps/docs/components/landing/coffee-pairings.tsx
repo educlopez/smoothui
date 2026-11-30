@@ -91,54 +91,48 @@ export function CoffeePairings() {
       <p className="mb-3 text-muted-foreground text-sm">Pairs well with</p>
       <ul
         aria-label="Drink pairings"
-        className={
-          reduce
-            ? "grid grid-cols-2 gap-x-3 gap-y-3 text-foreground/75 sm:grid-cols-4"
-            : "sr-only"
-        }
+        className="grid grid-cols-2 gap-x-3 gap-y-3 text-foreground/75 motion-safe:sr-only sm:grid-cols-4"
       >
         {DRINK_GROUPS.flat().map((drink) => (
           <li
             className="flex min-w-0 items-center justify-center gap-2 text-left"
             key={drink.name}
           >
-            {reduce ? <DrinkWordmark drink={drink} /> : drink.name}
+            <DrinkWordmark drink={drink} />
           </li>
         ))}
       </ul>
-      {reduce ? null : (
-        <div
-          aria-hidden="true"
-          className="grid h-24 w-full grid-cols-2 gap-x-3 gap-y-1 text-foreground/75 sm:h-12 sm:grid-cols-4"
-          data-drink-group={group}
-        >
-          {DRINK_GROUPS[0].map((slot, index) => {
-            const drink = DRINK_GROUPS[group]?.[index] ?? slot;
-            const delay = index * SLOT_STAGGER;
+      <div
+        aria-hidden="true"
+        className="grid h-24 w-full grid-cols-2 gap-x-3 gap-y-1 text-foreground/75 motion-reduce:hidden sm:h-12 sm:grid-cols-4"
+        data-drink-group={group}
+      >
+        {DRINK_GROUPS[0].map((slot, index) => {
+          const drink = DRINK_GROUPS[group]?.[index] ?? slot;
+          const delay = index * SLOT_STAGGER;
 
-            return (
-              <span
-                className="relative min-w-0 overflow-hidden"
-                data-drink-slot=""
-                key={slot.name}
-              >
-                <AnimatePresence initial={false} mode="sync">
-                  <motion.span
-                    animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-                    className="absolute inset-0 flex items-center justify-center gap-2 text-left"
-                    exit={{ filter: "blur(5px)", opacity: 0, y: -10 }}
-                    initial={{ filter: "blur(5px)", opacity: 0, y: 10 }}
-                    key={drink.name}
-                    transition={{ delay, duration: 0.28, ease: EASE_OUT }}
-                  >
-                    <DrinkWordmark drink={drink} />
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-            );
-          })}
-        </div>
-      )}
+          return (
+            <span
+              className="relative min-w-0 overflow-hidden"
+              data-drink-slot=""
+              key={slot.name}
+            >
+              <AnimatePresence initial={false} mode="sync">
+                <motion.span
+                  animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+                  className="absolute inset-0 flex items-center justify-center gap-2 text-left"
+                  exit={{ filter: "blur(5px)", opacity: 0, y: -10 }}
+                  initial={{ filter: "blur(5px)", opacity: 0, y: 10 }}
+                  key={drink.name}
+                  transition={{ delay, duration: 0.28, ease: EASE_OUT }}
+                >
+                  <DrinkWordmark drink={drink} />
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          );
+        })}
+      </div>
     </div>
   );
 }
