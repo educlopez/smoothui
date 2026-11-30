@@ -14,7 +14,11 @@ export const GalleryPage = () => {
 
   return (
     <Suspense fallback={<GallerySkeleton />}>
-      <ComponentGallery categories={categories} components={components} />
+      <ComponentGallery
+        categories={categories}
+        components={components}
+        inventoryLabel="component"
+      />
     </Suspense>
   );
 };

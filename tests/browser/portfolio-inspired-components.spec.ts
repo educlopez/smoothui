@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 const BUNDLE_BUTTON = /Open install bundle/;
 const CIRCLE_CLIP = /^circle\(/;
-const ORB_FACE_ARC = /^M.* Q/;
 const OVERLAY_CLASS = /overlay-surface/;
 const PORTFOLIO_SURFACE = /portfolio-float-surface/;
 const CLASS_NAME_PROP = /className/;
@@ -134,21 +133,8 @@ test("AI Orb Face renders eyes on the shared CSS material without WebGL", async 
     CIRCLE_CLIP
   );
   await expect(page.locator("canvas")).toHaveCount(0);
-  await page.getByRole("button", { name: "Options" }).click();
-  await page.getByRole("combobox", { name: "Agent pose" }).selectOption("done");
-  await expect
-    .poll(async () =>
-      page
-        .locator("svg path")
-        .evaluateAll(
-          (paths, pattern) =>
-            paths.filter((path) =>
-              new RegExp(pattern).test(path.getAttribute("d") ?? "")
-            ).length,
-          ORB_FACE_ARC.source
-        )
-    )
-    .toBeGreaterThanOrEqual(2);
+  await expect(page.locator(".sui-agent-orb-face-eyes rect")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: "Options" })).toHaveCount(0);
 });
 
 test("the portfolio island exposes all eight scenes", async ({ page }) => {
@@ -183,10 +169,9 @@ test("an agent turn advances through its first three poses and stops", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/preview/ai-orb-face");
-  await page.getByRole("button", { name: "Options" }).click();
   await page.clock.install();
   const scene = page.locator(".sui-agent-orb-face");
-  await page.getByRole("button", { name: "Play turn" }).click();
+  await page.getByRole("button", { name: "Play agent turn" }).press("Enter");
   await page.clock.runFor(50);
   await expect(scene).toHaveAttribute("data-pose", "listening");
   await page.clock.runFor(1400);
@@ -194,7 +179,7 @@ test("an agent turn advances through its first three poses and stops", async ({
   await page.clock.runFor(1400);
   await expect(scene).toHaveAttribute("data-pose", "speaking");
   await expect(page.locator(".sui-agent-orb-cue-wave")).toBeVisible();
-  await page.getByRole("button", { name: "Stop" }).click();
+  await page.getByRole("button", { name: "Stop agent turn" }).press("Enter");
   await expect(scene).toHaveAttribute("data-pose", "idle");
 });
 
@@ -294,33 +279,27 @@ test("the vinyl can be moved past its old inner card in the docs canvas", async 
     .toBe(true);
 });
 
-test("the new option rows retain native keyboard input behavior", async ({
+test("the options select keeps focus and updates the demo scene", async ({
   page,
 }) => {
-  await page.goto("/preview/ai-orb-face");
+  await page.goto("/preview/dynamic-island");
   await page.getByRole("button", { name: "Options" }).click();
   const controls = page.getByRole("group", { name: "Controls" });
-  const range = controls.getByRole("slider", { name: "Orb size" });
-  await range.press("Home");
-  await expect(range).toHaveValue("96");
-  await range.press("ArrowRight");
-  await expect(range).toHaveValue("100");
-  await controls
-    .getByRole("combobox", { name: "Agent pose" })
-    .selectOption("done");
-  await expect(
-    page.locator('.sui-agent-orb-face[data-pose="done"]')
-  ).toBeVisible();
+  const select = controls.getByRole("combobox", { name: "Island scene" });
+  await expect(select).toBeFocused();
+  await select.selectOption("dog");
+  await expect(select).toHaveValue("dog");
+  await expect(page.locator('[data-island-scene="dog"]')).toBeVisible();
 });
 
 test("the options button grows from the bottom-right without moving its anchor", async ({
   page,
 }) => {
   await page.setViewportSize({ height: 760, width: 375 });
-  await page.goto("/preview/ai-orb-face");
+  await page.goto("/preview/dynamic-island");
   const trigger = page.getByRole("button", { name: "Options" });
   const shell = page.locator("[data-demo-options-island]");
-  const select = page.getByRole("combobox", { name: "Agent pose" });
+  const select = page.getByRole("combobox", { name: "Island scene" });
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(select).toHaveCount(0);
   const compact = await shell.boundingBox();
@@ -334,7 +313,7 @@ test("the options button grows from the bottom-right without moving its anchor",
   await expect(select).toBeFocused();
   await expect
     .poll(async () => (await shell.boundingBox())?.height ?? 0)
-    .toBeGreaterThan(compact.height + 100);
+    .toBeGreaterThan(compact.height + 45);
   const expanded = await shell.boundingBox();
   expect(expanded && expanded.x + expanded.width).toBeCloseTo(359, 0);
   expect(expanded && expanded.y + expanded.height).toBeCloseTo(736, 0);
@@ -381,7 +360,7 @@ test("compact floats share a single height and padding at every width", async ({
     "4px"
   );
 
-  await page.goto("/preview/ai-orb-face");
+  await page.goto("/preview/dynamic-island");
   const options = page.locator("[data-demo-options-island]");
   await expect(options).toHaveCSS("height", "42px");
   await expect(options).toHaveCSS("border-top-left-radius", "10px");
@@ -394,17 +373,17 @@ test("both floats close on outside presses, including across the live demo ifram
   page,
 }) => {
   await page.setViewportSize({ height: 900, width: 1440 });
-  await page.goto("/docs/components/ai-orb-face");
-  const frame = page.frameLocator('iframe[title="AI Orb Face preview"]');
+  await page.goto("/docs/components/dynamic-island");
+  const frame = page.frameLocator('iframe[title="Dynamic Island preview"]');
   const options = frame.getByRole("button", { name: "Options" });
-  const size = frame.getByRole("slider", { name: "Orb size" });
+  const scene = frame.getByRole("combobox", { name: "Island scene" });
   const heading = page
-    .getByRole("heading", { exact: true, name: "AI Orb Face" })
+    .getByRole("heading", { exact: true, name: "Dynamic Island" })
     .first();
 
   await options.click();
   await expect(options).toHaveAttribute("aria-expanded", "true");
-  await size.click();
+  await scene.selectOption("dog");
   await expect(options).toHaveAttribute("aria-expanded", "true");
   await frame
     .locator("[data-live-demo-preview]")

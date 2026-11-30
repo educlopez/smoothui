@@ -1,6 +1,7 @@
 import { getBlockCategories } from "@docs/lib/blocks-gallery";
+import { MediaCatalogue } from "./media-catalogue";
 
-import { BlockGallery } from "./block-gallery";
+const BLOCKS_SUFFIX = / Blocks$/;
 
 /**
  * Server wrapper for the blocks index, used as an MDX component.
@@ -11,5 +12,12 @@ import { BlockGallery } from "./block-gallery";
 export const BlocksGalleryPage = async () => {
   const categories = await getBlockCategories();
 
-  return <BlockGallery categories={categories} />;
+  const entries = categories.flatMap((category) =>
+    category.blocks.map((slug, index) => ({
+      href: `${category.href}#${slug}`,
+      slug: `block-${slug}`,
+      title: `${category.title.replace(BLOCKS_SUFFIX, "")} ${index + 1}`,
+    }))
+  );
+  return <MediaCatalogue entries={entries} />;
 };

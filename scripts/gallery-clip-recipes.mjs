@@ -1,0 +1,509 @@
+const click = (name) => ({ kind: "click", name, role: "button" });
+const hoverText = (name) => ({ kind: "hoverText", name });
+const sweep = (name) => ({ kind: "sweep", name });
+const pressed = (name) => ({ kind: "keypress", name });
+const control = (role, name, key) => ({
+  key,
+  kind: key ? "key" : "click",
+  name,
+  role,
+});
+const select = (selector) => ({ kind: "click", selector });
+
+export const recipes = new Map([
+  ["ai-orb-face", { ...click(/^Play agent turn$/), ms: 3900, poster: 0 }],
+  ["pagination", click(/^Go to next page$/)],
+  ["button-copy", click(/^Copy$/i)],
+  ["theme-toggle", click(/dark|switch|toggle|theme/i)],
+  ["number-flow", click(/^Increase number$/)],
+  [
+    "morph-toggle",
+    { kind: "click", minDelta: 0.01, minFrames: 1, role: "switch" },
+  ],
+  ["count-badge", click(/increase|increment|^\+$/i)],
+  ["music-toggle", click(/^Play/i)],
+  ["folder-reveal", { kind: "hover", name: /Invoices/i, role: "button" }],
+  ["floating-navbar", click(/Features/i)],
+  ["dot-morph-button", { kind: "hover", name: /Dot-Morph/i, role: "button" }],
+  ["magnetic-button", sweep(/Get Started/i)],
+  ["scramble-hover", hoverText("SmoothUI")],
+  ["ai-prompt-input", { kind: "type", value: "Draft a release note" }],
+  ["ai-context-meter", { kind: "auto", minDelta: 0.008, ms: 3100 }],
+  ["ai-loader", { kind: "auto", minDelta: 0.008 }],
+  ["siri-orb", { kind: "auto" }],
+  ["motion-loader", { kind: "auto" }],
+  ["content-skeleton", { kind: "auto" }],
+  ["time-machine-stack", click(/^Older$/)],
+  ["peelable-sticker", { kind: "drag", selector: "button[aria-pressed]" }],
+  ["otp-slots", pressed("123456")],
+  [
+    "animated-stepper",
+    { kind: "click", minDelta: 0.008, name: /Step 2: Profile/, role: "tab" },
+  ],
+  ["ai-suggestions", click(/^Swap the set$/)],
+  ["ai-tool-call", { kind: "auto", minDelta: 0.008, ms: 3500 }],
+  ["ai-reasoning", { kind: "auto", minDelta: 0.008, ms: 4400 }],
+  ["float-input", { kind: "type", value: "alex@example.com" }],
+  ["card-swipe-deck", click(/^Like$/)],
+  ["animated-list", { kind: "auto", ms: 2900 }],
+  ["ai-conversation", { kind: "auto", ms: 3100 }],
+  ["ai-response", { kind: "auto", ms: 2800 }],
+  ["ai-task-list", { kind: "auto", ms: 2800 }],
+  [
+    "country-picker",
+    select('button[aria-haspopup="dialog"],button[aria-expanded="false"]'),
+  ],
+  ["hover-image-list", { kind: "hover", role: "link" }],
+  ["rich-popover", { kind: "hover", name: /^smoothui\.dev$/, role: "button" }],
+  ["coverflow-carousel", click(/^Next slide$/)],
+  ["unlock-face-id", click(/^Scan your face to unlock$/)],
+  ["expandable-cards", { kind: "click", selector: "[data-card-id]" }],
+  ["scrubber", { kind: "drag", selector: "[role=slider]" }],
+  ["dock", { kind: "hover", selector: '[role="toolbar"] button:nth-child(2)' }],
+  [
+    "hover-expand",
+    {
+      kind: "hover",
+      selector: '[aria-label="Expandable image panels"] button',
+    },
+  ],
+  [
+    "orbital-image-wheel",
+    { kind: "hover", selector: '[aria-label="Orbital image wheel"] button' },
+  ],
+  ["app-download-stack", click(/^Expand app selection$/)],
+  ["switchboard-card", { kind: "click", selector: "[data-variant] button" }],
+  ["tilt-card", { kind: "drag", selector: "[data-tilt-depth]" }],
+  ["image-metadata-preview", click(/^Open Metadata Preview$/)],
+  ["page-preloader", { kind: "auto", ms: 3000 }],
+  ["cursor-follow", { kind: "drag", selector: "[data-cursor-text]" }],
+  ["ai-branch", click(/^Next branch$/)],
+  ["ai-diff", click(/^Accept(?: changes)?$/i)],
+  ["ai-artifact", select('[role="tab"][aria-selected="false"]')],
+  ["swap-panel", click(/^Flip pay and receive tokens$/)],
+  ["mac-terminal", click(/^Minimize terminal$/)],
+  ["wallet-card", { kind: "click", selector: '[role="option"]:nth-child(2)' }],
+  [
+    "digit-roll",
+    { ...click(/^Increase value$/), minDelta: 0.01, minFrames: 1 },
+  ],
+  ["duration-picker", control("spinbutton", undefined, "ArrowUp")],
+  ["file-tree", control("treeitem", undefined, "ArrowRight")],
+  ["expandable-navbar", { kind: "hover", name: /^Product$/, role: "button" }],
+  ["morph-icon", click(/^Toggle .* icon$/)],
+  ["price-flow", click(/change|update|^next$/i)],
+  ["ai-citation", { kind: "hover", role: "link" }],
+  ["ai-sources", click(/sources|chunks/i)],
+  ["phototab", select('[aria-label="Phototab Tabs"] button:nth-child(2)')],
+  ["smooth-button", { kind: "hover", role: "button" }],
+  ["toggle", click(/S/)],
+  ["toggle-group", select('[aria-pressed="false"]')],
+  ["toolbar", { kind: "hover", role: "button" }],
+  ["checkbox", control("checkbox")],
+  ["checkbox-group", control("checkbox")],
+  ["combobox", control("combobox")],
+  ["field", { kind: "type", value: "Alex" }],
+  ["input", { kind: "type", value: "Alex" }],
+  ["input-group", { kind: "type", value: "SmoothUI" }],
+  ["number-field", control("spinbutton", undefined, "ArrowUp")],
+  ["otp-field", pressed("476210")],
+  ["radio-group", select('[role="radio"][aria-checked="false"]')],
+  ["select", control("combobox")],
+  ["slider", control("slider", undefined, "ArrowRight")],
+  ["switch", control("switch")],
+  ["textarea", { kind: "type", value: "Leave a short note." }],
+  ["command", { kind: "type", value: "theme" }],
+  ["context-menu", control("button", undefined, "Shift+F10")],
+  ["dialog", click(/open|edit/i)],
+  ["drawer", click(/open|show/i)],
+  ["dropdown-menu", select('button[aria-haspopup="menu"]')],
+  ["popover", select('button[aria-expanded="false"]')],
+  ["preview-card", { kind: "hover", role: "link" }],
+  ["toast", click(/show|notify/i)],
+  ["tooltip", { kind: "hover", role: "button" }],
+  ["accordion", select('button[aria-expanded="false"]')],
+  ["collapsible", select('button[aria-expanded="false"]')],
+  ["menubar", control("menuitem")],
+  ["navigation-menu", { kind: "hover", role: "button" }],
+  ["sidebar", click(/sidebar|toggle/i)],
+  ["tabs", select('[role="tab"][aria-selected="false"]')],
+  [
+    "calendar",
+    select('button[name="next-month"],button[aria-label*="next month" i]'),
+  ],
+  ["code-block", click(/copy/i)],
+  ["skeleton", { kind: "auto", minDelta: 0.008 }],
+  ["spinner", { kind: "auto", minDelta: 0.008 }],
+  ["auth-form", { kind: "type", value: "ava@example.com" }],
+  [
+    "favicon-search",
+    { kind: "type", selector: 'input[aria-label="Search"]', value: "motion" },
+  ],
+  ["form", { kind: "type", value: "Ava" }],
+  ["pinned-list", control("option", undefined, "p")],
+  ["image-generation-panel", { kind: "type", value: "A paper-cut landscape" }],
+  ["glass-card", click(/^Next track$/)],
+  ["squircle", control("slider", /^Smoothing$/, "ArrowRight")],
+  ["video-modal", { kind: "click", role: "button" }],
+  ["book", { kind: "hover", role: "button" }],
+  [
+    "exposure-slider",
+    { kind: "drag", selector: '[role="slider"], input[type="range"]' },
+  ],
+  ["figma-comment", { kind: "click", role: "button" }],
+  ["gooey-popover", { kind: "click", role: "button" }],
+  ["interactive-image-selector", { kind: "click", role: "button" }],
+  ["morph-surface", { kind: "click", role: "button" }],
+  ["photo-stack", { kind: "drag", selector: "img" }],
+  ["reviews-carousel", click(/next/i)],
+  ["social-selector", { kind: "click", role: "button" }],
+  ["user-account-avatar", click(/view order/i)],
+  ["emoji-reaction", { kind: "click", role: "button" }],
+  ["inline-testimonials", { kind: "click", role: "button" }],
+  ["animated-file-upload", { kind: "file" }],
+  ["ai-message", click(/copy|thumbs up|like/i)],
+  ["tweet-card", { kind: "auto", ms: 3000 }],
+  ["emboss-surface", { kind: "pointer", variant: "Interactive" }],
+  ["pixel-brush-canvas", { kind: "drag", selector: "canvas" }],
+  [
+    "vector-editor-toolbar",
+    { kind: "drag", selector: '[aria-label="Vector canvas"]' },
+  ],
+  [
+    "power-off-slide",
+    {
+      dx: 182,
+      dy: 0,
+      kind: "drag",
+      selector: '[aria-disabled="false"][tabindex="0"]',
+    },
+  ],
+]);
+
+for (const palette of [
+  "base",
+  "candy",
+  "indigo",
+  "blue",
+  "red",
+  "orange",
+  "green",
+]) {
+  recipes.set(`theme-${palette}`, {
+    ...click(/^Switch to dark mode$/),
+    minFrames: 1,
+    poster: 0,
+  });
+}
+
+const timed = [
+  "blur-out-up",
+  "bottom-up-letters",
+  "depth-parallax-words",
+  "fade-through",
+  "focus-blur-resolve",
+  "gravity-letters",
+  "line-by-line-slide",
+  "mask-reveal-up",
+  "micro-scale-fade",
+  "per-character-rise",
+  "per-word-crossfade",
+  "perspective-text-3d",
+  "reveal-text",
+  "rolling-text",
+  "scale-down-fade",
+  "shared-axis-x",
+  "shared-axis-y",
+  "shared-axis-z",
+  "shimmer-sweep",
+  "shine-text",
+  "short-slide-down",
+  "short-slide-right",
+  "soft-blur-in",
+  "spring-scale-in",
+  "stagger-from-center",
+  "stagger-from-edges",
+  "text-morph",
+  "top-down-letters",
+  "typewriter-text",
+  "wave-text",
+  "border-beam",
+  "grid-loader",
+  "infinite-slider",
+  "aurora-curtain",
+  "liquid-metal",
+  "pixel-flow-field",
+  "motion-loader",
+];
+
+const transitions = [
+  "aperture-blur-transition",
+  "chroma-blur-transition",
+  "organic-merge-transition",
+  "prism-sweep-transition",
+  "radial-circles-transition",
+  "sdf-blob-transition",
+  "sdf-circle-transition",
+  "shader-reveal-circle-transition",
+  "shader-reveal-luma-transition",
+  "shader-reveal-noise-transition",
+  "shader-reveal-planetary-transition",
+  "shader-reveal-push-transition",
+  "shader-reveal-stripes-transition",
+  "shader-reveal-transition",
+  "shader-reveal-wipe-transition",
+  "shader-reveal-zoom-transition",
+  "warped-circle-transition",
+];
+
+for (const slug of timed) {
+  recipes.set(slug, { kind: "auto" });
+}
+for (const slug of transitions) {
+  recipes.set(slug, { kind: "auto", ms: 2700 });
+}
+
+for (const slug of [
+  "cursor-image-trail",
+  "magnetic-field",
+  "fluid-hover-highlight",
+  "glow-hover-card",
+  "progressive-blur",
+  "holographic-foil",
+  "cursor-follow",
+  "gooey-filter",
+  "agent-avatar",
+  "clip-corners-button",
+  "ascii-render",
+  "drawing-cursor",
+  "svg-clip-mask",
+  "dither-image",
+  "dither-chart",
+  "animated-avatar-group",
+  "product-card",
+  "apple-invites",
+  "job-listing-component",
+  "social-hover-card",
+]) {
+  recipes.set(slug, { kind: "pointer" });
+}
+
+for (const slug of [
+  "kinetic-type-scroll",
+  "scroll-reveal-paragraph",
+  "parallax-layers",
+  "scroll-image-reveal",
+  "scroll-progress",
+  "svg-draw-on-scroll",
+  "scrollable-card-stack",
+  "scroll-area",
+]) {
+  recipes.set(slug, { kind: "scroll" });
+}
+
+for (const slug of [
+  "orb",
+  "gravity-stars",
+  "video-ambient",
+  "arcade-pixel",
+  "animated-tags",
+  "github-stars-animation",
+  "contribution-graph",
+  "breakpoint-indicator",
+  "kinetic-center-build",
+  "shader-tint",
+  "ransom-note",
+]) {
+  recipes.set(slug, { kind: "auto", ms: 2700 });
+}
+
+const decisive = (step) => ({
+  minDelta: 0.014,
+  minFrames: 1,
+  poster: 0,
+  ...step,
+});
+for (const [slug, step] of [
+  ["toggle", click(/^Bold$/)],
+  [
+    "input",
+    { kind: "type", selector: 'input[type="search"]', value: "SmoothUI" },
+  ],
+  ["number-field", click(/^Increment$/)],
+  ["alert", click(/^Sync project$/)],
+  [
+    "command",
+    { kind: "type", selector: 'input[role="combobox"]', value: "calendar" },
+  ],
+  [
+    "context-menu",
+    {
+      kind: "rightClick",
+      selector:
+        '[data-slot="context-menu-trigger"],[data-context-menu-trigger], [data-probe-context]',
+    },
+  ],
+  ["badge", click(/^Publish release$/)],
+  [
+    "empty",
+    {
+      kind: "type",
+      selector: 'input[aria-label="Search projects"]',
+      value: "Archived",
+    },
+  ],
+  ["kbd", click(/^Open search/i)],
+  ["meter", click(/^Add files$/)],
+  ["separator", click(/^Switch layout$/)],
+  ["pinned-list", click(/^Pin Design tokens/i)],
+  ["dock", { kind: "hover", name: /Photos/, role: "button" }],
+  [
+    "vector-editor-toolbar",
+    { kind: "draw", name: "Pen", selector: '[aria-label="Vector canvas"]' },
+  ],
+  ["animated-tags", click(/^Add react$/i)],
+  ["gooey-popover", click(/^Open popover$/)],
+  ["social-selector", click(/^Select Bluesky platform$/)],
+  [
+    "user-account-avatar",
+    { kind: "click", selector: 'button[aria-expanded="false"]' },
+  ],
+  ["wallet-card", select('[role="option"]:has-text("Savings")')],
+]) {
+  recipes.set(slug, decisive(step));
+}
+for (const slug of [
+  "header-5",
+  "footer-4",
+  "logo-cloud-1",
+  "logo-cloud-4",
+  "cta-1",
+  "cta-2",
+]) {
+  recipes.set(`block-${slug}`, {
+    kind: "reflow",
+    minFrames: 1,
+    ms: 2900,
+    poster: 0,
+    variant: "responsive",
+  });
+}
+
+for (const [slug, step] of [
+  ["gravity-letters", { kind: "hoverText", name: "Gravity Letters" }],
+  ["perspective-text-3d", { kind: "pointer" }],
+  ["text-morph", select('button[aria-pressed="false"]')],
+  ["orbit", { kind: "auto", ms: 3200 }],
+  ["orbital-image-wheel", { kind: "auto", ms: 3400 }],
+  ["liquid-metal", { kind: "auto", ms: 3300, zoom: 0.82 }],
+  ["shader-tint", { kind: "auto", ms: 3300 }],
+  [
+    "squircle",
+    {
+      dx: 66,
+      dy: 0,
+      kind: "drag",
+      selector: 'input[type="range"],[role="slider"]',
+      variant: "Smoothing",
+    },
+  ],
+  [
+    "exposure-slider",
+    { dx: 105, dy: 0, kind: "drag", selector: ".cursor-grab" },
+  ],
+  ["figma-comment", select(".cursor-pointer")],
+  ["github-stars-animation", { kind: "auto", ms: 3900 }],
+  [
+    "rich-popover",
+    { kind: "focus", ms: 2900, name: /smoothui\.dev/i, role: "button" },
+  ],
+  ["mac-terminal", { kind: "auto", ms: 4100 }],
+  [
+    "social-hover-card",
+    { kind: "focus", ms: 3000, selector: '[aria-haspopup="dialog"]' },
+  ],
+  [
+    "wallet-card",
+    { key: "ArrowRight", kind: "key", selector: '[role="option"]' },
+  ],
+  [
+    "apple-invites",
+    {
+      dx: 120,
+      dy: 0,
+      kind: "drag",
+      ms: 3100,
+      selector: ".cursor-grab, [data-gallery-capture] img",
+      zoom: 0.66,
+    },
+  ],
+  ["book", { kind: "hoverText", name: "The art of smooth interfaces" }],
+  ["job-listing-component", { kind: "scroll", ms: 2900, zoom: 0.72 }],
+  ["contribution-graph", { kind: "pointer", ms: 2650 }],
+  ["ascii-render", { kind: "scroll", ms: 2600 }],
+  ["progressive-blur", { kind: "scroll", ms: 2850 }],
+]) {
+  recipes.set(slug, decisive(step));
+}
+
+recipes.set(
+  "emboss-surface",
+  decisive({ kind: "pointer", selector: "h2", variant: "Interactive" })
+);
+recipes.set("animated-file-upload", decisive({ kind: "file", ms: 3100 }));
+recipes.set(
+  "tweet-card",
+  decisive({ kind: "auto", ms: 4400, poster: 1, zoom: 0.8 })
+);
+recipes.set(
+  "switchboard-card",
+  decisive({ kind: "auto", ms: 3300, zoom: 0.78 })
+);
+
+recipes.set("emboss-surface", decisive(click(/^Reverse relief$/)));
+recipes.set("squircle", decisive(click(/^Smooth corners$/)));
+recipes.set("liquid-metal", decisive(click(/^Gold finish$/)));
+recipes.set(
+  "gravity-letters",
+  decisive({ kind: "focus", selector: '[tabindex="0"]' })
+);
+recipes.set(
+  "contribution-graph",
+  decisive({
+    kind: "hover",
+    selector: "tbody tr:nth-child(3) td:nth-child(10)",
+  })
+);
+recipes.set("breakpoint-indicator", {
+  kind: "reflow",
+  minFrames: 1,
+  ms: 2900,
+  poster: 0,
+  variant: "responsive",
+});
+recipes.set("ascii-render", decisive(click(/^ASCII$/)));
+recipes.set(
+  "context-menu",
+  decisive({
+    kind: "rightClick",
+    selector: 'button:has-text("Release notes.md")',
+  })
+);
+recipes.set("rich-popover", decisive({ ...click(/smoothui\.dev/i), ms: 3000 }));
+recipes.set(
+  "orbital-image-wheel",
+  decisive({ kind: "auto", ms: 3200, zoom: 0.78 })
+);
+recipes.set("aurora-curtain", decisive(click(/^Ember palette$/)));
+recipes.set(
+  "tilt-card",
+  decisive({ kind: "pointer", selector: "[data-gallery-tilt] > div" })
+);
+recipes.set("toggle", {
+  ...decisive(click(/^Italic$/)),
+  minDelta: 0.004,
+});
+recipes.set(
+  "toolbar",
+  decisive({ key: "ArrowRight", kind: "key", name: /^Bold$/, role: "button" })
+);

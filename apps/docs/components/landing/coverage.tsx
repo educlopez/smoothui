@@ -55,7 +55,7 @@ export function Coverage() {
           Featured across the community
         </h2>
 
-        <blockquote className="mx-auto mt-5 max-w-3xl text-balance font-semibold font-title text-foreground text-xl tracking-tight md:text-2xl">
+        <blockquote className="mx-auto mt-5 max-w-3xl text-balance font-semibold font-title text-foreground text-lg tracking-tight md:text-xl">
           &ldquo;SmoothUI is a game-changer for frontend developers looking for
           polished UI components with motion-powered interactivity.&rdquo;
         </blockquote>

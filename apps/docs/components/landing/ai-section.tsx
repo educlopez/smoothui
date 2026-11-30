@@ -72,7 +72,7 @@ export function AISection() {
             }
             caption={
               <>
-                <h3 className="font-semibold text-lg tracking-tight">
+                <h3 className="font-semibold text-base tracking-tight">
                   {aiFeatures[0].title}
                 </h3>
                 <p className="mt-1.5 max-w-sm text-muted-foreground text-sm">
@@ -102,7 +102,7 @@ export function AISection() {
             >
               <ApiDrawing active={apiActive} />
             </div>
-            <h3 className="font-semibold text-foreground text-lg tracking-tight">
+            <h3 className="font-semibold text-base text-foreground tracking-tight">
               {aiFeatures[1].title}
             </h3>
             <p className="mt-1.5 text-muted-foreground text-sm">
@@ -123,7 +123,7 @@ export function AISection() {
             >
               <LlmsDrawing active={llmsActive} />
             </div>
-            <h3 className="font-semibold text-foreground text-lg tracking-tight">
+            <h3 className="font-semibold text-base text-foreground tracking-tight">
               {aiFeatures[2].title}
             </h3>
             <p className="mt-1.5 text-muted-foreground text-sm">

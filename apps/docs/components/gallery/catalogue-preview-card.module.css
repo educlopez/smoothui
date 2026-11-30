@@ -1,0 +1,16 @@
+@media (hover: hover) and (pointer: fine) {
+  .reveal {
+    opacity: 0;
+  }
+
+  .card:hover .reveal,
+  .card:focus-within .reveal {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition: opacity 150ms ease-out;
+  }
+}

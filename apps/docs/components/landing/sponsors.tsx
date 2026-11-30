@@ -20,10 +20,10 @@ export function Sponsors() {
                 Thank you to our sponsors
               </span>
             </div>
-            <h2 className="text-balance text-center font-allo-display font-semibold text-3xl text-foreground md:text-4xl">
+            <h2 className="text-balance text-center font-allo-display font-semibold text-[1.625rem] text-foreground leading-tight md:text-3xl">
               Our sponsors
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-balance text-muted-foreground">
+            <p className="mx-auto mt-3 max-w-2xl text-balance text-[0.9375rem] text-muted-foreground leading-relaxed">
               We&apos;re incredibly grateful to our sponsors who help make
               SmoothUI possible.
             </p>

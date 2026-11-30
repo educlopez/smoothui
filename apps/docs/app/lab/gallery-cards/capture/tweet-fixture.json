@@ -1,0 +1,148 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 1187,
+  "lang": "en",
+  "created_at": "2025-07-14T17:00:55.000Z",
+  "display_text_range": [0, 115],
+  "entities": {},
+  "id_str": "1944804313156419771",
+  "text": "I say this every time, but this is the course you want. Real lessons, and the kind of stuff you can use right away.",
+  "user": {
+    "id_str": "31206819",
+    "name": "shadcn",
+    "screen_name": "shadcn",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1593304942210478080/TUYae5z7_normal.jpg",
+    "highlighted_label": {
+      "badge": {
+        "url": "https://pbs.twimg.com/profile_images/1767351110228918272/3Pndc5OT_bigger.png"
+      },
+      "description": "Vercel",
+      "url": { "url": "https://twitter.com/vercel", "url_type": "DeepLink" },
+      "user_label_display_type": "Badge",
+      "user_label_type": "BusinessLabel"
+    }
+  },
+  "edit_control": {
+    "edit_tweet_ids": ["1944804313156419771"],
+    "editable_until_msecs": "1752516055000",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "conversation_count": 17,
+  "news_action_type": "conversation",
+  "quoted_tweet": {
+    "favorite_count": 1364,
+    "lang": "en",
+    "possibly_sensitive": false,
+    "reply_count": 42,
+    "retweet_count": 74,
+    "created_at": "2025-07-08T12:58:08.000Z",
+    "display_text_range": [0, 231],
+    "entities": {
+      "media": [
+        {
+          "display_url": "pic.x.com/UuC0qJUKOy",
+          "expanded_url": "https://x.com/emilkowalski_/status/1942568887163158689/video/1",
+          "indices": [232, 255],
+          "url": "https://t.co/UuC0qJUKOy"
+        }
+      ]
+    },
+    "id_str": "1942568887163158689",
+    "text": "You can enroll in my animation course for the next 10 days!\n\nIt's the perfect way to learn the theory behind great animations, but also how to build them in code.\n\nWe'll cover all of these components and more, source code included. https://t.co/UuC0qJUKOy",
+    "user": {
+      "id_str": "1255500442898964481",
+      "name": "Emil Kowalski",
+      "screen_name": "emilkowalski",
+      "is_blue_verified": true,
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1469017066795679751/CjEOyirb_normal.jpg"
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1942568887163158689"],
+      "editable_until_msecs": "1751983088000",
+      "edits_remaining": "5",
+      "is_edit_eligible": false
+    },
+    "mediaDetails": [
+      {
+        "additional_media_info": {},
+        "display_url": "pic.x.com/UuC0qJUKOy",
+        "expanded_url": "https://x.com/emilkowalski_/status/1942568887163158689/video/1",
+        "ext_media_availability": { "status": "Available" },
+        "indices": [232, 255],
+        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1942567523968323584/img/YwtwRJiCbTRzQ6jg.jpg",
+        "original_info": { "focus_rects": [], "height": 720, "width": 1280 },
+        "sizes": {
+          "large": { "h": 720, "resize": "fit", "w": 1280 },
+          "medium": { "h": 675, "resize": "fit", "w": 1200 },
+          "small": { "h": 383, "resize": "fit", "w": 680 },
+          "thumb": { "h": 150, "resize": "crop", "w": 150 }
+        },
+        "type": "video",
+        "url": "https://t.co/UuC0qJUKOy",
+        "video_info": {
+          "aspect_ratio": [16, 9],
+          "duration_millis": 29950,
+          "variants": [
+            {
+              "content_type": "application/x-mpegURL",
+              "url": "https://video.twimg.com/amplify_video/1942567523968323584/pl/yhiIi3DM9fJNhW15.m3u8?v=cfc"
+            },
+            {
+              "bitrate": 256000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1942567523968323584/vid/avc1/480x270/cB3ICxDipVIhL086.mp4"
+            },
+            {
+              "bitrate": 832000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1942567523968323584/vid/avc1/640x360/D_Mq2UVp1TJcJp6u.mp4"
+            },
+            {
+              "bitrate": 2176000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1942567523968323584/vid/avc1/1280x720/N13HGj215HcHDV6h.mp4"
+            }
+          ]
+        }
+      }
+    ],
+    "photos": [],
+    "video": {
+      "aspectRatio": [16, 9],
+      "contentType": "media_entity",
+      "durationMs": 29950,
+      "mediaAvailability": { "status": "available" },
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/1942567523968323584/img/YwtwRJiCbTRzQ6jg.jpg",
+      "variants": [
+        {
+          "type": "application/x-mpegURL",
+          "src": "https://video.twimg.com/amplify_video/1942567523968323584/pl/yhiIi3DM9fJNhW15.m3u8?v=cfc"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1942567523968323584/vid/avc1/480x270/cB3ICxDipVIhL086.mp4"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1942567523968323584/vid/avc1/640x360/D_Mq2UVp1TJcJp6u.mp4"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1942567523968323584/vid/avc1/1280x720/N13HGj215HcHDV6h.mp4"
+        }
+      ],
+      "videoId": { "type": "tweet", "id": "1942568887163158689" },
+      "viewCount": 0
+    },
+    "isEdited": false,
+    "isStaleEdit": false
+  },
+  "isEdited": false,
+  "isStaleEdit": false
+}

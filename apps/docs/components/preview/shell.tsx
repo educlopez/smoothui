@@ -165,11 +165,12 @@ export const PreviewShell = ({
 
   return (
     <div
+      id={type === "block" ? blockPath : undefined}
       className={cn(
         "docs-panel docs-inline-demo not-prose size-full overflow-hidden",
         // Nothing separates one block from the next any more — no heading, no
         // description — so the gap between the frames has to do that work.
-        type === "block" && "my-8 h-auto",
+        type === "block" && "my-8 h-auto scroll-mt-20",
         // Not a fixed height: the demo decides. `min-h` only stops a one-line
         // component from collapsing into a strip, and anything taller — or a
         // demo with its own internal scroller — grows the frame instead of
