@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.3.0](https://github.com/educlopez/smoothui/compare/v4.2.0...v4.3.0) (2026-11-28)
+
+
+### Features
+
+* promote documentation and interactive component updates ([6fb7e36](https://github.com/educlopez/smoothui/commit/6fb7e362c49f6a7b31a4b22ffd1d88b9d8939ac6))
+* refresh documentation and interactive demos ([fdb2e1c](https://github.com/educlopez/smoothui/commit/fdb2e1c42f76fa79ea8027123380a675d4931c75))
+* refresh documentation and interactive demos ([13a90e2](https://github.com/educlopez/smoothui/commit/13a90e2238450fc288a3ac43b619cf16fd7ed192))
+
 ## [4.2.0](https://github.com/educlopez/smoothui/compare/v4.1.0...v4.2.0) (2026-11-27)
 
 
