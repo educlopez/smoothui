@@ -140,24 +140,40 @@ test("intrinsic showcase demos remain horizontally centered", async ({
   }
 });
 
-test("island visible pill and controls are vertically balanced", async ({
+test("the home island is centered and static with reduced motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const card = page.locator('[data-showcase="dynamic-island"]');
   await card.scrollIntoViewIfNeeded();
-  const pill = card.getByText("Clear skies · 22°");
+  const scene = card.locator("[data-island-scene]");
+  const pill = scene.locator("[data-status-island]");
   await expect(pill).toBeVisible();
-  const controls = card.getByRole("button", { exact: true, name: "idle" });
+  await expect(scene).toHaveAttribute("data-island-scene", "work");
+  await expect(pill).toHaveAttribute("data-status-island", "closed");
+  await expect(card.getByRole("button")).toHaveCount(0);
   const outer = await card.boundingBox();
-  const top = await pill.boundingBox();
-  const bottom = await controls.boundingBox();
-  const visibleCenter =
-    ((top?.y ?? 0) + (bottom?.y ?? 0) + (bottom?.height ?? 0)) / 2;
+  const inner = await pill.boundingBox();
+  const visibleCenter = (inner?.y ?? 0) + (inner?.height ?? 0) / 2;
   expect(
     Math.abs(visibleCenter - (outer?.y ?? 0) - (outer?.height ?? 0) / 2)
   ).toBeLessThan(12);
+});
+
+test("the home island automatically plays the shared component scenes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const card = page.locator('[data-showcase="dynamic-island"]');
+  await card.scrollIntoViewIfNeeded();
+  const scene = card.locator("[data-island-scene]");
+  await expect(scene).toHaveAttribute("data-island-scene", "work");
+  await expect(scene.locator('[data-status-island="open"]')).toBeVisible();
+  await expect(scene).toHaveAttribute("data-island-scene", "spotify");
+  await expect(scene).toContainText("In the End");
+  await expect(card.getByRole("button")).toHaveCount(0);
 });
 
 test("hovering the plus gathers the agents into an overlapping cluster", async ({
@@ -324,9 +340,11 @@ for (const width of [390, 1440]) {
     await expect(avatar.getByRole("button").first()).toBeFocused();
     const island = page.locator('[data-showcase="dynamic-island"]');
     await island.scrollIntoViewIfNeeded();
-    for (const state of ["ring", "timer", "idle"]) {
-      await island.getByRole("button", { exact: true, name: state }).click();
-    }
+    await expect(island.locator("[data-island-scene]")).toHaveAttribute(
+      "inert",
+      ""
+    );
+    await expect(island.getByRole("button")).toHaveCount(0);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBeLessThanOrEqual(width);
@@ -378,7 +396,7 @@ for (const width of [390, 1440]) {
     const expectedWidth = Math.min(width, 1280) - 64;
     const headings = [
       "Built for AI-assisted development",
-      "From people who shipped with it",
+      "What the community says",
       "Featured across the community",
       "From the blog",
     ];

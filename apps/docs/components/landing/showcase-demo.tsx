@@ -1,5 +1,6 @@
 "use client";
 
+import { IslandTourDemo } from "@docs/examples/dynamic-island";
 import {
   METADATA_DESCRIPTION,
   METADATA_DETAILS,
@@ -9,7 +10,6 @@ import {
 } from "@docs/examples/shared/demo-fixtures";
 
 import Checkbox from "@repo/smoothui/components/checkbox";
-import DynamicIsland from "@repo/smoothui/components/dynamic-island";
 import ImageMetadataPreview from "@repo/smoothui/components/image-metadata-preview";
 import NumberFlow from "@repo/smoothui/components/number-flow";
 import PhotoStack, {
@@ -25,36 +25,6 @@ import { useId, useState } from "react";
 
 const [AVATAR_PERSON] = somePeople(1, 7);
 const SCENE = `${METADATA_SCENE.src}?tr=w-800,f-auto`;
-
-function IslandDemo() {
-  const [view, setView] = useState<"idle" | "ring" | "timer">("idle");
-  return (
-    <div className="motion-reduce:[&_div]:!filter-none w-full -translate-y-8 [&_button[aria-label=music]]:hidden [&_button[aria-label=notification]]:hidden [&_button]:min-h-10 [&_button]:min-w-10">
-      <DynamicIsland
-        idleContent={
-          <span className="block px-6 py-3 text-sm text-white">
-            Clear skies · 22°
-          </span>
-        }
-        ringContent={
-          <span className="block px-6 py-3 text-sm text-white">
-            Incoming call · Preview
-          </span>
-        }
-        timerContent={
-          <span className="block px-10 py-3 font-mono text-white">05:00</span>
-        }
-        view={view}
-        onViewChange={(next) => {
-          if (next === "idle" || next === "ring" || next === "timer") {
-            setView(next);
-          }
-        }}
-      />
-    </div>
-  );
-}
-
 function CounterDemo() {
   const [value, setValue] = useState(128);
   return (
@@ -105,7 +75,7 @@ export function ShowcaseDemo({ slug }: { slug: string }) {
     return <CheckboxDemo />;
   }
   if (slug === "dynamic-island") {
-    return <IslandDemo />;
+    return <IslandTourDemo autoplay />;
   }
   if (slug === "number-flow") {
     return <CounterDemo />;

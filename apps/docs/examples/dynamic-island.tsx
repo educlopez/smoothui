@@ -3,8 +3,8 @@
 import DynamicIsland, {
   StatusIsland,
 } from "@repo/smoothui/components/dynamic-island";
-import { useReducedMotion } from "motion/react";
-import { type ReactNode, useEffect, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
   DemoOptionButton,
   DemoOptionSelect,
@@ -53,23 +53,28 @@ const SONG = {
   title: "In the End",
 };
 
-export default function PortfolioIslandDemo() {
+export function IslandTourDemo({ autoplay = false }: { autoplay?: boolean }) {
   const [selected, setScene] = useState<Scene>("work");
-  const [tour, setTour] = useState<number | null>(null);
+  const [tour, setTour] = useState<number | null>(autoplay ? 0 : null);
+  const stage = useRef<HTMLDivElement>(null);
+  const inView = useInView(stage, { amount: 0.5 });
   const reduce = useReducedMotion();
-  const step = tour === null ? undefined : TOUR[tour];
+  const step = tour === null || (autoplay && reduce) ? undefined : TOUR[tour];
   const scene = step?.[0] ?? selected;
+  const shouldPlay = tour !== null && !reduce && (!autoplay || inView);
   useEffect(() => {
-    if (tour === null || reduce) {
+    if (!shouldPlay) {
       return;
     }
-    const next = window.setTimeout(() => {
-      setTour((current) =>
-        current === null ? null : (current + 1) % TOUR.length
-      );
+    const next = window.setInterval(() => {
+      if (!document.hidden) {
+        setTour((current) =>
+          current === null ? null : (current + 1) % TOUR.length
+        );
+      }
     }, 2600);
-    return () => window.clearTimeout(next);
-  }, [reduce, tour]);
+    return () => window.clearInterval(next);
+  }, [shouldPlay]);
   const [time, setTime] = useState("--:--");
   useEffect(() => {
     const tick = () => setTime(homeTime(new Date()).time);
@@ -107,11 +112,18 @@ export default function PortfolioIslandDemo() {
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col items-center">
       <div
-        className="grid min-h-60 w-full place-items-center px-4"
+        aria-hidden={autoplay || undefined}
+        className={
+          autoplay
+            ? "@container grid min-h-60 w-full place-items-center"
+            : "grid min-h-60 w-full place-items-center px-4"
+        }
         data-island-scene={scene}
+        inert={autoplay}
+        ref={stage}
       >
         <StatusIsland
-          className="sm:scale-125"
+          className={autoplay ? "[--island-width:100cqw]" : "sm:scale-125"}
           detail={
             isStatus(scene) ? <StatusView id={scene} time={time} /> : null
           }
@@ -129,41 +141,47 @@ export default function PortfolioIslandDemo() {
           sceneKey={scene}
         />
       </div>
-      <DemoOptionsPanel>
-        <DemoOptionSelect
-          aria-label="Island scene"
-          label="Scene"
-          options={Object.entries(SCENES).map(([value, label]) => ({
-            label,
-            value,
-          }))}
-          disabled={time === "--:--"}
-          onChange={(event) => {
-            setTour(null);
-            setScene(event.target.value as Scene);
-          }}
-          value={scene}
-        />
-        <DemoOptionButton
-          aria-label={tour === null ? "Play tour" : "Stop tour"}
-          onClick={() => {
-            if (tour !== null) {
-              setScene(scene);
+      {!autoplay && (
+        <DemoOptionsPanel>
+          <DemoOptionSelect
+            aria-label="Island scene"
+            label="Scene"
+            options={Object.entries(SCENES).map(([value, label]) => ({
+              label,
+              value,
+            }))}
+            disabled={time === "--:--"}
+            onChange={(event) => {
               setTour(null);
-              return;
-            }
-            if (!reduce) {
-              setTour(0);
-            }
-          }}
-          disabled={Boolean(reduce)}
-          type="button"
-        >
-          {tour === null ? "Play tour" : "Stop tour"}
-        </DemoOptionButton>
-      </DemoOptionsPanel>
+              setScene(event.target.value as Scene);
+            }}
+            value={scene}
+          />
+          <DemoOptionButton
+            aria-label={tour === null ? "Play tour" : "Stop tour"}
+            onClick={() => {
+              if (tour !== null) {
+                setScene(scene);
+                setTour(null);
+                return;
+              }
+              if (!reduce) {
+                setTour(0);
+              }
+            }}
+            disabled={Boolean(reduce)}
+            type="button"
+          >
+            {tour === null ? "Play tour" : "Stop tour"}
+          </DemoOptionButton>
+        </DemoOptionsPanel>
+      )}
     </div>
   );
+}
+
+export default function PortfolioIslandDemo() {
+  return <IslandTourDemo />;
 }
 
 function ViewsDemo() {
