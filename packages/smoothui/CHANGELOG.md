@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.4.1](https://github.com/educlopez/smoothui/compare/v4.4.0...v4.4.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* sharpen block and template previews ([fac0891](https://github.com/educlopez/smoothui/commit/fac08919780debe61dbd6441c6c423ff67a26193))
+* sharpen block and template previews ([a3688bb](https://github.com/educlopez/smoothui/commit/a3688bb724447ee7871682692fe5e291cbe7ab4d))
+* ship sharper block and template previews ([fb3a4bf](https://github.com/educlopez/smoothui/commit/fb3a4bf845ceb8ce8539f513b86c479a4a102017))
+
 ## [4.4.0](https://github.com/educlopez/smoothui/compare/v4.3.0...v4.4.0) (2026-11-30)
 
 
