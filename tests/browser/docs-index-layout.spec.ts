@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const BLOCKS_CARD = /^Blocks/;
+const BLOCK_PREVIEW_LINK = /^\/docs\/blocks\/.+#.+$/;
 const comparison = 'a[href="/blog/best-react-animation-libraries"]';
 
 for (const viewport of [
@@ -52,7 +53,13 @@ for (const viewport of [
         name: "UI Blocks",
       });
       await expect(title).toBeInViewport();
-      await expect(gallery.getByRole("link")).toHaveCount(10);
+      const previews = gallery.locator("[data-motion-preview]");
+      await expect(previews).toHaveCount(34);
+      await expect(gallery.getByRole("link").first()).toHaveAttribute(
+        "href",
+        BLOCK_PREVIEW_LINK
+      );
+      await expect(gallery.locator("video")).toHaveCount(0);
       await expect(gallery.getByRole("link").first()).toBeInViewport();
       await expect(
         page.locator("[data-toc-popover], #nd-toc-popover")

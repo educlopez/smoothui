@@ -45,7 +45,7 @@ const CardHeading = ({
   <>
     <div className="flex items-center gap-2">
       <Icon className="size-4" />
-      <h3 className="font-semibold text-foreground text-lg tracking-tight">
+      <h3 className="font-semibold text-base text-foreground tracking-tight">
         {title}
       </h3>
     </div>
@@ -103,7 +103,7 @@ export function Features() {
           }
           caption={
             <>
-              <h3 className="mb-2 font-semibold text-xl tracking-tight">
+              <h3 className="mb-2 font-semibold text-lg tracking-tight">
                 <Link
                   className="rounded focus-visible:outline-2 focus-visible:outline-ring"
                   href="/docs/components"

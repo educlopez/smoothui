@@ -424,7 +424,14 @@ for (const width of [390, 1440]) {
     ).toHaveAttribute("href", "/docs/components");
     await expect(
       heroIntro.getByRole("link", { name: "1,000+ stars on GitHub" })
-    ).toHaveAttribute("href", "https://github.com/educlopez/smoothui");
+    ).toHaveCount(0);
+    await expect(
+      page.locator('a[href="https://github.com/educlopez/smoothui"]').first()
+    ).toBeAttached();
+    const pairings = heroIntro.getByRole("list", { name: "Drink pairings" });
+    await expect(pairings.getByRole("listitem")).toHaveCount(8);
+    await expect(pairings.getByText("Caramel Macchiato")).toBeVisible();
+    await expect(heroIntro.locator("[data-drink-group]")).toBeHidden();
     const agents = heroIntro.getByRole("list", { name: "AI agent resources" });
     await expect(agents.getByRole("link")).toHaveCount(4);
     await Promise.all(
@@ -456,7 +463,7 @@ for (const width of [390, 1440]) {
     await expect(
       heroIntro.getByRole("link", { name: "Explore components" })
     ).toBeFocused();
-    await expect(heroIntro.getByRole("link")).toHaveCount(6);
+    await expect(heroIntro.getByRole("link")).toHaveCount(5);
     await expect(heroIntro.locator("code")).toHaveCount(0);
     await expect(
       hero.getByRole("img", { name: "Vercel Open Source Software Program" })

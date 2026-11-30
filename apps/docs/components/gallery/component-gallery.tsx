@@ -1,31 +1,36 @@
 "use client";
 
 import type { GalleryComponentMeta } from "@docs/lib/gallery";
+import clipSlugs from "@docs/lib/gallery-clips.json";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
 import {
-  ComponentCard,
-  POSTER_CHROME,
-  POSTER_PLACEHOLDER,
-  POSTER_STAGE_INSET,
-  posterDisplaySize,
-} from "./component-card";
+  CATALOGUE_PREVIEW_FRAME,
+  CataloguePosterCard,
+} from "./catalogue-preview-card";
 import { COMPONENT_SHOTS } from "./component-shots";
 import { FilterBar } from "./filter-bar";
 import { MasonryGrid } from "./masonry-grid";
+import {
+  MotionPreviewCard,
+  MotionPreviewProvider,
+} from "./motion-preview-card";
 
 export interface ComponentGalleryProps {
   categories: string[];
   components: GalleryComponentMeta[];
+  inventoryLabel?: "primitive" | "component";
 }
 
 const FIRST_SCREEN = 4;
+const MOTION_CLIPS = new Set(clipSlugs);
 
 export const ComponentGallery = ({
   components,
   categories,
+  inventoryLabel = "primitive",
 }: ComponentGalleryProps) => {
   const router = useRouter();
   const pathname = usePathname();
@@ -94,26 +99,26 @@ export const ComponentGallery = ({
     () =>
       filteredComponents.map((component, index) => {
         const shot = COMPONENT_SHOTS[component.slug];
-
+        const priority = index < FIRST_SCREEN;
         return {
-          frame: {
-            chrome: POSTER_CHROME,
-            height: shot
-              ? posterDisplaySize(shot).height
-              : POSTER_PLACEHOLDER.height,
-            inset: POSTER_STAGE_INSET,
-            width: shot
-              ? posterDisplaySize(shot).width
-              : POSTER_PLACEHOLDER.width,
-          },
+          frame: CATALOGUE_PREVIEW_FRAME,
           key: component.slug,
-          node: (
-            <ComponentCard
-              component={component}
-              priority={index < FIRST_SCREEN}
-              shot={shot}
-            />
-          ),
+          node:
+            MOTION_CLIPS.has(component.slug) &&
+            component.status !== "planned" ? (
+              <MotionPreviewCard
+                href={component.href}
+                priority={priority}
+                slug={component.slug}
+                title={component.title}
+              />
+            ) : (
+              <CataloguePosterCard
+                component={component}
+                priority={priority}
+                shot={shot}
+              />
+            ),
         };
       }),
     [filteredComponents]
@@ -130,8 +135,8 @@ export const ComponentGallery = ({
       />
 
       <p aria-live="polite" className="text-muted-foreground text-sm">
-        {filteredComponents.length}{" "}
-        {filteredComponents.length === 1 ? "primitive" : "primitives"}
+        {filteredComponents.length} {inventoryLabel}
+        {filteredComponents.length === 1 ? "" : "s"}
         {activeCategory ? ` in ${activeCategory}` : ""}
         {searchQuery ? ` matching "${searchQuery}"` : ""}
         {filteredComponents.some((c) => c.status === "planned")
@@ -140,7 +145,14 @@ export const ComponentGallery = ({
       </p>
 
       {filteredComponents.length > 0 ? (
-        <MasonryGrid gap={8} tiles={tiles} />
+        <MotionPreviewProvider>
+          <MasonryGrid
+            gap={12}
+            maxColumns={3}
+            minColumnWidth={265}
+            tiles={tiles}
+          />
+        </MotionPreviewProvider>
       ) : (
         <EmptyState
           hasFilters={Boolean(activeCategory || searchQuery)}

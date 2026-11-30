@@ -113,7 +113,10 @@ export function DemoOptionsPanel({
   }, [open]);
 
   return (
-    <div className="z-20 flex max-w-full justify-end self-end [[data-live-demo-preview]_&]:fixed [[data-live-demo-preview]_&]:right-4 [[data-live-demo-preview]_&]:bottom-[max(1.5rem,env(safe-area-inset-bottom))] [[data-live-demo-preview]_&]:max-w-[calc(100vw-2rem)]">
+    <div
+      className="z-20 flex max-w-full justify-end self-end [[data-live-demo-preview]_&]:fixed [[data-live-demo-preview]_&]:right-4 [[data-live-demo-preview]_&]:bottom-[max(1.5rem,env(safe-area-inset-bottom))] [[data-live-demo-preview]_&]:max-w-[calc(100vw-2rem)]"
+      data-demo-options=""
+    >
       <div
         className={cn(
           "overlay-surface portfolio-float-surface relative flex w-fit max-w-full flex-col justify-end overflow-hidden rounded-lg border border-border bg-popover p-[var(--portfolio-float-padding)] text-popover-foreground motion-reduce:transition-none",

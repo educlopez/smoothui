@@ -14,7 +14,7 @@ const BREAKDOWN = [
 ];
 
 const Example = () => {
-  const [used, setUsed] = useState(32_000);
+  const [used, setUsed] = useState(148_000);
 
   useEffect(() => {
     const interval = setInterval(
@@ -25,18 +25,7 @@ const Example = () => {
     return () => clearInterval(interval);
   }, []);
 
-  return (
-    <div className="flex flex-col items-start gap-6 p-8">
-      {/* Watch it cross 80% and 95% — the hue changes, the ring never grows. */}
-      <AIContextMeter breakdown={BREAKDOWN} limit={LIMIT} used={used} />
-
-      <div className="flex items-center gap-6">
-        <AIContextMeter limit={LIMIT} used={40_000} />
-        <AIContextMeter limit={LIMIT} used={170_000} />
-        <AIContextMeter limit={LIMIT} used={196_000} />
-      </div>
-    </div>
-  );
+  return <AIContextMeter breakdown={BREAKDOWN} limit={LIMIT} used={used} />;
 };
 
 export default Example;

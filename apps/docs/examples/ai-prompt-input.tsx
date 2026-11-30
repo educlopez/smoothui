@@ -4,7 +4,6 @@ import type { AIState } from "@repo/smoothui/components/ai-core";
 import AIPromptInput, {
   type AIPromptAttachment,
 } from "@repo/smoothui/components/ai-prompt-input";
-import SiriOrb from "@repo/smoothui/components/siri-orb";
 import { useState } from "react";
 
 const SAMPLE_ATTACHMENTS: AIPromptAttachment[] = [
@@ -28,14 +27,7 @@ const Example = () => {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 p-8">
-      <div className="flex items-center gap-3">
-        <SiriOrb size="30px" state={state} />
-        <span className="text-muted-foreground text-xs capitalize">
-          {state}
-        </span>
-      </div>
-
+    <div className="mx-auto w-full max-w-xl px-4">
       <AIPromptInput
         attachments={attachments}
         maxLength={280}
@@ -46,14 +38,7 @@ const Example = () => {
         onStop={() => setState("idle")}
         onSubmit={handleSubmit}
         state={state}
-      >
-        <button
-          className="rounded-lg px-2 py-1.5 text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground"
-          type="button"
-        >
-          Opus 5
-        </button>
-      </AIPromptInput>
+      />
 
       <p className="sr-only" role="status">
         {lastSent ? `Sent: “${lastSent}”` : null}

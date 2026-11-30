@@ -26,7 +26,7 @@ export function SectionHeader({
           people scrolled to read. */}
       <h2
         className={cn(
-          "text-balance font-allo-display font-semibold text-3xl text-foreground md:text-4xl",
+          "text-balance font-allo-display font-semibold text-[1.625rem] text-foreground leading-tight md:text-3xl",
           isCenter && "text-center"
         )}
       >
@@ -35,7 +35,7 @@ export function SectionHeader({
       {description ? (
         <p
           className={cn(
-            "mt-4 text-balance text-muted-foreground",
+            "mt-3 text-balance text-[0.9375rem] text-muted-foreground leading-relaxed",
             isCenter && "text-center"
           )}
         >

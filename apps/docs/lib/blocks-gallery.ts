@@ -9,6 +9,7 @@ export type BlockCategoryMeta = {
   href: string;
   slug: string;
   title: string;
+  blocks: string[];
 };
 
 const PREVIEW_TAG = /<Preview\s+path="([^"]+)"/g;
@@ -38,13 +39,16 @@ export const getBlockCategories = async (): Promise<BlockCategoryMeta[]> => {
     }
 
     const body = await readFile(join(BLOCKS_DIR, file), "utf-8");
-    const blocks = [...body.matchAll(PREVIEW_TAG)].map((match) => match[1]);
+    const blocks = [...body.matchAll(PREVIEW_TAG)].flatMap((match) =>
+      match[1] ? [match[1]] : []
+    );
 
     if (blocks.length === 0) {
       continue;
     }
 
     categories.push({
+      blocks,
       count: blocks.length,
       description: page.data.description ?? "",
       href: page.url,

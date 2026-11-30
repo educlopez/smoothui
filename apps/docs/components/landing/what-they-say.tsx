@@ -171,7 +171,7 @@ const FeatureCard = ({ data, image }: { data: Testimonial; image: string }) => (
     <ArtworkPattern variant="squares" />
     {/* legibility scrim over the blurred landscape */}
     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/5" />
-    <p className="relative text-balance font-medium text-lg leading-snug drop-shadow-sm">
+    <p className="relative text-balance font-medium text-base leading-snug drop-shadow-sm">
       {data.quote}
     </p>
     <div className="relative mt-5 flex items-center gap-2.5">
@@ -271,10 +271,10 @@ export function WhatTheySay() {
         <div className="mb-12 flex flex-col items-center gap-6 text-center">
           <div className="max-w-2xl">
             {/* Static: the heading should be readable the moment it scrolls in. */}
-            <h2 className="text-balance font-allo-display font-semibold text-3xl text-foreground md:text-4xl">
+            <h2 className="text-balance font-allo-display font-semibold text-[1.625rem] text-foreground leading-tight md:text-3xl">
               From people who shipped with it
             </h2>
-            <p className="mt-4 text-balance text-muted-foreground">
+            <p className="mt-3 text-balance text-[0.9375rem] text-muted-foreground leading-relaxed">
               What developers and designers say after building with SmoothUI.
             </p>
           </div>
