@@ -453,7 +453,7 @@ for (const width of [390, 1440]) {
     const agents = heroIntro.getByRole("list", { name: "AI agent resources" });
     await expect(agents.getByRole("link")).toHaveCount(4);
     await Promise.all(
-      ["Claude Code", "Cursor", "ChatGPT", "Grok Bot"].map(async (name) => {
+      ["Claude Code", "Grok Build", "ChatGPT", "Grok Bot"].map(async (name) => {
         const agent = agents.getByRole("link", { exact: true, name });
         await expect(agent).toBeVisible();
         await expect(agent.locator("img")).toHaveJSProperty("naturalWidth", 96);

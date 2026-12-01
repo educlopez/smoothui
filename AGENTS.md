@@ -155,7 +155,7 @@ Run `pnpm fix` before committing. Beyond what Biome catches:
 ## Friction log
 
 Contributor and agent papercuts in this repository live as GitHub issues
-labeled `friction`, not as files in the tree. A daily Cursor Cloud Agent
+labeled `friction`, not as files in the tree. A daily Grok Build Cloud Agent
 investigates them.
 
 When you hit a papercut you cannot — or should not — fix inside the current
@@ -181,7 +181,7 @@ not the demo stage; keep real component copy and accessible labels.
 
 The `/docs/components` index uses static WebP posters, not the live example. Updating a component is not done until its poster matches the example.
 
-When you add a component or change `apps/docs/examples/<slug>.tsx`, recapture that slug before you finish. Follow `.agents/skills/capture-component-posters/SKILL.md` (Claude and Cursor load the same skill through `.claude/skills/capture-component-posters` and `.cursor/skills/capture-component-posters`).
+When you add a component or change `apps/docs/examples/<slug>.tsx`, recapture that slug before you finish. Follow `.agents/skills/capture-component-posters/SKILL.md` (Claude and Grok Build load the same skill through `.claude/skills/capture-component-posters` and `.cursor/skills/capture-component-posters`).
 
 ```bash
 export PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright"

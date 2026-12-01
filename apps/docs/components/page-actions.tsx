@@ -159,10 +159,10 @@ export function PageActions({
         title: "View as Markdown",
       },
       {
-        description: "Install MCP Server on Cursor",
+        description: "Install MCP Server on Grok Build (formerly Cursor)",
         href: "/docs/guides/mcp",
         icon: <CursorIcon className="size-4" />,
-        title: "Add to Cursor",
+        title: "Add to Grok Build",
       },
       {
         description: "Install MCP Server on VS Code",

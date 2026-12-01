@@ -41,7 +41,7 @@ GitHub is the log.
 
 The `Friction log` GitHub Action runs daily at 04:00 UTC. It uses
 `educlopez/friction-log@v1` to list open `friction` issues and, when any are
-eligible and `CURSOR_API_KEY` is set, spawn one Cursor Cloud Agent on
+eligible and `CURSOR_API_KEY` is set, spawn one Grok Build Cloud Agent on
 `educlopez/smoothui` `main`.
 
 The investigator chooses one outcome per issue:
@@ -81,6 +81,6 @@ numbers in `result.unclaimed`. They can draw a second agent later that day.
 | Actions → Friction log → Run workflow    | Manual sweep (`dry_run`, `force`).      |
 
 Create the `friction` label (color `#D4A017`) if it does not exist. Add a
-repository secret `CURSOR_API_KEY` (Cursor Dashboard → API Keys) so the daily
+repository secret `CURSOR_API_KEY` (the Grok Build dashboard (cursor.com/dashboard) → API Keys) so the daily
 job can spawn an investigator. Without that secret the Action still scans and
 exits successfully.
