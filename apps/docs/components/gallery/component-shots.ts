@@ -34,7 +34,6 @@ import blurOutUp from "./covers/components/blur-out-up.webp";
 import book from "./covers/components/book.webp";
 import borderBeam from "./covers/components/border-beam.webp";
 import bottomUpLetters from "./covers/components/bottom-up-letters.webp";
-import breadcrumb from "./covers/components/breadcrumb.webp";
 import breakableVinyl from "./covers/components/breakable-vinyl.webp";
 import breakpointIndicator from "./covers/components/breakpoint-indicator.webp";
 import buttonCopy from "./covers/components/button-copy.webp";
@@ -109,7 +108,6 @@ import orbitalImageWheel from "./covers/components/orbital-image-wheel.webp";
 import organicMergeTransition from "./covers/components/organic-merge-transition.webp";
 import otpSlots from "./covers/components/otp-slots.webp";
 import pagePreloader from "./covers/components/page-preloader.webp";
-import pagination from "./covers/components/pagination.webp";
 import parallaxLayers from "./covers/components/parallax-layers.webp";
 import peelableSticker from "./covers/components/peelable-sticker.webp";
 import perCharacterRise from "./covers/components/per-character-rise.webp";
@@ -224,7 +222,6 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   book,
   "border-beam": borderBeam,
   "bottom-up-letters": bottomUpLetters,
-  breadcrumb,
   "breakable-vinyl": breakableVinyl,
   "breakpoint-indicator": breakpointIndicator,
   "button-copy": buttonCopy,
@@ -299,7 +296,6 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "organic-merge-transition": organicMergeTransition,
   "otp-slots": otpSlots,
   "page-preloader": pagePreloader,
-  pagination,
   "parallax-layers": parallaxLayers,
   "peelable-sticker": peelableSticker,
   "per-character-rise": perCharacterRise,
