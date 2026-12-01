@@ -56,7 +56,7 @@ const componentGroups = [
     title: "Buttons",
   },
   {
-    href: "/docs/components/breadcrumb",
+    href: "/docs/primitives/breadcrumb",
     icon: <IconCompassFill24 size={16} />,
     text: "Docks, breadcrumbs, and navbars.",
     title: "Navigation",

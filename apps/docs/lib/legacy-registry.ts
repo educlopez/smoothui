@@ -14,6 +14,7 @@ export type PermanentRedirect = {
 /** Owned primitives that used to live under /docs/components. */
 export const PRIMITIVES_MOVED = [
   "accordion",
+  "breadcrumb",
   "checkbox",
   "code-block",
   "combobox",
@@ -21,6 +22,7 @@ export const PRIMITIVES_MOVED = [
   "dialog",
   "drawer",
   "dropdown-menu",
+  "pagination",
   "radio-group",
   "select",
   "smooth-button",

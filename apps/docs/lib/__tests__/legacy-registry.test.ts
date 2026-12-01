@@ -62,6 +62,24 @@ describe("docs redirects", () => {
     ).toEqual({ hops: 1, url: "/docs/components" });
   });
 
+  it.each(["breadcrumb", "pagination"])(
+    "redirects both legacy %s docs URLs directly to the primitive",
+    (slug) => {
+      const destination = `/docs/primitives/${slug}`;
+      for (const source of [`/docs/components/${slug}`, `/doc/basic/${slug}`]) {
+        expect(redirects).toContainEqual({
+          destination,
+          permanent: true,
+          source,
+        });
+        expect(resolveRedirectChain(source, redirects)).toEqual({
+          hops: 1,
+          url: destination,
+        });
+      }
+    }
+  );
+
   it("sends /doc/basic/{old} to the final page in one hop", () => {
     expect(resolveRedirectChain("/doc/basic/basic-modal", redirects)).toEqual({
       hops: 1,
