@@ -14,8 +14,7 @@ import { founder } from "@smoothui/data";
  * people and scenes from the shared fixtures, so the component cannot show one
  * set of faces on the landing and another in its own documentation.
  *
- * The real account is the only one with a real link; the invented three point
- * at example.com rather than at x.com handles they do not own.
+ * The fictional cards use the founder's profile as their demo link.
  */
 const cards = [
   {
@@ -27,7 +26,7 @@ const cards = [
   ...STACK_CAST.map((person) => ({
     avatar: `${person.avatar}?tr=w-80,h-80,f-auto`,
     handle: person.handle,
-    href: `https://example.com/${person.handle.replace("@", "")}`,
+    href: "https://x.com/educalvolpz",
     name: person.name,
   })),
 ];
