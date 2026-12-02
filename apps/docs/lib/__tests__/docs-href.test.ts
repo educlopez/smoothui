@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { docsHrefForSlug } from "../docs-href";
+import { canonicalDocHref, docsHrefForSlug } from "../docs-href";
 
 describe("docsHrefForSlug", () => {
   it("points primitive slugs at /docs/primitives", () => {
@@ -16,5 +16,27 @@ describe("docsHrefForSlug", () => {
 
   it("returns null for shared internals with no docs page", () => {
     expect(docsHrefForSlug("ai-core")).toBeNull();
+  });
+});
+
+describe("canonicalDocHref", () => {
+  it("uses the current destination for an authored legacy path", () => {
+    expect(canonicalDocHref("/docs/components/accordion")).toBe(
+      "/docs/primitives/accordion"
+    );
+    expect(canonicalDocHref("/docs/components/animated-input?x=1#usage")).toBe(
+      "/docs/components/float-input?x=1#usage"
+    );
+  });
+
+  it("leaves canonical, external and in-page links unchanged", () => {
+    for (const href of [
+      "/docs/primitives/accordion#usage",
+      "https://example.com/docs/components/accordion",
+      "#usage",
+      undefined,
+    ]) {
+      expect(canonicalDocHref(href)).toBe(href);
+    }
   });
 });

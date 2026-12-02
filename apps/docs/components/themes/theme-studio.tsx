@@ -1,6 +1,7 @@
 "use client";
 
 import { AddToKitButton } from "@docs/components/add-to-kit-button";
+import { docsHrefForSlug } from "@docs/lib/docs-href";
 import {
   DARK_SCALE,
   getTheme,
@@ -965,7 +966,7 @@ function PreviewCanvas({
                     <a
                       aria-label={`Open ${demoTitle(slug)} docs`}
                       className="grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
-                      href={`/docs/components/${slug}`}
+                      href={docsHrefForSlug(slug) ?? `/docs/components/${slug}`}
                     >
                       <DuotoneExternalIcon className="size-4" />
                     </a>
