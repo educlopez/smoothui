@@ -25,11 +25,11 @@ export const smoothUISchema = {
     },
     {
       "@id": "https://smoothui.dev/#software",
-      "@type": "SoftwareApplication",
-      applicationCategory: "DeveloperApplication",
+      "@type": "SoftwareSourceCode",
       author: {
         "@id": "https://smoothui.dev/#organization",
       },
+      codeRepository: "https://github.com/educlopez/smoothui",
       description: `A React component library featuring ${COMPONENT_COUNT} animated UI components with smooth Motion and GSAP animations. Compatible with shadcn/ui, built with Tailwind CSS v4 and TypeScript.`,
       keywords: [
         "react components",
@@ -45,12 +45,6 @@ export const smoothUISchema = {
         "dark mode components",
       ],
       name: "SmoothUI",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      operatingSystem: "Any",
       programmingLanguage: ["TypeScript", "JavaScript"],
       runtimePlatform: "React",
       url: "https://smoothui.dev",

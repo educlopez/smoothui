@@ -18,6 +18,15 @@ export const metadata: Metadata = {
   // title does not replace that social title on its own.
   openGraph: {
     description: DOCS_DESCRIPTION,
+    images: [
+      {
+        alt: "SmoothUI components",
+        height: 630,
+        url: "/social/og-animated-poster.png",
+        width: 1200,
+      },
+    ],
+    type: "website",
     title: "Documentation",
     url: "/docs",
   },
