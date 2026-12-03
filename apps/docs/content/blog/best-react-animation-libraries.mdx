@@ -9,6 +9,7 @@ image: "/blog/best-react-animation-libraries.webp"
 import { COMPONENT_COUNT } from "@docs/lib/generated/counts";
 
 import { Installer } from "@docs/components/installer";
+import { DisclosureComparison } from "@docs/components/blog/disclosure-comparison";
 
 A **react animation library** is the engine under an interface: springs, timelines and gestures. SmoothUI is not another engine. It is a set of ready-made React components built on Motion, installed from the shadcn registry, so the motion already lives in the component.
 
@@ -25,6 +26,22 @@ The grid is the short version. SmoothUI is the first row because it is component
 | AutoAnimate | ~2KB | Ref-based | No | No | No | Yes |
 | CSS native | 0KB | Stylesheet | No | Via View Transitions | No | Yes |
 | Remotion | ~50KB+ | Component-per-frame | No | N/A | N/A | No |
+
+## The same disclosure in CSS and Motion
+
+Open and close the settings below. Both panels fade in and move by four pixels, keep their layout stable, and skip the transition when reduced motion is enabled. The button owns the open state and exposes it to assistive technology in both implementations.
+
+<DisclosureComparison />
+
+| Choose | What you write | When it pays off |
+| --- | --- | --- |
+| CSS | Two visual states and a reduced-motion media query | One disclosure that stays mounted |
+| Motion | An animation target and transition per state | When you also need presence transitions or coordinated motion |
+| SmoothUI | Install [Accordion](/docs/primitives/accordion) and supply the content | When you need the full control with keyboard behavior, not just the animation |
+
+This is a behavior comparison, not a bundle-size benchmark. Both examples are rendered on this page, so its network waterfall does not measure a CSS-only build.
+
+<Installer packageName="accordion" />
 
 ## Why animations matter
 
