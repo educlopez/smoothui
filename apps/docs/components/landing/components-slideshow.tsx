@@ -15,6 +15,7 @@ interface ShowcaseItem {
 
 const SHOWCASE_COMPONENTS: ShowcaseItem[] = [
   { name: "Dynamic Island", slug: "dynamic-island" },
+  { name: "Dialog", slug: "dialog" },
   { name: "Number Flow", slug: "number-flow" },
   { name: "Phototab", slug: "phototab" },
   { name: "Social Selector", slug: "social-selector" },
@@ -58,6 +59,17 @@ export function ComponentsSlideshow() {
                 <ShowcaseDemo slug={slug} />
               ) : null}
             </GalleryPreview>
+            {slug === "dialog" ? (
+              <div className="flex items-center justify-between gap-3 border-border border-t px-4 py-2">
+                <span className="font-medium text-sm">Animated Dialog</span>
+                <Link
+                  className="focus-ring inline-flex min-h-10 items-center rounded-sm px-2 text-muted-foreground text-sm outline-none hover:text-foreground"
+                  href="/docs/primitives/dialog#installation"
+                >
+                  Install Dialog
+                </Link>
+              </div>
+            ) : null}
             <Link
               aria-label={`View ${name} documentation`}
               className="absolute top-2 right-2 z-30 flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm transition-opacity hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-focus-within:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"

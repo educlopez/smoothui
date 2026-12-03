@@ -6,7 +6,6 @@ import { HeroDither } from "@docs/components/landing/hero-dither";
 import { HeroStage } from "@docs/components/landing/hero-stage";
 import { Button } from "@docs/components/smoothbutton";
 import { useUiSound } from "@docs/components/sound-provider";
-import { UI_COUNT } from "@docs/lib/generated/counts";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
@@ -73,8 +72,8 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-xl text-balance text-base text-muted-foreground leading-relaxed">
-            {UI_COUNT} animated primitives and components for React — copy the
-            code and make it yours.
+            Animated React components for shadcn/ui. Try them live and install
+            the source in one command.
           </p>
 
           <AgentLinks />
