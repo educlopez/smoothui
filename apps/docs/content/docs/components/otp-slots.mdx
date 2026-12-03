@@ -11,6 +11,14 @@ dependencies:
 installer: otp-slots
 ---
 
+## Verification form with paste and retry
+
+Paste or type `123456` and select **Verify code**. Try another six-digit code to see the error, or use **Resend code** to reset the input and return focus to it. This example does not send a message or verify a real OTP.
+
+<OtpVerificationExample />
+
+In your app, validate the code on the server. Keep input, error feedback, and resend behavior separate so people can correct a code without losing their place.
+
 ## Features
 
 - Auto-advance and backspace support

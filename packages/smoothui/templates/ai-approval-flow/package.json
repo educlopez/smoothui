@@ -1,0 +1,30 @@
+{
+  "name": "@repo/ai-approval-flow",
+  "description": "A simulated agent request with a reviewable diff and an explicit human decision.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/ai-approval": "workspace:*",
+    "@repo/ai-diff": "workspace:*",
+    "@repo/ai-prompt-input": "workspace:*",
+    "lucide-react": "^0.545.0",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "ai",
+    "tags": [
+      "approval",
+      "agent",
+      "diff",
+      "template"
+    ],
+    "complexity": "moderate",
+    "animationType": "spring",
+    "hasReducedMotion": true
+  }
+}

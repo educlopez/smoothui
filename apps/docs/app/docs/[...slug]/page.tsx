@@ -22,6 +22,10 @@ import {
   TemplateShowcase,
   TemplatesGalleryPage,
 } from "@docs/components/gallery";
+import {
+  OtpVerificationExample,
+  UploadProgressExample,
+} from "@docs/components/install-workflow-examples";
 import { Installer } from "@docs/components/installer";
 import { BgLines } from "@docs/components/landing/bg-lines";
 import Divider from "@docs/components/landing/divider";
@@ -49,6 +53,7 @@ import { createMetadata } from "@docs/lib/metadata";
 import { getSectionNav } from "@docs/lib/section-nav";
 import { getPageImage, source } from "@docs/lib/source";
 import { typeGenerator } from "@docs/mdx-components";
+import AIApprovalFlow from "@repo/smoothui/templates/ai-approval-flow";
 import { findNeighbour } from "fumadocs-core/page-tree";
 import type { TableOfContents } from "fumadocs-core/toc";
 import { AutoTypeTable } from "fumadocs-typescript/ui";
@@ -289,6 +294,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         ...brandMdxComponents,
         Accordion,
         Accordions,
+        AIApprovalFlow,
         AutoTypeTable: AutoTypeTableWithGenerator,
         BlocksGallery: BlocksGalleryPage,
         BodyText: BodyTextAsDiv,
@@ -304,6 +310,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         Installer,
         McpClientPanel,
         McpClientTabs,
+        OtpVerificationExample,
         PackageManagerTabs,
         PoweredBy,
         Preview,
@@ -322,6 +329,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         Tab,
         Tabs,
         TemplatesGallery: TemplatesGalleryPage,
+        UploadProgressExample,
       }}
     />
   );
