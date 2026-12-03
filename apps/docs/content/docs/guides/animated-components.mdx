@@ -1,36 +1,57 @@
 ---
-title: Animated React Components
-description: "{{components}} animated React components built with Motion (Framer Motion) and GSAP. Smooth hover effects, transitions, and interactive UI."
+title: How to Add Animated Components to React
+description: Install an animated React dialog with the shadcn CLI, render it in your app, and test keyboard focus and reduced motion.
 ---
 
-import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { COMPONENT_COUNT } from "@docs/lib/generated/counts";
 
-## Motion & GSAP-Powered React Components
+Add an animated component to an existing React app without writing the animation yourself. Start with **Dialog**, a modal with a spring entrance, keyboard focus management, and reduced-motion support. [Try the live Dialog and AlertDialog previews](/docs/primitives/dialog) before installing.
 
-SmoothUI provides a comprehensive collection of **animated React components** powered by [Motion](https://motion.dev) (formerly Framer Motion) and [GSAP](https://gsap.com). Every component is designed with smooth, performant animations that enhance user experience without sacrificing accessibility.
+<span id="motion--gsap-powered-react-components" />
 
-<div className="grid gap-4 md:grid-cols-3">
+## 1. Prepare your project
 
-<FeatureCardHover
-  title={`${COMPONENT_COUNT} Components`}
-  description="Buttons, cards, inputs, text effects, and more - all with built-in animations."
-  scene="tidal-cove"
-/>
+Use React 19 and Tailwind CSS 4. If your project already has a shadcn `components.json`, skip initialization. Otherwise, run this from your project root:
 
-<FeatureCardHover
-  title="Spring Physics"
-  description="Natural, fluid animations using spring physics for realistic motion."
-  scene="turquoise-canyon"
-/>
+```bash
+npx shadcn@latest init
+```
 
-<FeatureCardHover
-  title="Reduced Motion"
-  description="Automatic accessibility support for users who prefer reduced motion."
-  scene="glacial-lagoon"
-/>
+Starting from scratch? Follow the [framework setup instructions](/docs/guides/installation#framework-setup) first.
 
-</div>
+## 2. Install Dialog [#getting-started]
+
+```bash
+npx shadcn@latest add @smoothui/dialog
+```
+
+The CLI adds the component source and its dependencies to your project. You can edit the installed source instead of wrapping a library component to change its styling or motion.
+
+## 3. Render a dialog
+
+Create a component that opens from a button. If your shadcn aliases differ, adjust the import to match the path printed by the CLI.
+
+```tsx title="profile-dialog.tsx"
+"use client";
+
+import Dialog, { DialogClose } from "@/components/smoothui/dialog";
+
+export default function ProfileDialog() {
+  return (
+    <Dialog
+      title="Workspace profile"
+      description="Your teammates can see this profile."
+      trigger={<button type="button">View profile</button>}
+      footer={<DialogClose>Done</DialogClose>}
+    >
+      <p>Design team member</p>
+    </Dialog>
+  );
+}
+```
+
+Import `ProfileDialog` into a page and render it. Open the dialog, cycle through its controls with **Tab**, then press **Escape**. Focus should return to **View profile**. With reduced motion enabled, reopen it to check that the modal shows without its spring entrance.
 
 ## Animation Categories
 
@@ -83,46 +104,15 @@ Animated feedback and notification elements:
 | [Dynamic Island](/docs/components/dynamic-island) | Expand/collapse | Notifications, status |
 | [Toast](/docs/primitives/toast) | Slide animation | Alerts, confirmations |
 
-## Why Motion & GSAP?
+## Adjust the animation [#why-motion--gsap]
 
-### Performance Optimized
-
-All animations use GPU-accelerated transforms (`transform` and `opacity`) for smooth 60fps performance. No layout thrashing or paint operations.
-
-### Accessibility First
-
-Every component respects the `prefers-reduced-motion` media query. Users who are sensitive to motion see instant transitions instead of animations.
-
-```tsx
-// Built into every component
-const shouldReduceMotion = useReducedMotion();
-```
-
-### Natural Feel
-
-Animations use spring physics with carefully tuned parameters for natural, fluid motion that feels right:
-
-```tsx
-transition={{
-  type: "spring",
-  duration: 0.25,
-  bounce: 0.1
-}}
-```
+Dialog uses [Motion](https://motion.dev). Some other components use [GSAP](https://gsap.com). Check the dependencies on the component page before editing its source. If you change a transition, test it again with reduced motion enabled.
 
 ## Picking an engine first
 
-The components on this page are ready-made. They are built on Motion, and SmoothUI is not itself an animation engine. If you are still deciding which engine a React app should depend on, read the [best react animation libraries](/blog/best-react-animation-libraries) comparison, then come back and install the component.
+SmoothUI gives you ready-made components, not an animation engine. If you want to build and control the animation yourself, compare [React animation libraries](/blog/best-react-animation-libraries) first.
 
-## Getting Started
-
-Install any animated component using the shadcn CLI:
-
-```bash
-npx shadcn@latest add @smoothui/expandable-cards
-```
-
-Or browse all components:
+## Explore more components
 
 <Cards>
 <Card
