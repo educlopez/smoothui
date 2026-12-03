@@ -1,0 +1,30 @@
+---
+title: AI Approval Flow in React
+description: Try and install a React agent approval flow with a prompt, a reviewable diff, and explicit approve or reject states.
+---
+
+Let an agent propose a change without applying it. Submit the sample prompt, review the proposed diff, then approve or reject it. This recipe runs entirely in the browser: it does not call a model or change a file.
+
+<div className="not-prose grid min-h-80 place-items-center rounded-xl border border-border bg-muted/50 p-3 sm:p-6">
+  <AIApprovalFlow />
+</div>
+
+## Install the recipe
+
+<Installer addToKit={false} packageName="ai-approval-flow" />
+
+The registry installs the recipe and its [AI Prompt Input](/docs/components/ai-prompt-input), [AI Diff](/docs/components/ai-diff), and [AI Approval](/docs/components/ai-approval) dependencies. Use [the installation guide](/docs/guides/installation) if you have not set up a shadcn registry before.
+
+```tsx
+import AIApprovalFlow from "@/components/smoothui/ai-approval-flow";
+
+export default function Page() {
+  return <AIApprovalFlow />;
+}
+```
+
+## Connect your agent
+
+Replace the sample diff with the proposal from your backend. Show it before sending any mutation, keep rejection separate from an execution failure, and bind approval to that exact proposal. The UI shows the decision; your backend must enforce it.
+
+For a complete conversation layout, see the [Chat Template](/docs/templates/chat).

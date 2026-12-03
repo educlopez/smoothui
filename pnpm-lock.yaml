@@ -8337,6 +8337,34 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/smoothui/templates/ai-approval-flow:
+    dependencies:
+      '@repo/ai-approval':
+        specifier: workspace:*
+        version: link:../../components/ai-approval
+      '@repo/ai-diff':
+        specifier: workspace:*
+        version: link:../../components/ai-diff
+      '@repo/ai-prompt-input':
+        specifier: workspace:*
+        version: link:../../components/ai-prompt-input
+      lucide-react:
+        specifier: ^0.545.0
+        version: 0.545.0(react@19.2.6)
+      react:
+        specifier: ^19.2.1
+        version: 19.2.6
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../../../typescript-config
+      '@types/react':
+        specifier: ^19.2.7
+        version: 19.2.14
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/smoothui/templates/chat-template:
     dependencies:
       '@repo/ai-approval':
