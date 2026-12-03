@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PLAYGROUND_TITLE = /Playground/;
 const ALLO_FONT = /allo/i;
+const SHOWCASE_CARD_COUNT = 13;
 
 test.describe("mobile landing", () => {
   test.use({
@@ -9,14 +10,13 @@ test.describe("mobile landing", () => {
     isMobile: true,
     viewport: { height: 844, width: 390 },
   });
-  test("all twelve cards fit and expose their documentation arrows on touch", async ({
+  test("all thirteen cards fit and expose their documentation arrows on touch", async ({
     page,
   }) => {
     await page.goto("/");
     const cards = page.locator("[data-showcase]");
-    await expect(cards).toHaveCount(12);
-    for (let index = 0; index < 12; index += 1) {
-      const card = cards.nth(index);
+    await expect(cards).toHaveCount(SHOWCASE_CARD_COUNT);
+    for (const card of await cards.all()) {
       await card.scrollIntoViewIfNeeded();
       const arrow = card.locator(":scope > a");
       await expect(arrow).toHaveCSS("opacity", "1");
@@ -41,14 +41,18 @@ test("legacy themes URL preserves the shared preset in Playground", async ({
   ).toBeAttached();
 });
 
-test("twelve live showcase cards have only corner documentation links", async ({
+test("showcase cards keep corner documentation links and Dialog has an install link", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const cards = page.locator("[data-showcase]");
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(SHOWCASE_CARD_COUNT);
   await expect(cards.locator("footer")).toHaveCount(0);
+  const dialog = page.locator('[data-showcase="dialog"]');
+  await expect(
+    dialog.getByRole("link", { name: "Install Dialog" })
+  ).toHaveAttribute("href", "/docs/primitives/dialog#installation");
   const counter = page.locator('[data-showcase="number-flow"]');
   await counter.scrollIntoViewIfNeeded();
   await expect(counter.locator("output")).toHaveText("128");
