@@ -1,6 +1,7 @@
 ---
 title: Dialog
-description: "Animated modal dialog with title, description, close button, and focus trap. Includes an AlertDialog variant that requires explicit user action."
+seoTitle: Animated React Dialog & AlertDialog
+description: "Install an animated React dialog or AlertDialog with the shadcn CLI. Try the live demos for keyboard focus, destructive confirmations, and reduced motion."
 icon: MessageSquare
 dependencies:
   - motion.dev
@@ -9,17 +10,17 @@ installer: dialog
 
 ## Features
 
-Controlled modal with title, description, footer slots, focus trap, and spring entrance. Two variants: a dismissible dialog and an alert dialog that requires an explicit action.
+Use **Dialog** for tasks like editing a profile, and **AlertDialog** to confirm a destructive action. Both use a spring entrance, keep keyboard focus inside the modal, and skip motion when reduced motion is enabled.
 
 ## Variants
 
 ### Dialog
 
-Standard modal — Escape and backdrop click dismiss it. Includes a close button and returns focus to the trigger when closed.
+Open **Edit profile** in the preview. Press **Tab** to move between **Save** and the close button, or press **Escape** to dismiss the modal. You can also click the backdrop to close it.
 
 ### Alert Dialog
 
-Destructive or irreversible actions. Escape is ignored; the user must choose Cancel or Continue. Use for delete confirmations and similar flows.
+In the preview, open **Examples** and select **Alert Dialog** under **Scene**, then open **Delete account**. Clicking the backdrop does not dismiss the confirmation. **Cancel** or **Escape** closes it without confirming; only the **Delete** button represents confirmation. The preview does not delete anything.
 
 ## Accessibility
 
@@ -27,7 +28,7 @@ Destructive or irreversible actions. Escape is ignored; the user must choose Can
 
 | Key | Description |
 |-----|-------------|
-| `Escape` | Closes the dialog (Dialog only — AlertDialog ignores Escape) |
+| `Escape` | Dismisses the modal without confirming an action |
 | `Tab` | Cycles focus through focusable elements within the dialog (focus is trapped) |
 | `Shift + Tab` | Cycles focus backward through focusable elements within the dialog |
 
@@ -50,7 +51,7 @@ Destructive or irreversible actions. Escape is ignored; the user must choose Can
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, all scale, fade, and zoom animations are disabled instantly.
+Enable reduced motion in your system or browser and reopen either preview. The modal and backdrop appear and disappear without the spring or fade. The controls and keyboard behavior stay the same.
 
 ## Props
 
