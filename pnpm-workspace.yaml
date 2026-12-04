@@ -85,7 +85,13 @@ overrides:
   # Next 16.4.0 allows ^0.35.4; pin its image processor to the patched
   # 0.35.5 release so an older lockfile cannot retain vulnerable sharp.
   "next>sharp": "0.35.5"
-  "webpack-bundle-analyzer>ws": "7.5.11"
+  # GHSA-ghv9-86vm-4v8m (and GHSA-m6qr-m48x-3xhh) are patched in 7.1.0.
+  # Parents still declare ^7 (eslint, execa, ultracite); cap below 8.0.0.
+  "cross-spawn@<7.1.0": "^7.1.0"
+  # GHSA-37g9-w4hg-h9qr is patched in 7.5.14 on the 7.x line. The analyzer
+  # still pulls 7.x; keep the parent pin so an 8.x cannot sneak in.
+  "webpack-bundle-analyzer>ws": "7.5.14"
+  "ws@>=7.0.0 <7.5.14": "^7.5.14"
 
 # SECURITY: supply-chain hardening (npm-security-best-practices)
 minimumReleaseAge: 2880
