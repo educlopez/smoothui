@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.5.0](https://github.com/educlopez/smoothui/compare/v4.4.1...v4.5.0) (2026-12-04)
+
+
+### Features
+
+* **docs:** add approval and animation examples ([0719d20](https://github.com/educlopez/smoothui/commit/0719d205614bbde8d7f44e834f74d2ad02d2aed4))
+* **docs:** add approval and animation examples ([c4c6933](https://github.com/educlopez/smoothui/commit/c4c69333ed9bf27a6cf6462b6b89118478ef6d34))
+* **docs:** publish approval and animation examples ([b523dd3](https://github.com/educlopez/smoothui/commit/b523dd3591512031c3b58e215ef0e1689fa8908a))
+
 ## [4.4.1](https://github.com/educlopez/smoothui/compare/v4.4.0...v4.4.1) (2026-11-30)
 
 
