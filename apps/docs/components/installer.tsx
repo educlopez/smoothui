@@ -14,12 +14,14 @@ import { prettify } from "@docs/lib/kit-context";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { ChevronDown } from "lucide-react";
-import { type ComponentPropsWithoutRef, useId } from "react";
+import Link from "next/link";
+import { type ComponentPropsWithoutRef, useId, useState } from "react";
 
 interface InstallerProps {
   /** Show the "Add to bundle" button (default true). */
   addToKit?: boolean;
   packageName: string;
+  uiSdk?: boolean;
 }
 
 export const SmoothUIIcon = () => (
@@ -90,20 +92,27 @@ const COMMAND_HIGHLIGHT_OPTIONS = {
   themes: { dark: "github-dark", light: "github-light" },
 };
 
-export const Installer = ({ packageName, addToKit = true }: InstallerProps) => {
+export const Installer = ({
+  packageName,
+  addToKit = true,
+  uiSdk = false,
+}: InstallerProps) => {
   // Shared with each block's toolbar rather than local: both are answering
   // "how do I install this", and they should not disagree.
   const [activeTab, setActiveTab] = useInstallCli();
   const [activePm, setActivePm] = usePackageManager();
+  const [edition, setEdition] = useState<"standard" | "ui-sdk">("standard");
   const selectionId = useId();
+  const useSdkCommand = uiSdk && edition === "ui-sdk";
+  const namespace = useSdkCommand ? "@smoothui-sdk" : "@smoothui";
 
   const smoothuiCommand = `npx smoothui-cli add ${packageName}`;
 
   const shadcnCommands: Record<PackageManager, string> = {
-    bun: `bunx shadcn add @smoothui/${packageName}`,
-    npm: `npx shadcn@latest add @smoothui/${packageName}`,
-    pnpm: `pnpm dlx shadcn add @smoothui/${packageName}`,
-    yarn: `yarn dlx shadcn add @smoothui/${packageName}`,
+    bun: `bunx shadcn add ${namespace}/${packageName}`,
+    npm: `npx shadcn@latest add ${namespace}/${packageName}`,
+    pnpm: `pnpm dlx shadcn add ${namespace}/${packageName}`,
+    yarn: `yarn dlx shadcn add ${namespace}/${packageName}`,
   };
   const command =
     activeTab === "smoothui" ? smoothuiCommand : shadcnCommands[activePm];
@@ -134,6 +143,21 @@ export const Installer = ({ packageName, addToKit = true }: InstallerProps) => {
             slug={packageName}
             title={prettify(packageName)}
           />
+        ) : null}
+        {activeTab === "shadcn" && uiSdk ? (
+          <select
+            aria-label="Registry edition"
+            className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 rounded-md border border-border bg-background px-2 text-foreground text-xs outline-none hover:bg-muted"
+            onChange={(event) =>
+              setEdition(
+                event.target.value === "ui-sdk" ? "ui-sdk" : "standard"
+              )
+            }
+            value={edition}
+          >
+            <option value="standard">Base UI / Radix</option>
+            <option value="ui-sdk">Vercel UI SDK</option>
+          </select>
         ) : null}
         {activeTab === "shadcn" ? (
           <div className="relative ms-auto flex shrink-0 items-center">
@@ -183,6 +207,17 @@ export const Installer = ({ packageName, addToKit = true }: InstallerProps) => {
           variant="ghost-icon"
         />
       </div>
+      {activeTab === "shadcn" && useSdkCommand ? (
+        <p className="m-0 border-border border-t px-2.5 py-2 text-muted-foreground text-xs">
+          <Link
+            className="focus-ring rounded-sm underline"
+            href="/docs/guides/ui-sdk"
+          >
+            Set up the UI SDK registry
+          </Link>{" "}
+          before running this command.
+        </p>
+      ) : null}
     </div>
   );
 };
