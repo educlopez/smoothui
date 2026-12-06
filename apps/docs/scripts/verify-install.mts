@@ -18,6 +18,13 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+import {
+  ModuleKind,
+  ModuleResolutionKind,
+  preProcessFile,
+  resolveModuleName,
+  sys,
+} from "typescript";
 import { getAllPackageNames, getPackage } from "../lib/package";
 
 const require = createRequire(import.meta.url);
@@ -163,6 +170,44 @@ const addPathMapping = (
   }
 };
 
+const addExportedSubpathMappings = (
+  mappings: Map<string, PathMapping>,
+  dependencies: string[],
+  content: string,
+  item: string,
+  itemDir: string,
+  filePath: string
+): void => {
+  for (const { fileName: specifier } of preProcessFile(content).importedFiles) {
+    if (
+      mappings.has(specifier) ||
+      !dependencies.some((dep) => specifier.startsWith(`${dep}/`))
+    ) {
+      continue;
+    }
+
+    // A wildcard path points into the package directory, not its exports map.
+    // Resolve the actual subpath with TypeScript from the original workspace.
+    const { resolvedModule } = resolveModuleName(
+      specifier,
+      join(itemDir, filePath),
+      {
+        module: ModuleKind.ESNext,
+        moduleResolution: ModuleResolutionKind.Bundler,
+      },
+      sys
+    );
+    if (resolvedModule) {
+      addPathMapping(
+        mappings,
+        specifier,
+        resolvedModule.resolvedFileName,
+        item
+      );
+    }
+  }
+};
+
 const mappingsAreCompatible = (
   left: Map<string, PathMapping>,
   right: Map<string, PathMapping>
@@ -257,9 +302,18 @@ const main = async () => {
       for (const file of item.files) {
         // `target` is where the CLI would put it in a real project.
         const target = join(project, "src", file.target ?? file.path);
+        const content = file.content ?? "";
         mkdirSync(dirname(target), { recursive: true });
-        writeFileSync(target, file.content ?? "");
+        writeFileSync(target, content);
         if (TYPECHECKED_FILE_REGEX.test(target)) {
+          addExportedSubpathMappings(
+            itemMappings,
+            dependencies,
+            content,
+            name,
+            itemDir,
+            file.path
+          );
           itemFiles.push(join("src", file.target ?? file.path));
         }
         written++;
