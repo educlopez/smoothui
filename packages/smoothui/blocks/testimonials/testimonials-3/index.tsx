@@ -105,7 +105,7 @@ export function TestimonialsStars() {
                       initial={
                         shouldReduceMotion
                           ? { opacity: 1 }
-                          : { opacity: 0, scale: 0 }
+                          : { opacity: 0, scale: 0.95 }
                       }
                       key={`${testimonial.name}-star-${i}`}
                       transition={

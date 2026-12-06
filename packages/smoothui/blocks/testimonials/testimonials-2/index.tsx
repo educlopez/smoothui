@@ -2,10 +2,12 @@
 
 import { Avatar } from "@repo/avatar";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
+import { cn } from "@repo/smoothui-utils";
 import { getAvatarUrl, getTestimonials } from "@smoothui/data";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
+import { EASE_IN_OUT } from "../../../lib/animation";
 
 const testimonials = getTestimonials(7);
 
@@ -100,7 +102,10 @@ export function TestimonialsGrid() {
                                 y: isActive(index) ? 0 : 30,
                               }
                         }
-                        className={`absolute inset-0 min-h-fit ${isActive(index) ? "z-10" : "z-0"}`}
+                        className={cn(
+                          "absolute inset-0 min-h-fit",
+                          isActive(index) ? "z-10" : "z-0"
+                        )}
                         exit={
                           shouldReduceMotion
                             ? { opacity: 0, transition: { duration: 0 } }
@@ -125,11 +130,11 @@ export function TestimonialsGrid() {
                             ? { duration: 0 }
                             : {
                                 duration: 0.4,
-                                ease: "easeInOut",
+                                ease: EASE_IN_OUT,
                               }
                         }
                       >
-                        <div className="rounded-2xl border bg-background px-6 py-6 shadow-lg transition-all duration-200">
+                        <div className="rounded-2xl border bg-background px-6 py-6 shadow-lg transition-[border-color,box-shadow] duration-200">
                           <motion.p
                             animate={
                               shouldReduceMotion
@@ -179,7 +184,7 @@ export function TestimonialsGrid() {
                                       : {
                                           delay: wordIndex * 0.02,
                                           duration: 0.2,
-                                          ease: "easeInOut",
+                                          ease: EASE_IN_OUT,
                                         }
                                   }
                                 >

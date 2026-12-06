@@ -77,7 +77,7 @@ export function StatsGrid({
                 }
                 return isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 };
               })()}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-background p-8 text-center transition-all hover:border-brand hover:shadow-lg"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-background p-8 text-center transition-[border-color,box-shadow] hover:border-brand hover:shadow-lg"
               initial={
                 shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }
               }
