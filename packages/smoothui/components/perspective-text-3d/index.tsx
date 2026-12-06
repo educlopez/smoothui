@@ -44,12 +44,16 @@ const SPRING_TRANSITION = {
   type: "spring" as const,
 };
 
+const WHITESPACE_SPLIT_REGEX = /\s+/;
+
 const splitContent = (
   content: string,
   split: PerspectiveTextSplit
 ): string[] => {
   if (split === "words") {
-    return content.split(/\s+/).filter((segment) => segment.length > 0);
+    return content
+      .split(WHITESPACE_SPLIT_REGEX)
+      .filter((segment) => segment.length > 0);
   }
   const lines = content.split("\n").filter((line) => line.length > 0);
   return lines.length > 0 ? lines : [content];

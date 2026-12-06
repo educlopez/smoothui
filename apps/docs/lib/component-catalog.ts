@@ -34,6 +34,9 @@ const readPackageJson = async (
   }
 };
 
+const EXPORTED_PROPS_REGEX =
+  /(?:export\s+)?(?:interface|type)\s+\w*Props\s*(?:=\s*)?\{([^}]*)\}/;
+
 /** Count exported props by scanning for `Props` type exports in tsx files */
 const countProps = async (dir: string): Promise<number> => {
   try {
@@ -45,9 +48,7 @@ const countProps = async (dir: string): Promise<number> => {
 
     for (const content of contents) {
       // Count properties in exported Props interfaces/types
-      const propsMatch = content.match(
-        /(?:export\s+)?(?:interface|type)\s+\w*Props\s*(?:=\s*)?\{([^}]*)\}/
-      );
+      const propsMatch = content.match(EXPORTED_PROPS_REGEX);
       if (propsMatch?.[1]) {
         const lines = propsMatch[1]
           .split("\n")
