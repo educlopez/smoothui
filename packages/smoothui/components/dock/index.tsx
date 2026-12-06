@@ -16,10 +16,10 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
-  useEffect,
   useRef,
   useState,
 } from "react";
+import { useHoverCapable } from "../../hooks/use-hover-capable";
 
 const DEFAULT_BASE_SIZE = 48;
 const DEFAULT_GAP = 10;
@@ -165,24 +165,6 @@ const solvePointer = (rendered: number, field: DockField) => {
     probe.pointer = rendered + gain * centreShift(probe);
   }
   return probe.pointer;
-};
-
-const useHoverCapable = () => {
-  const [isHoverCapable, setIsHoverCapable] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverCapable(mediaQuery.matches);
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      setIsHoverCapable(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
-
-  return isHoverCapable;
 };
 
 type DockIconElement = HTMLAnchorElement | HTMLButtonElement;
