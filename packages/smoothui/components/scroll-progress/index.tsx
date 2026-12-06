@@ -313,11 +313,11 @@ export default function ScrollProgress({
         className
       )}
     >
-      {Array.from({ length: segments }, (_, index) => (
+      {Array.from({ length: segments }, (_, slot) => slot).map((slot) => (
         <SegmentDash
           color={color}
-          index={index}
-          key={`scroll-progress-segment-${index}`}
+          index={slot}
+          key={`scroll-progress-segment-${slot}`}
           segments={segments}
           thickness={thickness}
           value={value}

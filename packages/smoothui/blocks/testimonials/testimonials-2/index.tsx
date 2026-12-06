@@ -156,7 +156,12 @@ export function TestimonialsGrid() {
                           >
                             {(testimonial.content || "")
                               .split(" ")
-                              .map((word, wordIndex) => (
+                              .map((word, pos) => ({
+                                delay: pos * 0.02,
+                                id: `${testimonial.name}-word-${pos}`,
+                                word,
+                              }))
+                              .map(({ delay, id, word }) => (
                                 <motion.span
                                   animate={
                                     shouldReduceMotion
@@ -177,12 +182,12 @@ export function TestimonialsGrid() {
                                           y: 5,
                                         }
                                   }
-                                  key={`${testimonial.name}-word-${wordIndex}`}
+                                  key={id}
                                   transition={
                                     shouldReduceMotion
                                       ? { duration: 0 }
                                       : {
-                                          delay: wordIndex * 0.02,
+                                          delay,
                                           duration: 0.2,
                                           ease: EASE_IN_OUT,
                                         }

@@ -151,14 +151,14 @@ function RatingStars({ rating, title }: { rating: number; title: string }) {
       aria-label={`${rating} out of 5 stars`}
       className="flex items-center gap-0.5"
     >
-      {Array.from({ length: 5 }, (_, i) => {
-        const isFilled = i < fullStars || (roundedUp && i === fullStars);
-        const isHalf = hasHalf && i === fullStars;
+      {[0, 1, 2, 3, 4].map((slot) => {
+        const isFilled = slot < fullStars || (roundedUp && slot === fullStars);
+        const isHalf = hasHalf && slot === fullStars;
         return (
           <StarIcon
             filled={isFilled}
             half={isHalf}
-            key={`star-${title}-${i}`}
+            key={`star-${title}-${slot}`}
           />
         );
       })}

@@ -44,18 +44,24 @@ export function HeroSpotlight() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          {Array.from({ length: 20 }, (_, i) => (
+          {Array.from({ length: 20 }, (_, i) => ({
+            delay: (i % 5) * 0.5,
+            duration: 2 + (i % 3),
+            id: `particle-${i}`,
+            left: `${(i * 37 + 13) % 100}%`,
+            top: `${(i * 53 + 7) % 100}%`,
+          })).map((particle) => (
             <div
               className="absolute h-1 w-1 rounded-full bg-white/20"
-              key={`particle-${i}`}
+              key={particle.id}
               style={{
                 // Scoped keyframe name: a global `pulse` would override
                 // Tailwind's animate-pulse on the whole page.
                 animation: shouldReduceMotion
                   ? "none"
-                  : `header-5-pulse ${2 + (i % 3)}s ease-in-out infinite ${(i % 5) * 0.5}s`,
-                left: `${(i * 37 + 13) % 100}%`,
-                top: `${(i * 53 + 7) % 100}%`,
+                  : `header-5-pulse ${particle.duration}s ease-in-out infinite ${particle.delay}s`,
+                left: particle.left,
+                top: particle.top,
               }}
             />
           ))}

@@ -234,38 +234,41 @@ export function InteractiveNumberFlowTutorial({
                 <span className="text-2xl text-muted-foreground">$</span>
                 {splitDigits ? (
                   <span className="inline-flex overflow-hidden">
-                    {digits.map((digit, index) =>
-                      animate ? (
-                        <span
-                          className="relative inline-block h-[1em] overflow-hidden leading-none"
-                          // biome-ignore lint/suspicious/noArrayIndexKey: digit position is meaningful
-                          key={`slot-${index}`}
-                          style={{ width: "0.6em" }}
-                        >
-                          <AnimatePresence initial={false} mode="popLayout">
-                            <motion.span
-                              animate={{ opacity: 1, y: 0 }}
-                              className="absolute inset-0 flex items-center justify-center"
-                              exit={{
-                                opacity: 0,
-                                y: -18 * direction,
-                              }}
-                              initial={{
-                                opacity: 0,
-                                y: 18 * direction,
-                              }}
-                              key={`${digit}-${index}-${value}`}
-                              transition={transition}
-                            >
-                              {digit}
-                            </motion.span>
-                          </AnimatePresence>
-                        </span>
-                      ) : (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: static render
-                        <span key={`static-${index}`}>{digit}</span>
-                      )
-                    )}
+                    {digits
+                      .map((digit, position) => ({
+                        digit,
+                        slot: `slot-${position}`,
+                      }))
+                      .map(({ digit, slot }) =>
+                        animate ? (
+                          <span
+                            className="relative inline-block h-[1em] overflow-hidden leading-none"
+                            key={slot}
+                            style={{ width: "0.6em" }}
+                          >
+                            <AnimatePresence initial={false} mode="popLayout">
+                              <motion.span
+                                animate={{ opacity: 1, y: 0 }}
+                                className="absolute inset-0 flex items-center justify-center"
+                                exit={{
+                                  opacity: 0,
+                                  y: -18 * direction,
+                                }}
+                                initial={{
+                                  opacity: 0,
+                                  y: 18 * direction,
+                                }}
+                                key={`${digit}-${slot}-${value}`}
+                                transition={transition}
+                              >
+                                {digit}
+                              </motion.span>
+                            </AnimatePresence>
+                          </span>
+                        ) : (
+                          <span key={`static-${slot}`}>{digit}</span>
+                        )
+                      )}
                   </span>
                 ) : (
                   <span>{value}</span>

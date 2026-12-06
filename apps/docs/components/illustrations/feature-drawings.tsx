@@ -105,7 +105,7 @@ export const ReactDrawing = ({ active = false }: ActiveProps) => {
             y: active && !shouldReduceMotion && index === 1 ? -2 : 0,
           }}
           className="flex h-14 items-center justify-center rounded-xl border border-border bg-background"
-          key={index}
+          key={child.key}
           transition={
             shouldReduceMotion
               ? { duration: 0 }

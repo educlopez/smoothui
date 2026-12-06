@@ -109,19 +109,19 @@ export function LogoMarquee({
             }
           >
             {/* First set of logos */}
-            {logos.map((logo, index) => (
+            {logos.map((logo) => (
               <div
                 className="flex shrink-0 items-center justify-center px-8 py-4 opacity-60 transition-opacity duration-200 *:fill-foreground hover:opacity-100"
-                key={`first-${logo.name}-${index}`}
+                key={`first-${logo.name}`}
               >
                 {logo.logo}
               </div>
             ))}
             {/* Second set of logos for seamless loop */}
-            {logos.map((logo, index) => (
+            {logos.map((logo) => (
               <div
                 className="flex shrink-0 items-center justify-center px-8 py-4 opacity-60 transition-opacity duration-200 *:fill-foreground hover:opacity-100"
-                key={`second-${logo.name}-${index}`}
+                key={`second-${logo.name}`}
               >
                 {logo.logo}
               </div>

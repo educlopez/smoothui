@@ -182,10 +182,10 @@ export function LogoGrid({
             COLUMN_CLASSES[columns]
           )}
         >
-          {logos.map((logo, index) => (
+          {logos.map((logo) => (
             <LogoItem
               isHoverDevice={isHoverDevice}
-              key={`${logo.name}-${index}`}
+              key={logo.name}
               logo={logo}
               shouldReduceMotion={shouldReduceMotion}
             />

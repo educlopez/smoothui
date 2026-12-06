@@ -62,8 +62,6 @@
         "useTopLevelRegex": "warn"
       },
       "suspicious": {
-        // Static arrays can use index keys safely
-        "noArrayIndexKey": "warn",
         // Flags `if (!ref.current)` guards as always truthy: it does not model
         // mutable refs, and dropping those guards breaks the component
         "noUnnecessaryConditions": "off"

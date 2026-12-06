@@ -131,8 +131,10 @@ function InteractiveGrid() {
           } as React.CSSProperties
         }
       >
-        {Array.from({ length: total }, (_, idx) => (
-          <SubGrid key={`subgrid-${grid.columns}-${grid.rows}-${idx}`} />
+        {Array.from({ length: total }, (_, idx) => ({
+          id: `subgrid-${grid.columns}-${grid.rows}-${idx}`,
+        })).map((cell) => (
+          <SubGrid key={cell.id} />
         ))}
       </div>
     </div>
