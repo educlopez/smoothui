@@ -5,12 +5,12 @@ import AnimatedList from "@repo/smoothui/components/animated-list";
 import { somePeople } from "@smoothui/data/people";
 import { useState } from "react";
 
-type Activity = {
+interface Activity {
   avatar: string;
   id: string;
   message: string;
   name: string;
-};
+}
 
 const MESSAGES = [
   "starred the repository",

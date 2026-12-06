@@ -27,7 +27,7 @@ const VIEWPORT_PAD = 8;
 
 type MenuSide = "top" | "bottom";
 
-type MenuPosition = {
+interface MenuPosition {
   /** Distance from the viewport bottom — set when opening upward. */
   bottom: number | null;
   left: number;
@@ -36,7 +36,7 @@ type MenuPosition = {
   /** Distance from the viewport top — set when opening downward. */
   top: number | null;
   width: number;
-};
+}
 
 /**
  * Prefer opening below the trigger; flip above when the viewport has more

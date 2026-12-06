@@ -17,12 +17,12 @@ const SPRING_TRANSITION = {
   type: "spring" as const,
 };
 
-export type SocialProfileStat = {
+export interface SocialProfileStat {
   label: string;
   value: number | string;
-};
+}
 
-export type SocialProfile = {
+export interface SocialProfile {
   avatar: string;
   banner?: string;
   bio?: string;
@@ -32,11 +32,11 @@ export type SocialProfile = {
   stats?: SocialProfileStat[];
   url?: string;
   verified?: boolean;
-};
+}
 
 export type SocialHoverCardPlacement = "auto" | "bottom" | "top";
 
-export type SocialHoverCardProps = {
+export interface SocialHoverCardProps {
   className?: string;
   closeDelay?: number;
   following?: boolean;
@@ -46,7 +46,7 @@ export type SocialHoverCardProps = {
   placement?: SocialHoverCardPlacement;
   profile: SocialProfile;
   trigger?: ReactNode;
-};
+}
 
 const easeOutCubic = (progress: number) => 1 - (1 - progress) ** 3;
 

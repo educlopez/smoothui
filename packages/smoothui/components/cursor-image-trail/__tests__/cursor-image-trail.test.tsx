@@ -8,7 +8,8 @@ const images: CursorTrailImage[] = [
   { alt: "Sample two", src: "/images/two.jpg" },
 ];
 
-type MockMediaQueryList = {
+interface MockMediaQueryList {
+  _changeHandler?: () => void;
   addEventListener: (type: string, handler: () => void) => void;
   addListener: () => void;
   dispatchEvent: () => boolean;
@@ -17,8 +18,7 @@ type MockMediaQueryList = {
   onchange: null;
   removeEventListener: () => void;
   removeListener: () => void;
-  _changeHandler?: () => void;
-};
+}
 
 // `motion`'s useReducedMotion() reads window.matchMedia("(prefers-reduced-motion)")
 // exactly once per test file (module-level singleton in motion-dom), the first

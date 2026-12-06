@@ -13,7 +13,7 @@ export const PAGE_PRELOADER_VARIANTS = [
 
 export type PagePreloaderVariant = (typeof PAGE_PRELOADER_VARIANTS)[number];
 
-export type PagePreloaderProps = {
+export interface PagePreloaderProps {
   /** Whether the overlay is showing. Omit to let the component manage itself. */
   active?: boolean;
   /** Tailwind class(es) used to fill the overlay pieces. */
@@ -32,7 +32,7 @@ export type PagePreloaderProps = {
   variant?: PagePreloaderVariant;
   /** Words cycled by the "words" variant while holding. */
   words?: string[];
-};
+}
 
 type Stage = "idle" | "hold" | "exiting";
 
@@ -93,11 +93,11 @@ const getExitDurationMs = (
   }
 };
 
-type VariantProps = {
+interface VariantProps {
   background: string;
   shouldReduceMotion: boolean;
   stage: Stage;
-};
+}
 
 const CurtainVariant = ({
   background,

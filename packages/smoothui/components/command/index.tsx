@@ -42,10 +42,10 @@ export interface CommandDialogProps {
   trigger?: ReactNode;
 }
 
-type FluidHoverListContextValue = {
+interface FluidHoverListContextValue {
   claimIndex: () => number;
   registerItem: UseFluidHoverReturn["registerItem"];
-};
+}
 
 const FluidHoverListContext = createContext<FluidHoverListContextValue | null>(
   null

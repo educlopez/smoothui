@@ -44,10 +44,13 @@ const tools: VectorTool[] = [
   },
 ];
 
-type Point = { x: number; y: number };
+interface Point {
+  x: number;
+  y: number;
+}
 type ShapeKind = "ellipse" | "path" | "rect";
 
-type Shape = {
+interface Shape {
   closed: boolean;
   /** Translation applied on top of the local geometry, so moving is one update. */
   dx: number;
@@ -63,7 +66,7 @@ type Shape = {
   width: number;
   x: number;
   y: number;
-};
+}
 
 type ShapeStyle = Pick<Shape, "fill" | "radius" | "strokeWidth">;
 

@@ -231,7 +231,7 @@ export const resolveColor = (element: HTMLElement, color: string): string => {
  */
 const PALETTE_SEPARATOR = "\u001f";
 
-type FrameState = {
+interface FrameState {
   done: boolean;
   /** Column range currently landing with a type-reveal flash. */
   flashEnd: number;
@@ -239,9 +239,9 @@ type FrameState = {
   offsetColumns: number;
   revealedColumns: number;
   visible: boolean;
-};
+}
 
-type PaintOptions = {
+interface PaintOptions {
   bloomAlpha: number;
   columnsInView: number;
   frame: FrameState;
@@ -254,7 +254,7 @@ type PaintOptions = {
   pixelSize: number;
   stride: number;
   width: number;
-};
+}
 
 const isSameFrame = (a: FrameState, b: FrameState): boolean =>
   a.visible === b.visible &&
@@ -419,11 +419,11 @@ const ABERRATION_BACKGROUND =
 const VIGNETTE_BACKGROUND =
   "radial-gradient(125% 125% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.32) 74%, rgba(0,0,0,0.82) 100%)";
 
-type ArcadeCrtOverlayProps = {
+interface ArcadeCrtOverlayProps {
   crt: boolean;
   scanlines: boolean;
   shouldReduceMotion: boolean;
-};
+}
 
 /**
  * Every CRT artefact is a CSS layer stacked over the canvas, so none of it costs

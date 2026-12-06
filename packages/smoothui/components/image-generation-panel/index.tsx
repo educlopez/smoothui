@@ -105,7 +105,7 @@ export type ImageGenerationStatus =
   | "done"
   | "error";
 
-export type ImageGenerationImage = {
+export interface ImageGenerationImage {
   alt: string;
   id: string;
   /**
@@ -117,19 +117,19 @@ export type ImageGenerationImage = {
   /** Surfaced once the tile has resolved. */
   seed?: string;
   src: string;
-};
+}
 
-export type ImageGenerationPreset = {
+export interface ImageGenerationPreset {
   id: string;
   label: string;
-};
+}
 
-export type ImageGenerationAspectRatio = {
+export interface ImageGenerationAspectRatio {
   id: string;
   label: string;
   /** Any CSS `aspect-ratio` value, e.g. `"16 / 9"`. */
   value: string;
-};
+}
 
 /**
  * How much surrounding chrome the panel renders. `minimal` drops the header,
@@ -141,7 +141,7 @@ export type ImageGenerationChrome = "full" | "minimal";
 /** Whether the prompt composer sits above or below the tiles. */
 export type ImageGenerationComposerPlacement = "top" | "bottom";
 
-export type ImageGenerationPanelProps = {
+export interface ImageGenerationPanelProps {
   /** Controlled `aspect-ratio` value. Omit to let the panel own the choice. */
   aspectRatio?: string;
   aspectRatios?: ImageGenerationAspectRatio[];
@@ -181,7 +181,7 @@ export type ImageGenerationPanelProps = {
    * replaying or streaming a prompt into the field.
    */
   typing?: boolean;
-};
+}
 
 /* -------------------------------------------------------------------------- */
 /* Static config                                                              */
@@ -211,7 +211,7 @@ const TILE_ACTION_CLASS =
 /* Tile                                                                       */
 /* -------------------------------------------------------------------------- */
 
-type TileProps = {
+interface TileProps {
   aspectRatio: string;
   image?: ImageGenerationImage;
   index: number;
@@ -221,7 +221,7 @@ type TileProps = {
   selected?: boolean;
   shouldReduceMotion: boolean;
   status: ImageGenerationStatus;
-};
+}
 
 const EmptyTile = ({
   aspectRatio,

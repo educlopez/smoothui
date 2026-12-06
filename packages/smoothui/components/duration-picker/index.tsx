@@ -15,30 +15,30 @@ import {
 
 export type DurationUnit = "hours" | "minutes" | "seconds";
 
-export type DurationPickerProps = {
+export interface DurationPickerProps {
   /** Additional CSS classes */
   className?: string;
-  /** Controlled value in seconds */
-  value?: number;
   /** Default value (uncontrolled) in seconds */
   defaultValue?: number;
-  /** Called whenever the duration changes, with the new value in seconds */
-  onValueChange?: (value: number) => void;
-  /** Which unit segments to render, most-significant first */
-  units?: DurationUnit[];
-  /** Minimum total duration in seconds */
-  min?: number;
-  /** Maximum total duration in seconds */
-  max?: number;
-  /** Increment applied per arrow key press, in the focused unit's own scale */
-  step?: number;
-  /** Enable horizontal pointer drag to scrub a segment's value */
-  scrub?: boolean;
   /** Disable all interaction */
   disabled?: boolean;
   /** Visible label rendered above the picker */
   label?: string;
-};
+  /** Maximum total duration in seconds */
+  max?: number;
+  /** Minimum total duration in seconds */
+  min?: number;
+  /** Called whenever the duration changes, with the new value in seconds */
+  onValueChange?: (value: number) => void;
+  /** Enable horizontal pointer drag to scrub a segment's value */
+  scrub?: boolean;
+  /** Increment applied per arrow key press, in the focused unit's own scale */
+  step?: number;
+  /** Which unit segments to render, most-significant first */
+  units?: DurationUnit[];
+  /** Controlled value in seconds */
+  value?: number;
+}
 
 const UNIT_ORDER: DurationUnit[] = ["hours", "minutes", "seconds"];
 const UNIT_DIVISOR: Record<DurationUnit, number> = {
@@ -118,10 +118,10 @@ export const formatDuration = (
   return values.map((value) => PAD_FORMATTER.format(value)).join(":");
 };
 
-type AnimatedDigitProps = {
+interface AnimatedDigitProps {
   char: string;
   reduceMotion: boolean;
-};
+}
 
 const AnimatedDigit = ({ char, reduceMotion }: AnimatedDigitProps) => (
   <span
@@ -155,7 +155,10 @@ const AnimatedDigit = ({ char, reduceMotion }: AnimatedDigitProps) => (
   </span>
 );
 
-type TypingState = { index: number; text: string };
+interface TypingState {
+  index: number;
+  text: string;
+}
 
 const DurationPicker = ({
   className,

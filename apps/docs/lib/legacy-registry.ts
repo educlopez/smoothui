@@ -5,11 +5,11 @@
  * shortcuts all read from this module so they cannot drift.
  */
 
-export type PermanentRedirect = {
+export interface PermanentRedirect {
   destination: string;
   permanent: true;
   source: string;
-};
+}
 
 /** Owned primitives that used to live under /docs/components. */
 export const PRIMITIVES_MOVED = [

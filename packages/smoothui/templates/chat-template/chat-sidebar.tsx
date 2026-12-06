@@ -21,7 +21,7 @@ import type { ChatConversation } from "./chat-data";
 const [USER] = somePeople(1, 0);
 const USER_AVATAR = `${USER.avatar}?tr=w-64,h-64,f-auto`;
 
-export type ChatSidebarProps = {
+export interface ChatSidebarProps {
   activeId: string;
   className?: string;
   /** Icon rail instead of the full pane. Keeps navigation reachable. */
@@ -30,7 +30,7 @@ export type ChatSidebarProps = {
   onNewChat: () => void;
   onSelect: (id: string) => void;
   onToggleCollapsed?: () => void;
-};
+}
 
 export const ChatSidebar = ({
   activeId,

@@ -44,12 +44,12 @@ interface RansomNoteScrap {
   skew: number;
 }
 
-type RansomNoteRestState = {
+interface RansomNoteRestState extends TargetAndTransition {
   opacity: number;
   rotate: number;
   x: number;
   y: number;
-};
+}
 
 interface RansomNoteTransition {
   bounce?: number;

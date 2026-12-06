@@ -20,12 +20,12 @@ const DEFAULT_DANGER_AT = 0.95;
 const WARNING_COLOR = "oklch(78% 0.16 75)";
 const DANGER_COLOR = "oklch(63% 0.21 25)";
 
-export type AIContextBreakdownItem = {
+export interface AIContextBreakdownItem {
   label: string;
   tokens: number;
-};
+}
 
-export type AIContextMeterProps = {
+export interface AIContextMeterProps {
   /** Optional split of what is filling the window. */
   breakdown?: AIContextBreakdownItem[];
   className?: string;
@@ -37,7 +37,7 @@ export type AIContextMeterProps = {
   used: number;
   /** Fraction at which the ring turns amber. */
   warningAt?: number;
-};
+}
 
 const COMPACT_THRESHOLD = 1000;
 const MILLION = 1_000_000;

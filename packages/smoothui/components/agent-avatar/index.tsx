@@ -87,12 +87,12 @@ const generatePalette = (hash: number): [HSL, HSL, HSL] => {
   ];
 };
 
-type Cell = {
+interface Cell {
+  brightness: number;
   colorIndex: number;
   phase: number;
-  brightness: number;
   sparklePhase: number;
-};
+}
 
 /** Build a grid with per-cell metadata */
 const generateGrid = (hash: number): Cell[][] => {

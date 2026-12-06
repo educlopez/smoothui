@@ -13,13 +13,13 @@ const NEW_CHAT_ID = "__new__";
 const DRAWER_SPRING = { bounce: 0, duration: 0.3, type: "spring" as const };
 const SCRIM_FADE = { duration: 0.2 };
 
-export type ChatTemplateProps = {
+export interface ChatTemplateProps {
   className?: string;
-  /** Which conversation opens first. Defaults to the newest one. */
-  defaultConversationId?: string;
   /** Swap in your own transcripts. The shape is `ChatConversation`. */
   conversations?: ChatConversation[];
-};
+  /** Which conversation opens first. Defaults to the newest one. */
+  defaultConversationId?: string;
+}
 
 /**
  * A full chat surface — sidebar, thread, composer — wired to a fixed script.

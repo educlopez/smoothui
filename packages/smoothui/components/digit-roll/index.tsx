@@ -37,11 +37,11 @@ const MOVEMENT_EASE: [number, number, number, number] = [
 ];
 const NON_NUMERIC_CHARS_REGEX = /[^\d.-]/g;
 
-export type DigitRollProps = {
-  /** Additional CSS classes for the outer wrapper */
-  className?: string;
+export interface DigitRollProps {
   /** Whether a typed out-of-range value is clamped to min/max on blur */
   clampOnBlur?: boolean;
+  /** Additional CSS classes for the outer wrapper */
+  className?: string;
   /** Default value for uncontrolled usage */
   defaultValue?: number;
   /** Whether the field is disabled */
@@ -70,7 +70,7 @@ export type DigitRollProps = {
   suffix?: string;
   /** Controlled value */
   value?: number;
-};
+}
 
 const clampValue = (num: number, min: number, max: number) =>
   Math.min(max, Math.max(min, num));
@@ -99,11 +99,11 @@ const parseRawValue = (
   return Number.isFinite(parsed) ? parsed : null;
 };
 
-type DigitSlotProps = {
+interface DigitSlotProps {
   char: string;
   direction: 1 | -1;
   reduceMotion: boolean;
-};
+}
 
 const DigitSlot = ({ char, direction, reduceMotion }: DigitSlotProps) => {
   const rolling = isDigitChar(char);
@@ -133,11 +133,11 @@ const DigitSlot = ({ char, direction, reduceMotion }: DigitSlotProps) => {
   );
 };
 
-type FadeBlockProps = {
+interface FadeBlockProps {
   className?: string;
   reduceMotion: boolean;
   text: string;
-};
+}
 
 const FadeBlock = ({ text, reduceMotion, className }: FadeBlockProps) => (
   <AnimatePresence initial={false} mode="popLayout">

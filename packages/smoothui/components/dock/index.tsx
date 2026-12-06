@@ -69,7 +69,7 @@ export interface DockProps {
   showLabels?: boolean;
 }
 
-type DockField = {
+interface DockField {
   baseSize: number;
   count: number;
   distance: number;
@@ -77,7 +77,7 @@ type DockField = {
   influence: number;
   magnification: number;
   pointer: number;
-};
+}
 
 /**
  * Raised-cosine falloff: flat near the cursor, flat at the edge of the
@@ -169,7 +169,7 @@ const solvePointer = (rendered: number, field: DockField) => {
 
 type DockIconElement = HTMLAnchorElement | HTMLButtonElement;
 
-type DockIconProps = {
+interface DockIconProps {
   baseSize: number;
   fieldRef: { current: DockField };
   index: number;
@@ -185,7 +185,7 @@ type DockIconProps = {
   shouldReduceMotion: boolean;
   showTooltip: boolean;
   tabIndex: number;
-};
+}
 
 const DockIcon = ({
   baseSize,

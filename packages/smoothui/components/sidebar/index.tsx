@@ -22,16 +22,16 @@ import {
 import { spring } from "../../lib/springs";
 import { FluidHoverHighlight } from "../fluid-hover-highlight";
 
-type SidebarContextValue = {
+interface SidebarContextValue {
   collapsed: boolean;
   setCollapsed: (collapsed: boolean) => void;
   toggle: () => void;
-};
+}
 
-type FluidHoverListContextValue = {
+interface FluidHoverListContextValue {
   claimIndex: () => number;
   registerItem: UseFluidHoverReturn["registerItem"];
-};
+}
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
 const FluidHoverListContext = createContext<FluidHoverListContextValue | null>(

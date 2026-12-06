@@ -35,7 +35,9 @@ const MOVEMENT_EASE: [number, number, number, number] = [
   0.645, 0.045, 0.355, 1,
 ];
 
-export type MusicToggleProps = {
+export interface MusicToggleProps {
+  /** Track artist, shown under the title */
+  artist?: string;
   /** Number of waveform bars rendered next to the track info */
   bars?: number;
   /** Additional CSS classes */
@@ -44,10 +46,10 @@ export type MusicToggleProps = {
   cover?: string;
   /** Default playing state for uncontrolled usage */
   defaultPlaying?: boolean;
-  /** Called when the seek slider is used to change progress */
-  onSeek?: (progress: number) => void;
   /** Called whenever the playing state changes */
   onPlayingChange?: (playing: boolean) => void;
+  /** Called when the seek slider is used to change progress */
+  onSeek?: (progress: number) => void;
   /** Controlled playing state */
   playing?: boolean;
   /** Current playback progress, from 0 to 1 */
@@ -60,11 +62,9 @@ export type MusicToggleProps = {
    * caller drives `playing` externally.
    */
   src?: string;
-  /** Track artist, shown under the title */
-  artist?: string;
   /** Track title, shown above the artist and read by assistive tech */
   title?: string;
-};
+}
 
 const hashUnit = (seed: number) => {
   const x = Math.sin(seed * HASH_MULTIPLIER) * HASH_SCALE;

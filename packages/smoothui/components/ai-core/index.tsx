@@ -42,7 +42,7 @@ export type AIStateMotif =
 export type AIStateAccent = "success" | "danger" | null;
 
 /** Motion parameters a component reads to render a given {@link AIState}. */
-export type AIStateMotion = {
+export interface AIStateMotion {
   /** Semantic colour override, so status is carried by hue and not only motion. */
   accent: AIStateAccent;
   /** Outer bloom strength, 0–1. */
@@ -55,13 +55,6 @@ export type AIStateMotion = {
   motif: AIStateMotif;
   /** Seconds between discrete pulses, for rhythmic behaviour. */
   pulseSeconds: number;
-  /**
-   * How far a shader's domain warp pushes the field, 0–1. Low values read as a
-   * calm surface; high values churn without the silhouette growing.
-   */
-  turbulence: number;
-  /** Revolutions per second of the noise field — the slow tumble. */
-  tumble: number;
   /** How much external amplitude reaches the surface, 0 = ignore it. */
   reactivity: number;
   /** Chroma multiplier. Below 1 desaturates. */
@@ -70,7 +63,14 @@ export type AIStateMotion = {
   scale: number;
   /** Ambient loop speed multiplier, 1 = the component's base tempo. */
   speed: number;
-};
+  /** Revolutions per second of the noise field — the slow tumble. */
+  tumble: number;
+  /**
+   * How far a shader's domain warp pushes the field, 0–1. Low values read as a
+   * calm surface; high values churn without the silhouette growing.
+   */
+  turbulence: number;
+}
 
 /**
  * Per-state presets.
@@ -235,25 +235,25 @@ export type AudioAmplitudeStatus =
   | "denied"
   | "unsupported";
 
-export type UseAudioAmplitudeOptions = {
+export interface UseAudioAmplitudeOptions {
   /** Request microphone access as soon as the hook mounts. */
   autoStart?: boolean;
+  /** FFT size handed to the analyser node. Must be a power of two. */
+  fftSize?: number;
   /**
    * Envelope smoothing, 0–1. Higher is smoother and lazier; the default keeps
    * attack snappy so an orb reacts on the first syllable.
    */
   smoothing?: number;
-  /** FFT size handed to the analyser node. Must be a power of two. */
-  fftSize?: number;
-};
+}
 
-export type UseAudioAmplitudeResult = {
+export interface UseAudioAmplitudeResult {
   /** Smoothed RMS level, 0–1, as a `MotionValue`. */
   amplitude: MotionValue<number>;
-  status: AudioAmplitudeStatus;
   start: () => Promise<void>;
+  status: AudioAmplitudeStatus;
   stop: () => void;
-};
+}
 
 const DEFAULT_SMOOTHING = 0.55;
 const DEFAULT_FFT_SIZE = 512;

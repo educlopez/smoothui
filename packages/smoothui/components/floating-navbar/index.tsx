@@ -10,15 +10,15 @@ import {
 } from "motion/react";
 import { type ReactNode, type RefObject, useId, useState } from "react";
 
-export type FloatingNavbarItem = {
+export interface FloatingNavbarItem {
   href?: string;
   icon?: ReactNode;
   id: string;
   label: string;
   onSelect?: () => void;
-};
+}
 
-export type FloatingNavbarProps = {
+export interface FloatingNavbarProps {
   actions?: ReactNode;
   activeId?: string;
   blur?: boolean;
@@ -30,7 +30,7 @@ export type FloatingNavbarProps = {
   onActiveChange?: (id: string) => void;
   position?: "top" | "bottom";
   scrollThreshold?: number;
-};
+}
 
 const DEFAULT_SCROLL_THRESHOLD = 24;
 const SHRINK_SCROLL_DISTANCE = 120;

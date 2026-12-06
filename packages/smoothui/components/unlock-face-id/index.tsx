@@ -7,7 +7,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 export type UnlockStatus = "idle" | "scanning" | "success" | "error";
 
-export type UnlockFaceIdProps = {
+export interface UnlockFaceIdProps {
   /** Content gated behind the scan — blurred while locked, sharp once unlocked */
   children?: ReactNode;
   /** Additional CSS classes */
@@ -26,7 +26,7 @@ export type UnlockFaceIdProps = {
   size?: number;
   /** Controlled status — omit for uncontrolled behaviour */
   status?: UnlockStatus;
-};
+}
 
 const DEFAULT_SIZE = 128;
 const DEFAULT_SCAN_DURATION = 1800;
@@ -99,13 +99,13 @@ const STROKE_BY_STATUS: Record<UnlockStatus, string> = {
 /* Glyph                                                                      */
 /* -------------------------------------------------------------------------- */
 
-type FaceGlyphProps = {
+interface FaceGlyphProps {
   canAnimate: boolean;
   clipId: string;
   gradientId: string;
   isScanning: boolean;
   stroke: string;
-};
+}
 
 const FaceGlyph = ({
   canAnimate,
@@ -208,9 +208,9 @@ const FaceGlyph = ({
   </motion.g>
 );
 
-type CheckGlyphProps = {
+interface CheckGlyphProps {
   canAnimate: boolean;
-};
+}
 
 const CheckGlyph = ({ canAnimate }: CheckGlyphProps) => (
   <motion.g

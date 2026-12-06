@@ -25,7 +25,7 @@ type TextSegment =
   | { type: "text"; value: string }
   | { type: "token"; id: string };
 
-type CardPosition = {
+interface CardPosition {
   left: number;
   originX: number;
   spaceAbove: number;
@@ -33,7 +33,7 @@ type CardPosition = {
   triggerBottom: number;
   triggerTop: number;
   width: number;
-};
+}
 
 const parseSegments = (text: string): TextSegment[] => {
   const segments: TextSegment[] = [];
@@ -56,23 +56,23 @@ const parseSegments = (text: string): TextSegment[] => {
   return segments;
 };
 
-export type Testimonial = {
+export interface Testimonial {
   avatar: string;
   id: string;
   name: string;
   quote: string;
   rating?: number;
   role: string;
-};
+}
 
-export type InlineTestimonialsProps = {
+export interface InlineTestimonialsProps {
   avatarSize?: number;
   className?: string;
   onOpenChange?: (id: string | null) => void;
   openId?: string | null;
   testimonials: Testimonial[];
   text: string;
-};
+}
 
 const useHoverDevice = () => {
   const [isHoverDevice, setIsHoverDevice] = useState(false);

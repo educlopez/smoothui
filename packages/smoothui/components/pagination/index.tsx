@@ -7,18 +7,18 @@ import { useCallback, useId, useMemo } from "react";
 import { SPRING_DEFAULT } from "../../lib/animation";
 import SmoothButton from "../smooth-button";
 
-export type PaginationProps = {
-  /** Current active page (1-indexed). */
-  page: number;
-  /** Total number of pages. */
-  totalPages: number;
-  /** Called when the user selects a different page. */
-  onPageChange: (page: number) => void;
-  /** Number of sibling pages to show on each side of current page. Defaults to 1. */
-  siblings?: number;
+export interface PaginationProps {
   /** Additional CSS classes for the nav element. */
   className?: string;
-};
+  /** Called when the user selects a different page. */
+  onPageChange: (page: number) => void;
+  /** Current active page (1-indexed). */
+  page: number;
+  /** Number of sibling pages to show on each side of current page. Defaults to 1. */
+  siblings?: number;
+  /** Total number of pages. */
+  totalPages: number;
+}
 
 const ELLIPSIS = "ellipsis" as const;
 

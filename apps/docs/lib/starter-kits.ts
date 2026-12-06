@@ -1,10 +1,10 @@
-export type StarterKit = {
+export interface StarterKit {
+  description: string;
   id: string;
   label: string;
-  description: string;
   /** Registry slugs added when the kit is loaded. */
   slugs: string[];
-};
+}
 
 export const STARTER_KITS: StarterKit[] = [
   {

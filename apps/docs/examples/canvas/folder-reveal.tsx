@@ -11,13 +11,13 @@ const FOLDER_SIZE = 190;
 
 const PAPER = "oklch(0.985 0.004 90)";
 
-type FileSpec = {
+interface FileSpec {
   id: string;
   lines: number[];
   name: string;
   size: string;
   tint: string;
-};
+}
 
 const files: FileSpec[] = [
   {

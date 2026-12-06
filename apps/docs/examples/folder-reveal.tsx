@@ -6,13 +6,13 @@ import { useState } from "react";
 
 const FOLDER_SIZE = 200;
 
-type FileSpec = {
+interface FileSpec {
   id: string;
   lines: number[];
   name: string;
   size: string;
   tint: string;
-};
+}
 
 const FileCard = ({ lines, name, size, tint }: Omit<FileSpec, "id">) => (
   <div className="flex h-full flex-col">

@@ -43,7 +43,7 @@ const HAVE_CURRENT_DATA = 2;
 /* Public types                                                               */
 /* -------------------------------------------------------------------------- */
 
-export type VideoAmbientProps = {
+export interface VideoAmbientProps {
   /** Describes the video content for assistive technology. */
   alt: string;
   autoPlay?: boolean;
@@ -74,7 +74,7 @@ export type VideoAmbientProps = {
   /** How far past the video's edges the inner glow bleeds, 1 = no bleed. */
   scale?: number;
   src: string;
-};
+}
 
 /* -------------------------------------------------------------------------- */
 /* Component                                                                  */

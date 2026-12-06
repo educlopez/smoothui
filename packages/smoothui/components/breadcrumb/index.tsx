@@ -7,21 +7,21 @@ import type { ReactNode } from "react";
 import { SPRING_DEFAULT } from "../../lib/animation";
 
 /** A single breadcrumb item definition. */
-export type BreadcrumbItemProps = {
-  /** Display label for the breadcrumb item. */
-  label: ReactNode;
+export interface BreadcrumbItemProps {
   /** URL the breadcrumb links to. Omit for the current (last) page. */
   href?: string;
-};
+  /** Display label for the breadcrumb item. */
+  label: ReactNode;
+}
 
-export type BreadcrumbProps = {
+export interface BreadcrumbProps {
+  /** Additional CSS classes for the nav element. */
+  className?: string;
   /** Ordered list of breadcrumb items. The last item is treated as the current page. */
   items: BreadcrumbItemProps[];
   /** Custom separator element. Defaults to a chevron icon. */
   separator?: ReactNode;
-  /** Additional CSS classes for the nav element. */
-  className?: string;
-};
+}
 
 const staggerDelay = 0.04;
 
