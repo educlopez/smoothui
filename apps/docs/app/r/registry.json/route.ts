@@ -17,21 +17,30 @@ export const GET = async () => {
 
   const allPackageNames = await getAllPackageNames();
 
-  for (const name of allPackageNames) {
-    try {
-      const pkg = await getPackage(name);
+  const resolvedPackages = await Promise.all(
+    allPackageNames.map(async (name) => {
+      try {
+        const pkg = await getPackage(name);
 
-      // Skip packages without any files or CSS
-      if (
-        (!pkg.files || pkg.files.length === 0) &&
-        (!pkg.css || Object.keys(pkg.css).length === 0)
-      ) {
-        continue;
+        // Skip packages without any files or CSS
+        if (
+          (!pkg.files || pkg.files.length === 0) &&
+          (!pkg.css || Object.keys(pkg.css).length === 0)
+        ) {
+          return null;
+        }
+
+        return pkg;
+      } catch {
+        // skip packages that fail
+        return null;
       }
+    })
+  );
 
+  for (const pkg of resolvedPackages) {
+    if (pkg) {
       response.items.push(pkg);
-    } catch {
-      // skip packages that fail
     }
   }
 

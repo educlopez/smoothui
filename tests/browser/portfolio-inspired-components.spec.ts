@@ -328,7 +328,6 @@ test("the options button grows from the bottom-right without moving its anchor",
       const end = performance.now() + 260;
       while (performance.now() < end) {
         // The trigger used to move sideways while the outgoing panel left layout.
-        // biome-ignore lint/performance/noAwaitInLoops: sample sequential animation frames.
         await new Promise((resolve) => requestAnimationFrame(resolve));
         const rect = element.getBoundingClientRect();
         max = Math.max(

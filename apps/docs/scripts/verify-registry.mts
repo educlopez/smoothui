@@ -149,9 +149,17 @@ const checkSiblingImports = (
   }
 };
 
-for (const name of names) {
-  const item = await getPackage(name);
+const resolvedByName = await Promise.all(
+  names.map(async (name) => {
+    const [item, radixItem] = await Promise.all([
+      getPackage(name),
+      getPackage(name, "radix-nova"),
+    ]);
+    return { item, name, radixItem };
+  })
+);
 
+for (const { item, name, radixItem } of resolvedByName) {
   // Empty items (no files, no css) are skipped by the registry index route,
   // so they don't need to validate.
   const isServed =
@@ -162,7 +170,6 @@ for (const name of names) {
 
   checkSiblingImports(name, item);
 
-  const radixItem = await getPackage(name, "radix-nova");
   const defaultContent = (item.files ?? [])
     .map((file) => file.content)
     .join("\n");
@@ -232,17 +239,27 @@ for (const name of HISTORICAL_DUAL_INSTANCES) {
   }
 }
 
-for (const name of dualNames) {
+const validDualNames = dualNames.filter((name) => {
   if (!names.includes(name)) {
     dualStyleErrors++;
     console.log(`DUAL-MISSING ${name} is not in the package catalogue`);
-    continue;
+    return false;
   }
+  return true;
+});
 
-  const baseItem = await getPackage(name, "base-nova");
-  const radixItem = await getPackage(name, "radix-nova");
-  const plainItem = await getPackage(name, null);
+const dualPayloads = await Promise.all(
+  validDualNames.map(async (name) => {
+    const [baseItem, radixItem, plainItem] = await Promise.all([
+      getPackage(name, "base-nova"),
+      getPackage(name, "radix-nova"),
+      getPackage(name, null),
+    ]);
+    return { baseItem, name, plainItem, radixItem };
+  })
+);
 
+for (const { baseItem, name, plainItem, radixItem } of dualPayloads) {
   const baseContent = (baseItem.files ?? [])
     .map((file) => file.content ?? "")
     .join("\n");
