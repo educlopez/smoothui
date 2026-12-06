@@ -65,7 +65,8 @@ const AnimatedAvatarGroup = ({
       role="group"
     >
       {visibleAvatars.map((avatar, index) => {
-        const marginLeft = index === 0 ? 0 : expanded ? 4 : -overlapPx;
+        const offset = expanded ? 4 : -overlapPx;
+        const marginLeft = index === 0 ? 0 : offset;
 
         const content = (
           <motion.img

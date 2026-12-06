@@ -83,12 +83,12 @@ export const searchMultiselect = (
       const filtered = getFiltered();
 
       // Header
-      const icon =
-        state === "active"
-          ? S_STEP_ACTIVE
-          : state === "cancel"
-            ? S_STEP_CANCEL
-            : S_STEP_SUBMIT;
+      let icon = S_STEP_SUBMIT;
+      if (state === "active") {
+        icon = S_STEP_ACTIVE;
+      } else if (state === "cancel") {
+        icon = S_STEP_CANCEL;
+      }
       lines.push(`${icon}  ${pc.bold(message)}`);
 
       if (state === "active") {

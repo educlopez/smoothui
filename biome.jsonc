@@ -76,8 +76,6 @@
         "useAriaPropsSupportedByRole": "warn"
       },
       "style": {
-        // Allow nested ternaries for concise conditional logic
-        "noNestedTernary": "warn",
         // Classic for loops over animation frames and character indices
         "noIncrementDecrement": "off",
         // Prefer `type` but don't block on pre-existing interfaces

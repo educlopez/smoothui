@@ -253,17 +253,19 @@ export function InteractiveAnimatedTabsTutorial({
                         <motion.span
                           className="absolute inset-0 -z-10 rounded-full border border-border bg-background shadow-sm"
                           layoutId="tutorial-tabs-indicator"
-                          transition={
-                            effectiveReduced
-                              ? { duration: 0 }
-                              : useSpring
-                                ? {
-                                    bounce: 0.05,
-                                    duration: 0.25,
-                                    type: "spring",
-                                  }
-                                : { duration: 0.2 }
-                          }
+                          transition={(() => {
+                            if (effectiveReduced) {
+                              return { duration: 0 };
+                            }
+                            if (useSpring) {
+                              return {
+                                bounce: 0.05,
+                                duration: 0.25,
+                                type: "spring" as const,
+                              };
+                            }
+                            return { duration: 0.2 };
+                          })()}
                         />
                       ) : null}
                       {tab.label}

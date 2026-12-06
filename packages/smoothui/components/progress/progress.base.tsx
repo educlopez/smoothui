@@ -179,11 +179,10 @@ export const ProgressIndicator = ({
           initial={initial}
           ref={indicatorRef}
           style={{
-            width: isIndeterminate
-              ? shouldReduceMotion
-                ? "100%"
-                : INDETERMINATE_WIDTH
-              : "100%",
+            width:
+              isIndeterminate && !shouldReduceMotion
+                ? INDETERMINATE_WIDTH
+                : "100%",
           }}
           transition={transition}
         />

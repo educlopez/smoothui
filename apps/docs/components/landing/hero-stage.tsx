@@ -1134,34 +1134,45 @@ function DashboardView() {
                               }}
                               type="button"
                             >
-                              {person ? (
-                                <img
-                                  alt=""
-                                  className="size-7 shrink-0 rounded-full object-cover ring-1 ring-foreground/10"
-                                  height={56}
-                                  src={person.src}
-                                  width={56}
-                                />
-                              ) : "mark" in item ? (
-                                <span
-                                  className={cn(
-                                    "grid size-7 shrink-0 place-items-center rounded-full font-medium text-[11px]",
-                                    item.markClass
-                                  )}
-                                >
-                                  {item.mark}
-                                </span>
-                              ) : domain ? (
-                                <ProjectLogo
-                                  className="size-7 rounded-full [&_img]:size-4"
-                                  domain={domain}
-                                  name={item.title}
-                                />
-                              ) : (
-                                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted font-medium text-[11px] text-foreground">
-                                  ·
-                                </span>
-                              )}
+                              {(() => {
+                                if (person) {
+                                  return (
+                                    <img
+                                      alt=""
+                                      className="size-7 shrink-0 rounded-full object-cover ring-1 ring-foreground/10"
+                                      height={56}
+                                      src={person.src}
+                                      width={56}
+                                    />
+                                  );
+                                }
+                                if ("mark" in item) {
+                                  return (
+                                    <span
+                                      className={cn(
+                                        "grid size-7 shrink-0 place-items-center rounded-full font-medium text-[11px]",
+                                        item.markClass
+                                      )}
+                                    >
+                                      {item.mark}
+                                    </span>
+                                  );
+                                }
+                                if (domain) {
+                                  return (
+                                    <ProjectLogo
+                                      className="size-7 rounded-full [&_img]:size-4"
+                                      domain={domain}
+                                      name={item.title}
+                                    />
+                                  );
+                                }
+                                return (
+                                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted font-medium text-[11px] text-foreground">
+                                    ·
+                                  </span>
+                                );
+                              })()}
                               <div className="min-w-0 flex-1">
                                 <p className="truncate text-foreground text-xs">
                                   {item.title}

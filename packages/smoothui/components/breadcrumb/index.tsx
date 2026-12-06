@@ -70,23 +70,31 @@ export default function Breadcrumb({
                   {separator ?? <ChevronRight className="size-3.5" />}
                 </span>
               )}
-              {isLast ? (
-                <span
-                  aria-current="page"
-                  className="font-normal text-foreground"
-                >
-                  {item.label}
-                </span>
-              ) : item.href ? (
-                <a
-                  className="transition-colors hover:text-foreground"
-                  href={item.href}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <span className="text-muted-foreground">{item.label}</span>
-              )}
+              {(() => {
+                if (isLast) {
+                  return (
+                    <span
+                      aria-current="page"
+                      className="font-normal text-foreground"
+                    >
+                      {item.label}
+                    </span>
+                  );
+                }
+                if (item.href) {
+                  return (
+                    <a
+                      className="transition-colors hover:text-foreground"
+                      href={item.href}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                }
+                return (
+                  <span className="text-muted-foreground">{item.label}</span>
+                );
+              })()}
             </motion.li>
           );
         })}

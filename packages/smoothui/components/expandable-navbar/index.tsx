@@ -220,7 +220,12 @@ export default function ExpandableNavbar({
 
       <motion.div
         animate={{
-          height: shouldReduceMotion ? (activeItem ? "auto" : 0) : height,
+          height: (() => {
+            if (!shouldReduceMotion) {
+              return height;
+            }
+            return activeItem ? "auto" : 0;
+          })(),
         }}
         className="overflow-hidden"
         initial={false}

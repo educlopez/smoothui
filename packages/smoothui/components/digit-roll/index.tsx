@@ -290,11 +290,12 @@ const DigitRoll = ({
     }
     const bigStep = step * LARGE_STEP_MULTIPLIER;
     const smallStep = step / SMALL_STEP_DIVISOR;
-    const effectiveStep = event.shiftKey
-      ? bigStep
-      : event.altKey
-        ? smallStep
-        : step;
+    let effectiveStep = step;
+    if (event.shiftKey) {
+      effectiveStep = bigStep;
+    } else if (event.altKey) {
+      effectiveStep = smallStep;
+    }
 
     switch (event.key) {
       case "ArrowUp":

@@ -126,12 +126,12 @@ export default function PerspectiveText3D({
 
   const segments = splitContent(content, split);
   const midIndex = (segments.length - 1) / 2;
-  const planeAnimate =
-    driver === "pointer"
-      ? { rotateX: pointerTilt.x, rotateY: pointerTilt.y }
-      : driver === "static"
-        ? { rotateX, rotateY }
-        : undefined;
+  let planeAnimate: { rotateX: number; rotateY: number } | undefined;
+  if (driver === "pointer") {
+    planeAnimate = { rotateX: pointerTilt.x, rotateY: pointerTilt.y };
+  } else if (driver === "static") {
+    planeAnimate = { rotateX, rotateY };
+  }
   const planeInitial =
     driver === "scroll" ? undefined : { rotateX: 0, rotateY: 0 };
 

@@ -68,15 +68,11 @@ function FileIcon() {
 function UploadIcon({ isDragOver }: { isDragOver: boolean }) {
   const shouldReduceMotion = useReducedMotion();
 
+  const iconAnimate = isDragOver ? { scale: 1.15, y: -4 } : { scale: 1, y: 0 };
+
   return (
     <motion.div
-      animate={
-        shouldReduceMotion
-          ? undefined
-          : isDragOver
-            ? { scale: 1.15, y: -4 }
-            : { scale: 1, y: 0 }
-      }
+      animate={shouldReduceMotion ? undefined : iconAnimate}
       transition={shouldReduceMotion ? { duration: 0 } : SPRING_BOUNCY}
     >
       <svg
@@ -233,11 +229,7 @@ export default function AnimatedFileUpload({
 
       <motion.div
         animate={
-          shouldReduceMotion
-            ? undefined
-            : isDragOver
-              ? { scale: 1.02 }
-              : { scale: 1 }
+          shouldReduceMotion ? undefined : { scale: isDragOver ? 1.02 : 1 }
         }
         aria-label="File upload area. Drag and drop files or press to browse"
         className={cn(

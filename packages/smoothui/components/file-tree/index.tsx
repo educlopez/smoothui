@@ -138,12 +138,13 @@ const FileTreeRow = ({
     return () => cancelAnimationFrame(raf);
   }, [isOpen, hasChildren]);
 
+  const folderIcon = isOpen ? (
+    <FolderOpen className="text-brand" size={16} />
+  ) : (
+    <Folder className="text-brand" size={16} />
+  );
   const defaultIcon = isFolder ? (
-    isOpen ? (
-      <FolderOpen className="text-brand" size={16} />
-    ) : (
-      <Folder className="text-brand" size={16} />
-    )
+    folderIcon
   ) : (
     <File
       className={isSelected ? "text-foreground" : "text-muted-foreground"}

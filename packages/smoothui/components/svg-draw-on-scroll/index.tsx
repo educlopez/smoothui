@@ -108,10 +108,12 @@ export default function SvgDrawOnScroll({
   const shouldReduceMotion = useReducedMotion();
   const maxProgressRef = useRef(0);
 
-  const pathList = useMemo(
-    () => (paths && paths.length > 0 ? paths : path ? [path] : []),
-    [paths, path]
-  );
+  const pathList = useMemo(() => {
+    if (paths && paths.length > 0) {
+      return paths;
+    }
+    return path ? [path] : [];
+  }, [paths, path]);
   const combinedD = useMemo(() => pathList.join(" "), [pathList]);
 
   const { scrollYProgress } = useScroll({ container, offset, target: ref });
