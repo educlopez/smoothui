@@ -4,8 +4,13 @@ import { cn } from "@repo/smoothui-utils";
 import { Button } from "@ui-sdk/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { motion, useReducedMotion, useSpring } from "motion/react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type {
+  ButtonHTMLAttributes,
+  ComponentPropsWithRef,
+  ReactNode,
+} from "react";
 import {
+  cloneElement,
   isValidElement,
   useCallback,
   useEffect,
@@ -50,7 +55,7 @@ export type MagneticButtonProps = {
   disabled?: boolean;
   asChild?: boolean;
   className?: string;
-} & ButtonHTMLAttributes<HTMLButtonElement> &
+} & Omit<ComponentPropsWithRef<"button">, "type"> &
   VariantProps<typeof magneticButtonVariants>;
 
 const MagneticButton = ({
@@ -63,6 +68,7 @@ const MagneticButton = ({
   variant,
   size,
   className,
+  ref,
   ...props
 }: MagneticButtonProps) => {
   const shouldReduceMotion = useReducedMotion();
@@ -92,6 +98,30 @@ const MagneticButton = ({
   }, []);
 
   const isEffectDisabled = disabled || shouldReduceMotion || !isHoverDevice;
+  useEffect(() => {
+    if (isEffectDisabled) {
+      x.jump(0);
+      y.jump(0);
+    }
+  }, [isEffectDisabled, x, y]);
+
+  const setButton = useCallback(
+    (node: HTMLButtonElement | null) => {
+      buttonRef.current = node;
+      if (typeof ref === "function") {
+        const cleanup = ref(node);
+        if (typeof cleanup === "function") {
+          return () => {
+            cleanup();
+            buttonRef.current = null;
+          };
+        }
+      } else if (ref) {
+        ref.current = node;
+      }
+    },
+    [ref]
+  );
 
   const handleMouseMove = useCallback(
     (event: React.MouseEvent<HTMLDivElement>) => {
@@ -126,7 +156,22 @@ const MagneticButton = ({
     y.set(0);
   }, [x, y]);
 
-  const child = asChild && isValidElement(children) ? children : undefined;
+  const child =
+    asChild && isValidElement<ButtonHTMLAttributes<HTMLButtonElement>>(children)
+      ? cloneElement(children, {
+          ...props,
+          ...children.props,
+          ...(children.type === "button"
+            ? { disabled: disabled || children.props.disabled }
+            : {}),
+          onClick: (event) => {
+            children.props.onClick?.(event);
+            if (!event.defaultPrevented) {
+              props.onClick?.(event);
+            }
+          },
+        })
+      : undefined;
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Mouse events are for visual effect, not interaction
@@ -145,7 +190,7 @@ const MagneticButton = ({
         <Button
           className={cn(magneticButtonVariants({ className, size, variant }))}
           disabled={disabled}
-          ref={buttonRef}
+          ref={setButton}
           type="button"
           render={child ?? <button {...props} />}
         >

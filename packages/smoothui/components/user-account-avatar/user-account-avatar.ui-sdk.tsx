@@ -148,14 +148,14 @@ export default function UserAccountAvatar({
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                 <motion.div
-                  animate={
-                    shouldReduceMotion ? {} : { width: `${order.progress}%` }
-                  }
+                  animate={{
+                    scaleX: Math.min(1, Math.max(0, order.progress / 100)),
+                  }}
                   className={cn(
-                    "h-full rounded-full",
+                    "h-full origin-left rounded-full",
                     getStatusColor(order.status)
                   )}
-                  initial={shouldReduceMotion ? {} : { width: 0 }}
+                  initial={shouldReduceMotion ? false : { scaleX: 0 }}
                   transition={
                     shouldReduceMotion
                       ? { duration: 0 }
@@ -209,7 +209,7 @@ export default function UserAccountAvatar({
         }
       />
       <PopoverContent
-        className="z-50 w-64 overflow-hidden rounded-xl border bg-background shadow-xl"
+        className="overlay-surface z-50 w-64 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground"
         initialFocus="none"
         inline={inline}
         sideOffset={8}

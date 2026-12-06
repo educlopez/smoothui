@@ -7,7 +7,12 @@ import {
   Checkbox as CheckboxPrimitive,
 } from "@ui-sdk/react/checkbox";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { type ComponentProps, type ReactNode, useId } from "react";
+import {
+  type ComponentProps,
+  type ComponentPropsWithRef,
+  type ReactNode,
+  useId,
+} from "react";
 import { SPRING_DEFAULT } from "../../lib/animation";
 
 export interface CheckboxGroupProps {
@@ -31,7 +36,7 @@ export interface CheckboxGroupProps {
   value?: string[];
 }
 
-export interface CheckboxGroupItemProps {
+interface CheckboxGroupItemOwnProps {
   /** Label content rendered next to the checkbox */
   children?: ReactNode;
   /** Optional CSS class for the checkbox control */
@@ -45,6 +50,12 @@ export interface CheckboxGroupItemProps {
   /** Value identifying this item in the group (omit for parent) */
   value?: string;
 }
+
+export type CheckboxGroupItemProps = CheckboxGroupItemOwnProps &
+  Omit<
+    ComponentPropsWithRef<"button">,
+    keyof CheckboxGroupItemOwnProps | "type" | "onChange" | "defaultValue"
+  >;
 
 export type CheckboxGroupRootProps = Omit<
   ComponentProps<typeof CheckboxGroupPrimitive>,
@@ -185,6 +196,8 @@ export function CheckboxGroupItem({
   id,
   parent = false,
   value,
+  form,
+  ...controlProps
 }: CheckboxGroupItemProps) {
   const generatedId = useId();
   const itemId = id ?? generatedId;
@@ -198,9 +211,10 @@ export function CheckboxGroupItem({
         className={cn(CHECKBOX_CLASS, className)}
         data-slot="checkbox"
         disabled={disabled}
+        form={form}
         id={itemId}
         parent={parent}
-        render={<button type="button" />}
+        render={<button type="button" {...controlProps} />}
         value={value}
       >
         <CheckboxIndicator

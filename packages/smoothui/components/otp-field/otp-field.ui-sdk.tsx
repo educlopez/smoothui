@@ -2,10 +2,34 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { OTPInput, OTPInputSlot } from "@ui-sdk/react/otp-input";
-import type { ComponentProps, ReactNode } from "react";
-import { useId } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  type Ref,
+  useCallback,
+  useId,
+} from "react";
 
-export interface OTPFieldProps {
+interface OTPControlBinding {
+  /** Native blur listener for the OTP's single text input. */
+  onBlur?: (event: FocusEvent) => void;
+  /** Focus or register the OTP's single text input. */
+  ref?: Ref<HTMLInputElement>;
+}
+
+export interface OTPFieldProps
+  extends OTPControlBinding,
+    Pick<
+      ComponentProps<typeof OTPInput>,
+      | "aria-describedby"
+      | "aria-errormessage"
+      | "aria-invalid"
+      | "aria-labelledby"
+      | "autoComplete"
+      | "autoFocus"
+      | "form"
+      | "required"
+    > {
   /** Accessible name when there is no visible `label` */
   "aria-label"?: string;
   /** Optional CSS class for the root */
@@ -32,47 +56,87 @@ export interface OTPFieldProps {
 
 export type OTPFieldRootProps = Omit<
   ComponentProps<typeof OTPInput>,
-  "className" | "maxLength"
-> & {
-  className?: string;
-  length?: number;
-};
+  "className" | "maxLength" | "onBlur" | "ref"
+> &
+  OTPControlBinding & {
+    className?: string;
+    length?: number;
+  };
 
-export type OTPFieldInputProps = Omit<
-  ComponentProps<typeof OTPInputSlot>,
-  "className"
-> & {
+/** A visual slot, not a separate input. Register the actual control on the root. */
+export interface OTPFieldInputProps {
   className?: string;
+  index: number;
   masked?: boolean;
   placeholder?: string;
-};
+}
 
 const SLOT_CLASS =
   "m-0 size-10 shrink-0 rounded-md border border-foreground/25 bg-background text-center font-medium text-base md:text-sm tabular-nums outline-none state-transition placeholder:text-muted-foreground/50 focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:bg-muted";
 
-export const OTPFieldRoot = ({
+export function OTPFieldRoot({
   className,
   length,
+  onBlur,
+  ref,
   ...props
-}: OTPFieldRootProps) => (
-  <OTPInput
-    maxLength={length}
-    className={cn("flex w-full gap-2", className)}
-    data-slot="otp-field"
-    {...props}
-  />
-);
+}: OTPFieldRootProps) {
+  const bindControl = useCallback(
+    (root: HTMLDivElement | null) => {
+      if (!(root && (ref || onBlur))) {
+        return;
+      }
+      // The pinned SDK renders one actual input inside the root, alongside its visual slots.
+      const input = root.querySelector<HTMLInputElement>(
+        'input[data-slot="otp-input-control"]'
+      );
+      if (!input) {
+        return;
+      }
+      const cleanup = typeof ref === "function" ? ref(input) : undefined;
+      if (ref && typeof ref !== "function") {
+        ref.current = input;
+      }
+      if (onBlur) {
+        input.addEventListener("blur", onBlur);
+      }
+      return () => {
+        if (onBlur) {
+          input.removeEventListener("blur", onBlur);
+        }
+        if (typeof cleanup === "function") {
+          cleanup();
+        } else if (typeof ref === "function") {
+          ref(null);
+        } else if (ref) {
+          ref.current = null;
+        }
+      };
+    },
+    [onBlur, ref]
+  );
+
+  return (
+    <OTPInput
+      maxLength={length}
+      className={cn("flex w-full gap-2", className)}
+      data-slot="otp-field"
+      ref={bindControl}
+      {...props}
+    />
+  );
+}
 
 export const OTPFieldInput = ({
   className,
+  index,
   masked,
   placeholder,
-  ...props
 }: OTPFieldInputProps) => (
   <OTPInputSlot
     className={cn(SLOT_CLASS, className)}
     data-slot="otp-field-input"
-    {...props}
+    index={index}
   >
     {(state) => {
       if (!state.char) {
@@ -99,6 +163,7 @@ export default function OTPField({
   onValueChange,
   placeholder = "•",
   value,
+  ...inputProps
 }: OTPFieldProps) {
   const id = useId();
   const slots: ReactNode[] = [];
@@ -122,6 +187,7 @@ export default function OTPField({
         </label>
       ) : null}
       <OTPFieldRoot
+        {...inputProps}
         aria-label={label ? undefined : ariaLabel}
         defaultValue={defaultValue}
         disabled={disabled}

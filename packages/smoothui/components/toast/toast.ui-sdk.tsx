@@ -93,14 +93,26 @@ const KNOWN_TYPES = new Set<string>([
 
 function options(input: ToastOptions): SdkToastOptions<ReactNode> {
   const { actionProps, description, timeout, title, type } = input;
-  return {
-    action: actionProps?.children ? { label: actionProps.children } : undefined,
-    data: actionProps,
-    description,
-    duration: timeout === 0 ? Number.POSITIVE_INFINITY : timeout,
-    title,
-    type: type && KNOWN_TYPES.has(type) ? (type as ToastType) : undefined,
-  };
+  const result: SdkToastOptions<ReactNode> = {};
+  if ("actionProps" in input) {
+    result.action = actionProps?.children
+      ? { label: actionProps.children }
+      : undefined;
+    result.data = actionProps;
+  }
+  if ("description" in input) {
+    result.description = description;
+  }
+  if ("timeout" in input) {
+    result.duration = timeout === 0 ? Number.POSITIVE_INFINITY : timeout;
+  }
+  if ("title" in input) {
+    result.title = title;
+  }
+  if (type && KNOWN_TYPES.has(type)) {
+    result.type = type as ToastType;
+  }
+  return result;
 }
 
 function add(input: string | ToastOptions, extra?: ToastOptions) {
@@ -132,11 +144,15 @@ export function useToastManager() {
     getServerToasts
   );
   return {
-    add: manager,
+    add: (input: string | ToastOptions, extra?: ToastOptions) =>
+      manager(
+        options(typeof input === "string" ? { ...extra, title: input } : input)
+      ),
     close: manager.dismiss,
     promise: manager.promise,
     toasts,
-    update: manager.update,
+    update: (id: string, input: ToastOptions) =>
+      manager.update(id, options(input)),
   };
 }
 
@@ -158,7 +174,8 @@ export interface ToastIconProps {
 }
 
 export const ToastIcon = ({ className, type }: ToastIconProps) => {
-  const entry = type ? KIND_ICON[type] : undefined;
+  const entry =
+    type && Object.hasOwn(KIND_ICON, type) ? KIND_ICON[type] : undefined;
   if (!entry) {
     return null;
   }

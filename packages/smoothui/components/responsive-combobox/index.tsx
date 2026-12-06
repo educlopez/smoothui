@@ -73,13 +73,13 @@ export default function ResponsiveCombobox({
           </ComboboxTrigger>
         </div>
         <ComboboxContent
-          className="overlay-surface focus-ring m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:var(--available-height)] focus-visible:ring-inset data-[presentation=sheet]:h-[var(--visual-viewport-height,100dvh)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-200"
+          className="group/sheet overlay-surface focus-ring m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:var(--available-height)] focus-visible:ring-inset data-[presentation=sheet]:flex data-[presentation=sheet]:h-[var(--visual-viewport-height,100dvh)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:flex-col data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-200"
           sideOffset={6}
         >
           <ComboboxEmpty className="px-3 py-4 text-muted-foreground text-sm empty:hidden">
             No options found.
           </ComboboxEmpty>
-          <ComboboxList className="max-h-[min(16rem,var(--list-height,16rem))] overflow-y-auto overscroll-contain [@media(pointer:coarse)]:max-h-full">
+          <ComboboxList className="max-h-[min(16rem,var(--list-height,16rem))] overflow-y-auto overscroll-contain group-data-[presentation=sheet]/sheet:max-h-none group-data-[presentation=sheet]/sheet:min-h-0 group-data-[presentation=sheet]/sheet:flex-1">
             {options.map((option) => (
               <ComboboxItem
                 className="flex min-h-10 items-center justify-between gap-3 rounded-sm px-3 text-sm data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:opacity-50"
