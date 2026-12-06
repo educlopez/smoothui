@@ -73,9 +73,12 @@ export const TooltipProvider = ({
 
 export const TooltipTrigger = TooltipPrimitiveTrigger;
 
-const TooltipRoot = (props: ComponentProps<typeof TooltipPrimitiveRoot>) => {
+const TooltipRoot = ({
+  delay: explicitDelay,
+  ...props
+}: ComponentProps<typeof TooltipPrimitiveRoot>) => {
   const delay = useContext(TooltipDelayContext);
-  return <TooltipPrimitiveRoot delay={delay} {...props} />;
+  return <TooltipPrimitiveRoot delay={explicitDelay ?? delay} {...props} />;
 };
 
 /**
@@ -108,7 +111,7 @@ export default function Tooltip({
   content,
   side = "top",
   sideOffset = 4,
-  delay = DEFAULT_DELAY,
+  delay,
   className,
   open,
   onOpenChange,
@@ -125,17 +128,11 @@ export default function Tooltip({
   };
 
   return (
-    <TooltipProvider delay={delay}>
-      <TooltipRoot onOpenChange={handleOpenChange} open={isOpen}>
-        {renderTrigger(children)}
-        <TooltipContent
-          className={className}
-          side={side}
-          sideOffset={sideOffset}
-        >
-          {content}
-        </TooltipContent>
-      </TooltipRoot>
-    </TooltipProvider>
+    <TooltipRoot delay={delay} onOpenChange={handleOpenChange} open={isOpen}>
+      {renderTrigger(children)}
+      <TooltipContent className={className} side={side} sideOffset={sideOffset}>
+        {content}
+      </TooltipContent>
+    </TooltipRoot>
   );
 }

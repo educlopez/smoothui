@@ -101,7 +101,7 @@ function MenuEntries({ items }: { items: ContextMenuItemConfig[] }) {
           )}
           disabled={disabled}
           key={key}
-          onClick={onSelect}
+          onSelect={onSelect}
         >
           {icon}
           {label}

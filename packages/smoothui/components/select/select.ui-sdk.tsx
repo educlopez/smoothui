@@ -89,12 +89,12 @@ export default function Select({
       </SelectTrigger>
       <SelectContent
         className={cn(
-          "overlay-surface m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:var(--available-height)] data-[presentation=sheet]:h-[var(--visual-viewport-height,100dvh)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-200",
+          "group/sheet overlay-surface m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:var(--available-height)] data-[presentation=sheet]:flex data-[presentation=sheet]:h-[var(--visual-viewport-height,100dvh)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:flex-col data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-200",
           contentClassName
         )}
         sideOffset={6}
       >
-        <SelectList className="max-h-[min(16rem,var(--list-height,16rem))] overflow-y-auto overscroll-contain [@media(pointer:coarse)]:max-h-full">
+        <SelectList className="max-h-[min(16rem,var(--list-height,16rem))] overflow-y-auto overscroll-contain group-data-[presentation=sheet]/sheet:max-h-none group-data-[presentation=sheet]/sheet:min-h-0 group-data-[presentation=sheet]/sheet:flex-1">
           {groups
             ? groups.map((group) => (
                 <SelectGroup key={group.label}>

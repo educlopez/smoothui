@@ -65,6 +65,7 @@ export default function Checkbox({
   onCheckedChange,
   disabled = false,
   className,
+  form,
   name,
   value,
   id,
@@ -89,6 +90,7 @@ export default function Checkbox({
       )}
       data-slot="checkbox"
       disabled={disabled}
+      form={form}
       id={id}
       name={name}
       onCheckedChange={(next) => {

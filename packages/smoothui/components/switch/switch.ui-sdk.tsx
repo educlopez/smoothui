@@ -60,6 +60,7 @@ export default function Switch({
   className,
   defaultChecked = false,
   disabled = false,
+  form,
   id,
   name,
   onCheckedChange,
@@ -86,6 +87,7 @@ export default function Switch({
       )}
       data-slot="switch"
       disabled={disabled}
+      form={form}
       id={id}
       name={name}
       onCheckedChange={(next) => {

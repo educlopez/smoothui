@@ -97,6 +97,7 @@ export default function RichTooltip({
     if (actionHref) {
       return (
         <SmoothButton
+          asChild
           className={actionClassName}
           shape="pill"
           size="xs"
@@ -142,7 +143,7 @@ export default function RichTooltip({
           animate={
             shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }
           }
-          className="relative rounded-2xl border border-border bg-popover px-4 py-3 text-popover-foreground"
+          className="overlay-surface relative rounded-2xl border border-border bg-popover px-4 py-3 text-popover-foreground"
           exit={
             shouldReduceMotion
               ? { opacity: 0, transition: { duration: 0 } }
@@ -189,7 +190,7 @@ export default function RichTooltip({
           ) : null}
 
           {/* Tail */}
-          <PopoverArrow className="fill-black" />
+          <PopoverArrow className="fill-popover" />
         </motion.div>
       </PopoverContent>
     </PopoverRoot>

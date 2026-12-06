@@ -9,10 +9,15 @@ import {
   NumberInput as NumberFieldPrimitiveRoot,
   NumberInputScrubArea as NumberFieldPrimitiveScrubArea,
 } from "@ui-sdk/react/number-input";
-import type { ComponentProps, ReactNode, SVGProps } from "react";
+import type {
+  ComponentProps,
+  ComponentPropsWithRef,
+  ReactNode,
+  SVGProps,
+} from "react";
 import { useId } from "react";
 
-export interface NumberFieldProps {
+interface NumberFieldOwnProps {
   /** Accessible name when there is no visible `label` */
   "aria-label"?: string;
   /** Optional CSS class for the root */
@@ -36,6 +41,12 @@ export interface NumberFieldProps {
   /** Controlled value */
   value?: number | null;
 }
+
+export type NumberFieldProps = NumberFieldOwnProps &
+  Omit<
+    ComponentPropsWithRef<"input">,
+    keyof NumberFieldOwnProps | "children" | "onChange" | "type"
+  >;
 
 export type NumberFieldRootProps = Omit<
   ComponentProps<typeof NumberFieldPrimitiveRoot>,
@@ -182,9 +193,11 @@ export const NumberFieldScrubArea = ({
  */
 export default function NumberField({
   "aria-label": ariaLabel,
+  "aria-labelledby": labelledBy,
   className,
   defaultValue,
   disabled,
+  form,
   label,
   max,
   min,
@@ -192,6 +205,7 @@ export default function NumberField({
   onValueChange,
   step,
   value,
+  ...inputProps
 }: NumberFieldProps) {
   const id = useId();
 
@@ -200,6 +214,7 @@ export default function NumberField({
       className={className}
       defaultValue={defaultValue}
       disabled={disabled}
+      form={form}
       max={max}
       min={min}
       name={name}
@@ -222,8 +237,9 @@ export default function NumberField({
       <NumberFieldGroup>
         <NumberFieldDecrement />
         <NumberFieldInput
+          {...inputProps}
           aria-label={label ? undefined : ariaLabel}
-          aria-labelledby={label ? id : undefined}
+          aria-labelledby={labelledBy ?? (label ? id : undefined)}
         />
         <NumberFieldIncrement />
       </NumberFieldGroup>

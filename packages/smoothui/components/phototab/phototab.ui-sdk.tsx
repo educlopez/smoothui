@@ -143,7 +143,7 @@ export default function Phototab({
           <TabsTrigger
             aria-label={tab.name}
             className={cn(
-              "relative z-10 cursor-pointer rounded-full p-2 data-[state='active']:bg-background",
+              "relative z-10 cursor-pointer rounded-full p-2 aria-selected:bg-background",
               tabTriggerClassName
             )}
             key={tab.name}

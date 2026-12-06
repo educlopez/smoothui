@@ -171,9 +171,7 @@ export default function DropdownMenu({
           )}
           data-variant={item.variant ?? "default"}
           disabled={item.disabled}
-          onClick={() => {
-            item.onSelect?.();
-          }}
+          onSelect={item.onSelect}
         >
           {item.icon ? <span className="mr-2">{item.icon}</span> : null}
           {item.label}
