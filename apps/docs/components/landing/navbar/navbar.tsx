@@ -38,7 +38,7 @@ import { MobileNavbar } from "./mobile-navbar";
 
 const componentGroups = [
   {
-    href: "/docs/components/accordion",
+    href: "/docs/primitives/accordion",
     icon: <IconLayersFill24 size={16} />,
     text: "Forms, dialogs, and inputs.",
     title: "Basic UI",

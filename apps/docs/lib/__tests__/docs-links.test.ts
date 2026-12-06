@@ -10,12 +10,12 @@ const CONTENT_DOCS = path.join(DOCS_ROOT, "content/docs");
 const EXCLUDED_DIRS = new Set([".next", "__tests__", "dist", "node_modules"]);
 const SOURCE_EXTENSIONS = /\.(?:mdx?|tsx?)$/;
 const TEST_FILE = /\.test\.tsx?$/;
-const FENCE = /^\s*```/;
+const OPEN_FENCE = /^\s*(`{3,}|~{3,})/;
 const TRAILING_SLASH = /\/+$/;
 const LINK_TARGET =
-  /(?:\]\(|href=["'`]|url:\s*["'`]|to:\s*["'`]|canonical:\s*["'`])(?:https:\/\/smoothui\.dev)?(\/docs?(?:\/[a-z0-9-]+)*)(?=[#?"'`)`\s]|$)/g;
+  /(?:\]\(|href=["'`]|href:\s*["'`]|url:\s*["'`]|to:\s*["'`]|canonical:\s*["'`])(?:https:\/\/smoothui\.dev)?(\/docs?(?:\/[a-z0-9-]+)*\/?)(?=[#?"'`)`\s]|$)/g;
 const ABSOLUTE_DOC_URL =
-  /https:\/\/smoothui\.dev(\/docs?(?:\/[a-z0-9-]+)*)(?=[#?"'`)`\s.,;]|$)/g;
+  /https:\/\/smoothui\.dev(\/docs?(?:\/[a-z0-9-]+)*\/?)(?=[#?"'`)`\s.,;]|$)/g;
 
 const walkFiles = (dir: string, out: string[] = []): string[] => {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -85,14 +85,25 @@ export const findInvalidDocLinks = (
   redirects: ReadonlyMap<string, string>
 ): string[] => {
   const violations: string[] = [];
-  let inFence = false;
+  let fenceChar: string | null = null;
+  let fenceLength = 0;
 
   for (const [index, line] of source.split("\n").entries()) {
-    if (FENCE.test(line)) {
-      inFence = !inFence;
+    if (fenceChar) {
+      const trimmed = line.trim();
+      if (
+        trimmed.length >= fenceLength &&
+        [...trimmed].every((ch) => ch === fenceChar)
+      ) {
+        fenceChar = null;
+        fenceLength = 0;
+      }
       continue;
     }
-    if (inFence) {
+    const openMatch = OPEN_FENCE.exec(line);
+    if (openMatch?.[1]) {
+      fenceChar = openMatch[1][0] ?? null;
+      fenceLength = openMatch[1].length;
       continue;
     }
     for (const target of extractLineDocTargets(line)) {
@@ -140,11 +151,14 @@ describe("docs route integrity", () => {
 
   it("catches broken links, legacy /doc shortcuts, and redirected /docs paths", () => {
     const sample = [
-      "See [Accordion](/docs/components/accordion), [MCP](https://smoothui.dev/doc/mcp), and [Missing](/docs/guides/does-not-exist).",
+      "See [Accordion](/docs/components/accordion), [MCP](https://smoothui.dev/doc/mcp), [Missing](/docs/guides/does-not-exist), and [Trailing](/docs/guides/trailing-missing/).",
+      'const nav = { href: "/docs/components/accordion" };',
       "Canonical: [Accordion](/docs/primitives/accordion).",
+      "````mdx",
       "```tsx",
       '<Link href="/docs/components/accordion" />',
       "```",
+      "````",
     ].join("\n");
 
     const found = findInvalidDocLinks(sample, validRoutes, REDIRECT_MAP);
@@ -152,6 +166,8 @@ describe("docs route integrity", () => {
       'line 1: "/docs/components/accordion" redirects to "/docs/primitives/accordion" — link directly to "/docs/primitives/accordion"',
       'line 1: "/doc/mcp" uses the legacy /doc prefix — link directly to a canonical /docs/... page',
       'line 1: "/docs/guides/does-not-exist" does not match any docs page in apps/docs/content/docs',
+      'line 1: "/docs/guides/trailing-missing" does not match any docs page in apps/docs/content/docs',
+      'line 2: "/docs/components/accordion" redirects to "/docs/primitives/accordion" — link directly to "/docs/primitives/accordion"',
     ]);
   });
 
