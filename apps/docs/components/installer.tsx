@@ -144,21 +144,6 @@ export const Installer = ({
             title={prettify(packageName)}
           />
         ) : null}
-        {activeTab === "shadcn" && uiSdk ? (
-          <select
-            aria-label="Registry edition"
-            className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 rounded-md border border-border bg-background px-2 text-foreground text-xs outline-none hover:bg-muted"
-            onChange={(event) =>
-              setEdition(
-                event.target.value === "ui-sdk" ? "ui-sdk" : "standard"
-              )
-            }
-            value={edition}
-          >
-            <option value="standard">Base UI / Radix</option>
-            <option value="ui-sdk">Vercel UI SDK</option>
-          </select>
-        ) : null}
         {activeTab === "shadcn" ? (
           <div className="relative ms-auto flex shrink-0 items-center">
             <span
@@ -200,6 +185,21 @@ export const Installer = ({
           lang="bash"
           options={COMMAND_HIGHLIGHT_OPTIONS}
         />
+        {activeTab === "shadcn" && uiSdk ? (
+          <select
+            aria-label="Registry edition"
+            className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 max-w-27 shrink-0 rounded-md border border-border bg-background px-2 text-foreground text-xs outline-none hover:bg-muted"
+            onChange={(event) =>
+              setEdition(
+                event.target.value === "ui-sdk" ? "ui-sdk" : "standard"
+              )
+            }
+            value={edition}
+          >
+            <option value="standard">Base / Radix</option>
+            <option value="ui-sdk">UI SDK</option>
+          </select>
+        ) : null}
         <FloatCopyAction
           key={command}
           label="Copy install command"
