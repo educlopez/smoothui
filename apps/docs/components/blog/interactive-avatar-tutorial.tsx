@@ -457,7 +457,7 @@ export function InteractiveAvatarTutorial({
                                         Name
                                       </label>
                                       <input
-                                        className="rounded-md border border-border bg-background px-3 py-2 text-foreground text-sm"
+                                        className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground md:text-sm"
                                         defaultValue={mockUser.name}
                                         id="tutorial-avatar-name"
                                         type="text"
@@ -471,7 +471,7 @@ export function InteractiveAvatarTutorial({
                                         Email
                                       </label>
                                       <input
-                                        className="rounded-md border border-border bg-background px-3 py-2 text-foreground text-sm"
+                                        className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground md:text-sm"
                                         defaultValue={mockUser.email}
                                         id="tutorial-avatar-email"
                                         type="email"
