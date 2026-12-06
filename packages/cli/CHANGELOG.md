@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/educlopez/smoothui/compare/cli-v1.2.1...cli-v1.2.2) (2026-12-06)
+
+
+### Code Refactoring
+
+* **lint:** flatten nested ternaries and enforce noNestedTernary ([#272](https://github.com/educlopez/smoothui/issues/272)) ([d213b98](https://github.com/educlopez/smoothui/commit/d213b98f27b70272b5a162a54e85143179fb3931))
+
 ## [1.2.1](https://github.com/educlopez/smoothui/compare/cli-v1.2.0...cli-v1.2.1) (2026-11-24)
 
 
