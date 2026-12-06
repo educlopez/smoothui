@@ -197,6 +197,7 @@ export default function GridLoaderDemo() {
         type="button"
       >
         <svg
+          aria-hidden="true"
           className="size-3.5"
           fill="none"
           stroke="currentColor"
@@ -257,6 +258,7 @@ export default function GridLoaderDemo() {
                       type="button"
                     >
                       <svg
+                        aria-hidden="true"
                         className="size-4"
                         fill="none"
                         stroke="currentColor"

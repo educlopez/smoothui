@@ -71,8 +71,6 @@
         "noEmptyBlockStatements": "warn"
       },
       "a11y": {
-        // Decorative SVGs use aria-hidden
-        "noSvgWithoutTitle": "warn",
         // Interactive patterns on static elements are used for scroll-step
         // previews and tooltip wrappers where keyboard handlers exist elsewhere
         "noNoninteractiveElementInteractions": "warn",
@@ -135,6 +133,18 @@
         "rules": {
           "suspicious": {
             "noBitwiseOperators": "off"
+          }
+        }
+      }
+    },
+    {
+      // Static .svg asset files are referenced via <img alt="..."> or <link rel="icon">,
+      // where the host HTML element supplies the accessible name
+      "includes": ["**/*.svg"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noSvgWithoutTitle": "off"
           }
         }
       }

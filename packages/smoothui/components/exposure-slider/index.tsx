@@ -244,7 +244,11 @@ const ProgressCircle = ({
 
   return (
     <div className="relative flex h-[75px] w-[75px] items-center justify-center">
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100">
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 100 100"
+      >
         {/* Background ring */}
         <circle
           cx="50"
