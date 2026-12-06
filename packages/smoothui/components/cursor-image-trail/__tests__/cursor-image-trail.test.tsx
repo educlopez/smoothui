@@ -39,13 +39,13 @@ const mockMatchMedia = (hoverMatches: boolean) => {
           record._changeHandler = handler;
         }
       },
-      addListener: () => {},
+      addListener: vi.fn(),
       dispatchEvent: () => false,
       matches: isReducedMotionQuery ? false : hoverMatches,
       media: query,
       onchange: null,
-      removeEventListener: () => {},
-      removeListener: () => {},
+      removeEventListener: vi.fn(),
+      removeListener: vi.fn(),
     };
     if (isReducedMotionQuery && !reducedMotionRecord) {
       reducedMotionRecord = record;

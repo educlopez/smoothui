@@ -34,7 +34,8 @@ const VIEWS = [
 
 type ViewId = (typeof VIEWS)[number]["id"];
 
-const subscribeToHydration = () => () => {};
+const noop = () => undefined;
+const subscribeToHydration = () => noop;
 const clientReady = () => true;
 const serverReady = () => false;
 

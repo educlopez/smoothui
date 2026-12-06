@@ -66,9 +66,7 @@
         "noArrayIndexKey": "warn",
         // Flags `if (!ref.current)` guards as always truthy: it does not model
         // mutable refs, and dropping those guards breaks the component
-        "noUnnecessaryConditions": "off",
-        // Empty blocks are common in mocks and no-op callbacks
-        "noEmptyBlockStatements": "warn"
+        "noUnnecessaryConditions": "off"
       },
       "a11y": {
         // Interactive patterns on static elements are used for scroll-step

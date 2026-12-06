@@ -174,14 +174,9 @@ export default function AnimatedFileUpload({
     }
   }, []);
 
-  const handleDragOver = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      if (disabled) {
-      }
-    },
-    [disabled]
-  );
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+  }, []);
 
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
