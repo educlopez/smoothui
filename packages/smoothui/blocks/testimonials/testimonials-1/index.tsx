@@ -138,7 +138,7 @@ export function TestimonialsSimple() {
                 }
                 className="relative block overflow-hidden bg-foreground/10"
                 initial={false}
-                key={`testimonial-${testimonial.name}-${i}`}
+                key={`testimonial-${testimonial.name}-${testimonial.role}`}
                 layout={!shouldReduceMotion}
                 style={{
                   border: "none",

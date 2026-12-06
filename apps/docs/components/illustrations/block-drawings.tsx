@@ -44,14 +44,17 @@ export const PricingBlockDrawing = ({ active = false }: ActiveProps) => {
   const reduced = useReducedMotion();
   return (
     <div className="w-full max-w-[14rem] space-y-1.5 rounded-xl border border-border bg-background p-2 shadow-sm">
-      {[false, true].map((popular, index) => (
+      {[
+        { id: "standard", popular: false },
+        { id: "popular", popular: true },
+      ].map(({ id, popular }) => (
         <motion.div
           animate={{ y: active && popular && !reduced ? -2 : 0 }}
           className={cn(
             "flex items-center gap-2 rounded-lg p-2",
             popular ? "border border-border bg-muted/40" : ""
           )}
-          key={index}
+          key={id}
           transition={spring(reduced)}
         >
           <div

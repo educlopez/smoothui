@@ -410,11 +410,12 @@ function EdgeRequestsChart({
         {bars.map((value, index) => {
           const isActive = hovered === index;
           const isDimmed = hovered !== null && !isActive;
+          const weekLabel = CHART_WEEKS[index];
           return (
             <button
-              aria-label={`${CHART_WEEKS[index]}: ${formatChartValue(seriesKey, index)}`}
+              aria-label={`${weekLabel}: ${formatChartValue(seriesKey, index)}`}
               className="group relative flex h-full flex-1 items-end outline-none"
-              key={`${seriesKey}-bar-${index}`}
+              key={`${seriesKey}-${weekLabel}`}
               onFocus={() => setHovered(index)}
               onMouseEnter={() => setHovered(index)}
               type="button"
