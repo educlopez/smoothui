@@ -381,17 +381,21 @@ export const getPackage = cache(
     // Shared hooks live in packages/smoothui/hooks but install beside the
     // other shared helpers, so the `lib` item carries them.
     if (packageName === "smoothui/lib") {
-      for (const hookFile of ["use-fluid-hover.ts", "use-hover-capable.ts"]) {
-        files.push({
-          content: await readFile(
-            join(packageDir, "..", "hooks", hookFile),
-            "utf-8"
-          ),
-          path: hookFile,
-          target: `components/smoothui/lib/${hookFile}`,
-          type: fileType,
-        });
-      }
+      files.push(
+        ...(await Promise.all(
+          ["use-fluid-hover.ts", "use-hover-capable.ts"].map(
+            async (hookFile) => ({
+              content: await readFile(
+                join(packageDir, "..", "hooks", hookFile),
+                "utf-8"
+              ),
+              path: hookFile,
+              target: `components/smoothui/lib/${hookFile}`,
+              type: fileType,
+            })
+          )
+        ))
+      );
     }
 
     // Relative to the component dir, so the `./x.module.css` import in the source
