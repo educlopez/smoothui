@@ -179,18 +179,21 @@ export const LogosBlockDrawing = ({ active = false }: ActiveProps) => {
   const reduced = useReducedMotion();
   return (
     <div className="flex w-full max-w-xs items-center justify-center gap-4">
-      {[0, 1, 2, 3].map((index) => (
-        <motion.div
-          animate={{
-            opacity: active && !reduced ? 1 : 0.7,
-            y: active && !reduced ? (index % 2 === 0 ? -3 : 3) : 0,
-          }}
-          className={cn("h-3 rounded-full", index % 2 ? INK : GHOST)}
-          key={index}
-          style={{ width: `${2.5 + (index % 3) * 0.75}rem` }}
-          transition={spring(reduced)}
-        />
-      ))}
+      {[0, 1, 2, 3].map((index) => {
+        const activeOffset = index % 2 === 0 ? -3 : 3;
+        return (
+          <motion.div
+            animate={{
+              opacity: active && !reduced ? 1 : 0.7,
+              y: active && !reduced ? activeOffset : 0,
+            }}
+            className={cn("h-3 rounded-full", index % 2 ? INK : GHOST)}
+            key={index}
+            style={{ width: `${2.5 + (index % 3) * 0.75}rem` }}
+            transition={spring(reduced)}
+          />
+        );
+      })}
     </div>
   );
 };

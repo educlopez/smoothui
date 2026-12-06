@@ -357,45 +357,57 @@ const ImageGenerationTile = ({
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-start p-2">
         <AnimatePresence initial={false} mode="wait">
-          {isResolving ? (
-            <motion.span
-              animate={{ opacity: 1, transform: "translateY(0px)" }}
-              className="rounded-full bg-black/55 px-2 py-0.5 font-mono text-[11px] text-white tabular-nums backdrop-blur-sm"
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0, transition: { duration: 0 } }
-                  : { opacity: 0, transform: "translateY(-4px)" }
-              }
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, transform: "translateY(4px)" }
-              }
-              key="progress"
-              transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
-            >
-              {`${Math.round(local * PERCENT)}%`}
-            </motion.span>
-          ) : image.seed ? (
-            <motion.span
-              animate={{ opacity: 1, transform: "translateY(0px)" }}
-              className="rounded-full bg-black/55 px-2 py-0.5 font-mono text-[11px] text-white tabular-nums backdrop-blur-sm"
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0, transition: { duration: 0 } }
-                  : { opacity: 0, transform: "translateY(-4px)" }
-              }
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, transform: "translateY(4px)" }
-              }
-              key="seed"
-              transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
-            >
-              {image.seed}
-            </motion.span>
-          ) : null}
+          {(() => {
+            if (isResolving) {
+              return (
+                <motion.span
+                  animate={{ opacity: 1, transform: "translateY(0px)" }}
+                  className="rounded-full bg-black/55 px-2 py-0.5 font-mono text-[11px] text-white tabular-nums backdrop-blur-sm"
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0, transition: { duration: 0 } }
+                      : { opacity: 0, transform: "translateY(-4px)" }
+                  }
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, transform: "translateY(4px)" }
+                  }
+                  key="progress"
+                  transition={
+                    shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
+                  }
+                >
+                  {`${Math.round(local * PERCENT)}%`}
+                </motion.span>
+              );
+            }
+            if (image.seed) {
+              return (
+                <motion.span
+                  animate={{ opacity: 1, transform: "translateY(0px)" }}
+                  className="rounded-full bg-black/55 px-2 py-0.5 font-mono text-[11px] text-white tabular-nums backdrop-blur-sm"
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0, transition: { duration: 0 } }
+                      : { opacity: 0, transform: "translateY(-4px)" }
+                  }
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, transform: "translateY(4px)" }
+                  }
+                  key="seed"
+                  transition={
+                    shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
+                  }
+                >
+                  {image.seed}
+                </motion.span>
+              );
+            }
+            return null;
+          })()}
         </AnimatePresence>
       </div>
 

@@ -186,75 +186,87 @@ export default function AnimatedStepper({
                 )}
 
                 <AnimatePresence initial={false} mode="wait">
-                  {isCompleted ? (
-                    <motion.span
-                      animate={
-                        shouldReduceMotion
-                          ? { opacity: 1 }
-                          : { opacity: 1, scale: 1 }
-                      }
-                      exit={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.5 }
-                      }
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.5 }
-                      }
-                      key="check"
-                      transition={
-                        shouldReduceMotion ? { duration: 0 } : SPRING_BOUNCY
-                      }
-                    >
-                      <CheckIcon />
-                    </motion.span>
-                  ) : step.icon ? (
-                    <motion.span
-                      animate={
-                        shouldReduceMotion
-                          ? { opacity: 1 }
-                          : { opacity: 1, scale: 1 }
-                      }
-                      exit={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.8 }
-                      }
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.8 }
-                      }
-                      key="icon"
-                      transition={shouldReduceMotion ? { duration: 0 } : SPRING}
-                    >
-                      {step.icon}
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      animate={
-                        shouldReduceMotion
-                          ? { opacity: 1 }
-                          : { opacity: 1, scale: 1 }
-                      }
-                      exit={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.8 }
-                      }
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.8 }
-                      }
-                      key="number"
-                      transition={shouldReduceMotion ? { duration: 0 } : SPRING}
-                    >
-                      {index + 1}
-                    </motion.span>
-                  )}
+                  {(() => {
+                    if (isCompleted) {
+                      return (
+                        <motion.span
+                          animate={
+                            shouldReduceMotion
+                              ? { opacity: 1 }
+                              : { opacity: 1, scale: 1 }
+                          }
+                          exit={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, scale: 0.5 }
+                          }
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, scale: 0.5 }
+                          }
+                          key="check"
+                          transition={
+                            shouldReduceMotion ? { duration: 0 } : SPRING_BOUNCY
+                          }
+                        >
+                          <CheckIcon />
+                        </motion.span>
+                      );
+                    }
+                    if (step.icon) {
+                      return (
+                        <motion.span
+                          animate={
+                            shouldReduceMotion
+                              ? { opacity: 1 }
+                              : { opacity: 1, scale: 1 }
+                          }
+                          exit={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, scale: 0.8 }
+                          }
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, scale: 0.8 }
+                          }
+                          key="icon"
+                          transition={
+                            shouldReduceMotion ? { duration: 0 } : SPRING
+                          }
+                        >
+                          {step.icon}
+                        </motion.span>
+                      );
+                    }
+                    return (
+                      <motion.span
+                        animate={
+                          shouldReduceMotion
+                            ? { opacity: 1 }
+                            : { opacity: 1, scale: 1 }
+                        }
+                        exit={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, scale: 0.8 }
+                        }
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, scale: 0.8 }
+                        }
+                        key="number"
+                        transition={
+                          shouldReduceMotion ? { duration: 0 } : SPRING
+                        }
+                      >
+                        {index + 1}
+                      </motion.span>
+                    );
+                  })()}
                 </AnimatePresence>
               </motion.button>
 

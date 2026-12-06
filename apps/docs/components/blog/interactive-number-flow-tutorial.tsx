@@ -111,11 +111,7 @@ export function InteractiveNumberFlowTutorial({
   const useSpring = stepIndex >= 4;
   const respectReducedMotion = stepIndex >= 5;
 
-  const direction = directional
-    ? value >= previousValueRef.current
-      ? 1
-      : -1
-    : 1;
+  const direction = !directional || value >= previousValueRef.current ? 1 : -1;
 
   useEffect(() => {
     previousValueRef.current = value;
@@ -161,11 +157,14 @@ export function InteractiveNumberFlowTutorial({
   };
 
   const effectiveReduced = respectReducedMotion && shouldReduceMotion;
-  const transition = effectiveReduced
-    ? { duration: 0 }
-    : useSpring
-      ? { bounce: 0.1, duration: 0.3, type: "spring" as const }
-      : { duration: 0.2 };
+  let transition:
+    | { duration: number }
+    | { bounce: number; duration: number; type: "spring" } = { duration: 0.2 };
+  if (effectiveReduced) {
+    transition = { duration: 0 };
+  } else if (useSpring) {
+    transition = { bounce: 0.1, duration: 0.3, type: "spring" as const };
+  }
 
   const digits = value.toString().split("");
 

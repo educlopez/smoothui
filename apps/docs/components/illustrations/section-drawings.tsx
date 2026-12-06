@@ -75,16 +75,21 @@ export const BlocksDrawing = () => (
           ))}
         </div>
         <div className="flex flex-1 items-end gap-1">
-          {[60, 85, 45, 100, 70, 90].map((height, index) => (
-            <div
-              className={cn(
-                "flex-1 rounded-t-sm",
-                index % 2 ? GHOST : index === 3 ? CANDY : INK
-              )}
-              key={height}
-              style={{ height: `${height}%` }}
-            />
-          ))}
+          {[60, 85, 45, 100, 70, 90].map((height, index) => {
+            let tone = INK;
+            if (index % 2) {
+              tone = GHOST;
+            } else if (index === 3) {
+              tone = CANDY;
+            }
+            return (
+              <div
+                className={cn("flex-1 rounded-t-sm", tone)}
+                key={height}
+                style={{ height: `${height}%` }}
+              />
+            );
+          })}
         </div>
       </div>
     </div>

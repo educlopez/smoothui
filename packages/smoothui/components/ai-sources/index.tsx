@@ -105,23 +105,27 @@ const AISources = ({
         type="button"
       >
         <span className="flex items-center">
-          {stacked.map((source, index) => (
-            <motion.span
-              animate={{
-                marginLeft:
-                  index === 0 ? 0 : fanned ? FAN_GAP_PX : -STACK_OVERLAP_PX,
-              }}
-              className="relative block"
-              key={source.id}
-              // The same layoutId as the row's favicon, so the icon travels
-              // instead of one disappearing while another appears.
-              layoutId={isOpen ? undefined : `${layoutPrefix}-${source.id}`}
-              style={{ zIndex: stacked.length - index }}
-              transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
-            >
-              <Favicon size={18} source={source} />
-            </motion.span>
-          ))}
+          {stacked.map((source, index) => {
+            const offset = fanned ? FAN_GAP_PX : -STACK_OVERLAP_PX;
+            return (
+              <motion.span
+                animate={{
+                  marginLeft: index === 0 ? 0 : offset,
+                }}
+                className="relative block"
+                key={source.id}
+                // The same layoutId as the row's favicon, so the icon travels
+                // instead of one disappearing while another appears.
+                layoutId={isOpen ? undefined : `${layoutPrefix}-${source.id}`}
+                style={{ zIndex: stacked.length - index }}
+                transition={
+                  shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                }
+              >
+                <Favicon size={18} source={source} />
+              </motion.span>
+            );
+          })}
           {overflow > 0 && (
             <span className="ml-1 tabular-nums">+{overflow}</span>
           )}

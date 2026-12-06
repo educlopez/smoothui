@@ -265,11 +265,16 @@ export default function ProductCard({
             }
             className={cn(
               "absolute top-3 left-3 rounded-full px-2.5 py-1 font-semibold text-xs shadow-sm",
-              badge.toLowerCase() === "sale"
-                ? "bg-red-500 text-white"
-                : badge.toLowerCase() === "new"
-                  ? "bg-emerald-500 text-white"
-                  : "bg-primary text-primary-foreground"
+              (() => {
+                const normalized = badge.toLowerCase();
+                if (normalized === "sale") {
+                  return "bg-red-500 text-white";
+                }
+                if (normalized === "new") {
+                  return "bg-emerald-500 text-white";
+                }
+                return "bg-primary text-primary-foreground";
+              })()
             )}
             initial={
               shouldReduceMotion

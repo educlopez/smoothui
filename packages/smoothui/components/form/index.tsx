@@ -384,72 +384,88 @@ export function FormMessage({ className, children }: FormMessageProps) {
   return (
     <div>
       <AnimatePresence mode="wait">
-        {body ? (
-          <motion.p
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            className={cn("text-destructive text-sm", className)}
-            data-slot="form-message"
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0, transition: { duration: 0 } }
-                : { opacity: 0, y: -4 }
-            }
-            id={formMessageId}
-            initial={
-              shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }
-            }
-            key={typeof body === "string" ? body : "message"}
-            role="alert"
-            transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_DEFAULT}
-          >
-            {body}
-          </motion.p>
-        ) : wasError ? (
-          <motion.div
-            animate={
-              shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
-            }
-            className="flex items-center gap-1 text-sm"
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0, transition: { duration: 0 } }
-                : { opacity: 0, scale: 0.9 }
-            }
-            initial={
-              shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.8 }
-            }
-            key="success"
-            transition={
-              shouldReduceMotion
-                ? DURATION_INSTANT
-                : {
-                    damping: 20,
-                    duration: 0.25,
-                    stiffness: 300,
-                    type: "spring" as const,
+        {(() => {
+          if (body) {
+            return (
+              <motion.p
+                animate={
+                  shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+                }
+                className={cn("text-destructive text-sm", className)}
+                data-slot="form-message"
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0, transition: { duration: 0 } }
+                    : { opacity: 0, y: -4 }
+                }
+                id={formMessageId}
+                initial={
+                  shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }
+                }
+                key={typeof body === "string" ? body : "message"}
+                role="alert"
+                transition={
+                  shouldReduceMotion ? DURATION_INSTANT : SPRING_DEFAULT
+                }
+              >
+                {body}
+              </motion.p>
+            );
+          }
+          if (wasError) {
+            return (
+              <motion.div
+                animate={
+                  shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
+                }
+                className="flex items-center gap-1 text-sm"
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0, transition: { duration: 0 } }
+                    : { opacity: 0, scale: 0.9 }
+                }
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 0, scale: 0.8 }
+                }
+                key="success"
+                transition={
+                  shouldReduceMotion
+                    ? DURATION_INSTANT
+                    : {
+                        damping: 20,
+                        duration: 0.25,
+                        stiffness: 300,
+                        type: "spring" as const,
+                      }
+                }
+              >
+                <motion.span
+                  animate={shouldReduceMotion ? {} : { opacity: 1, scale: 1 }}
+                  initial={
+                    shouldReduceMotion ? {} : { opacity: 0, scale: 0.95 }
                   }
-            }
-          >
-            <motion.span
-              animate={shouldReduceMotion ? {} : { opacity: 1, scale: 1 }}
-              initial={shouldReduceMotion ? {} : { opacity: 0, scale: 0.95 }}
-              transition={
-                shouldReduceMotion
-                  ? DURATION_INSTANT
-                  : {
-                      damping: 15,
-                      delay: 0.05,
-                      duration: 0.2,
-                      stiffness: 400,
-                      type: "spring" as const,
-                    }
-              }
-            >
-              <Check className="size-3.5 text-emerald-500" />
-            </motion.span>
-            <span className="text-emerald-500">Looks good</span>
-          </motion.div>
-        ) : null}
+                  transition={
+                    shouldReduceMotion
+                      ? DURATION_INSTANT
+                      : {
+                          damping: 15,
+                          delay: 0.05,
+                          duration: 0.2,
+                          stiffness: 400,
+                          type: "spring" as const,
+                        }
+                  }
+                >
+                  <Check className="size-3.5 text-emerald-500" />
+                </motion.span>
+                <span className="text-emerald-500">Looks good</span>
+              </motion.div>
+            );
+          }
+          return null;
+        })()}
       </AnimatePresence>
     </div>
   );
