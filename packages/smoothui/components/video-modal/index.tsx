@@ -379,9 +379,9 @@ const VideoModal = ({
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => undefined);
     } else {
-      panelRef.current?.requestFullscreen().catch(() => {});
+      panelRef.current?.requestFullscreen().catch(() => undefined);
     }
   };
 
