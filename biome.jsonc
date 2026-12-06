@@ -68,9 +68,7 @@
         // mutable refs, and dropping those guards breaks the component
         "noUnnecessaryConditions": "off",
         // Empty blocks are common in mocks and no-op callbacks
-        "noEmptyBlockStatements": "warn",
-        // Bitwise ops are intentional in bundle size / color math
-        "noBitwiseOperators": "warn"
+        "noEmptyBlockStatements": "warn"
       },
       "a11y": {
         // Decorative SVGs use aria-hidden
@@ -120,6 +118,23 @@
             // the registry, so the named + default export pair is the surface
             // people already import
             "noRedundantDefaultExport": "off"
+          }
+        }
+      }
+    },
+    {
+      // 32-bit deterministic PRNGs (mulberry32 / LCG) and PNG CRC32 / RGBA bit math
+      "includes": [
+        "packages/smoothui/components/agent-avatar/index.tsx",
+        "packages/smoothui/components/emoji-reaction/index.tsx",
+        "packages/smoothui/components/page-preloader/index.tsx",
+        "packages/smoothui/components/ransom-note/index.tsx",
+        "scripts/poster-trim.ts"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noBitwiseOperators": "off"
           }
         }
       }
