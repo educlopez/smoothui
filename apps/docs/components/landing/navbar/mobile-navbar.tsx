@@ -138,7 +138,7 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
                 </Link>
                 <Link
                   className="mobile-navbar-link"
-                  href="/docs/components/accordion"
+                  href="/docs/primitives/accordion"
                 >
                   <IconLayersFill24 size={16} />
                   Basic Components
