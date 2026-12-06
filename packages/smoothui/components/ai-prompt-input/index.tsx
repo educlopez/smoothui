@@ -212,64 +212,78 @@ const AIPromptInput = ({
     >
       <AnimatePresence initial={false}>
         {attachments.length > 0 && (
-          <motion.ul
-            animate={{ height: "auto", opacity: 1 }}
-            className="flex list-none flex-wrap gap-2 overflow-hidden px-3 pt-3"
+          <motion.div
+            animate={{ gridTemplateRows: "1fr", opacity: 1 }}
+            className="grid overflow-hidden"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
-                : { height: 0, opacity: 0 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             initial={
               shouldReduceMotion
-                ? { height: "auto", opacity: 1 }
-                : { height: 0, opacity: 0 }
+                ? { gridTemplateRows: "1fr", opacity: 1 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
-            transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : {
+                    gridTemplateRows: { duration: 0.25, ease: EASE_OUT },
+                    opacity: { duration: 0.18, ease: EASE_OUT },
+                  }
+            }
           >
-            {attachments.map((attachment, index) => (
-              <motion.li
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/50 py-1 pr-1 pl-2 text-xs"
-                exit={
-                  shouldReduceMotion
-                    ? { opacity: 0, transition: { duration: 0 } }
-                    : { opacity: 0, scale: 0.9 }
-                }
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1, scale: 1, y: 0 }
-                    : { opacity: 0, scale: 0.9, y: 4 }
-                }
-                key={attachment.id}
-                layout={!shouldReduceMotion}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { ...SPRING_DEFAULT, delay: index * ATTACHMENT_STAGGER }
-                }
-              >
-                <span className="max-w-40 truncate">{attachment.name}</span>
-                {attachment.size !== undefined && (
-                  <span className="text-muted-foreground">
-                    {formatSize(attachment.size)}
-                  </span>
-                )}
-                {onRemoveAttachment ? (
-                  <SmoothButton
-                    aria-label={`Remove ${attachment.name}`}
-                    className="size-6 text-muted-foreground"
-                    onClick={() => onRemoveAttachment(attachment.id)}
-                    size="icon-sm"
-                    type="button"
-                    variant="ghost"
+            <div className="min-h-0 overflow-hidden">
+              <ul className="flex list-none flex-wrap gap-2 px-3 pt-3">
+                {attachments.map((attachment, index) => (
+                  <motion.li
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/50 py-1 pr-1 pl-2 text-xs"
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0, transition: { duration: 0 } }
+                        : { opacity: 0, scale: 0.9 }
+                    }
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 1, scale: 1, y: 0 }
+                        : { opacity: 0, scale: 0.9, y: 4 }
+                    }
+                    key={attachment.id}
+                    layout={!shouldReduceMotion}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : {
+                            ...SPRING_DEFAULT,
+                            delay: index * ATTACHMENT_STAGGER,
+                          }
+                    }
                   >
-                    <X aria-hidden="true" size={12} />
-                  </SmoothButton>
-                ) : null}
-              </motion.li>
-            ))}
-          </motion.ul>
+                    <span className="max-w-40 truncate">{attachment.name}</span>
+                    {attachment.size !== undefined && (
+                      <span className="text-muted-foreground">
+                        {formatSize(attachment.size)}
+                      </span>
+                    )}
+                    {onRemoveAttachment ? (
+                      <SmoothButton
+                        aria-label={`Remove ${attachment.name}`}
+                        className="size-6 text-muted-foreground"
+                        onClick={() => onRemoveAttachment(attachment.id)}
+                        size="icon-sm"
+                        type="button"
+                        variant="ghost"
+                      >
+                        <X aria-hidden="true" size={12} />
+                      </SmoothButton>
+                    ) : null}
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
 
