@@ -21,7 +21,7 @@ export function OpenInV0Button({
     >
       <span className="sr-only">Open in v0</span>
       <svg
-        aria-hidden
+        aria-hidden="true"
         className="h-3.5 w-[1.75rem] text-current"
         fill="none"
         viewBox="0 0 40 20"

@@ -9,7 +9,7 @@ export function BrewInstallIcon({
 }: InstallMethodIconProps) {
   return (
     <svg
-      aria-hidden
+      aria-hidden="true"
       className={cn("size-[15px] shrink-0", className)}
       fill="none"
       stroke="currentColor"
@@ -30,7 +30,7 @@ export function NpxInstallIcon({
 }: InstallMethodIconProps) {
   return (
     <svg
-      aria-hidden
+      aria-hidden="true"
       className={cn("size-[15px] shrink-0", className)}
       fill="none"
       stroke="currentColor"
@@ -53,7 +53,7 @@ export function ClaudeInstallIcon({
 }: InstallMethodIconProps) {
   return (
     <svg
-      aria-hidden
+      aria-hidden="true"
       className={cn("size-[15px] shrink-0", className)}
       fill="currentColor"
       viewBox="0 0 24 24"

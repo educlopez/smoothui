@@ -262,21 +262,8 @@ export default function MorphIcon({
     ? INSTANT
     : { duration, ease: MOVEMENT_EASE };
 
-  return (
-    <svg
-      aria-hidden={label ? undefined : "true"}
-      className={cn("shrink-0", className)}
-      fill="none"
-      height={size}
-      role={label ? "img" : undefined}
-      stroke={color}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={strokeWidth}
-      viewBox="0 0 24 24"
-      width={size}
-    >
-      {label ? <title>{label}</title> : null}
+  const glyph = (
+    <>
       {variant === "sidebar" && (
         <SidebarGlyph active={active} transition={transition} />
       )}
@@ -301,6 +288,33 @@ export default function MorphIcon({
       {variant === "check" && (
         <CheckGlyph active={active} color={color} transition={transition} />
       )}
+    </>
+  );
+
+  const svgProps = {
+    className: cn("shrink-0", className),
+    fill: "none" as const,
+    height: size,
+    stroke: color,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    strokeWidth,
+    viewBox: "0 0 24 24",
+    width: size,
+  };
+
+  if (label) {
+    return (
+      <svg role="img" {...svgProps}>
+        <title>{label}</title>
+        {glyph}
+      </svg>
+    );
+  }
+
+  return (
+    <svg aria-hidden="true" {...svgProps}>
+      {glyph}
     </svg>
   );
 }

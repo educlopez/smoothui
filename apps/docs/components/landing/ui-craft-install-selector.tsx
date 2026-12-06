@@ -136,7 +136,7 @@ export function UiCraftInstallSelector({
                   />
                   <span className="flex-1 text-left">{item.label}</span>
                   <svg
-                    aria-hidden
+                    aria-hidden="true"
                     className={cn(
                       "size-3.5 shrink-0 text-brand",
                       isSelected ? "opacity-100" : "opacity-0"

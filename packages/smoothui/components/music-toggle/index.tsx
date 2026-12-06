@@ -175,6 +175,7 @@ const MusicToggle = ({
           tabIndex={onSeek ? 0 : -1}
         >
           <svg
+            aria-hidden="true"
             className="h-full w-full -rotate-90"
             viewBox={`0 0 ${RING_VIEWBOX} ${RING_VIEWBOX}`}
           >

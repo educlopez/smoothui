@@ -532,7 +532,7 @@ function StudioLogo({
 }) {
   return (
     <svg
-      aria-hidden
+      aria-hidden="true"
       className={cn("h-7 w-auto text-foreground", className)}
       fill="none"
       height="28"
@@ -716,7 +716,7 @@ function LandingView() {
           >
             Meet Studio 2 — motion that ships
             <svg
-              aria-hidden
+              aria-hidden="true"
               className="size-3.5 opacity-50 transition-opacity group-hover:opacity-100"
               fill="none"
               stroke="currentColor"
