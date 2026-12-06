@@ -11,6 +11,30 @@ import Switch from "../switch/switch.ui-sdk";
 import { toast, toastManager } from "../toast/toast.ui-sdk";
 
 describe("UI SDK control adapters", () => {
+  it("uses the SDK root for read-only and required number-field semantics", () => {
+    const changed = vi.fn();
+    render(
+      <>
+        <NumberField
+          defaultValue={5}
+          label="Count"
+          onValueChange={changed}
+          readOnly
+        />
+        <NumberField label="Seats" required />
+      </>
+    );
+    const count = screen.getByRole("textbox", { name: "Count" });
+    const [increment] = screen.getAllByRole("button", { name: "Increment" });
+    expect(count).toHaveAttribute("readonly");
+    expect(increment).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(increment);
+    fireEvent.keyDown(count, { key: "ArrowUp" });
+    expect(count).toHaveValue("5");
+    expect(changed).not.toHaveBeenCalled();
+    expect(screen.getByRole("textbox", { name: "Seats" })).toBeRequired();
+  });
+
   it("submits SDK controls to a non-ancestor form", () => {
     render(
       <>
