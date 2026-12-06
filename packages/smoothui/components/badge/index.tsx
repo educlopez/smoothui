@@ -51,10 +51,8 @@ const BADGE_VARIANT: Record<BadgeVariant, string> = {
     "border-transparent bg-destructive text-destructive-fg dark:bg-destructive/80",
   outline: "border-foreground/25 bg-transparent text-foreground",
   secondary: "border-transparent bg-secondary text-secondary-foreground",
-  success:
-    "border-transparent bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-  warning:
-    "border-transparent bg-amber-500/15 text-amber-800 dark:text-amber-400",
+  success: "border-transparent bg-success/15 text-success",
+  warning: "border-transparent bg-warning/15 text-warning",
 };
 
 const BADGE_SIZE: Record<BadgeSize, string> = {

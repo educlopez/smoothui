@@ -207,8 +207,8 @@ export function StatsCards({
                   className={cn(
                     "inline-flex items-center rounded-full px-2 py-1 font-medium text-xs",
                     stat.trend.direction === "up"
-                      ? "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
-                      : "bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400"
+                      ? "bg-success/15 text-success"
+                      : "bg-destructive/15 text-destructive"
                   )}
                   initial={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -10 }

@@ -458,9 +458,9 @@ export function FormMessage({ className, children }: FormMessageProps) {
                         }
                   }
                 >
-                  <Check className="size-3.5 text-emerald-500" />
+                  <Check className="size-3.5 text-success" />
                 </motion.span>
-                <span className="text-emerald-500">Looks good</span>
+                <span className="text-success">Looks good</span>
               </motion.div>
             );
           }

@@ -68,10 +68,10 @@ const STATUS_DOT_SIZE: Record<AvatarSize, string> = {
 };
 
 const STATUS_COLOR: Record<AvatarStatusValue, string> = {
-  away: "bg-amber-500",
+  away: "bg-warning",
   busy: "bg-destructive",
-  offline: "bg-zinc-400 dark:bg-zinc-600",
-  online: "bg-emerald-500",
+  offline: "bg-muted-foreground",
+  online: "bg-success",
 };
 
 const GROUP_RING =

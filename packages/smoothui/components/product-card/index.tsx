@@ -50,7 +50,7 @@ function StarIcon({ filled, half }: { filled: boolean; half?: boolean }) {
     return (
       <svg
         aria-hidden="true"
-        className="h-3.5 w-3.5 text-amber-400"
+        className="h-3.5 w-3.5 text-warning"
         viewBox="0 0 24 24"
       >
         <defs>
@@ -76,7 +76,7 @@ function StarIcon({ filled, half }: { filled: boolean; half?: boolean }) {
       aria-hidden="true"
       className={cn(
         "h-3.5 w-3.5",
-        filled ? "text-amber-400" : "text-muted-foreground/30"
+        filled ? "text-warning" : "text-muted-foreground/30"
       )}
       fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
@@ -126,7 +126,7 @@ function HeartIcon({ filled }: { filled: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      className={cn("h-4 w-4", filled ? "text-red-500" : "text-foreground")}
+      className={cn("h-4 w-4", filled ? "text-destructive" : "text-foreground")}
       fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth={filled ? 0 : 2}
@@ -268,10 +268,10 @@ export default function ProductCard({
               (() => {
                 const normalized = badge.toLowerCase();
                 if (normalized === "sale") {
-                  return "bg-red-500 text-white";
+                  return "bg-destructive text-destructive-fg";
                 }
                 if (normalized === "new") {
-                  return "bg-emerald-500 text-white";
+                  return "bg-success text-success-foreground";
                 }
                 return "bg-primary text-primary-foreground";
               })()
@@ -332,7 +332,7 @@ export default function ProductCard({
                 {currency}
                 {originalPrice}
               </span>
-              <span className="rounded-md bg-red-50 px-1.5 py-0.5 font-semibold text-red-600 text-xs dark:bg-red-950/40 dark:text-red-400">
+              <span className="rounded-md bg-destructive/10 px-1.5 py-0.5 font-semibold text-destructive text-xs">
                 -{discountPercent}%
               </span>
             </>
@@ -344,7 +344,7 @@ export default function ProductCard({
             aria-label={`Add ${title} to cart`}
             className={cn(
               "w-full gap-2",
-              isAdded && "bg-emerald-600 text-white hover:bg-emerald-600"
+              isAdded && "bg-success text-success-foreground hover:bg-success"
             )}
             disabled={isAdded}
             onClick={handleAddToCart}

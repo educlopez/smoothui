@@ -120,12 +120,12 @@ export default function UserAccountAvatar({
 
   const getStatusColor = (status: Order["status"]) => {
     if (status === "processing") {
-      return "bg-blue-500";
+      return "bg-info";
     }
     if (status === "shipped") {
-      return "bg-amber-500";
+      return "bg-warning";
     }
-    return "bg-emerald-500";
+    return "bg-success";
   };
 
   const renderLastOrders = () => (

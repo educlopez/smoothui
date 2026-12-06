@@ -152,13 +152,13 @@ export function PricingModern() {
                 value={[isAnnual ? "annually" : "monthly"]}
               >
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-white dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
                   value="monthly"
                 >
                   Monthly
                 </ToggleGroupItem>
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-white dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
                   value="annually"
                 >
                   Annually
@@ -269,13 +269,13 @@ export function PricingModern() {
                   }
                 >
                   {/* Gradient Accent */}
-                  <div className="gradient-accent absolute top-0 right-0 h-4 w-32 rounded-bl-2xl bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400" />
+                  <div className="gradient-accent absolute top-0 right-0 h-4 w-32 rounded-bl-2xl bg-gradient-to-r from-info via-brand to-warning" />
 
                   <div className="card-content relative z-10 flex h-full flex-col">
                     {/* Title */}
                     <h3 className="mb-4 flex items-center gap-2 font-bold text-2xl text-foreground">
                       Pro{" "}
-                      <div className="rounded-full bg-brand px-2 py-1 font-bold text-white text-xs">
+                      <div className="rounded-full bg-brand px-2 py-1 font-bold text-on-brand text-xs">
                         Most Popular
                       </div>
                     </h3>
