@@ -70,8 +70,7 @@
         // Empty blocks are common in mocks and no-op callbacks
         "noEmptyBlockStatements": "warn",
         // Bitwise ops are intentional in bundle size / color math
-        "noBitwiseOperators": "warn",
-        "noDuplicateProperties": "warn"
+        "noBitwiseOperators": "warn"
       },
       "a11y": {
         // Decorative SVGs use aria-hidden
