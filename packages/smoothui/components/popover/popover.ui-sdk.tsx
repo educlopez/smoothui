@@ -94,7 +94,9 @@ const renderTrigger = (Trigger: TriggerComponent, trigger: ReactNode) => {
 };
 
 export const PopoverTrigger = PopoverPrimitiveTrigger;
-export const PopoverClose = PopoverPrimitiveClose;
+export const PopoverClose = (
+  props: ComponentProps<typeof PopoverPrimitiveClose>
+) => <PopoverPrimitiveClose {...props} />;
 
 export const PopoverRoot = ({
   ...props

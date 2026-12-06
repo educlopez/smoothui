@@ -146,7 +146,9 @@ export const DialogDescription = ({
 );
 
 export const DialogTrigger = DialogPrimitiveTrigger;
-export const DialogClose = DialogPrimitiveClose;
+export const DialogClose = (
+  props: ComponentProps<typeof DialogPrimitiveClose>
+) => <DialogPrimitiveClose {...props} />;
 
 export const AlertDialogHeader = ({
   className,
