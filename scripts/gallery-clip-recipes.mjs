@@ -102,6 +102,7 @@ export const recipes = new Map([
   ["checkbox", control("checkbox")],
   ["checkbox-group", control("checkbox")],
   ["combobox", control("combobox")],
+  ["responsive-combobox", click(/^Show options for Time zone$/)],
   ["field", { kind: "type", value: "Alex" }],
   ["input", { kind: "type", value: "Alex" }],
   ["input-group", { kind: "type", value: "SmoothUI" }],

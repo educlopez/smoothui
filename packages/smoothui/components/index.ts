@@ -294,6 +294,8 @@ export {
   createSeededRandom,
   default as RansomNote,
 } from "./ransom-note";
+export type { ResponsiveComboboxProps } from "./responsive-combobox";
+export { default as ResponsiveCombobox } from "./responsive-combobox";
 export { default as RevealText } from "./reveal-text";
 export { default as ReviewsCarousel } from "./reviews-carousel";
 export { default as RichPopover } from "./rich-popover";

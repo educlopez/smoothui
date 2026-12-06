@@ -85,6 +85,8 @@ const FILTERED_DEPS = new Set([
 /** Headless deps that belong only to one twin — strip the other when packaging. */
 const BASE_ONLY_DEPS = new Set(["@base-ui/react"]);
 const RADIX_ONLY_DEPS = new Set(["radix-ui", "@radix-ui/react-slot"]);
+// The UI SDK adapter and its core must ship at the same tested beta.
+const PINNED_NPM_DEPS = new Set(["@ui-sdk/core", "@ui-sdk/react"]);
 const FILTERED_DEV_DEPS = new Set([
   "@repo/typescript-config",
   "@types/react",
@@ -254,7 +256,7 @@ export const getPackage = cache(
     );
     const smoothuiDepsSet = new Set(smoothuiDependencies);
 
-    const dependencies = Object.keys(deps).filter((dep) => {
+    const dependencyNames = Object.keys(deps).filter((dep) => {
       if (FILTERED_DEPS.has(dep) || smoothuiDepsSet.has(dep)) {
         return false;
       }
@@ -283,6 +285,9 @@ export const getPackage = cache(
       }
       return true;
     });
+    const dependencies = dependencyNames.map((dep) =>
+      PINNED_NPM_DEPS.has(dep) ? `${dep}@${deps[dep]}` : dep
+    );
 
     const devDeps = packageJson.devDependencies || {};
     const devDependencies = Object.keys(devDeps).filter(

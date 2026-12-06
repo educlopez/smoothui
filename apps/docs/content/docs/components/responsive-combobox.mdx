@@ -1,0 +1,63 @@
+---
+title: Responsive Combobox
+seoTitle: Responsive React Combobox with Vercel UI SDK
+description: A searchable React combobox with a desktop popover and a mobile bottom sheet. Built with Vercel UI SDK and installable with shadcn.
+icon: ChevronsUpDown
+dependencies:
+  - "@ui-sdk/react"
+  - "@ui-sdk/core"
+installer: responsive-combobox
+---
+
+Use Responsive Combobox to pick one value from a searchable list. On desktop, suggestions open beside the field. On small touch screens, the same search input moves into a bottom sheet so there is more room to browse options.
+
+## Usage
+
+```tsx
+import ResponsiveCombobox from "@/components/smoothui/responsive-combobox";
+
+const options = [
+  { label: "London", value: "Europe/London" },
+  { label: "Madrid", value: "Europe/Madrid" },
+  { label: "New York", value: "America/New_York" },
+];
+
+export function TimeZoneField() {
+  return (
+    <ResponsiveCombobox
+      defaultValue="Europe/Madrid"
+      label="Time zone"
+      name="timezone"
+      options={options}
+      required
+    />
+  );
+}
+```
+
+Use `value` and `onValueChange` to control the selection. In a form, `name` submits the selected option's value, not the search text.
+
+## Mobile bottom sheet or popover
+
+- `auto` (default): adapts when the list opens, using a sheet on small touch screens and a popover elsewhere.
+- `popover`: keeps the list anchored to the field on every screen.
+- `sheet`: always opens a bottom sheet.
+
+Choose the [standard Combobox](/docs/primitives/combobox) for asynchronous search with `onSearch`, or to keep the existing cmdk and Radix implementation. This variant uses static options and a single selection.
+
+## Vercel UI SDK compatibility
+
+Requires React 19, Tailwind CSS 4 and `@types/react` 19.2.10 or newer when using TypeScript. The shadcn installer adds the matching beta versions of the [Vercel UI SDK packages](https://ui-sdk.dev/docs/react/installation) for this component only. No shadcn base migration or AI SDK integration is required.
+
+UI SDK is in beta. Test on your target touch devices before using the sheet in a critical form. Set `presentation="popover"` if you need an anchored list on all devices.
+
+## Accessibility
+
+Provide a visible `label` for the field. Type to filter, use the arrow keys to navigate, press Enter to select, and press Escape to close. In the popover, focus stays in the input while options are highlighted. Touch users can open the sheet without immediately raising the keyboard, then tap its search field when needed. The popover fade is disabled when reduced motion is requested.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/responsive-combobox/index.tsx"
+  name="ResponsiveComboboxProps"
+/>
