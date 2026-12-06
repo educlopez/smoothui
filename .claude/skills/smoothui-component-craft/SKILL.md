@@ -43,7 +43,7 @@ Create all required files:
 1. **Component** — `packages/smoothui/components/[name]/index.tsx`
    - `"use client"` directive if interactive
    - Export types as `[ComponentName]Props`
-   - Use `cn()` from `@repo/shadcn-ui/lib/utils`
+   - Use `cn()` from `@repo/smoothui-utils`
    - Import `useReducedMotion` from `motion/react`
 
 2. **package.json** — `packages/smoothui/components/[name]/package.json`
@@ -63,14 +63,16 @@ Create all required files:
 
 7. **Navigation** — Add to `apps/docs/content/docs/components/meta.json` alphabetically in correct section
 
+8. **Poster** — Capture the `/docs/components` index poster with `pnpm capture:posters --force --only <slug>` and check it in the dev server (never hand-edit `apps/docs/components/gallery/component-shots.ts`)
+
 #### Animation Requirements (non-negotiable)
 
+- Import shared constants from `packages/smoothui/lib/animation.ts` instead of duplicating local numbers
 - Import and use `useReducedMotion` from `motion/react`
-- When `shouldReduceMotion` is true: instant transitions (`duration: 0`) or static state
+- When `shouldReduceMotion` is true: instant transitions (`DURATION_INSTANT`) or static state
 - Only animate `transform` and `opacity`
-- Spring: `{ type: "spring", duration: 0.25, bounce: 0.1 }`
-- Enter easing: `cubic-bezier(.23, 1, .32, 1)`
-- Move easing: `cubic-bezier(0.645, 0.045, 0.355, 1)`
+- Springs: `SPRING_DEFAULT` / `SPRING_SNAPPY`, or `{ type: "spring", duration, bounce }` with explicit `duration` and `bounce <= 0.1` for UI
+- Easings: `EASE_OUT` (entering), `EASE_IN_OUT` (moving), `EASE_LINEAR` (continuous loops) from `packages/smoothui/lib/animation.ts`
 - Never use string easing like `"easeInOut"`
 - Hover animations: detect hover-capable devices with `matchMedia("(hover: hover) and (pointer: fine)")`
 
