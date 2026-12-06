@@ -4,7 +4,8 @@
  * Plain `/r/{name}.json` defaults to the Base twin.
  * Style-aware `/r/{style}/{name}.json` picks Base for any `base-*` style and
  * Radix for `radix-*`, `default`, and `new-york`. `aria-*` is React Aria and
- * 404s until an Aria twin exists. Other names 404 as unknown.
+ * 404s until an Aria twin exists. Explicit `ui-sdk` requests use a separate
+ * compatibility-checked edition without changing these defaults.
  */
 
 export type RegistryPrimitiveStyle = "base" | "radix";
@@ -45,6 +46,12 @@ export const PRERENDERED_REGISTRY_STYLES = [
 ] as const;
 
 const RADIX_STYLE_ALIASES = new Set(["default", "new-york"]);
+export const UI_SDK_REGISTRY_STYLE = "ui-sdk";
+
+export const isUiSdkStyle = (style: string | null | undefined): boolean => {
+  const name = style?.toLowerCase();
+  return name === UI_SDK_REGISTRY_STYLE || name?.startsWith("ui-sdk-") === true;
+};
 
 export const UNSUPPORTED_ARIA_STYLE_ERROR =
   "React Aria styles are not supported yet";
@@ -52,13 +59,15 @@ export const UNSUPPORTED_ARIA_STYLE_ERROR =
 export const isAriaStyle = (style: string | null | undefined): boolean =>
   typeof style === "string" && style.toLowerCase().startsWith("aria-");
 
-/** True for served styles: `base-*`, `radix-*`, `default`, and `new-york`. */
+/** True for served Base and Radix styles and the opt-in UI SDK edition. */
 export const isKnownRegistryStyle = (style: string): boolean => {
   const name = style.toLowerCase();
   if (RADIX_STYLE_ALIASES.has(name)) {
     return true;
   }
-  return name.startsWith("base-") || name.startsWith("radix-");
+  return (
+    name.startsWith("base-") || name.startsWith("radix-") || isUiSdkStyle(name)
+  );
 };
 
 /** Styles whose name starts with `base-` (e.g. base-nova) select Base UI. */

@@ -1,0 +1,31 @@
+{
+  "name": "@repo/responsive-combobox",
+  "description": "A searchable React combobox with a mobile bottom sheet, powered by Vercel UI SDK.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/smoothui-utils": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "lucide-react": "^0.555.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "patterns",
+    "tags": [
+      "combobox",
+      "search",
+      "mobile",
+      "bottom-sheet",
+      "ui-sdk"
+    ],
+    "hasReducedMotion": true
+  }
+}

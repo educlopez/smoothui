@@ -125,6 +125,7 @@ import productCard from "./covers/components/product-card.webp";
 import progressiveBlur from "./covers/components/progressive-blur.webp";
 import radialCirclesTransition from "./covers/components/radial-circles-transition.webp";
 import ransomNote from "./covers/components/ransom-note.webp";
+import responsiveCombobox from "./covers/components/responsive-combobox.webp";
 import revealText from "./covers/components/reveal-text.webp";
 import reviewsCarousel from "./covers/components/reviews-carousel.webp";
 import richPopover from "./covers/components/rich-popover.webp";
@@ -313,6 +314,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "progressive-blur": progressiveBlur,
   "radial-circles-transition": radialCirclesTransition,
   "ransom-note": ransomNote,
+  "responsive-combobox": responsiveCombobox,
   "reveal-text": revealText,
   "reviews-carousel": reviewsCarousel,
   "rich-popover": richPopover,

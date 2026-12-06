@@ -5,10 +5,12 @@ import { SKILL_ITEM_NAME } from "@docs/lib/registry-skill";
 import {
   isAriaStyle,
   isKnownRegistryStyle,
+  isUiSdkStyle,
   PRERENDERED_REGISTRY_STYLES,
   UNSUPPORTED_ARIA_STYLE_ERROR,
 } from "@docs/lib/registry-style";
 import { TOKENS_ITEM_NAME } from "@docs/lib/registry-tokens";
+import { getUiSdkCatalogue } from "@docs/lib/registry-ui-sdk";
 import { type NextRequest, NextResponse } from "next/server";
 
 interface StyleRegistryParams {
@@ -44,6 +46,16 @@ export const GET = async (_: NextRequest, { params }: StyleRegistryParams) => {
   }
 
   const shortName = component.replace(".json", "");
+
+  if (
+    isUiSdkStyle(style) &&
+    (shortName === "registry" || shortName === "coverage")
+  ) {
+    const catalogue = await getUiSdkCatalogue();
+    return NextResponse.json(
+      shortName === "coverage" ? catalogue.coverage : catalogue.registry
+    );
+  }
 
   // Themes / skill / tokens stay on the flat URL — no style variants.
   if (
