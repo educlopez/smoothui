@@ -197,6 +197,7 @@ export default function NumberField({
   className,
   defaultValue,
   disabled,
+  form,
   label,
   max,
   min,
@@ -213,6 +214,7 @@ export default function NumberField({
       className={className}
       defaultValue={defaultValue}
       disabled={disabled}
+      form={form}
       max={max}
       min={min}
       name={name}

@@ -11,7 +11,7 @@ import Switch from "../switch/switch.ui-sdk";
 import { toast, toastManager } from "../toast/toast.ui-sdk";
 
 describe("UI SDK control adapters", () => {
-  it("submits a checked switch to a non-ancestor form", () => {
+  it("submits SDK controls to a non-ancestor form", () => {
     render(
       <>
         <form aria-label="Settings" id="settings" />
@@ -22,12 +22,19 @@ describe("UI SDK control adapters", () => {
           name="alerts"
           value="enabled"
         />
+        <NumberField
+          defaultValue={5}
+          form="settings"
+          label="Seats"
+          name="seats"
+        />
       </>
     );
     const form = screen.getByRole<HTMLFormElement>("form", {
       name: "Settings",
     });
     expect(new FormData(form).get("alerts")).toBe("enabled");
+    expect(new FormData(form).get("seats")).toBe("5");
   });
 
   it("puts the checkbox group item ref and error description on its button", () => {
