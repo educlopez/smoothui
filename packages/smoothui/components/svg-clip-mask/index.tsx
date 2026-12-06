@@ -7,14 +7,8 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react";
-import {
-  type ReactNode,
-  type RefObject,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, type RefObject, useId, useRef, useState } from "react";
+import { useHoverCapable } from "../../hooks/use-hover-capable";
 
 /** Motion scroll offset tuple, typed from `useScroll` itself. */
 export type ScrollOffset = NonNullable<
@@ -61,28 +55,6 @@ export interface SvgClipMaskProps {
   path?: string;
   shape?: SvgClipMaskShape;
 }
-
-const useHoverCapable = (enabled: boolean) => {
-  const [isHoverCapable, setIsHoverCapable] = useState(false);
-
-  useEffect(() => {
-    if (!enabled) {
-      return;
-    }
-
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverCapable(mediaQuery.matches);
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      setIsHoverCapable(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [enabled]);
-
-  return isHoverCapable;
-};
 
 export default function SvgClipMask({
   children,

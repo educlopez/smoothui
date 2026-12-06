@@ -44,6 +44,10 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
     /(?:\.\.\/)+hooks\/use-fluid-hover/g,
     "@/components/smoothui/lib/use-fluid-hover",
   ],
+  [
+    /(?:\.\.\/)+hooks\/use-hover-capable/g,
+    "@/components/smoothui/lib/use-hover-capable",
+  ],
   // Blocks import the shared helpers barrel via "../../shared", which would
   // point outside the install dir (components/smoothui/<name>/) in user
   // projects.
@@ -371,18 +375,20 @@ export const getPackage = cache(
       }
     }
 
-    // The fluid-hover hook lives in packages/smoothui/hooks but installs beside
-    // the other shared helpers, so the `lib` item carries it.
+    // Shared hooks live in packages/smoothui/hooks but install beside the
+    // other shared helpers, so the `lib` item carries them.
     if (packageName === "smoothui/lib") {
-      files.push({
-        content: await readFile(
-          join(packageDir, "..", "hooks", "use-fluid-hover.ts"),
-          "utf-8"
-        ),
-        path: "use-fluid-hover.ts",
-        target: "components/smoothui/lib/use-fluid-hover.ts",
-        type: fileType,
-      });
+      for (const hookFile of ["use-fluid-hover.ts", "use-hover-capable.ts"]) {
+        files.push({
+          content: await readFile(
+            join(packageDir, "..", "hooks", hookFile),
+            "utf-8"
+          ),
+          path: hookFile,
+          target: `components/smoothui/lib/${hookFile}`,
+          type: fileType,
+        });
+      }
     }
 
     // Relative to the component dir, so the `./x.module.css` import in the source

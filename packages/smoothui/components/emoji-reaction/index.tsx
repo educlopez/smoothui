@@ -17,6 +17,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useHoverCapable } from "../../hooks/use-hover-capable";
 
 export type EmojiReactionSize = "sm" | "md" | "lg";
 
@@ -167,22 +168,6 @@ const createBurstParticles = (count: number, seed: number): BurstParticle[] => {
       y: Math.sin(angle) * distance,
     };
   });
-};
-
-const useHoverCapable = () => {
-  const [isHoverCapable, setIsHoverCapable] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverCapable(mediaQuery.matches);
-    const handleChange = (event: MediaQueryListEvent) => {
-      setIsHoverCapable(event.matches);
-    };
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
-
-  return isHoverCapable;
 };
 
 /**
