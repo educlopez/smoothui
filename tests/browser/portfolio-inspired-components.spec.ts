@@ -328,7 +328,6 @@ test("the options button grows from the bottom-right without moving its anchor",
       const end = performance.now() + 260;
       while (performance.now() < end) {
         // The trigger used to move sideways while the outgoing panel left layout.
-        // biome-ignore lint/performance/noAwaitInLoops: sample sequential animation frames.
         await new Promise((resolve) => requestAnimationFrame(resolve));
         const rect = element.getBoundingClientRect();
         max = Math.max(
@@ -667,6 +666,22 @@ test("component docs keep install commands and props usable on mobile", async ({
     "data-clipboard",
     "bunx shadcn add @smoothui/breakable-vinyl"
   );
+  const editions = installer.getByRole("combobox", {
+    name: "Registry edition",
+  });
+  await expect(editions).toHaveValue("standard");
+  await editions.selectOption("ui-sdk");
+  await expect(installer.locator("code")).toHaveText(
+    "bunx shadcn add @smoothui-sdk/breakable-vinyl"
+  );
+  await expect(
+    installer.getByRole("link", { name: "Set up the UI SDK registry" })
+  ).toHaveAttribute("href", "/docs/guides/ui-sdk");
+  await editions.selectOption("standard");
+  await expect(installer.locator("code")).toHaveText(
+    "bunx shadcn add @smoothui/breakable-vinyl"
+  );
+  expect((await installer.boundingBox())?.height).toBeLessThan(90);
   const props = page.locator("[data-docs-props]");
   await expect(props).toHaveCSS("box-shadow", "none");
   await expect(page.locator("#props a")).toHaveCSS(

@@ -70,8 +70,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const LOOP = "will-change-transform";
-
 describe("Skeleton shimmer off screen", () => {
   it("runs on screen, stops off screen, resumes on return", () => {
     const { container } = render(<Skeleton className="h-4 w-32" />);

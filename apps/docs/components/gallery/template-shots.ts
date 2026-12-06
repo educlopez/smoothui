@@ -3,14 +3,14 @@ import type { StaticImageData } from "next/image";
 import chatDesktop from "./shots/chat-template-desktop.webp";
 import chatMobile from "./shots/chat-template-mobile.webp";
 
-export type TemplateShot = {
+export interface TemplateShot {
   alt: string;
   /** Shown under the frame, the way a kit labels its screens. */
   caption: string;
   image: StaticImageData;
   /** Phone shots sit at the width they were taken at, not full bleed. */
   narrow?: boolean;
-};
+}
 
 /**
  * Screenshots per template, keyed by registry name.

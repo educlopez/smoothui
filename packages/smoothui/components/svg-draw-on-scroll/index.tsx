@@ -108,10 +108,12 @@ export default function SvgDrawOnScroll({
   const shouldReduceMotion = useReducedMotion();
   const maxProgressRef = useRef(0);
 
-  const pathList = useMemo(
-    () => (paths && paths.length > 0 ? paths : path ? [path] : []),
-    [paths, path]
-  );
+  const pathList = useMemo(() => {
+    if (paths && paths.length > 0) {
+      return paths;
+    }
+    return path ? [path] : [];
+  }, [paths, path]);
   const combinedD = useMemo(() => pathList.join(" "), [pathList]);
 
   const { scrollYProgress } = useScroll({ container, offset, target: ref });
@@ -194,16 +196,25 @@ export default function SvgDrawOnScroll({
         viewBox={viewBox}
         xmlns="http://www.w3.org/2000/svg"
       >
-        {pathList.map((d, index) => (
-          <DrawPath
-            d={d}
-            key={`svg-draw-on-scroll-path-${index}-${d.slice(0, MARKER_KEY_SLICE)}`}
-            progress={spring}
-            range={[index / pathList.length, (index + 1) / pathList.length]}
-            stroke={stroke}
-            strokeWidth={strokeWidth}
-          />
-        ))}
+        {pathList
+          .map((d, pos) => ({
+            d,
+            id: `svg-draw-on-scroll-path-${pos}-${d.slice(0, MARKER_KEY_SLICE)}`,
+            range: [pos / pathList.length, (pos + 1) / pathList.length] as [
+              number,
+              number,
+            ],
+          }))
+          .map(({ d, id, range }) => (
+            <DrawPath
+              d={d}
+              key={id}
+              progress={spring}
+              range={range}
+              stroke={stroke}
+              strokeWidth={strokeWidth}
+            />
+          ))}
         {/* Never painted — it exists only so the marker has a single, stable
             geometry to measure against, including across multiple paths. */}
         {marker && combinedD ? (

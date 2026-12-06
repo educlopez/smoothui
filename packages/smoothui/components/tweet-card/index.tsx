@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { cn } from "@repo/smoothui-utils";
 import { Suspense } from "react";
 import { type EnrichedTweet, enrichTweet, type TweetProps } from "react-tweet";
@@ -119,37 +117,38 @@ export const TweetHeader = ({
 export const TweetBody = ({ tweet }: { tweet: EnrichedTweet }) => (
   <blockquote className="flex-1">
     <p className="text-balance text-foreground text-sm tracking-tight 2xl:text-base">
-      {tweet.entities.map((entity, idx) => {
-        switch (entity.type) {
-          case "url":
-          case "symbol":
-          case "hashtag":
-          case "mention":
-            return (
-              <a
-                className="ease text-foreground transition-colors duration-200 hover:text-foreground/80"
-                href={entity.href}
-                key={`${entity.type}-${idx}-${entity.text.slice(0, 10)}`}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span>{entity.text}</span>
-              </a>
-            );
-          case "text":
-            return (
-              <span
-                className="text-foreground"
-                // biome-ignore lint/suspicious/noArrayIndexKey: Text entities from tweet API have no unique IDs
-                key={`text-${idx}`}
-              >
-                {entity.text}
-              </span>
-            );
-          default:
-            return null;
-        }
-      })}
+      {tweet.entities
+        .map((entity, pos) => ({
+          entity,
+          id: `${entity.type}-${pos}-${entity.text.slice(0, 10)}`,
+        }))
+        .map(({ entity, id }) => {
+          switch (entity.type) {
+            case "url":
+            case "symbol":
+            case "hashtag":
+            case "mention":
+              return (
+                <a
+                  className="ease text-foreground transition-colors duration-200 hover:text-foreground/80"
+                  href={entity.href}
+                  key={id}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span>{entity.text}</span>
+                </a>
+              );
+            case "text":
+              return (
+                <span className="text-foreground" key={id}>
+                  {entity.text}
+                </span>
+              );
+            default:
+              return null;
+          }
+        })}
     </p>
   </blockquote>
 );

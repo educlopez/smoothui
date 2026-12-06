@@ -250,7 +250,6 @@ export default function TimeMachineStack({
     // stack has no intrinsic width. Inside any shrink-to-fit parent (the docs
     // preview centres its children) it would otherwise collapse to 0px wide.
     <div className={cn("flex w-full flex-col items-center gap-4", className)}>
-      {/* biome-ignore lint/a11y/useSemanticElements: a listbox of 3D panels has no native equivalent */}
       <div
         aria-activedescendant={
           frontItem ? `${listboxId}-${frontItem.id}` : undefined

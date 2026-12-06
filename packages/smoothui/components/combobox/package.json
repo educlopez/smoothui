@@ -5,13 +5,15 @@
   "private": true,
   "dependencies": {
     "@repo/smooth-button": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
     "cmdk": "1.1.1",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "motion": "^12.23.25",
     "lucide-react": "^0.469.0",
+    "motion": "^12.23.25",
     "radix-ui": "1.4.3",
-    "@repo/smoothui-utils": "workspace:*"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",

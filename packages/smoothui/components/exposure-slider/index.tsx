@@ -52,9 +52,9 @@ const ExposureSlider = ({
   const count = Math.floor((max - min) / step) + 1;
   const centerIndex = Math.floor((defaultValue - min) / step);
 
-  // Raw drag offset and spring-smoothed version
   const rawX = useMotionValue(0);
-  const x = shouldReduceMotion ? rawX : useSpring(rawX, SPRING_CONFIG);
+  const springX = useSpring(rawX, SPRING_CONFIG);
+  const x = shouldReduceMotion ? rawX : springX;
 
   // Current value derived from offset
   const currentValue = useTransform(x, (latest) => {
@@ -244,7 +244,11 @@ const ProgressCircle = ({
 
   return (
     <div className="relative flex h-[75px] w-[75px] items-center justify-center">
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100">
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 100 100"
+      >
         {/* Background ring */}
         <circle
           cx="50"

@@ -6,10 +6,12 @@ import { cache } from "react";
 import type { RegistryItem } from "shadcn/schema";
 import {
   isDualPrimitivePackage,
+  isUiSdkStyle,
   type RegistryPrimitiveStyle,
   registryDependencyUrl,
   resolvePrimitiveStyle,
   twinFileName,
+  UI_SDK_REGISTRY_STYLE,
 } from "./registry-style";
 import { collectUsedTokens, TOKENS_ITEM_NAME } from "./registry-tokens";
 
@@ -27,6 +29,7 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
   [/@repo\/shadcn-ui\/lib\/utils/g, "@/lib/utils"],
   [/@repo\/shadcn-ui\/components\/ui\//g, "@/components/ui/"],
   [/@repo\/smoothui\/components\//g, "@/components/smoothui/"],
+  [/from\s+["']\.\.\/([a-z0-9-]+)\/\1\.ui-sdk["']/g, 'from "../$1"'],
   // Owned SmoothUI packages (`@repo/avatar`, `@repo/dialog`, …) install under
   // components/smoothui/<slug>. Exclude utils / shadcn / the smoothui barrel.
   [
@@ -43,6 +46,10 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
   [
     /(?:\.\.\/)+hooks\/use-fluid-hover/g,
     "@/components/smoothui/lib/use-fluid-hover",
+  ],
+  [
+    /(?:\.\.\/)+hooks\/use-hover-capable/g,
+    "@/components/smoothui/lib/use-hover-capable",
   ],
   // Blocks import the shared helpers barrel via "../../shared", which would
   // point outside the install dir (components/smoothui/<name>/) in user
@@ -85,6 +92,7 @@ const FILTERED_DEPS = new Set([
 /** Headless deps that belong only to one twin — strip the other when packaging. */
 const BASE_ONLY_DEPS = new Set(["@base-ui/react"]);
 const RADIX_ONLY_DEPS = new Set(["radix-ui", "@radix-ui/react-slot"]);
+const LEGACY_ONLY_ADAPTERS = new Set(["cmdk", "react-day-picker"]);
 // The UI SDK adapter and its core must ship at the same tested beta.
 const PINNED_NPM_DEPS = new Set(["@ui-sdk/core", "@ui-sdk/react"]);
 const FILTERED_DEV_DEPS = new Set([
@@ -107,37 +115,33 @@ const getAllPackagePaths = async (currentPath = ""): Promise<string[]> => {
     currentPath
   );
   const entries = await readdir(fullPath, { withFileTypes: true });
+  const directories = entries.filter((entry) => entry.isDirectory());
 
-  const packagePaths: string[] = [];
+  const nested = await Promise.all(
+    directories.map(async (entry): Promise<string[]> => {
+      const entryPath = join(currentPath, entry.name);
 
-  for (const entry of entries) {
-    if (!entry.isDirectory()) {
-      continue;
-    }
+      // Check if this directory has a package.json
+      try {
+        const packageJsonPath = join(
+          process.cwd(),
+          "..",
+          "..",
+          "packages",
+          "smoothui",
+          entryPath,
+          "package.json"
+        );
+        await stat(packageJsonPath);
+        return [entryPath];
+      } catch {
+        // No package.json, recurse into subdirectories
+        return getAllPackagePaths(entryPath);
+      }
+    })
+  );
 
-    const entryPath = join(currentPath, entry.name);
-
-    // Check if this directory has a package.json
-    try {
-      const packageJsonPath = join(
-        process.cwd(),
-        "..",
-        "..",
-        "packages",
-        "smoothui",
-        entryPath,
-        "package.json"
-      );
-      await stat(packageJsonPath);
-      packagePaths.push(entryPath);
-    } catch {
-      // No package.json, recurse into subdirectories
-      const subPackages = await getAllPackagePaths(entryPath);
-      packagePaths.push(...subPackages);
-    }
-  }
-
-  return packagePaths;
+  return nested.flat();
 };
 
 export const getAllPackageNames = async (): Promise<string[]> => {
@@ -230,7 +234,11 @@ export const getPackage = cache(
     // Extract the actual package name from the path (e.g., "ai-branch" from "smoothui/components/ai-branch")
     const packageNameParts = packageName.split("/");
     const actualPackageName = packageNameParts.at(-1) || packageName;
-    const primitiveStyle: RegistryPrimitiveStyle = resolvePrimitiveStyle(style);
+    const wantsUiSdk = isUiSdkStyle(style);
+    const primitiveStyle: RegistryPrimitiveStyle = resolvePrimitiveStyle(
+      wantsUiSdk ? null : style
+    );
+    const dependencyStyle = wantsUiSdk ? UI_SDK_REGISTRY_STYLE : style;
 
     const packageFiles = await readdir(packageDir, { withFileTypes: true });
     const sourceFiles = packageFiles.filter(
@@ -245,6 +253,9 @@ export const getPackage = cache(
     const isDualPackage = isDualPrimitivePackage(
       sourceFiles.map((file) => file.name)
     );
+    const uiSdkEntry = `${actualPackageName}.ui-sdk.tsx`;
+    const hasUiSdkEntry = sourceFiles.some((file) => file.name === uiSdkEntry);
+    const usesUiSdkEntry = hasUiSdkEntry && wantsUiSdk;
 
     // Use Set for O(1) lookups instead of array includes
     const deps = packageJson.dependencies || {};
@@ -258,6 +269,18 @@ export const getPackage = cache(
 
     const dependencyNames = Object.keys(deps).filter((dep) => {
       if (FILTERED_DEPS.has(dep) || smoothuiDepsSet.has(dep)) {
+        return false;
+      }
+      if (hasUiSdkEntry && !usesUiSdkEntry && PINNED_NPM_DEPS.has(dep)) {
+        return false;
+      }
+      if (
+        usesUiSdkEntry &&
+        (BASE_ONLY_DEPS.has(dep) ||
+          RADIX_ONLY_DEPS.has(dep) ||
+          LEGACY_ONLY_ADAPTERS.has(dep) ||
+          dep.startsWith("@radix-ui/"))
+      ) {
         return false;
       }
       // Dual primitives list both headless libs; only ship the active twin's deps.
@@ -329,13 +352,12 @@ export const getPackage = cache(
 
     const files: RegistryItem["files"] = [];
 
-    const sourceFileNames = sourceFiles.map((file) => file.name);
-    const dual = isDualPrimitivePackage(sourceFileNames);
-
-    if (dual) {
+    if (isDualPackage || usesUiSdkEntry) {
       // Ship the active twin as index.tsx so consumers import one file.
       // Drop the other twin and the re-export stub.
-      const activeTwin = twinFileName(actualPackageName, primitiveStyle);
+      const activeTwin = usesUiSdkEntry
+        ? uiSdkEntry
+        : twinFileName(actualPackageName, primitiveStyle);
       const twinContent = await readFile(join(packageDir, activeTwin), "utf-8");
       files.push({
         content: rewriteWorkspaceImports(twinContent),
@@ -344,15 +366,20 @@ export const getPackage = cache(
         type: fileType,
       });
 
-      for (const file of sourceFiles) {
-        if (
-          file.name === "index.tsx" ||
-          file.name.endsWith(".base.tsx") ||
-          file.name.endsWith(".radix.tsx")
-        ) {
-          continue;
-        }
-        const content = await readFile(join(packageDir, file.name), "utf-8");
+      const extraSourceFiles = sourceFiles.filter(
+        (file) =>
+          file.name !== "index.tsx" &&
+          !file.name.endsWith(".ui-sdk.tsx") &&
+          !file.name.endsWith(".base.tsx") &&
+          !file.name.endsWith(".radix.tsx")
+      );
+      const extraContents = await Promise.all(
+        extraSourceFiles.map(async (file) => ({
+          content: await readFile(join(packageDir, file.name), "utf-8"),
+          file,
+        }))
+      );
+      for (const { content, file } of extraContents) {
         files.push({
           content: rewriteWorkspaceImports(content),
           path: file.name,
@@ -361,10 +388,15 @@ export const getPackage = cache(
         });
       }
     } else {
-      for (const file of sourceFiles) {
-        const filePath = join(packageDir, file.name);
-        const content = await readFile(filePath, "utf-8");
-
+      const sourceContents = await Promise.all(
+        sourceFiles
+          .filter((file) => !file.name.endsWith(".ui-sdk.tsx"))
+          .map(async (file) => ({
+            content: await readFile(join(packageDir, file.name), "utf-8"),
+            file,
+          }))
+      );
+      for (const { content, file } of sourceContents) {
         files.push({
           content: rewriteWorkspaceImports(content),
           path: file.name,
@@ -376,18 +408,24 @@ export const getPackage = cache(
       }
     }
 
-    // The fluid-hover hook lives in packages/smoothui/hooks but installs beside
-    // the other shared helpers, so the `lib` item carries it.
+    // Shared hooks live in packages/smoothui/hooks but install beside the
+    // other shared helpers, so the `lib` item carries them.
     if (packageName === "smoothui/lib") {
-      files.push({
-        content: await readFile(
-          join(packageDir, "..", "hooks", "use-fluid-hover.ts"),
-          "utf-8"
-        ),
-        path: "use-fluid-hover.ts",
-        target: "components/smoothui/lib/use-fluid-hover.ts",
-        type: fileType,
-      });
+      files.push(
+        ...(await Promise.all(
+          ["use-fluid-hover.ts", "use-hover-capable.ts"].map(
+            async (hookFile) => ({
+              content: await readFile(
+                join(packageDir, "..", "hooks", hookFile),
+                "utf-8"
+              ),
+              path: hookFile,
+              target: `components/smoothui/lib/${hookFile}`,
+              type: fileType,
+            })
+          )
+        ))
+      );
     }
 
     // Relative to the component dir, so the `./x.module.css` import in the source
@@ -429,13 +467,15 @@ export const getPackage = cache(
       const pkg = WORKSPACE_DEP_ALIASES.get(raw) ?? raw;
 
       if (pkg !== actualPackageName) {
-        registryDependencies.add(registryDependencyUrl(pkg, style));
+        registryDependencies.add(registryDependencyUrl(pkg, dependencyStyle));
       }
     }
 
     // Add relative imports as registry dependencies
     for (const relativeImport of relativeImports) {
-      registryDependencies.add(registryDependencyUrl(relativeImport, style));
+      registryDependencies.add(
+        registryDependencyUrl(relativeImport, dependencyStyle)
+      );
     }
 
     // Add cross-item imports detected in the rewritten content
@@ -443,7 +483,7 @@ export const getPackage = cache(
     for (const match of allContent.matchAll(SMOOTHUI_IMPORT_REGEX)) {
       const [, name] = match;
       if (name && name !== actualPackageName) {
-        registryDependencies.add(registryDependencyUrl(name, style));
+        registryDependencies.add(registryDependencyUrl(name, dependencyStyle));
       }
     }
 
@@ -460,14 +500,18 @@ export const getPackage = cache(
 
     const css: RegistryItem["css"] = {};
 
-    for (const file of cssFiles) {
-      const contents = await readFile(join(packageDir, file.name), "utf-8");
+    const processedCssFiles = await Promise.all(
+      cssFiles.map(async (file) => {
+        const contents = await readFile(join(packageDir, file.name), "utf-8");
 
-      // Process CSS with PostCSS to handle nested selectors
-      const processed = await postcss([postcssNested]).process(contents, {
-        from: undefined,
-      });
+        // Process CSS with PostCSS to handle nested selectors
+        return postcss([postcssNested]).process(contents, {
+          from: undefined,
+        });
+      })
+    );
 
+    for (const processed of processedCssFiles) {
       // Parse the processed CSS and convert to JSON structure
       const ast = postcss.parse(processed.css);
 
@@ -526,6 +570,10 @@ export const getPackage = cache(
     }
 
     let type: RegistryItem["type"] = fileType;
+    if (wantsUiSdk && dependencyNames.includes("@ui-sdk/react")) {
+      css["@layer ui-sdk"] = {};
+      css['@import "@ui-sdk/core/layer.css"'] = {};
+    }
 
     if (!files.length && Object.keys(css).length) {
       type = "registry:style";

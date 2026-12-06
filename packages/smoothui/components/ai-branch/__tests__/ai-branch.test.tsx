@@ -38,7 +38,7 @@ const branches = [
 describe("AiBranch (legacy)", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <AiBranch branches={branches} onBranchSelect={() => {}} />
+      <AiBranch branches={branches} onBranchSelect={vi.fn()} />
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -46,14 +46,14 @@ describe("AiBranch (legacy)", () => {
 
   it("renders without throwing", () => {
     const { container } = render(
-      <AiBranch branches={branches.slice(0, 1)} onBranchSelect={() => {}} />
+      <AiBranch branches={branches.slice(0, 1)} onBranchSelect={vi.fn()} />
     );
     expect(container).toBeInTheDocument();
   });
 
   it("shows the active branch's messages", () => {
     const { getByText } = render(
-      <AiBranch branches={branches} onBranchSelect={() => {}} />
+      <AiBranch branches={branches} onBranchSelect={vi.fn()} />
     );
     expect(getByText("Hello")).toBeInTheDocument();
     expect(getByText("Hi there")).toBeInTheDocument();
@@ -102,14 +102,14 @@ describe("AiBranch (legacy)", () => {
 
   it("shows the branch counter", () => {
     const { getByText } = render(
-      <AiBranch branches={branches} onBranchSelect={() => {}} />
+      <AiBranch branches={branches} onBranchSelect={vi.fn()} />
     );
     expect(getByText("1/3")).toBeInTheDocument();
   });
 
   it("hides navigation controls when there is a single branch", () => {
     const { queryByLabelText } = render(
-      <AiBranch branches={branches.slice(0, 1)} onBranchSelect={() => {}} />
+      <AiBranch branches={branches.slice(0, 1)} onBranchSelect={vi.fn()} />
     );
     expect(queryByLabelText("Previous branch")).not.toBeInTheDocument();
     expect(queryByLabelText("Next branch")).not.toBeInTheDocument();

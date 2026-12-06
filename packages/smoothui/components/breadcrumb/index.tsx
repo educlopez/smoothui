@@ -7,21 +7,21 @@ import type { ReactNode } from "react";
 import { SPRING_DEFAULT } from "../../lib/animation";
 
 /** A single breadcrumb item definition. */
-export type BreadcrumbItemProps = {
-  /** Display label for the breadcrumb item. */
-  label: ReactNode;
+export interface BreadcrumbItemProps {
   /** URL the breadcrumb links to. Omit for the current (last) page. */
   href?: string;
-};
+  /** Display label for the breadcrumb item. */
+  label: ReactNode;
+}
 
-export type BreadcrumbProps = {
+export interface BreadcrumbProps {
+  /** Additional CSS classes for the nav element. */
+  className?: string;
   /** Ordered list of breadcrumb items. The last item is treated as the current page. */
   items: BreadcrumbItemProps[];
   /** Custom separator element. Defaults to a chevron icon. */
   separator?: ReactNode;
-  /** Additional CSS classes for the nav element. */
-  className?: string;
-};
+}
 
 const staggerDelay = 0.04;
 
@@ -70,23 +70,31 @@ export default function Breadcrumb({
                   {separator ?? <ChevronRight className="size-3.5" />}
                 </span>
               )}
-              {isLast ? (
-                <span
-                  aria-current="page"
-                  className="font-normal text-foreground"
-                >
-                  {item.label}
-                </span>
-              ) : item.href ? (
-                <a
-                  className="transition-colors hover:text-foreground"
-                  href={item.href}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <span className="text-muted-foreground">{item.label}</span>
-              )}
+              {(() => {
+                if (isLast) {
+                  return (
+                    <span
+                      aria-current="page"
+                      className="font-normal text-foreground"
+                    >
+                      {item.label}
+                    </span>
+                  );
+                }
+                if (item.href) {
+                  return (
+                    <a
+                      className="transition-colors hover:text-foreground"
+                      href={item.href}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                }
+                return (
+                  <span className="text-muted-foreground">{item.label}</span>
+                );
+              })()}
             </motion.li>
           );
         })}

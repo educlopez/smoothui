@@ -71,6 +71,11 @@ export default function Switch({
   const [uncontrolledChecked, setUncontrolledChecked] =
     useState(defaultChecked);
   const isOn = checked ?? uncontrolledChecked;
+  const disabledTrackClass = isOn ? "bg-muted-foreground" : "bg-foreground/35";
+  const enabledTrackClass = isOn ? "bg-brand" : "bg-foreground/40";
+  const enabledThumbClass = isOn
+    ? "bg-thumb"
+    : "bg-background dark:bg-foreground";
 
   return (
     <SwitchPrimitive.Root
@@ -80,13 +85,7 @@ export default function Switch({
       className={cn(
         "peer state-transition focus-ring inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent shadow-xs outline-none focus-visible:border-ring disabled:cursor-not-allowed",
         // Avoid root opacity — translucent tracks vanish on dark stages
-        disabled
-          ? isOn
-            ? "bg-muted-foreground"
-            : "bg-foreground/35"
-          : isOn
-            ? "bg-brand"
-            : "bg-foreground/40",
+        disabled ? disabledTrackClass : enabledTrackClass,
         className
       )}
       data-slot="switch"
@@ -116,11 +115,7 @@ export default function Switch({
             }}
             className={cn(
               "pointer-events-none block size-4 rounded-full ring-0",
-              disabled
-                ? "bg-thumb shadow-sm"
-                : isOn
-                  ? "bg-thumb"
-                  : "bg-background dark:bg-foreground"
+              disabled ? "bg-thumb shadow-sm" : enabledThumbClass
             )}
             transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
           />

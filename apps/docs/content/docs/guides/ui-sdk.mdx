@@ -1,0 +1,43 @@
+---
+title: UI SDK edition
+description: Install SmoothUI components with Vercel UI SDK without changing your Base UI or Radix registry.
+---
+
+The UI SDK edition is an opt-in SmoothUI registry for projects using [Vercel UI SDK](https://ui-sdk.dev/). It keeps SmoothUI's styling and tokens while using UI SDK for the interactions in ported primitives. It is not Vercel's AI SDK, and installing it does not add an agent, an API key, or a backend service.
+
+## Set up the registry
+
+Add the second namespace to the `registries` object in `components.json`. Keep your existing `@smoothui` entry and project style.
+
+```json
+{
+  "registries": {
+    "@smoothui": "https://smoothui.dev/r/{name}.json",
+    "@smoothui-sdk": "https://smoothui.dev/r/ui-sdk/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add @smoothui-sdk/select @smoothui-sdk/responsive-combobox
+```
+
+The registry installs the source, dependencies, and CSS. Components from the two namespaces use the same local paths, so you can choose the edition **per component**, but installing the same component from both namespaces is not a way to keep both versions. Back up any local edits before switching, and review dependent blocks alongside the changed primitive.
+
+## Find compatible components
+
+The [UI SDK registry](/r/ui-sdk/registry.json) lists installable items. The [coverage report](/r/ui-sdk/coverage.json) also lists exclusions and their reasons:
+
+| Status | Meaning |
+| --- | --- |
+| `ui-sdk` | This item directly uses Vercel UI SDK. |
+| `shared` | This item is compatible without a separate port. It can reuse a compatible primitive through the same registry. |
+| `unavailable` | This item still needs another primitive backend or a registry dependency that has not been verified. Use the existing registry for now. |
+
+This edition uses a pinned UI SDK beta. Treat the compound parts' low-level props as edition-specific; the remaining Base UI or Radix props are not automatically interchangeable. Review the installed source before switching a component that uses those props.
+
+### Switching existing code
+
+- **Calendar:** UI SDK values are ISO dates such as `"2026-12-06"`, rather than the `Date` objects used by react-day-picker. Use `value` and `onValueChange` with the UI SDK version.
+- **Toast:** mount one `Toaster` near the app root. For a different default duration, pass your own manager created with `createToaster({ duration })` from `@ui-sdk/react/toast` and use that manager to send notifications.
+- **Overlays:** UI SDK popup content owns its portal and positioning. Keep using the convenience components where possible; don't copy Base UI or Radix portal and positioning props into an SDK compound.

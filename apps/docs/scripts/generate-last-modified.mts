@@ -72,16 +72,19 @@ const readPrevious = async (): Promise<Record<string, number>> => {
 
 const collectMdx = async (dir: string): Promise<string[]> => {
   const entries = await readdir(dir, { withFileTypes: true });
-  const files: string[] = [];
-  for (const entry of entries) {
-    const fullPath = join(dir, entry.name);
-    if (entry.isDirectory()) {
-      files.push(...(await collectMdx(fullPath)));
-    } else if (entry.isFile() && entry.name.endsWith(".mdx")) {
-      files.push(fullPath);
-    }
-  }
-  return files;
+  const nested = await Promise.all(
+    entries.map((entry) => {
+      const fullPath = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        return collectMdx(fullPath);
+      }
+      if (entry.isFile() && entry.name.endsWith(".mdx")) {
+        return [fullPath];
+      }
+      return [];
+    })
+  );
+  return nested.flat();
 };
 
 const main = async () => {

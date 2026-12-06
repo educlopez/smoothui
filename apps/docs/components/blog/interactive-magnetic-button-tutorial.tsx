@@ -284,13 +284,14 @@ export function InteractiveMagneticButtonTutorial({
               role="presentation"
             >
               <motion.div
-                style={
-                  showSpring
-                    ? { x: rawX, y: rawY }
-                    : showPull
-                      ? { x: rawX.get(), y: rawY.get() }
-                      : undefined
-                }
+                style={(() => {
+                  if (showSpring) {
+                    return { x: rawX, y: rawY };
+                  }
+                  if (showPull) {
+                    return { x: rawX.get(), y: rawY.get() };
+                  }
+                })()}
               >
                 <button
                   className="cursor-pointer rounded-md bg-primary px-6 py-2 font-medium text-primary-foreground text-sm shadow-sm"

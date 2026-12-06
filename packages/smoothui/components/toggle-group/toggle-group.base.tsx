@@ -17,13 +17,13 @@ export type ToggleGroupRootProps = ComponentProps<
   type?: "single" | "multiple";
 };
 
-export type ToggleGroupItemProps = {
+export interface ToggleGroupItemProps {
   "aria-label"?: string;
   children?: ReactNode;
   className?: string;
   disabled?: boolean;
   value: string;
-};
+}
 
 /** Convenience alias for AutoTypeTable */
 export type ToggleGroupProps = ToggleGroupRootProps;

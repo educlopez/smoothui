@@ -137,7 +137,7 @@ export const ToolbarInput = ({
   return (
     <input
       className={cn(
-        "focus-ring h-8 min-w-24 rounded-md border border-foreground/25 bg-background px-2 text-sm outline-none focus-visible:border-ring disabled:opacity-50",
+        "focus-ring h-8 min-w-24 rounded-md border border-foreground/25 bg-background px-2 text-base outline-none focus-visible:border-ring disabled:opacity-50 md:text-sm",
         className
       )}
       data-slot="toolbar-input"

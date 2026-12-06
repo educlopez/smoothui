@@ -55,9 +55,11 @@ const segmentGraphemes = (value: string): string[] => {
   return [...value];
 };
 
+const WHITESPACE_CAPTURE_REGEX = /(\s+)/;
+
 const tokenizeText = (text: string, mode: TextMorphMode): string[] =>
   mode === "words"
-    ? text.split(/(\s+)/).filter((token) => token.length > 0)
+    ? text.split(WHITESPACE_CAPTURE_REGEX).filter((token) => token.length > 0)
     : segmentGraphemes(text);
 
 const buildTokens = (text: string, mode: TextMorphMode): TextMorphToken[] => {

@@ -246,30 +246,36 @@ const BalanceDisplay = ({
       )}
     >
       <AnimatePresence initial={false} mode="popLayout">
-        {characters.map((char, index) => (
-          <motion.span
-            animate={{ filter: "blur(0px)", opacity: 1 }}
-            aria-hidden="true"
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0, transition: { duration: 0 } }
-                : { filter: `blur(${BLUR_AMOUNT}px)`, opacity: 0 }
-            }
-            initial={
-              shouldReduceMotion
-                ? { opacity: 1 }
-                : { filter: `blur(${BLUR_AMOUNT}px)`, opacity: 0 }
-            }
-            key={`${hidden}-${index}-${char}`}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { ...SPRING_TRANSITION, delay: index * CHAR_STAGGER }
-            }
-          >
-            {char}
-          </motion.span>
-        ))}
+        {characters
+          .map((char, pos) => ({
+            char,
+            delay: pos * CHAR_STAGGER,
+            id: `${hidden}-${pos}-${char}`,
+          }))
+          .map(({ char, delay, id }) => (
+            <motion.span
+              animate={{ filter: "blur(0px)", opacity: 1 }}
+              aria-hidden="true"
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0, transition: { duration: 0 } }
+                  : { filter: `blur(${BLUR_AMOUNT}px)`, opacity: 0 }
+              }
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : { filter: `blur(${BLUR_AMOUNT}px)`, opacity: 0 }
+              }
+              key={id}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { ...SPRING_TRANSITION, delay }
+              }
+            >
+              {char}
+            </motion.span>
+          ))}
       </AnimatePresence>
     </span>
   );

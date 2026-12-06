@@ -197,6 +197,7 @@ export default function GridLoaderDemo() {
         type="button"
       >
         <svg
+          aria-hidden="true"
           className="size-3.5"
           fill="none"
           stroke="currentColor"
@@ -257,6 +258,7 @@ export default function GridLoaderDemo() {
                       type="button"
                     >
                       <svg
+                        aria-hidden="true"
                         className="size-4"
                         fill="none"
                         stroke="currentColor"
@@ -305,11 +307,9 @@ export default function GridLoaderDemo() {
                               background: colorValues[color],
                               height: 24,
                               opacity:
-                                idx === colorIndex
+                                idx === colorIndex || hoveredColor === idx
                                   ? 1
-                                  : hoveredColor === idx
-                                    ? 1
-                                    : 0.45,
+                                  : 0.45,
                               width: 24,
                             }}
                             type="button"

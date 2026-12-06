@@ -21,14 +21,14 @@ const SPRING_TRANSITION = {
   type: "spring" as const,
 };
 
-export type AnimatedListItem = {
+export interface AnimatedListItem {
   content: ReactNode;
   id: string;
-};
+}
 
 export type AnimatedListDirection = "up" | "down";
 
-export type AnimatedListProps = {
+export interface AnimatedListProps {
   className?: string;
   direction?: AnimatedListDirection;
   feed?: boolean;
@@ -38,7 +38,7 @@ export type AnimatedListProps = {
   onItemClick?: (id: string) => void;
   pauseOnHover?: boolean;
   stagger?: number;
-};
+}
 
 const AnimatedList = ({
   items,

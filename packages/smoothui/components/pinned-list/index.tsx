@@ -45,15 +45,15 @@ const PINNED_ROTATION = 45;
  */
 const ROW_HALO = "p-1";
 
-export type PinnedListItem = {
+export interface PinnedListItem {
   icon?: ReactNode;
   id: string;
   meta?: string;
   pinned?: boolean;
   title: string;
-};
+}
 
-export type PinnedListProps = {
+export interface PinnedListProps {
   className?: string;
   emptyPinnedMessage?: string;
   items: PinnedListItem[];
@@ -64,13 +64,13 @@ export type PinnedListProps = {
   pinnedIds?: string[];
   renderItem?: (item: PinnedListItem, isPinned: boolean) => ReactNode;
   showDivider?: boolean;
-};
+}
 
 /* -------------------------------------------------------------------------- */
 /* Row                                                                       */
 /* -------------------------------------------------------------------------- */
 
-type RowProps = {
+interface RowProps {
   groupIndex: number;
   isFocused: boolean;
   isPinned: boolean;
@@ -83,7 +83,7 @@ type RowProps = {
   renderItem?: (item: PinnedListItem, isPinned: boolean) => ReactNode;
   rowIndex: number;
   shouldReduceMotion: boolean;
-};
+}
 
 const Row = ({
   groupIndex,

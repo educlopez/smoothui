@@ -11,7 +11,7 @@ const createFile = (name: string, size: number, type = "image/png") => {
 describe("AnimatedFileUpload", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <AnimatedFileUpload onFilesSelected={() => {}} />
+      <AnimatedFileUpload onFilesSelected={vi.fn()} />
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -19,7 +19,7 @@ describe("AnimatedFileUpload", () => {
 
   it("renders without throwing", () => {
     const { container } = render(
-      <AnimatedFileUpload onFilesSelected={() => {}} />
+      <AnimatedFileUpload onFilesSelected={vi.fn()} />
     );
     expect(container).toBeInTheDocument();
   });
@@ -96,7 +96,7 @@ describe("AnimatedFileUpload", () => {
 
   it("toggles drag-over state on drag enter and leave", () => {
     const { getByLabelText } = render(
-      <AnimatedFileUpload onFilesSelected={() => {}} />
+      <AnimatedFileUpload onFilesSelected={vi.fn()} />
     );
     const dropzone = getByLabelText(
       "File upload area. Drag and drop files or press to browse"
@@ -146,7 +146,7 @@ describe("AnimatedFileUpload", () => {
 
   it("opens the file picker on Enter and Space keys", () => {
     const { container, getByLabelText } = render(
-      <AnimatedFileUpload onFilesSelected={() => {}} />
+      <AnimatedFileUpload onFilesSelected={vi.fn()} />
     );
     const dropzone = getByLabelText(
       "File upload area. Drag and drop files or press to browse"

@@ -8,6 +8,7 @@ import type { FormEvent, ReactNode, RefObject } from "react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
   DURATION_INSTANT,
+  EASE_OUT,
   SPRING_DEFAULT,
   SPRING_SNAPPY,
 } from "../../lib/animation";
@@ -183,26 +184,39 @@ const AuthErrorSummary = ({
     {status === "error" && error ? (
       <motion.div
         animate={
-          shouldReduceMotion ? { opacity: 1 } : { height: "auto", opacity: 1 }
+          shouldReduceMotion
+            ? { opacity: 1 }
+            : { gridTemplateRows: "1fr", opacity: 1 }
         }
-        className="mt-4 overflow-hidden"
+        className="mt-4 grid overflow-hidden"
         exit={
           shouldReduceMotion
             ? { opacity: 0, transition: { duration: 0 } }
-            : { height: 0, opacity: 0 }
+            : { gridTemplateRows: "0fr", opacity: 0 }
         }
         initial={
-          shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }
+          shouldReduceMotion
+            ? { opacity: 0 }
+            : { gridTemplateRows: "0fr", opacity: 0 }
         }
-        transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
+        transition={
+          shouldReduceMotion
+            ? DURATION_INSTANT
+            : {
+                gridTemplateRows: { duration: 0.2, ease: EASE_OUT },
+                opacity: { duration: 0.15, ease: EASE_OUT },
+              }
+        }
       >
-        <div
-          className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-destructive text-sm"
-          ref={errorRef}
-          role="alert"
-          tabIndex={-1}
-        >
-          {error}
+        <div className="min-h-0 overflow-hidden">
+          <div
+            className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-destructive text-sm"
+            ref={errorRef}
+            role="alert"
+            tabIndex={-1}
+          >
+            {error}
+          </div>
         </div>
       </motion.div>
     ) : null}
@@ -242,7 +256,7 @@ const AuthPasswordRequirements = ({
             className={cn(
               "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors",
               passed
-                ? "border-emerald-500 bg-emerald-500 text-white"
+                ? "border-success bg-success text-success-foreground"
                 : "border-muted-foreground/40 text-transparent"
             )}
           >

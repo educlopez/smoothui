@@ -3,14 +3,14 @@ import { join } from "node:path";
 
 import { source } from "@docs/lib/source";
 
-export type BlockCategoryMeta = {
+export interface BlockCategoryMeta {
+  blocks: string[];
   count: number;
   description: string;
   href: string;
   slug: string;
   title: string;
-  blocks: string[];
-};
+}
 
 const PREVIEW_TAG = /<Preview\s+path="([^"]+)"/g;
 const MDX_EXTENSION = /\.mdx$/;
@@ -24,38 +24,40 @@ const BLOCKS_DIR = join(process.cwd(), "content", "docs", "blocks");
  */
 export const getBlockCategories = async (): Promise<BlockCategoryMeta[]> => {
   const files = await readdir(BLOCKS_DIR);
-  const categories: BlockCategoryMeta[] = [];
+  const mdxFiles = files.filter(
+    (file) => file.endsWith(".mdx") && file !== "index.mdx"
+  );
 
-  for (const file of files) {
-    if (!file.endsWith(".mdx") || file === "index.mdx") {
-      continue;
-    }
+  const entries = await Promise.all(
+    mdxFiles.map(async (file): Promise<BlockCategoryMeta | null> => {
+      const slug = file.replace(MDX_EXTENSION, "");
+      const page = source.getPage(["blocks", slug]);
 
-    const slug = file.replace(MDX_EXTENSION, "");
-    const page = source.getPage(["blocks", slug]);
+      if (!page) {
+        return null;
+      }
 
-    if (!page) {
-      continue;
-    }
+      const body = await readFile(join(BLOCKS_DIR, file), "utf-8");
+      const blocks = [...body.matchAll(PREVIEW_TAG)].flatMap((match) =>
+        match[1] ? [match[1]] : []
+      );
 
-    const body = await readFile(join(BLOCKS_DIR, file), "utf-8");
-    const blocks = [...body.matchAll(PREVIEW_TAG)].flatMap((match) =>
-      match[1] ? [match[1]] : []
-    );
+      if (blocks.length === 0) {
+        return null;
+      }
 
-    if (blocks.length === 0) {
-      continue;
-    }
+      return {
+        blocks,
+        count: blocks.length,
+        description: page.data.description ?? "",
+        href: page.url,
+        slug,
+        title: page.data.title,
+      };
+    })
+  );
 
-    categories.push({
-      blocks,
-      count: blocks.length,
-      description: page.data.description ?? "",
-      href: page.url,
-      slug,
-      title: page.data.title,
-    });
-  }
-
-  return categories.sort((a, b) => a.title.localeCompare(b.title));
+  return entries
+    .filter((entry): entry is BlockCategoryMeta => entry !== null)
+    .sort((a, b) => a.title.localeCompare(b.title));
 };

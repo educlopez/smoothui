@@ -29,7 +29,7 @@ export function DisclosureComparison() {
           <p className="font-medium text-sm">CSS</p>
           <p
             aria-hidden={!open}
-            className={`text-muted-foreground text-sm motion-safe:transition-[opacity,transform] motion-safe:duration-150 motion-safe:ease-out ${open ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"}`}
+            className={`text-muted-foreground text-sm motion-safe:transition-[opacity,translate] motion-safe:duration-150 motion-safe:ease-out ${open ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"}`}
             id={css}
           >
             {CONTENT}

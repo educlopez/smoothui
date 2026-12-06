@@ -1,0 +1,232 @@
+"use client";
+
+import { cn } from "@repo/smoothui-utils";
+import {
+  NumberInputDecrement as NumberFieldPrimitiveDecrement,
+  NumberInputGroup as NumberFieldPrimitiveGroup,
+  NumberInputIncrement as NumberFieldPrimitiveIncrement,
+  NumberInputControl as NumberFieldPrimitiveInput,
+  NumberInput as NumberFieldPrimitiveRoot,
+  NumberInputScrubArea as NumberFieldPrimitiveScrubArea,
+} from "@ui-sdk/react/number-input";
+import type { ComponentProps, ReactNode, SVGProps } from "react";
+import { useId } from "react";
+
+export interface NumberFieldProps {
+  /** Accessible name when there is no visible `label` */
+  "aria-label"?: string;
+  /** Optional CSS class for the root */
+  className?: string;
+  /** Uncontrolled initial value */
+  defaultValue?: number;
+  /** Disable the field */
+  disabled?: boolean;
+  /** Visible label (also enables scrub on the label) */
+  label?: string;
+  /** Maximum value */
+  max?: number;
+  /** Minimum value */
+  min?: number;
+  /** Form name */
+  name?: string;
+  /** Called when the numeric value changes */
+  onValueChange?: (value: number | null) => void;
+  /** Step increment */
+  step?: number;
+  /** Controlled value */
+  value?: number | null;
+}
+
+export type NumberFieldRootProps = Omit<
+  ComponentProps<typeof NumberFieldPrimitiveRoot>,
+  "className"
+> & { className?: string };
+export type NumberFieldGroupProps = Omit<
+  ComponentProps<typeof NumberFieldPrimitiveGroup>,
+  "className"
+> & { className?: string };
+export type NumberFieldInputProps = Omit<
+  ComponentProps<typeof NumberFieldPrimitiveInput>,
+  "className"
+> & { className?: string };
+export type NumberFieldIncrementProps = Omit<
+  ComponentProps<typeof NumberFieldPrimitiveIncrement>,
+  "className"
+> & { className?: string; children?: ReactNode };
+export type NumberFieldDecrementProps = Omit<
+  ComponentProps<typeof NumberFieldPrimitiveDecrement>,
+  "className"
+> & { className?: string; children?: ReactNode };
+export type NumberFieldScrubAreaProps = Omit<
+  ComponentProps<typeof NumberFieldPrimitiveScrubArea>,
+  "className"
+> & { className?: string };
+
+const STEPPER_CLASS =
+  "flex size-8 shrink-0 items-center justify-center border border-foreground/25 bg-background text-foreground outline-none state-transition hover:bg-muted focus-visible:z-10 focus-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50";
+
+const INPUT_CLASS =
+  "h-8 w-[7ch] min-w-0 border border-foreground/25 bg-background px-2 text-center font-medium text-base md:text-sm tabular-nums outline-none state-transition focus-visible:z-10 focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
+
+const MinusIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    fill="none"
+    height="14"
+    stroke="currentColor"
+    strokeLinecap="round"
+    strokeWidth="2"
+    aria-hidden="true"
+    focusable="false"
+    viewBox="0 0 16 16"
+    width="14"
+    {...props}
+  >
+    <path d="M3 8h10" />
+  </svg>
+);
+
+const PlusIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    fill="none"
+    height="14"
+    stroke="currentColor"
+    strokeLinecap="round"
+    strokeWidth="2"
+    aria-hidden="true"
+    focusable="false"
+    viewBox="0 0 16 16"
+    width="14"
+    {...props}
+  >
+    <path d="M8 3v10M3 8h10" />
+  </svg>
+);
+
+export const NumberFieldRoot = ({
+  className,
+  ...props
+}: NumberFieldRootProps) => (
+  <NumberFieldPrimitiveRoot
+    className={cn("flex flex-col items-start gap-1.5", className)}
+    data-slot="number-field"
+    {...props}
+  />
+);
+
+export const NumberFieldGroup = ({
+  className,
+  ...props
+}: NumberFieldGroupProps) => (
+  <NumberFieldPrimitiveGroup
+    className={cn("flex h-8 items-stretch", className)}
+    data-slot="number-field-group"
+    {...props}
+  />
+);
+
+export const NumberFieldInput = ({
+  className,
+  ...props
+}: NumberFieldInputProps) => (
+  <NumberFieldPrimitiveInput
+    className={cn(INPUT_CLASS, className)}
+    data-slot="number-field-input"
+    {...props}
+  />
+);
+
+export const NumberFieldDecrement = ({
+  children,
+  className,
+  ...props
+}: NumberFieldDecrementProps) => (
+  <NumberFieldPrimitiveDecrement
+    aria-label="Decrement"
+    className={cn(STEPPER_CLASS, "rounded-l-md border-r-0", className)}
+    data-slot="number-field-decrement"
+    {...props}
+  >
+    {children ?? <MinusIcon />}
+  </NumberFieldPrimitiveDecrement>
+);
+
+export const NumberFieldIncrement = ({
+  children,
+  className,
+  ...props
+}: NumberFieldIncrementProps) => (
+  <NumberFieldPrimitiveIncrement
+    aria-label="Increment"
+    className={cn(STEPPER_CLASS, "rounded-r-md border-l-0", className)}
+    data-slot="number-field-increment"
+    {...props}
+  >
+    {children ?? <PlusIcon />}
+  </NumberFieldPrimitiveIncrement>
+);
+
+export const NumberFieldScrubArea = ({
+  className,
+  ...props
+}: NumberFieldScrubAreaProps) => (
+  <NumberFieldPrimitiveScrubArea
+    className={cn("cursor-ew-resize select-none", className)}
+    data-slot="number-field-scrub-area"
+    {...props}
+  />
+);
+
+/**
+ * SmoothUI Number Field — UI SDK edition.
+ * Convenience API with label + steppers; use compounds for custom layouts.
+ */
+export default function NumberField({
+  "aria-label": ariaLabel,
+  className,
+  defaultValue,
+  disabled,
+  label,
+  max,
+  min,
+  name,
+  onValueChange,
+  step,
+  value,
+}: NumberFieldProps) {
+  const id = useId();
+
+  return (
+    <NumberFieldRoot
+      className={className}
+      defaultValue={defaultValue}
+      disabled={disabled}
+      max={max}
+      min={min}
+      name={name}
+      onValueChange={(next) => {
+        onValueChange?.(next);
+      }}
+      step={step}
+      value={value}
+    >
+      {label ? (
+        <NumberFieldScrubArea>
+          <span
+            className="cursor-ew-resize font-medium text-sm leading-none"
+            id={id}
+          >
+            {label}
+          </span>
+        </NumberFieldScrubArea>
+      ) : null}
+      <NumberFieldGroup>
+        <NumberFieldDecrement />
+        <NumberFieldInput
+          aria-label={label ? undefined : ariaLabel}
+          aria-labelledby={label ? id : undefined}
+        />
+        <NumberFieldIncrement />
+      </NumberFieldGroup>
+    </NumberFieldRoot>
+  );
+}

@@ -20,14 +20,16 @@ const subjectOptions = [
   { label: "Feedback", value: "feedback" },
 ];
 
-type FormData = {
-  name: string;
-  email: string;
-  subject: string;
+interface FormData {
   acceptTerms: boolean;
-};
+  email: string;
+  name: string;
+  subject: string;
+}
 
 type FormErrors = Record<string, string | undefined>;
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validate(data: FormData): FormErrors {
   const errors: FormErrors = {};
@@ -36,7 +38,7 @@ function validate(data: FormData): FormErrors {
   }
   if (!data.email.trim()) {
     errors.email = "Email is required.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+  } else if (!EMAIL_REGEX.test(data.email)) {
     errors.email = "Please enter a valid email address.";
   }
   if (!data.subject) {

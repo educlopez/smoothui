@@ -3,8 +3,10 @@ import { getAllPackageNameMapping, getPackage } from "@docs/lib/package";
 import {
   isAriaStyle,
   isKnownRegistryStyle,
+  isUiSdkStyle,
   UNSUPPORTED_ARIA_STYLE_ERROR,
 } from "@docs/lib/registry-style";
+import { createUiSdkRegistry } from "@docs/lib/registry-ui-sdk";
 import { NextResponse } from "next/server";
 
 const FILTERED_PACKAGES = new Set([
@@ -39,6 +41,28 @@ export const getRegistryPackageResponse = async (
 
   if (FILTERED_PACKAGES.has(canonicalName) || canonicalName === "index") {
     return notFoundJson();
+  }
+
+  if (isUiSdkStyle(style)) {
+    try {
+      const { resolve } = await createUiSdkRegistry();
+      const result = await resolve(canonicalName);
+      if (result.status === "unavailable") {
+        return NextResponse.json(
+          {
+            error: "Not available in the UI SDK edition",
+            reason: result.reason,
+          },
+          { status: 404 }
+        );
+      }
+      return NextResponse.json(result.item);
+    } catch {
+      return NextResponse.json(
+        { error: "Failed to get UI SDK package" },
+        { status: 500 }
+      );
+    }
   }
 
   const mapping = await getAllPackageNameMapping();

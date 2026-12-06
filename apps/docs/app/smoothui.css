@@ -436,22 +436,11 @@
     display: inline-block;
     -webkit-text-fill-color: transparent;
     background: var(--shimmer-base)
-      gradient(
-        linear,
-        100% 0,
-        0 0,
-        from(var(--shimmer-base)),
-        color-stop(0.5, var(--shimmer-highlight)),
-        to(var(--shimmer-base))
-      );
-    background: var(--shimmer-base)
-      -webkit-gradient(
-        linear,
-        100% 0,
-        0 0,
-        from(var(--shimmer-base)),
-        color-stop(0.5, var(--shimmer-highlight)),
-        to(var(--shimmer-base))
+      linear-gradient(
+        to left,
+        var(--shimmer-base),
+        var(--shimmer-highlight) 50%,
+        var(--shimmer-base)
       );
     background-repeat: no-repeat;
     -webkit-background-clip: text;

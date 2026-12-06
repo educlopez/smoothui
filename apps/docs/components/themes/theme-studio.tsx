@@ -1,6 +1,7 @@
 "use client";
 
 import { AddToKitButton } from "@docs/components/add-to-kit-button";
+import { docsHrefForSlug } from "@docs/lib/docs-href";
 import {
   DARK_SCALE,
   getTheme,
@@ -287,7 +288,7 @@ function StudioSidebar({
         <IconMagnifierFill24 className="size-3.5 shrink-0 text-muted-foreground" />
         <input
           aria-label="Search components"
-          className="w-full bg-transparent font-medium text-[13px] text-foreground outline-none placeholder:text-muted-foreground"
+          className="w-full bg-transparent font-medium text-base text-foreground outline-none placeholder:text-muted-foreground md:text-[13px]"
           onChange={(event) => onQuery(event.target.value)}
           placeholder="Search components"
           type="search"
@@ -965,7 +966,7 @@ function PreviewCanvas({
                     <a
                       aria-label={`Open ${demoTitle(slug)} docs`}
                       className="grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
-                      href={`/docs/components/${slug}`}
+                      href={docsHrefForSlug(slug) ?? `/docs/components/${slug}`}
                     >
                       <DuotoneExternalIcon className="size-4" />
                     </a>

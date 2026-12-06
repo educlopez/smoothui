@@ -17,11 +17,11 @@ import {
 
 const STORAGE_KEY = "smoothui-kit-v1";
 
-export type KitItem = {
+export interface KitItem {
   /** Registry slug used in the install command (`@smoothui/<slug>`). */
   slug: string;
   title: string;
-};
+}
 
 type State = KitItem[];
 
@@ -96,6 +96,8 @@ export const prettify = (slug: string) =>
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
 
+const KIT_SLUG_REGEX = /^[a-z0-9-]+$/;
+
 /** Parse a `?kit=slug-a,slug-b` query param into kit items. */
 const parseKitParam = (search: string): State => {
   const param = new URLSearchParams(search).get("kit");
@@ -106,7 +108,7 @@ const parseKitParam = (search: string): State => {
   return param
     .split(",")
     .map((s) => s.trim().toLowerCase())
-    .filter((s) => /^[a-z0-9-]+$/.test(s) && !seen.has(s) && seen.add(s))
+    .filter((s) => KIT_SLUG_REGEX.test(s) && !seen.has(s) && seen.add(s))
     .map((slug) => ({ slug, title: prettify(slug) }));
 };
 
@@ -122,19 +124,19 @@ const applySharedTheme = (name: string | null) => {
   }
 };
 
-type KitContextValue = {
-  items: KitItem[];
-  count: number;
-  /** Latest human-readable change, for an `aria-live` announcer. */
-  message: string;
-  has: (slug: string) => boolean;
+interface KitContextValue {
   add: (item: KitItem) => void;
   addMany: (items: KitItem[]) => void;
+  clear: () => void;
+  count: number;
+  has: (slug: string) => boolean;
+  items: KitItem[];
+  /** Latest human-readable change, for an `aria-live` announcer. */
+  message: string;
   remove: (slug: string) => void;
   removeMany: (slugs: string[]) => void;
   toggle: (item: KitItem) => void;
-  clear: () => void;
-};
+}
 
 const KitContext = createContext<KitContextValue | null>(null);
 

@@ -111,11 +111,7 @@ export function InteractiveNumberFlowTutorial({
   const useSpring = stepIndex >= 4;
   const respectReducedMotion = stepIndex >= 5;
 
-  const direction = directional
-    ? value >= previousValueRef.current
-      ? 1
-      : -1
-    : 1;
+  const direction = !directional || value >= previousValueRef.current ? 1 : -1;
 
   useEffect(() => {
     previousValueRef.current = value;
@@ -161,11 +157,14 @@ export function InteractiveNumberFlowTutorial({
   };
 
   const effectiveReduced = respectReducedMotion && shouldReduceMotion;
-  const transition = effectiveReduced
-    ? { duration: 0 }
-    : useSpring
-      ? { bounce: 0.1, duration: 0.3, type: "spring" as const }
-      : { duration: 0.2 };
+  let transition:
+    | { duration: number }
+    | { bounce: number; duration: number; type: "spring" } = { duration: 0.2 };
+  if (effectiveReduced) {
+    transition = { duration: 0 };
+  } else if (useSpring) {
+    transition = { bounce: 0.1, duration: 0.3, type: "spring" as const };
+  }
 
   const digits = value.toString().split("");
 
@@ -234,38 +233,41 @@ export function InteractiveNumberFlowTutorial({
                 <span className="text-2xl text-muted-foreground">$</span>
                 {splitDigits ? (
                   <span className="inline-flex overflow-hidden">
-                    {digits.map((digit, index) =>
-                      animate ? (
-                        <span
-                          className="relative inline-block h-[1em] overflow-hidden leading-none"
-                          // biome-ignore lint/suspicious/noArrayIndexKey: digit position is meaningful
-                          key={`slot-${index}`}
-                          style={{ width: "0.6em" }}
-                        >
-                          <AnimatePresence initial={false} mode="popLayout">
-                            <motion.span
-                              animate={{ opacity: 1, y: 0 }}
-                              className="absolute inset-0 flex items-center justify-center"
-                              exit={{
-                                opacity: 0,
-                                y: -18 * direction,
-                              }}
-                              initial={{
-                                opacity: 0,
-                                y: 18 * direction,
-                              }}
-                              key={`${digit}-${index}-${value}`}
-                              transition={transition}
-                            >
-                              {digit}
-                            </motion.span>
-                          </AnimatePresence>
-                        </span>
-                      ) : (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: static render
-                        <span key={`static-${index}`}>{digit}</span>
-                      )
-                    )}
+                    {digits
+                      .map((digit, position) => ({
+                        digit,
+                        slot: `slot-${position}`,
+                      }))
+                      .map(({ digit, slot }) =>
+                        animate ? (
+                          <span
+                            className="relative inline-block h-[1em] overflow-hidden leading-none"
+                            key={slot}
+                            style={{ width: "0.6em" }}
+                          >
+                            <AnimatePresence initial={false} mode="popLayout">
+                              <motion.span
+                                animate={{ opacity: 1, y: 0 }}
+                                className="absolute inset-0 flex items-center justify-center"
+                                exit={{
+                                  opacity: 0,
+                                  y: -18 * direction,
+                                }}
+                                initial={{
+                                  opacity: 0,
+                                  y: 18 * direction,
+                                }}
+                                key={`${digit}-${slot}-${value}`}
+                                transition={transition}
+                              >
+                                {digit}
+                              </motion.span>
+                            </AnimatePresence>
+                          </span>
+                        ) : (
+                          <span key={`static-${slot}`}>{digit}</span>
+                        )
+                      )}
                   </span>
                 ) : (
                   <span>{value}</span>

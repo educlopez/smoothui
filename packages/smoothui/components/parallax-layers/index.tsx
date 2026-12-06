@@ -10,13 +10,8 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import {
-  type ReactNode,
-  type RefObject,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, type RefObject, useEffect, useRef } from "react";
+import { useHoverCapable } from "../../hooks/use-hover-capable";
 
 /** Motion scroll offset tuple, typed from `useScroll` itself. */
 export type ScrollOffset = NonNullable<
@@ -63,28 +58,6 @@ export interface ParallaxLayersProps {
   /** Maximum travel, in pixels, at depth 1. */
   range?: number;
 }
-
-const useHoverCapable = (enabled: boolean) => {
-  const [isHoverCapable, setIsHoverCapable] = useState(false);
-
-  useEffect(() => {
-    if (!enabled) {
-      return;
-    }
-
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverCapable(mediaQuery.matches);
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      setIsHoverCapable(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [enabled]);
-
-  return isHoverCapable;
-};
 
 interface ParallaxLayerItemProps {
   direction: ParallaxDirection;

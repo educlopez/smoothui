@@ -104,9 +104,9 @@ export function HeroShowcase({
                 preset="slide"
               >
                 <span className="inline-flex items-center -space-x-4">
-                  {reviews.avatars.map((avatar, index) => (
+                  {reviews.avatars.map((avatar) => (
                     <motion.div
-                      key={`${avatar.src}-${index}`}
+                      key={`${avatar.src}-${avatar.alt}`}
                       style={{ display: "inline-block" }}
                       transition={{
                         damping: 20,

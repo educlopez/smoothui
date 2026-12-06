@@ -6,13 +6,13 @@ import { useState } from "react";
 
 const FOLDER_SIZE = 200;
 
-type FileSpec = {
+interface FileSpec {
   id: string;
   lines: number[];
   name: string;
   size: string;
   tint: string;
-};
+}
 
 const FileCard = ({ lines, name, size, tint }: Omit<FileSpec, "id">) => (
   <div className="flex h-full flex-col">
@@ -20,13 +20,15 @@ const FileCard = ({ lines, name, size, tint }: Omit<FileSpec, "id">) => (
       className="flex flex-1 flex-col gap-1 p-2"
       style={{ background: tint }}
     >
-      {lines.map((width, index) => (
-        <div
-          className="h-[3px] rounded-full bg-foreground/15"
-          key={`${name}-line-${index}`}
-          style={{ width: `${width}%` }}
-        />
-      ))}
+      {lines
+        .map((width, pos) => ({ id: `${name}-line-${pos}`, width }))
+        .map(({ id, width }) => (
+          <div
+            className="h-[3px] rounded-full bg-foreground/15"
+            key={id}
+            style={{ width: `${width}%` }}
+          />
+        ))}
     </div>
     <div className="border-foreground/10 border-t bg-background px-2 py-1">
       <p className="truncate font-medium text-[9px] text-foreground leading-tight">

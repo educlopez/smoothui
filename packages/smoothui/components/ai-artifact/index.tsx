@@ -17,7 +17,7 @@ const COPIED_RESET_MS = 1600;
 
 export type AIArtifactPane = "preview" | "code";
 
-export type AIArtifactProps = {
+export interface AIArtifactProps {
   className?: string;
   /** The raw form — source, JSON, markup. */
   code?: ReactNode;
@@ -29,7 +29,7 @@ export type AIArtifactProps = {
   preview?: ReactNode;
   /** Name the artifact so it can be referred to in conversation. */
   title: string;
-};
+}
 
 const PANES: AIArtifactPane[] = ["preview", "code"];
 

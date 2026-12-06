@@ -177,8 +177,8 @@ export default function MacTerminal({
   const [systemPrefersDark, setSystemPrefersDark] = useState(true);
 
   const isInteractive = !(autoPlay || hasStarted || shouldReduceMotion);
-  const resolvedTheme: "dark" | "light" =
-    theme === "auto" ? (systemPrefersDark ? "dark" : "light") : theme;
+  const autoTheme: "dark" | "light" = systemPrefersDark ? "dark" : "light";
+  const resolvedTheme: "dark" | "light" = theme === "auto" ? autoTheme : theme;
   const styles = THEME_STYLES[resolvedTheme];
   const resolvedMaxHeight =
     typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight;

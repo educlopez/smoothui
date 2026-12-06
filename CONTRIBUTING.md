@@ -38,16 +38,20 @@ SmoothUI is a monorepo powered by **Turborepo** and **pnpm workspaces**:
 ```
 smoothui/
 ├── apps/
-│   ├── docs/              # Next.js documentation site (main app)
-│   │   ├── content/docs/  # MDX documentation files
-│   │   ├── examples/      # Component demo files
-│   │   └── app/r/         # shadcn-compatible registry routes
-│   └── showcase/          # Component showcase app
+│   └── docs/              # Next.js documentation site (main app)
+│       ├── content/docs/  # MDX documentation files
+│       ├── examples/      # Component demo files
+│       └── app/r/         # shadcn-compatible registry routes
 ├── packages/
 │   ├── smoothui/          # Main component library
-│   │   └── components/    # Individual UI components
+│   │   ├── components/    # Individual UI components
+│   │   ├── blocks/        # Page sections
+│   │   ├── templates/     # Full surfaces
+│   │   └── lib/animation.ts # Shared springs, easings, and durations
+│   ├── smoothui-utils/    # Shared cn() and utility helpers
 │   ├── shadcn-ui/         # shadcn/ui base components
 │   ├── data/              # Shared data structures
+│   ├── cli/               # smoothui CLI
 │   └── typescript-config/ # Shared TypeScript configs
 ├── turbo.json             # Turborepo pipeline config
 └── package.json           # Root scripts and workspace config
@@ -55,7 +59,7 @@ smoothui/
 
 ## Adding New Components
 
-Every new component requires **five steps**. Missing any step will result in an incomplete implementation.
+Every new component requires **six steps**. Missing any step will result in an incomplete implementation.
 
 ### Step 1: Create the component
 
@@ -66,7 +70,7 @@ Create a directory at `packages/smoothui/components/<component-name>/` with thre
 ```tsx
 "use client";
 
-import { cn } from "@repo/shadcn-ui/lib/utils";
+import { cn } from "@repo/smoothui-utils";
 
 export type MyComponentProps = {
   className?: string;
@@ -88,7 +92,7 @@ export default MyComponent;
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "@repo/shadcn-ui": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -181,12 +185,22 @@ Export all prop types so `AutoTypeTable` can generate documentation automaticall
 
 Add your component to `apps/docs/content/docs/components/meta.json` in the appropriate section, keeping entries **alphabetically sorted** within each group.
 
+### Step 6: Capture the component index poster
+
+The `/docs/components` index renders static WebP posters rather than live examples. Capture the poster for your new or updated component and check it in the dev server:
+
+```bash
+pnpm capture:posters --force --only <component-name>
+```
+
+Do not hand-edit `apps/docs/components/gallery/component-shots.ts`.
+
 ## Code Style
 
 - **Arrow functions** over function declarations
 - **TypeScript** everywhere -- no `any` types
 - **Functional components** only -- no class components
-- **`cn()` utility** from `@repo/shadcn-ui/lib/utils` for conditional class merging
+- **`cn()` utility** from `@repo/smoothui-utils` for conditional class merging
 - **`const`** by default; `let` only when reassignment is needed
 - **Template literals** over string concatenation
 - **Destructuring** for object and array parameters
@@ -238,12 +252,12 @@ const MyAnimatedComponent = () => {
 
 ### Key Rules
 
+Import shared springs, easings, and durations from `packages/smoothui/lib/animation.ts` instead of duplicating raw numbers:
+
 - **Performance**: Only animate `transform` and `opacity` when possible
-- **Duration**: 0.2-0.25s for standard UI, max 0.4s for complex animations
-- **Springs**: Default to spring animations with `bounce <= 0.1` and explicit `duration: 0.25`
-- **Easing**: Use `cubic-bezier` values, never string easing like `"easeInOut"`
-  - Enter: `cubic-bezier(.23, 1, .32, 1)`
-  - Move: `cubic-bezier(0.645, 0.045, 0.355, 1)`
+- **Duration**: 0.2-0.3s for standard UI (`DURATION.default`), max 0.4s for complex animations (`DURATION.complex`), `DURATION_INSTANT` when reduced motion is enabled
+- **Springs**: Use `SPRING_DEFAULT` / `SPRING_SNAPPY` (or `{ type: "spring", duration, bounce }` with explicit `duration` and `bounce <= 0.1` for UI)
+- **Easing**: Use `EASE_OUT` (entering), `EASE_IN_OUT` (moving), and `EASE_LINEAR` (continuous loops) from `packages/smoothui/lib/animation.ts`, never string easing like `"easeInOut"`
 - **Hover animations**: Detect hover-capable devices before applying hover effects
 - **Hardware acceleration**: Use `transform` property, not `x`/`y` directly
 

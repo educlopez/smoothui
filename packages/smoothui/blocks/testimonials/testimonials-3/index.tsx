@@ -95,7 +95,7 @@ export function TestimonialsStars() {
                         }
                   }
                 >
-                  {Array.from({ length: 5 }).map((_, i) => (
+                  {[0, 1, 2, 3, 4].map((starSlot) => (
                     <motion.div
                       animate={
                         shouldReduceMotion
@@ -105,14 +105,14 @@ export function TestimonialsStars() {
                       initial={
                         shouldReduceMotion
                           ? { opacity: 1 }
-                          : { opacity: 0, scale: 0 }
+                          : { opacity: 0, scale: 0.95 }
                       }
-                      key={`${testimonial.name}-star-${i}`}
+                      key={`${testimonial.name}-star-${starSlot}`}
                       transition={
                         shouldReduceMotion
                           ? { duration: 0 }
                           : {
-                              delay: index * 0.15 + 0.2 + i * 0.05,
+                              delay: index * 0.15 + 0.2 + starSlot * 0.05,
                               duration: 0.3,
                               ease: [0.68, -0.55, 0.265, 1.55],
                             }
@@ -121,7 +121,7 @@ export function TestimonialsStars() {
                       <Star
                         className={cn(
                           "size-4 transition-colors duration-200",
-                          i < (testimonial.stars || 0)
+                          starSlot < (testimonial.stars || 0)
                             ? "fill-accent stroke-accent"
                             : "fill-primary stroke-border"
                         )}

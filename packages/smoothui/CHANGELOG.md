@@ -1,5 +1,38 @@
 # Changelog
 
+## [4.5.0](https://github.com/educlopez/smoothui/compare/v4.4.1...v4.5.0) (2026-12-06)
+
+
+### Features
+
+* **docs:** add approval and animation examples ([0719d20](https://github.com/educlopez/smoothui/commit/0719d205614bbde8d7f44e834f74d2ad02d2aed4))
+* **docs:** add approval and animation examples ([c4c6933](https://github.com/educlopez/smoothui/commit/c4c69333ed9bf27a6cf6462b6b89118478ef6d34))
+* **docs:** publish approval and animation examples ([b523dd3](https://github.com/educlopez/smoothui/commit/b523dd3591512031c3b58e215ef0e1689fa8908a))
+
+
+### Bug Fixes
+
+* **a11y:** enforce noSvgWithoutTitle across JSX and scope static SVGs ([#269](https://github.com/educlopez/smoothui/issues/269)) ([0fd6756](https://github.com/educlopez/smoothui/commit/0fd67561f01403a32d3623a0dfc7cd48345507ca))
+* **blocks:** enforce library motion and className rules ([#261](https://github.com/educlopez/smoothui/issues/261)) ([804c3b4](https://github.com/educlopez/smoothui/commit/804c3b49f9b1faf2d6195223c82f91169748ae61))
+* **forms:** enforce text-base md:text-sm on remaining text inputs ([#265](https://github.com/educlopez/smoothui/issues/265)) ([7ff8819](https://github.com/educlopez/smoothui/commit/7ff881984d42e1ac35a51e4eafad292157e22847))
+* **lint:** enforce top-level hooks, unused code, and a11y Biome rules ([#259](https://github.com/educlopez/smoothui/issues/259)) ([8bf0532](https://github.com/educlopez/smoothui/commit/8bf05322cc7e9a5f7d9952d4b9df7eef50a97a44))
+* **lint:** remove empty block statements and enforce noEmptyBlockStatements ([#270](https://github.com/educlopez/smoothui/issues/270)) ([ce57fa7](https://github.com/educlopez/smoothui/commit/ce57fa74a6184eab661791afc981e190bc7fd39c))
+* **motion:** replace height auto animations with CSS grid transitions ([#266](https://github.com/educlopez/smoothui/issues/266)) ([aa30de2](https://github.com/educlopez/smoothui/commit/aa30de23bbe28609b42b0aae592c2c79b18bc6f5))
+* **react:** replace array index keys and enforce noArrayIndexKey ([#271](https://github.com/educlopez/smoothui/issues/271)) ([5703daf](https://github.com/educlopez/smoothui/commit/5703daf6623b2892ff9b3ba00189a1176a01a989))
+* **tokens:** enforce semantic color tokens across blocks and components ([#267](https://github.com/educlopez/smoothui/issues/267)) ([714eba2](https://github.com/educlopez/smoothui/commit/714eba2c522041446d093e2492f6bd89c08dff82))
+
+
+### Performance
+
+* **lint:** hoist runtime regex literals and enforce useTopLevelRegex ([#274](https://github.com/educlopez/smoothui/issues/274)) ([402150e](https://github.com/educlopez/smoothui/commit/402150ebd7444bd191585722b05a6a4503165178))
+
+
+### Code Refactoring
+
+* **hooks:** extract shared useHoverCapable hook and guard against copies ([#264](https://github.com/educlopez/smoothui/issues/264)) ([daed506](https://github.com/educlopez/smoothui/commit/daed506ab638146861ce806b8792f8b3621ec4ef))
+* **lint:** flatten nested ternaries and enforce noNestedTernary ([#272](https://github.com/educlopez/smoothui/issues/272)) ([d213b98](https://github.com/educlopez/smoothui/commit/d213b98f27b70272b5a162a54e85143179fb3931))
+* **types:** normalize object types to interfaces and enforce useConsistentTypeDefinitions ([#275](https://github.com/educlopez/smoothui/issues/275)) ([0cce533](https://github.com/educlopez/smoothui/commit/0cce533b723903579456500a048b956f52467a92))
+
 ## [4.4.1](https://github.com/educlopez/smoothui/compare/v4.4.0...v4.4.1) (2026-11-30)
 
 

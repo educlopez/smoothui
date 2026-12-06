@@ -25,7 +25,7 @@ type TextSegment =
   | { type: "text"; value: string }
   | { type: "token"; id: string };
 
-type CardPosition = {
+interface CardPosition {
   left: number;
   originX: number;
   spaceAbove: number;
@@ -33,7 +33,7 @@ type CardPosition = {
   triggerBottom: number;
   triggerTop: number;
   width: number;
-};
+}
 
 const parseSegments = (text: string): TextSegment[] => {
   const segments: TextSegment[] = [];
@@ -56,23 +56,23 @@ const parseSegments = (text: string): TextSegment[] => {
   return segments;
 };
 
-export type Testimonial = {
+export interface Testimonial {
   avatar: string;
   id: string;
   name: string;
   quote: string;
   rating?: number;
   role: string;
-};
+}
 
-export type InlineTestimonialsProps = {
+export interface InlineTestimonialsProps {
   avatarSize?: number;
   className?: string;
   onOpenChange?: (id: string | null) => void;
   openId?: string | null;
   testimonials: Testimonial[];
   text: string;
-};
+}
 
 const useHoverDevice = () => {
   const [isHoverDevice, setIsHoverDevice] = useState(false);
@@ -134,23 +134,25 @@ const QuoteCard = ({
         aria-label={`Rated ${testimonial.rating} out of 5`}
         className="mt-3 flex items-center gap-0.5"
       >
-        {Array.from({ length: STAR_COUNT }, (_, position) => {
-          const filled = position < Math.round(testimonial.rating ?? 0);
-          return (
-            <Star
-              aria-hidden="true"
-              className={cn(
-                "size-3.5",
-                // Neutral: the one accent in this component is the open
-                // trigger's underline, and a row of pink stars would outrank it.
-                filled
-                  ? "fill-foreground/75 text-foreground/75"
-                  : "fill-transparent text-foreground/20"
-              )}
-              key={`${cardId}-star-${position}`}
-            />
-          );
-        })}
+        {Array.from({ length: STAR_COUNT }, (_, slot) => slot).map(
+          (position) => {
+            const filled = position < Math.round(testimonial.rating ?? 0);
+            return (
+              <Star
+                aria-hidden="true"
+                className={cn(
+                  "size-3.5",
+                  // Neutral: the one accent in this component is the open
+                  // trigger's underline, and a row of pink stars would outrank it.
+                  filled
+                    ? "fill-foreground/75 text-foreground/75"
+                    : "fill-transparent text-foreground/20"
+                )}
+                key={`${cardId}-star-${position}`}
+              />
+            );
+          }
+        )}
       </div>
     ) : null}
   </div>
@@ -342,82 +344,86 @@ const InlineTestimonials = ({
       ref={containerRef}
     >
       <p>
-        {segments.map((segment, index) => {
-          if (segment.type === "text") {
+        {segments
+          .map((segment, pos) => ({
+            id:
+              segment.type === "text"
+                ? `text-${pos}-${segment.value.slice(0, 8)}`
+                : segment.id,
+            segment,
+          }))
+          .map(({ id, segment }) => {
+            if (segment.type === "text") {
+              return <Fragment key={id}>{segment.value}</Fragment>;
+            }
+
+            const testimonial = testimonialsById.get(segment.id);
+            if (!testimonial) {
+              return null;
+            }
+
+            const isOpen = activeOpenId === testimonial.id;
+            const cardId = `inline-testimonial-${testimonial.id}`;
+
             return (
-              <Fragment key={`text-${index}-${segment.value.slice(0, 8)}`}>
-                {segment.value}
-              </Fragment>
-            );
-          }
-
-          const testimonial = testimonialsById.get(segment.id);
-          if (!testimonial) {
-            return null;
-          }
-
-          const isOpen = activeOpenId === testimonial.id;
-          const cardId = `inline-testimonial-${testimonial.id}`;
-
-          return (
-            <button
-              aria-controls={cardId}
-              aria-expanded={isOpen}
-              // An enriched word, not a chip: the name keeps the prose's size
-              // and colour, and only picks up a face and a hairline rule under
-              // it. Nothing here breaks the line's rhythm.
-              className={cn(
-                "group mx-[0.12em] inline-flex cursor-pointer items-center gap-[0.32em] rounded-[0.3em] align-middle font-medium text-foreground outline-none",
-                "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              )}
-              key={segment.id}
-              onClick={() => (isOpen ? close() : open(testimonial.id))}
-              onFocus={(event) => handleTriggerFocus(event, testimonial.id)}
-              onMouseEnter={() => {
-                if (isHoverDevice) {
-                  open(testimonial.id);
-                }
-              }}
-              onMouseLeave={() => {
-                if (isHoverDevice) {
-                  scheduleClose();
-                }
-              }}
-              ref={(node) => {
-                if (node) {
-                  triggerRefs.current.set(testimonial.id, node);
-                } else {
-                  triggerRefs.current.delete(testimonial.id);
-                }
-              }}
-              type="button"
-            >
-              <img
-                alt=""
+              <button
+                aria-controls={cardId}
+                aria-expanded={isOpen}
+                // An enriched word, not a chip: the name keeps the prose's size
+                // and colour, and only picks up a face and a hairline rule under
+                // it. Nothing here breaks the line's rhythm.
                 className={cn(
-                  "shrink-0 rounded-full object-cover ring-1 transition-[box-shadow] duration-150 ease-out",
-                  isOpen ? "ring-brand/60" : "ring-foreground/15"
+                  "group mx-[0.12em] inline-flex cursor-pointer items-center gap-[0.32em] rounded-[0.3em] align-middle font-medium text-foreground outline-none",
+                  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 )}
-                height={avatarSize}
-                src={testimonial.avatar}
-                width={avatarSize}
-              />
-              <span
-                className={cn(
-                  // leading-none keeps the rule tight under the name: without
-                  // it the span inherits the paragraph's line-height and the
-                  // underline drops to the bottom of the whole line box.
-                  "border-b-[1.5px] pb-[0.08em] leading-none transition-colors duration-150 ease-out",
-                  isOpen
-                    ? "border-brand"
-                    : "border-foreground/25 group-hover:border-foreground/50"
-                )}
+                key={segment.id}
+                onClick={() => (isOpen ? close() : open(testimonial.id))}
+                onFocus={(event) => handleTriggerFocus(event, testimonial.id)}
+                onMouseEnter={() => {
+                  if (isHoverDevice) {
+                    open(testimonial.id);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (isHoverDevice) {
+                    scheduleClose();
+                  }
+                }}
+                ref={(node) => {
+                  if (node) {
+                    triggerRefs.current.set(testimonial.id, node);
+                  } else {
+                    triggerRefs.current.delete(testimonial.id);
+                  }
+                }}
+                type="button"
               >
-                {testimonial.name}
-              </span>
-            </button>
-          );
-        })}
+                <img
+                  alt=""
+                  className={cn(
+                    "shrink-0 rounded-full object-cover ring-1 transition-[box-shadow] duration-150 ease-out",
+                    isOpen ? "ring-brand/60" : "ring-foreground/15"
+                  )}
+                  height={avatarSize}
+                  src={testimonial.avatar}
+                  width={avatarSize}
+                />
+                <span
+                  className={cn(
+                    // leading-none keeps the rule tight under the name: without
+                    // it the span inherits the paragraph's line-height and the
+                    // underline drops to the bottom of the whole line box.
+                    "border-b-[1.5px] pb-[0.08em] leading-none transition-colors duration-150 ease-out",
+                    isOpen
+                      ? "border-brand"
+                      : "border-foreground/25 group-hover:border-foreground/50"
+                  )}
+                >
+                  {testimonial.name}
+                </span>
+              </button>
+            );
+          })}
       </p>
       <AnimatePresence>
         {activeTestimonial && position ? (

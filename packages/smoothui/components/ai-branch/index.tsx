@@ -113,28 +113,30 @@ export const AIBranchMessages = ({ children }: AIBranchMessagesProps) => {
     }
   }, [childrenArray, branches, setBranches]);
 
-  return childrenArray.map((branch, index) => (
-    <motion.div
-      animate={
-        shouldReduceMotion
-          ? { opacity: index === currentBranch ? 1 : 0 }
-          : {
-              display: index === currentBranch ? "block" : "none",
-              opacity: index === currentBranch ? 1 : 0,
-              y: index === currentBranch ? 0 : 10,
-            }
-      }
-      className={cn(
-        "grid gap-2 [&>div]:pb-0",
-        index === currentBranch ? "block" : "hidden"
-      )}
-      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-      key={`branch-${index}-${currentBranch}`}
-      transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
-    >
-      {branch}
-    </motion.div>
-  ));
+  return childrenArray
+    .map((branch, pos) => ({ branch, id: `branch-${pos}`, pos }))
+    .map(({ branch, id, pos }) => (
+      <motion.div
+        animate={
+          shouldReduceMotion
+            ? { opacity: pos === currentBranch ? 1 : 0 }
+            : {
+                display: pos === currentBranch ? "block" : "none",
+                opacity: pos === currentBranch ? 1 : 0,
+                y: pos === currentBranch ? 0 : 10,
+              }
+        }
+        className={cn(
+          "grid gap-2 [&>div]:pb-0",
+          pos === currentBranch ? "block" : "hidden"
+        )}
+        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+        key={`${id}-${currentBranch}`}
+        transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
+      >
+        {branch}
+      </motion.div>
+    ));
 };
 
 export type AIBranchSelectorProps = HTMLAttributes<HTMLDivElement> & {

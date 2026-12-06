@@ -16,10 +16,10 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
-  useEffect,
   useRef,
   useState,
 } from "react";
+import { useHoverCapable } from "../../hooks/use-hover-capable";
 
 const DEFAULT_BASE_SIZE = 48;
 const DEFAULT_GAP = 10;
@@ -69,7 +69,7 @@ export interface DockProps {
   showLabels?: boolean;
 }
 
-type DockField = {
+interface DockField {
   baseSize: number;
   count: number;
   distance: number;
@@ -77,7 +77,7 @@ type DockField = {
   influence: number;
   magnification: number;
   pointer: number;
-};
+}
 
 /**
  * Raised-cosine falloff: flat near the cursor, flat at the edge of the
@@ -167,27 +167,9 @@ const solvePointer = (rendered: number, field: DockField) => {
   return probe.pointer;
 };
 
-const useHoverCapable = () => {
-  const [isHoverCapable, setIsHoverCapable] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverCapable(mediaQuery.matches);
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      setIsHoverCapable(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
-
-  return isHoverCapable;
-};
-
 type DockIconElement = HTMLAnchorElement | HTMLButtonElement;
 
-type DockIconProps = {
+interface DockIconProps {
   baseSize: number;
   fieldRef: { current: DockField };
   index: number;
@@ -203,7 +185,7 @@ type DockIconProps = {
   shouldReduceMotion: boolean;
   showTooltip: boolean;
   tabIndex: number;
-};
+}
 
 const DockIcon = ({
   baseSize,

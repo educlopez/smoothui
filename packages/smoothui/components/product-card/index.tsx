@@ -50,7 +50,7 @@ function StarIcon({ filled, half }: { filled: boolean; half?: boolean }) {
     return (
       <svg
         aria-hidden="true"
-        className="h-3.5 w-3.5 text-amber-400"
+        className="h-3.5 w-3.5 text-warning"
         viewBox="0 0 24 24"
       >
         <defs>
@@ -76,7 +76,7 @@ function StarIcon({ filled, half }: { filled: boolean; half?: boolean }) {
       aria-hidden="true"
       className={cn(
         "h-3.5 w-3.5",
-        filled ? "text-amber-400" : "text-muted-foreground/30"
+        filled ? "text-warning" : "text-muted-foreground/30"
       )}
       fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
@@ -126,7 +126,7 @@ function HeartIcon({ filled }: { filled: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      className={cn("h-4 w-4", filled ? "text-red-500" : "text-foreground")}
+      className={cn("h-4 w-4", filled ? "text-destructive" : "text-foreground")}
       fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth={filled ? 0 : 2}
@@ -151,14 +151,14 @@ function RatingStars({ rating, title }: { rating: number; title: string }) {
       aria-label={`${rating} out of 5 stars`}
       className="flex items-center gap-0.5"
     >
-      {Array.from({ length: 5 }, (_, i) => {
-        const isFilled = i < fullStars || (roundedUp && i === fullStars);
-        const isHalf = hasHalf && i === fullStars;
+      {[0, 1, 2, 3, 4].map((slot) => {
+        const isFilled = slot < fullStars || (roundedUp && slot === fullStars);
+        const isHalf = hasHalf && slot === fullStars;
         return (
           <StarIcon
             filled={isFilled}
             half={isHalf}
-            key={`star-${title}-${i}`}
+            key={`star-${title}-${slot}`}
           />
         );
       })}
@@ -265,11 +265,16 @@ export default function ProductCard({
             }
             className={cn(
               "absolute top-3 left-3 rounded-full px-2.5 py-1 font-semibold text-xs shadow-sm",
-              badge.toLowerCase() === "sale"
-                ? "bg-red-500 text-white"
-                : badge.toLowerCase() === "new"
-                  ? "bg-emerald-500 text-white"
-                  : "bg-primary text-primary-foreground"
+              (() => {
+                const normalized = badge.toLowerCase();
+                if (normalized === "sale") {
+                  return "bg-destructive text-destructive-fg";
+                }
+                if (normalized === "new") {
+                  return "bg-success text-success-foreground";
+                }
+                return "bg-primary text-primary-foreground";
+              })()
             )}
             initial={
               shouldReduceMotion
@@ -327,7 +332,7 @@ export default function ProductCard({
                 {currency}
                 {originalPrice}
               </span>
-              <span className="rounded-md bg-red-50 px-1.5 py-0.5 font-semibold text-red-600 text-xs dark:bg-red-950/40 dark:text-red-400">
+              <span className="rounded-md bg-destructive/10 px-1.5 py-0.5 font-semibold text-destructive text-xs">
                 -{discountPercent}%
               </span>
             </>
@@ -339,7 +344,7 @@ export default function ProductCard({
             aria-label={`Add ${title} to cart`}
             className={cn(
               "w-full gap-2",
-              isAdded && "bg-emerald-600 text-white hover:bg-emerald-600"
+              isAdded && "bg-success text-success-foreground hover:bg-success"
             )}
             disabled={isAdded}
             onClick={handleAddToCart}

@@ -25,7 +25,12 @@ import {
   resolveModuleName,
   sys,
 } from "typescript";
-import { getAllPackageNames, getPackage } from "../lib/package";
+import {
+  getAllPackageNameMapping,
+  getAllPackageNames,
+  getPackage,
+} from "../lib/package";
+import { createUiSdkRegistry } from "../lib/registry-ui-sdk";
 
 const require = createRequire(import.meta.url);
 
@@ -138,7 +143,9 @@ const compareCodePoints = (left: string, right: string): number => {
 // resolution walks up and finds its node_modules. It has to be apps/docs
 // specifically: pnpm does not hoist, so the repo root has none of react, motion
 // or lucide-react, and apps/docs is the only workspace carrying all of them.
+const UI_SDK = process.argv.includes("--ui-sdk");
 const PROJECT = join(import.meta.dirname, "..", ".install-check");
+const SDK_PACKAGE = /^@ui-sdk\/(core|react)(?:\/|$)/;
 
 interface PathMapping {
   item: string;
@@ -252,6 +259,7 @@ const main = async () => {
   let items = 0;
   const skipped: string[] = [];
   const typecheckGroups: TypecheckGroup[] = [];
+  const sdkMappings = new Map<string, PathMapping>();
 
   try {
     for (const [path, contents] of Object.entries(STUBS)) {
@@ -260,11 +268,27 @@ const main = async () => {
       writeFileSync(target, contents);
     }
 
-    const packageNames = await getAllPackageNames();
+    const sdk = UI_SDK ? await createUiSdkRegistry() : undefined;
+    const packageMapping = sdk ? await getAllPackageNameMapping() : undefined;
+    const packageNames = sdk ? sdk.names : await getAllPackageNames();
     packageNames.sort(compareCodePoints);
 
-    for (const name of packageNames) {
-      const item = await getPackage(name);
+    const resolvedPackages = await Promise.all(
+      packageNames.map(async (slug) => {
+        const result = await sdk?.resolve(slug);
+        if (result?.status === "unavailable") {
+          return null;
+        }
+        const name = packageMapping?.get(slug) ?? slug;
+        return { item: result?.item ?? (await getPackage(name)), name };
+      })
+    );
+
+    for (const resolved of resolvedPackages) {
+      if (!resolved) {
+        continue;
+      }
+      const { item, name } = resolved;
       if (!item.files?.length) {
         continue;
       }
@@ -318,6 +342,16 @@ const main = async () => {
         }
         written++;
       }
+      if (UI_SDK) {
+        // A consumer of a bundled SDK primitive resolves its npm dependencies
+        // even when a separate group is needed for unrelated workspace deps.
+        // Every SDK variant is pinned to the same adapter and core version.
+        for (const [pattern, { target }] of itemMappings) {
+          if (SDK_PACKAGE.test(pattern)) {
+            addPathMapping(sdkMappings, pattern, target, name);
+          }
+        }
+      }
       assignTypecheckGroup(typecheckGroups, name, itemFiles, itemMappings);
     }
 
@@ -360,10 +394,9 @@ const main = async () => {
               paths: {
                 ...TSCONFIG.compilerOptions.paths,
                 ...Object.fromEntries(
-                  [...group.mappings.entries()].map(([pattern, mapping]) => [
-                    pattern,
-                    [mapping.target],
-                  ])
+                  [...new Map([...sdkMappings, ...group.mappings])].map(
+                    ([pattern, mapping]) => [pattern, [mapping.target]]
+                  )
                 ),
               },
             },

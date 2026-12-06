@@ -9,6 +9,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 6, 2026",
+    description:
+      "Choose Vercel UI SDK from the installer without changing existing Base UI and Radix installs. The release also includes the responsive combobox and the latest docs and motion previews.",
+    href: "/docs/guides/changelog#ui-sdk-edition",
+    id: "ui-sdk-edition",
+    title: "Vercel UI SDK edition",
+    version: "December 2026",
+  },
+  {
     date: "Oct 14, 2026",
     description:
       "Registry and docs URLs for renamed packages. Old /r/{name}.json names still resolve. The CLI package is unchanged.",

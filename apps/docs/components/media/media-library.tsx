@@ -226,7 +226,7 @@ export function MediaLibrary({ assets }: { assets: MediaAsset[] }) {
           <Search aria-hidden className="size-4 text-muted-foreground" />
           <span className="sr-only">Search images</span>
           <input
-            className="min-w-0 flex-1 bg-transparent py-3 text-sm outline-none"
+            className="min-w-0 flex-1 bg-transparent py-3 text-base outline-none md:text-sm"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by name or subject…"
             type="search"

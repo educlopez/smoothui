@@ -50,6 +50,7 @@ import {
 } from "@docs/lib/git-contributor";
 import { getLastModified } from "@docs/lib/last-modified";
 import { createMetadata } from "@docs/lib/metadata";
+import { createUiSdkRegistry } from "@docs/lib/registry-ui-sdk";
 import { getSectionNav } from "@docs/lib/section-nav";
 import { getPageImage, source } from "@docs/lib/source";
 import { typeGenerator } from "@docs/mdx-components";
@@ -392,10 +393,17 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
       </nav>
     ) : null;
 
+  const sdkItem = installer
+    ? await (await createUiSdkRegistry()).resolve(installer)
+    : undefined;
   const installSection = installer ? (
     <section aria-labelledby="installation" className="docs-install-section">
       <h2 id="installation">Installation</h2>
-      <Installer addToKit={false} packageName={installer} />
+      <Installer
+        addToKit={false}
+        packageName={installer}
+        uiSdk={sdkItem !== undefined && sdkItem.status !== "unavailable"}
+      />
     </section>
   ) : null;
 
@@ -590,12 +598,11 @@ export async function generateMetadata(
   // Per-page fallback so pages without a frontmatter description don't all share
   // one generic (thin/duplicate) meta description.
   const [section] = slug;
-  const kind =
-    section === "blocks"
-      ? "block"
-      : section === "guides"
-        ? "guide"
-        : "component";
+  const SECTION_KINDS: Record<string, string> = {
+    blocks: "block",
+    guides: "guide",
+  };
+  const kind = (section ? SECTION_KINDS[section] : undefined) ?? "component";
   const description =
     page.data.description ??
     `${page.data.title} — an animated React ${kind} for shadcn/ui, built with Motion and Tailwind CSS. Copy, paste, and ship.`;

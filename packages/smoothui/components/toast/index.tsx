@@ -126,11 +126,11 @@ const KIND_ICON: Record<string, { className: string; icon: LucideIcon }> = {
   warning: { className: "text-amber-ink", icon: TriangleAlert },
 };
 
-export type ToastIconProps = {
+export interface ToastIconProps {
+  className?: string;
   /** Toast kind; `default` and unknown kinds render nothing. */
   type?: string;
-  className?: string;
-};
+}
 
 export const ToastIcon = ({ className, type }: ToastIconProps) => {
   const entry = type ? KIND_ICON[type] : undefined;

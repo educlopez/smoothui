@@ -34,7 +34,8 @@ const VIEWS = [
 
 type ViewId = (typeof VIEWS)[number]["id"];
 
-const subscribeToHydration = () => () => {};
+const noop = () => undefined;
+const subscribeToHydration = () => noop;
 const clientReady = () => true;
 const serverReady = () => false;
 
@@ -409,11 +410,12 @@ function EdgeRequestsChart({
         {bars.map((value, index) => {
           const isActive = hovered === index;
           const isDimmed = hovered !== null && !isActive;
+          const weekLabel = CHART_WEEKS[index];
           return (
             <button
-              aria-label={`${CHART_WEEKS[index]}: ${formatChartValue(seriesKey, index)}`}
+              aria-label={`${weekLabel}: ${formatChartValue(seriesKey, index)}`}
               className="group relative flex h-full flex-1 items-end outline-none"
-              key={`${seriesKey}-bar-${index}`}
+              key={`${seriesKey}-${weekLabel}`}
               onFocus={() => setHovered(index)}
               onMouseEnter={() => setHovered(index)}
               type="button"
@@ -532,7 +534,7 @@ function StudioLogo({
 }) {
   return (
     <svg
-      aria-hidden
+      aria-hidden="true"
       className={cn("h-7 w-auto text-foreground", className)}
       fill="none"
       height="28"
@@ -716,7 +718,7 @@ function LandingView() {
           >
             Meet Studio 2 — motion that ships
             <svg
-              aria-hidden
+              aria-hidden="true"
               className="size-3.5 opacity-50 transition-opacity group-hover:opacity-100"
               fill="none"
               stroke="currentColor"
@@ -1132,34 +1134,45 @@ function DashboardView() {
                               }}
                               type="button"
                             >
-                              {person ? (
-                                <img
-                                  alt=""
-                                  className="size-7 shrink-0 rounded-full object-cover ring-1 ring-foreground/10"
-                                  height={56}
-                                  src={person.src}
-                                  width={56}
-                                />
-                              ) : "mark" in item ? (
-                                <span
-                                  className={cn(
-                                    "grid size-7 shrink-0 place-items-center rounded-full font-medium text-[11px]",
-                                    item.markClass
-                                  )}
-                                >
-                                  {item.mark}
-                                </span>
-                              ) : domain ? (
-                                <ProjectLogo
-                                  className="size-7 rounded-full [&_img]:size-4"
-                                  domain={domain}
-                                  name={item.title}
-                                />
-                              ) : (
-                                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted font-medium text-[11px] text-foreground">
-                                  ·
-                                </span>
-                              )}
+                              {(() => {
+                                if (person) {
+                                  return (
+                                    <img
+                                      alt=""
+                                      className="size-7 shrink-0 rounded-full object-cover ring-1 ring-foreground/10"
+                                      height={56}
+                                      src={person.src}
+                                      width={56}
+                                    />
+                                  );
+                                }
+                                if ("mark" in item) {
+                                  return (
+                                    <span
+                                      className={cn(
+                                        "grid size-7 shrink-0 place-items-center rounded-full font-medium text-[11px]",
+                                        item.markClass
+                                      )}
+                                    >
+                                      {item.mark}
+                                    </span>
+                                  );
+                                }
+                                if (domain) {
+                                  return (
+                                    <ProjectLogo
+                                      className="size-7 rounded-full [&_img]:size-4"
+                                      domain={domain}
+                                      name={item.title}
+                                    />
+                                  );
+                                }
+                                return (
+                                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted font-medium text-[11px] text-foreground">
+                                    ·
+                                  </span>
+                                );
+                              })()}
                               <div className="min-w-0 flex-1">
                                 <p className="truncate text-foreground text-xs">
                                   {item.title}

@@ -45,13 +45,13 @@ type LivePhase = "idle" | "thinking" | "tool" | "streaming";
 const formatClock = (date: Date) =>
   `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 
-export type ChatThreadProps = {
+export interface ChatThreadProps {
   className?: string;
   /** Opens the conversation list on narrow screens, where it has no column. */
   onOpenSidebar?: () => void;
   title: string;
   turns: ChatTurn[];
-};
+}
 
 export const ChatThread = ({
   className,
@@ -537,7 +537,7 @@ const ModelPicker = ({
 
 /** The artifact's rendered pane — the real banner, not a grey box. */
 const SummerBannerPreview = () => (
-  <section className="rounded-2xl bg-gradient-to-br from-pink-200 to-sky-200 p-6 text-neutral-900">
+  <section className="rounded-2xl bg-gradient-to-br from-brand/20 to-info/20 p-6 text-foreground">
     <p className="text-[0.65rem] uppercase tracking-widest">Summer 2026</p>
     <h3 className="mt-1.5 font-semibold text-2xl">Two scoops, one price</h3>
     <p className="mt-2 max-w-sm text-sm">

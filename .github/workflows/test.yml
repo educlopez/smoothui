@@ -144,6 +144,10 @@ jobs:
         working-directory: apps/docs
         run: pnpm exec tsx scripts/verify-install.mts
 
+      - name: Verify UI SDK registry compiles when installed
+        working-directory: apps/docs
+        run: pnpm exec tsx scripts/verify-install.mts --ui-sdk
+
       # Base install verification above uses the default (Base) twin. Every
       # dual primitive is typechecked as radix-nova so a new twin cannot
       # import a sibling the payload does not ship (the class that broke

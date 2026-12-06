@@ -16,7 +16,7 @@ export const MORPH_ICON_VARIANTS = [
 
 export type MorphIconVariant = (typeof MORPH_ICON_VARIANTS)[number];
 
-export type MorphIconProps = {
+export interface MorphIconProps {
   active?: boolean;
   className?: string;
   color?: string;
@@ -25,7 +25,7 @@ export type MorphIconProps = {
   size?: number;
   strokeWidth?: number;
   variant: MorphIconVariant;
-};
+}
 
 const DEFAULT_SIZE = 24;
 const DEFAULT_STROKE_WIDTH = 2;
@@ -35,7 +35,10 @@ const MOVEMENT_EASE: [number, number, number, number] = [
 ];
 const INSTANT = { duration: 0 };
 
-type Transition = { duration: number; ease?: [number, number, number, number] };
+interface Transition {
+  duration: number;
+  ease?: [number, number, number, number];
+}
 
 const SidebarGlyph = ({
   active,
@@ -262,21 +265,8 @@ export default function MorphIcon({
     ? INSTANT
     : { duration, ease: MOVEMENT_EASE };
 
-  return (
-    <svg
-      aria-hidden={label ? undefined : "true"}
-      className={cn("shrink-0", className)}
-      fill="none"
-      height={size}
-      role={label ? "img" : undefined}
-      stroke={color}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={strokeWidth}
-      viewBox="0 0 24 24"
-      width={size}
-    >
-      {label ? <title>{label}</title> : null}
+  const glyph = (
+    <>
       {variant === "sidebar" && (
         <SidebarGlyph active={active} transition={transition} />
       )}
@@ -301,6 +291,33 @@ export default function MorphIcon({
       {variant === "check" && (
         <CheckGlyph active={active} color={color} transition={transition} />
       )}
+    </>
+  );
+
+  const svgProps = {
+    className: cn("shrink-0", className),
+    fill: "none" as const,
+    height: size,
+    stroke: color,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    strokeWidth,
+    viewBox: "0 0 24 24",
+    width: size,
+  };
+
+  if (label) {
+    return (
+      <svg role="img" {...svgProps}>
+        <title>{label}</title>
+        {glyph}
+      </svg>
+    );
+  }
+
+  return (
+    <svg aria-hidden="true" {...svgProps}>
+      {glyph}
     </svg>
   );
 }

@@ -47,7 +47,7 @@ describe("GithubStarsAnimation", () => {
   it("renders without throwing", () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(() => new Promise(() => {}))
+      vi.fn(() => new Promise<Response>(() => undefined))
     );
     const { container } = render(<Component />);
     expect(container).toBeInTheDocument();
@@ -56,7 +56,7 @@ describe("GithubStarsAnimation", () => {
   it("shows a loading skeleton while fetching", () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(() => new Promise(() => {}))
+      vi.fn(() => new Promise<Response>(() => undefined))
     );
     const { container } = render(<Component />);
     expect(container.querySelectorAll(".animate-pulse").length).toBeGreaterThan(

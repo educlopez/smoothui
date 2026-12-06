@@ -207,12 +207,12 @@ export default function SwapPanel({
   const isBusy = status === "quoting" || status === "submitting";
   const outputFormatted = decimalFormatter.format(quote?.output ?? 0);
 
-  const actionLabel =
-    status === "submitting"
-      ? "Swapping…"
-      : status === "error"
-        ? "Try again"
-        : "Review swap";
+  let actionLabel = "Review swap";
+  if (status === "submitting") {
+    actionLabel = "Swapping…";
+  } else if (status === "error") {
+    actionLabel = "Try again";
+  }
 
   const handleFlip = () => {
     setFlipped((prev) => !prev);
