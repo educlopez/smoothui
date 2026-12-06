@@ -3,15 +3,15 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 
-type BundleSizeEntry = {
-  minified: number;
+interface BundleSizeEntry {
   gzipped: number;
-};
+  minified: number;
+}
 
-type BundleSizeManifest = {
-  generatedAt: string;
+interface BundleSizeManifest {
   components: Record<string, BundleSizeEntry>;
-};
+  generatedAt: string;
+}
 
 /**
  * Global externals that are always excluded from bundle size measurement.

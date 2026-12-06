@@ -461,7 +461,7 @@ export default function AppleInvites({
                       className="rounded-full"
                       draggable={false}
                       height={avatarSize}
-                      key={`participant-${participant.avatar}-${idx}`}
+                      key={`participant-${participant.avatar}`}
                       src={participant.avatar}
                       style={{
                         height: `${avatarSize}px`,

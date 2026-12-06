@@ -40,13 +40,13 @@ export type ChatTurn =
       tool?: { args: string; name: string; result: string; summary: string };
     };
 
-export type ChatConversation = {
+export interface ChatConversation {
   /** Sidebar grouping label — real products group by recency, so this does. */
   group: string;
   id: string;
   title: string;
   turns: ChatTurn[];
-};
+}
 
 const RETIRE_FLAVOUR: ChatTurn[] = [
   {
@@ -169,7 +169,7 @@ const SUMMER_CAMPAIGN: ChatTurn[] = [
   {
     artifact: {
       code: `export const SummerBanner = () => (
-  <section className="rounded-3xl bg-gradient-to-br from-pink-200 to-sky-200 p-10">
+  <section className="rounded-3xl bg-gradient-to-br from-brand/20 to-info/20 p-10">
     <p className="text-sm uppercase tracking-widest">Summer 2026</p>
     <h2 className="mt-2 text-4xl font-semibold">Two scoops, one price</h2>
     <p className="mt-3 max-w-sm text-sm">

@@ -444,7 +444,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
                     height={20}
                     src={item.avatar}
                     style={{
-                      boxShadow: "0 0 0 1px var(--border-secondary, #e0e0e0)",
+                      boxShadow: "0 0 0 1px var(--border)",
                     }}
                     width={20}
                   />
@@ -475,7 +475,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
                 "h-2 w-2 cursor-pointer rounded-full transition-[scale,background-color,box-shadow] duration-200 focus:outline-none focus:ring-1 focus:ring-brand focus:ring-offset-1",
                 i === currentIndex
                   ? "scale-125 bg-brand"
-                  : "bg-gray-300 hover:bg-gray-400"
+                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
               )}
               key={`scrollable-indicator-${items[i]?.id || i}`}
               onClick={() => {

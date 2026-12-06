@@ -7,21 +7,21 @@ import {
 } from "@docs/lib/primitives-inventory";
 import { source } from "@docs/lib/source";
 
-export type GalleryComponentMeta = {
-  slug: string;
-  title: string;
-  description: string;
-  icon?: string;
-  category: string;
-  installer?: string;
-  href: string;
-  /** available = docs + install; planned = listed but disabled in gallery */
-  status?: "available" | "planned";
+export interface GalleryComponentMeta {
   bundleSize?: {
     minified: number;
     gzipped: number;
   };
-};
+  category: string;
+  description: string;
+  href: string;
+  icon?: string;
+  installer?: string;
+  slug: string;
+  /** available = docs + install; planned = listed but disabled in gallery */
+  status?: "available" | "planned";
+  title: string;
+}
 
 /**
  * Section separator pattern in meta.json pages array.

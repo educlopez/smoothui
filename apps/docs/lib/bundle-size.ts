@@ -1,14 +1,14 @@
 import bundleSizeManifest from "@docs/lib/generated/bundle-sizes.json";
 
-type BundleSizeEntry = {
-  minified: number;
+interface BundleSizeEntry {
   gzipped: number;
-};
+  minified: number;
+}
 
-type BundleSizeManifest = {
-  generatedAt?: string;
+interface BundleSizeManifest {
   components?: Record<string, BundleSizeEntry>;
-};
+  generatedAt?: string;
+}
 
 const manifest = bundleSizeManifest as BundleSizeManifest;
 

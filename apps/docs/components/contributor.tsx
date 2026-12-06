@@ -118,7 +118,9 @@ export const Contributor = ({
                 "relative h-6 w-6 overflow-hidden rounded-full border border-border transition-transform hover:z-10 hover:scale-110";
 
               return (
-                <Tooltip key={`${contributor.email}-${index}`}>
+                <Tooltip
+                  key={contributor.email || contributor.url || contributor.name}
+                >
                   {contributor.url ? (
                     <TooltipTrigger asChild>
                       <a

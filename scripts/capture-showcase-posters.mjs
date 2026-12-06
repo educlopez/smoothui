@@ -98,7 +98,6 @@ try {
   for (const id of ids) {
     const sizes = {};
     for (const [kind, viewport] of Object.entries(VIEWS)) {
-      // biome-ignore lint/performance/noAwaitInLoops: capture in one reused page and viewport
       sizes[kind] = await capture(page, id, kind, viewport);
     }
     posters[id] = sizes;

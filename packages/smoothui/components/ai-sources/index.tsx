@@ -18,7 +18,7 @@ const STACK_OVERLAP_PX = 8;
 const FAN_GAP_PX = 3;
 const ROW_STAGGER = 0.035;
 
-export type AISource = {
+export interface AISource {
   /**
    * The source's mark — a real isotype or an `<img>`, never a letter.
    *
@@ -32,20 +32,22 @@ export type AISource = {
   snippet?: string;
   title: string;
   url: string;
-};
+}
 
-export type AISourcesProps = {
+export interface AISourcesProps {
   className?: string;
   /** Start expanded. */
   defaultOpen?: boolean;
   /** Label before the stack, e.g. "Sources". */
   label?: string;
   sources: AISource[];
-};
+}
+
+const WWW_PREFIX_REGEX = /^www\./;
 
 const hostOf = (url: string): string => {
   try {
-    return new URL(url).hostname.replace(/^www\./, "");
+    return new URL(url).hostname.replace(WWW_PREFIX_REGEX, "");
   } catch {
     return url;
   }
@@ -105,23 +107,27 @@ const AISources = ({
         type="button"
       >
         <span className="flex items-center">
-          {stacked.map((source, index) => (
-            <motion.span
-              animate={{
-                marginLeft:
-                  index === 0 ? 0 : fanned ? FAN_GAP_PX : -STACK_OVERLAP_PX,
-              }}
-              className="relative block"
-              key={source.id}
-              // The same layoutId as the row's favicon, so the icon travels
-              // instead of one disappearing while another appears.
-              layoutId={isOpen ? undefined : `${layoutPrefix}-${source.id}`}
-              style={{ zIndex: stacked.length - index }}
-              transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
-            >
-              <Favicon size={18} source={source} />
-            </motion.span>
-          ))}
+          {stacked.map((source, index) => {
+            const offset = fanned ? FAN_GAP_PX : -STACK_OVERLAP_PX;
+            return (
+              <motion.span
+                animate={{
+                  marginLeft: index === 0 ? 0 : offset,
+                }}
+                className="relative block"
+                key={source.id}
+                // The same layoutId as the row's favicon, so the icon travels
+                // instead of one disappearing while another appears.
+                layoutId={isOpen ? undefined : `${layoutPrefix}-${source.id}`}
+                style={{ zIndex: stacked.length - index }}
+                transition={
+                  shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                }
+              >
+                <Favicon size={18} source={source} />
+              </motion.span>
+            );
+          })}
           {overflow > 0 && (
             <span className="ml-1 tabular-nums">+{overflow}</span>
           )}
@@ -140,71 +146,75 @@ const AISources = ({
 
       <AnimatePresence initial={false}>
         {isOpen ? (
-          <motion.ul
-            animate={{ height: "auto", opacity: 1 }}
-            className="mt-1 list-none overflow-hidden"
+          <motion.div
+            animate={{ gridTemplateRows: "1fr", opacity: 1 }}
+            className="grid overflow-hidden"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
-                : { height: 0, opacity: 0 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             initial={
               shouldReduceMotion
-                ? { height: "auto", opacity: 1 }
-                : { height: 0, opacity: 0 }
+                ? { gridTemplateRows: "1fr", opacity: 1 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
                 : {
-                    height: SPRING_DEFAULT,
+                    gridTemplateRows: { duration: 0.25, ease: EASE_OUT },
                     opacity: { duration: 0.18, ease: EASE_OUT },
                   }
             }
           >
-            {sources.map((source, index) => (
-              <motion.li
-                animate={{ opacity: 1, y: 0 }}
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 4 }
-                }
-                key={source.id}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { ...SPRING_DEFAULT, delay: index * ROW_STAGGER }
-                }
-              >
-                <a
-                  className="flex items-start gap-2.5 rounded-lg px-1 py-1.5 no-underline transition-colors hover:bg-muted"
-                  href={source.url}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <motion.span
-                    className="mt-0.5 block shrink-0"
-                    layoutId={`${layoutPrefix}-${source.id}`}
+            <div className="min-h-0 overflow-hidden">
+              <ul className="mt-1 list-none">
+                {sources.map((source, index) => (
+                  <motion.li
+                    animate={{ opacity: 1, y: 0 }}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: 4 }
+                    }
+                    key={source.id}
                     transition={
-                      shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { ...SPRING_DEFAULT, delay: index * ROW_STAGGER }
                     }
                   >
-                    <Favicon size={18} source={source} />
-                  </motion.span>
+                    <a
+                      className="flex items-start gap-2.5 rounded-lg px-1 py-1.5 no-underline transition-colors hover:bg-muted"
+                      href={source.url}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <motion.span
+                        className="mt-0.5 block shrink-0"
+                        layoutId={`${layoutPrefix}-${source.id}`}
+                        transition={
+                          shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                        }
+                      >
+                        <Favicon size={18} source={source} />
+                      </motion.span>
 
-                  <span className="min-w-0">
-                    <span className="block truncate font-medium text-foreground text-sm">
-                      {source.title}
-                    </span>
-                    <span className="block truncate text-muted-foreground text-xs">
-                      {source.snippet ?? hostOf(source.url)}
-                    </span>
-                  </span>
-                </a>
-              </motion.li>
-            ))}
-          </motion.ul>
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium text-foreground text-sm">
+                          {source.title}
+                        </span>
+                        <span className="block truncate text-muted-foreground text-xs">
+                          {source.snippet ?? hostOf(source.url)}
+                        </span>
+                      </span>
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
         ) : null}
       </AnimatePresence>
     </div>

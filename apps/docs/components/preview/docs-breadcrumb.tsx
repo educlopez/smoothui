@@ -3,12 +3,12 @@
 import { useSidebar } from "fumadocs-ui/components/sidebar/base";
 import { PanelLeft } from "lucide-react";
 
-export type DocsBreadcrumbProps = {
+export interface DocsBreadcrumbProps {
   /** e.g. "Components". */
   section: string;
   /** e.g. "Siri Orb". */
   title: string;
-};
+}
 
 /**
  * Breadcrumb that doubles as the sidebar handle.

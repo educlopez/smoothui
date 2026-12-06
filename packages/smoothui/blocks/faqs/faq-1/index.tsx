@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@repo/smoothui-utils";
 import {
   Activity,
   Clock,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
+import { EASE_IN_OUT } from "../../../lib/animation";
 
 const ANIMATION_DURATION = 0.3;
 const SPRING_STIFFNESS = 500;
@@ -157,11 +159,12 @@ export function FaqsGrid({
           <div className="flex flex-wrap gap-2 border-border border-b">
             {categories.map((category, index) => (
               <motion.button
-                className={`relative cursor-pointer rounded-t-lg px-4 py-2 font-medium text-sm transition-all duration-200 ${
+                className={cn(
+                  "relative cursor-pointer rounded-t-lg px-4 py-2 font-medium text-sm transition-colors duration-200",
                   activeTab === index
                     ? "bg-background text-brand"
                     : "border-transparent text-muted-foreground hover:border-border/50 hover:text-foreground"
-                }`}
+                )}
                 key={category.id}
                 onClick={() => setActiveTab(index)}
                 type="button"
@@ -211,7 +214,7 @@ export function FaqsGrid({
               transition={
                 shouldReduceMotion
                   ? { duration: 0 }
-                  : { duration: ANIMATION_DURATION, ease: "easeInOut" }
+                  : { duration: ANIMATION_DURATION, ease: EASE_IN_OUT }
               }
             >
               <div className="space-y-6">

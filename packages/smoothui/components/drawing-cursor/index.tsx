@@ -5,12 +5,12 @@ import { useReducedMotion } from "motion/react";
 import type { ReactNode, Ref } from "react";
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
 
-export type DrawingCursorHandle = {
+export interface DrawingCursorHandle {
   clear: () => void;
   toDataURL: (type?: string, quality?: number) => string;
-};
+}
 
-export type DrawingCursorProps = {
+export interface DrawingCursorProps {
   blend?: GlobalCompositeOperation;
   children?: ReactNode;
   className?: string;
@@ -22,12 +22,19 @@ export type DrawingCursorProps = {
   ref?: Ref<DrawingCursorHandle>;
   smoothing?: number;
   taper?: boolean;
-};
+}
 
-type StrokePoint = { time: number; width: number; x: number; y: number };
-type Stroke = { points: StrokePoint[] };
+interface StrokePoint {
+  time: number;
+  width: number;
+  x: number;
+  y: number;
+}
+interface Stroke {
+  points: StrokePoint[];
+}
 
-const DEFAULT_COLOR = "var(--color-brand, #6366f1)";
+const DEFAULT_COLOR = "var(--color-brand)";
 const DEFAULT_LINE_WIDTH = 3;
 const DEFAULT_DECAY = 800;
 const DEFAULT_SMOOTHING = 0.5;

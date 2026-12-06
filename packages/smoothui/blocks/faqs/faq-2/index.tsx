@@ -124,7 +124,7 @@ export function FaqsAccordion({
               whileTap={shouldReduceMotion ? {} : { scale: TAP_SCALE }}
             >
               <AccordionItem
-                className="overflow-hidden rounded-2xl border border-border bg-background transition-all hover:border-brand hover:shadow-lg"
+                className="overflow-hidden rounded-2xl border border-border bg-background transition-[border-color,box-shadow] hover:border-brand hover:shadow-lg"
                 value={faq.question}
               >
                 <AccordionHeader>

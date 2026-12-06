@@ -2,10 +2,10 @@ import { formatSize, getBundleSize } from "@docs/lib/bundle-size";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import { Package } from "lucide-react";
 
-export type BundleSizeBadgeProps = {
-  slug: string;
+export interface BundleSizeBadgeProps {
   className?: string;
-};
+  slug: string;
+}
 
 /**
  * Server Component that displays the gzipped bundle size for a component.

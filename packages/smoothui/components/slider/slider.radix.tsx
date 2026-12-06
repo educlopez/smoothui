@@ -11,10 +11,10 @@ export type SliderRootProps = ComponentProps<typeof SliderPrimitive.Root> & {
   children?: ReactNode;
 };
 
-export type SliderControlProps = {
-  className?: string;
+export interface SliderControlProps {
   children?: ReactNode;
-};
+  className?: string;
+}
 
 export type SliderTrackProps = ComponentProps<typeof SliderPrimitive.Track> & {
   className?: string;

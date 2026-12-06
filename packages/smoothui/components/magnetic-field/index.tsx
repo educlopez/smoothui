@@ -12,12 +12,12 @@ import { useEffect, useRef, useState } from "react";
 
 export type MagneticFieldMode = "attract" | "repel" | "orbit";
 
-export type MagneticFieldItem = {
+export interface MagneticFieldItem {
   element: ReactElement;
   id: string;
-};
+}
 
-export type MagneticFieldProps = {
+export interface MagneticFieldProps {
   children?: ReactNode;
   className?: string;
   damping?: number;
@@ -28,9 +28,9 @@ export type MagneticFieldProps = {
   rotate?: boolean;
   stiffness?: number;
   strength?: number;
-};
+}
 
-type ParticipantState = {
+interface ParticipantState {
   centerX: number;
   centerY: number;
   rotate: MotionValue<number>;
@@ -39,7 +39,7 @@ type ParticipantState = {
   vy: number;
   x: MotionValue<number>;
   y: MotionValue<number>;
-};
+}
 
 const DEFAULT_RADIUS = 160;
 const DEFAULT_STRENGTH = 0.35;

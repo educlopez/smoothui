@@ -13,19 +13,19 @@ const SPRING_DEFAULT = {
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const CHOICE_STAGGER = 0.03;
 
-export type AIApprovalOption = {
+export interface AIApprovalOption {
   /** Marks the option as the destructive one, e.g. "Delete everything". */
   destructive?: boolean;
   /** Secondary line under the label. */
   detail?: string;
   id: string;
   label: string;
-};
+}
 
-export type AIApprovalProps = {
-  className?: string;
+export interface AIApprovalProps {
   /** Extra context under the question. */
   children?: ReactNode;
+  className?: string;
   /** Called once, with the chosen option. */
   onDecide?: (option: AIApprovalOption) => void;
   options: AIApprovalOption[];
@@ -33,7 +33,7 @@ export type AIApprovalProps = {
   question: string;
   /** Render already-resolved, e.g. when replaying a transcript. */
   resolvedId?: string;
-};
+}
 
 /**
  * The card an agent puts up before it acts.

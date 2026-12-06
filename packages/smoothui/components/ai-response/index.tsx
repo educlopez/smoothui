@@ -25,7 +25,7 @@ const TOKEN_SPLIT = /(\s+|\[\d+\])/;
 const HAS_WORD_CHARACTER = /[\p{L}\p{N}]/u;
 const WHITESPACE_ONLY = /^\s+$/;
 
-export type AIResponseCitation = {
+export interface AIResponseCitation {
   id: string;
   /** The number shown in the pill, matching the `[n]` marker in the text. */
   index: number;
@@ -39,9 +39,9 @@ export type AIResponseCitation = {
    * text instead of a dead link.
    */
   url?: string;
-};
+}
 
-export type AIResponseProps = {
+export interface AIResponseProps {
   /** Sources referenced by `[n]` markers in the text. */
   citations?: AIResponseCitation[];
   className?: string;
@@ -49,12 +49,12 @@ export type AIResponseProps = {
   isStreaming?: boolean;
   /** The response so far. Re-render it as it grows. */
   text: string;
-};
+}
 
-type Token = {
+interface Token {
   citation?: AIResponseCitation;
   value: string;
-};
+}
 
 const tokenize = (text: string, citations: AIResponseCitation[]): Token[] =>
   text

@@ -1,6 +1,6 @@
 const BASE_URL = "https://smoothui.dev";
 
-type ComponentSchemaProps = {
+interface ComponentSchemaProps {
   /** npm packages the component needs, from the `dependencies` frontmatter. */
   dependencies?: string[];
   description: string;
@@ -9,7 +9,7 @@ type ComponentSchemaProps = {
   /** `["components", "magnetic-button"]` */
   slugs: string[];
   title: string;
-};
+}
 
 /**
  * Page-level structured data for a component, block or template page.
@@ -20,9 +20,8 @@ type ComponentSchemaProps = {
  * `SoftwareSourceCode` it is about is the honest reading of a component page: an
  * article documenting a piece of source you can install.
  *
- * The install command is modelled as the `installUrl` of a `SoftwareApplication`
- * action rather than prose, so an assistant answering "how do I install this" has
- * the exact command as data instead of having to parse the page.
+ * The shadcn registry JSON encodes the source and its dependencies. It is not
+ * a standalone application, so link it as a media object of the source code.
  */
 export function ComponentSchema({
   dependencies,
@@ -36,6 +35,15 @@ export function ComponentSchema({
   const sourceCode = installer
     ? {
         "@type": "SoftwareSourceCode",
+        associatedMedia: {
+          "@type": "MediaObject",
+          contentUrl: `${BASE_URL}/r/${installer}.json`,
+          description: dependencies?.length
+            ? `Dependencies listed in the docs: ${dependencies.join(", ")}`
+            : undefined,
+          encodingFormat: "application/json",
+          name: `${title} shadcn registry item`,
+        },
         codeRepository: "https://github.com/educlopez/smoothui",
         description,
         license: "https://opensource.org/licenses/MIT",
@@ -45,23 +53,6 @@ export function ComponentSchema({
           name: "TypeScript",
         },
         runtimePlatform: "React",
-        // The registry item is the installable artefact behind the article.
-        targetProduct: {
-          "@type": "SoftwareApplication",
-          applicationCategory: "DeveloperApplication",
-          installUrl: `${BASE_URL}/r/${installer}.json`,
-          name: `SmoothUI ${title}`,
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-          },
-          operatingSystem: "Any",
-          softwareRequirements:
-            dependencies && dependencies.length > 0
-              ? dependencies.join(", ")
-              : undefined,
-        },
         url: pageUrl,
       }
     : undefined;

@@ -12,18 +12,18 @@ const SPRING_DEFAULT = {
 };
 const STAGGER_SECONDS = 0.045;
 
-export type AISuggestion = {
+export interface AISuggestion {
   id: string;
   label: string;
-};
+}
 
-export type AISuggestionsProps = {
+export interface AISuggestionsProps {
   className?: string;
   /** Optional heading, e.g. "Follow-ups". */
   label?: string;
   onSelect?: (suggestion: AISuggestion) => void;
   suggestions: AISuggestion[];
-};
+}
 
 /**
  * Distance from the middle of the row, so the stagger radiates outwards from the

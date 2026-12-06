@@ -8,20 +8,18 @@ const items: DropdownMenuItemConfig[] = [
   {
     key: "profile",
     label: "Profile",
-    onSelect: () => {},
     shortcut: "\u2318P",
   },
   {
     key: "settings",
     label: "Settings",
-    onSelect: () => {},
     shortcut: "\u2318,",
   },
   { key: "sep-1", label: "", separator: true },
   {
     children: [
-      { key: "invite", label: "Invite Members", onSelect: () => {} },
-      { key: "manage", label: "Manage Team", onSelect: () => {} },
+      { key: "invite", label: "Invite Members" },
+      { key: "manage", label: "Manage Team" },
     ],
     key: "team",
     label: "Team",
@@ -30,7 +28,6 @@ const items: DropdownMenuItemConfig[] = [
   {
     key: "logout",
     label: "Log Out",
-    onSelect: () => {},
     shortcut: "\u2318Q",
     variant: "destructive",
   },

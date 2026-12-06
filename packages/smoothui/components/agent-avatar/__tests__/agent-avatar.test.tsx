@@ -3,24 +3,24 @@ import { axe } from "vitest-axe";
 import { render } from "../../../test-utils/render";
 import AgentAvatar from "../index";
 
-type MockContext2D = {
+interface MockContext2D {
   arc: ReturnType<typeof vi.fn>;
   beginPath: ReturnType<typeof vi.fn>;
   clearRect: ReturnType<typeof vi.fn>;
   clip: ReturnType<typeof vi.fn>;
   fillRect: ReturnType<typeof vi.fn>;
+  fillStyle: string;
+  globalCompositeOperation: string;
+  lineWidth: number;
   restore: ReturnType<typeof vi.fn>;
   save: ReturnType<typeof vi.fn>;
   scale: ReturnType<typeof vi.fn>;
-  stroke: ReturnType<typeof vi.fn>;
-  translate: ReturnType<typeof vi.fn>;
-  fillStyle: string;
   shadowBlur: number;
   shadowColor: string;
+  stroke: ReturnType<typeof vi.fn>;
   strokeStyle: string;
-  lineWidth: number;
-  globalCompositeOperation: string;
-};
+  translate: ReturnType<typeof vi.fn>;
+}
 
 const createMockContext = (): MockContext2D => ({
   arc: vi.fn(),

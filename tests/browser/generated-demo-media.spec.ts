@@ -85,7 +85,6 @@ for (const width of [390, 1440]) {
       await expect(images.first()).toHaveJSProperty("complete", true);
       if (demo === "phototab") {
         for (const name of ["Sea", "Forest", "Mountains"]) {
-          // biome-ignore lint/performance/noAwaitInLoops: Tabs must be activated sequentially.
           await page.getByRole("tab", { exact: true, name }).click();
           await expect(
             page.getByRole("img", { exact: true, name })

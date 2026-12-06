@@ -13,7 +13,7 @@ export const PAGE_PRELOADER_VARIANTS = [
 
 export type PagePreloaderVariant = (typeof PAGE_PRELOADER_VARIANTS)[number];
 
-export type PagePreloaderProps = {
+export interface PagePreloaderProps {
   /** Whether the overlay is showing. Omit to let the component manage itself. */
   active?: boolean;
   /** Tailwind class(es) used to fill the overlay pieces. */
@@ -32,7 +32,7 @@ export type PagePreloaderProps = {
   variant?: PagePreloaderVariant;
   /** Words cycled by the "words" variant while holding. */
   words?: string[];
-};
+}
 
 type Stage = "idle" | "hold" | "exiting";
 
@@ -93,11 +93,11 @@ const getExitDurationMs = (
   }
 };
 
-type VariantProps = {
+interface VariantProps {
   background: string;
   shouldReduceMotion: boolean;
   stage: Stage;
-};
+}
 
 const CurtainVariant = ({
   background,
@@ -109,28 +109,23 @@ const CurtainVariant = ({
     ? { duration: 0 }
     : { duration: CURTAIN_EXIT_S, ease: EASE_MOVE };
 
+  const leftExit = shouldReduceMotion
+    ? { opacity: 0 }
+    : { opacity: 1, x: "-100%" };
+  const rightExit = shouldReduceMotion
+    ? { opacity: 0 }
+    : { opacity: 1, x: "100%" };
+
   return (
     <div aria-hidden="true" className="absolute inset-0 flex">
       <motion.div
-        animate={
-          exiting
-            ? shouldReduceMotion
-              ? { opacity: 0 }
-              : { opacity: 1, x: "-100%" }
-            : { opacity: 1, x: 0 }
-        }
+        animate={exiting ? leftExit : { opacity: 1, x: 0 }}
         className={cn("h-full w-1/2", background)}
         initial={false}
         transition={transition}
       />
       <motion.div
-        animate={
-          exiting
-            ? shouldReduceMotion
-              ? { opacity: 0 }
-              : { opacity: 1, x: "100%" }
-            : { opacity: 1, x: 0 }
-        }
+        animate={exiting ? rightExit : { opacity: 1, x: 0 }}
         className={cn("h-full w-1/2", background)}
         initial={false}
         transition={transition}
@@ -146,18 +141,15 @@ const StairsVariant = ({
   stage,
 }: VariantProps & { columns: number }) => {
   const exiting = stage === "exiting";
+  const stairExit = shouldReduceMotion
+    ? { opacity: 0 }
+    : { opacity: 1, scaleY: 0 };
 
   return (
     <div aria-hidden="true" className="absolute inset-0 flex">
       {Array.from({ length: columns }, (_, index) => (
         <motion.div
-          animate={
-            exiting
-              ? shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 1, scaleY: 0 }
-              : { opacity: 1, scaleY: 1 }
-          }
+          animate={exiting ? stairExit : { opacity: 1, scaleY: 1 }}
           className={cn("h-full flex-1", background)}
           initial={false}
           // biome-ignore lint/suspicious/noArrayIndexKey: columns are positional decorative tiles
@@ -228,15 +220,13 @@ const WordsVariant = ({
 }: VariantProps & { wordIndex: number; words: string[] }) => {
   const exiting = stage === "exiting";
 
+  const wordsExit = shouldReduceMotion
+    ? { opacity: 0 }
+    : { opacity: 1, y: "-100%" };
+
   return (
     <motion.div
-      animate={
-        exiting
-          ? shouldReduceMotion
-            ? { opacity: 0 }
-            : { opacity: 1, y: "-100%" }
-          : { opacity: 1, y: 0 }
-      }
+      animate={exiting ? wordsExit : { opacity: 1, y: 0 }}
       aria-hidden="true"
       className={cn(
         "absolute inset-0 flex items-center justify-center overflow-hidden",

@@ -192,7 +192,6 @@ const startServer = async (): Promise<ChildProcess | undefined> => {
 
   const deadline = Date.now() + 120_000;
   while (Date.now() < deadline) {
-    // biome-ignore lint/performance/noAwaitInLoops: the probe is the wait for the dev server
     const up = await serverIsUp();
     if (up) {
       return child;
@@ -423,7 +422,6 @@ const main = async () => {
             continue;
           }
           try {
-            // biome-ignore lint/performance/noAwaitInLoops: one page captures slugs one after another
             await captureSlug(page, slug);
             console.log(`  ${index + 1}/${pending.length} ${slug}`);
           } catch (error) {

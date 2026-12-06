@@ -11,11 +11,11 @@ import { join, relative } from "node:path";
  * cannot see when a file was added. The committed manifest is what ships.
  */
 
-type AddedManifest = {
+interface AddedManifest {
   /** Docs slug (`components/ai-tool-call`) → ISO date the page first appeared. */
   added: Record<string, string>;
   generatedAt: string;
-};
+}
 
 const REPO_ROOT = join(import.meta.dirname, "..");
 const DOCS_CONTENT_DIR = join(

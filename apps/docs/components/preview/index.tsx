@@ -56,27 +56,35 @@ async function addSharedComponents(
     .map((c) => c.trim())
     .filter((c) => !c.startsWith("type "));
 
-  for (const component of importedComponents) {
-    const fileName = COMPONENT_NAME_MAP[component] || component.toLowerCase();
-
-    try {
+  const sharedEntries = await Promise.all(
+    importedComponents.map(async (component) => {
+      const fileName = COMPONENT_NAME_MAP[component] || component.toLowerCase();
       const sharedPath = join(
         SMOOTHUI_ROOT,
         "blocks",
         "shared",
         `${fileName}.tsx`
       );
-      const sharedSource = await readFile(sharedPath, "utf-8");
-
-      if (!sourceComponents.some((s) => s.name === `shared/${fileName}`)) {
-        sourceComponents.push({
-          name: `shared/${fileName}`,
-          source: sharedSource,
-          target: toInstallTarget(sharedPath),
-        });
+      try {
+        const sharedSource = await readFile(sharedPath, "utf-8");
+        return { fileName, sharedPath, sharedSource };
+      } catch {
+        // skip if shared component not found
+        return null;
       }
-    } catch {
-      // skip if shared component not found
+    })
+  );
+
+  for (const entry of sharedEntries) {
+    if (
+      entry &&
+      !sourceComponents.some((s) => s.name === `shared/${entry.fileName}`)
+    ) {
+      sourceComponents.push({
+        name: `shared/${entry.fileName}`,
+        source: entry.sharedSource,
+        target: toInstallTarget(entry.sharedPath),
+      });
     }
   }
 }
@@ -157,11 +165,16 @@ const SMOOTHUI_ROOT = join(process.cwd(), "..", "..", "packages", "smoothui");
 const SHADCN_UI_ROOT = join(process.cwd(), "..", "..", "packages", "shadcn-ui");
 
 const readFirstExisting = async (filePaths: string[]) => {
-  for (const filePath of filePaths) {
-    const source = await readOptionalFile(filePath);
+  const results = await Promise.all(
+    filePaths.map(async (filePath) => ({
+      path: filePath,
+      source: await readOptionalFile(filePath),
+    }))
+  );
 
-    if (source) {
-      return { path: filePath, source };
+  for (const result of results) {
+    if (result.source) {
+      return { path: result.path, source: result.source };
     }
   }
 
@@ -208,11 +221,16 @@ const resolveRelativeImportPath = async (
     }
   }
 
-  for (const candidate of candidates) {
-    const source = await readOptionalFile(candidate);
+  const candidateResults = await Promise.all(
+    candidates.map(async (candidate) => ({
+      filePath: candidate,
+      source: await readOptionalFile(candidate),
+    }))
+  );
 
-    if (source) {
-      return { filePath: candidate, source };
+  for (const result of candidateResults) {
+    if (result.source) {
+      return { filePath: result.filePath, source: result.source };
     }
   }
 
@@ -248,12 +266,15 @@ const collectRelativeSources = async ({
     match = RELATIVE_IMPORT_REGEX.exec(source);
   }
 
-  for (const importSpecifier of importMatches) {
-    const resolved = await resolveRelativeImportPath(
-      dirname(filePath),
-      importSpecifier
-    );
+  const resolvedImports = await Promise.all(
+    [...importMatches].map((importSpecifier) =>
+      resolveRelativeImportPath(dirname(filePath), importSpecifier)
+    )
+  );
 
+  const nestedTasks: Promise<void>[] = [];
+
+  for (const resolved of resolvedImports) {
     if (!resolved) {
       continue;
     }
@@ -284,15 +305,19 @@ const collectRelativeSources = async ({
       target: toInstallTarget(resolvedPath),
     });
 
-    await collectRelativeSources({
-      addSourceComponent,
-      baseDir,
-      filePath: resolvedPath,
-      processedFilePaths,
-      rootName,
-      source: resolvedSource,
-    });
+    nestedTasks.push(
+      collectRelativeSources({
+        addSourceComponent,
+        baseDir,
+        filePath: resolvedPath,
+        processedFilePaths,
+        rootName,
+        source: resolvedSource,
+      })
+    );
   }
+
+  await Promise.all(nestedTasks);
 };
 
 const gatherSourceComponents = async ({
@@ -331,22 +356,30 @@ const gatherSourceComponents = async ({
     REPO_COMPONENT_IMPORT_REGEX
   ).map(stripExtension);
 
-  for (const component of repoComponentNames) {
-    const basePath = join(
-      process.cwd(),
-      "..",
-      "..",
-      "packages",
-      "smoothui",
-      "components",
-      component
-    );
-    const resolvedSource = await readFirstExisting([
-      `${basePath}.tsx`,
-      join(basePath, "index.tsx"),
-    ]);
+  const repoComponentResults = await Promise.all(
+    repoComponentNames.map(async (component) => {
+      const basePath = join(
+        process.cwd(),
+        "..",
+        "..",
+        "packages",
+        "smoothui",
+        "components",
+        component
+      );
+      const resolvedSource = await readFirstExisting([
+        `${basePath}.tsx`,
+        join(basePath, "index.tsx"),
+      ]);
+      return { component, resolvedSource };
+    })
+  );
 
-    if (resolvedSource) {
+  await Promise.all(
+    repoComponentResults.map(async ({ component, resolvedSource }) => {
+      if (!resolvedSource) {
+        return;
+      }
       const { source, path: sourcePath } = resolvedSource;
       processedFilePaths.add(sourcePath);
       addSourceComponent(component, source, {
@@ -360,28 +393,36 @@ const gatherSourceComponents = async ({
         rootName: component,
         source,
       });
-    }
-  }
+    })
+  );
 
   // Matched against the original source, not the rewritten one: `parsedCode` has
   // already turned `@repo/smoothui/…` into `@/components/smoothui/…`, so this
   // pattern could never match it and every block came back without its source.
   const blockNames = extractImportNames(code, BLOCK_IMPORT_REGEX);
 
-  for (const blockName of blockNames) {
-    const blockPath = join(
-      process.cwd(),
-      "..",
-      "..",
-      "packages",
-      "smoothui",
-      "blocks",
-      blockName,
-      "index.tsx"
-    );
-    const source = await readOptionalFile(blockPath);
+  const blockResults = await Promise.all(
+    blockNames.map(async (blockName) => {
+      const blockPath = join(
+        process.cwd(),
+        "..",
+        "..",
+        "packages",
+        "smoothui",
+        "blocks",
+        blockName,
+        "index.tsx"
+      );
+      const source = await readOptionalFile(blockPath);
+      return { blockName, blockPath, source };
+    })
+  );
 
-    if (source) {
+  await Promise.all(
+    blockResults.map(async ({ blockName, blockPath, source }) => {
+      if (!source) {
+        return;
+      }
       processedFilePaths.add(blockPath);
       // The group is how the repo files them, not what the block is called.
       addSourceComponent(blockName.split("/").pop() ?? blockName, source, {
@@ -396,30 +437,38 @@ const gatherSourceComponents = async ({
         source,
       });
       await addSharedComponents(source, sourceComponents);
-    }
-  }
+    })
+  );
 
   const localComponentNames = extractImportNames(
     parsedCode,
     LOCAL_COMPONENT_IMPORT_REGEX
   );
 
-  for (const component of localComponentNames) {
-    const fileName = component.includes("/")
-      ? `${component}.tsx`
-      : `${component}/index.tsx`;
-    const componentPath = join(
-      process.cwd(),
-      "..",
-      "..",
-      "packages",
-      "smoothui",
-      "components",
-      fileName
-    );
-    const source = await readOptionalFile(componentPath);
+  const localComponentResults = await Promise.all(
+    localComponentNames.map(async (component) => {
+      const fileName = component.includes("/")
+        ? `${component}.tsx`
+        : `${component}/index.tsx`;
+      const componentPath = join(
+        process.cwd(),
+        "..",
+        "..",
+        "packages",
+        "smoothui",
+        "components",
+        fileName
+      );
+      const source = await readOptionalFile(componentPath);
+      return { component, componentPath, source };
+    })
+  );
 
-    if (source) {
+  await Promise.all(
+    localComponentResults.map(async ({ component, componentPath, source }) => {
+      if (!source) {
+        return;
+      }
       processedFilePaths.add(componentPath);
       addSourceComponent(component, source, {
         target: toInstallTarget(componentPath),
@@ -432,8 +481,8 @@ const gatherSourceComponents = async ({
         rootName: component,
         source,
       });
-    }
-  }
+    })
+  );
 
   if (type === "block" && !sourceComponents.some((s) => s.name === path)) {
     const blockFilePath = join(
@@ -468,55 +517,67 @@ const gatherSourceComponents = async ({
 
   const templateNames = extractImportNames(code, TEMPLATE_IMPORT_REGEX);
 
-  for (const templateName of templateNames) {
-    const templatePath = join(
-      SMOOTHUI_ROOT,
-      "templates",
-      templateName,
-      "index.tsx"
-    );
-    const source = await readOptionalFile(templatePath);
+  const templateResults = await Promise.all(
+    templateNames.map(async (templateName) => {
+      const templatePath = join(
+        SMOOTHUI_ROOT,
+        "templates",
+        templateName,
+        "index.tsx"
+      );
+      const source = await readOptionalFile(templatePath);
+      return { source, templateName, templatePath };
+    })
+  );
 
-    if (!source) {
-      continue;
-    }
-
-    processedFilePaths.add(templatePath);
-    addSourceComponent(templateName, source, {
-      target: toInstallTarget(templatePath),
-    });
-    await collectRelativeSources({
-      addSourceComponent,
-      baseDir: dirname(templatePath),
-      filePath: templatePath,
-      processedFilePaths,
-      rootName: templateName,
-      source,
-    });
-
-    // A template composes registry components by their workspace path, so the
-    // list has to be gathered from the template's files, not from the example
-    // that renders it.
-    const composed = extractImportNames(
-      [source, ...sourceComponents.map((entry) => entry.source)].join("\n"),
-      REPO_COMPONENT_IMPORT_REGEX
-    ).map(stripExtension);
-
-    for (const component of composed) {
-      const basePath = join(SMOOTHUI_ROOT, "components", component);
-      const resolved = await readFirstExisting([
-        `${basePath}.tsx`,
-        join(basePath, "index.tsx"),
-      ]);
-
-      if (resolved) {
-        processedFilePaths.add(resolved.path);
-        addSourceComponent(component, resolved.source, {
-          target: toInstallTarget(resolved.path),
-        });
+  await Promise.all(
+    templateResults.map(async ({ source, templateName, templatePath }) => {
+      if (!source) {
+        return;
       }
-    }
-  }
+
+      processedFilePaths.add(templatePath);
+      addSourceComponent(templateName, source, {
+        target: toInstallTarget(templatePath),
+      });
+      await collectRelativeSources({
+        addSourceComponent,
+        baseDir: dirname(templatePath),
+        filePath: templatePath,
+        processedFilePaths,
+        rootName: templateName,
+        source,
+      });
+
+      // A template composes registry components by their workspace path, so the
+      // list has to be gathered from the template's files, not from the example
+      // that renders it.
+      const composed = extractImportNames(
+        [source, ...sourceComponents.map((entry) => entry.source)].join("\n"),
+        REPO_COMPONENT_IMPORT_REGEX
+      ).map(stripExtension);
+
+      const composedResults = await Promise.all(
+        composed.map(async (component) => {
+          const basePath = join(SMOOTHUI_ROOT, "components", component);
+          const resolved = await readFirstExisting([
+            `${basePath}.tsx`,
+            join(basePath, "index.tsx"),
+          ]);
+          return { component, resolved };
+        })
+      );
+
+      for (const { component, resolved } of composedResults) {
+        if (resolved) {
+          processedFilePaths.add(resolved.path);
+          addSourceComponent(component, resolved.source, {
+            target: toInstallTarget(resolved.path),
+          });
+        }
+      }
+    })
+  );
 
   // shadcn primitives last: a block's Button and Card are files the user needs
   // too, and the tree was showing our source while silently dropping theirs.
@@ -525,10 +586,15 @@ const gatherSourceComponents = async ({
     SHADCN_UI_IMPORT_REGEX
   );
 
-  for (const name of shadcnNames) {
-    const uiPath = join(SHADCN_UI_ROOT, "components", "ui", `${name}.tsx`);
-    const source = await readOptionalFile(uiPath);
+  const shadcnResults = await Promise.all(
+    shadcnNames.map(async (name) => {
+      const uiPath = join(SHADCN_UI_ROOT, "components", "ui", `${name}.tsx`);
+      const source = await readOptionalFile(uiPath);
+      return { name, source, uiPath };
+    })
+  );
 
+  for (const { name, source, uiPath } of shadcnResults) {
     if (source) {
       addSourceComponent(`ui/${name}`, source, {
         target: toInstallTarget(uiPath),

@@ -1,13 +1,13 @@
 import { source } from "@docs/lib/source";
 
-export type TemplateMeta = {
+export interface TemplateMeta {
   description: string;
   href: string;
   /** Registry name, and the id of its isolated preview route. */
   installer: string;
   slug: string;
   title: string;
-};
+}
 
 /**
  * Every template, for the index and for its own page.

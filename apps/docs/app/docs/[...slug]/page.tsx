@@ -590,12 +590,11 @@ export async function generateMetadata(
   // Per-page fallback so pages without a frontmatter description don't all share
   // one generic (thin/duplicate) meta description.
   const [section] = slug;
-  const kind =
-    section === "blocks"
-      ? "block"
-      : section === "guides"
-        ? "guide"
-        : "component";
+  const SECTION_KINDS: Record<string, string> = {
+    blocks: "block",
+    guides: "guide",
+  };
+  const kind = (section ? SECTION_KINDS[section] : undefined) ?? "component";
   const description =
     page.data.description ??
     `${page.data.title} — an animated React ${kind} for shadcn/ui, built with Motion and Tailwind CSS. Copy, paste, and ship.`;

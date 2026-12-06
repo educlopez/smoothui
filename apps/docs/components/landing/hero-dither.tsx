@@ -39,6 +39,8 @@ void main() {
 
 const images = new Map<string, HTMLImageElement>();
 
+const REMOTE_URL_REGEX = /^https?:\/\//i;
+
 const loadImage = (src: string) => {
   const cached = images.get(src);
   if (cached) {
@@ -47,7 +49,7 @@ const loadImage = (src: string) => {
   const image = new Image();
   image.decoding = "async";
   // Remote scenes (ImageKit) need CORS for WebGL texImage2D.
-  if (/^https?:\/\//i.test(src)) {
+  if (REMOTE_URL_REGEX.test(src)) {
     image.crossOrigin = "anonymous";
   }
   image.src = src;
@@ -73,12 +75,12 @@ const compile = (
   return shader;
 };
 
-type HeroDitherProps = {
+interface HeroDitherProps {
   height: number;
   onFallback: () => void;
   src: string;
   width: number;
-};
+}
 
 export const HeroDither = ({
   height,
@@ -144,6 +146,7 @@ export const HeroDither = ({
     const position = gl.getAttribLocation(program, "aPos");
 
     const bind = () => {
+      // biome-ignore lint/correctness/useHookAtTopLevel: WebGLRenderingContext.useProgram is not a React hook.
       gl.useProgram(program);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.enableVertexAttribArray(position);
@@ -214,6 +217,7 @@ export const HeroDither = ({
           );
         }
       }
+      // biome-ignore lint/correctness/useHookAtTopLevel: WebGLRenderingContext.useProgram is not a React hook.
       gl.useProgram(program);
       gl.viewport(0, 0, nextWidth, nextHeight);
       gl.uniform2f(resolution, nextWidth, nextHeight);

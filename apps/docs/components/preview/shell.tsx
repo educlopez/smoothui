@@ -31,23 +31,23 @@ import { type ReactNode, useState } from "react";
 
 import { PreviewContent, type PreviewSize } from "./content";
 
-type PreviewShellProps = {
+interface PreviewShellProps {
   blockPath?: string;
-  /** Absolute registry URL for this block, e.g. `https://smoothui.dev/r/header-1.json`. */
-  registryUrl?: string;
   children: ReactNode;
   className?: string;
   parsedCode: string;
+  /** Absolute registry URL for this block, e.g. `https://smoothui.dev/r/header-1.json`. */
+  registryUrl?: string;
   sourceComponents: SourceComponentSummary[];
   type: "component" | "block";
-};
+}
 
-type SourceComponentSummary = {
+interface SourceComponentSummary {
   name: string;
   source: string;
   /** Where the registry writes the file — the path shown in the tree. */
   target: string;
-};
+}
 
 type View = "preview" | "code";
 

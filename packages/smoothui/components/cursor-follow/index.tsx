@@ -128,9 +128,9 @@ const CursorFollow: React.FC<CursorFollowProps> = ({
           animate={
             cursorText
               ? {
-                  background: "var(--color-brand, #6366f1)",
+                  background: "var(--color-brand)",
                   borderRadius: 20,
-                  color: "#fff",
+                  color: "var(--on-brand)",
                   height: 40,
                   minHeight: 32,
                   minWidth: 40,
@@ -140,9 +140,9 @@ const CursorFollow: React.FC<CursorFollowProps> = ({
                   width: bubbleWidth,
                 }
               : {
-                  background: "var(--color-brand, #6366f1)",
+                  background: "var(--color-brand)",
                   borderRadius: 999,
-                  color: "#fff",
+                  color: "var(--on-brand)",
                   height: CIRCLE_SIZE,
                   minHeight: CIRCLE_SIZE,
                   minWidth: CIRCLE_SIZE,
@@ -156,7 +156,8 @@ const CursorFollow: React.FC<CursorFollowProps> = ({
           layout
           style={{
             alignItems: "center",
-            boxShadow: "0 2px 8px 0 rgba(0,0,0,0.10)",
+            boxShadow:
+              "0 2px 8px 0 color-mix(in oklch, var(--foreground) 10%, transparent)",
             display: "flex",
             justifyContent: "center",
             position: "relative",
@@ -174,7 +175,7 @@ const CursorFollow: React.FC<CursorFollowProps> = ({
               exit={{ filter: "blur(8px)", opacity: 0 }}
               initial={{ filter: "blur(8px)", opacity: 0 }}
               style={{
-                color: "#fff",
+                color: "var(--on-brand)",
                 textAlign: "center",
                 whiteSpace: "nowrap",
                 width: "100%",

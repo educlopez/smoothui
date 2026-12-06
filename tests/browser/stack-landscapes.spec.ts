@@ -12,7 +12,6 @@ for (const width of [390, 1440]) {
       "glacial-lagoon",
     ].entries()) {
       // Pagination intentionally ignores clicks during its short scroll lock.
-      // biome-ignore lint/performance/noAwaitInLoops: Exercise each card in sequence.
       await expect
         .poll(
           async () => {

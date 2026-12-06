@@ -20,10 +20,8 @@ const VARIANT_CLASS: Record<AlertVariant, string> = {
   destructive:
     "border-destructive/30 bg-destructive/10 text-destructive dark:border-destructive/40",
   info: "border-foreground/15 bg-foreground/5 text-foreground",
-  success:
-    "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
-  warning:
-    "border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-300",
+  success: "border-success/30 bg-success/10 text-success",
+  warning: "border-warning/30 bg-warning/10 text-warning",
 };
 
 /**

@@ -5,7 +5,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { IconCheckFill24 } from "nucleo-core-fill-24";
 import { CANDY, GHOST, INK } from "./ink";
 
-type ActiveProps = { active?: boolean };
+export interface ActiveProps {
+  active?: boolean;
+}
 
 /** Motion: fan of chips — no outer tray; chips sit on the vivid stage. */
 export const MotionDrawing = ({ active = false }: ActiveProps) => {
@@ -105,7 +107,7 @@ export const ReactDrawing = ({ active = false }: ActiveProps) => {
             y: active && !shouldReduceMotion && index === 1 ? -2 : 0,
           }}
           className="flex h-14 items-center justify-center rounded-xl border border-border bg-background"
-          key={index}
+          key={child.key}
           transition={
             shouldReduceMotion
               ? { duration: 0 }

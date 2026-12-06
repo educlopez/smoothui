@@ -11,6 +11,7 @@ export { OPTIONS } from "../_shared";
 export const dynamic = "force-dynamic";
 
 const MAX_SUGGESTIONS = 10;
+const WHITESPACE_REGEX = /\s+/;
 
 /** Shared fields used for scoring both components and blocks */
 interface Scoreable {
@@ -99,7 +100,7 @@ export const GET = async (request: NextRequest): Promise<Response> => {
 
   const terms = need
     .toLowerCase()
-    .split(/\s+/)
+    .split(WHITESPACE_REGEX)
     .filter((t) => t.length > 1); // ignore single-char noise
 
   if (terms.length === 0) {

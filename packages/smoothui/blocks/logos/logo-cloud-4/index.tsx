@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type React from "react";
 import { useEffect, useState } from "react";
@@ -84,7 +85,7 @@ function LogoItem({ logo, isHoverDevice, shouldReduceMotion }: LogoItemProps) {
     >
       {/* Logo with grayscale effect */}
       <div
-        className="transition-all duration-200 *:fill-foreground"
+        className="transition-[filter,opacity] duration-200 *:fill-foreground"
         style={{
           filter: isHovered ? "grayscale(0)" : "grayscale(1)",
           opacity: isHovered ? 1 : INACTIVE_OPACITY,
@@ -176,12 +177,15 @@ export function LogoGrid({
         </div>
 
         <div
-          className={`grid ${COLUMN_CLASSES[columns]} gap-4 rounded-xl border border-border/50 bg-muted/30 p-4`}
+          className={cn(
+            "grid gap-4 rounded-xl border border-border/50 bg-muted/30 p-4",
+            COLUMN_CLASSES[columns]
+          )}
         >
-          {logos.map((logo, index) => (
+          {logos.map((logo) => (
             <LogoItem
               isHoverDevice={isHoverDevice}
-              key={`${logo.name}-${index}`}
+              key={logo.name}
               logo={logo}
               shouldReduceMotion={shouldReduceMotion}
             />

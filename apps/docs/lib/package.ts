@@ -44,6 +44,10 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
     /(?:\.\.\/)+hooks\/use-fluid-hover/g,
     "@/components/smoothui/lib/use-fluid-hover",
   ],
+  [
+    /(?:\.\.\/)+hooks\/use-hover-capable/g,
+    "@/components/smoothui/lib/use-hover-capable",
+  ],
   // Blocks import the shared helpers barrel via "../../shared", which would
   // point outside the install dir (components/smoothui/<name>/) in user
   // projects.
@@ -107,37 +111,33 @@ const getAllPackagePaths = async (currentPath = ""): Promise<string[]> => {
     currentPath
   );
   const entries = await readdir(fullPath, { withFileTypes: true });
+  const directories = entries.filter((entry) => entry.isDirectory());
 
-  const packagePaths: string[] = [];
+  const nested = await Promise.all(
+    directories.map(async (entry): Promise<string[]> => {
+      const entryPath = join(currentPath, entry.name);
 
-  for (const entry of entries) {
-    if (!entry.isDirectory()) {
-      continue;
-    }
+      // Check if this directory has a package.json
+      try {
+        const packageJsonPath = join(
+          process.cwd(),
+          "..",
+          "..",
+          "packages",
+          "smoothui",
+          entryPath,
+          "package.json"
+        );
+        await stat(packageJsonPath);
+        return [entryPath];
+      } catch {
+        // No package.json, recurse into subdirectories
+        return getAllPackagePaths(entryPath);
+      }
+    })
+  );
 
-    const entryPath = join(currentPath, entry.name);
-
-    // Check if this directory has a package.json
-    try {
-      const packageJsonPath = join(
-        process.cwd(),
-        "..",
-        "..",
-        "packages",
-        "smoothui",
-        entryPath,
-        "package.json"
-      );
-      await stat(packageJsonPath);
-      packagePaths.push(entryPath);
-    } catch {
-      // No package.json, recurse into subdirectories
-      const subPackages = await getAllPackagePaths(entryPath);
-      packagePaths.push(...subPackages);
-    }
-  }
-
-  return packagePaths;
+  return nested.flat();
 };
 
 export const getAllPackageNames = async (): Promise<string[]> => {
@@ -344,15 +344,19 @@ export const getPackage = cache(
         type: fileType,
       });
 
-      for (const file of sourceFiles) {
-        if (
-          file.name === "index.tsx" ||
-          file.name.endsWith(".base.tsx") ||
-          file.name.endsWith(".radix.tsx")
-        ) {
-          continue;
-        }
-        const content = await readFile(join(packageDir, file.name), "utf-8");
+      const extraSourceFiles = sourceFiles.filter(
+        (file) =>
+          file.name !== "index.tsx" &&
+          !file.name.endsWith(".base.tsx") &&
+          !file.name.endsWith(".radix.tsx")
+      );
+      const extraContents = await Promise.all(
+        extraSourceFiles.map(async (file) => ({
+          content: await readFile(join(packageDir, file.name), "utf-8"),
+          file,
+        }))
+      );
+      for (const { content, file } of extraContents) {
         files.push({
           content: rewriteWorkspaceImports(content),
           path: file.name,
@@ -361,10 +365,13 @@ export const getPackage = cache(
         });
       }
     } else {
-      for (const file of sourceFiles) {
-        const filePath = join(packageDir, file.name);
-        const content = await readFile(filePath, "utf-8");
-
+      const sourceContents = await Promise.all(
+        sourceFiles.map(async (file) => ({
+          content: await readFile(join(packageDir, file.name), "utf-8"),
+          file,
+        }))
+      );
+      for (const { content, file } of sourceContents) {
         files.push({
           content: rewriteWorkspaceImports(content),
           path: file.name,
@@ -376,18 +383,24 @@ export const getPackage = cache(
       }
     }
 
-    // The fluid-hover hook lives in packages/smoothui/hooks but installs beside
-    // the other shared helpers, so the `lib` item carries it.
+    // Shared hooks live in packages/smoothui/hooks but install beside the
+    // other shared helpers, so the `lib` item carries them.
     if (packageName === "smoothui/lib") {
-      files.push({
-        content: await readFile(
-          join(packageDir, "..", "hooks", "use-fluid-hover.ts"),
-          "utf-8"
-        ),
-        path: "use-fluid-hover.ts",
-        target: "components/smoothui/lib/use-fluid-hover.ts",
-        type: fileType,
-      });
+      files.push(
+        ...(await Promise.all(
+          ["use-fluid-hover.ts", "use-hover-capable.ts"].map(
+            async (hookFile) => ({
+              content: await readFile(
+                join(packageDir, "..", "hooks", hookFile),
+                "utf-8"
+              ),
+              path: hookFile,
+              target: `components/smoothui/lib/${hookFile}`,
+              type: fileType,
+            })
+          )
+        ))
+      );
     }
 
     // Relative to the component dir, so the `./x.module.css` import in the source
@@ -460,14 +473,18 @@ export const getPackage = cache(
 
     const css: RegistryItem["css"] = {};
 
-    for (const file of cssFiles) {
-      const contents = await readFile(join(packageDir, file.name), "utf-8");
+    const processedCssFiles = await Promise.all(
+      cssFiles.map(async (file) => {
+        const contents = await readFile(join(packageDir, file.name), "utf-8");
 
-      // Process CSS with PostCSS to handle nested selectors
-      const processed = await postcss([postcssNested]).process(contents, {
-        from: undefined,
-      });
+        // Process CSS with PostCSS to handle nested selectors
+        return postcss([postcssNested]).process(contents, {
+          from: undefined,
+        });
+      })
+    );
 
+    for (const processed of processedCssFiles) {
       // Parse the processed CSS and convert to JSON structure
       const ast = postcss.parse(processed.css);
 

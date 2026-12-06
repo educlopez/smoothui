@@ -204,7 +204,6 @@ describe("VectorEditorToolbar", () => {
     const onToolChange = vi.fn();
     render(
       <div>
-        {/* biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: minimal contenteditable stand-in for a rich text editor */}
         <div
           contentEditable
           data-testid="editor"

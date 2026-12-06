@@ -13,12 +13,12 @@ import {
 } from "react";
 import useSound from "use-sound";
 
-type SoundContextValue = {
+interface SoundContextValue {
   enabled: boolean;
   setEnabled: (value: boolean) => void;
   /** True on touch / coarse-pointer devices, where UI sound is suppressed. */
   suppressed: boolean;
-};
+}
 
 const SoundContext = createContext<SoundContextValue>({
   enabled: false,

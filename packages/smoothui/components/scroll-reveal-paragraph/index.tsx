@@ -27,23 +27,23 @@ export default function ScrollRevealParagraph({
     target: container,
   });
 
-  const words = paragraph.split(" ");
+  const wordEntries = paragraph.split(" ").map((word, pos, all) => {
+    const start = pos / all.length;
+    const end = start + 1 / all.length;
+    return {
+      id: `word-${pos}-${word.slice(0, KEY_PREFIX_LENGTH)}`,
+      range: [start, end] as [number, number],
+      word,
+    };
+  });
 
   return (
     <p className={cn("text-lg leading-relaxed", className)} ref={container}>
-      {words.map((word, i) => {
-        const start = i / words.length;
-        const end = start + 1 / words.length;
-        return (
-          <Word
-            key={`word-${i}-${word.slice(0, KEY_PREFIX_LENGTH)}`}
-            progress={scrollYProgress}
-            range={[start, end]}
-          >
-            {word}
-          </Word>
-        );
-      })}
+      {wordEntries.map(({ id, range, word }) => (
+        <Word key={id} progress={scrollYProgress} range={range}>
+          {word}
+        </Word>
+      ))}
     </p>
   );
 }

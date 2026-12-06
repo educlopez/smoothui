@@ -7,7 +7,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 export type UnlockStatus = "idle" | "scanning" | "success" | "error";
 
-export type UnlockFaceIdProps = {
+export interface UnlockFaceIdProps {
   /** Content gated behind the scan — blurred while locked, sharp once unlocked */
   children?: ReactNode;
   /** Additional CSS classes */
@@ -26,7 +26,7 @@ export type UnlockFaceIdProps = {
   size?: number;
   /** Controlled status — omit for uncontrolled behaviour */
   status?: UnlockStatus;
-};
+}
 
 const DEFAULT_SIZE = 128;
 const DEFAULT_SCAN_DURATION = 1800;
@@ -89,23 +89,23 @@ const STATUS_MESSAGES: Record<Exclude<UnlockStatus, "error">, string> = {
 };
 
 const STROKE_BY_STATUS: Record<UnlockStatus, string> = {
-  error: "var(--color-destructive, #ef4444)",
+  error: "var(--destructive)",
   idle: "currentColor",
   scanning: "currentColor",
-  success: "var(--color-green, #22c55e)",
+  success: "var(--success)",
 };
 
 /* -------------------------------------------------------------------------- */
 /* Glyph                                                                      */
 /* -------------------------------------------------------------------------- */
 
-type FaceGlyphProps = {
+interface FaceGlyphProps {
   canAnimate: boolean;
   clipId: string;
   gradientId: string;
   isScanning: boolean;
   stroke: string;
-};
+}
 
 const FaceGlyph = ({
   canAnimate,
@@ -194,7 +194,7 @@ const FaceGlyph = ({
           />
           <line
             opacity={0.9}
-            stroke="var(--color-brand, #6366f1)"
+            stroke="var(--brand)"
             strokeLinecap="round"
             strokeWidth={1.5}
             x1={SCAN_CLIP.x + 2}
@@ -208,9 +208,9 @@ const FaceGlyph = ({
   </motion.g>
 );
 
-type CheckGlyphProps = {
+interface CheckGlyphProps {
   canAnimate: boolean;
-};
+}
 
 const CheckGlyph = ({ canAnimate }: CheckGlyphProps) => (
   <motion.g
@@ -224,7 +224,7 @@ const CheckGlyph = ({ canAnimate }: CheckGlyphProps) => (
       d={CHECK_PATH}
       fill="none"
       initial={canAnimate ? { pathLength: 0 } : { pathLength: 1 }}
-      stroke="var(--color-green, #22c55e)"
+      stroke="var(--success)"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth={CHECK_STROKE_WIDTH}
@@ -338,16 +338,8 @@ const UnlockFaceId = ({
               />
             </clipPath>
             <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-              <stop
-                offset="0%"
-                stopColor="var(--color-brand, #6366f1)"
-                stopOpacity={0}
-              />
-              <stop
-                offset="100%"
-                stopColor="var(--color-brand, #6366f1)"
-                stopOpacity={0.45}
-              />
+              <stop offset="0%" stopColor="var(--brand)" stopOpacity={0} />
+              <stop offset="100%" stopColor="var(--brand)" stopOpacity={0.45} />
             </linearGradient>
           </defs>
 

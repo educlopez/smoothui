@@ -15,13 +15,13 @@ import {
   useState,
 } from "react";
 
-export type ExpandableNavbarItem = {
+export interface ExpandableNavbarItem {
   id: string;
   label: string;
   panel: ReactNode;
-};
+}
 
-export type ExpandableNavbarProps = {
+export interface ExpandableNavbarProps {
   className?: string;
   closeDelay?: number;
   items: ExpandableNavbarItem[];
@@ -29,7 +29,7 @@ export type ExpandableNavbarProps = {
   openId?: string | null;
   openOnHover?: boolean;
   width?: number | string;
-};
+}
 
 const DEFAULT_CLOSE_DELAY = 200;
 const SLIDE_DISTANCE = 16;
@@ -220,7 +220,12 @@ export default function ExpandableNavbar({
 
       <motion.div
         animate={{
-          height: shouldReduceMotion ? (activeItem ? "auto" : 0) : height,
+          height: (() => {
+            if (!shouldReduceMotion) {
+              return height;
+            }
+            return activeItem ? "auto" : 0;
+          })(),
         }}
         className="overflow-hidden"
         initial={false}

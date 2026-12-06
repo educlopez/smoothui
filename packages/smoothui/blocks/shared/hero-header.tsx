@@ -54,9 +54,9 @@ export const HeroHeader = () => {
   return (
     <div className="relative">
       <header>
-        <nav className="absolute top-0 left-0 z-20 w-full transition-all duration-300">
+        <nav className="absolute top-0 left-0 z-20 w-full transition-colors duration-300">
           <div className="mx-auto max-w-5xl px-6">
-            <div className="relative flex flex-wrap items-center justify-between gap-6 py-6 transition-all duration-200 lg:gap-0">
+            <div className="relative flex flex-wrap items-center justify-between gap-6 py-6 transition-colors duration-200 lg:gap-0">
               <div className="flex w-full justify-between gap-6 lg:w-auto">
                 <a className="flex items-center gap-2" href="/">
                   {/* Text wordmark: an image under /brand only exists on

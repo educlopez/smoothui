@@ -285,12 +285,12 @@ async function getGitHubContributors(
     // Limit pages during build to reduce GitHub API calls and Vercel GB-Hours
     // 2 pages × 100 commits = 200 commits per file, which covers most components
     const maxPages = process.env.NODE_ENV === "production" ? 2 : 5;
-    const allCommits: CommitItem[] = [];
-    let page = 1;
     const perPage = 100;
-    let hasMorePages = true;
 
-    while (hasMorePages && page <= maxPages) {
+    const collectPages = async (
+      page: number,
+      acc: CommitItem[]
+    ): Promise<CommitItem[]> => {
       const { commits, hasMore } = await fetchCommitsPage({
         filePath,
         headers,
@@ -299,15 +299,14 @@ async function getGitHubContributors(
         perPage,
         repo,
       });
-
-      allCommits.push(...commits);
-
+      acc.push(...commits);
       if (hasMore && page < maxPages) {
-        page++;
-      } else {
-        hasMorePages = false;
+        return collectPages(page + 1, acc);
       }
-    }
+      return acc;
+    };
+
+    const allCommits = await collectPages(1, []);
 
     if (allCommits.length === 0) {
       return [];

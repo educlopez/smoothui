@@ -17,7 +17,7 @@ export type CodeBlockLanguage =
   | "ts"
   | "tsx";
 
-export type CodeBlockProps = {
+export interface CodeBlockProps {
   /** Additional CSS classes */
   className?: string;
   /** Source code to render */
@@ -40,7 +40,7 @@ export type CodeBlockProps = {
   typingSpeed?: number;
   /** Wrap long lines instead of scrolling horizontally */
   wrap?: boolean;
-};
+}
 
 type TokenType =
   | "attr"
@@ -52,8 +52,14 @@ type TokenType =
   | "string"
   | "tag";
 
-type Token = { type: TokenType; value: string };
-type TokenRule = { regex: RegExp; type: TokenType };
+interface Token {
+  type: TokenType;
+  value: string;
+}
+interface TokenRule {
+  regex: RegExp;
+  type: TokenType;
+}
 
 const DEFAULT_LANGUAGE: CodeBlockLanguage = "tsx";
 const DEFAULT_TYPING_SPEED = 40;
@@ -253,7 +259,10 @@ const splitTokensIntoLines = (tokens: Token[]): Token[][] => {
   return lines;
 };
 
-type CopyButtonProps = { code: string; reduceMotion: boolean };
+interface CopyButtonProps {
+  code: string;
+  reduceMotion: boolean;
+}
 
 const CopyButton = ({ code, reduceMotion }: CopyButtonProps) => {
   const [copied, setCopied] = useState(false);

@@ -1,3 +1,4 @@
+import { canonicalDocHref } from "@docs/lib/docs-href";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import type { ComponentProps, ComponentType } from "react";
@@ -25,7 +26,9 @@ const heading = (tag: HeadingTag) => {
  */
 export const brandMdxComponents = {
   a: (props) => (
-    <DefaultLink {...props}>{brandify(props.children)}</DefaultLink>
+    <DefaultLink {...props} href={canonicalDocHref(props.href)}>
+      {brandify(props.children)}
+    </DefaultLink>
   ),
   h1: heading("h1"),
   h2: heading("h2"),

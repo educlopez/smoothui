@@ -17,18 +17,19 @@ import {
   useRef,
   useState,
 } from "react";
+import { useHoverCapable } from "../../hooks/use-hover-capable";
 
 export type EmojiReactionSize = "sm" | "md" | "lg";
 
-export type EmojiReactionItem = {
+export interface EmojiReactionItem {
   count?: number;
   emoji: string;
   id: string;
   label: string;
   reacted?: boolean;
-};
+}
 
-export type EmojiReactionProps = {
+export interface EmojiReactionProps {
   /** When false (default), reacting to one item clears any other active reaction. */
   allowMultiple?: boolean;
   /** Emits a particle burst when a reaction is selected. */
@@ -44,15 +45,15 @@ export type EmojiReactionProps = {
   /** Shows a hover/focus popover with extra reaction options. */
   showPicker?: boolean;
   size?: EmojiReactionSize;
-};
+}
 
-type BurstParticle = {
+interface BurstParticle {
   id: string;
   opacity: number;
   size: number;
   x: number;
   y: number;
-};
+}
 
 const DEFAULT_BURST_COUNT = 10;
 const DEFAULT_PICKER_EMOJIS = ["🎉", "🔥", "😍", "👀", "🚀", "💯"];
@@ -169,22 +170,6 @@ const createBurstParticles = (count: number, seed: number): BurstParticle[] => {
   });
 };
 
-const useHoverCapable = () => {
-  const [isHoverCapable, setIsHoverCapable] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverCapable(mediaQuery.matches);
-    const handleChange = (event: MediaQueryListEvent) => {
-      setIsHoverCapable(event.matches);
-    };
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
-
-  return isHoverCapable;
-};
-
 /**
  * One burst = one ring plus a handful of dots, all keyed to the same seed.
  * The ring owns the lifecycle: when its animation completes the whole layer
@@ -269,14 +254,14 @@ const OdometerCount = ({
   );
 };
 
-type ReactionButtonProps = {
+interface ReactionButtonProps {
   burst: boolean;
   burstCount: number;
   onSelect: (id: string) => void;
   reaction: EmojiReactionItem;
   shouldReduceMotion: boolean;
   size: EmojiReactionSize;
-};
+}
 
 const ReactionButton = ({
   burst,
@@ -363,13 +348,13 @@ const ReactionButton = ({
   );
 };
 
-type EmojiPickerProps = {
+interface EmojiPickerProps {
   defaultOpen: boolean;
   emojis: string[];
   onSelect: (emoji: string) => void;
   shouldReduceMotion: boolean;
   size: EmojiReactionSize;
-};
+}
 
 const EmojiPicker = ({
   defaultOpen,

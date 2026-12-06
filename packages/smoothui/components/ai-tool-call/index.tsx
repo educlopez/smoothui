@@ -22,7 +22,7 @@ const PENDING_PULSE_SECONDS = 1.6;
 
 export type AIToolCallStatus = "pending" | "running" | "success" | "error";
 
-export type AIToolCallProps = {
+export interface AIToolCallProps {
   /** Arguments the tool was called with. Rendered as-is. */
   args?: ReactNode;
   className?: string;
@@ -34,7 +34,7 @@ export type AIToolCallProps = {
   status?: AIToolCallStatus;
   /** Short right-aligned note, e.g. "3 files" or "1.2s". */
   summary?: string;
-};
+}
 
 const STATUS_LABEL: Record<AIToolCallStatus, string> = {
   error: "Failed",
@@ -240,48 +240,50 @@ const AIToolCall = ({
       <AnimatePresence initial={false}>
         {isOpen && hasDetail ? (
           <motion.div
-            animate={{ height: "auto", opacity: 1 }}
-            className="overflow-hidden"
+            animate={{ gridTemplateRows: "1fr", opacity: 1 }}
+            className="grid overflow-hidden"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
-                : { height: 0, opacity: 0 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             initial={
               shouldReduceMotion
-                ? { height: "auto", opacity: 1 }
-                : { height: 0, opacity: 0 }
+                ? { gridTemplateRows: "1fr", opacity: 1 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
                 : {
-                    height: SPRING_DEFAULT,
+                    gridTemplateRows: { duration: 0.25, ease: EASE_OUT },
                     opacity: { duration: 0.18, ease: EASE_OUT },
                   }
             }
           >
-            <div className="space-y-2 border-border border-t px-3 py-2.5 text-xs">
-              {args ? (
-                <div>
-                  <p className="mb-1 text-[10px] text-muted-foreground uppercase tracking-wide">
-                    Arguments
-                  </p>
-                  <div className="overflow-x-auto font-mono text-foreground">
-                    {args}
+            <div className="min-h-0 overflow-hidden">
+              <div className="space-y-2 border-border border-t px-3 py-2.5 text-xs">
+                {args ? (
+                  <div>
+                    <p className="mb-1 text-[10px] text-muted-foreground uppercase tracking-wide">
+                      Arguments
+                    </p>
+                    <div className="overflow-x-auto font-mono text-foreground">
+                      {args}
+                    </div>
                   </div>
-                </div>
-              ) : null}
-              {result ? (
-                <div>
-                  <p className="mb-1 text-[10px] text-muted-foreground uppercase tracking-wide">
-                    Result
-                  </p>
-                  <div className="overflow-x-auto text-foreground">
-                    {result}
+                ) : null}
+                {result ? (
+                  <div>
+                    <p className="mb-1 text-[10px] text-muted-foreground uppercase tracking-wide">
+                      Result
+                    </p>
+                    <div className="overflow-x-auto text-foreground">
+                      {result}
+                    </div>
                   </div>
-                </div>
-              ) : null}
+                ) : null}
+              </div>
             </div>
           </motion.div>
         ) : null}

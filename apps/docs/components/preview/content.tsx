@@ -228,7 +228,6 @@ export const PreviewContent = ({
               title={`${blockPath ?? "block"} preview`}
             />
           ) : (
-            // biome-ignore lint/a11y/useKeyWithClickEvents: passive sound cue only
             <div className="contents" onClickCapture={handleDemoClick}>
               {children}
             </div>

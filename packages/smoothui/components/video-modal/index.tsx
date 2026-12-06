@@ -45,15 +45,15 @@ const FOCUSABLE_SELECTOR =
 /* Public types                                                               */
 /* -------------------------------------------------------------------------- */
 
-export type VideoModalCaption = {
+export interface VideoModalCaption {
   /** Human-readable track name, e.g. "English". */
   label: string;
   src: string;
   /** BCP 47 language tag, e.g. "en". */
   srcLang: string;
-};
+}
 
-export type VideoModalProps = {
+export interface VideoModalProps {
   /** Starts playback once the modal finishes opening. Ignored under reduced motion. */
   autoPlayOnOpen?: boolean;
   captions?: VideoModalCaption[];
@@ -68,7 +68,7 @@ export type VideoModalProps = {
   /** CSS `aspect-ratio` value for the closed thumbnail, e.g. "16/9". */
   thumbnailAspect?: string;
   title: string;
-};
+}
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
@@ -87,7 +87,7 @@ const formatTime = (seconds: number): string => {
 /* Custom control bar                                                         */
 /* -------------------------------------------------------------------------- */
 
-type VideoModalControlsProps = {
+interface VideoModalControlsProps {
   currentTime: number;
   duration: number;
   isFullscreen: boolean;
@@ -99,7 +99,7 @@ type VideoModalControlsProps = {
   onToggleMute: () => void;
   onTogglePlay: () => void;
   progress: number;
-};
+}
 
 const VideoModalControls = ({
   currentTime,
@@ -379,9 +379,9 @@ const VideoModal = ({
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => undefined);
     } else {
-      panelRef.current?.requestFullscreen().catch(() => {});
+      panelRef.current?.requestFullscreen().catch(() => undefined);
     }
   };
 

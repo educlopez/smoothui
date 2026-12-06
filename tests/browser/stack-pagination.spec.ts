@@ -10,7 +10,6 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     const tabs = page.getByRole("tab");
     await expect(tabs).toHaveCount(4);
     for (const index of [3, 0, 1, 2, 3]) {
-      // biome-ignore lint/performance/noAwaitInLoops: Sequential real-pointer regression across every card.
       await expect
         .poll(
           async () => {

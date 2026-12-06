@@ -16,8 +16,17 @@ const GOO_MATRIX_ALPHA_MULTIPLIER = 24;
 const GOO_MATRIX_ALPHA_OFFSET = -10;
 const CONTENT_BORDER_RADIUS = 18;
 
-export type GooeyPopoverProps = {
+export interface GooeyPopoverProps {
+  bgClassName?: string;
   children: React.ReactNode;
+  className?: string;
+  contentClassName?: string;
+  contentWidth?: number;
+  isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  side?: "top" | "bottom";
+  sideOffset?: number;
+  speed?: number;
   trigger?: React.ReactNode;
   /**
    * Accessible name for the trigger. Required when `trigger` renders no text
@@ -25,16 +34,7 @@ export type GooeyPopoverProps = {
    */
   triggerLabel?: string;
   triggerSize?: number;
-  isOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  side?: "top" | "bottom";
-  sideOffset?: number;
-  contentWidth?: number;
-  speed?: number;
-  bgClassName?: string;
-  contentClassName?: string;
-  className?: string;
-};
+}
 
 export default function GooeyPopover({
   children,

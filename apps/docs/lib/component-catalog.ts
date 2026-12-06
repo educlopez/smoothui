@@ -34,22 +34,21 @@ const readPackageJson = async (
   }
 };
 
+const EXPORTED_PROPS_REGEX =
+  /(?:export\s+)?(?:interface|type)\s+\w*Props\s*(?:=\s*)?\{([^}]*)\}/;
+
 /** Count exported props by scanning for `Props` type exports in tsx files */
 const countProps = async (dir: string): Promise<number> => {
   try {
-    const files = await readdir(dir);
+    const files = (await readdir(dir)).filter((file) => file.endsWith(".tsx"));
+    const contents = await Promise.all(
+      files.map((file) => readFile(join(dir, file), "utf-8"))
+    );
     let total = 0;
 
-    for (const file of files) {
-      if (!file.endsWith(".tsx")) {
-        continue;
-      }
-
-      const content = await readFile(join(dir, file), "utf-8");
+    for (const content of contents) {
       // Count properties in exported Props interfaces/types
-      const propsMatch = content.match(
-        /(?:export\s+)?(?:interface|type)\s+\w*Props\s*(?:=\s*)?\{([^}]*)\}/
-      );
+      const propsMatch = content.match(EXPORTED_PROPS_REGEX);
       if (propsMatch?.[1]) {
         const lines = propsMatch[1]
           .split("\n")
@@ -286,14 +285,13 @@ const inferBlockType = (name: string): BlockType => {
 /** Detect which smoothui components a block uses by scanning its source */
 const detectBlockComponents = async (dir: string): Promise<string[]> => {
   try {
-    const files = await readdir(dir);
+    const files = (await readdir(dir)).filter((file) => file.endsWith(".tsx"));
+    const contents = await Promise.all(
+      files.map((file) => readFile(join(dir, file), "utf-8"))
+    );
     const components = new Set<string>();
 
-    for (const file of files) {
-      if (!file.endsWith(".tsx")) {
-        continue;
-      }
-      const content = await readFile(join(dir, file), "utf-8");
+    for (const content of contents) {
       // Match imports from relative sibling component dirs: from "../component-name"
       const matches = Array.from(
         content.matchAll(/from\s+["']\.\.\/([a-z-]+)["']/g)

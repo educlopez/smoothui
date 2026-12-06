@@ -24,14 +24,14 @@ const ELAPSED_DECIMALS = 1;
 
 export type AILoaderVariant = "dots" | "bar" | "grid";
 
-export type AILoaderProps = {
+export interface AILoaderProps {
   className?: string;
   /** Optional text before the indicator, e.g. "Thinking". */
   label?: string;
   /** Appends a live elapsed counter. Long waits need a sign of progress. */
   showElapsed?: boolean;
   variant?: AILoaderVariant;
-};
+}
 
 const Dots = ({ reduced }: { reduced: boolean }) => (
   <span className="flex items-center gap-1">

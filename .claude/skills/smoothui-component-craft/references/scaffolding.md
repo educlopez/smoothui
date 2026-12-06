@@ -5,10 +5,10 @@
 ```tsx
 "use client";
 
-import type { HTMLAttributes } from "react";
-import { useState } from "react";
+import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
-import { cn } from "@repo/shadcn-ui/lib/utils";
+import type { HTMLAttributes } from "react";
+import { DURATION_INSTANT, SPRING_DEFAULT } from "../../lib/animation";
 
 export type ComponentNameProps = HTMLAttributes<HTMLDivElement> & {
   // Add component-specific props here
@@ -22,11 +22,7 @@ const ComponentName = ({ className, ...props }: ComponentNameProps) => {
       className={cn("", className)}
       initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
       animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      transition={
-        shouldReduceMotion
-          ? { duration: 0 }
-          : { type: "spring", duration: 0.25, bounce: 0.1 }
-      }
+      transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_DEFAULT}
       {...props}
     >
       {/* content */}
@@ -46,10 +42,10 @@ export default ComponentName;
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "@repo/shadcn-ui": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "motion": "^11.15.0"
+    "motion": "^12.0.0"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",

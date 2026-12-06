@@ -13,7 +13,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { TEMPLATE_SHOTS } from "./template-shots";
 
-export type TemplateShowcaseProps = {
+export interface TemplateShowcaseProps {
   description: string;
   /** Registry name; also the id of the isolated preview route. */
   installer: string;
@@ -21,7 +21,7 @@ export type TemplateShowcaseProps = {
   registryDependencies?: string[];
   title: string;
   updatedAt?: string;
-};
+}
 
 /** The stack, each with the isotype the landing already uses for it. */
 const STACK: { icon: ReactNode; name: string }[] = [
