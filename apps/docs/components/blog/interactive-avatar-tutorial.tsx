@@ -259,7 +259,7 @@ export function InteractiveAvatarTutorial({
 
           {/* Steps */}
           <div className="space-y-6 lg:pl-8">
-            {STEPS.map((step, idx) => (
+            {STEPS.map((step) => (
               <section
                 className={cn(
                   "state-transition relative cursor-pointer scroll-mt-32 rounded-xl p-4",
@@ -349,7 +349,6 @@ export function InteractiveAvatarTutorial({
                     className="size-12 cursor-pointer overflow-hidden rounded-full border bg-background shadow-lg transition-transform hover:scale-105"
                     type="button"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       alt="User Avatar"
                       className="size-full object-cover"
@@ -451,22 +450,30 @@ export function InteractiveAvatarTutorial({
                                 >
                                   <div className="flex flex-col gap-3 p-4">
                                     <div className="flex flex-col gap-1.5">
-                                      <label className="font-medium text-muted-foreground text-xs">
+                                      <label
+                                        className="font-medium text-muted-foreground text-xs"
+                                        htmlFor="tutorial-avatar-name"
+                                      >
                                         Name
                                       </label>
                                       <input
                                         className="rounded-md border border-border bg-background px-3 py-2 text-foreground text-sm"
                                         defaultValue={mockUser.name}
+                                        id="tutorial-avatar-name"
                                         type="text"
                                       />
                                     </div>
                                     <div className="flex flex-col gap-1.5">
-                                      <label className="font-medium text-muted-foreground text-xs">
+                                      <label
+                                        className="font-medium text-muted-foreground text-xs"
+                                        htmlFor="tutorial-avatar-email"
+                                      >
                                         Email
                                       </label>
                                       <input
                                         className="rounded-md border border-border bg-background px-3 py-2 text-foreground text-sm"
                                         defaultValue={mockUser.email}
+                                        id="tutorial-avatar-email"
                                         type="email"
                                       />
                                     </div>

@@ -380,7 +380,6 @@ export default function Select({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-    // biome-ignore lint/correctness/useExhaustiveDependencies: handlers stable via closure
   }, [isOpen, allOptions, focusedIndex, handleSelect, handleToggle]);
 
   // ---------------------------------------------------------------------------

@@ -46,7 +46,7 @@ export function HeroMinimal() {
               "mt-10 inline-flex items-center gap-1 font-medium text-foreground text-sm underline underline-offset-4 transition-colors hover:text-foreground/70",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             )}
-            href="#"
+            href="#components"
           >
             Explore components →
           </a>

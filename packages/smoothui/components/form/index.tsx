@@ -220,7 +220,7 @@ function FormFieldInner({
   children: React.ReactNode;
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const { error, fieldIndex, submitCount, prevError } = useFormFieldCtx();
+  const { error, fieldIndex, submitCount } = useFormFieldCtx();
 
   // Shake when a new error appears on submit
   const shouldShake = error && submitCount > 0;
