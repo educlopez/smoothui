@@ -80,7 +80,8 @@ export type ToastActionProps = ComponentProps<typeof ToastActionPrimitive>;
 
 export const toastManager: ToastManager = createToaster<ReactNode>();
 const ToasterContext = createContext(toastManager);
-const NO_TOASTS = () => [];
+const EMPTY_TOASTS = [] as const;
+const getServerToasts = () => EMPTY_TOASTS;
 const KNOWN_TYPES = new Set<string>([
   "default",
   "error",
@@ -128,7 +129,7 @@ export function useToastManager() {
   const toasts = useSyncExternalStore(
     manager.subscribe,
     manager.toasts,
-    NO_TOASTS
+    getServerToasts
   );
   return {
     add: manager,
