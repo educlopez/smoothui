@@ -18,22 +18,24 @@ const REDUCED_MOTION_ALLOWLIST: Record<string, string> = {
     "Exports shared MotionValue amplitude hooks and presets, not rendered motion components.",
 };
 
+const USE_REDUCED_MOTION_CALL = /\buseReducedMotion\s*\(/;
+
 const FORBIDDEN_PATTERNS: readonly [string, RegExp][] = [
   [
     "string easing (use EASE_OUT, EASE_IN_OUT, or EASE_LINEAR from packages/smoothui/lib/animation.ts)",
-    /\bease:\s*["'](?:linear|easeIn|easeOut|easeInOut|circIn|circOut|circInOut|backIn|backOut|backInOut|anticipate)["']/,
+    /\bease:\s*["'](?:linear|easeIn|easeOut|easeInOut|circIn|circOut|circInOut|backIn|backOut|backInOut|anticipate)["']/g,
   ],
   [
     "transition-all (use state-transition or explicit transition-[...] / transition-colors / transition-transform)",
-    /\btransition-all\b/,
+    /\btransition-all\b/g,
   ],
   [
-    "scale: 0 entrance (enter from scale >= 0.95 per AGENTS.md)",
-    /\bscale:\s*0(?:\s*[,}])/,
+    "scale: 0 (do not start from scale: 0; start entrances at scale >= 0.95 per AGENTS.md)",
+    /\bscale:\s*0(?:\s*[,}])/g,
   ],
   [
     "template-literal className (merge classes with cn() from @repo/smoothui-utils so consumer overrides win)",
-    /\bclassName=\{`/,
+    /\bclassName=\{`/g,
   ],
 ];
 
@@ -61,40 +63,47 @@ const walkLibrarySources = (): string[] => {
   return results.sort((a, b) => a.localeCompare(b));
 };
 
-const codeLines = (source: string): [number, string][] =>
+const stripCommentLines = (source: string): string =>
   source
     .split("\n")
-    .map((line, index): [number, string] => [index + 1, line])
-    .filter(([, line]) => {
+    .map((line) => {
       const trimmed = line.trim();
-      return !(
+      if (
         trimmed.startsWith("//") ||
         trimmed.startsWith("*") ||
         trimmed.startsWith("/*")
-      );
-    });
+      ) {
+        return "";
+      }
+      return line;
+    })
+    .join("\n");
+
+const lineNumberAt = (text: string, index: number): number =>
+  text.slice(0, index).split("\n").length;
 
 export const findMotionAndStyleViolations = (
   source: string,
   file = ""
 ): string[] => {
   const issues: string[] = [];
+  const code = stripCommentLines(source);
 
-  for (const [line, text] of codeLines(source)) {
-    for (const [label, pattern] of FORBIDDEN_PATTERNS) {
-      if (pattern.test(text)) {
-        issues.push(`line ${line}: ${label}`);
-      }
+  for (const [label, pattern] of FORBIDDEN_PATTERNS) {
+    pattern.lastIndex = 0;
+    for (const match of code.matchAll(pattern)) {
+      const line = lineNumberAt(code, match.index ?? 0);
+      issues.push(`line ${line}: ${label}`);
     }
   }
 
   if (
-    MOTION_IMPORT.test(source) &&
-    !source.includes("useReducedMotion") &&
+    MOTION_IMPORT.test(code) &&
+    !USE_REDUCED_MOTION_CALL.test(code) &&
     !REDUCED_MOTION_ALLOWLIST[file]
   ) {
     issues.push(
-      'imports "motion/react" without useReducedMotion (respect prefers-reduced-motion per AGENTS.md)'
+      'imports "motion/react" without calling useReducedMotion() (respect prefers-reduced-motion per AGENTS.md)'
     );
   }
 
@@ -128,6 +137,9 @@ describe("SmoothUI library motion and className guards", () => {
       findMotionAndStyleViolations('const t = { ease: "linear" };')
     ).toHaveLength(1);
     expect(
+      findMotionAndStyleViolations('const t = {\n  ease:\n    "linear",\n};')
+    ).toHaveLength(1);
+    expect(
       findMotionAndStyleViolations('<div className="transition-all" />')
     ).toHaveLength(1);
     expect(
@@ -137,11 +149,13 @@ describe("SmoothUI library motion and className guards", () => {
       findMotionAndStyleViolations("const el = <div className={`p-2`} />;")
     ).toHaveLength(1);
     expect(
-      findMotionAndStyleViolations('import { motion } from "motion/react";')
+      findMotionAndStyleViolations(
+        'import { motion } from "motion/react";\n// TODO: useReducedMotion'
+      )
     ).toHaveLength(1);
     expect(
       findMotionAndStyleViolations(
-        'import { motion, useReducedMotion } from "motion/react";\nconst ok = <div className={cn("state-transition")} />;'
+        'import { motion, useReducedMotion } from "motion/react";\nconst reduced = useReducedMotion();\nconst ok = <div className={cn("state-transition")} />;'
       )
     ).toEqual([]);
   });

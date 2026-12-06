@@ -104,7 +104,7 @@ export function StatsCards({
                   ? { opacity: 1, scale: 1, y: 0 }
                   : { opacity: 0, scale: 0.9, y: 30 };
               })()}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-background to-background/50 p-6 transition-[transform,border-color,box-shadow] hover:scale-105 hover:border-brand hover:shadow-xl"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-background to-background/50 p-6 transition-[transform,scale,border-color,box-shadow] hover:scale-105 hover:border-brand hover:shadow-xl"
               initial={
                 shouldReduceMotion
                   ? { opacity: 1 }
