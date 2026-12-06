@@ -138,31 +138,33 @@ const AIReasoning = ({
       <AnimatePresence initial={false}>
         {isOpen ? (
           <motion.div
-            animate={{ height: "auto", opacity: 1 }}
-            className="overflow-hidden"
+            animate={{ gridTemplateRows: "1fr", opacity: 1 }}
+            className="grid overflow-hidden"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
-                : { height: 0, opacity: 0 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             initial={
               shouldReduceMotion
-                ? { height: "auto", opacity: 1 }
-                : { height: 0, opacity: 0 }
+                ? { gridTemplateRows: "1fr", opacity: 1 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
                 : {
-                    height: SPRING_DEFAULT,
+                    gridTemplateRows: { duration: 0.25, ease: EASE_OUT },
                     opacity: { duration: 0.18, ease: EASE_OUT },
                   }
             }
           >
-            {/* The rule doubles as a margin: the trace reads as an aside, not as
-                part of the answer. */}
-            <div className="mt-1 ml-[7px] border-border border-l pl-4 text-muted-foreground text-sm leading-relaxed">
-              {children}
+            <div className="min-h-0 overflow-hidden">
+              {/* The rule doubles as a margin: the trace reads as an aside, not as
+                  part of the answer. */}
+              <div className="mt-1 ml-[7px] border-border border-l pl-4 text-muted-foreground text-sm leading-relaxed">
+                {children}
+              </div>
             </div>
           </motion.div>
         ) : null}

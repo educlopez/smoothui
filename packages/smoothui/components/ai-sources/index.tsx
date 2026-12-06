@@ -146,71 +146,75 @@ const AISources = ({
 
       <AnimatePresence initial={false}>
         {isOpen ? (
-          <motion.ul
-            animate={{ height: "auto", opacity: 1 }}
-            className="mt-1 list-none overflow-hidden"
+          <motion.div
+            animate={{ gridTemplateRows: "1fr", opacity: 1 }}
+            className="grid overflow-hidden"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
-                : { height: 0, opacity: 0 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             initial={
               shouldReduceMotion
-                ? { height: "auto", opacity: 1 }
-                : { height: 0, opacity: 0 }
+                ? { gridTemplateRows: "1fr", opacity: 1 }
+                : { gridTemplateRows: "0fr", opacity: 0 }
             }
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
                 : {
-                    height: SPRING_DEFAULT,
+                    gridTemplateRows: { duration: 0.25, ease: EASE_OUT },
                     opacity: { duration: 0.18, ease: EASE_OUT },
                   }
             }
           >
-            {sources.map((source, index) => (
-              <motion.li
-                animate={{ opacity: 1, y: 0 }}
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 4 }
-                }
-                key={source.id}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { ...SPRING_DEFAULT, delay: index * ROW_STAGGER }
-                }
-              >
-                <a
-                  className="flex items-start gap-2.5 rounded-lg px-1 py-1.5 no-underline transition-colors hover:bg-muted"
-                  href={source.url}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <motion.span
-                    className="mt-0.5 block shrink-0"
-                    layoutId={`${layoutPrefix}-${source.id}`}
+            <div className="min-h-0 overflow-hidden">
+              <ul className="mt-1 list-none">
+                {sources.map((source, index) => (
+                  <motion.li
+                    animate={{ opacity: 1, y: 0 }}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: 4 }
+                    }
+                    key={source.id}
                     transition={
-                      shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { ...SPRING_DEFAULT, delay: index * ROW_STAGGER }
                     }
                   >
-                    <Favicon size={18} source={source} />
-                  </motion.span>
+                    <a
+                      className="flex items-start gap-2.5 rounded-lg px-1 py-1.5 no-underline transition-colors hover:bg-muted"
+                      href={source.url}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <motion.span
+                        className="mt-0.5 block shrink-0"
+                        layoutId={`${layoutPrefix}-${source.id}`}
+                        transition={
+                          shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                        }
+                      >
+                        <Favicon size={18} source={source} />
+                      </motion.span>
 
-                  <span className="min-w-0">
-                    <span className="block truncate font-medium text-foreground text-sm">
-                      {source.title}
-                    </span>
-                    <span className="block truncate text-muted-foreground text-xs">
-                      {source.snippet ?? hostOf(source.url)}
-                    </span>
-                  </span>
-                </a>
-              </motion.li>
-            ))}
-          </motion.ul>
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium text-foreground text-sm">
+                          {source.title}
+                        </span>
+                        <span className="block truncate text-muted-foreground text-xs">
+                          {source.snippet ?? hostOf(source.url)}
+                        </span>
+                      </span>
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
         ) : null}
       </AnimatePresence>
     </div>

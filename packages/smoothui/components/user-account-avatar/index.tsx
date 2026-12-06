@@ -11,6 +11,7 @@ import { cn } from "@repo/smoothui-utils";
 import { Eye, Package, User } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Fragment, useState } from "react";
+import { EASE_OUT } from "../../lib/animation";
 
 export interface UserData {
   avatar: string;
@@ -214,16 +215,7 @@ export default function UserAccountAvatar({
           sideOffset={8}
           style={{ pointerEvents: "auto" }}
         >
-          <motion.div
-            animate={shouldReduceMotion ? {} : { height: "auto" }}
-            initial={shouldReduceMotion ? {} : { height: "auto" }}
-            style={{ pointerEvents: "auto" }}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { bounce: 0, duration: 0.25, type: "spring" as const }
-            }
-          >
+          <div style={{ pointerEvents: "auto" }}>
             <div
               className="flex flex-col divide-y divide-border"
               style={{ pointerEvents: "auto" }}
@@ -249,30 +241,45 @@ export default function UserAccountAvatar({
                   <motion.div
                     animate={
                       shouldReduceMotion
-                        ? { height: "auto", opacity: 1 }
+                        ? { gridTemplateRows: "1fr", opacity: 1 }
                         : {
                             filter: "blur(0px)",
-                            height: "auto",
+                            gridTemplateRows: "1fr",
                             opacity: 1,
                           }
                     }
+                    className="grid overflow-hidden"
                     exit={
                       shouldReduceMotion
-                        ? { height: 0, opacity: 0, transition: { duration: 0 } }
-                        : { filter: "blur(10px)", height: 0, opacity: 0 }
+                        ? {
+                            gridTemplateRows: "0fr",
+                            opacity: 0,
+                            transition: { duration: 0 },
+                          }
+                        : {
+                            filter: "blur(10px)",
+                            gridTemplateRows: "0fr",
+                            opacity: 0,
+                          }
                     }
                     initial={
                       shouldReduceMotion
-                        ? { height: 0, opacity: 0 }
-                        : { filter: "blur(10px)", height: 0, opacity: 0 }
+                        ? { gridTemplateRows: "0fr", opacity: 0 }
+                        : {
+                            filter: "blur(10px)",
+                            gridTemplateRows: "0fr",
+                            opacity: 0,
+                          }
                     }
                     transition={
                       shouldReduceMotion
                         ? { duration: 0 }
-                        : { bounce: 0, duration: 0.25, type: "spring" as const }
+                        : { duration: 0.25, ease: EASE_OUT }
                     }
                   >
-                    {renderEditProfile()}
+                    <div className="min-h-0 overflow-hidden">
+                      {renderEditProfile()}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -297,35 +304,50 @@ export default function UserAccountAvatar({
                   <motion.div
                     animate={
                       shouldReduceMotion
-                        ? { height: "auto", opacity: 1 }
+                        ? { gridTemplateRows: "1fr", opacity: 1 }
                         : {
                             filter: "blur(0px)",
-                            height: "auto",
+                            gridTemplateRows: "1fr",
                             opacity: 1,
                           }
                     }
+                    className="grid overflow-hidden"
                     exit={
                       shouldReduceMotion
-                        ? { height: 0, opacity: 0, transition: { duration: 0 } }
-                        : { filter: "blur(10px)", height: 0, opacity: 0 }
+                        ? {
+                            gridTemplateRows: "0fr",
+                            opacity: 0,
+                            transition: { duration: 0 },
+                          }
+                        : {
+                            filter: "blur(10px)",
+                            gridTemplateRows: "0fr",
+                            opacity: 0,
+                          }
                     }
                     initial={
                       shouldReduceMotion
-                        ? { height: 0, opacity: 0 }
-                        : { filter: "blur(10px)", height: 0, opacity: 0 }
+                        ? { gridTemplateRows: "0fr", opacity: 0 }
+                        : {
+                            filter: "blur(10px)",
+                            gridTemplateRows: "0fr",
+                            opacity: 0,
+                          }
                     }
                     transition={
                       shouldReduceMotion
                         ? { duration: 0 }
-                        : { bounce: 0, duration: 0.25, type: "spring" as const }
+                        : { duration: 0.25, ease: EASE_OUT }
                     }
                   >
-                    {renderLastOrders()}
+                    <div className="min-h-0 overflow-hidden">
+                      {renderLastOrders()}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
-          </motion.div>
+          </div>
         </PopoverContent>
       </Portal>
     </PopoverRoot>
