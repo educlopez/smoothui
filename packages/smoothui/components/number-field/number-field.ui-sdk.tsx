@@ -203,6 +203,8 @@ export default function NumberField({
   min,
   name,
   onValueChange,
+  readOnly,
+  required,
   step,
   value,
   ...inputProps
@@ -221,6 +223,8 @@ export default function NumberField({
       onValueChange={(next) => {
         onValueChange?.(next);
       }}
+      readOnly={readOnly}
+      required={required}
       step={step}
       value={value}
     >
