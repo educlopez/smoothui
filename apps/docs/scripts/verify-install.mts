@@ -218,8 +218,11 @@ const main = async () => {
     const packageNames = await getAllPackageNames();
     packageNames.sort(compareCodePoints);
 
-    for (const name of packageNames) {
-      const item = await getPackage(name);
+    const resolvedPackages = await Promise.all(
+      packageNames.map(async (name) => ({ item: await getPackage(name), name }))
+    );
+
+    for (const { item, name } of resolvedPackages) {
       if (!item.files?.length) {
         continue;
       }

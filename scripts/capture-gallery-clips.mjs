@@ -142,7 +142,6 @@ async function act(page, recipe) {
         [0.72, 0.77],
         [0.2, 0.8],
       ]) {
-        // biome-ignore lint/performance/noAwaitInLoops: the virtual pointer follows an ordered path
         await page.mouse.move(
           box.x + box.width * horizontal,
           box.y + box.height * vertical,
@@ -193,7 +192,6 @@ async function act(page, recipe) {
         [352, 233],
         [173, 249],
       ]) {
-        // biome-ignore lint/performance/noAwaitInLoops: let the demo follow the pointer
         await page.mouse.move(
           box ? box.x + (x / 480) * box.width : x,
           box ? box.y + (y / 360) * box.height : y,
@@ -207,7 +205,6 @@ async function act(page, recipe) {
       await page.mouse.move(255, 195);
       if (recipe.scrollStep) {
         for (let step = 0; step < 7; step += 1) {
-          // biome-ignore lint/performance/noAwaitInLoops: spread the scroll across distinct frames.
           await page.mouse.wheel(0, recipe.scrollStep);
           await sleep(130);
         }
@@ -309,7 +306,6 @@ async function capture(page, slug, recipe, folder) {
         interactionError = error;
       });
     }
-    // biome-ignore lint/performance/noAwaitInLoops: frames must sample distinct points in wall time
     const frame = await page.screenshot({
       scale: "device",
       timeout: 3500,
@@ -493,7 +489,6 @@ async function main() {
       }
       const folder = mkdtempSync(join(tmpdir(), "smoothui-clip-"));
       try {
-        // biome-ignore lint/performance/noAwaitInLoops: reuse a single browser page
         await capture(page, slug, recipe, folder);
       } catch (error) {
         process.stderr.write(

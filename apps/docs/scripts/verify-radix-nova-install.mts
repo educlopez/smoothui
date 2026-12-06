@@ -151,8 +151,15 @@ const main = async () => {
       })),
     ];
 
-    for (const { name, style } of packagesToInstall) {
-      const item = await getPackage(name, style);
+    const resolvedItems = await Promise.all(
+      packagesToInstall.map(async ({ name, style }) => ({
+        item: await getPackage(name, style),
+        name,
+        style,
+      }))
+    );
+
+    for (const { item, name, style } of resolvedItems) {
       if (!item.files?.length) {
         throw new Error(`registry payload for ${name} shipped no files`);
       }

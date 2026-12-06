@@ -53,8 +53,6 @@
         // Inline handlers inside .map() are how the demos wire dozens of
         // controls; hoisting each one would mean a component per row
         "noJsxPropsBind": "off",
-        // Registry and doc scripts walk sources one file at a time on purpose
-        "noAwaitInLoops": "warn",
         // Component library uses <img> for portability across frameworks
         "noImgElement": "warn",
         // Namespace imports needed in some cases
@@ -139,6 +137,24 @@
         "rules": {
           "a11y": {
             "noSvgWithoutTitle": "off"
+          }
+        }
+      }
+    },
+    {
+      // Inherently sequential workflows: Playwright browser steps, Testing
+      // Library keyboard/animation-frame stepping, interactive CLI overwrite
+      // prompts, and rate-limited/single-browser maintenance scripts.
+      "includes": [
+        "tests/browser/**",
+        "**/__tests__/**",
+        "scripts/**",
+        "packages/cli/scripts/**"
+      ],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noAwaitInLoops": "off"
           }
         }
       }

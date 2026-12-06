@@ -40,16 +40,16 @@ const countBlocks = async (): Promise<{
   blocks: number;
 }> => {
   const blocksDir = join(DOCS_ROOT, "blocks");
-  const files = await readdir(blocksDir);
+  const files = (await readdir(blocksDir)).filter(
+    (file) => file.endsWith(".mdx") && file !== "index.mdx"
+  );
+  const bodies = await Promise.all(
+    files.map((file) => readFile(join(blocksDir, file), "utf-8"))
+  );
   let blocks = 0;
   let blockCategories = 0;
 
-  for (const file of files) {
-    if (!file.endsWith(".mdx") || file === "index.mdx") {
-      continue;
-    }
-
-    const body = await readFile(join(blocksDir, file), "utf-8");
+  for (const body of bodies) {
     const previews = [...body.matchAll(PREVIEW_TAG)].length;
 
     if (previews > 0) {
