@@ -75,7 +75,9 @@ export type DigitRollProps = {
 const clampValue = (num: number, min: number, max: number) =>
   Math.min(max, Math.max(min, num));
 
-const isDigitChar = (char: string) => /\d/.test(char);
+const DIGIT_CHAR_REGEX = /\d/;
+
+const isDigitChar = (char: string) => DIGIT_CHAR_REGEX.test(char);
 
 const parseRawValue = (
   text: string,

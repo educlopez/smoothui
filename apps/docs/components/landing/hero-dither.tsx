@@ -39,6 +39,8 @@ void main() {
 
 const images = new Map<string, HTMLImageElement>();
 
+const REMOTE_URL_REGEX = /^https?:\/\//i;
+
 const loadImage = (src: string) => {
   const cached = images.get(src);
   if (cached) {
@@ -47,7 +49,7 @@ const loadImage = (src: string) => {
   const image = new Image();
   image.decoding = "async";
   // Remote scenes (ImageKit) need CORS for WebGL texImage2D.
-  if (/^https?:\/\//i.test(src)) {
+  if (REMOTE_URL_REGEX.test(src)) {
     image.crossOrigin = "anonymous";
   }
   image.src = src;

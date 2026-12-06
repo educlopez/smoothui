@@ -30,9 +30,11 @@ export type AICitationProps = {
   url: string;
 };
 
+const WWW_PREFIX_REGEX = /^www\./;
+
 const hostOf = (url: string): string => {
   try {
-    return new URL(url).hostname.replace(/^www\./, "");
+    return new URL(url).hostname.replace(WWW_PREFIX_REGEX, "");
   } catch {
     return url;
   }

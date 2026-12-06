@@ -7,6 +7,8 @@ export { OPTIONS } from "../../_shared";
 
 export const dynamic = "force-dynamic";
 
+const WHITESPACE_REGEX = /\s+/;
+
 /**
  * Simple keyword-based relevance scoring.
  *
@@ -14,7 +16,7 @@ export const dynamic = "force-dynamic";
  * Returns 0 if nothing matches (component should be filtered out).
  */
 const scoreComponent = (component: ComponentMeta, query: string): number => {
-  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = query.toLowerCase().split(WHITESPACE_REGEX).filter(Boolean);
   if (terms.length === 0) {
     return 0;
   }
