@@ -396,7 +396,6 @@ const DurationPicker = ({
           const text = PAD_FORMATTER.format(values[index]);
           const isDragging = draggingIndex === index;
           return (
-            // biome-ignore lint/suspicious/noArrayIndexKey: segments are stable per unit
             <span className="flex items-center" key={unit}>
               {index > 0 && (
                 <span aria-hidden="true" className="mx-0.5 text-foreground/40">

@@ -144,6 +144,7 @@ export const HeroDither = ({
     const position = gl.getAttribLocation(program, "aPos");
 
     const bind = () => {
+      // biome-ignore lint/correctness/useHookAtTopLevel: WebGLRenderingContext.useProgram is not a React hook.
       gl.useProgram(program);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.enableVertexAttribArray(position);
@@ -214,6 +215,7 @@ export const HeroDither = ({
           );
         }
       }
+      // biome-ignore lint/correctness/useHookAtTopLevel: WebGLRenderingContext.useProgram is not a React hook.
       gl.useProgram(program);
       gl.viewport(0, 0, nextWidth, nextHeight);
       gl.uniform2f(resolution, nextWidth, nextHeight);

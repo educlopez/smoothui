@@ -331,7 +331,6 @@ const GravityLetters = ({
     } else {
       startReforming();
     }
-    // biome-ignore lint/correctness/useExhaustiveDependencies: startFalling/startReforming are stable via useCallback and read live refs
   }, [collapsed, shouldReduceMotion]);
 
   useEffect(
@@ -427,7 +426,6 @@ const GravityLetters = ({
       onMouseLeave={isInteractive ? handleMouseLeave : undefined}
       ref={containerRef}
       role={trigger === "click" ? "button" : undefined}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: interactive trigger modes need keyboard focus to fall/reform the text
       tabIndex={isInteractive ? 0 : undefined}
     >
       <span className="sr-only">{text}</span>

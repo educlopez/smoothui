@@ -39,18 +39,13 @@
         "noExcessiveCognitiveComplexity": {
           "level": "warn",
           "options": { "maxAllowedComplexity": 40 }
-        },
-        "useOptionalChain": "warn"
+        }
       },
       "correctness": {
         // Allow img without explicit width/height (CSS handles sizing)
         "useImageSize": "warn",
         // Effects with stable refs/state are safe without full deps
-        "useExhaustiveDependencies": "warn",
-        // Unused params in generic callbacks are acceptable
-        "noUnusedFunctionParameters": "warn",
-        "noUnusedVariables": "warn",
-        "useHookAtTopLevel": "warn"
+        "useExhaustiveDependencies": "warn"
       },
       "performance": {
         // Barrel files needed for package exports
@@ -72,8 +67,6 @@
         // Flags `if (!ref.current)` guards as always truthy: it does not model
         // mutable refs, and dropping those guards breaks the component
         "noUnnecessaryConditions": "off",
-        // alert() is used in example components
-        "noAlert": "warn",
         // Empty blocks are common in mocks and no-op callbacks
         "noEmptyBlockStatements": "warn",
         // Bitwise ops are intentional in bundle size / color math
@@ -88,26 +81,16 @@
         "noNoninteractiveElementInteractions": "warn",
         "noStaticElementInteractions": "warn",
         "useKeyWithClickEvents": "warn",
-        "noLabelWithoutControl": "warn",
         "useSemanticElements": "warn",
-        "useAriaPropsSupportedByRole": "warn",
-        "useValidAnchor": "warn",
-        "noRedundantAlt": "warn"
+        "useAriaPropsSupportedByRole": "warn"
       },
       "style": {
         // Allow nested ternaries for concise conditional logic
         "noNestedTernary": "warn",
         // Classic for loops over animation frames and character indices
         "noIncrementDecrement": "off",
-        // Allow explicit return in arrow functions for readability
-        "useConsistentArrowReturn": "warn",
         // Prefer `type` but don't block on pre-existing interfaces
-        "useConsistentTypeDefinitions": "warn",
-        // Re-exporting imports is common in barrel files
-        "noExportedImports": "warn",
-        "noSubstr": "warn",
-        "useShorthandAssign": "warn",
-        "useDefaultSwitchClause": "warn"
+        "useConsistentTypeDefinitions": "warn"
       }
     }
   },
