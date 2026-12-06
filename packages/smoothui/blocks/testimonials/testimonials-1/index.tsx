@@ -3,6 +3,7 @@
 import { getAvatarUrl, getTestimonials } from "@smoothui/data";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { EASE_LINEAR } from "../../../lib/animation";
 
 const TESTIMONIAL_COUNT = 4;
 const AVATAR_SIZE = 96;
@@ -157,19 +158,17 @@ export function TestimonialsSimple() {
               >
                 {isActive && (
                   <motion.div
-                    animate={{ width: "100%" }}
-                    className="absolute top-0 left-0 h-full rounded-lg bg-brand"
-                    exit={{ width: 0 }}
-                    initial={
-                      shouldReduceMotion ? { width: "100%" } : { width: 0 }
-                    }
+                    animate={{ scaleX: 1 }}
+                    className="absolute inset-0 origin-left rounded-lg bg-brand"
+                    exit={{ scaleX: 0 }}
+                    initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
                     key={index}
                     transition={
                       shouldReduceMotion
                         ? { duration: 0 }
                         : {
                             duration: DURATION / MILLISECONDS_TO_SECONDS,
-                            ease: "linear",
+                            ease: EASE_LINEAR,
                           }
                     }
                   />

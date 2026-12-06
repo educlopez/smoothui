@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type React from "react";
+import { EASE_LINEAR } from "../../../lib/animation";
 import {
   Canpoy,
   Canva,
@@ -82,7 +83,7 @@ export function LogoCloudAnimated({
                 : {
                     x: {
                       duration: ANIMATION_DURATION,
-                      ease: "linear",
+                      ease: EASE_LINEAR,
                       repeat: Number.POSITIVE_INFINITY,
                       repeatType: "loop",
                     },
@@ -96,7 +97,7 @@ export function LogoCloudAnimated({
                   shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
                 }
                 aria-label={`Visit ${logo.name}`}
-                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-all hover:scale-105"
+                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-transform hover:scale-105"
                 href={logo.url}
                 initial={
                   shouldReduceMotion
@@ -139,7 +140,7 @@ export function LogoCloudAnimated({
                   shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
                 }
                 aria-label={`Visit ${logo.name}`}
-                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-all hover:scale-105"
+                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-transform hover:scale-105"
                 href={logo.url}
                 initial={
                   shouldReduceMotion
@@ -179,7 +180,7 @@ export function LogoCloudAnimated({
                   shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
                 }
                 aria-label={`Visit ${logo.name}`}
-                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-all hover:scale-105"
+                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-transform hover:scale-105"
                 href={logo.url}
                 initial={
                   shouldReduceMotion

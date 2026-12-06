@@ -101,7 +101,7 @@ export const FooterMinimal = ({
           <nav className="flex items-center gap-6">
             {links.map((link) => (
               <a
-                className="relative text-foreground/70 text-sm transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-foreground after:transition-all after:duration-200 hover:text-foreground hover:after:w-full"
+                className="relative text-foreground/70 text-sm transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-foreground after:transition-[width] after:duration-200 hover:text-foreground hover:after:w-full"
                 href={link.href}
                 key={link.label}
               >

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@repo/smoothui-utils";
 import { DollarSign, Smartphone, Star, Users } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import React, { useRef } from "react";
@@ -103,7 +104,7 @@ export function StatsCards({
                   ? { opacity: 1, scale: 1, y: 0 }
                   : { opacity: 0, scale: 0.9, y: 30 };
               })()}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-background to-background/50 p-6 transition-all hover:scale-105 hover:border-brand hover:shadow-xl"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-background to-background/50 p-6 transition-[transform,border-color,box-shadow] hover:scale-105 hover:border-brand hover:shadow-xl"
               initial={
                 shouldReduceMotion
                   ? { opacity: 1 }
@@ -203,11 +204,12 @@ export function StatsCards({
                       ? { opacity: 1, x: 0 }
                       : { opacity: 0, x: -10 };
                   })()}
-                  className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${
+                  className={cn(
+                    "inline-flex items-center rounded-full px-2 py-1 font-medium text-xs",
                     stat.trend.direction === "up"
                       ? "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
                       : "bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400"
-                  }`}
+                  )}
                   initial={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -10 }
                   }
