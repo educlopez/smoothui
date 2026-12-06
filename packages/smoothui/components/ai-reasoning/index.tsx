@@ -19,7 +19,7 @@ const AUTO_COLLAPSE_DELAY_MS = 600;
 const MS_PER_SECOND = 1000;
 const SHIMMER_SECONDS = 1.8;
 
-export type AIReasoningProps = {
+export interface AIReasoningProps {
   children: ReactNode;
   className?: string;
   /**
@@ -32,7 +32,7 @@ export type AIReasoningProps = {
   /** Seconds the model spent. Omit to have the component time it itself. */
   duration?: number;
   isStreaming?: boolean;
-};
+}
 
 /**
  * Collapsible reasoning trace.

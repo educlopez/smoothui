@@ -1,7 +1,13 @@
 import type { Folder, Node, Root } from "fumadocs-core/page-tree";
 
-export type SectionNavItem = { name: string; url: string };
-export type SectionNavGroup = { items: SectionNavItem[]; label?: string };
+export interface SectionNavItem {
+  name: string;
+  url: string;
+}
+export interface SectionNavGroup {
+  items: SectionNavItem[];
+  label?: string;
+}
 
 const isFolder = (node: Node): node is Folder => node.type === "folder";
 

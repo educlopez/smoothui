@@ -4,20 +4,20 @@ import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
-export type AvatarData = {
-  src: string;
+export interface AvatarData {
   alt: string;
   href?: string;
-};
+  src: string;
+}
 
-export type AnimatedAvatarGroupProps = {
+export interface AnimatedAvatarGroupProps {
   avatars: AvatarData[];
-  maxVisible?: number;
-  size?: number;
-  overlap?: number;
   className?: string;
   expandOnHover?: boolean;
-};
+  maxVisible?: number;
+  overlap?: number;
+  size?: number;
+}
 
 const AnimatedAvatarGroup = ({
   avatars,

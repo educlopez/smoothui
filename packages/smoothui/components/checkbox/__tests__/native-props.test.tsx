@@ -17,14 +17,14 @@ import ToggleRadix from "../../toggle/toggle.radix";
 import CheckboxBase from "../checkbox.base";
 import CheckboxRadix from "../checkbox.radix";
 
-type NativeForwardingProps = {
+interface NativeForwardingProps {
   "aria-describedby"?: string;
   "aria-invalid"?: boolean;
   "aria-label"?: string;
   "data-testid"?: string;
   onBlur?: () => void;
   ref?: React.Ref<HTMLButtonElement>;
-};
+}
 
 const TWINS: [string, ComponentType<NativeForwardingProps>][] = [
   ["Checkbox (Base UI)", CheckboxBase],

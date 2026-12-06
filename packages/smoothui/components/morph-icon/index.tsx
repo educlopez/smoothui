@@ -16,7 +16,7 @@ export const MORPH_ICON_VARIANTS = [
 
 export type MorphIconVariant = (typeof MORPH_ICON_VARIANTS)[number];
 
-export type MorphIconProps = {
+export interface MorphIconProps {
   active?: boolean;
   className?: string;
   color?: string;
@@ -25,7 +25,7 @@ export type MorphIconProps = {
   size?: number;
   strokeWidth?: number;
   variant: MorphIconVariant;
-};
+}
 
 const DEFAULT_SIZE = 24;
 const DEFAULT_STROKE_WIDTH = 2;
@@ -35,7 +35,10 @@ const MOVEMENT_EASE: [number, number, number, number] = [
 ];
 const INSTANT = { duration: 0 };
 
-type Transition = { duration: number; ease?: [number, number, number, number] };
+interface Transition {
+  duration: number;
+  ease?: [number, number, number, number];
+}
 
 const SidebarGlyph = ({
   active,

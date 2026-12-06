@@ -17,11 +17,11 @@ import {
 
 const STORAGE_KEY = "smoothui-kit-v1";
 
-export type KitItem = {
+export interface KitItem {
   /** Registry slug used in the install command (`@smoothui/<slug>`). */
   slug: string;
   title: string;
-};
+}
 
 type State = KitItem[];
 
@@ -124,19 +124,19 @@ const applySharedTheme = (name: string | null) => {
   }
 };
 
-type KitContextValue = {
-  items: KitItem[];
-  count: number;
-  /** Latest human-readable change, for an `aria-live` announcer. */
-  message: string;
-  has: (slug: string) => boolean;
+interface KitContextValue {
   add: (item: KitItem) => void;
   addMany: (items: KitItem[]) => void;
+  clear: () => void;
+  count: number;
+  has: (slug: string) => boolean;
+  items: KitItem[];
+  /** Latest human-readable change, for an `aria-live` announcer. */
+  message: string;
   remove: (slug: string) => void;
   removeMany: (slugs: string[]) => void;
   toggle: (item: KitItem) => void;
-  clear: () => void;
-};
+}
 
 const KitContext = createContext<KitContextValue | null>(null);
 

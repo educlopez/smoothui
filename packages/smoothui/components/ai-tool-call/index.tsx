@@ -22,7 +22,7 @@ const PENDING_PULSE_SECONDS = 1.6;
 
 export type AIToolCallStatus = "pending" | "running" | "success" | "error";
 
-export type AIToolCallProps = {
+export interface AIToolCallProps {
   /** Arguments the tool was called with. Rendered as-is. */
   args?: ReactNode;
   className?: string;
@@ -34,7 +34,7 @@ export type AIToolCallProps = {
   status?: AIToolCallStatus;
   /** Short right-aligned note, e.g. "3 files" or "1.2s". */
   summary?: string;
-};
+}
 
 const STATUS_LABEL: Record<AIToolCallStatus, string> = {
   error: "Failed",

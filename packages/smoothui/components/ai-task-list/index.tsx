@@ -16,7 +16,7 @@ const UNDERLINE_SECONDS = 1.4;
 
 export type AITaskStatus = "pending" | "running" | "done" | "failed";
 
-export type AITask = {
+export interface AITask {
   /** Nested sub-steps, one level. */
   children?: AITask[];
   id: string;
@@ -24,14 +24,14 @@ export type AITask = {
   /** Short right-aligned note, e.g. "12/12" or "3 files". */
   note?: string;
   status: AITaskStatus;
-};
+}
 
-export type AITaskListProps = {
+export interface AITaskListProps {
   className?: string;
   /** Heading text. The counts are derived, never passed in. */
   label?: string;
   tasks: AITask[];
-};
+}
 
 const flatten = (tasks: AITask[]): AITask[] =>
   tasks.flatMap((task) => [task, ...flatten(task.children ?? [])]);

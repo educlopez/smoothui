@@ -25,7 +25,7 @@ export const THEME_TOGGLE_VARIANTS = [
 export type ThemeToggleVariant = (typeof THEME_TOGGLE_VARIANTS)[number];
 export type ThemeToggleValue = "light" | "dark" | "system";
 
-export type ThemeToggleProps = {
+export interface ThemeToggleProps {
   /** Additional CSS classes */
   className?: string;
   /** Default theme for uncontrolled usage */
@@ -42,7 +42,7 @@ export type ThemeToggleProps = {
   theme?: ThemeToggleValue;
   /** Visual treatment of the control */
   variant?: ThemeToggleVariant;
-};
+}
 
 /* -------------------------------------------------------------------------- */
 /* Motion tokens                                                              */
@@ -60,7 +60,7 @@ const TRAVEL = { duration: 0.4, ease: EASE_OUT };
 /* Sizing                                                                     */
 /* -------------------------------------------------------------------------- */
 
-type SizeConfig = {
+interface SizeConfig {
   glyph: number;
   icon: string;
   knob: number;
@@ -68,7 +68,7 @@ type SizeConfig = {
   pad: number;
   segment: string;
   text: string;
-};
+}
 
 const SIZES: Record<"sm" | "md" | "lg", SizeConfig> = {
   lg: {
@@ -100,11 +100,11 @@ const SIZES: Record<"sm" | "md" | "lg", SizeConfig> = {
   },
 };
 
-type OptionEntry = {
+interface OptionEntry {
   icon: LucideIcon;
   label: string;
   value: ThemeToggleValue;
-};
+}
 
 const THEME_OPTIONS: OptionEntry[] = [
   { icon: Sun, label: "Light", value: "light" },
@@ -169,12 +169,12 @@ const rayTarget = (angle: number, value: ThemeToggleValue) => {
   };
 };
 
-type SunMoonGlyphProps = {
+interface SunMoonGlyphProps {
   canAnimate: boolean;
   maskId: string;
   size: number;
   value: ThemeToggleValue;
-};
+}
 
 const SunMoonGlyph = ({
   canAnimate,
@@ -259,7 +259,7 @@ const ACTIVE_ICON_COLOR: Record<ThemeToggleValue, string> = {
   system: "text-foreground",
 };
 
-type PillToggleProps = {
+interface PillToggleProps {
   canAnimate: boolean;
   groupLabel: string;
   iconClassName: string;
@@ -271,7 +271,7 @@ type PillToggleProps = {
   selectedIndex: number;
   textClassName: string;
   thumbId: string;
-};
+}
 
 const PillToggle = ({
   canAnimate,
@@ -378,7 +378,7 @@ const starOpacityFor = (value: ThemeToggleValue) => {
   return value === "system" ? 0.55 : 0;
 };
 
-type SwitchVisualProps = {
+interface SwitchVisualProps {
   canAnimate: boolean;
   iconClassName: string;
   index: number;
@@ -387,7 +387,7 @@ type SwitchVisualProps = {
   trackHeight: number;
   trackWidth: number;
   value: ThemeToggleValue;
-};
+}
 
 const SwitchVisual = ({
   canAnimate,
@@ -499,11 +499,11 @@ const CRATERS = [
   { left: 0.6, size: 0.1, top: 0.66 },
 ];
 
-type OrbVisualProps = {
+interface OrbVisualProps {
   canAnimate: boolean;
   size: number;
   value: ThemeToggleValue;
-};
+}
 
 const OrbVisual = ({ canAnimate, size, value }: OrbVisualProps) => {
   const specular = SPECULAR[value];
@@ -571,14 +571,14 @@ const OrbVisual = ({ canAnimate, size, value }: OrbVisualProps) => {
 /* Shared trigger for the two "one shape" variants                            */
 /* -------------------------------------------------------------------------- */
 
-type CycleButtonProps = {
+interface CycleButtonProps {
   ariaLabel: string;
   ariaPressed?: boolean;
   children: ReactNode;
   className?: string;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
   onSelect: () => void;
-};
+}
 
 const CycleButton = ({
   ariaLabel,

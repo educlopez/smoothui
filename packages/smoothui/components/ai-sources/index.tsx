@@ -18,7 +18,7 @@ const STACK_OVERLAP_PX = 8;
 const FAN_GAP_PX = 3;
 const ROW_STAGGER = 0.035;
 
-export type AISource = {
+export interface AISource {
   /**
    * The source's mark — a real isotype or an `<img>`, never a letter.
    *
@@ -32,16 +32,16 @@ export type AISource = {
   snippet?: string;
   title: string;
   url: string;
-};
+}
 
-export type AISourcesProps = {
+export interface AISourcesProps {
   className?: string;
   /** Start expanded. */
   defaultOpen?: boolean;
   /** Label before the stack, e.g. "Sources". */
   label?: string;
   sources: AISource[];
-};
+}
 
 const WWW_PREFIX_REGEX = /^www\./;
 

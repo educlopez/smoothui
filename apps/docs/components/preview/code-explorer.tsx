@@ -13,26 +13,26 @@ import {
 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 
-export type ExplorerFile = {
+export interface ExplorerFile {
   code: string;
   /** Path the file lands at after installing, e.g. `components/smoothui/header-1/index.tsx`. */
   path: string;
-};
+}
 
-type ExplorerProps = {
+interface ExplorerProps {
   /** Extra classes for the outer grid — usually a height. */
   className?: string;
   files: ExplorerFile[];
   /** Copied by the terminal button. Omitted for pages with no install command. */
   installCommand?: string;
-};
+}
 
-type TreeNode = {
+interface TreeNode {
   children: TreeNode[];
   /** Index into `files`, for leaves only. */
   fileIndex?: number;
   name: string;
-};
+}
 
 const COPIED_FEEDBACK_MS = 1600;
 

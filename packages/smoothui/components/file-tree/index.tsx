@@ -13,16 +13,16 @@ import {
   useState,
 } from "react";
 
-export type FileTreeItem = {
+export interface FileTreeItem {
+  badge?: ReactNode;
+  children?: FileTreeItem[];
+  icon?: ReactNode;
   id: string;
   name: string;
   type: "file" | "folder";
-  children?: FileTreeItem[];
-  icon?: ReactNode;
-  badge?: ReactNode;
-};
+}
 
-export type FileTreeProps = {
+export interface FileTreeProps {
   /** Additional CSS classes */
   className?: string;
   /** Ids expanded by default (uncontrolled) */
@@ -41,18 +41,18 @@ export type FileTreeProps = {
   selected?: string;
   /** Draw vertical guide lines connecting nested levels */
   showLines?: boolean;
-};
+}
 
 const DEFAULT_INDENT = 16;
 const ROTATE_OPEN = 90;
 const ROTATE_CLOSED = 0;
 const TYPEAHEAD_PATTERN = /^[a-z0-9]$/i;
 
-type FlatNode = {
+interface FlatNode {
   item: FileTreeItem;
   level: number;
   parentId: string | null;
-};
+}
 
 const flattenVisible = (
   nodes: FileTreeItem[],
@@ -77,7 +77,7 @@ const flattenVisible = (
   return result;
 };
 
-type FileTreeRowProps = {
+interface FileTreeRowProps {
   expandedSet: Set<string>;
   focusedId: string | undefined;
   indent: number;
@@ -90,7 +90,7 @@ type FileTreeRowProps = {
   selectedId: string | undefined;
   shouldReduceMotion: boolean;
   showLines: boolean;
-};
+}
 
 const FileTreeRow = ({
   node,

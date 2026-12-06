@@ -74,9 +74,7 @@
       },
       "style": {
         // Classic for loops over animation frames and character indices
-        "noIncrementDecrement": "off",
-        // Prefer `type` but don't block on pre-existing interfaces
-        "useConsistentTypeDefinitions": "warn"
+        "noIncrementDecrement": "off"
       }
     }
   },

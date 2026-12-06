@@ -4,7 +4,9 @@ import { cn } from "@repo/shadcn-ui/lib/utils";
 import { motion, useReducedMotion } from "motion/react";
 import { CANDY, GHOST, INK } from "./ink";
 
-type ActiveProps = { active?: boolean };
+export interface ActiveProps {
+  active?: boolean;
+}
 
 const spring = (reduced: boolean | null) =>
   reduced

@@ -45,13 +45,13 @@ type LivePhase = "idle" | "thinking" | "tool" | "streaming";
 const formatClock = (date: Date) =>
   `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 
-export type ChatThreadProps = {
+export interface ChatThreadProps {
   className?: string;
   /** Opens the conversation list on narrow screens, where it has no column. */
   onOpenSidebar?: () => void;
   title: string;
   turns: ChatTurn[];
-};
+}
 
 export const ChatThread = ({
   className,

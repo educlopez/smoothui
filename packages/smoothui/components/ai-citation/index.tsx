@@ -14,7 +14,7 @@ const SPRING_DEFAULT = {
 const CLOSE_DELAY_MS = 120;
 const CARD_WIDTH_PX = 288;
 
-export type AICitationProps = {
+export interface AICitationProps {
   className?: string;
   /** Excerpt or description shown in the card. */
   description?: string;
@@ -28,7 +28,7 @@ export type AICitationProps = {
   label: string | number;
   title: string;
   url: string;
-};
+}
 
 const WWW_PREFIX_REGEX = /^www\./;
 

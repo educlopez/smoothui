@@ -43,7 +43,10 @@ import {
   useState,
 } from "react";
 
-export type PreviewFile = { code: string; path: string };
+export interface PreviewFile {
+  code: string;
+  path: string;
+}
 
 type Viewport = "desktop" | "tablet" | "mobile";
 type Pane = "info" | "source";
@@ -83,16 +86,11 @@ const PANE_OFFSET = 14;
 const PREVIEW_TOOL =
   "float-trigger preview-tool focus-ring state-transition flex cursor-pointer items-center justify-center text-popover-foreground outline-none hover:bg-accent";
 
-export type SplitPreviewShellProps = {
+export interface SplitPreviewShellProps {
   /** The info column: title, description, install command, MDX body. */
   children: ReactNode;
   /** Every file behind the demo, in tab order: the example first, then its deps. */
   files: PreviewFile[];
-  /**
-   * Isolated route for this demo. It is both the pop-out target and the iframe
-   * the stage renders, so the viewport switcher changes a real viewport.
-   */
-  popOutHref: string;
   /**
    * Site chrome that belongs under the reading column (prev/next, footer).
    * Rendered *after* the bottom fade so the sticky veil does not wash over it.
@@ -100,9 +98,14 @@ export type SplitPreviewShellProps = {
   footer?: ReactNode;
   /** The section catalogue trigger + drawer. */
   nav?: ReactNode;
+  /**
+   * Isolated route for this demo. It is both the pop-out target and the iframe
+   * the stage renders, so the viewport switcher changes a real viewport.
+   */
+  popOutHref: string;
   /** Name shown above the code pane. */
   title: string;
-};
+}
 
 /**
  * Component and block pages: the documentation scrolls, the component does not.

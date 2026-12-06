@@ -19,21 +19,21 @@ const DANGER_TINT = "oklch(63% 0.21 25 / 0.12)";
 
 export type AIDiffLineKind = "added" | "removed" | "context";
 
-export type AIDiffLine = {
+export interface AIDiffLine {
   content: string;
   kind: AIDiffLineKind;
   /** Line number in the file. Omit for tabular data rather than code. */
   number?: number;
-};
+}
 
-export type AIDiffProps = {
+export interface AIDiffProps {
   className?: string;
   lines: AIDiffLine[];
   onAccept?: () => void;
   onReject?: () => void;
   /** File path or a description of what is being changed. */
   title?: string;
-};
+}
 
 const PREFIX: Record<AIDiffLineKind, string> = {
   added: "+",

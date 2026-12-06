@@ -46,7 +46,7 @@ const ACTION_STYLES = `
 
 export type AIMessageAuthor = "user" | "assistant";
 
-export type AIMessageProps = {
+export interface AIMessageProps {
   /** Rendered to the side of the bubble — an avatar or an orb. */
   avatar?: ReactNode;
   /**
@@ -69,7 +69,7 @@ export type AIMessageProps = {
   onVote?: (vote: "up" | "down") => void;
   /** Preformatted timestamp, e.g. "14:32". */
   timestamp?: string;
-};
+}
 
 /**
  * A chat message with actions that stay out of the way.

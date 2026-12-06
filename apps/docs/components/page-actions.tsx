@@ -23,13 +23,13 @@ const cache = new Map<string, string>();
 const askPrompt = (url: string) =>
   `I'm looking at this SmoothUI documentation: ${url}.\nHelp me understand how to use it. Be ready to explain concepts, give examples, or help debug based on it.`;
 
-type PageActionItem = {
+interface PageActionItem {
   description: string;
   external?: boolean;
   href: string;
   icon: ReactNode;
   title: string;
-};
+}
 
 function MarkdownIcon({ className }: { className?: string }) {
   return (

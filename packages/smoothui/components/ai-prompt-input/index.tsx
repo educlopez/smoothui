@@ -44,14 +44,14 @@ const SPRING_SNAPPY: Transition = {
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const ATTACHMENT_STAGGER = 0.035;
 
-export type AIPromptAttachment = {
+export interface AIPromptAttachment {
   id: string;
+  name: string;
   /** Bytes. Rendered as a human-readable size when present. */
   size?: number;
-  name: string;
-};
+}
 
-export type AIPromptInputProps = {
+export interface AIPromptInputProps {
   /**
    * Accessible name for the field. Without it the placeholder is the only thing
    * naming the textarea, which is fine on its own but not when the composer is
@@ -77,7 +77,7 @@ export type AIPromptInputProps = {
   state?: AIState;
   /** Controlled draft. Leave undefined to let the component own it. */
   value?: string;
-};
+}
 
 const formatSize = (bytes: number): string => {
   const kilobyte = 1024;
@@ -346,13 +346,13 @@ const AIPromptInput = ({
   );
 };
 
-type AIPromptSubmitProps = {
+interface AIPromptSubmitProps {
   disabled: boolean;
   isStreaming: boolean;
   onClick: () => void;
   shouldReduceMotion: boolean;
   speed: number;
-};
+}
 
 const AIPromptSubmit = ({
   disabled,

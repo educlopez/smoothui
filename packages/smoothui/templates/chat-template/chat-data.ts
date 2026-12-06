@@ -40,13 +40,13 @@ export type ChatTurn =
       tool?: { args: string; name: string; result: string; summary: string };
     };
 
-export type ChatConversation = {
+export interface ChatConversation {
   /** Sidebar grouping label — real products group by recency, so this does. */
   group: string;
   id: string;
   title: string;
   turns: ChatTurn[];
-};
+}
 
 const RETIRE_FLAVOUR: ChatTurn[] = [
   {

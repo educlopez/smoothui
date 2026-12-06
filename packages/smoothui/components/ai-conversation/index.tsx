@@ -26,7 +26,7 @@ const SPRING_DEFAULT = {
  */
 const BOTTOM_THRESHOLD_PX = 48;
 
-export type AIConversationProps = {
+export interface AIConversationProps {
   children: ReactNode;
   className?: string;
   /**
@@ -34,7 +34,7 @@ export type AIConversationProps = {
    * Used to decide when to follow the bottom.
    */
   contentKey?: string | number;
-};
+}
 
 /**
  * Scroll container for a thread.

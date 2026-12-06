@@ -5,13 +5,13 @@ import { motion, useReducedMotion } from "motion/react";
 import { IconMagnifierFill24, IconXmarkFill24 } from "nucleo-core-fill-24";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type FilterBarProps = {
-  categories: string[];
+export interface FilterBarProps {
   activeCategory: string | null;
-  searchQuery: string;
+  categories: string[];
   onCategoryChange: (category: string | null) => void;
   onSearchChange: (query: string) => void;
-};
+  searchQuery: string;
+}
 
 const DEBOUNCE_MS = 200;
 

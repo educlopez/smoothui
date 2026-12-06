@@ -3,12 +3,13 @@ import { axe } from "vitest-axe";
 import { fireEvent, render, screen } from "../../../test-utils/render";
 import MagneticField from "../index";
 
-type MatchMediaOptions = {
+interface MatchMediaOptions {
   hover?: boolean;
   reducedMotion?: boolean;
-};
+}
 
-type MockMediaQueryList = {
+interface MockMediaQueryList {
+  _changeHandler?: () => void;
   addEventListener: (type: string, handler: () => void) => void;
   addListener: () => void;
   dispatchEvent: () => boolean;
@@ -17,8 +18,7 @@ type MockMediaQueryList = {
   onchange: null;
   removeEventListener: () => void;
   removeListener: () => void;
-  _changeHandler?: () => void;
-};
+}
 
 // `motion`'s useReducedMotion() reads window.matchMedia("(prefers-reduced-motion)")
 // exactly once per process (module-level singleton in motion-dom), the first time

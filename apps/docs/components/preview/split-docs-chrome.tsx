@@ -16,13 +16,13 @@ import { useEffect } from "react";
  *    owns the exception for exactly as long as it is mounted, and there is no
  *    stylesheet rule left behind to explain later.
  */
-export type SplitDocsChromeProps = {
+export interface SplitDocsChromeProps {
   /**
    * Split pages render their own footer at the end of the reading column, so the
    * layout's copy would be a duplicate. Block pages are stacked and keep it.
    */
   hideLayoutFooter?: boolean;
-};
+}
 
 export const SplitDocsChrome = ({
   hideLayoutFooter = true,

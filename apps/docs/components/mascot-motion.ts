@@ -24,7 +24,10 @@ export type MascotExpression =
   | "dizzy"
   | "surprised";
 
-type Point = { x: number; y: number };
+interface Point {
+  x: number;
+  y: number;
+}
 type GazeSubscriber = (point: Point | null) => void;
 
 const REST_GAZE = { x: 0, y: 0 };

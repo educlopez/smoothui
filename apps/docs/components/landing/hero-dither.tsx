@@ -75,12 +75,12 @@ const compile = (
   return shader;
 };
 
-type HeroDitherProps = {
+interface HeroDitherProps {
   height: number;
   onFallback: () => void;
   src: string;
   width: number;
-};
+}
 
 export const HeroDither = ({
   height,

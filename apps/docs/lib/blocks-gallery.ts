@@ -3,14 +3,14 @@ import { join } from "node:path";
 
 import { source } from "@docs/lib/source";
 
-export type BlockCategoryMeta = {
+export interface BlockCategoryMeta {
+  blocks: string[];
   count: number;
   description: string;
   href: string;
   slug: string;
   title: string;
-  blocks: string[];
-};
+}
 
 const PREVIEW_TAG = /<Preview\s+path="([^"]+)"/g;
 const MDX_EXTENSION = /\.mdx$/;

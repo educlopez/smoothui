@@ -20,12 +20,12 @@ const subjectOptions = [
   { label: "Feedback", value: "feedback" },
 ];
 
-type FormData = {
-  name: string;
-  email: string;
-  subject: string;
+interface FormData {
   acceptTerms: boolean;
-};
+  email: string;
+  name: string;
+  subject: string;
+}
 
 type FormErrors = Record<string, string | undefined>;
 
