@@ -288,7 +288,7 @@ function StudioSidebar({
         <IconMagnifierFill24 className="size-3.5 shrink-0 text-muted-foreground" />
         <input
           aria-label="Search components"
-          className="w-full bg-transparent font-medium text-[13px] text-foreground outline-none placeholder:text-muted-foreground"
+          className="w-full bg-transparent font-medium text-base text-foreground outline-none placeholder:text-muted-foreground md:text-[13px]"
           onChange={(event) => onQuery(event.target.value)}
           placeholder="Search components"
           type="search"
