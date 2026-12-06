@@ -292,8 +292,8 @@ export default function AppDownloadStack({
                       className={cn(
                         "pointer-events-none absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full border border-solid",
                         selected.includes(app.id)
-                          ? "border-blue-500 bg-blue-500"
-                          : "border-white/60"
+                          ? "border-info bg-info text-info-foreground"
+                          : "border-border"
                       )}
                     >
                       {selected.includes(app.id) && (
@@ -302,7 +302,7 @@ export default function AppDownloadStack({
                           className="z-1 h-3 w-3"
                           fill="none"
                           initial={{ pathLength: 0 }}
-                          stroke="white"
+                          stroke="currentColor"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           strokeWidth="2"
@@ -319,9 +319,9 @@ export default function AppDownloadStack({
                     </div>
                     <button
                       className={cn(
-                        "group state-transition flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent bg-background/80 p-2 hover:border-blue-500",
+                        "group state-transition flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent bg-background/80 p-2 hover:border-info",
                         selected.includes(app.id)
-                          ? "border-blue-500 bg-blue-500/10"
+                          ? "border-info bg-info/10"
                           : ""
                       )}
                       onClick={() => toggleApp(app.id)}
@@ -375,7 +375,7 @@ export default function AppDownloadStack({
               <div className="relative flex h-16 w-16 items-center justify-center">
                 <motion.div
                   animate={shineControls}
-                  className="absolute inset-0 rounded-xl bg-blue-500/20"
+                  className="absolute inset-0 rounded-xl bg-info/20"
                   style={{ x: 0 }}
                 />
                 {apps.map((app, index) => (
@@ -404,9 +404,7 @@ export default function AppDownloadStack({
                   />
                 ))}
               </div>
-              <span className="font-semibold text-blue-500">
-                Downloading...
-              </span>
+              <span className="font-semibold text-info">Downloading...</span>
             </motion.div>
           )}
 
@@ -427,7 +425,7 @@ export default function AppDownloadStack({
               key="download-complete"
               layout={!shouldReduceMotion}
             >
-              <span className="font-semibold text-green-500">
+              <span className="font-semibold text-success">
                 Download Complete!
               </span>
             </motion.div>

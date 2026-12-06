@@ -34,7 +34,7 @@ interface Stroke {
   points: StrokePoint[];
 }
 
-const DEFAULT_COLOR = "var(--color-brand, #6366f1)";
+const DEFAULT_COLOR = "var(--color-brand)";
 const DEFAULT_LINE_WIDTH = 3;
 const DEFAULT_DECAY = 800;
 const DEFAULT_SMOOTHING = 0.5;

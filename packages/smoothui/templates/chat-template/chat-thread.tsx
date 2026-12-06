@@ -537,7 +537,7 @@ const ModelPicker = ({
 
 /** The artifact's rendered pane — the real banner, not a grey box. */
 const SummerBannerPreview = () => (
-  <section className="rounded-2xl bg-gradient-to-br from-pink-200 to-sky-200 p-6 text-neutral-900">
+  <section className="rounded-2xl bg-gradient-to-br from-brand/20 to-info/20 p-6 text-foreground">
     <p className="text-[0.65rem] uppercase tracking-widest">Summer 2026</p>
     <h3 className="mt-1.5 font-semibold text-2xl">Two scoops, one price</h3>
     <p className="mt-2 max-w-sm text-sm">

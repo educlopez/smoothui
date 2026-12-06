@@ -84,7 +84,7 @@ const AIDiff = ({
           ? {
               backgroundColor: [
                 decision === "accepted" ? SUCCESS_TINT : DANGER_TINT,
-                "rgb(0 0 0 / 0)",
+                "transparent",
               ],
             }
           : undefined

@@ -256,7 +256,7 @@ const AuthPasswordRequirements = ({
             className={cn(
               "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors",
               passed
-                ? "border-emerald-500 bg-emerald-500 text-white"
+                ? "border-success bg-success text-success-foreground"
                 : "border-muted-foreground/40 text-transparent"
             )}
           >

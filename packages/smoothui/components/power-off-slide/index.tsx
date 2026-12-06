@@ -111,7 +111,7 @@ export default function PowerOffSlide({
                   : { duration: 0.25, type: "spring" as const }
               }
             >
-              <Power className="text-red-600" size={32} />
+              <Power className="text-destructive" size={32} />
             </motion.div>
           </div>
         )}

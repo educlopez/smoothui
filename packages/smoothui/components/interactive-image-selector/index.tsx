@@ -142,7 +142,7 @@ export default function InteractiveImageSelector({
           className={cn(
             "cursor-pointer rounded-full px-3 py-1 font-semibold text-sm bg-blend-luminosity backdrop-blur-xl transition-colors",
             isResetting
-              ? "bg-brand/30 text-white"
+              ? "bg-brand text-on-brand"
               : "bg-background/20 text-foreground"
           )}
           disabled={isResetting}
@@ -177,7 +177,7 @@ export default function InteractiveImageSelector({
           className={cn(
             "cursor-pointer rounded-full px-3 py-1 font-semibold text-sm bg-blend-luminosity backdrop-blur-xl",
             isSelecting
-              ? "bg-brand/30 text-white"
+              ? "bg-brand text-on-brand"
               : "bg-background/20 text-foreground"
           )}
           exit={{ rotate: 0 }}
@@ -251,7 +251,7 @@ export default function InteractiveImageSelector({
                 width={200}
               />
               {isSelecting && selected.includes(img.id) && (
-                <div className="absolute right-2 bottom-2 flex h-6 w-6 items-center justify-center rounded-full border border-white bg-brand text-white">
+                <div className="absolute right-2 bottom-2 flex h-6 w-6 items-center justify-center rounded-full border border-on-brand bg-brand text-on-brand">
                   ✓
                 </div>
               )}

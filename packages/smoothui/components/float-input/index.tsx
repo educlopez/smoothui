@@ -64,7 +64,7 @@ export default function FloatInput({
         y: -24,
       };
     }
-    return { color: "#6b7280", scale: 1, y: 0 };
+    return { color: "var(--muted-foreground)", scale: 1, y: 0 };
   };
 
   const getLabelStyle = () => {
@@ -79,7 +79,7 @@ export default function FloatInput({
       };
     }
     return {
-      color: "#6b7280",
+      color: "var(--muted-foreground)",
       transform: "translateY(0) scale(1)",
     };
   };

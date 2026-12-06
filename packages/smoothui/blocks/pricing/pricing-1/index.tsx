@@ -149,13 +149,13 @@ export function PricingSimple() {
                 value={[isAnnual ? "annually" : "monthly"]}
               >
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-white dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
                   value="monthly"
                 >
                   Monthly
                 </ToggleGroupItem>
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-white dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
                   value="annually"
                 >
                   Annually
@@ -185,7 +185,7 @@ export function PricingSimple() {
                 }
               >
                 {/* Gradient Accent */}
-                <div className="gradient-accent absolute top-0 right-0 h-4 w-32 rounded-bl-2xl bg-gradient-to-r from-green-400 via-blue-400 to-purple-400" />
+                <div className="gradient-accent absolute top-0 right-0 h-4 w-32 rounded-bl-2xl bg-gradient-to-r from-success via-info to-brand" />
 
                 <div className="card-content relative z-10 flex h-full flex-col">
                   {/* Title */}

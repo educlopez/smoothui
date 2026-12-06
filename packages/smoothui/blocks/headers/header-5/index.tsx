@@ -14,7 +14,7 @@ export function HeroSpotlight() {
 
   return (
     <section aria-labelledby="hero-spotlight-heading">
-      <div className="relative flex min-h-[600px] items-center justify-center overflow-hidden bg-zinc-950 py-24 md:py-32">
+      <div className="relative flex min-h-[600px] items-center justify-center overflow-hidden bg-smooth-1000 py-24 md:py-32">
         {/* Spotlight beam */}
         <motion.div
           aria-hidden="true"
@@ -24,7 +24,7 @@ export function HeroSpotlight() {
           }
           style={{
             background:
-              "conic-gradient(from 180deg at 50% 0%, transparent 40%, rgba(120, 119, 198, 0.12) 50%, transparent 60%)",
+              "conic-gradient(from 180deg at 50% 0%, transparent 40%, color-mix(in oklch, var(--brand) 22%, transparent) 50%, transparent 60%)",
           }}
           transition={
             shouldReduceMotion
@@ -52,7 +52,7 @@ export function HeroSpotlight() {
             top: `${(i * 53 + 7) % 100}%`,
           })).map((particle) => (
             <div
-              className="absolute h-1 w-1 rounded-full bg-white/20"
+              className="absolute h-1 w-1 rounded-full bg-smooth-50/20"
               key={particle.id}
               style={{
                 // Scoped keyframe name: a global `pulse` would override
@@ -83,24 +83,24 @@ export function HeroSpotlight() {
             }
           >
             <h1
-              className="bg-gradient-to-b from-white to-zinc-400 bg-clip-text font-bold text-4xl text-transparent tracking-tight md:text-6xl lg:text-7xl"
+              className="bg-gradient-to-b from-smooth-50 to-smooth-400 bg-clip-text font-bold text-4xl text-transparent tracking-tight md:text-6xl lg:text-7xl"
               id="hero-spotlight-heading"
             >
               Build stunning interfaces
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-zinc-400">
+            <p className="mx-auto mt-6 max-w-xl text-lg text-smooth-400">
               Beautifully animated components built with React, Motion, and
               Tailwind CSS. Open source and ready for production.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <SmoothButton
-                className="bg-white text-zinc-900 hover:bg-zinc-200"
+                className="bg-smooth-50 text-smooth-900 hover:bg-smooth-200"
                 size="lg"
               >
                 Get Started
               </SmoothButton>
               <SmoothButton
-                className="border-zinc-700 bg-transparent text-zinc-300 hover:bg-zinc-800"
+                className="border-smooth-700 bg-transparent text-smooth-300 hover:bg-smooth-800"
                 size="lg"
                 variant="outline"
               >

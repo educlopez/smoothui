@@ -18,10 +18,10 @@ export interface CountBadgeProps {
 }
 
 const statusColors = {
-  away: "bg-amber-500",
-  busy: "bg-red-500",
-  offline: "bg-gray-400",
-  online: "bg-emerald-500",
+  away: "bg-warning",
+  busy: "bg-destructive",
+  offline: "bg-muted-foreground",
+  online: "bg-success",
 };
 
 const positionClasses = {
@@ -122,11 +122,11 @@ const CountBadge = ({
         <motion.span
           animate={{ opacity: 1, scale: 1 }}
           className={cn(
-            "absolute flex items-center justify-center rounded-full text-white",
+            "absolute flex items-center justify-center rounded-full text-on-brand",
             getBackgroundColor(),
             getBadgeClasses(),
             positionClasses[position],
-            variant === "status" && "ring-2 ring-white dark:ring-gray-900",
+            variant === "status" && "ring-2 ring-background",
             className
           )}
           exit={
