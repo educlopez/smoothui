@@ -7,15 +7,92 @@ export interface ChangelogEntry {
   version: string;
 }
 
+const NUMERIC_VERSION = /^\d/;
+
+export const formatChangelogVersion = (version: string) =>
+  NUMERIC_VERSION.test(version) ? `v${version}` : version;
+
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 6, 2026",
     description:
-      "Choose Vercel UI SDK from the installer without changing existing Base UI and Radix installs. The release also includes the responsive combobox and the latest docs and motion previews.",
+      "Choose Vercel UI SDK from the installer without changing existing Base UI and Radix installs. The release also includes Responsive Combobox.",
     href: "/docs/guides/changelog#ui-sdk-edition",
     id: "ui-sdk-edition",
     title: "Vercel UI SDK edition",
     version: "December 2026",
+  },
+  {
+    date: "Dec 3, 2026",
+    description:
+      "An installable AI approval flow, a CSS and Motion comparison, and new Progress and OTP demos.",
+    href: "/docs/guides/changelog#approval-recipes-and-animation-examples",
+    id: "approval-and-animation-examples",
+    title: "Approval recipes and animation examples",
+    version: "Dec 2026",
+  },
+  {
+    date: "Nov 30, 2026",
+    description:
+      "On-demand clips across five catalogs, sharper responsive previews, and a shared Dynamic Island tour.",
+    href: "/docs/guides/changelog#motion-previews-across-the-catalog",
+    id: "motion-previews",
+    title: "Motion previews across the catalog",
+    version: "Nov 2026",
+  },
+  {
+    date: "Nov 28, 2026",
+    description:
+      "Shared docs controls and navigation, refreshed orb demos, and three new Experiments.",
+    href: "/docs/guides/changelog#refreshed-docs-and-interactive-demos",
+    id: "docs-and-interactive-demos",
+    title: "Refreshed docs and interactive demos",
+    version: "Nov 2026",
+  },
+  {
+    date: "Nov 27, 2026",
+    description:
+      "Allo across the site, a simpler hero, and a responsive mascot. The installable registry stayed the same.",
+    href: "/docs/guides/changelog#allo-and-the-refreshed-landing",
+    id: "allo-and-the-refreshed-landing",
+    title: "Allo and the refreshed landing",
+    version: "Nov 2026",
+  },
+  {
+    date: "Nov 24, 2026",
+    description:
+      "Restored full-width block browsing, animated site link previews, and clearer landing pages for legacy animation links.",
+    href: "/docs/guides/changelog#docs-discovery-and-link-previews",
+    id: "docs-discovery-and-link-previews",
+    title: "Docs discovery and link previews",
+    version: "Nov 2026",
+  },
+  {
+    date: "Nov 10, 2026",
+    description:
+      "Consistent floating surfaces in both themes, new warning and info toast variants, and more live demos on the landing.",
+    href: "/docs/guides/changelog#floating-surfaces-and-toast-states",
+    id: "floating-surfaces-and-toast-states",
+    title: "Floating surfaces and toast states",
+    version: "Nov 2026",
+  },
+  {
+    date: "Nov 8, 2026",
+    description:
+      "More consistent tokens, better keyboard focus, and form controls that work more reliably on touch.",
+    href: "/docs/guides/changelog#design-system-and-accessibility-audit",
+    id: "design-system-and-accessibility-audit",
+    title: "Design system and accessibility audit",
+    version: "Nov 2026",
+  },
+  {
+    date: "Oct 16, 2026",
+    description:
+      "Fixed mobile landing overflow, made Radix registry items self-contained, and restored FAQ accordion behavior.",
+    href: "/docs/guides/changelog#mobile-layout-and-radix-installs",
+    id: "mobile-layout-and-radix-installs",
+    title: "Mobile layout and Radix installs",
+    version: "Oct 2026",
   },
   {
     date: "Oct 14, 2026",
@@ -39,7 +116,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Jul 31, 2026",
     description:
       "Twenty AI components and the first template, installable in one command. Component pages pin the preview beside the docs; block and template pages were rebuilt around what you actually came to do.",
-    href: "/docs/guides/changelog",
+    href: "/docs/guides/changelog#360",
     id: "3.6.0",
     title: "AI Components, Templates & Rebuilt Docs",
     version: "3.6.0",
@@ -48,7 +125,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Jun 11, 2026",
     description:
       "New Theme Studio with live previews for all 70 demos. Six installable registry themes. 100% prefers-reduced-motion compliance across all blocks.",
-    href: "/docs/guides/changelog",
+    href: "/docs/guides/changelog#350",
     id: "3.5.0",
     title: "Theme Studio, Installable Themes & Accessibility",
     version: "3.5.0",
@@ -57,7 +134,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Mar 7, 2026",
     description:
       "REST API with 6 endpoints, OpenAPI 3.1 spec, llms-full.txt, Book and Exposure Slider components, and per-component accessibility docs.",
-    href: "/docs/guides/changelog",
+    href: "/docs/guides/changelog#340",
     id: "3.4.0",
     title: "AI-First Developer Experience",
     version: "3.4.0",
@@ -66,7 +143,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Feb 21, 2026",
     description:
       "Gooey Popover, Agent Avatar, Animated Avatar Group, Animated Tooltip, and Scrubber components. Enhanced Grid Loader and Vercel OSS badge.",
-    href: "/docs/guides/changelog",
+    href: "/docs/guides/changelog#330",
     id: "3.3.0",
     title: "New Components & Enhancements",
     version: "3.3.0",
@@ -75,7 +152,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Feb 6, 2026",
     description:
       "Standalone SmoothUI CLI with ASCII header, Grid Loader with 65 preset patterns, and interactive tutorial blog section.",
-    href: "/docs/guides/changelog",
+    href: "/docs/guides/changelog#320",
     id: "3.2.0",
     title: "CLI & Grid Loader",
     version: "3.2.0",
@@ -84,7 +161,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Jan 29, 2026",
     description:
       "Magnetic Button, Notification Badge, Skeleton Loader, Animated Tabs, Animated Toggle, plus 6 new blocks including FAQ and Footer variants.",
-    href: "/docs/guides/changelog",
+    href: "/docs/guides/changelog#310",
     id: "3.1.0",
     title: "New Components & Blocks Expansion",
     version: "3.1.0",
@@ -93,7 +170,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Nov 5, 2025",
     description:
       "Complete monorepo restructure, Next.js 16, Fumadocs integration, Ultracite, Biome, and updated build system.",
-    href: "/docs/guides/changelog",
+    href: "/docs/guides/changelog#300",
     id: "3.0.0",
     title: "Monorepo Remake",
     version: "3.0.0",
