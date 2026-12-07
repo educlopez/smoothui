@@ -82,9 +82,8 @@ const TooltipRoot = ({
 };
 
 /**
- * Tooltip content — Portal + Positioner + Popup.
- * CSS enter/exit via Base UI starting/ending styles (no Motion — Popup
- * must receive Base UI's open styles or it stays `display: none`).
+ * Tooltip content rendered as an overlay surface.
+ * CSS enter/exit via starting/ending styles so the popup keeps its open styles.
  */
 export const TooltipContent = ({
   className,

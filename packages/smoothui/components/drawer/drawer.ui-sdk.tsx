@@ -57,10 +57,6 @@ export interface DrawerProps {
   trigger?: ReactNode;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Thin Base UI wrappers                                              */
-/* ------------------------------------------------------------------ */
-
 const DrawerRoot = DrawerPrimitiveRoot;
 
 const DrawerTrigger = ({
