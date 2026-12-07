@@ -33,7 +33,7 @@ const LEAK_REGEX =
 
 // Only module imports of the adapter, not comments that mention the package.
 const UI_SDK_IMPORT_REGEX =
-  /(?:(?:from|import)\s+|import\s*\(\s*|require\s*\(\s*)["']@ui-sdk\/react(?:\/[^"']*)?["']/;
+  /(?:(?:from|import)\s+|import\s*\(\s*|require\s*\(\s*)["'`]@ui-sdk\/react(?:\/[^"'`]*)?["'`]/;
 
 // Sibling imports only ("./x"). Parent-relative ones are either rewritten to an
 // alias or already caught as a leak by LEAK_REGEX.
