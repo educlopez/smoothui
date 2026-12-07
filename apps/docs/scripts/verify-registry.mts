@@ -31,6 +31,10 @@ import {
 const LEAK_REGEX =
   /(?:from\s+|import\s*\(\s*|require\s*\(\s*)["'](?:@repo\/|@smoothui\/data|(?:\.\.\/){2,})/;
 
+// Only module imports of the adapter, not comments that mention the package.
+const UI_SDK_IMPORT_REGEX =
+  /(?:from\s+|import\s*\(\s*|require\s*\(\s*)["']@ui-sdk\/react(?:\/[^"']*)?["']/;
+
 // Sibling imports only ("./x"). Parent-relative ones are either rewritten to an
 // alias or already caught as a leak by LEAK_REGEX.
 const SIBLING_IMPORT_REGEX =
@@ -219,7 +223,7 @@ for (const { item, name, radixItem, uiSdkItem } of resolvedByName) {
       );
     }
     if (
-      uiSdkContent.includes("@ui-sdk/react") &&
+      UI_SDK_IMPORT_REGEX.test(uiSdkContent) &&
       ![...uiSdkDeps].some((dep) => dep.startsWith("@ui-sdk/react"))
     ) {
       uiSdkErrors++;
