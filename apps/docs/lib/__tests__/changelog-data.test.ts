@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CHANGELOG } from "../changelog-data";
+import { CHANGELOG, formatChangelogVersion } from "../changelog-data";
 
 const ENTRY =
   /^## ([^\n]+)\n\n<ChangelogEntry date="([^"]+)" version="([^"]+)" title="([^"]+)">$/gm;
@@ -28,6 +28,15 @@ const notifications = CHANGELOG.map(({ date, href, title, version }) => ({
 }));
 
 describe("website changelog", () => {
+  it.each([
+    ["3.6.0", "v3.6.0"],
+    ["December 2026", "December 2026"],
+    ["Nov 2026", "Nov 2026"],
+    ["Unreleased", "Unreleased"],
+  ])("formats the bell label %s as %s", (version, label) => {
+    expect(formatChangelogVersion(version)).toBe(label);
+  });
+
   it("announces every release from the registry rename onward, in page order", () => {
     const baseline = notes.findIndex(
       ({ version }) => version === NOTIFICATION_BASELINE

@@ -1,6 +1,6 @@
 "use client";
 
-import { CHANGELOG } from "@docs/lib/changelog-data";
+import { CHANGELOG, formatChangelogVersion } from "@docs/lib/changelog-data";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import {
   Popover,
@@ -154,9 +154,7 @@ export function ChangelogPopover() {
             >
               <div className="flex items-center gap-2">
                 <span className="rounded-full bg-brand/10 px-1.5 py-0.5 font-mono text-[10px] text-brand">
-                  {entry.version === "Unreleased"
-                    ? entry.version
-                    : `v${entry.version}`}
+                  {formatChangelogVersion(entry.version)}
                 </span>
                 <span className="text-muted-foreground/60 text-xs">
                   {entry.date}

@@ -154,7 +154,7 @@ Run `pnpm fix` before committing. Beyond what Biome catches:
 
 - If a PR changes what users can see, install, or do on the site or in the registry, add or extend a dated entry in `apps/docs/content/docs/guides/changelog.mdx` and its matching notification in `apps/docs/lib/changelog-data.ts` in the same PR. Related changes can share one entry. For internal-only changes, mark the PR checklist item “not applicable.”
 - Before promoting to `main`, compare the release diff and merged PRs with the last public entry. Fill any gaps before merging. Use the website release date, describe what changed for users, and link the source PRs. Release Please owns the package changelogs; they do not update the website.
-- Run `pnpm test:risk` and check the new changelog anchor in the release preview. The test catches missing or mismatched notifications; the diff review catches changes that were never written down.
+- Run `pnpm test:risk` and check the new changelog anchor in the release preview. The test catches missing notifications from 4.0.0 onward and mismatched links or metadata for every listed notification. The diff review catches changes that were never written down.
 
 <!-- friction-log:agents -->
 

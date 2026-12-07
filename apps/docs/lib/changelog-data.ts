@@ -7,6 +7,11 @@ export interface ChangelogEntry {
   version: string;
 }
 
+const NUMERIC_VERSION = /^\d/;
+
+export const formatChangelogVersion = (version: string) =>
+  NUMERIC_VERSION.test(version) ? `v${version}` : version;
+
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 6, 2026",
