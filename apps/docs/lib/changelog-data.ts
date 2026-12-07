@@ -16,7 +16,7 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 6, 2026",
     description:
-      "Choose Vercel UI SDK from the installer without changing existing Base UI and Radix installs. The release also includes Responsive Combobox.",
+      "Choose Vercel UI SDK from the installer without changing existing Base UI and Radix installs. Install Responsive Combobox from the UI SDK registry with shadcn.",
     href: "/docs/guides/changelog#ui-sdk-edition",
     id: "ui-sdk-edition",
     title: "Vercel UI SDK edition",
