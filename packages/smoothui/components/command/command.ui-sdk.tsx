@@ -6,6 +6,7 @@ import {
   Command as CommandPrimitive,
   CommandEmpty as CommandPrimitiveEmpty,
   CommandGroup as CommandPrimitiveGroup,
+  CommandGroupLabel as CommandPrimitiveGroupLabel,
   CommandInput as CommandPrimitiveInput,
   CommandItem as CommandPrimitiveItem,
   CommandList as CommandPrimitiveList,
@@ -33,7 +34,13 @@ export type CommandProps = ComponentProps<typeof CommandPrimitive>;
 export type CommandInputProps = ComponentProps<typeof CommandPrimitiveInput>;
 export type CommandListProps = ComponentProps<typeof CommandPrimitiveList>;
 export type CommandEmptyProps = ComponentProps<typeof CommandPrimitiveEmpty>;
-export type CommandGroupProps = ComponentProps<typeof CommandPrimitiveGroup>;
+export type CommandGroupProps = Omit<
+  ComponentProps<typeof CommandPrimitiveGroup>,
+  "children"
+> & {
+  children?: ReactNode;
+  heading?: ReactNode;
+};
 export type CommandItemProps = ComponentProps<typeof CommandPrimitiveItem>;
 export type CommandSeparatorProps = ComponentProps<
   typeof CommandPrimitiveSeparator
@@ -95,7 +102,7 @@ export const CommandDialog = ({
     showCloseButton={false}
     trigger={trigger}
   >
-    <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]]:px-2 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3">
+    <Command className="[&_[data-slot=command-group-label]]:px-2 [&_[data-slot=command-group-label]]:font-medium [&_[data-slot=command-group-label]]:text-muted-foreground [&_[data-slot=command-group]]:px-2 [&_[data-slot=command-item]]:px-2 [&_[data-slot=command-item]]:py-3">
       <DialogTitle className="sr-only">{title}</DialogTitle>
       <DialogDescription className="sr-only">{description}</DialogDescription>
       {children}
@@ -184,15 +191,24 @@ export const CommandEmpty = ({ className, ...props }: CommandEmptyProps) => (
   />
 );
 
-export const CommandGroup = ({ className, ...props }: CommandGroupProps) => (
+export const CommandGroup = ({
+  children,
+  className,
+  heading,
+  ...props
+}: CommandGroupProps) => (
   <CommandPrimitiveGroup
-    className={cn(
-      "overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:text-xs",
-      className
-    )}
+    className={cn("overflow-hidden p-1 text-foreground", className)}
     data-slot="command-group"
     {...props}
-  />
+  >
+    {heading ? (
+      <CommandPrimitiveGroupLabel className="px-2 py-1.5 font-medium text-muted-foreground text-xs">
+        {heading}
+      </CommandPrimitiveGroupLabel>
+    ) : null}
+    {children}
+  </CommandPrimitiveGroup>
 );
 
 export const CommandSeparator = ({

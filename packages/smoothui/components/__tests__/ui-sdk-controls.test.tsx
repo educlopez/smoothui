@@ -4,6 +4,12 @@ import { describe, expect, it, vi } from "vitest";
 import CheckboxGroup, {
   CheckboxGroupItem,
 } from "../checkbox-group/checkbox-group.ui-sdk";
+import Command, {
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "../command/command.ui-sdk";
 import MagneticButton from "../magnetic-button/magnetic-button.ui-sdk";
 import NumberField from "../number-field/number-field.ui-sdk";
 import OTPField from "../otp-field/otp-field.ui-sdk";
@@ -161,5 +167,23 @@ describe("UI SDK control adapters", () => {
     } finally {
       toast.close(id);
     }
+  });
+
+  it("renders CommandGroup headings as visible group labels", () => {
+    render(
+      <Command>
+        <CommandInput aria-label="Type a command" />
+        <CommandList>
+          <CommandGroup heading="Suggestions">
+            <CommandItem value="calendar">Calendar</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    );
+
+    const group = screen.getByRole("group", { name: "Suggestions" });
+    const heading = group.querySelector('[data-slot="command-group-label"]');
+    expect(heading).toHaveTextContent("Suggestions");
+    expect(group).not.toHaveAttribute("heading");
   });
 });
