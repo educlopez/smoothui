@@ -15,7 +15,100 @@ description: View the release notes and updates for SmoothUI. Stay up to date wi
 
 - Use the new [UI SDK registry](/docs/guides/ui-sdk) to install a Vercel UI SDK version where available. Base UI and Radix commands still work as before. The installation panel shows the edition selector for supported entries.
 - [Responsive Combobox](/docs/components/responsive-combobox) uses an anchored popup on desktop and a bottom sheet on touch screens. The existing Combobox remains available.
-- Since the previous site update, we refreshed component demos and motion previews, sharpened block and template previews, and made overlays and form controls more consistent. Package-only changes are listed separately in the release notes above.
+
+</ChangelogEntry>
+
+## Approval recipes and animation examples
+
+<ChangelogEntry date="Dec 3, 2026" version="Dec 2026" title="Approval recipes and animation examples">
+
+- Added an installable [AI approval flow](/docs/guides/ai-approval-flow) with a reviewable diff and paths for approving or rejecting the change.
+- Showed the same disclosure in CSS and Motion, including how each handles reduced motion.
+- Added an upload-to-processing Progress example and an OTP example covering paste, errors, and resending codes.
+- Added a Dialog installation walkthrough and clarified how the homepage, installation guide, and Dialog page appear in search.
+
+[Approval and examples](https://github.com/educlopez/smoothui/pull/256) · [Animation discovery](https://github.com/educlopez/smoothui/pull/254)
+
+</ChangelogEntry>
+
+## Motion previews across the catalog
+
+<ChangelogEntry date="Nov 30, 2026" version="Nov 2026" title="Motion previews across the catalog">
+
+- Added 271 poster-and-clip pairs across the five catalogs. Motion previews load on demand instead of playing all at once.
+- Refined 51 clips and covers and made the 17 transition cards visually distinct before they animate. Blocks and Templates previews now render more sharply at their responsive sizes.
+- Brought the Dynamic Island tour to the homepage, refined the docs and MCP tabs, and made the landing artwork theme-aware.
+
+[Motion catalog](https://github.com/educlopez/smoothui/pull/233) · [Demo refinements](https://github.com/educlopez/smoothui/pull/235) · [Responsive previews](https://github.com/educlopez/smoothui/pull/238) · [Docs controls](https://github.com/educlopez/smoothui/pull/241) · [Homepage tour](https://github.com/educlopez/smoothui/pull/243)
+
+</ChangelogEntry>
+
+## Refreshed docs and interactive demos
+
+<ChangelogEntry date="Nov 28, 2026" version="Nov 2026" title="Refreshed docs and interactive demos">
+
+- Unified documentation navigation, previews, and installation controls. Simplified four overlapping guides without moving their URLs or anchors.
+- Refreshed Dynamic Island, AI Orb Face, and Siri Orb demos. Added Breakable Vinyl, Peelable Sticker, and Shader Tint under Experiments.
+
+[Release PR](https://github.com/educlopez/smoothui/pull/230)
+
+</ChangelogEntry>
+
+## Allo and the refreshed landing
+
+<ChangelogEntry date="Nov 27, 2026" version="Nov 2026" title="Allo and the refreshed landing">
+
+- Rolled out the self-hosted Allo typeface across the site, leaving code in monospace.
+- Simplified the hero and added a responsive SmoothUI mascot. Existing registry items and installation commands were unchanged.
+
+[Release PR](https://github.com/educlopez/smoothui/pull/224)
+
+</ChangelogEntry>
+
+## Docs discovery and link previews
+
+<ChangelogEntry date="Nov 24, 2026" version="Nov 2026" title="Docs discovery and link previews">
+
+- Put the overview cards back at the center of the docs index and gave the Blocks gallery the full article width.
+- Extended the animated link preview to pages using the site's default social metadata, with a static image for X. Pages with dedicated preview artwork kept it.
+- Made legacy links for Animated Tabs, Animated Progress Bar, and Animated OTP Input land on pages that clearly describe those animations.
+
+[Docs and Blocks](https://github.com/educlopez/smoothui/pull/220) · [Link previews](https://github.com/educlopez/smoothui/pull/192) · [Animation page discovery](https://github.com/educlopez/smoothui/pull/218)
+
+</ChangelogEntry>
+
+## Floating surfaces and toast states
+
+<ChangelogEntry date="Nov 10, 2026" version="Nov 2026" title="Floating surfaces and toast states">
+
+- Unified the surface colors, borders, and shadows of menus, popovers, tooltips, and toasts in both themes. The installable tokens include the shared overlay style.
+- Added warning and info toast variants with matching icons. The preceding landing update led with live component demos.
+
+[Overlay and toast styles](https://github.com/educlopez/smoothui/pull/197) · [Landing and interface](https://github.com/educlopez/smoothui/pull/190)
+
+</ChangelogEntry>
+
+## Design system and accessibility audit
+
+<ChangelogEntry date="Nov 8, 2026" version="Nov 2026" title="Design system and accessibility audit">
+
+- Improved the contrast and consistency of semantic colors, including success, warning, and info states.
+- Restored visible keyboard focus on landing navigation and gallery cards, and fixed the hero layout at 320px.
+- Kept text inputs at 16px on touch screens and forwarded refs and native attributes so form validation and error messages reach the right controls.
+- Repaired newsletter forms, the chat drawer, and affected block previews.
+
+[Release PR](https://github.com/educlopez/smoothui/pull/186)
+
+</ChangelogEntry>
+
+## Mobile layout and Radix installs
+
+<ChangelogEntry date="Oct 16, 2026" version="Oct 2026" title="Mobile layout and Radix installs">
+
+- Fixed overlapping content and horizontal overflow on the mobile landing; separated the mobile navigation groups.
+- Fixed FAQ 2 on Radix and made the Radix Nova installs self-contained. A single-selection Radix Accordion now expects a string in TypeScript.
+
+[Mobile layout](https://github.com/educlopez/smoothui/pull/163) · [Radix registry](https://github.com/educlopez/smoothui/pull/160) · [Accordion typing](https://github.com/educlopez/smoothui/pull/166)
 
 </ChangelogEntry>
 
@@ -43,7 +136,7 @@ Owned primitives moved to `/docs/primitives`, and several pattern packages were 
 | `searchable-dropdown` | `combobox` | `npx shadcn@latest add https://smoothui.dev/r/combobox.json` |
 | `skeleton-loader` | `content-skeleton` | `npx shadcn@latest add https://smoothui.dev/r/content-skeleton.json` |
 
-The CLI package is unchanged.
+The CLI package is unchanged. See the [4.0.0 site rollout](https://github.com/educlopez/smoothui/pull/156) for the redesigned docs and Base UI and Radix registry variants.
 
 </ChangelogEntry>
 
