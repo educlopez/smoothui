@@ -17,6 +17,7 @@ import {
   getPackage,
 } from "../lib/package";
 import { getSkill, SKILL_ITEM_NAME } from "../lib/registry-skill";
+import { UI_SDK_REGISTRY_STYLE } from "../lib/registry-style";
 import { getAllThemeNames, getTheme } from "../lib/registry-themes";
 import {
   collectUsedTokens,
@@ -151,15 +152,19 @@ const checkSiblingImports = (
 
 const resolvedByName = await Promise.all(
   names.map(async (name) => {
-    const [item, radixItem] = await Promise.all([
+    const [item, radixItem, uiSdkItem] = await Promise.all([
       getPackage(name),
       getPackage(name, "radix-nova"),
+      getPackage(name, UI_SDK_REGISTRY_STYLE),
     ]);
-    return { item, name, radixItem };
+    return { item, name, radixItem, uiSdkItem };
   })
 );
 
-for (const { item, name, radixItem } of resolvedByName) {
+let uiSdkChecked = 0;
+let uiSdkErrors = 0;
+
+for (const { item, name, radixItem, uiSdkItem } of resolvedByName) {
   // Empty items (no files, no css) are skipped by the registry index route,
   // so they don't need to validate.
   const isServed =
@@ -180,8 +185,51 @@ for (const { item, name, radixItem } of resolvedByName) {
     checkSiblingImports(`${name}@radix-nova`, radixItem);
   }
 
-  const allContent = defaultContent;
   const tokensDep = `/${TOKENS_ITEM_NAME}.json`;
+  const uiSdkContent = (uiSdkItem.files ?? [])
+    .map((file) => file.content)
+    .join("\n");
+  if (uiSdkContent !== defaultContent) {
+    uiSdkChecked++;
+    validateSchema(`${name}@${UI_SDK_REGISTRY_STYLE}`, uiSdkItem);
+    checkSiblingImports(`${name}@${UI_SDK_REGISTRY_STYLE}`, uiSdkItem);
+
+    const uiSdkDependsOnTokens = (uiSdkItem.registryDependencies ?? []).some(
+      (dep) => dep.endsWith(tokensDep)
+    );
+    if (collectUsedTokens(uiSdkContent).length > 0 && !uiSdkDependsOnTokens) {
+      missingTokenDeps++;
+      console.log(
+        `MISSING-TOKENS-DEP ${name}@${UI_SDK_REGISTRY_STYLE} uses SmoothUI tokens but does not depend on ${TOKENS_ITEM_NAME}.json`
+      );
+    }
+
+    const uiSdkDeps = new Set(uiSdkItem.dependencies ?? []);
+    if (
+      [...uiSdkDeps].some(
+        (dep) =>
+          dep.startsWith("@base-ui/") ||
+          dep === "radix-ui" ||
+          dep.startsWith("@radix-ui/")
+      )
+    ) {
+      uiSdkErrors++;
+      console.log(
+        `UI-SDK-DEPS ${name}@${UI_SDK_REGISTRY_STYLE}: UI SDK twin must not list @base-ui/* or radix-ui / @radix-ui/*`
+      );
+    }
+    if (
+      uiSdkContent.includes("@ui-sdk/react") &&
+      ![...uiSdkDeps].some((dep) => dep.startsWith("@ui-sdk/react"))
+    ) {
+      uiSdkErrors++;
+      console.log(
+        `UI-SDK-DEPS ${name}@${UI_SDK_REGISTRY_STYLE}: UI SDK twin imports @ui-sdk/react but does not declare it`
+      );
+    }
+  }
+
+  const allContent = defaultContent;
   const dependsOnTokens = (item.registryDependencies ?? []).some((dep) =>
     dep.endsWith(tokensDep)
   );
@@ -326,8 +374,15 @@ for (const { baseItem, name, plainItem, radixItem } of dualPayloads) {
   validateSchema(`${name}@radix-nova`, radixItem);
 }
 
+if (uiSdkChecked === 0) {
+  uiSdkErrors++;
+  console.log(
+    `UI-SDK-EMPTY: no distinct ${UI_SDK_REGISTRY_STYLE} payloads discovered`
+  );
+}
+
 console.log(
-  `Items: ${names.length} packages + ${themeNames.length} themes + tokens + skill, leaks: ${leaks}, schema errors: ${schemaErrors}, unresolved sibling imports: ${unresolved}, undeclared tokens: ${undeclaredTokens}, missing token deps: ${missingTokenDeps}, dual-style errors: ${dualStyleErrors}`
+  `Items: ${names.length} packages (${uiSdkChecked} ui-sdk) + ${themeNames.length} themes + tokens + skill, leaks: ${leaks}, schema errors: ${schemaErrors}, unresolved sibling imports: ${unresolved}, undeclared tokens: ${undeclaredTokens}, missing token deps: ${missingTokenDeps}, dual-style errors: ${dualStyleErrors}, ui-sdk errors: ${uiSdkErrors}`
 );
 process.exit(
   leaks ||
@@ -335,7 +390,8 @@ process.exit(
     unresolved ||
     undeclaredTokens ||
     missingTokenDeps ||
-    dualStyleErrors
+    dualStyleErrors ||
+    uiSdkErrors
     ? 1
     : 0
 );
