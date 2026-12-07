@@ -234,7 +234,7 @@ export const AvatarGroup = ({
 
 /**
  * SmoothUI Avatar — UI SDK edition.
- * Same public props as the Radix twin; headless via `@base-ui/react/avatar`.
+ * Same public props as the Radix twin; headless via `@ui-sdk/react/avatar`.
  * Convenience API: `src` + `fallback` (+ optional `status`); use the compound
  * parts for custom layouts.
  */

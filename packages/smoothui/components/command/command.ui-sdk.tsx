@@ -67,7 +67,7 @@ const FluidHoverListContext = createContext<FluidHoverListContextValue | null>(
 );
 
 /**
- * SmoothUI Command — cmdk root. Compose with Dialog via CommandDialog.
+ * SmoothUI Command — UI SDK edition. Compose with Dialog via CommandDialog.
  */
 export default function Command({ className, ...props }: CommandProps) {
   return (
@@ -129,7 +129,7 @@ export const CommandInput = ({ className, ...props }: CommandInputProps) => (
 
 /**
  * Command list with Fluid Functionalism nearest-item hover.
- * Highlight lives outside cmdk List so it never participates in cmdk layout.
+ * Highlight lives outside the list so it never participates in list layout.
  */
 export const CommandList = ({
   children,
