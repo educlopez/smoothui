@@ -1,7 +1,7 @@
 ## What changed
 
-<!-- One or two sentences. The PR title becomes the changelog entry, so make it
-describe the most significant change. -->
+<!-- One or two sentences. The PR title may appear in generated package release
+notes; it does not update the website changelog. -->
 
 ## Type
 
@@ -12,6 +12,7 @@ describe the most significant change. -->
 ## Checklist
 
 - [ ] CI is green (lint, typecheck, tests, build, browser smoke)
+- [ ] Website or registry change users can see, install, or use: updated the website changelog and its bell notification per AGENTS.md. Otherwise: not applicable (say why below).
 - [ ] Touches the registry, `packages/cli` or a workflow: described below what could break for people who already installed it
 - [ ] Animated component: respects `prefers-reduced-motion` and uses `transform` and `opacity` only
 - [ ] Component added or changed: example, docs page and poster updated
