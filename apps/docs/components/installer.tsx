@@ -21,7 +21,8 @@ interface InstallerProps {
   /** Show the "Add to bundle" button (default true). */
   addToKit?: boolean;
   packageName: string;
-  uiSdk?: boolean;
+  /** Require the UI SDK shadcn registry instead of offering a choice. */
+  uiSdk?: boolean | "required";
 }
 
 export const SmoothUIIcon = () => (
@@ -99,11 +100,13 @@ export const Installer = ({
 }: InstallerProps) => {
   // Shared with each block's toolbar rather than local: both are answering
   // "how do I install this", and they should not disagree.
-  const [activeTab, setActiveTab] = useInstallCli();
+  const [preferredTab, setActiveTab] = useInstallCli();
   const [activePm, setActivePm] = usePackageManager();
   const [edition, setEdition] = useState<"standard" | "ui-sdk">("standard");
   const selectionId = useId();
-  const useSdkCommand = uiSdk && edition === "ui-sdk";
+  const requiresUiSdk = uiSdk === "required";
+  const activeTab = requiresUiSdk ? "shadcn" : preferredTab;
+  const useSdkCommand = requiresUiSdk || (uiSdk && edition === "ui-sdk");
   const namespace = useSdkCommand ? "@smoothui-sdk" : "@smoothui";
 
   const smoothuiCommand = `npx smoothui-cli add ${packageName}`;
@@ -120,21 +123,28 @@ export const Installer = ({
   return (
     <div className="docs-panel not-prose w-full min-w-0">
       <div className="docs-tab-rail flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-t-[inherit] bg-card">
-        <fieldset className="flex min-w-0 items-center gap-0.5">
-          <legend className="sr-only">Install CLI</legend>
-          {CLI_TABS.map(({ Icon, id, label }) => (
-            <DocsTabButton
-              aria-pressed={activeTab === id}
-              key={id}
-              onClick={() => setActiveTab(id)}
-              selected={activeTab === id}
-              selectionId={selectionId}
-            >
-              <Icon />
-              {label}
-            </DocsTabButton>
-          ))}
-        </fieldset>
+        {requiresUiSdk ? (
+          <span className="flex min-w-0 items-center gap-1.5 px-2.5 text-foreground text-xs">
+            <ShadcnIcon />
+            shadcn CLI
+          </span>
+        ) : (
+          <fieldset className="flex min-w-0 items-center gap-0.5">
+            <legend className="sr-only">Install CLI</legend>
+            {CLI_TABS.map(({ Icon, id, label }) => (
+              <DocsTabButton
+                aria-pressed={activeTab === id}
+                key={id}
+                onClick={() => setActiveTab(id)}
+                selected={activeTab === id}
+                selectionId={selectionId}
+              >
+                <Icon />
+                {label}
+              </DocsTabButton>
+            ))}
+          </fieldset>
+        )}
 
         {addToKit ? (
           <AddToKitButton
@@ -185,7 +195,7 @@ export const Installer = ({
           lang="bash"
           options={COMMAND_HIGHLIGHT_OPTIONS}
         />
-        {activeTab === "shadcn" && uiSdk ? (
+        {activeTab === "shadcn" && uiSdk === true ? (
           <select
             aria-label="Registry edition"
             className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 max-w-27 shrink-0 rounded-md border border-border bg-background px-2 text-foreground text-xs outline-none hover:bg-muted"
@@ -211,7 +221,11 @@ export const Installer = ({
         <p className="m-0 border-border border-t px-2.5 py-2 text-muted-foreground text-xs">
           <Link
             className="focus-ring rounded-sm underline"
-            href="/docs/guides/ui-sdk"
+            href={
+              requiresUiSdk
+                ? "/docs/guides/ui-sdk#set-up-the-registry"
+                : "/docs/guides/ui-sdk"
+            }
           >
             Set up the UI SDK registry
           </Link>{" "}

@@ -402,7 +402,11 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
       <Installer
         addToKit={false}
         packageName={installer}
-        uiSdk={sdkItem !== undefined && sdkItem.status !== "unavailable"}
+        uiSdk={
+          installer === "responsive-combobox"
+            ? "required"
+            : sdkItem !== undefined && sdkItem.status !== "unavailable"
+        }
       />
     </section>
   ) : null;
