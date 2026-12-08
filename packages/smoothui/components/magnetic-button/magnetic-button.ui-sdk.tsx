@@ -34,16 +34,16 @@ const magneticButtonVariants = cva(
       },
       variant: {
         default:
-          "bg-primary text-primary-foreground not-disabled:hover:bg-primary/90",
+          "bg-primary text-primary-foreground hover:bg-primary/90 disabled:hover:bg-primary",
         destructive:
-          "bg-destructive text-destructive-foreground not-disabled:hover:bg-destructive/90",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 disabled:hover:bg-destructive",
         ghost:
-          "not-disabled:hover:bg-accent not-disabled:hover:text-accent-foreground",
-        link: "text-foreground underline-offset-4 not-disabled:hover:underline",
+          "hover:bg-accent hover:text-accent-foreground disabled:hover:bg-transparent disabled:hover:text-inherit",
+        link: "text-foreground underline-offset-4 hover:underline disabled:hover:no-underline",
         outline:
-          "border border-input bg-background not-disabled:hover:bg-accent not-disabled:hover:text-accent-foreground",
+          "border border-input bg-background hover:bg-accent hover:text-accent-foreground disabled:hover:bg-background disabled:hover:text-inherit",
         secondary:
-          "bg-secondary text-secondary-foreground not-disabled:hover:bg-secondary/80",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 disabled:hover:bg-secondary",
       },
     },
   }

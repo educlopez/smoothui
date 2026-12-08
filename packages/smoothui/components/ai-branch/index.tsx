@@ -184,7 +184,7 @@ export const AIBranchPrevious = ({
       aria-label="Previous branch"
       className={cn(
         "size-7 shrink-0 cursor-pointer rounded-full text-muted-foreground transition-colors",
-        "enabled:hover:bg-muted enabled:hover:text-foreground",
+        "hover:bg-muted hover:text-foreground disabled:hover:bg-transparent disabled:hover:text-muted-foreground",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "flex items-center justify-center",
         className
@@ -217,7 +217,7 @@ export const AIBranchNext = ({ className, children }: AIBranchNextProps) => {
       aria-label="Next branch"
       className={cn(
         "size-7 shrink-0 cursor-pointer rounded-full text-muted-foreground transition-colors",
-        "enabled:hover:bg-muted enabled:hover:text-foreground",
+        "hover:bg-muted hover:text-foreground disabled:hover:bg-transparent disabled:hover:text-muted-foreground",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "flex items-center justify-center",
         className
@@ -360,7 +360,7 @@ export function LegacyAiBranch({
                     aria-label="Previous branch"
                     className={cn(
                       "size-6 shrink-0 cursor-pointer rounded text-foreground/70 transition-colors",
-                      "enabled:hover:bg-muted enabled:hover:text-foreground",
+                      "hover:bg-muted hover:text-foreground disabled:hover:bg-transparent disabled:hover:text-foreground/70",
                       "disabled:cursor-not-allowed disabled:opacity-50",
                       "flex items-center justify-center"
                     )}
@@ -388,7 +388,7 @@ export function LegacyAiBranch({
                     aria-label="Next branch"
                     className={cn(
                       "size-6 shrink-0 cursor-pointer rounded text-foreground/70 transition-colors",
-                      "enabled:hover:bg-muted enabled:hover:text-foreground",
+                      "hover:bg-muted hover:text-foreground disabled:hover:bg-transparent disabled:hover:text-foreground/70",
                       "disabled:cursor-not-allowed disabled:opacity-50",
                       "flex items-center justify-center"
                     )}
