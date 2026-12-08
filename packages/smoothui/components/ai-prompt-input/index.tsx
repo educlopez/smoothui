@@ -289,7 +289,7 @@ const AIPromptInput = ({
 
       <textarea
         aria-label={ariaLabel}
-        className="max-h-64 w-full resize-none bg-transparent px-4 pt-3 pb-2 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:text-sm"
+        className="max-h-64 w-full resize-none bg-transparent px-4 pt-3 pb-2 text-base placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:text-sm"
         disabled={disabled}
         onBlur={() => setIsFocused(false)}
         onChange={handleChange}
