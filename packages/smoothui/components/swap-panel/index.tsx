@@ -249,9 +249,9 @@ export default function SwapPanel({
                 >
                   You pay
                 </label>
-                <div className="flex items-center justify-between gap-2 rounded-xl border bg-secondary/40 px-3 py-2">
+                <div className="flex items-center justify-between gap-2 rounded-xl border bg-secondary/40 px-3 py-2 focus-within:ring-2 focus-within:ring-ring">
                   <input
-                    className="w-full min-w-0 bg-transparent font-semibold text-2xl outline-none placeholder:text-muted-foreground/40"
+                    className="w-full min-w-0 bg-transparent font-semibold text-2xl placeholder:text-muted-foreground/40 focus-visible:outline-none"
                     id={fromInputId}
                     inputMode="decimal"
                     onChange={(event) => onAmountChange(event.target.value)}
