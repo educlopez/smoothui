@@ -184,8 +184,8 @@ export const AIBranchPrevious = ({
       aria-label="Previous branch"
       className={cn(
         "size-7 shrink-0 cursor-pointer rounded-full text-muted-foreground transition-colors",
-        "hover:bg-muted hover:text-foreground",
-        "disabled:pointer-events-none disabled:opacity-50",
+        "enabled:hover:bg-muted enabled:hover:text-foreground",
+        "disabled:cursor-not-allowed disabled:opacity-50",
         "flex items-center justify-center",
         className
       )}
@@ -193,7 +193,9 @@ export const AIBranchPrevious = ({
       onClick={goToPrevious}
       transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
       type="button"
-      whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+      whileHover={
+        shouldReduceMotion || totalBranches <= 1 ? {} : { scale: 1.05 }
+      }
       whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
     >
       {children ?? <ChevronLeftIcon size={14} />}
@@ -215,8 +217,8 @@ export const AIBranchNext = ({ className, children }: AIBranchNextProps) => {
       aria-label="Next branch"
       className={cn(
         "size-7 shrink-0 cursor-pointer rounded-full text-muted-foreground transition-colors",
-        "hover:bg-muted hover:text-foreground",
-        "disabled:pointer-events-none disabled:opacity-50",
+        "enabled:hover:bg-muted enabled:hover:text-foreground",
+        "disabled:cursor-not-allowed disabled:opacity-50",
         "flex items-center justify-center",
         className
       )}
@@ -224,7 +226,9 @@ export const AIBranchNext = ({ className, children }: AIBranchNextProps) => {
       onClick={goToNext}
       transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
       type="button"
-      whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+      whileHover={
+        shouldReduceMotion || totalBranches <= 1 ? {} : { scale: 1.05 }
+      }
       whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
     >
       {children ?? <ChevronRightIcon size={14} />}
@@ -356,8 +360,8 @@ export function LegacyAiBranch({
                     aria-label="Previous branch"
                     className={cn(
                       "size-6 shrink-0 cursor-pointer rounded text-foreground/70 transition-colors",
-                      "hover:bg-muted hover:text-foreground",
-                      "disabled:pointer-events-none disabled:opacity-50",
+                      "enabled:hover:bg-muted enabled:hover:text-foreground",
+                      "disabled:cursor-not-allowed disabled:opacity-50",
                       "flex items-center justify-center"
                     )}
                     disabled={branches.length <= 1}
@@ -366,7 +370,11 @@ export function LegacyAiBranch({
                       shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
                     }
                     type="button"
-                    whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+                    whileHover={
+                      shouldReduceMotion || branches.length <= 1
+                        ? {}
+                        : { scale: 1.05 }
+                    }
                     whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
                   >
                     <ChevronLeftIcon size={12} />
@@ -380,8 +388,8 @@ export function LegacyAiBranch({
                     aria-label="Next branch"
                     className={cn(
                       "size-6 shrink-0 cursor-pointer rounded text-foreground/70 transition-colors",
-                      "hover:bg-muted hover:text-foreground",
-                      "disabled:pointer-events-none disabled:opacity-50",
+                      "enabled:hover:bg-muted enabled:hover:text-foreground",
+                      "disabled:cursor-not-allowed disabled:opacity-50",
                       "flex items-center justify-center"
                     )}
                     disabled={branches.length <= 1}
@@ -390,7 +398,11 @@ export function LegacyAiBranch({
                       shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
                     }
                     type="button"
-                    whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+                    whileHover={
+                      shouldReduceMotion || branches.length <= 1
+                        ? {}
+                        : { scale: 1.05 }
+                    }
                     whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
                   >
                     <ChevronRightIcon size={12} />

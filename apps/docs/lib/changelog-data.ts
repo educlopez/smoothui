@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 8, 2026",
+    description:
+      "Keyboard focus is now visible on 6 components, disabled buttons show a not-allowed cursor, and Spotlight Hero no longer overflows narrow screens.",
+    href: "/docs/guides/changelog#keyboard-focus-and-interaction-fixes",
+    id: "keyboard-focus-and-interaction-fixes",
+    title: "Keyboard focus and interaction fixes",
+    version: "December 2026",
+  },
+  {
     date: "Dec 6, 2026",
     description:
       "Choose Vercel UI SDK from the installer without changing existing Base UI and Radix installs. Install Responsive Combobox from the UI SDK registry with shadcn.",

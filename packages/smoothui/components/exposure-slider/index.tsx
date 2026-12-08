@@ -124,7 +124,7 @@ const ExposureSlider = ({
   return (
     <div
       className={cn(
-        "flex w-full max-w-[500px] flex-col items-center gap-6 text-foreground",
+        "flex w-full max-w-125 flex-col items-center gap-6 text-foreground",
         className
       )}
       style={
