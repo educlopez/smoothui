@@ -14,7 +14,7 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    date: "Dec 11, 2026",
+    date: "Dec 12, 2026",
     description:
       "Choose animated shadcn components by task and learn how to connect microphone input and playback to Siri Orb.",
     href: "/docs/guides/changelog#animation-recipes-and-siri-orb",

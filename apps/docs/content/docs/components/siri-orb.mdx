@@ -39,7 +39,7 @@ Desaturates and shakes once, under 200ms.
 ## Voice assistant recipe
 
 Let your app own the request state and let the orb render it. While the mic is
-active, pass `useAudioAmplitude()` to the orb in `listening`. Stop the meter when
+active, pass `amplitude` from `useAudioAmplitude()` to the orb in `listening`. Stop the meter when
 you finish capturing input; then show `thinking` or `streaming` based on your
 request. Pass a separate output level during `streaming` if your player exposes
 one. The microphone hook reads loudness; it does not transcribe speech or send
