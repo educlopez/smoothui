@@ -88,8 +88,8 @@ export const VoiceOrb = ({ outputAmplitude, phase }: VoiceOrbProps) => {
     state === "listening"
       ? amplitude
       : state === "streaming"
-        ? outputAmplitude
-        : undefined;
+        ? (outputAmplitude ?? 0)
+        : 0;
   const statusText = {
     active: "Microphone on",
     denied: "Microphone could not start",
