@@ -36,6 +36,19 @@ One settle overshoot when a task completes.
 
 Desaturates and shakes once, under 200ms.
 
+## Voice assistant recipe
+
+Let your app own the request state and let the orb render it. While the mic is
+active, pass `amplitude` from `useAudioAmplitude()` to the orb in `listening`. Stop the meter when
+you finish capturing input; then show `thinking` or `streaming` based on your
+request. Pass a separate output level during `streaming` if your player exposes
+one. The microphone hook reads loudness; it does not transcribe speech or send
+audio to an assistant.
+
+Keep the permission prompt and microphone controls in the calling app. If the
+user leaves the microphone step while permission is pending, close any stream
+that resolves after they leave instead of starting another listening session.
+
 ## Real audio reactivity
 
 `amplitude` accepts a plain number or the `MotionValue` returned by `useAudioAmplitude`.
@@ -57,22 +70,28 @@ a re-render.
 ```tsx
 "use client";
 
-import { useAudioAmplitude } from "@/components/smoothui/ai-core";
+import type { AIAmplitude, AIState } from "@/components/smoothui/ai-core";
 import SiriOrb from "@/components/smoothui/siri-orb";
 
-export const VoiceButton = () => {
-  const { amplitude, status, start, stop } = useAudioAmplitude();
-  const isActive = status === "active";
+interface VoiceOrbProps {
+  inputAmplitude?: AIAmplitude;
+  outputAmplitude?: AIAmplitude;
+  state: AIState;
+}
 
-  return (
-    <button onClick={() => (isActive ? stop() : start())} type="button">
-      <SiriOrb
-        amplitude={amplitude}
-        size="96px"
-        state={isActive ? "listening" : "idle"}
-      />
-    </button>
-  );
+export const VoiceOrb = ({
+  inputAmplitude,
+  outputAmplitude,
+  state,
+}: VoiceOrbProps) => {
+  const level =
+    state === "listening"
+      ? (inputAmplitude ?? 0)
+      : state === "streaming"
+        ? (outputAmplitude ?? 0)
+        : 0;
+
+  return <SiriOrb amplitude={level} size="96px" state={state} />;
 };
 ```
 

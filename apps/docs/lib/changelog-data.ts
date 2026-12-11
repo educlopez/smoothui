@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 12, 2026",
+    description:
+      "Choose animated shadcn components by task and learn how to connect microphone input and playback to Siri Orb.",
+    href: "/docs/guides/changelog#animation-recipes-and-siri-orb",
+    id: "animation-recipes-and-siri-orb",
+    title: "Animation recipes and Siri Orb",
+    version: "December 2026",
+  },
+  {
     date: "Dec 8, 2026",
     description:
       "Keyboard focus is now visible on 6 components, disabled buttons show a not-allowed cursor, and Spotlight Hero no longer overflows narrow screens.",
