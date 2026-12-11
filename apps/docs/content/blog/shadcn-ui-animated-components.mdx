@@ -10,21 +10,29 @@ import { BLOCK_COUNT } from "@docs/lib/generated/counts";
 
 import { Installer } from "@docs/components/installer";
 
-shadcn/ui is the default component library for React + Tailwind projects. 112K GitHub stars, a CLI that copies components into your project, and a design system built on Radix primitives. It covers forms, dialogs, tables, navigation — the backbone of any app.
+SmoothUI gives you 15 animated React components you can install in a shadcn/ui project. The CLI copies the source into your app so you can change the motion, styles and behavior. Pick one by the interaction you need, then try it in the linked demo.
 
-What it doesn't cover is **motion**. No animated tabs, no spring-based buttons, no scroll-triggered text reveals, no gesture-driven interactions. That's by design — shadcn focuses on structure and accessibility, not animation.
+## Pick a component by task
 
-This article fills the gap. These 15 animated components are **fully shadcn-compatible** — they use the same `cn()` utility, the same CSS variables, the same Tailwind tokens, and install through the same CLI. Drop them into any shadcn project without conflicts.
+| What you want to animate | Start with | What to try in the demo |
+|---|---|---|
+| An active tab or segmented control | [Animated Tabs](/docs/primitives/tabs) | Move between tabs with the arrow keys and watch the active indicator. |
+| A verification code field | [Animated OTP Input](/docs/components/otp-slots) | Paste a code and see how focus and validation behave. |
+| A compact status that can expand | [Dynamic Island](/docs/components/dynamic-island) | Compare a short status with an expanded view. |
+| A logo marquee | [Infinite Slider](/docs/components/infinite-slider) | Hover over the row to pause it. |
+| A value that changes live | [Number Flow](/docs/components/number-flow) | Change the value in both directions. |
+
+Want to animate a component you already have instead? [Compare CSS transitions, Motion and pre-animated components](/docs/guides/add-animations-to-shadcn).
 
 ## How installation works
 
-Every component installs with the shadcn CLI you already use:
+Try the first pick in an existing shadcn/ui project:
 
 ```bash
-npx shadcn@latest add "https://smoothui.dev/r/[component-name].json"
+npx shadcn@latest add "https://smoothui.dev/r/tabs.json"
 ```
 
-The component is copied into your project. You own the code. Customize it however you want.
+Open the [Animated Tabs demo and usage example](/docs/primitives/tabs) after installing. If your app already has a Tabs primitive, review the CLI's file changes before replacing it. The installer in each section below gives you the command for that component.
 
 ## 1. Animated Tabs
 
@@ -249,7 +257,7 @@ Both libraries follow the same philosophy:
 | **Tailwind version** | v4 | v4 |
 | **React version** | 19 | 19 |
 
-They compose because SmoothUI imports from `@repo/shadcn-ui` internally. You're not adding a second design system — you're extending the one you already have.
+Install only the components you need and compare the files the CLI adds or updates. Use the existing shadcn primitives where you do not need a different interaction.
 
 ## Beyond components: pre-built blocks
 
