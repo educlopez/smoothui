@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 11, 2026",
+    description:
+      "Choose animated shadcn components by task and learn how to connect microphone input and playback to Siri Orb.",
+    href: "/docs/guides/changelog#animation-recipes-and-siri-orb",
+    id: "animation-recipes-and-siri-orb",
+    title: "Animation recipes and Siri Orb",
+    version: "December 2026",
+  },
+  {
     date: "Dec 6, 2026",
     description:
       "Choose Vercel UI SDK from the installer without changing existing Base UI and Radix installs. Install Responsive Combobox from the UI SDK registry with shadcn.",
