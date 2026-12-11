@@ -36,6 +36,15 @@ One settle overshoot when a task completes.
 
 Desaturates and shakes once, under 200ms.
 
+## Voice assistant recipe
+
+Let your app own the request state and let the orb render it. While the mic is
+active, pass `useAudioAmplitude()` to the orb in `listening`. Stop the meter when
+you finish capturing input; then show `thinking` or `streaming` based on your
+request. Pass a separate output level during `streaming` if your player exposes
+one. The microphone hook reads loudness; it does not transcribe speech or send
+audio to an assistant.
+
 ## Real audio reactivity
 
 `amplitude` accepts a plain number or the `MotionValue` returned by `useAudioAmplitude`.
@@ -57,21 +66,62 @@ a re-render.
 ```tsx
 "use client";
 
-import { useAudioAmplitude } from "@/components/smoothui/ai-core";
+import {
+  type AIAmplitude,
+  type AIState,
+  useAudioAmplitude,
+} from "@/components/smoothui/ai-core";
 import SiriOrb from "@/components/smoothui/siri-orb";
+import { useEffect } from "react";
 
-export const VoiceButton = () => {
+interface VoiceOrbProps {
+  outputAmplitude?: AIAmplitude;
+  phase: Exclude<AIState, "listening">;
+}
+
+export const VoiceOrb = ({ outputAmplitude, phase }: VoiceOrbProps) => {
   const { amplitude, status, start, stop } = useAudioAmplitude();
   const isActive = status === "active";
+  const isRequesting = status === "requesting";
+  const state = phase === "idle" && isActive ? "listening" : phase;
+  const level =
+    state === "listening"
+      ? amplitude
+      : state === "streaming"
+        ? outputAmplitude
+        : undefined;
+  const statusText = {
+    active: "Microphone on",
+    denied: "Microphone could not start",
+    idle: "Microphone off",
+    requesting: "Requesting microphone access",
+    unsupported: "Microphone unavailable in this browser",
+  }[status];
+
+  useEffect(() => {
+    if (phase !== "idle" && isActive) {
+      stop();
+    }
+  }, [phase, isActive, stop]);
 
   return (
-    <button onClick={() => (isActive ? stop() : start())} type="button">
+    <div>
       <SiriOrb
-        amplitude={amplitude}
+        amplitude={level}
         size="96px"
-        state={isActive ? "listening" : "idle"}
+        state={state}
       />
-    </button>
+      <button
+        disabled={isRequesting || (!isActive && phase !== "idle")}
+        onClick={() => (isActive ? stop() : void start())}
+        type="button"
+      >
+        {isActive ? "Stop microphone" : "Start microphone"}
+      </button>
+      <p role="status">
+        {phase === "idle" ? statusText : `Voice assistant: ${phase}`}
+      </p>
+    </div>
   );
 };
 ```
