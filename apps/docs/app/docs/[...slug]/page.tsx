@@ -279,16 +279,23 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
       </>
     ) : undefined;
 
+  const pageTitle = (
+    <DocsTitle className="docs-page-title font-allo-display font-semibold">
+      {brandify(page.data.heading ?? page.data.title)}
+    </DocsTitle>
+  );
   const heading = (
     <header className="docs-intro">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <DocsTitle className="docs-page-title font-allo-display font-semibold">
-          {brandify(page.data.heading ?? page.data.title)}
-        </DocsTitle>
-        <span className="inline-flex h-5 self-center empty:hidden">
-          <ChangeBadge href={page.url} />
-        </span>
-      </div>
+      {componentName ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          {pageTitle}
+          <span className="inline-flex h-5 self-center empty:hidden">
+            <ChangeBadge href={page.url} />
+          </span>
+        </div>
+      ) : (
+        pageTitle
+      )}
       {page.data.description ? (
         <DocsDescription className="text-base leading-relaxed">
           {brandify(page.data.description)}
