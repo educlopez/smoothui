@@ -85,16 +85,22 @@ const PACKAGE_JSON = /(?:^|\/)package\.json$/;
 const CONTINUE_ON_ERROR = /^\s*-?\s*continue-on-error:\s*(?!false\b)\S/;
 const IF_FALSE = /^\s*-?\s*if:\s*(?:\$\{\{\s*)?false\b/;
 const PATHS_IGNORE = /^\s*paths-ignore:/;
-const SWALLOWED_FAILURE = /\|\|\s*(?:true|:|exit\s+0)\b/;
+// `:` is not a word character, so it ends at a shell token boundary instead.
+const SWALLOWED_FAILURE = /\|\|\s*(?:(?:true|exit\s+0)\b|:(?=[\s;&|)"'`]|$))/;
 const HOOK_BYPASS = /--no-verify\b|\bHUSKY=0\b/;
 const UNFROZEN_LOCKFILE = /--no-frozen-lockfile\b|--frozen-lockfile=false\b/;
 const BIOME_NEGATED_GLOB = /"![^"]+"/;
 const BIOME_RULE_OFF = /:\s*"off"/;
 const BIOME_DISABLED = /"enabled"\s*:\s*false/;
-const TEST_SCOPE_KEY = /\b(?:exclude|testIgnore|passWithNoTests)\b/;
+const TEST_SCOPE_KEY = /\b(?:exclude|testIgnore)\b/;
+// `passWithNoTests: false` makes an empty run fail, so only other values widen.
+const PASS_WITH_NO_TESTS = /\bpassWithNoTests\b(?!\s*:\s*false\b)/;
 const TS_STRICTNESS_OFF =
   /"(?:strict|strictNullChecks|noImplicitAny)"\s*:\s*false/;
 const DIFF_PREFIX = /^b\//;
+// Git ends the `+++` path with a TAB when the name contains a space.
+const HEADER_TRAILER = /\t$/;
+const QUOTED_ESCAPE = /\\(["\\])/g;
 const HUNK_HEADER = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
 
 const isComment = (text: string) => COMMENT_LINE.test(text);
@@ -198,7 +204,9 @@ export const RULES: readonly Rule[] = [
   {
     appliesTo: (file) => TEST_RUNNER_CONFIG.test(file),
     id: "test-scope-widened",
-    matches: (text) => !isComment(text) && TEST_SCOPE_KEY.test(text),
+    matches: (text) =>
+      !isComment(text) &&
+      (TEST_SCOPE_KEY.test(text) || PASS_WITH_NO_TESTS.test(text)),
     message: "Excludes tests from the runner, or lets it pass with none.",
   },
   {
@@ -217,7 +225,10 @@ export const RULES: readonly Rule[] = [
 ];
 
 const unquotePath = (raw: string) => {
-  const path = raw.startsWith('"') ? raw.slice(1, -1) : raw;
+  const header = raw.replace(HEADER_TRAILER, "");
+  const path = header.startsWith('"')
+    ? header.slice(1, -1).replace(QUOTED_ESCAPE, "$1")
+    : header;
   return path.replace(DIFF_PREFIX, "");
 };
 

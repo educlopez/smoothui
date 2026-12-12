@@ -50,6 +50,20 @@ describe("parseAddedLines", () => {
     ]);
   });
 
+  it("strips the TAB git adds after a path with spaces", () => {
+    const diff = [
+      "diff --git a/my file.test.ts b/my file.test.ts",
+      "--- /dev/null",
+      "+++ b/my file.test.ts\t",
+      "@@ -0,0 +1 @@",
+      "+it.skip('x')",
+    ].join("\n");
+
+    expect(findWeakenings(parseAddedLines(diff))).toMatchObject([
+      { file: "my file.test.ts", rule: "test-skipped" },
+    ]);
+  });
+
   it("ignores deleted files", () => {
     const diff = [
       "diff --git a/gone.ts b/gone.ts",
@@ -180,6 +194,12 @@ describe("findWeakenings", () => {
     expect(rulesFor("package.json", '"lint": "biome check || true"')).toEqual([
       "command-failure-swallowed",
     ]);
+    expect(rulesFor(".husky/pre-commit", "pnpm check || :")).toEqual([
+      "command-failure-swallowed",
+    ]);
+    expect(
+      rulesFor(".github/workflows/test.yml", "run: pnpm check || :; echo done")
+    ).toEqual(["command-failure-swallowed"]);
     expect(rulesFor("src/a.ts", "const on = flag || true;")).toEqual([]);
   });
 
@@ -199,6 +219,12 @@ describe("findWeakenings", () => {
         '    exclude: ["scripts/flaky.test.ts"],'
       )
     ).toEqual(["test-scope-widened"]);
+    expect(
+      rulesFor("vitest.risk.config.ts", "    passWithNoTests: true,")
+    ).toEqual(["test-scope-widened"]);
+    expect(
+      rulesFor("vitest.risk.config.ts", "    passWithNoTests: false,")
+    ).toEqual([]);
     expect(
       rulesFor("playwright.config.ts", "  testIgnore: /docs-mobile/,")
     ).toEqual(["test-scope-widened"]);
