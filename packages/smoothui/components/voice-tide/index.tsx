@@ -1,7 +1,13 @@
 "use client";
 import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
-import { type ComponentPropsWithRef, useEffect, useId, useRef } from "react";
+import {
+  type ComponentPropsWithRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { DURATION, DURATION_INSTANT, EASE_IN_OUT } from "../../lib/animation";
 
 export type VoiceTideProps = ComponentPropsWithRef<"div"> & {
@@ -63,6 +69,10 @@ function Signal({
   const group = useRef<SVGGElement>(null);
   const target = useRef(level);
   const clock = useRef({ level, phase: 1.6 });
+  // Seed the server frame; live samples are drawn directly by the clock.
+  const [initialLines] = useState(() =>
+    strands.map((k) => curve(1.6, level, mode, k))
+  );
   const repaint = useRef<(() => void) | null>(null);
   useEffect(() => {
     target.current = level;
@@ -152,9 +162,10 @@ function Signal({
         </linearGradient>
       </defs>
       <g ref={group} fill="none" stroke={`url(#${id})`} strokeLinecap="round">
-        {strands.map((k) => (
+        {strands.map((k, index) => (
           <polyline
             key={k}
+            points={initialLines[index]}
             id={k === 0 ? `${id}-core` : undefined}
             strokeWidth={k === 0 ? 2.45 : 1.25}
             opacity={k === 0 ? 1 : 0.7 - 0.39 * Math.abs(k)}

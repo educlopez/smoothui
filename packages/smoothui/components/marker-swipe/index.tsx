@@ -75,7 +75,6 @@ export default function MarkerSwipe({
             transition={transition}
           >
             <svg role="img" aria-label={alt || "Preview"} className="size-full">
-              <title>{alt || "Preview"}</title>
               <image
                 href={preview}
                 width="100%"

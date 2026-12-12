@@ -178,7 +178,6 @@ export default function InkStudio({
           drawing.current = -1;
         }}
       >
-        <title>Drawing area</title>
         {lines.map((line) => (
           <path
             key={line.id}

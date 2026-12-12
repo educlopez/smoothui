@@ -45,7 +45,6 @@ export default function AmbientFader({
           filter: `brightness(${0.34 + 0.82 * t}) saturate(${0.7 + 0.4 * t})`,
         }}
       >
-        <title>{alt}</title>
         <image
           href={src}
           width="100%"

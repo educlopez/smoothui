@@ -75,7 +75,9 @@ describe("Motion library contracts", () => {
     const { container, rerender } = render(
       <WaveShift scene="a">Ready</WaveShift>
     );
-    expect(container.querySelector("span")).toHaveClass("motion-reduce:hidden");
+    expect(screen.getByText("Ready")).toHaveStyle({ clipPath: "none" });
+    rerender(<WaveShift scene="b">Next</WaveShift>);
+    expect(screen.getByText("Next")).toHaveStyle({ clipPath: "none" });
     for (const preset of Object.keys(
       switchPresets
     ) as (keyof typeof switchPresets)[]) {
