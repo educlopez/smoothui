@@ -1,0 +1,26 @@
+---
+title: Proof Cursor
+description: A moving before and after crop with printable corner registration marks.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: proof-cursor
+---
+
+## Usage
+
+```tsx
+import ProofCursor from "@/components/smoothui/proof-cursor"
+
+<ProofCursor preview="/detail.webp"><img src="/photo.webp" alt="Collection" /></ProofCursor>
+```
+
+The pointer stays inside its host and ignores clicks. Set `resting` to show a centred preview before a pointer enters.
+
+## Accessibility
+
+The overlay is decorative and does not replace the system cursor. Motion stops for touch and reduced motion. Provide all essential information in the underlying content.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/proof-cursor/index.tsx" name="ProofCursorProps" />

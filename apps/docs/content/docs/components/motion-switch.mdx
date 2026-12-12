@@ -1,0 +1,64 @@
+---
+title: Motion Switch
+description: Directional transitions for swapping interface states, from counters to panels.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: motion-switch
+---
+
+## Usage
+
+```tsx
+import MotionSwitch from "@/components/smoothui/motion-switch"
+
+<MotionSwitch scene={step} preset="page" reverse={goingBack}>{title}</MotionSwitch>
+```
+
+Change scene only when replacing content. Reverse swaps travel direction. Keep focus on an external trigger; the outgoing layer is inert.
+
+## Interactive recipes
+
+[Play the 48 transitions](/docs/transitions) at full, half or quarter speed. Open a card's code to copy a React example. The same install includes five named exports for two-state transitions. Unlike the default export, these use an `active` boolean, not a scene key. Change the boolean without remounting the component to reverse a movement in progress.
+
+```tsx
+import { KeepsakeTransition } from "@/components/smoothui/motion-switch"
+
+<button
+  type="button"
+  aria-label="Show record"
+  aria-pressed={out}
+  onClick={() => setOut(value => !value)}
+  className="focus-ring rounded-xl outline-none"
+>
+  <KeepsakeTransition
+    active={out}
+    effect="record"
+    src="/cover.webp"
+    caption="Side A"
+    alt=""
+  />
+</button>
+```
+
+| Export | What to provide | Effects |
+| --- | --- | --- |
+| `KeepsakeTransition` | `src`, `alt`, optional short `caption` | record, ticket, folder, instant, filmstrip, tag, book, postcard |
+| `SymbolTransition` | Two decorative icons as `first` and `second`. Set the accent with text color. | burst, chime, comet, confetti, ink, lock, orbit, pulse, spark, stamp |
+| `PhotoTransition` | Two image URLs as `first` and `second`, plus `alt`. Set the frame size with `className`. | blinds, contact, curtain, domino, film, mosaic, pinwheel, ripple, scan, shutters, spiral, zipper |
+| `TypeTransition` | Two short strings as `first` and `second` | carousel, cascade, concertina, decrypt, dissolve, elastic, flipbook, pendulum, split, typebar |
+| `StackTransition` | Three decorative nodes in `items`, optional group `label` | deal, dock, fan, float, helix, index, shuffle, terrace |
+
+Use `playbackRate` (0.25–2, default 1) to inspect a transition. Keep interactive children outside all decorative layers. For storage, copying, sending or payment actions, change the state only after the real action succeeds. The playground simulates those visual changes only.
+
+### Presets
+
+`page`, `panel`, `sheet`, `menu`, `modal`, `badge`, `drum`, `status`, `icon`, `check`, `skeleton`, `toast`, `stack`, `flip`, `zoom`, `tilt`, `reasoning`, `banner`, `card`, `tab`, `fold`, `hinge`, `stamp`, `pop`.
+
+## Accessibility
+
+Reduced motion replaces the scene immediately. Use a persistent polite live region for important status changes.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/motion-switch/index.tsx" name="MotionSwitchProps" />

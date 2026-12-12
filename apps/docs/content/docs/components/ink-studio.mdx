@@ -1,0 +1,27 @@
+---
+title: Ink Studio
+description: A freehand sketch pad with seven inks, stroke eraser, undo and vector or raster export.
+icon: Sparkles
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: ink-studio
+---
+
+## Usage
+
+```tsx
+import InkStudio from "@/components/smoothui/ink-studio"
+
+<InkStudio />
+```
+
+Each gesture creates a vector stroke. The eraser removes whole strokes. Undo and redo up to 50 actions. The seven pens vary in width, including a translucent highlighter. Export transparent SVG or 1200 by 720 PNG locally.
+
+## Accessibility
+
+Drawing requires a pointing device. Ink, undo and download controls support the keyboard and have accessible labels. Reduced motion keeps the pens stationary.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ink-studio/index.tsx" name="InkStudioProps" />

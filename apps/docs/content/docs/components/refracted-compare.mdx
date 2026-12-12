@@ -1,0 +1,26 @@
+---
+title: Refracted Compare
+description: Slide a refractive glass edge across two photographs.
+icon: Images
+dependencies:
+  - motion.dev
+installer: refracted-compare
+---
+
+## Usage
+
+```tsx
+import RefractedCompare from "@/components/smoothui/refracted-compare"
+
+<RefractedCompare className="min-h-96 rounded-2xl" position={0.54} first="/coast.webp" second="/dunes.webp" description="Coast and dunes" />
+```
+
+Use two CORS-enabled images. Bind a labeled range to `position` from 0 to 1. At zero the first image fills the stage; at one the second does. The edge reflects a small amount of the opposite photo rather than adding a white stripe. The glass falls away at both ends. Without WebGL2 the two photos still share a straight adjustable split.
+
+## Accessibility
+
+Describe the comparison with `description`. Keep the range accessible by keyboard. The reveal follows the exact input without momentum or autoplay.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/refracted-compare/index.tsx" name="RefractedCompareProps" />

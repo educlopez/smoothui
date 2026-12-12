@@ -1,3 +1,4 @@
+import { ChangeBadge } from "@docs/components/component-browser";
 import type { GalleryComponentMeta } from "@docs/lib/gallery";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
@@ -42,6 +43,7 @@ export function CataloguePreviewSurface({
       data-catalogue-preview=""
     >
       {children}
+      <ChangeBadge href={href} card />
       {href ? (
         <Link
           aria-label={`View ${title}`}

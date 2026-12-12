@@ -1,0 +1,26 @@
+---
+title: Lagoon Floor
+description: Refracted sunlight moving over a shallow turquoise seabed.
+icon: Image
+dependencies:
+  - motion.dev
+installer: lagoon-floor
+---
+
+## Usage
+
+```tsx
+import LagoonFloor from "@/components/smoothui/lagoon-floor"
+
+<LagoonFloor className="min-h-96 rounded-2xl" refraction={1} />
+```
+
+Set a height or pass children. Adjust `refraction` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/lagoon-floor/index.tsx" name="LagoonFloorProps" />

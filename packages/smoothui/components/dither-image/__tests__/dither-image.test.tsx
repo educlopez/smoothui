@@ -95,6 +95,34 @@ describe("DitherImage dither pass", () => {
     return tones;
   };
 
+  it("centres a wide crop and reuses the same grid when coverage changes", async () => {
+    const { rerender } = await setup({ coverage: 20, height: 32 });
+    const { grid } = contextsOf();
+    expect(grid.drawImage).toHaveBeenCalledWith(
+      expect.anything(),
+      0,
+      16,
+      128,
+      64,
+      0,
+      0,
+      GRID_WIDTH,
+      8
+    );
+    rerender(
+      <DitherImage
+        alt="A photo"
+        src={SRC}
+        width={WIDTH}
+        height={32}
+        pixelSize={PIXEL_SIZE}
+        coverage={75}
+      />
+    );
+    expect(canvas2d.contexts).toHaveLength(3);
+    expect(grid.drawImage).toHaveBeenCalledTimes(1);
+  });
+
   it("samples the image into a low-resolution grid and blits it back", async () => {
     await setup();
     const { grid, screen } = contextsOf();
@@ -103,6 +131,10 @@ describe("DitherImage dither pass", () => {
     expect(grid.canvas.height).toBe(GRID_HEIGHT);
     expect(grid.drawImage).toHaveBeenCalledWith(
       expect.anything(),
+      0,
+      0,
+      128,
+      96,
       0,
       0,
       GRID_WIDTH,
@@ -125,6 +157,11 @@ describe("DitherImage dither pass", () => {
       WIDTH,
       HEIGHT
     );
+  });
+
+  it("preserves source variation by default instead of applying two fixed inks", async () => {
+    await setup();
+    expect(distinctTones(contextsOf().grid.writes[0]).size).toBeGreaterThan(2);
   });
 
   it("quantises the sampled pixels down to the requested tone count", async () => {

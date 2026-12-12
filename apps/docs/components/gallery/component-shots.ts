@@ -18,6 +18,8 @@ import aiSources from "./covers/components/ai-sources.webp";
 import aiSuggestions from "./covers/components/ai-suggestions.webp";
 import aiTaskList from "./covers/components/ai-task-list.webp";
 import aiToolCall from "./covers/components/ai-tool-call.webp";
+import alloySurface from "./covers/components/alloy-surface.webp";
+import ambientFader from "./covers/components/ambient-fader.webp";
 import animatedAvatarGroup from "./covers/components/animated-avatar-group.webp";
 import animatedFileUpload from "./covers/components/animated-file-upload.webp";
 import animatedList from "./covers/components/animated-list.webp";
@@ -26,11 +28,13 @@ import animatedTags from "./covers/components/animated-tags.webp";
 import apertureBlurTransition from "./covers/components/aperture-blur-transition.webp";
 import appDownloadStack from "./covers/components/app-download-stack.webp";
 import appleInvites from "./covers/components/apple-invites.webp";
+import apricotVeil from "./covers/components/apricot-veil.webp";
 import arcadePixel from "./covers/components/arcade-pixel.webp";
 import asciiRender from "./covers/components/ascii-render.webp";
 import auroraCurtain from "./covers/components/aurora-curtain.webp";
 import authForm from "./covers/components/auth-form.webp";
 import blurOutUp from "./covers/components/blur-out-up.webp";
+import bokehFlight from "./covers/components/bokeh-flight.webp";
 import book from "./covers/components/book.webp";
 import borderBeam from "./covers/components/border-beam.webp";
 import bottomUpLetters from "./covers/components/bottom-up-letters.webp";
@@ -38,77 +42,125 @@ import breakableVinyl from "./covers/components/breakable-vinyl.webp";
 import breakpointIndicator from "./covers/components/breakpoint-indicator.webp";
 import buttonCopy from "./covers/components/button-copy.webp";
 import cardSwipeDeck from "./covers/components/card-swipe-deck.webp";
+import ceramicTide from "./covers/components/ceramic-tide.webp";
 import chromaBlurTransition from "./covers/components/chroma-blur-transition.webp";
+import chromaVault from "./covers/components/chroma-vault.webp";
 import clipCornersButton from "./covers/components/clip-corners-button.webp";
+import clothDrape from "./covers/components/cloth-drape.webp";
+import colourWindow from "./covers/components/colour-window.webp";
+import contactCursor from "./covers/components/contact-cursor.webp";
 import contentSkeleton from "./covers/components/content-skeleton.webp";
 import contributionGraph from "./covers/components/contribution-graph.webp";
 import countBadge from "./covers/components/count-badge.webp";
 import countryPicker from "./covers/components/country-picker.webp";
 import coverflowCarousel from "./covers/components/coverflow-carousel.webp";
+import crystalLettering from "./covers/components/crystal-lettering.webp";
+import crystalLoupe from "./covers/components/crystal-loupe.webp";
 import cursorFollow from "./covers/components/cursor-follow.webp";
 import cursorImageTrail from "./covers/components/cursor-image-trail.webp";
 import depthParallaxWords from "./covers/components/depth-parallax-words.webp";
+import detentPicker from "./covers/components/detent-picker.webp";
 import digitRoll from "./covers/components/digit-roll.webp";
 import ditherChart from "./covers/components/dither-chart.webp";
 import ditherImage from "./covers/components/dither-image.webp";
 import dock from "./covers/components/dock.webp";
 import dotMorphButton from "./covers/components/dot-morph-button.webp";
+import downloadFold from "./covers/components/download-fold.webp";
 import drawingCursor from "./covers/components/drawing-cursor.webp";
+import driftPool from "./covers/components/drift-pool.webp";
 import durationPicker from "./covers/components/duration-picker.webp";
 import dynamicIsland from "./covers/components/dynamic-island.webp";
+import echoBasin from "./covers/components/echo-basin.webp";
+import echoRings from "./covers/components/echo-rings.webp";
+import elementFlow from "./covers/components/element-flow.webp";
+import emberCoast from "./covers/components/ember-coast.webp";
 import embossSurface from "./covers/components/emboss-surface.webp";
 import emojiReaction from "./covers/components/emoji-reaction.webp";
 import expandableCards from "./covers/components/expandable-cards.webp";
 import expandableNavbar from "./covers/components/expandable-navbar.webp";
 import exposureSlider from "./covers/components/exposure-slider.webp";
+import facetDrift from "./covers/components/facet-drift.webp";
 import fadeThrough from "./covers/components/fade-through.webp";
+import fannedPrints from "./covers/components/fanned-prints.webp";
 import faviconSearch from "./covers/components/favicon-search.webp";
 import figmaComment from "./covers/components/figma-comment.webp";
 import fileTree from "./covers/components/file-tree.webp";
+import flexReel from "./covers/components/flex-reel.webp";
 import floatInput from "./covers/components/float-input.webp";
 import floatingNavbar from "./covers/components/floating-navbar.webp";
 import fluidHoverHighlight from "./covers/components/fluid-hover-highlight.webp";
 import focusBlurResolve from "./covers/components/focus-blur-resolve.webp";
+import focusCursor from "./covers/components/focus-cursor.webp";
+import focusImage from "./covers/components/focus-image.webp";
 import folderReveal from "./covers/components/folder-reveal.webp";
+import foldingAtlas from "./covers/components/folding-atlas.webp";
 import form from "./covers/components/form.webp";
 import githubStarsAnimation from "./covers/components/github-stars-animation.webp";
 import glassCard from "./covers/components/glass-card.webp";
 import glowHoverCard from "./covers/components/glow-hover-card.webp";
+import glyphBloom from "./covers/components/glyph-bloom.webp";
 import gooeyFilter from "./covers/components/gooey-filter.webp";
 import gooeyPopover from "./covers/components/gooey-popover.webp";
 import gravityLetters from "./covers/components/gravity-letters.webp";
 import gravityStars from "./covers/components/gravity-stars.webp";
 import gridLoader from "./covers/components/grid-loader.webp";
+import helpfulPulse from "./covers/components/helpful-pulse.webp";
 import holographicFoil from "./covers/components/holographic-foil.webp";
 import hoverExpand from "./covers/components/hover-expand.webp";
 import hoverImageList from "./covers/components/hover-image-list.webp";
 import imageGenerationPanel from "./covers/components/image-generation-panel.webp";
 import imageMetadataPreview from "./covers/components/image-metadata-preview.webp";
 import infiniteSlider from "./covers/components/infinite-slider.webp";
+import inkInvertCursor from "./covers/components/ink-invert-cursor.webp";
+import inkStudio from "./covers/components/ink-studio.webp";
 import inlineTestimonials from "./covers/components/inline-testimonials.webp";
 import interactiveImageSelector from "./covers/components/interactive-image-selector.webp";
+import ionTunnel from "./covers/components/ion-tunnel.webp";
+import irisFolds from "./covers/components/iris-folds.webp";
+import jadeCore from "./covers/components/jade-core.webp";
 import jobListingComponent from "./covers/components/job-listing-component.webp";
 import kineticCenterBuild from "./covers/components/kinetic-center-build.webp";
+import kineticEcho from "./covers/components/kinetic-echo.webp";
 import kineticTypeScroll from "./covers/components/kinetic-type-scroll.webp";
+import lagoonFloor from "./covers/components/lagoon-floor.webp";
+import latchKey from "./covers/components/latch-key.webp";
+import lensLine from "./covers/components/lens-line.webp";
+import lenticularPrint from "./covers/components/lenticular-print.webp";
 import lineByLineSlide from "./covers/components/line-by-line-slide.webp";
+import liquidCluster from "./covers/components/liquid-cluster.webp";
 import liquidMetal from "./covers/components/liquid-metal.webp";
+import loupeCaption from "./covers/components/loupe-caption.webp";
+import lunarTransit from "./covers/components/lunar-transit.webp";
 import macTerminal from "./covers/components/mac-terminal.webp";
 import magneticButton from "./covers/components/magnetic-button.webp";
 import magneticField from "./covers/components/magnetic-field.webp";
+import mailPocket from "./covers/components/mail-pocket.webp";
+import markerSwipe from "./covers/components/marker-swipe.webp";
 import maskRevealUp from "./covers/components/mask-reveal-up.webp";
+import mercuryKnot from "./covers/components/mercury-knot.webp";
 import microScaleFade from "./covers/components/micro-scale-fade.webp";
+import mistPines from "./covers/components/mist-pines.webp";
+import mixingRail from "./covers/components/mixing-rail.webp";
 import morphIcon from "./covers/components/morph-icon.webp";
 import morphSurface from "./covers/components/morph-surface.webp";
 import morphToggle from "./covers/components/morph-toggle.webp";
 import motionLoader from "./covers/components/motion-loader.webp";
+import motionSwitch from "./covers/components/motion-switch.webp";
 import musicToggle from "./covers/components/music-toggle.webp";
 import numberFlow from "./covers/components/number-flow.webp";
 import orb from "./covers/components/orb.webp";
+import orbitTypeCursor from "./covers/components/orbit-type-cursor.webp";
 import orbitalImageWheel from "./covers/components/orbital-image-wheel.webp";
+import orbitalPrints from "./covers/components/orbital-prints.webp";
 import organicMergeTransition from "./covers/components/organic-merge-transition.webp";
 import otpSlots from "./covers/components/otp-slots.webp";
 import pagePreloader from "./covers/components/page-preloader.webp";
+import paperFan from "./covers/components/paper-fan.webp";
+import paperFans from "./covers/components/paper-fans.webp";
 import parallaxLayers from "./covers/components/parallax-layers.webp";
+import particleAtlas from "./covers/components/particle-atlas.webp";
+import peakHalo from "./covers/components/peak-halo.webp";
+import pearlPress from "./covers/components/pearl-press.webp";
 import peelableSticker from "./covers/components/peelable-sticker.webp";
 import perCharacterRise from "./covers/components/per-character-rise.webp";
 import perWordCrossfade from "./covers/components/per-word-crossfade.webp";
@@ -117,18 +169,37 @@ import photoStack from "./covers/components/photo-stack.webp";
 import phototab from "./covers/components/phototab.webp";
 import pinnedList from "./covers/components/pinned-list.webp";
 import pixelBrushCanvas from "./covers/components/pixel-brush-canvas.webp";
+import pixelDelta from "./covers/components/pixel-delta.webp";
 import pixelFlowField from "./covers/components/pixel-flow-field.webp";
+import pixelLoupe from "./covers/components/pixel-loupe.webp";
+import porcelainHills from "./covers/components/porcelain-hills.webp";
 import powerOffSlide from "./covers/components/power-off-slide.webp";
+import previewTrail from "./covers/components/preview-trail.webp";
 import priceFlow from "./covers/components/price-flow.webp";
+import printStack from "./covers/components/print-stack.webp";
+import prismBeam from "./covers/components/prism-beam.webp";
+import prismCursor from "./covers/components/prism-cursor.webp";
+import prismReel from "./covers/components/prism-reel.webp";
 import prismSweepTransition from "./covers/components/prism-sweep-transition.webp";
 import productCard from "./covers/components/product-card.webp";
 import progressiveBlur from "./covers/components/progressive-blur.webp";
+import proofCursor from "./covers/components/proof-cursor.webp";
+import pulseSeed from "./covers/components/pulse-seed.webp";
+import radarTerrain from "./covers/components/radar-terrain.webp";
 import radialCirclesTransition from "./covers/components/radial-circles-transition.webp";
+import rainCursor from "./covers/components/rain-cursor.webp";
 import ransomNote from "./covers/components/ransom-note.webp";
+import rasterSwell from "./covers/components/raster-swell.webp";
+import reactionPicker from "./covers/components/reaction-picker.webp";
+import reedCursor from "./covers/components/reed-cursor.webp";
+import refractedCompare from "./covers/components/refracted-compare.webp";
 import responsiveCombobox from "./covers/components/responsive-combobox.webp";
 import revealText from "./covers/components/reveal-text.webp";
 import reviewsCarousel from "./covers/components/reviews-carousel.webp";
 import richPopover from "./covers/components/rich-popover.webp";
+import rimePane from "./covers/components/rime-pane.webp";
+import rippleMark from "./covers/components/ripple-mark.webp";
+import rockerSwitch from "./covers/components/rocker-switch.webp";
 import rollingText from "./covers/components/rolling-text.webp";
 import scaleDownFade from "./covers/components/scale-down-fade.webp";
 import scrambleHover from "./covers/components/scramble-hover.webp";
@@ -156,33 +227,50 @@ import shimmerSweep from "./covers/components/shimmer-sweep.webp";
 import shineText from "./covers/components/shine-text.webp";
 import shortSlideDown from "./covers/components/short-slide-down.webp";
 import shortSlideRight from "./covers/components/short-slide-right.webp";
+import shutterPrint from "./covers/components/shutter-print.webp";
+import signalDunes from "./covers/components/signal-dunes.webp";
+import silkLoom from "./covers/components/silk-loom.webp";
 import siriOrb from "./covers/components/siri-orb.webp";
+import slideVault from "./covers/components/slide-vault.webp";
 import socialHoverCard from "./covers/components/social-hover-card.webp";
 import socialSelector from "./covers/components/social-selector.webp";
 import softBlurIn from "./covers/components/soft-blur-in.webp";
+import solarBlinds from "./covers/components/solar-blinds.webp";
+import spectrumLink from "./covers/components/spectrum-link.webp";
+import spinBloom from "./covers/components/spin-bloom.webp";
 import springScaleIn from "./covers/components/spring-scale-in.webp";
 import squircle from "./covers/components/squircle.webp";
 import staggerFromCenter from "./covers/components/stagger-from-center.webp";
 import staggerFromEdges from "./covers/components/stagger-from-edges.webp";
+import studioDial from "./covers/components/studio-dial.webp";
+import surveyCursor from "./covers/components/survey-cursor.webp";
 import svgClipMask from "./covers/components/svg-clip-mask.webp";
 import svgDrawOnScroll from "./covers/components/svg-draw-on-scroll.webp";
 import swapPanel from "./covers/components/swap-panel.webp";
 import switchboardCard from "./covers/components/switchboard-card.webp";
 import textMorph from "./covers/components/text-morph.webp";
 import themeToggle from "./covers/components/theme-toggle.webp";
+import thermalPrint from "./covers/components/thermal-print.webp";
+import tidalGauge from "./covers/components/tidal-gauge.webp";
 import tiltCard from "./covers/components/tilt-card.webp";
 import timeMachineStack from "./covers/components/time-machine-stack.webp";
 import topDownLetters from "./covers/components/top-down-letters.webp";
 import tweetCard from "./covers/components/tweet-card.webp";
+import typeScanner from "./covers/components/type-scanner.webp";
 import typewriterText from "./covers/components/typewriter-text.webp";
 import unlockFaceId from "./covers/components/unlock-face-id.webp";
 import userAccountAvatar from "./covers/components/user-account-avatar.webp";
 import vectorEditorToolbar from "./covers/components/vector-editor-toolbar.webp";
+import velvetOrbit from "./covers/components/velvet-orbit.webp";
 import videoAmbient from "./covers/components/video-ambient.webp";
 import videoModal from "./covers/components/video-modal.webp";
+import voiceTide from "./covers/components/voice-tide.webp";
 import walletCard from "./covers/components/wallet-card.webp";
 import warpedCircleTransition from "./covers/components/warped-circle-transition.webp";
+import waveShift from "./covers/components/wave-shift.webp";
 import waveText from "./covers/components/wave-text.webp";
+import widthSwitch from "./covers/components/width-switch.webp";
+import windowLight from "./covers/components/window-light.webp";
 
 /**
  * Posters for the component index. Generated by `pnpm capture:posters`.
@@ -207,6 +295,8 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "ai-suggestions": aiSuggestions,
   "ai-task-list": aiTaskList,
   "ai-tool-call": aiToolCall,
+  "alloy-surface": alloySurface,
+  "ambient-fader": ambientFader,
   "animated-avatar-group": animatedAvatarGroup,
   "animated-file-upload": animatedFileUpload,
   "animated-list": animatedList,
@@ -215,11 +305,13 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "aperture-blur-transition": apertureBlurTransition,
   "app-download-stack": appDownloadStack,
   "apple-invites": appleInvites,
+  "apricot-veil": apricotVeil,
   "arcade-pixel": arcadePixel,
   "ascii-render": asciiRender,
   "aurora-curtain": auroraCurtain,
   "auth-form": authForm,
   "blur-out-up": blurOutUp,
+  "bokeh-flight": bokehFlight,
   book,
   "border-beam": borderBeam,
   "bottom-up-letters": bottomUpLetters,
@@ -227,77 +319,125 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "breakpoint-indicator": breakpointIndicator,
   "button-copy": buttonCopy,
   "card-swipe-deck": cardSwipeDeck,
+  "ceramic-tide": ceramicTide,
   "chroma-blur-transition": chromaBlurTransition,
+  "chroma-vault": chromaVault,
   "clip-corners-button": clipCornersButton,
+  "cloth-drape": clothDrape,
+  "colour-window": colourWindow,
+  "contact-cursor": contactCursor,
   "content-skeleton": contentSkeleton,
   "contribution-graph": contributionGraph,
   "count-badge": countBadge,
   "country-picker": countryPicker,
   "coverflow-carousel": coverflowCarousel,
+  "crystal-lettering": crystalLettering,
+  "crystal-loupe": crystalLoupe,
   "cursor-follow": cursorFollow,
   "cursor-image-trail": cursorImageTrail,
   "depth-parallax-words": depthParallaxWords,
+  "detent-picker": detentPicker,
   "digit-roll": digitRoll,
   "dither-chart": ditherChart,
   "dither-image": ditherImage,
   dock,
   "dot-morph-button": dotMorphButton,
+  "download-fold": downloadFold,
   "drawing-cursor": drawingCursor,
+  "drift-pool": driftPool,
   "duration-picker": durationPicker,
   "dynamic-island": dynamicIsland,
+  "echo-basin": echoBasin,
+  "echo-rings": echoRings,
+  "element-flow": elementFlow,
+  "ember-coast": emberCoast,
   "emboss-surface": embossSurface,
   "emoji-reaction": emojiReaction,
   "expandable-cards": expandableCards,
   "expandable-navbar": expandableNavbar,
   "exposure-slider": exposureSlider,
+  "facet-drift": facetDrift,
   "fade-through": fadeThrough,
+  "fanned-prints": fannedPrints,
   "favicon-search": faviconSearch,
   "figma-comment": figmaComment,
   "file-tree": fileTree,
+  "flex-reel": flexReel,
   "float-input": floatInput,
   "floating-navbar": floatingNavbar,
   "fluid-hover-highlight": fluidHoverHighlight,
   "focus-blur-resolve": focusBlurResolve,
+  "focus-cursor": focusCursor,
+  "focus-image": focusImage,
   "folder-reveal": folderReveal,
+  "folding-atlas": foldingAtlas,
   form,
   "github-stars-animation": githubStarsAnimation,
   "glass-card": glassCard,
   "glow-hover-card": glowHoverCard,
+  "glyph-bloom": glyphBloom,
   "gooey-filter": gooeyFilter,
   "gooey-popover": gooeyPopover,
   "gravity-letters": gravityLetters,
   "gravity-stars": gravityStars,
   "grid-loader": gridLoader,
+  "helpful-pulse": helpfulPulse,
   "holographic-foil": holographicFoil,
   "hover-expand": hoverExpand,
   "hover-image-list": hoverImageList,
   "image-generation-panel": imageGenerationPanel,
   "image-metadata-preview": imageMetadataPreview,
   "infinite-slider": infiniteSlider,
+  "ink-invert-cursor": inkInvertCursor,
+  "ink-studio": inkStudio,
   "inline-testimonials": inlineTestimonials,
   "interactive-image-selector": interactiveImageSelector,
+  "ion-tunnel": ionTunnel,
+  "iris-folds": irisFolds,
+  "jade-core": jadeCore,
   "job-listing-component": jobListingComponent,
   "kinetic-center-build": kineticCenterBuild,
+  "kinetic-echo": kineticEcho,
   "kinetic-type-scroll": kineticTypeScroll,
+  "lagoon-floor": lagoonFloor,
+  "latch-key": latchKey,
+  "lens-line": lensLine,
+  "lenticular-print": lenticularPrint,
   "line-by-line-slide": lineByLineSlide,
+  "liquid-cluster": liquidCluster,
   "liquid-metal": liquidMetal,
+  "loupe-caption": loupeCaption,
+  "lunar-transit": lunarTransit,
   "mac-terminal": macTerminal,
   "magnetic-button": magneticButton,
   "magnetic-field": magneticField,
+  "mail-pocket": mailPocket,
+  "marker-swipe": markerSwipe,
   "mask-reveal-up": maskRevealUp,
+  "mercury-knot": mercuryKnot,
   "micro-scale-fade": microScaleFade,
+  "mist-pines": mistPines,
+  "mixing-rail": mixingRail,
   "morph-icon": morphIcon,
   "morph-surface": morphSurface,
   "morph-toggle": morphToggle,
   "motion-loader": motionLoader,
+  "motion-switch": motionSwitch,
   "music-toggle": musicToggle,
   "number-flow": numberFlow,
   orb,
+  "orbit-type-cursor": orbitTypeCursor,
   "orbital-image-wheel": orbitalImageWheel,
+  "orbital-prints": orbitalPrints,
   "organic-merge-transition": organicMergeTransition,
   "otp-slots": otpSlots,
   "page-preloader": pagePreloader,
+  "paper-fan": paperFan,
+  "paper-fans": paperFans,
   "parallax-layers": parallaxLayers,
+  "particle-atlas": particleAtlas,
+  "peak-halo": peakHalo,
+  "pearl-press": pearlPress,
   "peelable-sticker": peelableSticker,
   "per-character-rise": perCharacterRise,
   "per-word-crossfade": perWordCrossfade,
@@ -306,18 +446,37 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   phototab,
   "pinned-list": pinnedList,
   "pixel-brush-canvas": pixelBrushCanvas,
+  "pixel-delta": pixelDelta,
   "pixel-flow-field": pixelFlowField,
+  "pixel-loupe": pixelLoupe,
+  "porcelain-hills": porcelainHills,
   "power-off-slide": powerOffSlide,
+  "preview-trail": previewTrail,
   "price-flow": priceFlow,
+  "print-stack": printStack,
+  "prism-beam": prismBeam,
+  "prism-cursor": prismCursor,
+  "prism-reel": prismReel,
   "prism-sweep-transition": prismSweepTransition,
   "product-card": productCard,
   "progressive-blur": progressiveBlur,
+  "proof-cursor": proofCursor,
+  "pulse-seed": pulseSeed,
+  "radar-terrain": radarTerrain,
   "radial-circles-transition": radialCirclesTransition,
+  "rain-cursor": rainCursor,
   "ransom-note": ransomNote,
+  "raster-swell": rasterSwell,
+  "reaction-picker": reactionPicker,
+  "reed-cursor": reedCursor,
+  "refracted-compare": refractedCompare,
   "responsive-combobox": responsiveCombobox,
   "reveal-text": revealText,
   "reviews-carousel": reviewsCarousel,
   "rich-popover": richPopover,
+  "rime-pane": rimePane,
+  "ripple-mark": rippleMark,
+  "rocker-switch": rockerSwitch,
   "rolling-text": rollingText,
   "scale-down-fade": scaleDownFade,
   "scramble-hover": scrambleHover,
@@ -345,31 +504,48 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "shine-text": shineText,
   "short-slide-down": shortSlideDown,
   "short-slide-right": shortSlideRight,
+  "shutter-print": shutterPrint,
+  "signal-dunes": signalDunes,
+  "silk-loom": silkLoom,
   "siri-orb": siriOrb,
+  "slide-vault": slideVault,
   "social-hover-card": socialHoverCard,
   "social-selector": socialSelector,
   "soft-blur-in": softBlurIn,
+  "solar-blinds": solarBlinds,
+  "spectrum-link": spectrumLink,
+  "spin-bloom": spinBloom,
   "spring-scale-in": springScaleIn,
   squircle,
   "stagger-from-center": staggerFromCenter,
   "stagger-from-edges": staggerFromEdges,
+  "studio-dial": studioDial,
+  "survey-cursor": surveyCursor,
   "svg-clip-mask": svgClipMask,
   "svg-draw-on-scroll": svgDrawOnScroll,
   "swap-panel": swapPanel,
   "switchboard-card": switchboardCard,
   "text-morph": textMorph,
   "theme-toggle": themeToggle,
+  "thermal-print": thermalPrint,
+  "tidal-gauge": tidalGauge,
   "tilt-card": tiltCard,
   "time-machine-stack": timeMachineStack,
   "top-down-letters": topDownLetters,
   "tweet-card": tweetCard,
+  "type-scanner": typeScanner,
   "typewriter-text": typewriterText,
   "unlock-face-id": unlockFaceId,
   "user-account-avatar": userAccountAvatar,
   "vector-editor-toolbar": vectorEditorToolbar,
+  "velvet-orbit": velvetOrbit,
   "video-ambient": videoAmbient,
   "video-modal": videoModal,
+  "voice-tide": voiceTide,
   "wallet-card": walletCard,
   "warped-circle-transition": warpedCircleTransition,
+  "wave-shift": waveShift,
   "wave-text": waveText,
+  "width-switch": widthSwitch,
+  "window-light": windowLight,
 };

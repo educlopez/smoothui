@@ -1,0 +1,26 @@
+---
+title: Orbit Type Cursor
+description: A curved label that turns with horizontal pointer travel.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: orbit-type-cursor
+---
+
+## Usage
+
+```tsx
+import OrbitTypeCursor from "@/components/smoothui/orbit-type-cursor"
+
+<OrbitTypeCursor label="View collection"><img src="/photo.webp" alt="Collection" /></OrbitTypeCursor>
+```
+
+The pointer stays inside its host and ignores clicks. Set `resting` to show a centred preview before a pointer enters.
+
+## Accessibility
+
+The overlay is decorative and does not replace the system cursor. Motion stops for touch and reduced motion. Provide all essential information in the underlying content.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/orbit-type-cursor/index.tsx" name="OrbitTypeCursorProps" />

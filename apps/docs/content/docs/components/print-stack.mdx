@@ -1,0 +1,26 @@
+---
+title: Print Stack
+description: Four overlapping prints unfold into a loose two-by-two arrangement.
+icon: Image
+dependencies:
+  - motion.dev
+installer: print-stack
+---
+
+## Usage
+
+```tsx
+import PrintStack from "@/components/smoothui/print-stack"
+
+<PrintStack images={photos} />
+```
+
+Pass up to four photographs with unique URLs and descriptive alt text. Select one to bring it to the front and fold the stack.
+
+## Accessibility
+
+Each photo has a native button. Only the front print is focusable when folded. Reduced motion changes the composition immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/print-stack/index.tsx" name="PrintStackProps" />

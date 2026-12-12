@@ -1,0 +1,19 @@
+{
+  "name": "@repo/flex-reel",
+  "description": "A draggable photo reel with a clear centre and refracted edges.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "gsap": "^3.15.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "motion": "^12.23.25",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Component examples",
+  "description": "Compose light, liquid, audio, waves and metal with React. Install each effect independently.",
+  "icon": "Sparkles",
+  "root": true,
+  "pages": ["index"]
+}

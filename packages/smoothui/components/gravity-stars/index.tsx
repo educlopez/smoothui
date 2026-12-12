@@ -26,6 +26,8 @@ export interface GravityStarsProps {
   glow?: number;
   /** Strength of the pointer gravity well. */
   gravity?: number;
+  /** Paint a gravitationally bent disk behind the moving particles. */
+  nebula?: boolean;
   /** Freezes the animation on the current frame. */
   paused?: boolean;
   /** Ambient drift speed multiplier. 1 is the calibrated default. */
@@ -759,7 +761,54 @@ const createStarController = (
   };
 };
 
+import { useLightStage } from "../../lib/light-stage";
+
+const orbit = `
+vec3 paint(vec2 uv){
+ vec2 p=(uv-.5)*size/min(size.x,size.y);
+ p=mat2(.95,-.31,.31,.95)*p;
+ float r=length(p);
+ float a=atan(p.y,p.x);
+ float t=time*.12;
+ float cloud=terrain(p*4.+vec2(3.+pointer.x,t*.11));
+ vec3 sky=vec3(.018,.021,.063)+vec3(.12,.12,.33)*pow(cloud,3.);
+ // The back half of the disk bends over the dark core.
+ float bend=.255*(1.+pointer.y*.23)*exp(-p.x*p.x*16.);
+ float y=p.y-bend*(smoothstep(-.09,.1,p.y)*1.31-.31);
+ float dust=terrain(vec2(p.x*3.+t,y*75.));
+ float width=.021+.075*abs(p.x);
+ float glow=exp(-abs(y)/width)*(.31+dust*dust*2.7);
+ glow*=exp(-abs(p.x)*2.65);
+ float rim=abs(r-.185);
+ glow+=.39*exp(-rim*24.)+.93*exp(-rim*320.);
+ glow+=.4*smoothstep(.12,.28,r)*exp(-abs(y)*8.)*cloud;
+ glow*=smoothstep(.179,.186,r);
+ glow*=1.+.26*sin(a-t);
+ vec3 hot=mix(vec3(.31,.36,1.),vec3(1.,.51,.24),smoothstep(-.45,.13,p.x));
+ return sky*smoothstep(.179,.186,r)+hot*glow*1.55+vec3(1.,.87,.71)*pow(glow,3.);
+}`;
+function DustLane({ paused, speed }: { paused: boolean; speed: number }) {
+  const reduced = useReducedMotion();
+  const canvas = useLightStage(orbit, {
+    amount: 1,
+    grain: 0.11,
+    interactive: true,
+    paused,
+    reduced: Boolean(reduced),
+    speed,
+  });
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 bg-linear-to-tr from-smooth-1000 via-info/20 to-smooth-1000"
+    >
+      <canvas ref={canvas} className="size-full opacity-0" />
+    </div>
+  );
+}
+
 const GravityStars = ({
+  nebula = false,
   children,
   className,
   color = DEFAULT_COLOR,
@@ -932,12 +981,24 @@ const GravityStars = ({
       className={cn("relative isolate overflow-hidden", className)}
       ref={hostRef}
     >
+      {nebula ? <DustLane paused={paused} speed={speed} /> : null}
       {isSupported ? (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          <canvas className="h-full w-full" ref={canvasRef} />
+          <canvas
+            className="h-full w-full"
+            style={
+              nebula
+                ? {
+                    maskImage:
+                      "radial-gradient(circle closest-side,transparent 34%,black 39%)",
+                  }
+                : undefined
+            }
+            ref={canvasRef}
+          />
         </div>
       ) : (
         <div

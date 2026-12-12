@@ -1,0 +1,26 @@
+---
+title: Echo Rings
+description: Nested elastic rings that separate with pointer velocity.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: echo-rings
+---
+
+## Usage
+
+```tsx
+import EchoRings from "@/components/smoothui/echo-rings"
+
+<EchoRings><img src="/photo.webp" alt="Collection" /></EchoRings>
+```
+
+The pointer stays inside its host and ignores clicks. Set `resting` to show a centred preview before a pointer enters.
+
+## Accessibility
+
+The overlay is decorative and does not replace the system cursor. Motion stops for touch and reduced motion. Provide all essential information in the underlying content.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/echo-rings/index.tsx" name="EchoRingsProps" />

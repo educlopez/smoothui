@@ -63,6 +63,17 @@ planning/
 .agents/skills/*
 !.agents/skills/capture-component-posters/
 !.agents/skills/smoothui-demo-craft/
+!.agents/skills/smoothui-effect-craft/
+!.agents/skills/smoothui-material-lab/
+!.agents/skills/smoothui-transition-craft/
+!.agents/skills/smoothui-design-system/
+!.agents/skills/smoothui-shader-craft/
+!.agents/skills/smoothui-html-in-canvas/
+!.agents/skills/smoothui-canvas-warp/
+!.agents/skills/smoothui-microinteractions/
+!.agents/skills/smoothui-tactile-geometry/
+!.agents/skills/smoothui-visual-parity/
+!.agents/skills/smoothui-catalogue-release/
 node-compile-cache/
 skills-lock.json
 .claude/skills/*

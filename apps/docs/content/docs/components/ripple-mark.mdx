@@ -1,0 +1,26 @@
+---
+title: Ripple Mark
+description: A translucent vector mark gathers from a rippled glass surface.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: ripple-mark
+---
+
+## Usage
+
+```tsx
+import RippleMark from "@/components/smoothui/ripple-mark"
+
+<RippleMark label="Ribbon" path="M48 4 Q80 4 96 48 Q74 96 52 96 L4 48 Z M50 30 L30 52 L50 73 L70 52 Z" />
+```
+
+Provide an SVG path in a 100 by 100 coordinate space. A drop reveals the mark through expanding ripples. Activate the mark to replay.
+
+## Accessibility
+
+A labeled button supports Space and Enter. Reduced motion keeps the finished mark visible.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ripple-mark/index.tsx" name="RippleMarkProps" />

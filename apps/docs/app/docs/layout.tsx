@@ -1,11 +1,17 @@
+import {
+  ComponentBrowser,
+  ComponentFilters,
+  ComponentSeparator,
+} from "@docs/components/component-browser";
 import { DocsFloatNav } from "@docs/components/docs-float-nav";
 import DocsFooter from "@docs/components/docs-footer";
 import { DocsHeader } from "@docs/components/docs-header";
 import { DocsSidebarFluidHover } from "@docs/components/docs-sidebar-fluid-hover";
 import { DocsSidebarItem } from "@docs/components/docs-sidebar-item";
 import { NavSponsorCard } from "@docs/components/nav-sponsor-card";
-import { decorateNewPages } from "@docs/lib/decorate-new";
+import { componentChange, decorateNewPages } from "@docs/lib/decorate-new";
 import { decorateSidebarCategories } from "@docs/lib/decorate-sidebar-categories";
+import { getGalleryComponents } from "@docs/lib/gallery";
 import { injectPlannedPrimitives } from "@docs/lib/inject-planned-primitives";
 import { baseOptions } from "@docs/lib/layout.shared";
 import { source } from "@docs/lib/source";
@@ -16,9 +22,18 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
     injectPlannedPrimitives(decorateNewPages(source.pageTree, source))
   );
   const options = baseOptions();
+  const entries = getGalleryComponents().map(({ slug, title, category }) => ({
+    category,
+    change: componentChange(
+      slug,
+      source.getPage(["components", slug])?.data.new
+    ),
+    slug,
+    title,
+  }));
 
   return (
-    <>
+    <ComponentBrowser entries={entries}>
       {/* First tab stop: jumps past the header and the long sidebar. */}
       <a
         className="focus-ring sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:font-medium focus:text-foreground focus:text-sm focus:shadow-md"
@@ -35,6 +50,7 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
         }}
         nav={{ ...options.nav, mode: "top" }}
         sidebar={{
+          banner: <ComponentFilters key="component-filters" />,
           className: "docs-sidebar",
           // Collapsible so component and block pages can start with it closed and
           // reach it as an overlay — the stage there is worth more than a permanent
@@ -42,6 +58,7 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
           collapsible: true,
           components: {
             Item: DocsSidebarItem,
+            Separator: ComponentSeparator,
           },
           footer: <NavSponsorCard key="nav-sponsor-card" />,
         }}
@@ -71,6 +88,6 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
           <DocsFooter />
         </div>
       </DocsLayout>
-    </>
+    </ComponentBrowser>
   );
 }

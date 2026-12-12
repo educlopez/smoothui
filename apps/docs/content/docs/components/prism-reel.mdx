@@ -1,0 +1,26 @@
+---
+title: Prism Reel
+description: A touch-driven carousel of frosted, numbered slides on a curved track.
+icon: Image
+dependencies:
+  - motion.dev
+installer: prism-reel
+---
+
+## Usage
+
+```tsx
+import PrismReel from "@/components/smoothui/prism-reel"
+
+<PrismReel images={photos} />
+```
+
+Pass photographs with unique URLs, alt text and optional short captions. Drag or scroll to turn the reel. Tap a card to center it. The initial selection defaults to the third card.
+
+## Accessibility
+
+Use the arrow keys on the selected photograph or the previous and next buttons. Reduced motion skips the spring and inertial travel.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/prism-reel/index.tsx" name="PrismReelProps" />

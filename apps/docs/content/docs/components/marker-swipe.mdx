@@ -1,0 +1,26 @@
+---
+title: Marker Swipe
+description: A hand-cut highlight that sweeps underneath a phrase.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: marker-swipe
+---
+
+## Usage
+
+```tsx
+import MarkerSwipe from "@/components/smoothui/marker-swipe"
+
+<MarkerSwipe preview="/alpine.webp" alt="Alpine valley">light</MarkerSwipe>
+```
+
+Pass a preview URL to reveal a photo on hover or activation. Use active to control visibility.
+
+## Accessibility
+
+Content remains readable without motion. Tap or press Enter to pin a preview. Escape dismisses it.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/marker-swipe/index.tsx" name="MarkerSwipeProps" />

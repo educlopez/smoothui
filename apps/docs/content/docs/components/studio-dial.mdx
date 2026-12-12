@@ -1,0 +1,26 @@
+---
+title: Studio Dial
+description: A satin rotary dial with a calibrated tick ring and precision marker.
+icon: Box
+dependencies:
+  - motion.dev
+installer: studio-dial
+---
+
+## Usage
+
+```tsx
+import StudioDial from "@/components/smoothui/studio-dial"
+
+<StudioDial aria-label="Gain" defaultValue={68}/>
+```
+
+Drag horizontally or use the arrow keys. Pass `value` and `onValueChange` to control it, or use `defaultValue` for local state.
+
+## Accessibility
+
+Give the native range an accessible name. The display follows the input directly without inertia.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/studio-dial/index.tsx" name="StudioDialProps" />

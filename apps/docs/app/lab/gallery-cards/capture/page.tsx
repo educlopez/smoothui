@@ -159,7 +159,7 @@ export default async function Capture({
       : undefined;
   const Example = alternate ?? example.default;
   return (
-    <RecordingStage>
+    <RecordingStage wide={Boolean(example.fullCanvas)}>
       <Example />
     </RecordingStage>
   );

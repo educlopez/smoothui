@@ -1,0 +1,26 @@
+---
+title: Apricot Veil
+description: Warm soft-focus light gathers at the foot of a porcelain surface.
+icon: Image
+dependencies:
+  - motion.dev
+installer: apricot-veil
+---
+
+## Usage
+
+```tsx
+import ApricotVeil from "@/components/smoothui/apricot-veil"
+
+<ApricotVeil className="min-h-96 rounded-2xl" warmth={1} />
+```
+
+Set a height or pass children. Adjust `warmth` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/apricot-veil/index.tsx" name="ApricotVeilProps" />

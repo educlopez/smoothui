@@ -1,0 +1,27 @@
+---
+title: Helpful Pulse
+description: A compact helpfulness question becomes a reversible response.
+icon: Sparkles
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: helpful-pulse
+---
+
+## Usage
+
+```tsx
+import HelpfulPulse from "@/components/smoothui/helpful-pulse"
+
+<HelpfulPulse />
+```
+
+Receive true, false or null on undo with onResponse. Receive the vote and comment with onComment when the form is submitted. Persist them in your application.
+
+## Accessibility
+
+Focus moves from the vote to the comment field, then to Undo. Escape returns to voting. Motion is disabled for reduced motion.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/helpful-pulse/index.tsx" name="HelpfulPulseProps" />

@@ -1,0 +1,7 @@
+{
+  "title": "Transitions",
+  "description": "Interactive transitions for photos, text, controls and stacks.",
+  "icon": "Sparkles",
+  "root": true,
+  "pages": ["index"]
+}

@@ -401,46 +401,65 @@ const main = async () => {
   try {
     if (pending.length > 0) {
       server = await startServer();
-      const browser = await chromium.launch({
-        args: ["--enable-webgl", "--ignore-gpu-blocklist", "--use-gl=angle"],
+      const serverProcess = await chromium.launchServer({
+        args: [
+          "--enable-webgl",
+          "--ignore-gpu-blocklist",
+          "--use-gl=angle",
+          "--enable-unsafe-swiftshader",
+        ],
+        channel: process.env.POSTER_CHANNEL || undefined,
+        timeout: 10_000,
       });
-      const context = await browser.newContext({
-        colorScheme: "light",
-        deviceScaleFactor: 2,
-        reducedMotion: "no-preference",
-        viewport: POSTER_VIEWPORT,
-      });
-
-      let cursor = 0;
-      const worker = async () => {
-        const page = await context.newPage();
-        while (cursor < pending.length) {
-          const index = cursor;
-          cursor += 1;
-          const slug = pending[index];
-          if (!slug) {
-            continue;
-          }
-          try {
-            await captureSlug(page, slug);
-            console.log(`  ${index + 1}/${pending.length} ${slug}`);
-          } catch (error) {
-            const message =
-              error instanceof Error ? error.message : String(error);
-            console.error(`  failed ${slug}: ${message}`);
-            failed.push(slug);
-          }
-        }
-        await page.close();
-      };
-
-      await Promise.all(
-        Array.from({ length: Math.min(CONCURRENCY, pending.length) }, () =>
-          worker()
-        )
+      const timer = setTimeout(
+        () => serverProcess.process().kill("SIGKILL"),
+        Math.max(60_000, pending.length * 15_000)
       );
+      try {
+        const browser = await chromium.connect(serverProcess.wsEndpoint(), {
+          timeout: 8000,
+        });
+        const context = await browser.newContext({
+          colorScheme: "light",
+          deviceScaleFactor: 2,
+          reducedMotion: "no-preference",
+          viewport: POSTER_VIEWPORT,
+        });
 
-      await browser.close();
+        let cursor = 0;
+        const worker = async () => {
+          const page = await context.newPage();
+          while (cursor < pending.length) {
+            const index = cursor;
+            cursor += 1;
+            const slug = pending[index];
+            if (!slug) {
+              continue;
+            }
+            try {
+              // biome-ignore lint/performance/noAwaitInLoops: one page captures slugs one after another
+              await captureSlug(page, slug);
+              console.log(`  ${index + 1}/${pending.length} ${slug}`);
+            } catch (error) {
+              const message =
+                error instanceof Error ? error.message : String(error);
+              console.error(`  failed ${slug}: ${message}`);
+              failed.push(slug);
+            }
+          }
+          await page.close();
+        };
+
+        await Promise.all(
+          Array.from({ length: Math.min(CONCURRENCY, pending.length) }, () =>
+            worker()
+          )
+        );
+
+        await browser.close();
+      } finally {
+        await serverProcess.close().finally(() => clearTimeout(timer));
+      }
       for (const file of readdirSync(STAGING)) {
         if (!file.endsWith(".webp")) {
           continue;

@@ -1,0 +1,26 @@
+---
+title: Iris Folds
+description: A pale field of violet silk with drifting, backlit creases.
+icon: Image
+dependencies:
+  - motion.dev
+installer: iris-folds
+---
+
+## Usage
+
+```tsx
+import IrisFolds from "@/components/smoothui/iris-folds"
+
+<IrisFolds className="min-h-96 rounded-2xl" pleats={1} />
+```
+
+Set a height or pass children. Adjust `pleats` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/iris-folds/index.tsx" name="IrisFoldsProps" />

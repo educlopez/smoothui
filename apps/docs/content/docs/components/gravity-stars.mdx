@@ -9,6 +9,8 @@ installer: gravity-stars
 
 ## Features
 
+- Enable `nebula` for a WebGL2 accretion disk with gravitational lensing behind the star particles.
+
 - Stars are **stamped glow sprites**, not flat rectangles — a radial gradient from a hot core into a wide, low-alpha halo is painted once into an offscreen canvas and blitted per star with `drawImage`, scaled and alpha-modulated
 - **Depth**: every star carries a z value that drives its size, brightness, halo width, drift speed and how far the gravity well reaches it. Near stars are big, bright and parallax fast; far ones are small, dim and nearly static
 - **Twinkle** with an independent phase and rate per star, so the field never pulses in unison

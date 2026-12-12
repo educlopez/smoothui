@@ -1,0 +1,26 @@
+---
+title: Drift Pool
+description: Playful shapes fall, tumble and pile up under gravity.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: drift-pool
+---
+
+## Usage
+
+```tsx
+import DriftPool from "@/components/smoothui/drift-pool"
+
+<DriftPool className="min-h-96" />
+```
+
+Set the height or pass children. Drag and release a character to throw it. Use count to add or remove shapes (0–50), and increment shake to toss the pile. Contacts use circular collision bounds.
+
+## Accessibility
+
+Keep controls above the decorative canvas. Motion stops offscreen or for reduced motion.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/drift-pool/index.tsx" name="DriftPoolProps" />

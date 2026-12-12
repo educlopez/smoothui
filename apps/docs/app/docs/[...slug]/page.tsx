@@ -6,6 +6,7 @@ import { brandMdxComponents } from "@docs/components/brand-mdx";
 import { BreadcrumbSchema } from "@docs/components/breadcrumb-schema";
 import { BundleSizeBadge } from "@docs/components/bundle-size-badge";
 import { ChangelogEntry } from "@docs/components/changelog-entry";
+import { ChangeBadge } from "@docs/components/component-browser";
 import { ComponentSchema } from "@docs/components/component-schema";
 import { Contributor } from "@docs/components/contributor";
 import { DocsDiagram } from "@docs/components/docs-diagram";
@@ -120,6 +121,8 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 
   const type = page.data.info.path.startsWith("blocks") ? "block" : "component";
   const isComponentOrBlock =
+    page.slugs[0] === "libraries" ||
+    page.slugs[0] === "transitions" ||
     page.data.info.path.startsWith("components") ||
     page.data.info.path.startsWith("blocks");
 
@@ -227,7 +230,8 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   // they get the whole track rather than the reading-width cap.
   const isBlocksIndex = type === "block" && page.slugs.length === 1;
   const isGalleryIndex =
-    (isComponentOrBlock || isTemplate) && page.slugs.length === 1;
+    page.slugs[0] === "technologies" ||
+    ((isComponentOrBlock || isTemplate) && page.slugs.length === 1);
   let contentWidth = "min-w-0";
   if (!isSplit) {
     contentWidth =
@@ -277,9 +281,14 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 
   const heading = (
     <header className="docs-intro">
-      <DocsTitle className="docs-page-title font-allo-display font-semibold">
-        {brandify(page.data.heading ?? page.data.title)}
-      </DocsTitle>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <DocsTitle className="docs-page-title font-allo-display font-semibold">
+          {brandify(page.data.heading ?? page.data.title)}
+        </DocsTitle>
+        <span className="inline-flex h-5 self-center empty:hidden">
+          <ChangeBadge href={page.url} />
+        </span>
+      </div>
       {page.data.description ? (
         <DocsDescription className="text-base leading-relaxed">
           {brandify(page.data.description)}
@@ -442,7 +451,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         }
         // Headings below the blocks gallery must not mount an extra mobile
         // TOC row above the catalogue, even in full-width mode.
-        tableOfContentPopover={isBlocksIndex ? { enabled: false } : undefined}
+        tableOfContentPopover={isGalleryIndex ? { enabled: false } : undefined}
         toc={isSplit ? [] : updatedToc}
       >
         {isSplit && previewData ? (

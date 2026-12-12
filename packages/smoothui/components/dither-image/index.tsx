@@ -4,7 +4,9 @@ import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { useLightStage } from "../../lib/light-stage";
 export type DitherAlgorithm =
+  | "screen"
   | "bayer"
   | "atkinson"
   | "floyd-steinberg"
@@ -17,16 +19,20 @@ export interface DitherImageProps {
   alt: string;
   /** Extra classes for the wrapper. */
   className?: string;
+  /** Percentage of the photo covered from the left. Overrides progressive. */
+  coverage?: number;
   /** Rendered height in CSS pixels. */
   height?: number;
   /** Number of tones in the ramp, clamped to `2`–`8`. */
   levels?: number;
-  /** Colour ramp, dark to light. Defaults to a monochrome ramp from the theme. */
+  /** Optional colour ramp, dark to light. Overrides source colour in CPU modes. */
   palette?: string[];
   /** Size of one dithered block in CSS pixels. */
   pixelSize?: number;
   /** Wipe the dithered pass in when the image scrolls into view. */
   progressive?: boolean;
+  /** Preserve hues. Defaults to true unless a fixed number of tones is requested. */
+  sourceColor?: boolean;
   /** Image URL. Must allow cross-origin reads to be dithered. */
   src: string;
   /** Rendered width in CSS pixels. */
@@ -215,13 +221,15 @@ const applyRamp = (
   }
 };
 
-const DitherImage = ({
+const RasterImage = ({
+  coverage,
   algorithm = "bayer",
   alt,
   className,
   height = DEFAULT_HEIGHT,
   levels = DEFAULT_LEVELS,
   palette,
+  sourceColor = false,
   pixelSize = DEFAULT_PIXEL_SIZE,
   progressive = false,
   src,
@@ -275,7 +283,24 @@ const DitherImage = ({
       grid.width = gridWidth;
       grid.height = gridHeight;
       gridContext.clearRect(0, 0, gridWidth, gridHeight);
-      gridContext.drawImage(image, 0, 0, gridWidth, gridHeight);
+      // Sample the very same object-cover crop as the underlying photograph.
+      const scale = Math.max(
+        width / image.naturalWidth,
+        height / image.naturalHeight
+      );
+      const sw = width / scale;
+      const sh = height / scale;
+      gridContext.drawImage(
+        image,
+        (image.naturalWidth - sw) / 2,
+        (image.naturalHeight - sh) / 2,
+        sw,
+        sh,
+        0,
+        0,
+        gridWidth,
+        gridHeight
+      );
 
       const frame = gridContext.getImageData(0, 0, gridWidth, gridHeight);
       const values = readLuminance(frame.data);
@@ -308,7 +333,20 @@ const DitherImage = ({
       const stops = resolvedPalette
         ? resolvedPalette.map((entry) => readCssColor(scratch, entry))
         : readThemeStops(scratch, container);
-      applyRamp(frame.data, quantised, buildRamp(stops, safeLevels));
+      if (sourceColor && !resolvedPalette) {
+        const luma = readLuminance(frame.data);
+        for (let i = 0; i < quantised.length; i++) {
+          const delta = (quantised[i] / (safeLevels - 1) - luma[i]) * 0.66;
+          for (let j = 0; j < 3; j++) {
+            const offset = i * CHANNELS + j;
+            const channel = frame.data[offset];
+            frame.data[offset] =
+              channel + delta * (delta < 0 ? channel : MAX_CHANNEL - channel);
+          }
+        }
+      } else {
+        applyRamp(frame.data, quantised, buildRamp(stops, safeLevels));
+      }
       gridContext.putImageData(frame, 0, 0);
 
       const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
@@ -356,6 +394,7 @@ const DitherImage = ({
     resolvedPalette,
     safeLevels,
     safePixelSize,
+    sourceColor,
     src,
     width,
   ]);
@@ -389,7 +428,10 @@ const DitherImage = ({
   }, [progressive, shouldReduceMotion]);
 
   const isDithered = status === "ready";
-  const animatesReveal = progressive && !shouldReduceMotion;
+  const animatesReveal =
+    coverage === undefined && progressive && !shouldReduceMotion;
+  const progressiveClip =
+    animatesReveal && !isRevealed ? HIDDEN_CLIP : VISIBLE_CLIP;
 
   return (
     <div
@@ -409,7 +451,10 @@ const DitherImage = ({
       />
       <motion.canvas
         animate={{
-          clipPath: animatesReveal && !isRevealed ? HIDDEN_CLIP : VISIBLE_CLIP,
+          clipPath:
+            coverage === undefined
+              ? progressiveClip
+              : `inset(0% ${100 - clamp(coverage, 0, 100)}% 0% 0%)`,
           opacity: isDithered ? 1 : 0,
         }}
         aria-hidden="true"
@@ -418,7 +463,7 @@ const DitherImage = ({
         ref={canvasRef}
         style={{ imageRendering: "pixelated" }}
         transition={
-          shouldReduceMotion
+          shouldReduceMotion || coverage !== undefined
             ? { duration: 0 }
             : { duration: REVEAL_DURATION_S, ease: REVEAL_EASE }
         }
@@ -427,4 +472,75 @@ const DitherImage = ({
   );
 };
 
-export default DitherImage;
+// Opposite dot polarities in shadows and highlights preserve local hue.
+const printShader = `
+uniform sampler2D photo0;
+vec3 paint(vec2 uv){
+ vec2 dim=vec2(textureSize(photo0,0));
+ float ratio=size.x*dim.y/(size.y*dim.x);
+ vec2 crop=min(vec2(1.),vec2(ratio,1./ratio));
+ vec2 q=(uv-.5)*crop+.5;
+ vec3 photo=texture(photo0,q).rgb;
+ float v=dot(photo,vec3(.21,.72,.07));
+ vec2 p=gl_FragCoord.xy/max(2.,detail*2.);
+ vec2 f=fract(mat2(.866,.5,-.5,.866)*p)-.5;
+ float coverage=min(v,1.-v);
+ float radius=sqrt(coverage/3.14159);
+ float aa=min(.1,.45*fwidth(length(f)));
+ float dotInk=1.-smoothstep(radius-aa,radius+aa,length(f));
+ float tone=v<.5?dotInk:1.-dotInk;
+ // Neutral light or shadow, never replace chroma with a fixed ink.
+ vec3 printColor=photo+(tone-v)*.87*min(photo/max(.001,v),(1.-photo)/max(.001,1.-v));
+ float edge=amount-uv.x;
+ float mixInk=step(0.,edge+.045*(hash(floor(p))-.5)*sin(amount*3.14159));
+ return mix(photo,printColor,mixInk);
+}`;
+function ScreenPrint({
+  src,
+  alt,
+  coverage = 100,
+  width = DEFAULT_WIDTH,
+  height = DEFAULT_HEIGHT,
+  pixelSize = 3,
+  className,
+}: DitherImageProps) {
+  const reduced = useReducedMotion();
+  const canvas = useLightStage(
+    printShader,
+    {
+      amount: clamp(coverage, 0, 100) / 100,
+      detail: clamp(pixelSize, 1, 16),
+      grain: 0,
+      interactive: false,
+      paused: false,
+      reduced: Boolean(reduced),
+      speed: 0,
+    },
+    src
+  );
+  return (
+    <div
+      className={cn("relative isolate overflow-hidden rounded-xl", className)}
+      style={{ height, width }}
+    >
+      <img
+        alt={alt}
+        src={src}
+        className="absolute inset-0 size-full object-cover"
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <canvas ref={canvas} className="size-full opacity-0" />
+      </div>
+    </div>
+  );
+}
+export default function DitherImage(props: DitherImageProps) {
+  return props.algorithm === "screen" ? (
+    <ScreenPrint {...props} />
+  ) : (
+    <RasterImage
+      {...props}
+      sourceColor={props.sourceColor ?? props.levels === undefined}
+    />
+  );
+}

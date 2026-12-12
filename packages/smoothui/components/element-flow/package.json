@@ -1,0 +1,20 @@
+{
+  "name": "@repo/element-flow",
+  "description": "Water, fire, earth and air for controls, progress and scene transitions.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "three": "^0.187.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "motion": "^12.23.25",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  }
+}

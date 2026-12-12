@@ -1,0 +1,26 @@
+---
+title: Fanned Prints
+description: A deck of prints opens into a fan and brings the selected photo forward.
+icon: Image
+dependencies:
+  - motion.dev
+installer: fanned-prints
+---
+
+## Usage
+
+```tsx
+import FannedPrints from "@/components/smoothui/fanned-prints"
+
+<FannedPrints images={photos} />
+```
+
+Pass five photographs with unique URLs and descriptive alt text. Hover or focus a print to part the fan. Select it to keep it raised.
+
+## Accessibility
+
+Each photo has a native button. Selection is exposed with aria-pressed. Reduced motion changes the composition immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/fanned-prints/index.tsx" name="FannedPrintsProps" />

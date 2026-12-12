@@ -1,0 +1,44 @@
+---
+title: Element Flow
+description: Fill any control with water, fire, earth or air, or sweep between two React views.
+icon: Waves
+dependencies:
+  - motion.dev
+  - three
+installer: element-flow
+---
+
+## Usage
+
+Place the decorative layer in a positioned, clipped parent. Keep labels and controls above it. Use a value from 0 to 100 and set active to false for a still material.
+
+```tsx
+import ElementFlow from "@/components/smoothui/element-flow"
+
+<div role="progressbar" aria-label="Backup" aria-valuenow={percent}
+  className="relative h-24 overflow-hidden rounded-xl bg-card">
+  <ElementFlow material="water" value={percent} />
+</div>
+```
+
+Use `direction="right"` for horizontal meters. For a labelled instrument with a graduated rim, use [Tidal Gauge](/docs/components/tidal-gauge). The shader draws only inside the parent's clip. Its water field and lighting adapt the MIT-licensed [Astra 6.3 Max materials](https://github.com/TheOrcDev/4elements/tree/main/apps/astra-6.3-max/src/elements) to the level of a control.
+
+## Change views
+
+```tsx
+import { ElementTransition } from "@/components/smoothui/element-flow"
+
+<ElementTransition material="fire" active={showDetails}
+  before={<Summary />} after={<Details />} />
+```
+
+Use water, fire, earth or air. Both panels remain mounted and the taller one sets the height. Keep the trigger outside. Set playbackRate between 0.25 and 2. WebGL 2 draws only the material, never a snapshot of your content. Without WebGL, surfaces use a gradient and transitions use a clean wipe.
+
+## Accessibility
+
+Give the host its own name, role and numeric reading. The canvas is decorative. Only the active panel accepts interaction. Reduced motion stops material loops and switches panels immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/element-flow/index.tsx" name="ElementFlowProps" />
+<AutoTypeTable path="../../packages/smoothui/components/element-flow/index.tsx" name="ElementTransitionProps" />

@@ -1,0 +1,26 @@
+---
+title: Orbital Prints
+description: Turn a globe of photographs by dragging across the contact sheet.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: orbital-prints
+---
+
+## Usage
+
+```tsx
+import OrbitalPrints from "@/components/smoothui/orbital-prints"
+
+<OrbitalPrints images={photos} />
+```
+
+The layout repeats the photographs across 42 points on a Fibonacci sphere. Pass unique source URLs.
+
+## Accessibility
+
+Use Space to turn the sphere. The images are listed once for screen readers. Reduced motion disables the spring.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/orbital-prints/index.tsx" name="OrbitalPrintsProps" />

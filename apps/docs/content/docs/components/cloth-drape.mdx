@@ -1,0 +1,26 @@
+---
+title: Cloth Drape
+description: A suspended jersey with a printed label, spring mesh and grabbable folds.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: cloth-drape
+---
+
+## Usage
+
+```tsx
+import ClothDrape from "@/components/smoothui/cloth-drape"
+
+<ClothDrape print="Atelier" />
+```
+
+A two-dimensional cloth approximation, not a trained garment model. Change the ink with print and the fabric with a text color utility. Drag near the hem to stretch it.
+
+## Accessibility
+
+Focus and press Space to tug the jersey. With reduced motion only direct manipulation remains.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/cloth-drape/index.tsx" name="ClothDrapeProps" />

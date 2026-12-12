@@ -83,8 +83,6 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "White media overlay controls over generated photography canvas",
   "components/job-listing-component/index.tsx":
     "Sample employer brand SVG logos (Supabase, etc.) in demo listing data",
-  "components/liquid-metal/index.tsx":
-    "Metallic conic-gradient specular finish presets (chrome, gold, titanium, oil)",
   "components/mac-terminal/index.tsx":
     "Authentic macOS terminal dark chrome and ANSI syntax palette",
   "components/orb/index.tsx":

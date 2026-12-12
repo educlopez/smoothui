@@ -76,10 +76,25 @@ function decorateNode(node: Node, newUrls: Set<string>): Node {
   return node;
 }
 
+export function componentChange(slug: string, explicit?: Date) {
+  const key = `components/${slug}`;
+  const added = resolveAddedDate(explicit, key);
+  if (added && isNew(added)) {
+    return "New" as const;
+  }
+  const modified = (addedManifest.updated as Record<string, string>)[key];
+  return modified && isNew(new Date(modified))
+    ? ("Updated" as const)
+    : undefined;
+}
+
 export function decorateNewPages(tree: Root, src: typeof source): Root {
   const newUrls = new Set<string>();
 
   for (const page of src.getPages()) {
+    if (page.slugs[0] === "components") {
+      continue;
+    }
     const data = page.data as { new?: Date };
     const added = resolveAddedDate(data.new, page.slugs.join("/"));
     if (added && isNew(added)) {

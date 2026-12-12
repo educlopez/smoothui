@@ -1,0 +1,29 @@
+---
+title: Download Fold
+description: Track progress on a miniature document that expands into a file receipt.
+icon: Sparkles
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: download-fold
+---
+
+## Usage
+
+```tsx
+import DownloadFold from "@/components/smoothui/download-fold"
+
+<DownloadFold download="guide.pdf" href="/guide.pdf" />
+```
+
+Same-origin files are fetched into memory with a cancel action and a percentage when the response includes Content-Length. Set `trackProgress={false}` to use the native browser transfer for large files. Cross-origin URLs use native link behavior.
+
+The example uses `preview` to simulate a two-second transfer without downloading a file. Omit it for real downloads.
+
+## Accessibility
+
+The link retains native keyboard behavior. Status is announced politely and movement is optional.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/download-fold/index.tsx" name="DownloadFoldProps" />

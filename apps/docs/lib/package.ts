@@ -40,6 +40,12 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
   // Components import shared animation constants via "../../lib/animation";
   // the registry installs that file at components/smoothui/lib/animation.ts.
   [/(?:\.\.\/)+lib\/animation/g, "@/components/smoothui/lib/animation"],
+  [
+    /(?:\.\.\/)+lib\/drawable-stage/g,
+    "@/components/smoothui/lib/drawable-stage",
+  ],
+  [/(?:\.\.\/)+lib\/light-stage/g, "@/components/smoothui/lib/light-stage"],
+  [/(?:\.\.\/)+lib\/pointer-plane/g, "@/components/smoothui/lib/pointer-plane"],
   // Same for the spring presets and the fluid-hover hook: both ship inside the
   // `lib` item so a component that imports either pulls it in as a dependency.
   [/(?:\.\.\/)+lib\/springs/g, "@/components/smoothui/lib/springs"],

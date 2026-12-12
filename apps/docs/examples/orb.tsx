@@ -42,8 +42,8 @@ const PRESETS: Record<string, OrbProps> = {
 };
 
 const PresetScene = ({ preset }: { preset: keyof typeof PRESETS }) => (
-  <div className="flex items-center justify-center p-8">
-    <Orb {...PRESETS[preset]} size={280} />
+  <div className="flex items-center justify-center">
+    <Orb {...PRESETS[preset]} size="min(280px, 86vw)" />
   </div>
 );
 

@@ -53,6 +53,7 @@ const config: NextConfig = {
   reactStrictMode: true,
   redirects() {
     return [
+      // Component renames share their destination with the installer aliases.
       ...docsComponentRedirects(),
       {
         destination: "/docs/blocks/logo-clouds",

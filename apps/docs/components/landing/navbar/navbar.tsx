@@ -77,7 +77,12 @@ const componentGroups = [
 
 const componentMore = [
   {
-    href: "/docs/components/shader-reveal-transition",
+    href: "/docs/libraries",
+    icon: <IconLayersFill24 size={16} />,
+    title: "Component examples",
+  },
+  {
+    href: "/docs/transitions",
     icon: <IconBoltFill24 size={16} />,
     title: "Transitions",
   },

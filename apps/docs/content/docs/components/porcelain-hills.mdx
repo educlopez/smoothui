@@ -1,0 +1,26 @@
+---
+title: Porcelain Hills
+description: Wind-carved ridgelines with grazing light and cool ceramic shadows.
+icon: Mountain
+dependencies:
+  - motion.dev
+installer: porcelain-hills
+---
+
+## Usage
+
+```tsx
+import PorcelainHills from "@/components/smoothui/porcelain-hills"
+
+<PorcelainHills className="min-h-96 rounded-2xl" relief={0.68} />
+```
+
+Set a height on the host or pass children. Adjust `relief` from 0.05 to 1. The pointer shifts the scene without intercepting clicks. The renderer sleeps off screen and falls back to a gradient without WebGL2.
+
+## Accessibility
+
+The artwork is decorative. Reduced motion holds a still frame. Provide a pause control for ongoing motion and a solid surface behind text.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/porcelain-hills/index.tsx" name="PorcelainHillsProps" />

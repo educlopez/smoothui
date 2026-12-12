@@ -1,13 +1,15 @@
+import { StrictMode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "../../../test-utils/render";
 import Orb from "../index";
 
 function mockRenderer() {
   const uniform1f = vi.fn();
+  const uniform2f = vi.fn();
   const drawArrays = vi.fn();
   const createProgram = vi.fn(() => ({}));
   const gl = new Proxy(
-    { createProgram, drawArrays, uniform1f },
+    { createProgram, drawArrays, uniform1f, uniform2f },
     {
       get(target, property) {
         if (property in target) {
@@ -36,7 +38,7 @@ function mockRenderer() {
   const cancel = vi
     .spyOn(window, "cancelAnimationFrame")
     .mockImplementation(() => undefined);
-  return { cancel, createProgram, drawArrays, request, uniform1f };
+  return { cancel, createProgram, drawArrays, request, uniform1f, uniform2f };
 }
 
 afterEach(() => {
@@ -45,6 +47,26 @@ afterEach(() => {
 });
 
 describe("Orb live configuration", () => {
+  it("initialises resolution again when Strict Mode reuses a sized canvas", () => {
+    const gl = mockRenderer();
+    vi.spyOn(
+      HTMLCanvasElement.prototype,
+      "getBoundingClientRect"
+    ).mockReturnValue(new DOMRect(0, 0, 280, 280));
+    render(
+      <StrictMode>
+        <Orb paused size={280} />
+      </StrictMode>
+    );
+    expect(gl.createProgram).toHaveBeenCalledTimes(2);
+    expect(gl.uniform2f.mock.calls.filter(([name]) => name === "uRes")).toEqual(
+      [
+        ["uRes", 280, 280],
+        ["uRes", 280, 280],
+      ]
+    );
+  });
+
   it("updates uniforms and redraws while paused without rebuilding the program", () => {
     const gl = mockRenderer();
     const { rerender } = render(<Orb flow={1} paused />);

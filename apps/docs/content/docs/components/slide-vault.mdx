@@ -1,0 +1,26 @@
+---
+title: Slide Vault
+description: A framed slide that rotates away to reveal the second photograph.
+icon: Box
+dependencies:
+  - motion.dev
+installer: slide-vault
+---
+
+## Usage
+
+```tsx
+import SlideVault from "@/components/smoothui/slide-vault"
+
+<SlideVault aria-label="Change slide"  src="/front.webp" back="/back.webp"/>
+```
+
+Use `defaultPressed` for local state or drive `pressed` through `onPressedChange`. The control forwards native button attributes.
+
+## Accessibility
+
+Provide an accessible name that stays stable across states. Space and Enter toggle the button. Reduced motion applies the final pose immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/slide-vault/index.tsx" name="SlideVaultProps" />

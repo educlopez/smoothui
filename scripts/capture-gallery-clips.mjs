@@ -254,7 +254,7 @@ async function capture(page, slug, recipe, folder) {
     .locator("[data-capture-ready]")
     .waitFor({ state: "attached", timeout: 3300 });
   if (recipe.requireWebgl) {
-    await page.locator("[data-gallery-capture] canvas").waitFor({
+    await page.locator("[data-gallery-capture] canvas").first().waitFor({
       timeout: 2400,
     });
   }
