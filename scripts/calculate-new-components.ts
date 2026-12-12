@@ -15,6 +15,7 @@ interface AddedManifest {
   /** Docs slug (`components/ai-tool-call`) → ISO date the page first appeared. */
   added: Record<string, string>;
   generatedAt: string;
+  updated: Record<string, string>;
 }
 
 const REPO_ROOT = join(import.meta.dirname, "..");
@@ -165,6 +166,41 @@ const isSettled = (isoDate: string, nowMs: number): boolean => {
   return nowMs - parsed > RESOLVED_ENTRY_TTL_DAYS * MS_PER_DAY;
 };
 
+// Read the recent history once, including edits in a working checkout.
+const implementationPath =
+  /^(?:packages\/smoothui\/components\/([^/]+)\/(?!__tests__\/).*\.tsx?|apps\/docs\/examples\/([^/]+)\.tsx)$/;
+function recentUpdates(now: string) {
+  const updated: Record<string, string> = {};
+  const paths = ["--", "packages/smoothui/components", "apps/docs/examples"];
+  const history = git([
+    "log",
+    "--since=8 days ago",
+    "--diff-filter=AM",
+    "--format=@%aI",
+    "--name-only",
+    ...paths,
+  ]);
+  const working = git([
+    "diff",
+    "HEAD",
+    "--name-only",
+    "--diff-filter=AM",
+    ...paths,
+  ]);
+  let stamp = now;
+  for (const path of [...working.split("\n"), ...history.split("\n")]) {
+    if (path.startsWith("@")) {
+      stamp = path.slice(1);
+      continue;
+    }
+    const match = implementationPath.exec(path);
+    if (match) {
+      updated[`components/${match[1] ?? match[2]}`] ??= stamp;
+    }
+  }
+  return updated;
+}
+
 const main = (): void => {
   if (isShallow()) {
     process.stderr.write(
@@ -220,7 +256,11 @@ const main = (): void => {
     process.exit(1);
   }
 
-  const manifest: AddedManifest = { added, generatedAt: now };
+  const manifest: AddedManifest = {
+    added,
+    generatedAt: now,
+    updated: recentUpdates(now),
+  };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
 
   process.stdout.write(

@@ -1,0 +1,26 @@
+---
+title: Detent Picker
+description: A cylindrical single-choice control with a sprung center detent.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: detent-picker
+---
+
+## Usage
+
+```tsx
+import DetentPicker from "@/components/smoothui/detent-picker"
+
+<DetentPicker options={["Mini","Core","Studio","Max"]} defaultValue={2} />
+```
+
+Each detent represents one option. Pass a zero-based value with onChange to control selection.
+
+## Accessibility
+
+A native range exposes the active option as text. Use arrow keys for fine adjustment. Reduced motion turns off the spring.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/detent-picker/index.tsx" name="DetentPickerProps" />

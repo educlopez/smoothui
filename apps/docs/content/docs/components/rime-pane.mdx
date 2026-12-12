@@ -1,0 +1,32 @@
+---
+title: Rime Pane
+description: Brush condensation away and watch the glass frost over again.
+icon: Layers
+dependencies:
+  - motion.dev
+installer: rime-pane
+---
+
+## Usage
+
+```tsx
+import RimePane from "@/components/smoothui/rime-pane"
+
+<RimePane className="aspect-video w-full rounded-xl">
+  <img alt="Mountain lake" src="/lake.webp" className="size-full object-cover" />
+</RimePane>
+```
+
+Move a pointer or drag over the surface. Set `paused` for a static composition.
+
+## Rendering
+
+HTML requires a browser with drawable canvas and WebGL2. Use a self-contained, opaque layout with local images. Forms, embedded media, animated subtrees and custom elements are not intended capture sources. Without native capture, a single same-origin cover image can still use the shader. Other layouts keep the original HTML.
+
+## Accessibility
+
+The original DOM provides the accessible content. The visual layer ignores pointer input and yields to focus. Reduced motion skips the effect.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/rime-pane/index.tsx" name="RimePaneProps" />

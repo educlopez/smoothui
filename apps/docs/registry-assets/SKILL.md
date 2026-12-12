@@ -9,6 +9,14 @@ SmoothUI is a registry of animated React components (buttons, inputs, cards, AI 
 
 ## Installing components
 
+For effect libraries see /docs/libraries and the bundled
+`.agents/skills/smoothui-effect-craft/SKILL.md`. For directional state changes
+and new MotionSwitch poses see /docs/transitions and
+`.agents/skills/smoothui-transition-craft/SKILL.md`.
+To translate a shader reference into a working control or transition, use
+`.agents/skills/smoothui-material-lab/SKILL.md`. Transfer the material behavior,
+not the shape or background of the reference scene.
+
 Every item installs through the shadcn CLI. Browse names at https://smoothui.dev/docs or fetch the machine-readable index at https://smoothui.dev/r/registry.json
 
 ```bash

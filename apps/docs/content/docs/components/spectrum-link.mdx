@@ -1,0 +1,26 @@
+---
+title: Spectrum Link
+description: A staggered spectrum of pixel shutters across a native link.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: spectrum-link
+---
+
+## Usage
+
+```tsx
+import SpectrumLink from "@/components/smoothui/spectrum-link"
+
+<SpectrumLink href="/work" detail="Selected projects">Studio</SpectrumLink>
+```
+
+Each grapheme flashes for 190 ms with a 12 ms offset. Pass plain text, including accented characters. The link still navigates without JavaScript. For image windows without the rainbow effect, use [Preview Trail](/docs/components/preview-trail).
+
+## Accessibility
+
+The accessible name is continuous. Keyboard focus runs the same effect; reduced motion leaves the text untouched.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/spectrum-link/index.tsx" name="SpectrumLinkProps" />

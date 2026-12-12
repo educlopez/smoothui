@@ -519,14 +519,16 @@ export default function Orb({ className, size = 240, ...rest }: OrbProps) {
       }
       w = Math.max(1, w);
       h = Math.max(1, h);
-      if (canvas.width === w && canvas.height === h) {
-        return false;
+      const changed = canvas.width !== w || canvas.height !== h;
+      if (changed) {
+        canvas.width = w;
+        canvas.height = h;
       }
-      canvas.width = w;
-      canvas.height = h;
+      // Strict Mode can reuse the drawing buffer with a fresh program.
+      // Its uniforms still start at zero even if the buffer already fits.
       gl.viewport(0, 0, w, h);
       gl.uniform2f(u.res, w, h);
-      return true;
+      return changed;
     };
 
     const draw = () => {

@@ -1,0 +1,21 @@
+"use client";
+import EchoRings from "@repo/smoothui/components/echo-rings";
+import Image from "next/image";
+import { GALLERY_ART as art } from "./shared/gallery-art";
+export const fullCanvas = true;
+export default function EchoRingsDemo() {
+  return (
+    <EchoRings
+      resting
+      className="in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl"
+    >
+      <Image
+        unoptimized
+        fill
+        {...art.dunes}
+        alt={art.dunes.alt}
+        className="size-full object-cover"
+      />
+    </EchoRings>
+  );
+}

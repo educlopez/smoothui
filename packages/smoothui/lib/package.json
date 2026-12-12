@@ -3,6 +3,9 @@
   "description": "Shared animation constants (springs, easing curves, durations) for SmoothUI components",
   "version": "0.0.0",
   "private": true,
+  "dependencies": {
+    "motion": "^12.23.25"
+  },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "typescript": "^5.9.3"

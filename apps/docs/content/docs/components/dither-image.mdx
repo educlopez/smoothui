@@ -9,9 +9,14 @@ installer: dither-image
 
 ## Features
 
+- Set `coverage` from 0 to 100 for a draggable comparison with the original. This overrides `progressive`; the two layers share the same center crop and moving the split does not resample the photo.
+
+- `algorithm="screen"` uses a WebGL2 halftone that keeps the original hues. Dot size follows local brightness. It uses `coverage`, not progressive reveal. Without WebGL2 the original remains visible.
+- The following options describe the Canvas 2D modes.
+- Image colours are retained by default. Requesting a fixed `levels` count switches to a tone ramp unless you also set `sourceColor`. An explicit `palette` takes precedence.
 - Four kernels — ordered `bayer` 8×8, error-diffusing `atkinson` and `floyd-steinberg`, and a hard `threshold`
 - `levels` from `2` to `8` builds the tone ramp, so you get one-bit, tri-tone or eight-step results from the same source
-- `palette` accepts any list of CSS colours and is resampled across `levels`; leave it out and the ramp is derived from the `--color-foreground` and `--color-background` theme tokens, so it follows light and dark mode
+- `palette` accepts any list of CSS colours and is resampled across `levels`. With `sourceColor={false}`, the default ramp follows theme foreground and background.
 - Canvas 2D pipeline: the image is drawn downscaled to the `pixelSize` grid, quantised over `ImageData`, then upscaled with `imageSmoothingEnabled = false` for crisp blocks
 - `devicePixelRatio` aware backing store, capped at 2× so large images stay cheap
 - `progressive` wipes the dithered pass in when the image enters the viewport, driven by an `IntersectionObserver` that disconnects after the first hit

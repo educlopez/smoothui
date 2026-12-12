@@ -1,0 +1,26 @@
+---
+title: Focus Image
+description: Open a photograph from its original bounds into a dismissible lightbox.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: focus-image
+---
+
+## Usage
+
+```tsx
+import FocusImage from "@/components/smoothui/focus-image"
+
+<FocusImage src="/coast.webp" alt="Volcanic beach" />
+```
+
+The thumbnail uses a cover crop. The dialog fits the whole image without tinting it. Drag a short distance to spring back, or flick the photo away to dismiss it.
+
+## Accessibility
+
+The native dialog contains focus and closes with Escape. The zoom is skipped for reduced motion.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/focus-image/index.tsx" name="FocusImageProps" />

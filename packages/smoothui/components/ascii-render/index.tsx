@@ -1,8 +1,11 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { useReducedMotion } from "motion/react";
+import { animate, useMotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { EASE_IN_OUT } from "../../lib/animation";
+
+import { useLightStage } from "../../lib/light-stage";
 
 export type AsciiColorMode = "mono" | "source";
 
@@ -32,6 +35,10 @@ export interface AsciiRenderProps {
   invert?: boolean;
   /** Hold the current frame without tearing down the renderer. */
   paused?: boolean;
+  /** Render a controlled image through a WebGL phosphor display. */
+  phosphor?: boolean;
+  /** Control a reversible photo-to-glyph scan. Omit for plain ASCII. */
+  revealed?: boolean;
   /** Media descriptor. */
   source: AsciiRenderSource;
 }
@@ -84,7 +91,21 @@ const buildAscii = (
   return glyphs.join("");
 };
 
-const AsciiRender = ({
+// The same front masks both the glyph plate and its emissive edge.
+function scanPolygon(progress: number, rows: number) {
+  const edge: string[] = [];
+  for (let i = 0; i < rows; i++) {
+    const y = i / rows;
+    const wave =
+      6 * Math.sin(y * 6 + progress * 5) + 2 * Math.sin(y * 15 - progress * 8);
+    const jitter = 4 * Math.sin(i * 217.1);
+    const x = (progress * 140 - 20 + wave + jitter).toFixed(2);
+    edge.push(`${x}% ${y * 100}%`, `${x}% ${((i + 1) / rows) * 100}%`);
+  }
+  return `polygon(0 0,${edge.join(",")},0 100%)`;
+}
+
+const TextRender = ({
   alt,
   charset = DEFAULT_CHARSET,
   className,
@@ -94,6 +115,7 @@ const AsciiRender = ({
   fps = DEFAULT_FPS,
   invert = false,
   paused = false,
+  revealed,
   source,
 }: AsciiRenderProps) => {
   const shouldReduceMotion = useReducedMotion();
@@ -102,12 +124,61 @@ const AsciiRender = ({
   const imageRef = useRef<HTMLImageElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<RenderStatus>("loading");
+  const plate = useRef<HTMLDivElement>(null);
+  const light = useRef<HTMLDivElement>(null);
+  const progress = useMotionValue(revealed === false ? 0 : 1);
   const [isVisible, setIsVisible] = useState(true);
 
   const { src: sourceSrc, type: sourceType } = source;
   const safeCharset = charset.length > 1 ? charset : DEFAULT_CHARSET;
   const safeColumns = clamp(Math.round(columns), MIN_COLUMNS, MAX_COLUMNS);
   const safeFps = clamp(Math.round(fps), MIN_FPS, MAX_FPS);
+  const controlled = revealed !== undefined;
+  useEffect(() => {
+    const surface = plate.current;
+    const glow = light.current;
+    if (!(surface && glow && controlled)) {
+      return;
+    }
+    const paint = (value: number) => {
+      if (value === 0 || value === 1) {
+        surface.style.clipPath = value === 1 ? "none" : "inset(0 100% 0 0)";
+        glow.style.opacity = "0";
+        return;
+      }
+      surface.style.clipPath = scanPolygon(value, Math.min(96, safeColumns));
+      glow.style.opacity = String(Math.sin(value * Math.PI));
+      glow.style.clipPath = scanPolygon(
+        value + 0.018,
+        Math.min(96, safeColumns)
+      );
+    };
+    const target = revealed ? 1 : 0;
+    if (shouldReduceMotion || !isVisible || status !== "ready") {
+      progress.set(target);
+    }
+    paint(progress.get());
+    if (progress.get() === target) {
+      return;
+    }
+    const off = progress.on("change", paint);
+    const playback = animate(progress, target, {
+      duration: 0.4 * Math.abs(target - progress.get()),
+      ease: EASE_IN_OUT,
+    });
+    return () => {
+      off();
+      playback.stop();
+    };
+  }, [
+    controlled,
+    isVisible,
+    progress,
+    revealed,
+    safeColumns,
+    shouldReduceMotion,
+    status,
+  ]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -277,7 +348,9 @@ const AsciiRender = ({
   const isFallback = status === "fallback";
   const mediaClassName = cn(
     "h-full w-full object-contain",
-    isFallback ? "relative" : "pointer-events-none absolute inset-0 opacity-0"
+    isFallback || controlled
+      ? "relative"
+      : "pointer-events-none absolute inset-0 opacity-0"
   );
 
   return (
@@ -312,27 +385,141 @@ const AsciiRender = ({
         />
       )}
 
-      <pre
-        aria-hidden="true"
+      {controlled && (
+        <div
+          ref={light}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-green opacity-0 mix-blend-screen"
+        />
+      )}
+      <div
+        ref={plate}
         className={cn(
-          "m-0 select-none whitespace-pre font-mono",
-          color === "mono" ? "text-foreground" : "text-transparent",
-          isFallback ? "hidden" : "block"
+          controlled &&
+            "absolute inset-0 bg-inherit [container-type:inline-size]",
+          controlled && status !== "ready" && "invisible"
         )}
-        ref={preRef}
-        style={{
-          backgroundClip: color === "source" ? "text" : undefined,
-          backgroundSize: "100% 100%",
-          fontSize,
-          imageRendering: "pixelated",
-          lineHeight: 1,
-          WebkitBackgroundClip: color === "source" ? "text" : undefined,
-        }}
-      />
-
+      >
+        <pre
+          aria-hidden="true"
+          className={cn(
+            "m-0 select-none whitespace-pre font-mono",
+            color === "mono" ? "text-foreground" : "text-transparent",
+            isFallback ? "hidden" : "block"
+          )}
+          ref={preRef}
+          style={{
+            backgroundClip: color === "source" ? "text" : undefined,
+            backgroundSize: "100% 100%",
+            fontSize: controlled
+              ? `calc(100cqw / ${safeColumns} / 0.602)`
+              : fontSize,
+            imageRendering: "pixelated",
+            lineHeight: controlled ? 1.204 : 1,
+            WebkitBackgroundClip: color === "source" ? "text" : undefined,
+          }}
+        />
+      </div>
       <span className="sr-only">{alt}</span>
     </div>
   );
 };
 
-export default AsciiRender;
+const phosphorShader = `
+uniform sampler2D photo0;
+uniform sampler2D photo1;
+vec3 paint(vec2 uv){
+ vec2 dim=vec2(textureSize(photo0,0));
+ float ratio=size.x*dim.y/(size.y*dim.x);
+ vec2 crop=min(vec2(1.),vec2(ratio,1./ratio));
+ vec2 grid=vec2(detail,round(detail*size.y/size.x*.57));
+ grid.y=max(1.,grid.y);
+ vec2 id=floor(uv*grid);
+ vec2 center=(id+.5)/grid;
+ float delay=.19*sin(center.y*3.1)+.09*hash(vec2(id.y,6.));
+ float front=amount*1.52-.12-center.x-delay;
+ float heat=exp(-abs(front)*23.)*sin(amount*3.14159);
+ vec2 shift=vec2(heat*(hash(vec2(id.y,1.))-.37)*.13,0.);
+ vec2 q=(uv-.5+shift)*crop+.5;
+ vec3 photo=texture(photo0,q).rgb;
+ photo.r=texture(photo0,q+shift*.5).r;
+ vec3 sampleColor=texture(photo0,(center-.5)*crop+.5).rgb;
+ float luma=smoothstep(.04,.92,dot(sampleColor,vec3(.2126,.7152,.0722)));
+ float count=float(textureSize(photo1,0).x)/24.;
+ float idx=round(mix(inverted?1.-luma:luma,hash(id+floor(amount*28.)),heat)*(count-1.));
+ vec2 local=fract(uv*grid);
+ float glyph=texture(photo1,vec2((idx+local.x)/count,local.y)).a;
+ vec3 ink=original?sampleColor:mix(vec3(.016,.44,.32),vec3(.72,1.,.73),luma);
+ float halo=exp(-length((uv-.5-pointer)*vec2(size.x/size.y,1.))*6.);
+ vec3 crt=vec3(.004,.033,.026)+ink*(glyph*(1.15+halo)+.19*luma+.12*halo);
+ return mix(photo,crt,step(0.,front))+vec3(.26,1.,.48)*heat*(glyph+.67);
+}`;
+
+function Phosphor({
+  source,
+  alt,
+  charset = DEFAULT_CHARSET,
+  columns = DEFAULT_COLUMNS,
+  className,
+  invert = false,
+  color = "mono",
+  revealed,
+  paused = false,
+}: AsciiRenderProps) {
+  const reduced = useReducedMotion();
+  const [atlas, setAtlas] = useState("");
+  useEffect(() => {
+    const chars = Array.from(
+      charset.length > 1 ? charset : DEFAULT_CHARSET
+    ).slice(0, 128);
+    const strip = document.createElement("canvas");
+    strip.width = 24 * chars.length;
+    strip.height = 40;
+    const ctx = strip.getContext("2d");
+    if (!ctx) {
+      return;
+    }
+    ctx.font = "bold 38px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    chars.forEach((char, i) => {
+      ctx.fillText(char, i * 24 + 12, 20, 24);
+    });
+    setAtlas(strip.toDataURL());
+  }, [charset]);
+  const canvas = useLightStage(
+    `const bool original=${color === "source"}, inverted=${invert};\n${phosphorShader}`,
+    {
+      amount: revealed ? 1 : 0,
+      detail: clamp(Math.round(columns), MIN_COLUMNS, MAX_COLUMNS),
+      grain: 0.11,
+      interactive: true,
+      paused,
+      reduced: Boolean(reduced),
+      speed: 0,
+      sweep: true,
+    },
+    source.src,
+    atlas
+  );
+  return (
+    <div className={cn("relative isolate overflow-hidden", className)}>
+      <img alt={alt} src={source.src} className="size-full object-cover" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {Boolean(atlas) && (
+          <canvas ref={canvas} className="size-full opacity-0" />
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function AsciiRender(props: AsciiRenderProps) {
+  return props.phosphor &&
+    props.source.type === "image" &&
+    props.revealed !== undefined ? (
+    <Phosphor {...props} />
+  ) : (
+    <TextRender {...props} />
+  );
+}

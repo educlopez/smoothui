@@ -177,6 +177,21 @@ Harnesses that load skills on demand read the same policy from
 `.claude/skills/friction-log/SKILL.md` or
 `.cursor/skills/friction-log/SKILL.md`.
 
+## Internal skill routing
+
+Use the relevant project skills under `.agents/skills/<name>/SKILL.md`. These are contributor tools, not registry items. Start with `smoothui-design-system` for UI changes; check existing primitives before adding a new control. Read only the specialist guides that match the work:
+
+| Work | Skill |
+| --- | --- |
+| Links, gestures, async states and feedback | `smoothui-microinteractions` |
+| Physical folds, angular input and depth | `smoothui-tactile-geometry` |
+| Photo distortion and Canvas 2D sampling | `smoothui-canvas-warp` |
+| Rendering live DOM into canvas, with fallback | `smoothui-html-in-canvas` |
+| GLSL fields, textures and WebGL lifecycle | `smoothui-shader-craft` |
+| Choosing effects, material studies or scene changes | `smoothui-effect-craft`, `smoothui-material-lab`, `smoothui-transition-craft` respectively |
+| Recreating a reference or verifying a visual change | `smoothui-visual-parity` |
+| Adding, splitting, renaming or deleting catalogue entries | `smoothui-catalogue-release` |
+
 ## Demo craft
 
 Before adding or changing an example in `apps/docs/examples/`, read

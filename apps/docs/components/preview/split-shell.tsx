@@ -133,6 +133,13 @@ export const SplitPreviewShell = ({
   const shouldReduceMotion = useReducedMotion();
   const [isInfoHidden, setIsInfoHidden] = useState(false);
   const [pane, setPane] = useState<Pane>("info");
+  // The server cannot know the visitor's motion preference. Only animate
+  // an explicit tab change, never the first render of the documentation.
+  const [hasSwitched, setHasSwitched] = useState(false);
+  const selectPane = (next: Pane) => {
+    setHasSwitched(true);
+    setPane(next);
+  };
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [activeFile, setActiveFile] = useState(0);
   const [scenes, setScenes] = useState<string[]>([]);
@@ -268,13 +275,13 @@ export const SplitPreviewShell = ({
               icon={<FileText aria-hidden="true" size={14} />}
               isActive={pane === "info"}
               label="Documentation"
-              onClick={() => setPane("info")}
+              onClick={() => selectPane("info")}
             />
             <PaneTab
               icon={<Code2 aria-hidden="true" size={14} />}
               isActive={pane === "source"}
               label="Code"
-              onClick={() => setPane("source")}
+              onClick={() => selectPane("source")}
             />
           </fieldset>
         </div>
@@ -287,7 +294,9 @@ export const SplitPreviewShell = ({
           animate={{ opacity: 1, y: 0 }}
           className="min-w-0"
           initial={
-            shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: PANE_OFFSET }
+            hasSwitched && !shouldReduceMotion
+              ? { opacity: 0, y: PANE_OFFSET }
+              : false
           }
           key={pane}
           transition={paneTransition}

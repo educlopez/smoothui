@@ -1,0 +1,26 @@
+---
+title: Pulse Seed
+description: A sound-reactive seed with ribbed glass skin and a controllable envelope.
+icon: Box
+dependencies:
+  - motion.dev
+installer: pulse-seed
+---
+
+## Usage
+
+```tsx
+import PulseSeed from "@/components/smoothui/pulse-seed"
+
+<PulseSeed className="min-h-96 rounded-2xl" energy={1} />
+```
+
+Set a height or pass children. Adjust `energy` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/pulse-seed/index.tsx" name="PulseSeedProps" />

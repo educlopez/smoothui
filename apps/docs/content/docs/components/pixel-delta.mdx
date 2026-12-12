@@ -1,0 +1,26 @@
+---
+title: Pixel Delta
+description: A river of stepped pixels with drifting bands of cobalt and mint.
+icon: Image
+dependencies:
+  - motion.dev
+installer: pixel-delta
+---
+
+## Usage
+
+```tsx
+import PixelDelta from "@/components/smoothui/pixel-delta"
+
+<PixelDelta className="min-h-96 rounded-2xl" resolution={1} />
+```
+
+Set a height or pass children. Adjust `resolution` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/pixel-delta/index.tsx" name="PixelDeltaProps" />

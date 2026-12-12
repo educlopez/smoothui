@@ -30,6 +30,22 @@ export const PRIMITIVES_MOVED = [
 
 /** Pattern components that kept a docs page under a new slug. */
 export const COMPONENT_RENAMES = [
+  ["acrylic-arc", "prism-reel"],
+  ["depth-field", "bokeh-flight"],
+  ["fan-gallery", "fanned-prints"],
+  ["feedback-morph", "helpful-pulse"],
+  ["glass-type", "crystal-lettering"],
+  ["image-sphere", "orbital-prints"],
+  ["light-dimmer", "ambient-fader"],
+  ["liquid-glass-logo", "ripple-mark"],
+  ["model-wheel", "detent-picker"],
+  ["pixel-dither-waves", "raster-swell"],
+  ["point-cloud-morph", "particle-atlas"],
+  ["refracted-text", "lens-line"],
+  ["shape-physics", "drift-pool"],
+  ["soap-bubble", "pearl-press"],
+  ["tile-field", "ceramic-tide"],
+  ["warp-carousel", "flex-reel"],
   ["animated-input", "float-input"],
   ["animated-number-input", "digit-roll"],
   ["animated-o-t-p-input", "otp-slots"],

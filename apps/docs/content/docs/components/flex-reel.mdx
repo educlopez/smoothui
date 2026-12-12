@@ -1,0 +1,27 @@
+---
+title: Flex Reel
+description: A draggable carousel with a flat focal plane and curved peripheral images.
+icon: Image
+dependencies:
+  - https://gsap.com
+  - motion.dev
+installer: flex-reel
+---
+
+## Usage
+
+```tsx
+import FlexReel from "@/components/smoothui/flex-reel"
+
+<FlexReel images={photos} />
+```
+
+Drag sideways, scroll horizontally or use the arrow keys. The centre stays sharp. Past 55% of each half of the strip, cards turn towards the viewer and the colour channels separate. GSAP coordinates the staggered lift on press and the glide when released.
+
+## Accessibility
+
+Each photo has a native button. Selection is exposed with aria-pressed. Reduced motion changes the composition immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/flex-reel/index.tsx" name="FlexReelProps" />

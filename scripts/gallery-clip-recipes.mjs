@@ -11,6 +11,344 @@ const control = (role, name, key) => ({
 const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
+  [
+    "echo-basin",
+    { kind: "click", minFrames: 2, ms: 2200, poster: 6, selector: "img" },
+  ],
+  ["facet-drift", { kind: "pointer", ms: 2300, requireWebgl: true }],
+  ["rime-pane", { kind: "pointer", ms: 2500, requireWebgl: true }],
+  [
+    "thermal-print",
+    { kind: "click", minFrames: 2, ms: 2400, poster: 0, selector: "button" },
+  ],
+  [
+    "type-scanner",
+    { kind: "click", minFrames: 2, ms: 2200, poster: 12, selector: "button" },
+  ],
+  [
+    "particle-atlas",
+    { kind: "click", minFrames: 1, poster: 0, selector: "button" },
+  ],
+  [
+    "width-switch",
+    { kind: "click", minFrames: 1, name: /260px/, poster: 0, role: "button" },
+  ],
+  ["crystal-lettering", { kind: "pointer", minFrames: 1, ms: 2800 }],
+  ["kinetic-echo", { kind: "pointer", minFrames: 1, ms: 2100 }],
+  ["lens-line", { kind: "pointer", minFrames: 1, ms: 2100 }],
+  [
+    "ripple-mark",
+    { kind: "click", minFrames: 1, ms: 2100, selector: "button" },
+  ],
+  [
+    "marker-swipe",
+    { kind: "hover", minFrames: 1, poster: 0, selector: "mark button" },
+  ],
+  [
+    "ink-studio",
+    {
+      kind: "draw",
+      minFrames: 1,
+      name: "Ink brand",
+      poster: 0,
+      selector: 'svg[aria-label="Drawing area"]',
+    },
+  ],
+  [
+    "helpful-pulse",
+    {
+      kind: "click",
+      minFrames: 1,
+      name: /^Helpful$/,
+      poster: 0,
+      role: "button",
+    },
+  ],
+  [
+    "reaction-picker",
+    { kind: "click", minFrames: 1, poster: 0, selector: "button" },
+  ],
+  [
+    "pearl-press",
+    { kind: "hover", minFrames: 1, poster: 0, selector: "button" },
+  ],
+  ["download-fold", { kind: "click", minFrames: 1, poster: 0, selector: "a" }],
+  [
+    "detent-picker",
+    { dx: 0, dy: -82, kind: "drag", poster: 0, selector: "input" },
+  ],
+  [
+    "ambient-fader",
+    { dx: 0, dy: 76, kind: "drag", poster: 0, selector: "input" },
+  ],
+  [
+    "fanned-prints",
+    {
+      kind: "hover",
+      minFrames: 1,
+      poster: 0,
+      selector: "button[aria-pressed]",
+    },
+  ],
+  [
+    "prism-reel",
+    {
+      dx: -176,
+      dy: 0,
+      kind: "drag",
+      minFrames: 1,
+      poster: 0,
+      selector: "button[aria-pressed=true]",
+    },
+  ],
+  [
+    "flex-reel",
+    {
+      kind: "click",
+      minFrames: 1,
+      poster: 0,
+      selector: "button[aria-pressed=true]",
+    },
+  ],
+  [
+    "print-stack",
+    {
+      kind: "click",
+      minFrames: 1,
+      poster: 0,
+      role: "button",
+      selector: "button[aria-expanded=false]:not([inert])",
+    },
+  ],
+  [
+    "focus-image",
+    { kind: "click", minFrames: 1, poster: 0, selector: "button" },
+  ],
+  [
+    "orbital-prints",
+    { dx: 120, dy: 0, kind: "drag", poster: 0, selector: "button" },
+  ],
+  ["raster-swell", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["apricot-veil", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["iris-folds", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["peak-halo", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["ceramic-tide", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["bokeh-flight", { kind: "pointer", ms: 2800 }],
+  ["drift-pool", { kind: "pointer", minFrames: 1, ms: 2100 }],
+  ["spin-bloom", { kind: "click", ms: 1800, poster: 0, selector: "button" }],
+  [
+    "cloth-drape",
+    { dx: 68, dy: -40, kind: "drag", poster: 0, selector: "button" },
+  ],
+  [
+    "preview-trail",
+    { kind: "hover", minFrames: 1, ms: 1750, poster: 0, selector: "a" },
+  ],
+  [
+    "spectrum-link",
+    { kind: "hover", minFrames: 1, ms: 1250, poster: 0, selector: "a" },
+  ],
+  ["mercury-knot", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["jade-core", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["pulse-seed", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  [
+    "latch-key",
+    { ...click(/^Studio mute$/), minFrames: 1, ms: 2200, poster: 0 },
+  ],
+  ["rocker-switch", { ...click(/^Power$/), minFrames: 1, ms: 2200, poster: 0 }],
+  [
+    "mail-pocket",
+    {
+      ...click(/^Open letter$/),
+      minFrames: 1,
+      ms: 2200,
+      poster: 0,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "folding-atlas",
+    {
+      ...click(/^Unfold map$/),
+      minFrames: 1,
+      ms: 2200,
+      poster: 0,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "slide-vault",
+    {
+      ...click(/^Change slide$/),
+      minFrames: 1,
+      ms: 2200,
+      poster: 0,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "shutter-print",
+    {
+      ...click(/^Flip print$/),
+      minFrames: 1,
+      ms: 2200,
+      poster: 0,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "studio-dial",
+    { dx: -104, dy: 0, kind: "drag", poster: 0, selector: "input[type=range]" },
+  ],
+  [
+    "mixing-rail",
+    { dx: -104, dy: 0, kind: "drag", poster: 0, selector: "input[type=range]" },
+  ],
+  [
+    "crystal-loupe",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "rain-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "prism-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "focus-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "pixel-loupe",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "colour-window",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "reed-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "contact-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "survey-cursor",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "orbit-type-cursor",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "echo-rings",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "ink-invert-cursor",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "proof-cursor",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "loupe-caption",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  ["lagoon-floor", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["ion-tunnel", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["lunar-transit", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["silk-loom", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["radar-terrain", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["solar-blinds", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["pixel-delta", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["velvet-orbit", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["paper-fans", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["signal-dunes", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["mist-pines", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  [
+    "glyph-bloom",
+    {
+      ...click(/^Glyph print$/),
+      ms: 3100,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  ["ember-coast", { kind: "pointer", ms: 3100, requireWebgl: true }],
+  ["chroma-vault", { kind: "pointer", ms: 3100, requireWebgl: true }],
+  ["porcelain-hills", { kind: "pointer", ms: 3100, requireWebgl: true }],
+  [
+    "refracted-compare",
+    {
+      dx: -195,
+      dy: 0,
+      kind: "drag",
+      poster: 0,
+      requireWebgl: true,
+      selector: 'input[aria-label="Reveal dunes"]',
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "lenticular-print",
+    { ...control("slider", /^Icebergs to sandstone$/, "End"), poster: 0 },
+  ],
+  ["paper-fan", { ...click(/^Fold prints$/), poster: 0 }],
+  ["element-flow", { kind: "auto", minDelta: 0.003, requireWebgl: true }],
+  ["tidal-gauge", { kind: "auto", minDelta: 0.003, requireWebgl: true }],
+  ["alloy-surface", { ...sweep(/^Studio audio$/), minDelta: 0.008 }],
+  ["window-light", { kind: "pointer", ms: 3600, requireWebgl: true }],
+  ["liquid-cluster", { ...click(/^Spread droplets$/), poster: 0 }],
+  ["motion-switch", { ...click(/^Next track$/), minDelta: 0.008 }],
+  ["prism-beam", { kind: "auto", minDelta: 0.005 }],
+  ["voice-tide", { kind: "auto", minDelta: 0.008, ms: 4200 }],
+  ["wave-shift", { ...click(/^Night mode$/), poster: 0 }],
   ["ai-orb-face", { ...click(/^Play agent turn$/), ms: 3900, poster: 0 }],
   ["pagination", click(/^Go to next page$/)],
   ["button-copy", click(/^Copy$/i)],
@@ -461,7 +799,16 @@ recipes.set(
 
 recipes.set("emboss-surface", decisive(click(/^Reverse relief$/)));
 recipes.set("squircle", decisive(click(/^Smooth corners$/)));
-recipes.set("liquid-metal", decisive(click(/^Gold finish$/)));
+recipes.set("liquid-metal", { kind: "pointer", ms: 2600, requireWebgl: true });
+recipes.set("dither-image", {
+  dx: -185,
+  dy: 0,
+  kind: "drag",
+  poster: 0,
+  requireWebgl: true,
+  selector: 'input[aria-label="Dither coverage"]',
+});
+recipes.set("gravity-stars", { kind: "pointer", ms: 4200, requireWebgl: true });
 recipes.set(
   "gravity-letters",
   decisive({ kind: "focus", selector: '[tabindex="0"]' })
@@ -480,7 +827,13 @@ recipes.set("breakpoint-indicator", {
   poster: 0,
   variant: "responsive",
 });
-recipes.set("ascii-render", decisive(click(/^ASCII$/)));
+recipes.set("ascii-render", {
+  ...click(/^ASCII$/),
+  ms: 3100,
+  poster: 0,
+  requireWebgl: true,
+  waitForImages: 'img[src*="emerald-forest.webp"]',
+});
 recipes.set(
   "context-menu",
   decisive({

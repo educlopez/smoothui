@@ -21,7 +21,9 @@ export default defineConfig({
     command: "pnpm --filter docs dev",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    url: "http://localhost:3000",
+    // Let Turbopack compile the docs route during server startup rather
+    // than spending the first mobile test's timeout compiling it.
+    url: "http://localhost:3000/docs/components/dock",
   },
   workers: process.env.CI ? 1 : undefined,
 });

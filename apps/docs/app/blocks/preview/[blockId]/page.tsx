@@ -62,7 +62,7 @@ export default async function BlockPreviewPage({
             for `<style>`, and there is nothing to sanitise in a constant. */}
         <style>
           {isPoster
-            ? `nextjs-portal{display:none}${TRANSPARENT_PAGE_CSS}`
+            ? `nextjs-portal,[data-demo-options]{display:none}${TRANSPARENT_PAGE_CSS}`
             : "nextjs-portal{display:none}"}
         </style>
         <ColorSync />

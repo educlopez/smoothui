@@ -1,8 +1,16 @@
 "use client";
 
+import { useComponentChanges } from "@docs/components/component-browser";
+import { matchesView, views } from "@docs/lib/component-filters";
+import {
+  type Technology,
+  technologies,
+  technologyPath,
+} from "@docs/lib/component-technologies";
 import type { GalleryComponentMeta } from "@docs/lib/gallery";
 import clipSlugs from "@docs/lib/gallery-clips.json";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
@@ -19,26 +27,65 @@ import {
 } from "./motion-preview-card";
 
 export interface ComponentGalleryProps {
+  browseCategories?: boolean;
   categories: string[];
   components: GalleryComponentMeta[];
   inventoryLabel?: "primitive" | "component";
+  technology?: Technology;
 }
 
 const FIRST_SCREEN = 4;
 const MOTION_CLIPS = new Set(clipSlugs);
+const previousCategories = new Map([
+  ["Patterns", "Interface"],
+  ["Others", "Interface"],
+  ["Button", "Buttons"],
+  ["Libraries", "Materials"],
+  ["Surfaces & Shaders", "Materials"],
+  ["Media & Gallery", "Image & Gallery"],
+  ["Pointer", "Cursor"],
+  ["Experiments", "3D & Tactile"],
+]);
 
 export const ComponentGallery = ({
+  technology,
+  browseCategories = false,
   components,
   categories,
   inventoryLabel = "primitive",
 }: ComponentGalleryProps) => {
+  const changes = useComponentChanges();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [activeCategory, setActiveCategory] = useState<string | null>(
-    searchParams.get("category") ?? null
-  );
+  const [activeCategory, setActiveCategory] = useState<string | null>(() => {
+    const category = searchParams.get("category");
+    if (!(category && browseCategories)) {
+      return category;
+    }
+    return categories.includes(category) || views.includes(category)
+      ? category
+      : (previousCategories.get(category) ?? null);
+  });
+  const counts = useMemo(() => {
+    if (!browseCategories) {
+      return;
+    }
+    const totals = new Map<string, number>();
+    for (const { category } of components) {
+      totals.set(category, (totals.get(category) ?? 0) + 1);
+    }
+    for (const view of views) {
+      totals.set(
+        view,
+        components.filter((c) =>
+          matchesView({ ...c, change: changes.get(c.slug) }, view)
+        ).length
+      );
+    }
+    return totals;
+  }, [browseCategories, components, changes]);
   const [searchQuery, setSearchQuery] = useState(searchParams.get("q") ?? "");
 
   const syncUrl = useCallback(
@@ -78,7 +125,11 @@ export const ComponentGallery = ({
     let result = components;
 
     if (activeCategory) {
-      result = result.filter((c) => c.category === activeCategory);
+      result = result.filter((c) =>
+        browseCategories
+          ? matchesView({ ...c, change: changes.get(c.slug) }, activeCategory)
+          : c.category === activeCategory
+      );
     }
 
     if (searchQuery) {
@@ -93,7 +144,7 @@ export const ComponentGallery = ({
     }
 
     return result;
-  }, [components, activeCategory, searchQuery]);
+  }, [components, activeCategory, searchQuery, changes, browseCategories]);
 
   const tiles = useMemo(
     () =>
@@ -126,9 +177,47 @@ export const ComponentGallery = ({
 
   return (
     <div className="not-prose space-y-6">
+      {browseCategories ? (
+        <nav
+          aria-label="Filter by technology"
+          className="flex flex-wrap items-center gap-1"
+        >
+          {[{ id: null, label: "All technologies" }, ...technologies].map(
+            ({ id, label }) => {
+              const active = (technology ?? null) === id;
+              const params = new URLSearchParams();
+              if (activeCategory) {
+                params.set("category", activeCategory);
+              }
+              if (searchQuery) {
+                params.set("q", searchQuery);
+              }
+              return (
+                <Link
+                  key={label}
+                  prefetch={false}
+                  href={{
+                    pathname: id ? technologyPath(id) : "/docs/components",
+                    query: params.toString(),
+                  }}
+                  aria-current={active ? "page" : undefined}
+                  className="focus-ring state-transition inline-flex min-h-10 items-center rounded-lg px-3 font-medium text-muted-foreground text-sm outline-none hover:bg-muted hover:text-foreground aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
+                >
+                  {label}
+                </Link>
+              );
+            }
+          )}
+        </nav>
+      ) : null}
       <FilterBar
+        counts={counts}
         activeCategory={activeCategory}
-        categories={categories}
+        categories={
+          browseCategories
+            ? [...views.filter((view) => counts?.get(view)), ...categories]
+            : categories
+        }
         onCategoryChange={handleCategoryChange}
         onSearchChange={handleSearchChange}
         searchQuery={searchQuery}

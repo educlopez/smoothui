@@ -1,0 +1,27 @@
+---
+title: Ambient Fader
+description: A brightness slider that adjusts the light falling over a photograph.
+icon: Sparkles
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: ambient-fader
+---
+
+## Usage
+
+```tsx
+import AmbientFader from "@/components/smoothui/ambient-fader"
+
+<AmbientFader src="/room.webp" alt="Living room" />
+```
+
+The range is 0–100. Read the native change event to connect the control to a light or a photo editor.
+
+## Accessibility
+
+Use arrow keys to change brightness. The output shows the numeric value. Reduced motion removes rotation and spring easing.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ambient-fader/index.tsx" name="AmbientFaderProps" />

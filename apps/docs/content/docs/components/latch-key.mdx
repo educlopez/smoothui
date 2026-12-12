@@ -1,0 +1,26 @@
+---
+title: Latch Key
+description: A sculpted toggle key with a recessed bed and illuminated status line.
+icon: Box
+dependencies:
+  - motion.dev
+installer: latch-key
+---
+
+## Usage
+
+```tsx
+import LatchKey from "@/components/smoothui/latch-key"
+
+<LatchKey aria-label="Studio mute" defaultPressed>M</LatchKey>
+```
+
+Use `defaultPressed` for local state or drive `pressed` through `onPressedChange`. The control forwards native button attributes.
+
+## Accessibility
+
+Provide an accessible name that stays stable across states. Space and Enter toggle the button. Reduced motion applies the final pose immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/latch-key/index.tsx" name="LatchKeyProps" />

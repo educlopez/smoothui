@@ -1,0 +1,26 @@
+---
+title: Shutter Print
+description: A photograph reconstructed by rotating individual slats in sequence.
+icon: Box
+dependencies:
+  - motion.dev
+installer: shutter-print
+---
+
+## Usage
+
+```tsx
+import ShutterPrint from "@/components/smoothui/shutter-print"
+
+<ShutterPrint aria-label="Flip print"  src="/front.webp" back="/back.webp"/>
+```
+
+Use `defaultPressed` for local state or drive `pressed` through `onPressedChange`. The control forwards native button attributes.
+
+## Accessibility
+
+Provide an accessible name that stays stable across states. Space and Enter toggle the button. Reduced motion applies the final pose immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/shutter-print/index.tsx" name="ShutterPrintProps" />

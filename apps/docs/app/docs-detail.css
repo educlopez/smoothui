@@ -501,6 +501,59 @@ div.reading-veil {
   outline-offset: -2px;
 }
 
+.docs-change-badge {
+  --tint: var(--color-brand);
+  --wash: color-mix(in oklch, var(--tint) 14%, var(--color-card));
+  --edge: color-mix(in oklch, var(--tint) 52%, var(--color-card));
+  --glint: color-mix(in oklch, var(--tint) 15%, var(--color-card));
+  color: color-mix(in oklch, var(--tint) 52%, var(--color-smooth-1000));
+  background:
+    linear-gradient(var(--wash), var(--wash)) padding-box,
+    linear-gradient(
+      125deg,
+      var(--edge) 8%,
+      var(--glint) 32%,
+      var(--edge) 62%,
+      var(--glint) 92%
+    )
+    border-box;
+}
+
+.docs-change-badge[data-change="Updated"] {
+  --tint: color-mix(in oklch, var(--color-warning) 74%, var(--color-brand));
+}
+
+.docs-change-badge > span {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Keep the notebook section switcher available below the list on small screens. */
+.docs-sidebar > div:has(> [data-component-filters]) {
+  display: contents;
+}
+.docs-sidebar > div > [data-component-filters] {
+  width: 100%;
+}
+.docs-sidebar
+  > div:has(> [data-component-filters])
+  > button[aria-haspopup="dialog"] {
+  order: 10;
+  width: calc(100% - 2rem);
+  margin: 0.75rem 1rem;
+}
+.docs-sidebar
+  > div:has(> [data-component-filters])
+  > button[aria-haspopup="dialog"]
+  p
+  + p {
+  display: none;
+}
+.docs-sidebar
+  > div:has(> [data-component-filters])
+  > button:not([aria-haspopup]) {
+  margin: 0.5rem 1rem 0 auto;
+}
+
 .docs-sidebar [data-radix-scroll-area-viewport] > div {
   position: relative;
   isolation: isolate;

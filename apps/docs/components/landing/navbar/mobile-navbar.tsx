@@ -150,6 +150,12 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
                   <IconGrid2Fill24 size={16} />
                   UI Components
                 </Link>
+                <Link className="mobile-navbar-link" href="/docs/libraries">
+                  <IconLayersFill24 size={16} /> Component examples
+                </Link>
+                <Link className="mobile-navbar-link" href="/docs/transitions">
+                  <IconGrid2Fill24 size={16} /> Transitions
+                </Link>
               </div>
             </motion.div>
 

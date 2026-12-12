@@ -1,44 +1,59 @@
 "use client";
-
 import AsciiRender from "@repo/smoothui/components/ascii-render";
-import Image from "next/image";
 import { useState } from "react";
+import {
+  DemoOptionButton,
+  DemoOptionRange,
+  DemoOptionsPanel,
+} from "./demo-options";
 
-const IMAGE = "/examples/dynamic-island/aren.webp";
-
+import { GALLERY_ART } from "./shared/gallery-art";
+export const fullCanvas = true;
 export default function AsciiRenderDemo() {
-  const [ascii, setAscii] = useState(false);
-
+  const [ascii, setAscii] = useState(true);
+  const [columns, setColumns] = useState(104);
+  const [color, setColor] = useState(false);
   return (
-    <div className="flex flex-col items-center gap-3">
-      <div className="grid size-52 place-items-center overflow-hidden">
-        {ascii ? (
-          <AsciiRender
-            alt="Portrait converted to ASCII"
-            className="max-h-full max-w-full"
-            color="mono"
-            columns={46}
-            fontSize={5}
-            source={{ src: IMAGE, type: "image" }}
-          />
-        ) : (
-          <Image
-            alt="Original portrait"
-            className="size-full rounded-lg object-cover"
-            height={208}
-            src={IMAGE}
-            width={208}
-          />
-        )}
+    <div className="relative w-full">
+      <div className="relative in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl">
+        <AsciiRender
+          className="size-full"
+          phosphor
+          source={{ src: GALLERY_ART.forest.src, type: "image" }}
+          alt={GALLERY_ART.forest.alt}
+          charset="@MH8#*+=-:. "
+          invert
+          columns={columns}
+          revealed={ascii}
+          color={color ? "source" : "mono"}
+        />
+        <button
+          className="focus-ring absolute inset-0 grid place-items-center outline-none focus-visible:ring-inset"
+          aria-pressed={ascii}
+          aria-label="ASCII"
+          type="button"
+          onClick={() => setAscii(!ascii)}
+        >
+          <span
+            aria-hidden="true"
+            className="absolute bottom-6 rounded-full bg-card px-5 py-3 font-medium text-foreground text-sm shadow-sm"
+          >
+            {ascii ? "Original" : "ASCII"}
+          </span>
+        </button>
       </div>
-      <button
-        aria-pressed={ascii}
-        className="focus-ring rounded-full bg-card px-3 py-2 text-sm outline-none hover:bg-secondary"
-        onClick={() => setAscii((value) => !value)}
-        type="button"
-      >
-        ASCII
-      </button>
+      <DemoOptionsPanel>
+        <DemoOptionRange
+          label="Columns"
+          min={32}
+          max={128}
+          value={columns}
+          onChange={(event) => setColumns(event.currentTarget.valueAsNumber)}
+        />
+        <DemoOptionButton onClick={() => setColor(!color)}>
+          {color ? "Monochrome" : "Source colors"}
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

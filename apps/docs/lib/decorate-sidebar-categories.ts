@@ -6,21 +6,27 @@ import { resolveIcon } from "./nucleo-icons-plugin";
  * Leaf pages keep no sidebar icons — only these section labels carry a glyph.
  */
 const CATEGORY_ICONS: Record<string, string> = {
+  // Components
+  "3D & Tactile": "Box",
   // Primitives
   Actions: "ToggleLeft",
   "AI & tooling": "Wand2",
   "AI · Agent": "Bot",
   "AI · Chat": "MessageSquare",
   "AI · Orbs": "Orbit",
+  Backgrounds: "Image",
 
   // Blocks / templates / community
   Blocks: "Zap",
   Button: "Square",
+  Buttons: "Square",
   Community: "Users",
   Concepts: "Lightbulb",
   Creative: "Paintbrush",
+  Cursor: "MousePointer",
   "Data Viz": "ChartPie",
   Display: "LayoutGrid",
+  Feedback: "MessageSquare",
   Forms: "ListChecks",
   Frameworks: "AppWindow",
 
@@ -29,14 +35,16 @@ const CATEGORY_ICONS: Record<string, string> = {
   // Shared
   Guide: "BookOpen",
   Guides: "BookOpen",
+  "HTML Canvas": "Layers",
+  "Image & Gallery": "Images",
+  Interface: "Shapes",
   Loaders: "LoaderCircle",
+  Materials: "Layers",
   "Media & Gallery": "Images",
   More: "RectangleEllipsis",
   Navigation: "Navigation",
   Others: "RectangleEllipsis",
   Overlays: "Layers",
-
-  // Components
   Patterns: "Shapes",
   Pointer: "MousePointer",
   Reference: "FileText",
@@ -103,8 +111,37 @@ const decorateNode = (node: Node): Node => {
   return node;
 };
 
+// Keep existing /docs/libraries links but place the examples beside the catalogue.
+const nestExamples = (nodes: Node[]): Node[] => {
+  const examples = nodes.find(
+    (node) => node.type === "folder" && node.$id === "libraries"
+  );
+  const components = nodes.find(
+    (node) => node.type === "folder" && node.$id === "components"
+  );
+  if (examples?.type !== "folder" || components?.type !== "folder") {
+    return nodes;
+  }
+  const index = components.children.findIndex(
+    (node) => node.type === "page" && node.url === "/docs/components"
+  );
+  if (index < 0) {
+    return nodes;
+  }
+  const children = [...components.children];
+  children.splice(index + 1, 0, ...examples.children);
+  return nodes
+    .filter((node) => node !== examples)
+    .map((node) => {
+      if (node !== components) {
+        return node;
+      }
+      return { ...components, children };
+    });
+};
+
 /** Attach category icons to `---Section---` separators in the docs page tree. */
 export const decorateSidebarCategories = (tree: Root): Root => ({
   ...tree,
-  children: tree.children.map(decorateNode),
+  children: nestExamples(tree.children).map(decorateNode),
 });

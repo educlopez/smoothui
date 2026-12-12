@@ -1,0 +1,30 @@
+---
+title: Glyph Bloom
+description: A photographic print revealed in concentric waves of luminous bitmap type.
+icon: Binary
+dependencies:
+  - motion.dev
+installer: glyph-bloom
+---
+
+## Usage
+
+```tsx
+import GlyphBloom from "@/components/smoothui/glyph-bloom"
+
+<GlyphBloom src="/photo.webp" alt="Surfers at dawn" printed={printed} className="aspect-video">
+  <button type="button" aria-pressed={printed} onClick={() => setPrinted(!printed)}>
+    Print
+  </button>
+</GlyphBloom>
+```
+
+Pass a CORS-enabled image and a boolean state. The shader assigns a 3×5 bitmap to each cell based on the photo's luminance. Toggle again during the ripple to reverse it without reloading the image. No animation loop remains at rest.
+
+## Accessibility
+
+Describe the photograph with `alt` and use a native toggle to change states. Reduced motion switches instantly. Without WebGL2 the print is a high-contrast monochrome photo.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/glyph-bloom/index.tsx" name="GlyphBloomProps" />

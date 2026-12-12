@@ -1,0 +1,26 @@
+---
+title: Alloy Surface
+description: A brushed reflective finish that follows fine pointers without a canvas.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: alloy-surface
+---
+
+## Usage
+
+```tsx
+import AlloySurface from "@/components/smoothui/alloy-surface"
+
+<AlloySurface finish="titanium" className="rounded-full p-6">Studio</AlloySurface>
+```
+
+Choose silver, titanium or rose. The reflection sits below the content. Use a solid token surface behind small text.
+
+## Accessibility
+
+Touch and reduced motion use a stationary reflection. Avoid communicating state through the highlight alone.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/alloy-surface/index.tsx" name="AlloySurfaceProps" />
