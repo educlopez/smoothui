@@ -144,6 +144,13 @@ Run `pnpm fix` before committing. Beyond what Biome catches:
 - Browser smoke: `tests/browser/`. `docs-mobile.spec.ts` is flaky in CI; rerun the failed job before investigating.
 - No `.only` / `.skip` in committed code; assertions inside `it()`.
 
+### Do not weaken a check to pass it
+
+The `Check Weakening` workflow fails a PR when a line it adds switches a check off: `.skip` / `.only` / `.todo` / `skipIf` in a test, a `biome-ignore` or `@ts-expect-error` without a reason, `@ts-ignore`, `continue-on-error`, `if: false`, `paths-ignore`, `|| true`, `--no-verify`, `--no-frozen-lockfile`, or a wider ignore in `biome.jsonc`, a test-runner config or `.gitleaksignore`. Rules and their tests: `scripts/check-weakening.ts`. Run it locally with `pnpm check:weakening` (diffs against `origin/develop`; pass `--base <ref>` for another base).
+
+- Fix the failing check instead. A suppression with a real reason after the colon (`// biome-ignore lint/x: why`) passes.
+- A legitimate exception is a human decision: explain each flagged line in the PR body, and the maintainer adds the `weakens-checks` label. Never add that label yourself.
+
 ## Git
 
 - Integration branch is `develop`; `main` receives `develop` at release time.
