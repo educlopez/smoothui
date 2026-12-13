@@ -293,6 +293,7 @@ export { default as MagneticField } from "./magnetic-field";
 export { default as MailPocket, type MailPocketProps } from "./mail-pocket";
 export { default as MarkerSwipe, type MarkerSwipeProps } from "./marker-swipe";
 export { default as MaskRevealUp } from "./mask-reveal-up";
+export { default as MeadowType, type MeadowTypeProps } from "./meadow-type";
 export {
   default as Menubar,
   MenubarContent,

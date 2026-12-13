@@ -135,6 +135,10 @@ export const recipes = new Map([
   ["ceramic-tide", { kind: "pointer", ms: 2800, requireWebgl: true }],
   ["bokeh-flight", { kind: "pointer", ms: 2800 }],
   ["drift-pool", { kind: "pointer", minFrames: 1, ms: 2100 }],
+  [
+    "meadow-type",
+    { kind: "pointer", minFrames: 4, ms: 2100, selector: "canvas" },
+  ],
   ["spin-bloom", { kind: "click", ms: 1800, poster: 0, selector: "button" }],
   [
     "cloth-drape",

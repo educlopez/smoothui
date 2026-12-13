@@ -136,6 +136,7 @@
   "mail-pocket": ["motion"],
   "marker-swipe": ["motion"],
   "mask-reveal-up": ["motion"],
+  "meadow-type": ["shaders"],
   "mercury-knot": ["shaders"],
   "micro-scale-fade": ["motion"],
   "mist-pines": ["shaders"],

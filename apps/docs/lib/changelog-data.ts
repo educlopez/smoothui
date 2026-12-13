@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 13, 2026",
+    description:
+      "Grow interactive grass lettering, follow catalogue changes across releases, and open the props reference only when needed.",
+    href: "/docs/guides/changelog#meadow-type-and-a-quieter-catalogue",
+    id: "meadow-type-and-catalogue",
+    title: "Meadow Type and a quieter catalogue",
+    version: "December 2026",
+  },
+  {
     date: "Dec 11, 2026",
     description:
       "Choose animated shadcn components by task and learn how to connect microphone input and playback to Siri Orb.",

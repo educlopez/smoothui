@@ -117,6 +117,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: 2 # Inspect the base parent of the pull request merge commit.
           persist-credentials: false
 
       - name: Setup pnpm
@@ -130,6 +131,12 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Verify catalogue badge changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: pnpm catalogue:badges verify HEAD^1 "$BASE_REF"
 
       - name: Test
         run: pnpm test

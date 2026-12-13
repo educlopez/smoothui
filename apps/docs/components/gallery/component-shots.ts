@@ -137,6 +137,7 @@ import magneticField from "./covers/components/magnetic-field.webp";
 import mailPocket from "./covers/components/mail-pocket.webp";
 import markerSwipe from "./covers/components/marker-swipe.webp";
 import maskRevealUp from "./covers/components/mask-reveal-up.webp";
+import meadowType from "./covers/components/meadow-type.webp";
 import mercuryKnot from "./covers/components/mercury-knot.webp";
 import microScaleFade from "./covers/components/micro-scale-fade.webp";
 import mistPines from "./covers/components/mist-pines.webp";
@@ -414,6 +415,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "mail-pocket": mailPocket,
   "marker-swipe": markerSwipe,
   "mask-reveal-up": maskRevealUp,
+  "meadow-type": meadowType,
   "mercury-knot": mercuryKnot,
   "micro-scale-fade": microScaleFade,
   "mist-pines": mistPines,
