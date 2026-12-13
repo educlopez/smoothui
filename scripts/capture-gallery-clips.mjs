@@ -47,6 +47,17 @@ function run(command, values) {
   }
 }
 
+async function clickFollowups(page, recipe) {
+  for (const step of recipe.thenClicks ?? []) {
+    // biome-ignore lint/performance/noAwaitInLoops: each action must follow the preceding motion.
+    await sleep(step.delay);
+    await page
+      .getByRole("button", { exact: true, name: step.name })
+      .first()
+      .click({ timeout: 1100 });
+  }
+}
+
 async function act(page, recipe) {
   const target = recipe.selector
     ? page.locator(recipe.selector).first()
@@ -78,6 +89,7 @@ async function act(page, recipe) {
     }
     case "click":
       await target.click({ timeout: 1100 });
+      await clickFollowups(page, recipe);
       break;
     case "focus":
       await target.focus({ timeout: 1400 });
@@ -120,7 +132,8 @@ async function act(page, recipe) {
       break;
     }
     case "hover":
-      await target.hover({ timeout: 1100 });
+      await target.hover({ position: recipe.hoverAt, timeout: 1100 });
+      await clickFollowups(page, recipe);
       break;
     case "hoverText":
       await page
@@ -301,7 +314,11 @@ async function capture(page, slug, recipe, folder) {
   let interactionError;
   while (performance.now() - start < ms) {
     const elapsed = performance.now() - start;
-    if (!interaction && recipe.kind !== "auto" && elapsed >= 420) {
+    if (
+      !interaction &&
+      recipe.kind !== "auto" &&
+      elapsed >= (recipe.actionAt ?? 420)
+    ) {
       interaction = act(page, recipe).catch((error) => {
         interactionError = error;
       });
@@ -358,7 +375,15 @@ async function capture(page, slug, recipe, folder) {
   ).length;
   const mp4 = join(folder, "clip.mp4");
   const webp = join(folder, "poster.webp");
-  const poster = recipe.poster === 0 ? 0 : Math.max(0, frames.length - 3);
+  const defaultPoster =
+    recipe.poster === 0 ? 0 : Math.max(0, frames.length - 3);
+  const poster =
+    recipe.posterAtMs === undefined
+      ? defaultPoster
+      : Math.min(
+          frames.length - 1,
+          Math.max(0, Math.round((recipe.posterAtMs * frames.length) / ms))
+        );
   const hasMotion =
     !interactionError && visibleFrames >= (recipe.minFrames ?? 3);
   if (!(hasMotion || recipe.allowStill)) {

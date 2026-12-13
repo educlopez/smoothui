@@ -136,6 +136,43 @@ export const recipes = new Map([
   ["bokeh-flight", { kind: "pointer", ms: 2800 }],
   ["drift-pool", { kind: "pointer", minFrames: 1, ms: 2100 }],
   [
+    "sector-scan",
+    {
+      kind: "hover",
+      minFrames: 13,
+      ms: 4950,
+      posterAtMs: 650,
+      selector: "[data-sector-meter]",
+      thenClicks: [
+        { delay: 440, name: "Scan" },
+        { delay: 2110, name: "Clear caches" },
+      ],
+    },
+  ],
+  [
+    "cinder-card",
+    {
+      actionAt: 1480,
+      hoverAt: { x: 210, y: 100 },
+      kind: "hover",
+      minFrames: 12,
+      ms: 4250,
+      posterAtMs: 1770,
+      selector: "[data-cinder-surface]",
+      thenClicks: [{ delay: 490, name: "Delete image" }],
+    },
+  ],
+  [
+    "dust-away",
+    {
+      ...click("Dissolve image"),
+      minFrames: 10,
+      ms: 3100,
+      poster: 0,
+      thenClicks: [{ delay: 1710, name: "Restore image" }],
+    },
+  ],
+  [
     "meadow-type",
     { kind: "pointer", minFrames: 4, ms: 2100, selector: "canvas" },
   ],

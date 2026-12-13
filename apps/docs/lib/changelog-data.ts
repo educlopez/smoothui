@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 13, 2026",
     description:
+      "Scan and clear simulated storage, reveal images through an aurora, or use the standalone Dust Away dissolve.",
+    href: "/docs/guides/changelog#sector-scan-and-image-dissolves",
+    id: "sector-scan-cinder-card-and-dust-away",
+    title: "Sector Scan, Cinder Card, and Dust Away",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 13, 2026",
+    description:
       "Grow interactive grass lettering, follow catalogue changes across releases, and open the props reference only when needed.",
     href: "/docs/guides/changelog#meadow-type-and-a-quieter-catalogue",
     id: "meadow-type-and-catalogue",

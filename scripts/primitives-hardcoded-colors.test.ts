@@ -59,6 +59,8 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "Physical black vinyl record grooves, specular sheen, and drop shadows",
   "components/dither-chart/index.tsx":
     "2D canvas fallback ink colour when computed CSS colour is unavailable",
+  "components/dust-away/dust.ts":
+    "Canvas particles preserve the RGB channels sampled from the source image",
 
   // CSS alpha masks and optical specular shaders
   "components/dynamic-island/press-glow.tsx":

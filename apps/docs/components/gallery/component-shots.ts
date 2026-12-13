@@ -45,6 +45,7 @@ import cardSwipeDeck from "./covers/components/card-swipe-deck.webp";
 import ceramicTide from "./covers/components/ceramic-tide.webp";
 import chromaBlurTransition from "./covers/components/chroma-blur-transition.webp";
 import chromaVault from "./covers/components/chroma-vault.webp";
+import cinderCard from "./covers/components/cinder-card.webp";
 import clipCornersButton from "./covers/components/clip-corners-button.webp";
 import clothDrape from "./covers/components/cloth-drape.webp";
 import colourWindow from "./covers/components/colour-window.webp";
@@ -69,6 +70,7 @@ import downloadFold from "./covers/components/download-fold.webp";
 import drawingCursor from "./covers/components/drawing-cursor.webp";
 import driftPool from "./covers/components/drift-pool.webp";
 import durationPicker from "./covers/components/duration-picker.webp";
+import dustAway from "./covers/components/dust-away.webp";
 import dynamicIsland from "./covers/components/dynamic-island.webp";
 import echoBasin from "./covers/components/echo-basin.webp";
 import echoRings from "./covers/components/echo-rings.webp";
@@ -211,6 +213,7 @@ import scrollableCardStack from "./covers/components/scrollable-card-stack.webp"
 import scrubber from "./covers/components/scrubber.webp";
 import sdfBlobTransition from "./covers/components/sdf-blob-transition.webp";
 import sdfCircleTransition from "./covers/components/sdf-circle-transition.webp";
+import sectorScan from "./covers/components/sector-scan.webp";
 import shaderRevealCircleTransition from "./covers/components/shader-reveal-circle-transition.webp";
 import shaderRevealLumaTransition from "./covers/components/shader-reveal-luma-transition.webp";
 import shaderRevealNoiseTransition from "./covers/components/shader-reveal-noise-transition.webp";
@@ -323,6 +326,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "ceramic-tide": ceramicTide,
   "chroma-blur-transition": chromaBlurTransition,
   "chroma-vault": chromaVault,
+  "cinder-card": cinderCard,
   "clip-corners-button": clipCornersButton,
   "cloth-drape": clothDrape,
   "colour-window": colourWindow,
@@ -347,6 +351,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "drawing-cursor": drawingCursor,
   "drift-pool": driftPool,
   "duration-picker": durationPicker,
+  "dust-away": dustAway,
   "dynamic-island": dynamicIsland,
   "echo-basin": echoBasin,
   "echo-rings": echoRings,
@@ -489,6 +494,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   scrubber,
   "sdf-blob-transition": sdfBlobTransition,
   "sdf-circle-transition": sdfCircleTransition,
+  "sector-scan": sectorScan,
   "shader-reveal-circle-transition": shaderRevealCircleTransition,
   "shader-reveal-luma-transition": shaderRevealLumaTransition,
   "shader-reveal-noise-transition": shaderRevealNoiseTransition,

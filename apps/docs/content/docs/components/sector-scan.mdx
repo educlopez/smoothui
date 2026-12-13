@@ -1,0 +1,34 @@
+---
+title: Sector Scan
+description: A storage breakdown with a glowing scanning edge and cache blocks that crumble away.
+icon: HardDrive
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: sector-scan
+---
+
+## Usage
+
+```tsx
+import SectorScan from "@/components/smoothui/sector-scan"
+
+<SectorScan
+  capacity={512}
+  items={[
+    { id: "apps", label: "Apps", size: 78.9, tone: "blue" },
+    { id: "cache", label: "Caches", size: 57.6, tone: "amber", clearable: true },
+  ]}
+  onClear={(ids) => clearCaches(ids)}
+/>
+```
+
+Supply real sizes in your application's units. **Scan** visualizes the supplied breakdown; it does not inspect the browser or open the user's disk. **Clear caches** calls `onClear` with the removable IDs after the effect. Update the supplied items from your own data source; the demo only changes its sample data.
+
+## Accessibility
+
+Hover the meter or focus a category to isolate its blocks. During scanning, each category counts up as the light reaches it; during cleanup, only the removable categories count down. A live region announces the stages and the amount freed, not every intermediate value. Reduced motion skips the effects.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/sector-scan/index.tsx" name="SectorScanProps" />
