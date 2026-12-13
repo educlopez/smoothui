@@ -79,7 +79,7 @@ export const recipes = new Map([
   ],
   [
     "ambient-fader",
-    { dx: 0, dy: 76, kind: "drag", poster: 0, selector: "input" },
+    { dx: -105, dy: 0, kind: "drag", poster: 0, selector: "input" },
   ],
   [
     "fanned-prints",
