@@ -3,6 +3,10 @@ import AmbientFader from "@repo/smoothui/components/ambient-fader";
 import { GALLERY_ART } from "./shared/gallery-art";
 export default function AmbientFaderDemo() {
   return (
-    <AmbientFader {...GALLERY_ART.supper} label="Courtyard · Pendant lights" />
+    <AmbientFader
+      {...GALLERY_ART.cinema}
+      defaultValue={72}
+      label="Garden lights"
+    />
   );
 }
