@@ -9,7 +9,8 @@ import { DocsHeader } from "@docs/components/docs-header";
 import { DocsSidebarFluidHover } from "@docs/components/docs-sidebar-fluid-hover";
 import { DocsSidebarItem } from "@docs/components/docs-sidebar-item";
 import { NavSponsorCard } from "@docs/components/nav-sponsor-card";
-import { componentChange, decorateNewPages } from "@docs/lib/decorate-new";
+import { componentChange } from "@docs/lib/catalogue-badges";
+import { decorateNewPages } from "@docs/lib/decorate-new";
 import { decorateSidebarCategories } from "@docs/lib/decorate-sidebar-categories";
 import { getGalleryComponents } from "@docs/lib/gallery";
 import { injectPlannedPrimitives } from "@docs/lib/inject-planned-primitives";
@@ -24,10 +25,7 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
   const options = baseOptions();
   const entries = getGalleryComponents().map(({ slug, title, category }) => ({
     category,
-    change: componentChange(
-      slug,
-      source.getPage(["components", slug])?.data.new
-    ),
+    change: componentChange(slug),
     slug,
     title,
   }));

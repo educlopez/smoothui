@@ -683,6 +683,13 @@ test("component docs keep install commands and props usable on mobile", async ({
   );
   expect((await installer.boundingBox())?.height).toBeLessThan(90);
   const props = page.locator("[data-docs-props]");
+  const disclosure = page.locator("[data-props-disclosure]");
+  const trigger = disclosure.locator("summary");
+  await expect(trigger).toBeVisible();
+  await expect(props).toBeHidden();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(props).toBeVisible();
   await expect(props).toHaveCSS("box-shadow", "none");
   await expect(page.locator("#props a")).toHaveCSS(
     "background-color",
@@ -695,6 +702,8 @@ test("component docs keep install commands and props usable on mobile", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     390
   );
+  await trigger.click();
+  await expect(props).toBeHidden();
 });
 
 test("component docs keep Markdown above installation and render a responsive Pele diagram", async ({

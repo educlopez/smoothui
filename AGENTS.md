@@ -147,6 +147,7 @@ Run `pnpm fix` before committing. Beyond what Biome catches:
 ## Git
 
 - Integration branch is `develop`; `main` receives `develop` at release time.
+- Catalogue badges are release-scoped. **New** is automatic; **Updated** requires an explicit `pnpm catalogue:badges mark <id> <slug...>` entry in the component PR. Do not mark fixes or reset badges on small releases. Only rotate the baseline for an explicitly featured catalogue release to `main`. See [Catalogue release badges](docs/contributing/catalogue-badges.md).
 - Conventional Commits in English (`feat:`, `fix:`, `docs:`…).
 - `main` requires an up-to-date branch (`gh pr update-branch <n>`) and every review thread resolved. CodeRabbit reviews each push to a release PR, so answer or resolve its threads before merging.
 

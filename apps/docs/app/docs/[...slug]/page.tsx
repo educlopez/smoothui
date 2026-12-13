@@ -72,6 +72,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { IconChevronDownFill24 } from "nucleo-core-fill-24";
 
 export const revalidate = false;
 
@@ -80,10 +81,26 @@ export const revalidate = false;
 const SHADCN_SOURCE_IMPORT = /@repo\/shadcn-ui\//g;
 const REPO_SOURCE_IMPORT = /@repo\//g;
 
-// Wrapper component for AutoTypeTable with typeGenerator
+// Keep the generated API reference in the reading flow without opening it by default.
 const AutoTypeTableWithGenerator = (
   props: React.ComponentProps<typeof AutoTypeTable>
-) => <AutoTypeTable {...props} data-docs-props="" generator={typeGenerator} />;
+) => (
+  <details className="group/props my-3 min-w-0" data-props-disclosure="">
+    <summary className="not-prose focus-ring state-transition flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-border bg-card px-3 text-foreground text-sm outline-none hover:bg-muted [&::-webkit-details-marker]:hidden">
+      <span className="shrink-0 font-medium">View props</span>
+      {props.name ? (
+        <span className="min-w-0 truncate font-mono text-muted-foreground text-xs">
+          {props.name}
+        </span>
+      ) : null}
+      <IconChevronDownFill24
+        aria-hidden="true"
+        className="ms-auto size-3 shrink-0 text-muted-foreground group-open/props:rotate-180 motion-safe:transition-transform"
+      />
+    </summary>
+    <AutoTypeTable {...props} data-docs-props="" generator={typeGenerator} />
+  </details>
+);
 
 // Renders BodyText as div to avoid <p>-in-<p> hydration errors when MDX wraps content in <p>
 const BodyTextAsDiv = (props: React.ComponentProps<typeof BodyText>) => (
