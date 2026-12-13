@@ -81,6 +81,7 @@ export { default as Checkbox } from "./checkbox";
 export { CheckboxGroup, CheckboxGroupItem } from "./checkbox-group";
 export { default as ChromaBlurTransition } from "./chroma-blur-transition";
 export { type ChromaVaultProps, default as ChromaVault } from "./chroma-vault";
+export { type CinderCardProps, default as CinderCard } from "./cinder-card";
 export { default as ClipCornersButton } from "./clip-corners-button";
 export { type ClothDrapeProps, default as ClothDrape } from "./cloth-drape";
 export { default as CodeBlock } from "./code-block";
@@ -155,6 +156,7 @@ export {
   default as DurationPicker,
   formatDuration,
 } from "./duration-picker";
+export { type DustAwayProps, default as DustAway } from "./dust-away";
 export { default as DynamicIsland } from "./dynamic-island";
 export { default as EchoBasin, type EchoBasinProps } from "./echo-basin";
 export { default as EchoRings, type EchoRingsProps } from "./echo-rings";
@@ -500,6 +502,11 @@ export { default as ScrollableCardStack } from "./scrollable-card-stack";
 export { default as Scrubber } from "./scrubber";
 export { default as SdfBlobTransition } from "./sdf-blob-transition";
 export { default as SdfCircleTransition } from "./sdf-circle-transition";
+export {
+  default as SectorScan,
+  type Sector,
+  type SectorScanProps,
+} from "./sector-scan";
 export { default as Select } from "./select";
 export { default as Separator } from "./separator";
 export { default as ShaderRevealCircleTransition } from "./shader-reveal-circle-transition";
