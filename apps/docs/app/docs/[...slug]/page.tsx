@@ -49,8 +49,10 @@ import {
   type ContributorInfo,
   getComponentContributors,
 } from "@docs/lib/git-contributor";
+import { requiresUiSdkInstaller } from "@docs/lib/install-edition";
 import { getLastModified } from "@docs/lib/last-modified";
 import { createMetadata } from "@docs/lib/metadata";
+import { getAllPackageNameMapping, getPackage } from "@docs/lib/package";
 import { createUiSdkRegistry } from "@docs/lib/registry-ui-sdk";
 import { getSectionNav } from "@docs/lib/section-nav";
 import { getPageImage, source } from "@docs/lib/source";
@@ -429,6 +431,12 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   const sdkItem = installer
     ? await (await createUiSdkRegistry()).resolve(installer)
     : undefined;
+  const defaultPackageName = installer
+    ? (await getAllPackageNameMapping()).get(installer)
+    : undefined;
+  const defaultItem = defaultPackageName
+    ? await getPackage(defaultPackageName)
+    : undefined;
   const installSection = installer ? (
     <section aria-labelledby="installation" className="docs-install-section">
       <h2 id="installation">Installation</h2>
@@ -436,7 +444,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         addToKit={false}
         packageName={installer}
         uiSdk={
-          installer === "responsive-combobox"
+          requiresUiSdkInstaller(defaultItem?.dependencies)
             ? "required"
             : sdkItem !== undefined && sdkItem.status !== "unavailable"
         }
