@@ -31,6 +31,7 @@ import appleInvites from "./covers/components/apple-invites.webp";
 import apricotVeil from "./covers/components/apricot-veil.webp";
 import arcadePixel from "./covers/components/arcade-pixel.webp";
 import asciiRender from "./covers/components/ascii-render.webp";
+import assemblyLoader from "./covers/components/assembly-loader.webp";
 import auroraCurtain from "./covers/components/aurora-curtain.webp";
 import authForm from "./covers/components/auth-form.webp";
 import blurOutUp from "./covers/components/blur-out-up.webp";
@@ -38,6 +39,7 @@ import bokehFlight from "./covers/components/bokeh-flight.webp";
 import book from "./covers/components/book.webp";
 import borderBeam from "./covers/components/border-beam.webp";
 import bottomUpLetters from "./covers/components/bottom-up-letters.webp";
+import bowSlider from "./covers/components/bow-slider.webp";
 import breakableVinyl from "./covers/components/breakable-vinyl.webp";
 import breakpointIndicator from "./covers/components/breakpoint-indicator.webp";
 import buttonCopy from "./covers/components/button-copy.webp";
@@ -100,6 +102,7 @@ import fluidHoverHighlight from "./covers/components/fluid-hover-highlight.webp"
 import focusBlurResolve from "./covers/components/focus-blur-resolve.webp";
 import focusCursor from "./covers/components/focus-cursor.webp";
 import focusImage from "./covers/components/focus-image.webp";
+import folderCascade from "./covers/components/folder-cascade.webp";
 import folderReveal from "./covers/components/folder-reveal.webp";
 import foldingAtlas from "./covers/components/folding-atlas.webp";
 import form from "./covers/components/form.webp";
@@ -114,6 +117,8 @@ import gravityLetters from "./covers/components/gravity-letters.webp";
 import gravityStars from "./covers/components/gravity-stars.webp";
 import gridLoader from "./covers/components/grid-loader.webp";
 import helpfulPulse from "./covers/components/helpful-pulse.webp";
+import hingedPhoto from "./covers/components/hinged-photo.webp";
+import holdRingButton from "./covers/components/hold-ring-button.webp";
 import holographicFoil from "./covers/components/holographic-foil.webp";
 import hoverExpand from "./covers/components/hover-expand.webp";
 import hoverImageList from "./covers/components/hover-image-list.webp";
@@ -138,6 +143,7 @@ import lensLine from "./covers/components/lens-line.webp";
 import lenticularPrint from "./covers/components/lenticular-print.webp";
 import lineByLineSlide from "./covers/components/line-by-line-slide.webp";
 import liquidCluster from "./covers/components/liquid-cluster.webp";
+import liquidGrip from "./covers/components/liquid-grip.webp";
 import liquidMetal from "./covers/components/liquid-metal.webp";
 import loupeCaption from "./covers/components/loupe-caption.webp";
 import lunarTransit from "./covers/components/lunar-transit.webp";
@@ -159,6 +165,7 @@ import morphToggle from "./covers/components/morph-toggle.webp";
 import motionLoader from "./covers/components/motion-loader.webp";
 import motionSwitch from "./covers/components/motion-switch.webp";
 import musicToggle from "./covers/components/music-toggle.webp";
+import notchedOption from "./covers/components/notched-option.webp";
 import numberFlow from "./covers/components/number-flow.webp";
 import orb from "./covers/components/orb.webp";
 import orbitTypeCursor from "./covers/components/orbit-type-cursor.webp";
@@ -217,8 +224,10 @@ import reviewsCarousel from "./covers/components/reviews-carousel.webp";
 import richPopover from "./covers/components/rich-popover.webp";
 import rimePane from "./covers/components/rime-pane.webp";
 import rippleMark from "./covers/components/ripple-mark.webp";
+import rippleMesh from "./covers/components/ripple-mesh.webp";
 import rockerSwitch from "./covers/components/rocker-switch.webp";
 import rollingText from "./covers/components/rolling-text.webp";
+import routeMatrix from "./covers/components/route-matrix.webp";
 import scaleDownFade from "./covers/components/scale-down-fade.webp";
 import scrambleHover from "./covers/components/scramble-hover.webp";
 import scrollImageReveal from "./covers/components/scroll-image-reveal.webp";
@@ -334,6 +343,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "apricot-veil": apricotVeil,
   "arcade-pixel": arcadePixel,
   "ascii-render": asciiRender,
+  "assembly-loader": assemblyLoader,
   "aurora-curtain": auroraCurtain,
   "auth-form": authForm,
   "blur-out-up": blurOutUp,
@@ -341,6 +351,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   book,
   "border-beam": borderBeam,
   "bottom-up-letters": bottomUpLetters,
+  "bow-slider": bowSlider,
   "breakable-vinyl": breakableVinyl,
   "breakpoint-indicator": breakpointIndicator,
   "button-copy": buttonCopy,
@@ -403,6 +414,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "focus-blur-resolve": focusBlurResolve,
   "focus-cursor": focusCursor,
   "focus-image": focusImage,
+  "folder-cascade": folderCascade,
   "folder-reveal": folderReveal,
   "folding-atlas": foldingAtlas,
   form,
@@ -417,6 +429,8 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "gravity-stars": gravityStars,
   "grid-loader": gridLoader,
   "helpful-pulse": helpfulPulse,
+  "hinged-photo": hingedPhoto,
+  "hold-ring-button": holdRingButton,
   "holographic-foil": holographicFoil,
   "hover-expand": hoverExpand,
   "hover-image-list": hoverImageList,
@@ -441,6 +455,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "lenticular-print": lenticularPrint,
   "line-by-line-slide": lineByLineSlide,
   "liquid-cluster": liquidCluster,
+  "liquid-grip": liquidGrip,
   "liquid-metal": liquidMetal,
   "loupe-caption": loupeCaption,
   "lunar-transit": lunarTransit,
@@ -462,6 +477,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "motion-loader": motionLoader,
   "motion-switch": motionSwitch,
   "music-toggle": musicToggle,
+  "notched-option": notchedOption,
   "number-flow": numberFlow,
   orb,
   "orbit-type-cursor": orbitTypeCursor,
@@ -520,8 +536,10 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "rich-popover": richPopover,
   "rime-pane": rimePane,
   "ripple-mark": rippleMark,
+  "ripple-mesh": rippleMesh,
   "rocker-switch": rockerSwitch,
   "rolling-text": rollingText,
+  "route-matrix": routeMatrix,
   "scale-down-fade": scaleDownFade,
   "scramble-hover": scrambleHover,
   "scroll-image-reveal": scrollImageReveal,

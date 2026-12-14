@@ -84,13 +84,28 @@ async function dragGesture(page, recipe, target) {
   ];
   await page.mouse.move(x, y);
   await page.mouse.down();
-  for (const point of path) {
-    await page.mouse.move(x + point.dx, y + point.dy, { steps: 14 });
-    if (point.hold) {
-      await sleep(point.hold);
+  try {
+    for (const point of path) {
+      // Resolve each waypoint only after the previous hover opens its pane.
+      const waypoint = point.selector
+        ? await page
+            .locator(point.selector)
+            .first()
+            .boundingBox({ timeout: 1250 })
+        : undefined;
+      if (point.selector && !waypoint) {
+        throw new Error(`Missing waypoint: ${point.selector}`);
+      }
+      const toX = waypoint ? waypoint.x + waypoint.width / 2 : x + point.dx;
+      const toY = waypoint ? waypoint.y + waypoint.height / 2 : y + point.dy;
+      await page.mouse.move(toX, toY, { steps: 14 });
+      if (point.hold) {
+        await sleep(point.hold);
+      }
     }
+  } finally {
+    await page.mouse.up();
   }
-  await page.mouse.up();
 }
 
 async function act(page, recipe) {
