@@ -43,6 +43,7 @@ import breakpointIndicator from "./covers/components/breakpoint-indicator.webp";
 import buttonCopy from "./covers/components/button-copy.webp";
 import cardSwipeDeck from "./covers/components/card-swipe-deck.webp";
 import ceramicTide from "./covers/components/ceramic-tide.webp";
+import certificateStack from "./covers/components/certificate-stack.webp";
 import chromaBlurTransition from "./covers/components/chroma-blur-transition.webp";
 import chromaVault from "./covers/components/chroma-vault.webp";
 import cinderCard from "./covers/components/cinder-card.webp";
@@ -87,7 +88,9 @@ import facetDrift from "./covers/components/facet-drift.webp";
 import fadeThrough from "./covers/components/fade-through.webp";
 import fannedPrints from "./covers/components/fanned-prints.webp";
 import faviconSearch from "./covers/components/favicon-search.webp";
+import fieldTrace from "./covers/components/field-trace.webp";
 import figmaComment from "./covers/components/figma-comment.webp";
+import filamentTimer from "./covers/components/filament-timer.webp";
 import fileTree from "./covers/components/file-tree.webp";
 import flexReel from "./covers/components/flex-reel.webp";
 import floatInput from "./covers/components/float-input.webp";
@@ -120,6 +123,7 @@ import inkInvertCursor from "./covers/components/ink-invert-cursor.webp";
 import inkStudio from "./covers/components/ink-studio.webp";
 import inlineTestimonials from "./covers/components/inline-testimonials.webp";
 import interactiveImageSelector from "./covers/components/interactive-image-selector.webp";
+import invoicePleat from "./covers/components/invoice-pleat.webp";
 import ionTunnel from "./covers/components/ion-tunnel.webp";
 import irisFolds from "./covers/components/iris-folds.webp";
 import jadeCore from "./covers/components/jade-core.webp";
@@ -143,6 +147,7 @@ import mailPocket from "./covers/components/mail-pocket.webp";
 import markerSwipe from "./covers/components/marker-swipe.webp";
 import maskRevealUp from "./covers/components/mask-reveal-up.webp";
 import meadowType from "./covers/components/meadow-type.webp";
+import measureLens from "./covers/components/measure-lens.webp";
 import mercuryKnot from "./covers/components/mercury-knot.webp";
 import microScaleFade from "./covers/components/micro-scale-fade.webp";
 import mistPines from "./covers/components/mist-pines.webp";
@@ -172,10 +177,12 @@ import perCharacterRise from "./covers/components/per-character-rise.webp";
 import perWordCrossfade from "./covers/components/per-word-crossfade.webp";
 import perspectiveText3d from "./covers/components/perspective-text-3d.webp";
 import phaseLedger from "./covers/components/phase-ledger.webp";
+import photoReflow from "./covers/components/photo-reflow.webp";
 import photoStack from "./covers/components/photo-stack.webp";
 import phototab from "./covers/components/phototab.webp";
 import pinnedList from "./covers/components/pinned-list.webp";
 import pixelBrushCanvas from "./covers/components/pixel-brush-canvas.webp";
+import pixelCascade from "./covers/components/pixel-cascade.webp";
 import pixelDelta from "./covers/components/pixel-delta.webp";
 import pixelFlowField from "./covers/components/pixel-flow-field.webp";
 import pixelLoupe from "./covers/components/pixel-loupe.webp";
@@ -195,6 +202,7 @@ import proofCursor from "./covers/components/proof-cursor.webp";
 import pulseSeed from "./covers/components/pulse-seed.webp";
 import radarTerrain from "./covers/components/radar-terrain.webp";
 import radialCirclesTransition from "./covers/components/radial-circles-transition.webp";
+import railDrawer from "./covers/components/rail-drawer.webp";
 import rainCursor from "./covers/components/rain-cursor.webp";
 import ransomNote from "./covers/components/ransom-note.webp";
 import rasterSwell from "./covers/components/raster-swell.webp";
@@ -255,6 +263,7 @@ import springScaleIn from "./covers/components/spring-scale-in.webp";
 import squircle from "./covers/components/squircle.webp";
 import staggerFromCenter from "./covers/components/stagger-from-center.webp";
 import staggerFromEdges from "./covers/components/stagger-from-edges.webp";
+import stretchStepper from "./covers/components/stretch-stepper.webp";
 import studioDial from "./covers/components/studio-dial.webp";
 import surveyCursor from "./covers/components/survey-cursor.webp";
 import svgClipMask from "./covers/components/svg-clip-mask.webp";
@@ -336,6 +345,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "button-copy": buttonCopy,
   "card-swipe-deck": cardSwipeDeck,
   "ceramic-tide": ceramicTide,
+  "certificate-stack": certificateStack,
   "chroma-blur-transition": chromaBlurTransition,
   "chroma-vault": chromaVault,
   "cinder-card": cinderCard,
@@ -380,7 +390,9 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "fade-through": fadeThrough,
   "fanned-prints": fannedPrints,
   "favicon-search": faviconSearch,
+  "field-trace": fieldTrace,
   "figma-comment": figmaComment,
+  "filament-timer": filamentTimer,
   "file-tree": fileTree,
   "flex-reel": flexReel,
   "float-input": floatInput,
@@ -413,6 +425,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "ink-studio": inkStudio,
   "inline-testimonials": inlineTestimonials,
   "interactive-image-selector": interactiveImageSelector,
+  "invoice-pleat": invoicePleat,
   "ion-tunnel": ionTunnel,
   "iris-folds": irisFolds,
   "jade-core": jadeCore,
@@ -436,6 +449,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "marker-swipe": markerSwipe,
   "mask-reveal-up": maskRevealUp,
   "meadow-type": meadowType,
+  "measure-lens": measureLens,
   "mercury-knot": mercuryKnot,
   "micro-scale-fade": microScaleFade,
   "mist-pines": mistPines,
@@ -465,10 +479,12 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "per-word-crossfade": perWordCrossfade,
   "perspective-text-3d": perspectiveText3d,
   "phase-ledger": phaseLedger,
+  "photo-reflow": photoReflow,
   "photo-stack": photoStack,
   phototab,
   "pinned-list": pinnedList,
   "pixel-brush-canvas": pixelBrushCanvas,
+  "pixel-cascade": pixelCascade,
   "pixel-delta": pixelDelta,
   "pixel-flow-field": pixelFlowField,
   "pixel-loupe": pixelLoupe,
@@ -488,6 +504,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "pulse-seed": pulseSeed,
   "radar-terrain": radarTerrain,
   "radial-circles-transition": radialCirclesTransition,
+  "rail-drawer": railDrawer,
   "rain-cursor": rainCursor,
   "ransom-note": ransomNote,
   "raster-swell": rasterSwell,
@@ -548,6 +565,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   squircle,
   "stagger-from-center": staggerFromCenter,
   "stagger-from-edges": staggerFromEdges,
+  "stretch-stepper": stretchStepper,
   "studio-dial": studioDial,
   "survey-cursor": surveyCursor,
   "svg-clip-mask": svgClipMask,

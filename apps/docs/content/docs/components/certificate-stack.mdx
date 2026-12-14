@@ -1,0 +1,32 @@
+---
+title: Certificate Unroll
+description: A paper certificate that unrolls from left to right with a shaded leading edge.
+icon: Scroll
+dependencies:
+  - motion.dev
+installer: certificate-stack
+---
+
+## Usage
+
+```tsx
+import CertificateStack from "@/components/smoothui/certificate-stack"
+
+<CertificateStack
+  date="14 December 2026"
+  issuer="Fieldwork Press"
+  name="Alex Morgan"
+/>
+```
+
+The print stays still while a shaded paper roll reveals it from left to right.
+Changing `replayKey` restarts the entrance without changing the certificate.
+
+## Accessibility
+
+The certificate stays semantic HTML. The curled edge is decorative and reduced
+motion shows the full sheet immediately. The demo uses the creator’s public portrait. Pass your own optional portrait as a React node.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/certificate-stack/index.tsx" name="CertificateStackProps" />
