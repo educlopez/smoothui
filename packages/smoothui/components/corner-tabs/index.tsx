@@ -141,7 +141,7 @@ export default function CornerTabs({
               aria-controls={`${id}-panel-${index}`}
               aria-label={item.label}
               aria-selected={selected === index}
-              className="group pointer-events-none absolute inset-0 focus-visible:outline-none"
+              className="group pointer-events-none absolute inset-0 outline-none focus-within:[--corner-focus:1]"
               id={`${id}-tab-${index}`}
               key={item.id}
               onClick={() => select(index)}
@@ -172,7 +172,7 @@ export default function CornerTabs({
                   <path d={RAIL} id={railId} />
                 </defs>
                 <path
-                  className="pointer-events-none fill-none stroke-ring opacity-0 group-focus-visible:opacity-100"
+                  className="pointer-events-none fill-none stroke-ring opacity-[var(--corner-focus,0)]"
                   d={RAIL}
                   pathLength={TRACK_LENGTH}
                   strokeDasharray={`${run} 600`}
