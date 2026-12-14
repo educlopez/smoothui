@@ -12,6 +12,127 @@ const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
   [
+    "assembly-loader",
+    { frameMs: 46, kind: "auto", minDelta: 0.001, ms: 3900, zoom: 1.24 },
+  ],
+  [
+    "bow-slider",
+    {
+      dragPath: [
+        { dx: 76, dy: 38, hold: 190 },
+        { dx: 125, dy: 64, hold: 250 },
+        { dx: 156, dy: 42, hold: 230 },
+      ],
+      frameMs: 44,
+      kind: "drag",
+      minDelta: 0.002,
+      ms: 3250,
+      selector: '[aria-label="Intensity"]',
+      startX: 0.31,
+      startY: 0.5,
+    },
+  ],
+  [
+    "folder-cascade",
+    {
+      dragPath: [
+        { hold: 370, selector: '[data-folder-path="root"]' },
+        { hold: 360, selector: '[data-folder-path="1"]' },
+        { hold: 360, selector: '[data-folder-path="1.1"]' },
+        { hold: 460, selector: '[data-folder-path="1.1.1"]' },
+      ],
+      frameMs: 50,
+      kind: "drag",
+      minDelta: 0.003,
+      ms: 4250,
+      name: "Move December.pdf",
+    },
+  ],
+  [
+    "hinged-photo",
+    {
+      dragPath: [
+        { dx: -58, dy: 0, hold: 300 },
+        { dx: -122, dy: 0, hold: 250 },
+      ],
+      frameMs: 44,
+      kind: "drag",
+      minDelta: 0.004,
+      ms: 3900,
+      selector: '[data-hinged-grab="cover"]',
+      thenClicks: [
+        {
+          delay: 740,
+          dragPath: [
+            { dx: 60, dy: 0, hold: 260 },
+            { dx: 123, dy: 0, hold: 280 },
+          ],
+          selector: '[data-hinged-grab="inner"]',
+        },
+      ],
+    },
+  ],
+  [
+    "hold-ring-button",
+    {
+      dragPath: [{ dx: 0, dy: 0, hold: 480 }],
+      frameMs: 43,
+      kind: "drag",
+      minDelta: 0.002,
+      ms: 3100,
+      name: "Next episode",
+      thenClicks: [
+        {
+          delay: 370,
+          dragPath: [{ dx: 0, dy: 0, hold: 980 }],
+          name: "Skip",
+        },
+      ],
+      zoom: 1.33,
+    },
+  ],
+  [
+    "liquid-grip",
+    {
+      dragPath: [
+        { dx: 0, dy: 76, hold: 300 },
+        { dx: 0, dy: 44, hold: 260 },
+      ],
+      frameMs: 42,
+      kind: "drag",
+      minDelta: 0.002,
+      ms: 3100,
+      name: "Resize Message",
+      startX: 0.52,
+      startY: 0.62,
+    },
+  ],
+  [
+    "notched-option",
+    {
+      frameMs: 43,
+      kind: "click",
+      minDelta: 0.002,
+      ms: 2250,
+      selector: 'label:has(input[type="checkbox"])',
+      thenClicks: [
+        { delay: 710, selector: 'label:has(input[type="checkbox"])' },
+      ],
+    },
+  ],
+  ["ripple-mesh", { frameMs: 45, kind: "auto", minDelta: 0.001, ms: 3900 }],
+  [
+    "route-matrix",
+    {
+      frameMs: 47,
+      kind: "click",
+      minDelta: 0.002,
+      ms: 2800,
+      name: "Balanced",
+      thenClicks: [{ delay: 720, name: "Quality" }],
+    },
+  ],
+  [
     "gel-type",
     {
       dragPath: [

@@ -52,6 +52,10 @@ export {
   PIXEL_FONT_5X7,
 } from "./arcade-pixel";
 export { default as AsciiRender } from "./ascii-render";
+export {
+  type AssemblyLoaderProps,
+  default as AssemblyLoader,
+} from "./assembly-loader";
 export { default as AuroraCurtain } from "./aurora-curtain";
 export { default as AuthForm } from "./auth-form";
 export {
@@ -70,6 +74,7 @@ export { type BokehFlightProps, default as BokehFlight } from "./bokeh-flight";
 export { default as Book } from "./book";
 export { default as BorderBeam } from "./border-beam";
 export { default as BottomUpLetters } from "./bottom-up-letters";
+export { type BowSliderProps, default as BowSlider } from "./bow-slider";
 export { default as Breadcrumb } from "./breadcrumb";
 export { default as BreakableVinyl } from "./breakable-vinyl";
 export { default as BreakpointIndicator } from "./breakpoint-indicator";
@@ -222,6 +227,10 @@ export {
 export { default as FocusBlurResolve } from "./focus-blur-resolve";
 export { default as FocusCursor, type FocusCursorProps } from "./focus-cursor";
 export { default as FocusImage, type FocusImageProps } from "./focus-image";
+export {
+  default as FolderCascade,
+  type FolderCascadeProps,
+} from "./folder-cascade";
 export { default as FolderReveal } from "./folder-reveal";
 export {
   default as FoldingAtlas,
@@ -252,6 +261,11 @@ export {
   default as HelpfulPulse,
   type HelpfulPulseProps,
 } from "./helpful-pulse";
+export { default as HingedPhoto, type HingedPhotoProps } from "./hinged-photo";
+export {
+  default as HoldRingButton,
+  type HoldRingButtonProps,
+} from "./hold-ring-button";
 export { default as HolographicFoil } from "./holographic-foil";
 export { default as HoverExpand } from "./hover-expand";
 export { default as HoverImageList } from "./hover-image-list";
@@ -298,6 +312,7 @@ export {
   default as LiquidCluster,
   type LiquidClusterProps,
 } from "./liquid-cluster";
+export { default as LiquidGrip, type LiquidGripProps } from "./liquid-grip";
 export { default as LiquidMetal } from "./liquid-metal";
 export {
   default as LoupeCaption,
@@ -372,6 +387,10 @@ export {
   NavigationMenuTrigger,
   NavigationMenuViewport,
 } from "./navigation-menu";
+export {
+  default as NotchedOption,
+  type NotchedOptionProps,
+} from "./notched-option";
 export {
   default as NumberField,
   NumberFieldDecrement,
@@ -507,11 +526,13 @@ export {
   default as RippleMark,
   type RippleMarkProps,
 } from "./ripple-mark";
+export { default as RippleMesh, type RippleMeshProps } from "./ripple-mesh";
 export {
   default as RockerSwitch,
   type RockerSwitchProps,
 } from "./rocker-switch";
 export { default as RollingText } from "./rolling-text";
+export { default as RouteMatrix, type RouteMatrixProps } from "./route-matrix";
 export { default as ScaleDownFade } from "./scale-down-fade";
 export { default as ScrambleHover } from "./scramble-hover";
 export {

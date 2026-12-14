@@ -1,0 +1,25 @@
+---
+title: Hold Ring Button
+description: A press-and-hold button with progress around its icon. Release early to cancel or keep holding to confirm.
+icon: Play
+dependencies:
+  - motion.dev
+installer: hold-ring-button
+---
+
+## Usage
+
+Place the action icon in the \`icon\` slot and use \`onHoldComplete\` for the
+confirmed action. Set \`countDown\` to drain a full ring instead of filling
+an empty one.
+
+## Accessibility
+
+Hold Space or Enter to confirm with the keyboard. Release early, press
+Escape, or move off the button while holding the pointer to cancel.
+Reduced motion keeps the hold duration and removes progress animation.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/hold-ring-button/index.tsx"
+  name="HoldRingButtonProps"
+/>

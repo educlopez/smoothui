@@ -1,0 +1,25 @@
+---
+title: Notched Option
+description: An option card whose outline curls around its selected badge without cutting into the label.
+icon: SquareCheck
+dependencies:
+  - motion.dev
+installer: notched-option
+---
+
+## Usage
+
+Use it like a native checkbox. Both checked and defaultChecked are available; Space toggles a focused option.
+
+The radius is half the badge diameter plus the gap. A 45-degree construction places the badge on the same semicircle as the corner cutout. The same SVG outline transitions from the rounded corner to the cutout. Reduced motion applies the final outline immediately.
+
+## Accessibility
+
+The card is the visible label of a native checkbox. Focus is reflected on its outline, not only on the decorative badge.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/notched-option/index.tsx"
+  name="NotchedOptionProps"
+/>
