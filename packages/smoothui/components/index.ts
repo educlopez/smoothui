@@ -38,6 +38,11 @@ export {
   type AmbientFaderProps,
   default as AmbientFader,
 } from "./ambient-fader";
+export {
+  type AnatomyDeckProps,
+  type AnatomyPart,
+  default as AnatomyDeck,
+} from "./anatomy-deck";
 export { default as AnimatedAvatarGroup } from "./animated-avatar-group";
 export { default as AnimatedFileUpload } from "./animated-file-upload";
 export { default as AnimatedList } from "./animated-list";
@@ -56,6 +61,10 @@ export {
   type AssemblyLoaderProps,
   default as AssemblyLoader,
 } from "./assembly-loader";
+export {
+  type AttachmentFillProps,
+  default as AttachmentFill,
+} from "./attachment-fill";
 export { default as AuroraCurtain } from "./aurora-curtain";
 export { default as AuthForm } from "./auth-form";
 export {
@@ -67,6 +76,10 @@ export {
   AvatarStatus,
   default as Avatar,
 } from "./avatar";
+export {
+  type BackplateComposerProps,
+  default as BackplateComposer,
+} from "./backplate-composer";
 export { default as Badge, StatusDot } from "./badge";
 // Text animation components (animate-text catalog)
 export { default as BlurOutUp } from "./blur-out-up";
@@ -124,6 +137,11 @@ export {
 export { default as ContentSkeleton } from "./content-skeleton";
 export { default as ContextMenu } from "./context-menu";
 export { default as ContributionGraph } from "./contribution-graph";
+export {
+  type CornerTab,
+  type CornerTabsProps,
+  default as CornerTabs,
+} from "./corner-tabs";
 export { default as CountBadge } from "./count-badge";
 export { default as CountryPicker } from "./country-picker";
 export { default as CoverflowCarousel } from "./coverflow-carousel";
@@ -152,6 +170,7 @@ export {
 } from "./dither-chart";
 export { default as DitherImage } from "./dither-image";
 export { default as Dock } from "./dock";
+export { type DockLedgerProps, default as DockLedger } from "./dock-ledger";
 export { default as DotMorphButton } from "./dot-morph-button";
 export {
   type DownloadFoldProps,
@@ -309,6 +328,10 @@ export {
 } from "./lenticular-print";
 export { default as LineByLineSlide } from "./line-by-line-slide";
 export {
+  default as LinkedColumns,
+  type LinkedColumnsProps,
+} from "./linked-columns";
+export {
   default as LiquidCluster,
   type LiquidClusterProps,
 } from "./liquid-cluster";
@@ -421,6 +444,7 @@ export {
 export { default as Pagination } from "./pagination";
 export { default as PaperFan, type PaperFanProps } from "./paper-fan";
 export { default as PaperFans, type PaperFansProps } from "./paper-fans";
+export { default as PaperToss, type PaperTossProps } from "./paper-toss";
 export { default as ParallaxLayers } from "./parallax-layers";
 export {
   default as ParticleAtlas,
@@ -476,6 +500,11 @@ export { default as PriceFlow } from "./price-flow";
 export { default as PrintStack, type PrintStackProps } from "./print-stack";
 export { default as PrismBeam, type PrismBeamProps } from "./prism-beam";
 export { default as PrismCursor, type PrismCursorProps } from "./prism-cursor";
+export {
+  default as PrismMosaic,
+  type PrismMosaicProps,
+  type PrismTile,
+} from "./prism-mosaic";
 export { default as PrismReel, type PrismReelProps } from "./prism-reel";
 export { default as PrismSweepTransition } from "./prism-sweep-transition";
 export { default as ProductCard } from "./product-card";
@@ -633,6 +662,11 @@ export {
 export { default as StaggerFromCenter } from "./stagger-from-center";
 export { default as StaggerFromEdges } from "./stagger-from-edges";
 export {
+  default as StepLayers,
+  type StepLayer,
+  type StepLayersProps,
+} from "./step-layers";
+export {
   default as StretchStepper,
   type StretchStepperProps,
 } from "./stretch-stepper";
@@ -720,6 +754,10 @@ export { default as UndoRow, type UndoRowProps } from "./undo-row";
 export { default as UnlockFaceId } from "./unlock-face-id";
 export { default as UserAccountAvatar } from "./user-account-avatar";
 export { default as VectorEditorToolbar } from "./vector-editor-toolbar";
+export {
+  default as VelocityPrints,
+  type VelocityPrintsProps,
+} from "./velocity-prints";
 export { default as VelvetOrbit, type VelvetOrbitProps } from "./velvet-orbit";
 export { default as VideoAmbient } from "./video-ambient";
 export { default as VideoModal } from "./video-modal";

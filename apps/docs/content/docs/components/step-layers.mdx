@@ -1,0 +1,21 @@
+---
+title: Step Layers
+description: An isometric stack that lifts the active step to reveal its details.
+icon: Layers2
+dependencies:
+  - motion.dev
+installer: step-layers
+---
+
+## Usage
+
+Pass a list of up to four steps and drive activeIndex from the current workflow state. Each step has a label, a decorative mark and its own detail content.
+
+## Accessibility
+
+The figure caption exposes the active step. If the stack drives a workflow, pair it with the workflow’s own controls and keep the step details available in normal reading order.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/step-layers/index.tsx"
+  name="StepLayersProps"
+/>

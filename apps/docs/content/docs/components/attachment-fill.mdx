@@ -1,0 +1,21 @@
+---
+title: Attachment Fill
+description: Show upload progress inside the attachment thumbnail, with accessible removal and settled states.
+icon: Paperclip
+dependencies:
+  - motion.dev
+installer: attachment-fill
+---
+
+## Usage
+
+Pass one entry per file, with progress from 0 to 1. Set its status when the server confirms the upload or returns an error. The primitive does not handle transport; the example simulates progress locally.
+
+## Accessibility
+
+A named progress indicator exposes each active upload. Remove buttons remain available on touch and keyboard focus; keyboard removal moves focus to the next attachment when one exists.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/attachment-fill/index.tsx"
+  name="AttachmentFillProps"
+/>
