@@ -201,6 +201,12 @@ Use the relevant project skills under `.agents/skills/<name>/SKILL.md`. These ar
 
 ## Demo craft
 
+When a demo depicts a person, use a real photograph for the avatar or portrait
+by default. Use a licensed or owned local image and record its source in
+`docs/contributing/media-provenance/`. Reserve illustrations, initials and
+gradient placeholders for deliberate art direction or a documented fallback
+state, not the default demo.
+
 Before adding or changing an example in `apps/docs/examples/`, read
 `.agents/skills/smoothui-demo-craft/SKILL.md`. Keep explanatory copy in the docs,
 not the demo stage; keep real component copy and accessible labels.

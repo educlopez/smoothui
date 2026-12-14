@@ -1,0 +1,24 @@
+---
+title: Flow Hint
+description: Carry a single elastic hint between buttons on a vertical rail.
+icon: PanelLeft
+dependencies:
+  - motion.dev
+installer: flow-hint
+---
+
+## Usage
+
+```tsx
+import FlowHint from "@/components/smoothui/flow-hint"
+
+<FlowHint items={items} />
+```
+
+## Accessibility
+
+Buttons retain accessible labels and usable focus when hints are hidden. The floating hint is decorative. When focus is on the rail, Command or Control plus a supplied shortcut activates the corresponding item; the rail does not register global shortcuts.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/flow-hint/index.tsx" name="FlowHintProps" />

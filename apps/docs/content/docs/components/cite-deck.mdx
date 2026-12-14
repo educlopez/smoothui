@@ -1,0 +1,24 @@
+---
+title: Cite Deck
+description: Open paged sources directly above an inline citation.
+icon: Files
+dependencies:
+  - motion.dev
+installer: cite-deck
+---
+
+## Usage
+
+```tsx
+import CiteDeck from "@/components/smoothui/cite-deck"
+
+<CiteDeck sections={sections} />
+```
+
+## Accessibility
+
+Point at a citation to preview it, or activate to hold it open. Arrow Down from the held chip enters the source card, Escape closes it. Previous and Next browse sources without moving the answer.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/cite-deck/index.tsx" name="CiteDeckProps" />

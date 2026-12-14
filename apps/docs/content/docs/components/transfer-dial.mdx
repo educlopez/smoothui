@@ -1,0 +1,22 @@
+---
+title: Transfer Dial
+description: Track a transfer in a dotted ring with a dot-matrix completion mark.
+icon: Download
+installer: transfer-dial
+---
+
+## Usage
+
+```tsx
+import TransferDial from "@/components/smoothui/transfer-dial"
+
+<TransferDial label="Field archive" progress={63} transferred="0.13 GB" />
+```
+
+## Accessibility
+
+Supply progress and status from your own transfer. The progressbar exposes a value independently of the dots. The example uses simulated transfer data.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/transfer-dial/index.tsx" name="TransferDialProps" />
