@@ -42,10 +42,9 @@ export interface PhototabProps {
 const WHITESPACE = /\s+/g;
 
 /**
- * Radix derives the trigger/panel element ids from the tab value, and an id may
- * not contain whitespace — a multi-word tab name such as "Tab 1" produced an
- * `aria-controls` that resolved to nothing, breaking the tab/panel pairing for
- * assistive tech. Values are slugged so the generated ids stay valid.
+ * Element ids derived from tab values may not contain whitespace — a multi-word
+ * tab name such as "Tab 1" would produce an invalid `aria-controls` reference.
+ * Values are slugged so the generated ids stay valid.
  */
 const toTabValue = (name: string) => name.replace(WHITESPACE, "-");
 
@@ -158,7 +157,7 @@ export default function Phototab({
             }}
             value={toTabValue(tab.name)}
           >
-            <span className="relative z-10 rounded-full focus:outline-none">
+            <span className="relative z-10 rounded-full">
               {tab.icon}
               <span className="sr-only">{tab.name}</span>
             </span>

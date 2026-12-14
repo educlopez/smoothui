@@ -115,7 +115,6 @@ export const NavigationMenuTrigger = ({
   >
     {(state) => (
       <>
-        {" "}
         {typeof children === "function" ? children(state) : (children ?? null)}
         <NavPrimitiveIcon className="relative top-px transition-transform duration-200 ease-out data-popup-open:rotate-180 motion-reduce:transition-none">
           <CaretDownIcon />
@@ -152,14 +151,18 @@ export const NavigationMenuLink = ({
 
 export const NavigationMenuViewport = ({
   className,
+  collisionPadding = 16,
+  sideOffset = 8,
   ...props
 }: NavigationMenuViewportProps) => (
   <NavPrimitiveViewport
     className={cn(
-      "relative h-[var(--popup-height)] w-[var(--popup-width)] overflow-hidden transition-[width,height] duration-200 ease-out motion-reduce:transition-none",
+      "overlay-surface relative h-[var(--popup-height)] w-[var(--popup-width)] origin-[var(--transform-origin)] overflow-hidden rounded-xl border bg-popover text-popover-foreground transition-[width,height,scale,opacity] duration-200 ease-out data-ending-style:scale-[0.98] data-starting-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
       className
     )}
+    collisionPadding={collisionPadding}
     data-slot="navigation-menu-viewport"
+    sideOffset={sideOffset}
     {...props}
   />
 );

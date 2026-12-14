@@ -332,7 +332,7 @@ const ToolPalette = ({
               aria-pressed={isSelected}
               className={cn(
                 "relative flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full",
-                "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] outline-none dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)]",
+                "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)]",
                 "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               )}
               // biome-ignore lint/suspicious/noArrayIndexKey: palette is a flat color list with no stable id and colors may repeat
@@ -384,7 +384,7 @@ const ToolPalette = ({
               }
               aria-pressed={isActive}
               className={cn(
-                "relative cursor-pointer rounded-md px-2.5 py-1.5 font-medium text-xs outline-none",
+                "relative cursor-pointer rounded-md px-2.5 py-1.5 font-medium text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
                 "transition-colors duration-150 ease-out",
                 "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
                 isActive

@@ -352,7 +352,7 @@ export default function Select({
         <button
           aria-selected={isSelected}
           className={cn(
-            "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-left text-sm outline-hidden",
+            "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-left text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
             "transition-colors",
             opt.disabled
               ? "pointer-events-none opacity-50"

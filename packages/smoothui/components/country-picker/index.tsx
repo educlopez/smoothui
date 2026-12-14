@@ -439,7 +439,7 @@ const CountryPicker = ({
                   aria-controls={listboxId}
                   aria-expanded={open}
                   aria-label="Search countries"
-                  className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm"
+                  className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:text-sm"
                   onChange={(event) => handleQueryChange(event.target.value)}
                   onKeyDown={handleInputKeyDown}
                   placeholder={placeholder}

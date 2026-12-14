@@ -123,7 +123,7 @@ const ChatTemplate = ({
               animate={{ opacity: 1, x: 0 }}
               aria-label="Conversations"
               aria-modal="true"
-              className="absolute inset-y-0 left-0 z-30 flex outline-none md:hidden"
+              className="absolute inset-y-0 left-0 z-30 flex outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:hidden"
               exit={
                 shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: "-100%" }
               }

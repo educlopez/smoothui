@@ -398,7 +398,7 @@ export default function CardSwipeDeck({
     <div
       aria-label="Swipeable card deck"
       className={cn(
-        "relative h-[480px] w-[340px] max-w-full touch-pan-y outline-none",
+        "relative h-[480px] w-[340px] max-w-full touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className
       )}
       onKeyDown={handleKeyDown}
