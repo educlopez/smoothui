@@ -1,795 +1,289 @@
 {
   "agent-avatar": [],
-  "ai-approval": [
-    "motion"
-  ],
-  "ai-artifact": [
-    "motion"
-  ],
-  "ai-branch": [
-    "motion"
-  ],
-  "ai-citation": [
-    "motion"
-  ],
-  "ai-context-meter": [
-    "motion"
-  ],
-  "ai-conversation": [
-    "motion"
-  ],
-  "ai-diff": [
-    "motion"
-  ],
-  "ai-loader": [
-    "motion"
-  ],
+  "ai-approval": ["motion"],
+  "ai-artifact": ["motion"],
+  "ai-branch": ["motion"],
+  "ai-citation": ["motion"],
+  "ai-context-meter": ["motion"],
+  "ai-conversation": ["motion"],
+  "ai-diff": ["motion"],
+  "ai-loader": ["motion"],
   "ai-message": [],
-  "ai-orb-face": [
-    "motion"
-  ],
-  "ai-prompt-input": [
-    "motion"
-  ],
-  "ai-reasoning": [
-    "motion"
-  ],
-  "ai-response": [
-    "motion"
-  ],
-  "ai-sources": [
-    "motion"
-  ],
-  "ai-suggestions": [
-    "motion"
-  ],
-  "ai-task-list": [
-    "motion"
-  ],
-  "ai-tool-call": [
-    "motion"
-  ],
-  "alloy-surface": [
-    "motion"
-  ],
-  "ambient-fader": [
-    "motion"
-  ],
-  "animated-avatar-group": [
-    "motion"
-  ],
-  "animated-file-upload": [
-    "motion"
-  ],
-  "animated-list": [
-    "motion"
-  ],
-  "animated-stepper": [
-    "motion"
-  ],
-  "animated-tags": [
-    "motion"
-  ],
-  "aperture-blur-transition": [
-    "shaders"
-  ],
-  "app-download-stack": [
-    "motion"
-  ],
-  "apple-invites": [
-    "motion"
-  ],
-  "apricot-veil": [
-    "shaders"
-  ],
-  "arcade-pixel": [
-    "motion"
-  ],
-  "ascii-render": [
-    "motion",
-    "shaders"
-  ],
-  "aurora-curtain": [
-    "shaders"
-  ],
-  "auth-form": [
-    "motion"
-  ],
-  "blur-out-up": [
-    "motion"
-  ],
+  "ai-orb-face": ["motion"],
+  "ai-prompt-input": ["motion"],
+  "ai-reasoning": ["motion"],
+  "ai-response": ["motion"],
+  "ai-sources": ["motion"],
+  "ai-suggestions": ["motion"],
+  "ai-task-list": ["motion"],
+  "ai-tool-call": ["motion"],
+  "alloy-surface": ["motion"],
+  "ambient-fader": ["motion"],
+  "animated-avatar-group": ["motion"],
+  "animated-file-upload": ["motion"],
+  "animated-list": ["motion"],
+  "animated-stepper": ["motion"],
+  "animated-tags": ["motion"],
+  "aperture-blur-transition": ["shaders"],
+  "app-download-stack": ["motion"],
+  "apple-invites": ["motion"],
+  "apricot-veil": ["shaders"],
+  "arcade-pixel": ["motion"],
+  "ascii-render": ["motion", "shaders"],
+  "aurora-curtain": ["shaders"],
+  "auth-form": ["motion"],
+  "blur-out-up": ["motion"],
   "bokeh-flight": [],
   "book": [],
   "border-beam": [],
-  "bottom-up-letters": [
-    "motion"
-  ],
-  "breakable-vinyl": [
-    "motion"
-  ],
-  "breakpoint-indicator": [
-    "motion"
-  ],
-  "button-copy": [
-    "motion"
-  ],
-  "card-swipe-deck": [
-    "motion"
-  ],
-  "ceramic-tide": [
-    "shaders"
-  ],
-  "chroma-blur-transition": [
-    "shaders"
-  ],
-  "chroma-vault": [
-    "shaders"
-  ],
-  "cinder-card": [
-    "motion"
-  ],
-  "cite-deck": [
-    "motion"
-  ],
-  "clip-corners-button": [
-    "motion"
-  ],
+  "bottom-up-letters": ["motion"],
+  "breakable-vinyl": ["motion"],
+  "breakpoint-indicator": ["motion"],
+  "button-copy": ["motion"],
+  "card-swipe-deck": ["motion"],
+  "ceramic-tide": ["shaders"],
+  "chroma-blur-transition": ["shaders"],
+  "chroma-vault": ["shaders"],
+  "cinder-card": ["motion"],
+  "cite-deck": ["motion"],
+  "clip-corners-button": ["motion"],
   "cloth-drape": [],
-  "colour-window": [
-    "shaders"
-  ],
-  "contact-cursor": [
-    "shaders"
-  ],
+  "colour-window": ["shaders"],
+  "contact-cursor": ["shaders"],
   "content-skeleton": [],
-  "contribution-graph": [
-    "motion"
-  ],
-  "count-badge": [
-    "motion"
-  ],
-  "country-picker": [
-    "motion"
-  ],
-  "coverflow-carousel": [
-    "motion"
-  ],
+  "contribution-graph": ["motion"],
+  "count-badge": ["motion"],
+  "country-picker": ["motion"],
+  "coverflow-carousel": ["motion"],
   "crystal-lettering": [],
-  "crystal-loupe": [
-    "html-in-canvas",
-    "shaders"
-  ],
-  "cursor-follow": [
-    "motion"
-  ],
+  "crystal-loupe": ["html-in-canvas", "shaders"],
+  "cursor-follow": ["motion"],
   "cursor-image-trail": [],
-  "depth-parallax-words": [
-    "motion"
-  ],
-  "detent-dial": [
-    "motion"
-  ],
-  "detent-picker": [
-    "motion"
-  ],
-  "digit-roll": [
-    "motion"
-  ],
+  "depth-parallax-words": ["motion"],
+  "detent-dial": ["motion"],
+  "detent-picker": ["motion"],
+  "digit-roll": ["motion"],
   "dither-chart": [],
-  "dither-image": [
-    "motion",
-    "shaders"
-  ],
-  "dock": [
-    "motion"
-  ],
-  "dot-morph-button": [
-    "motion"
-  ],
-  "download-fold": [
-    "motion"
-  ],
+  "dither-image": ["motion", "shaders"],
+  "dock": ["motion"],
+  "dot-morph-button": ["motion"],
+  "download-fold": ["motion"],
   "drawing-cursor": [],
   "drift-pool": [],
-  "duration-picker": [
-    "motion"
-  ],
-  "dust-away": [
-    "motion"
-  ],
-  "dynamic-island": [
-    "motion",
-    "shaders"
-  ],
-  "echo-basin": [
-    "html-in-canvas",
-    "shaders"
-  ],
-  "echo-rings": [
-    "motion"
-  ],
-  "element-flow": [
-    "motion"
-  ],
-  "ember-coast": [
-    "shaders"
-  ],
+  "duration-picker": ["motion"],
+  "dust-away": ["motion"],
+  "dynamic-island": ["motion", "shaders"],
+  "echo-basin": ["html-in-canvas", "shaders"],
+  "echo-rings": ["motion"],
+  "element-flow": ["motion"],
+  "ember-coast": ["shaders"],
   "emboss-surface": [],
-  "emoji-reaction": [
-    "motion"
-  ],
-  "expandable-cards": [
-    "motion"
-  ],
-  "expandable-navbar": [
-    "motion"
-  ],
-  "exposure-slider": [
-    "motion"
-  ],
-  "facet-drift": [
-    "html-in-canvas",
-    "shaders"
-  ],
-  "fade-through": [
-    "motion"
-  ],
-  "fanned-prints": [
-    "motion"
-  ],
-  "favicon-search": [
-    "motion"
-  ],
-  "figma-comment": [
-    "motion"
-  ],
-  "file-tree": [
-    "motion"
-  ],
-  "flex-reel": [
-    "gsap"
-  ],
-  "float-input": [
-    "motion"
-  ],
-  "floating-navbar": [
-    "motion"
-  ],
-  "flow-hint": [
-    "motion"
-  ],
-  "fluid-hover-highlight": [
-    "motion"
-  ],
-  "focus-blur-resolve": [
-    "motion"
-  ],
-  "focus-cursor": [
-    "shaders"
-  ],
-  "focus-image": [
-    "motion"
-  ],
-  "folder-reveal": [
-    "motion"
-  ],
-  "folding-atlas": [
-    "motion"
-  ],
-  "form": [
-    "motion"
-  ],
-  "github-stars-animation": [
-    "motion"
-  ],
-  "glass-card": [
-    "motion"
-  ],
+  "emoji-reaction": ["motion"],
+  "expandable-cards": ["motion"],
+  "expandable-navbar": ["motion"],
+  "exposure-slider": ["motion"],
+  "facet-drift": ["html-in-canvas", "shaders"],
+  "fade-through": ["motion"],
+  "fanned-prints": ["motion"],
+  "favicon-search": ["motion"],
+  "figma-comment": ["motion"],
+  "file-tree": ["motion"],
+  "flex-reel": ["gsap"],
+  "float-input": ["motion"],
+  "floating-navbar": ["motion"],
+  "flow-hint": ["motion"],
+  "fluid-hover-highlight": ["motion"],
+  "focus-blur-resolve": ["motion"],
+  "focus-cursor": ["shaders"],
+  "focus-image": ["motion"],
+  "folder-reveal": ["motion"],
+  "folding-atlas": ["motion"],
+  "form": ["motion"],
+  "github-stars-animation": ["motion"],
+  "glass-card": ["motion"],
   "glow-hover-card": [],
-  "glyph-bloom": [
-    "shaders"
-  ],
+  "glyph-bloom": ["shaders"],
   "gooey-filter": [],
-  "gooey-popover": [
-    "gsap"
-  ],
+  "gooey-popover": ["gsap"],
   "gravity-letters": [],
-  "gravity-stars": [
-    "shaders"
-  ],
-  "grid-loader": [
-    "motion"
-  ],
-  "helpful-pulse": [
-    "motion"
-  ],
-  "holographic-foil": [
-    "motion"
-  ],
-  "hover-expand": [
-    "motion"
-  ],
-  "hover-image-list": [
-    "motion"
-  ],
-  "image-generation-panel": [
-    "motion"
-  ],
-  "image-metadata-preview": [
-    "motion"
-  ],
-  "infinite-slider": [
-    "motion"
-  ],
-  "ink-invert-cursor": [
-    "motion"
-  ],
-  "ink-studio": [
-    "motion"
-  ],
-  "inline-testimonials": [
-    "motion"
-  ],
-  "interactive-image-selector": [
-    "motion"
-  ],
-  "ion-tunnel": [
-    "shaders"
-  ],
-  "iris-folds": [
-    "shaders"
-  ],
-  "jade-core": [
-    "shaders"
-  ],
-  "job-listing-component": [
-    "motion"
-  ],
-  "kinetic-center-build": [
-    "motion"
-  ],
-  "kinetic-echo": [
-    "motion"
-  ],
-  "kinetic-type-scroll": [
-    "motion"
-  ],
-  "lagoon-floor": [
-    "shaders"
-  ],
-  "latch-key": [
-    "motion"
-  ],
+  "gravity-stars": ["shaders"],
+  "grid-loader": ["motion"],
+  "helpful-pulse": ["motion"],
+  "holographic-foil": ["motion"],
+  "hover-expand": ["motion"],
+  "hover-image-list": ["motion"],
+  "image-generation-panel": ["motion"],
+  "image-metadata-preview": ["motion"],
+  "infinite-slider": ["motion"],
+  "ink-invert-cursor": ["motion"],
+  "ink-studio": ["motion"],
+  "inline-testimonials": ["motion"],
+  "interactive-image-selector": ["motion"],
+  "ion-tunnel": ["shaders"],
+  "iris-folds": ["shaders"],
+  "jade-core": ["shaders"],
+  "job-listing-component": ["motion"],
+  "kinetic-center-build": ["motion"],
+  "kinetic-echo": ["motion"],
+  "kinetic-type-scroll": ["motion"],
+  "lagoon-floor": ["shaders"],
+  "latch-key": ["motion"],
   "lens-line": [],
-  "lenticular-print": [
-    "motion"
-  ],
-  "line-by-line-slide": [
-    "motion"
-  ],
-  "liquid-cluster": [
-    "motion"
-  ],
-  "liquid-metal": [
-    "shaders"
-  ],
-  "loupe-caption": [
-    "motion"
-  ],
-  "lunar-transit": [
-    "shaders"
-  ],
+  "lenticular-print": ["motion"],
+  "line-by-line-slide": ["motion"],
+  "liquid-cluster": ["motion"],
+  "liquid-metal": ["shaders"],
+  "loupe-caption": ["motion"],
+  "lunar-transit": ["shaders"],
   "mac-terminal": [],
-  "magnetic-button": [
-    "motion"
-  ],
-  "magnetic-field": [
-    "motion"
-  ],
-  "mail-pocket": [
-    "motion"
-  ],
-  "marker-swipe": [
-    "motion"
-  ],
-  "mask-reveal-up": [
-    "motion"
-  ],
-  "meadow-type": [
-    "shaders"
-  ],
-  "mercury-knot": [
-    "shaders"
-  ],
-  "micro-scale-fade": [
-    "motion"
-  ],
-  "mist-pines": [
-    "shaders"
-  ],
+  "magnetic-button": ["motion"],
+  "magnetic-field": ["motion"],
+  "mail-pocket": ["motion"],
+  "marker-swipe": ["motion"],
+  "mask-reveal-up": ["motion"],
+  "meadow-type": ["shaders"],
+  "mercury-knot": ["shaders"],
+  "micro-scale-fade": ["motion"],
+  "mist-pines": ["shaders"],
   "mixing-rail": [],
-  "morph-icon": [
-    "motion"
-  ],
-  "morph-surface": [
-    "motion"
-  ],
-  "morph-toggle": [
-    "motion"
-  ],
-  "motion-loader": [
-    "motion"
-  ],
-  "motion-switch": [
-    "motion"
-  ],
-  "music-toggle": [
-    "motion"
-  ],
+  "morph-icon": ["motion"],
+  "morph-surface": ["motion"],
+  "morph-toggle": ["motion"],
+  "motion-loader": ["motion"],
+  "motion-switch": ["motion"],
+  "music-toggle": ["motion"],
   "number-flow": [],
-  "orb": [
-    "shaders"
-  ],
-  "orbit-type-cursor": [
-    "motion"
-  ],
+  "orb": ["shaders"],
+  "orbit-type-cursor": ["motion"],
   "orbital-image-wheel": [],
-  "orbital-prints": [
-    "motion"
-  ],
-  "organic-merge-transition": [
-    "shaders"
-  ],
-  "otp-slots": [
-    "motion"
-  ],
-  "page-preloader": [
-    "motion"
-  ],
-  "paper-fan": [
-    "motion"
-  ],
-  "paper-fans": [
-    "shaders"
-  ],
-  "parallax-layers": [
-    "motion"
-  ],
+  "orbital-prints": ["motion"],
+  "organic-merge-transition": ["shaders"],
+  "otp-slots": ["motion"],
+  "page-preloader": ["motion"],
+  "paper-fan": ["motion"],
+  "paper-fans": ["shaders"],
+  "parallax-layers": ["motion"],
   "particle-atlas": [],
-  "peak-halo": [
-    "shaders"
-  ],
-  "pearl-press": [
-    "motion"
-  ],
+  "peak-halo": ["shaders"],
+  "pearl-press": ["motion"],
   "peelable-sticker": [],
-  "per-character-rise": [
-    "motion"
-  ],
-  "per-word-crossfade": [
-    "motion"
-  ],
-  "perspective-text-3d": [
-    "motion"
-  ],
-  "phase-ledger": [
-    "motion"
-  ],
-  "photo-stack": [
-    "motion"
-  ],
-  "phototab": [
-    "motion"
-  ],
-  "pinned-list": [
-    "motion"
-  ],
-  "pixel-brush-canvas": [
-    "motion"
-  ],
-  "pixel-delta": [
-    "shaders"
-  ],
+  "per-character-rise": ["motion"],
+  "per-word-crossfade": ["motion"],
+  "perspective-text-3d": ["motion"],
+  "phase-ledger": ["motion"],
+  "photo-stack": ["motion"],
+  "phototab": ["motion"],
+  "pinned-list": ["motion"],
+  "pixel-brush-canvas": ["motion"],
+  "pixel-delta": ["shaders"],
   "pixel-flow-field": [],
-  "pixel-loupe": [
-    "html-in-canvas",
-    "shaders"
-  ],
-  "pocket-cards": [
-    "motion"
-  ],
-  "porcelain-hills": [
-    "shaders"
-  ],
-  "power-off-slide": [
-    "motion"
-  ],
+  "pixel-loupe": ["html-in-canvas", "shaders"],
+  "pocket-cards": ["motion"],
+  "porcelain-hills": ["shaders"],
+  "power-off-slide": ["motion"],
   "preview-trail": [],
   "price-flow": [],
-  "print-stack": [
-    "motion"
-  ],
-  "prism-beam": [
-    "motion"
-  ],
-  "prism-cursor": [
-    "shaders"
-  ],
-  "prism-reel": [
-    "motion"
-  ],
-  "prism-sweep-transition": [
-    "html-in-canvas",
-    "shaders"
-  ],
-  "product-card": [
-    "motion"
-  ],
+  "print-stack": ["motion"],
+  "prism-beam": ["motion"],
+  "prism-cursor": ["shaders"],
+  "prism-reel": ["motion"],
+  "prism-sweep-transition": ["html-in-canvas", "shaders"],
+  "product-card": ["motion"],
   "progressive-blur": [],
-  "proof-cursor": [
-    "motion"
-  ],
-  "pulse-seed": [
-    "shaders"
-  ],
-  "radar-terrain": [
-    "shaders"
-  ],
-  "radial-circles-transition": [
-    "shaders"
-  ],
-  "rain-cursor": [
-    "shaders"
-  ],
-  "ransom-note": [
-    "motion"
-  ],
-  "raster-swell": [
-    "shaders"
-  ],
-  "ratio-frame": [
-    "motion"
-  ],
-  "reaction-picker": [
-    "motion"
-  ],
-  "reed-cursor": [
-    "shaders"
-  ],
-  "refracted-compare": [
-    "shaders"
-  ],
+  "proof-cursor": ["motion"],
+  "pulse-seed": ["shaders"],
+  "radar-terrain": ["shaders"],
+  "radial-circles-transition": ["shaders"],
+  "rain-cursor": ["shaders"],
+  "ransom-note": ["motion"],
+  "raster-swell": ["shaders"],
+  "ratio-frame": ["motion"],
+  "reaction-picker": ["motion"],
+  "reed-cursor": ["shaders"],
+  "refracted-compare": ["shaders"],
   "responsive-combobox": [],
-  "reveal-text": [
-    "motion"
-  ],
-  "reviews-carousel": [
-    "motion"
-  ],
-  "rich-popover": [
-    "motion"
-  ],
-  "rime-pane": [
-    "html-in-canvas",
-    "shaders"
-  ],
+  "reveal-text": ["motion"],
+  "reviews-carousel": ["motion"],
+  "rich-popover": ["motion"],
+  "rime-pane": ["html-in-canvas", "shaders"],
   "ripple-mark": [],
-  "rocker-switch": [
-    "motion"
-  ],
-  "rolling-text": [
-    "motion"
-  ],
-  "scale-down-fade": [
-    "motion"
-  ],
+  "rocker-switch": ["motion"],
+  "rolling-text": ["motion"],
+  "scale-down-fade": ["motion"],
   "scramble-hover": [],
-  "scroll-image-reveal": [
-    "motion"
-  ],
-  "scroll-progress": [
-    "motion"
-  ],
-  "scroll-reveal-paragraph": [
-    "motion"
-  ],
-  "scrollable-card-stack": [
-    "motion"
-  ],
-  "scrubber": [
-    "motion"
-  ],
-  "sdf-blob-transition": [
-    "shaders"
-  ],
-  "sdf-circle-transition": [
-    "shaders"
-  ],
-  "seat-sightline": [
-    "motion"
-  ],
+  "scroll-image-reveal": ["motion"],
+  "scroll-progress": ["motion"],
+  "scroll-reveal-paragraph": ["motion"],
+  "scrollable-card-stack": ["motion"],
+  "scrubber": ["motion"],
+  "sdf-blob-transition": ["shaders"],
+  "sdf-circle-transition": ["shaders"],
+  "seat-sightline": ["motion"],
   "sector-scan": [],
-  "shader-reveal-circle-transition": [
-    "shaders"
-  ],
-  "shader-reveal-luma-transition": [
-    "shaders"
-  ],
-  "shader-reveal-noise-transition": [
-    "shaders"
-  ],
-  "shader-reveal-planetary-transition": [
-    "shaders"
-  ],
-  "shader-reveal-push-transition": [
-    "shaders"
-  ],
-  "shader-reveal-stripes-transition": [
-    "shaders"
-  ],
-  "shader-reveal-transition": [
-    "shaders"
-  ],
-  "shader-reveal-wipe-transition": [
-    "shaders"
-  ],
-  "shader-reveal-zoom-transition": [
-    "shaders"
-  ],
-  "shader-tint": [
-    "shaders"
-  ],
-  "shared-axis-x": [
-    "motion"
-  ],
-  "shared-axis-y": [
-    "motion"
-  ],
-  "shared-axis-z": [
-    "motion"
-  ],
-  "shimmer-sweep": [
-    "motion"
-  ],
-  "shine-text": [
-    "motion"
-  ],
-  "short-slide-down": [
-    "motion"
-  ],
-  "short-slide-right": [
-    "motion"
-  ],
-  "shutter-print": [
-    "motion"
-  ],
-  "signal-dunes": [
-    "shaders"
-  ],
-  "silk-loom": [
-    "shaders"
-  ],
-  "siri-orb": [
-    "motion"
-  ],
-  "slide-vault": [
-    "motion"
-  ],
-  "social-hover-card": [
-    "motion"
-  ],
-  "social-selector": [
-    "motion"
-  ],
-  "soft-blur-in": [
-    "motion"
-  ],
-  "soft-dock": [
-    "motion"
-  ],
-  "solar-blinds": [
-    "shaders"
-  ],
-  "spectral-pass": [
-    "motion",
-    "shaders"
-  ],
+  "shader-reveal-circle-transition": ["shaders"],
+  "shader-reveal-luma-transition": ["shaders"],
+  "shader-reveal-noise-transition": ["shaders"],
+  "shader-reveal-planetary-transition": ["shaders"],
+  "shader-reveal-push-transition": ["shaders"],
+  "shader-reveal-stripes-transition": ["shaders"],
+  "shader-reveal-transition": ["shaders"],
+  "shader-reveal-wipe-transition": ["shaders"],
+  "shader-reveal-zoom-transition": ["shaders"],
+  "shader-tint": ["shaders"],
+  "shared-axis-x": ["motion"],
+  "shared-axis-y": ["motion"],
+  "shared-axis-z": ["motion"],
+  "shimmer-sweep": ["motion"],
+  "shine-text": ["motion"],
+  "short-slide-down": ["motion"],
+  "short-slide-right": ["motion"],
+  "shutter-print": ["motion"],
+  "signal-dunes": ["shaders"],
+  "silk-loom": ["shaders"],
+  "siri-orb": ["motion"],
+  "slide-vault": ["motion"],
+  "social-hover-card": ["motion"],
+  "social-selector": ["motion"],
+  "soft-blur-in": ["motion"],
+  "soft-dock": ["motion"],
+  "solar-blinds": ["shaders"],
+  "spectral-pass": ["motion", "shaders"],
   "spectrum-link": [],
   "spin-bloom": [],
-  "spring-scale-in": [
-    "motion"
-  ],
+  "spring-scale-in": ["motion"],
   "squircle": [],
-  "stagger-from-center": [
-    "motion"
-  ],
-  "stagger-from-edges": [
-    "motion"
-  ],
+  "stagger-from-center": ["motion"],
+  "stagger-from-edges": ["motion"],
   "studio-dial": [],
-  "survey-cursor": [
-    "motion"
-  ],
-  "svg-clip-mask": [
-    "motion"
-  ],
-  "svg-draw-on-scroll": [
-    "motion"
-  ],
-  "swap-panel": [
-    "motion"
-  ],
+  "survey-cursor": ["motion"],
+  "svg-clip-mask": ["motion"],
+  "svg-draw-on-scroll": ["motion"],
+  "swap-panel": ["motion"],
   "switchboard-card": [],
-  "text-morph": [
-    "motion"
-  ],
-  "theme-toggle": [
-    "motion"
-  ],
-  "thermal-print": [
-    "html-in-canvas",
-    "shaders"
-  ],
-  "tidal-gauge": [
-    "motion"
-  ],
-  "tilt-card": [
-    "motion"
-  ],
-  "time-machine-stack": [
-    "motion"
-  ],
-  "top-down-letters": [
-    "motion"
-  ],
+  "text-morph": ["motion"],
+  "theme-toggle": ["motion"],
+  "thermal-print": ["html-in-canvas", "shaders"],
+  "tidal-gauge": ["motion"],
+  "tilt-card": ["motion"],
+  "time-machine-stack": ["motion"],
+  "top-down-letters": ["motion"],
   "transfer-dial": [],
   "tweet-card": [],
-  "type-scanner": [
-    "html-in-canvas",
-    "shaders"
-  ],
+  "type-scanner": ["html-in-canvas", "shaders"],
   "typewriter-text": [],
-  "undo-row": [
-    "motion"
-  ],
-  "unlock-face-id": [
-    "motion"
-  ],
-  "user-account-avatar": [
-    "motion"
-  ],
-  "vector-editor-toolbar": [
-    "motion"
-  ],
-  "velvet-orbit": [
-    "shaders"
-  ],
+  "undo-row": ["motion"],
+  "unlock-face-id": ["motion"],
+  "user-account-avatar": ["motion"],
+  "vector-editor-toolbar": ["motion"],
+  "velvet-orbit": ["shaders"],
   "video-ambient": [],
-  "video-modal": [
-    "motion"
-  ],
-  "voice-tide": [
-    "motion"
-  ],
-  "wallet-card": [
-    "motion"
-  ],
-  "warped-circle-transition": [
-    "shaders"
-  ],
-  "wave-shift": [
-    "motion"
-  ],
-  "wave-text": [
-    "motion"
-  ],
-  "week-rail": [
-    "motion"
-  ],
-  "width-switch": [
-    "motion"
-  ],
-  "window-light": [
-    "shaders"
-  ]
+  "video-modal": ["motion"],
+  "voice-tide": ["motion"],
+  "wallet-card": ["motion"],
+  "warped-circle-transition": ["shaders"],
+  "wave-shift": ["motion"],
+  "wave-text": ["motion"],
+  "week-rail": ["motion"],
+  "width-switch": ["motion"],
+  "window-light": ["shaders"]
 }
