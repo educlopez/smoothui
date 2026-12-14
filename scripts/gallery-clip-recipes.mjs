@@ -12,6 +12,27 @@ const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
   [
+    "week-rail",
+    {
+      dx: -185,
+      dy: 0,
+      kind: "drag",
+      ms: 1750,
+      poster: 0,
+      selector: "[data-week-rail]",
+    },
+  ],
+  [
+    "seat-sightline",
+    {
+      kind: "click",
+      ms: 4350,
+      name: "Preview",
+      poster: 0,
+      role: "button",
+    },
+  ],
+  [
     "echo-basin",
     { kind: "click", minFrames: 2, ms: 2200, poster: 6, selector: "img" },
   ],

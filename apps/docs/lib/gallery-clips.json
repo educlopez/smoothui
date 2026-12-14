@@ -278,6 +278,7 @@
   "scrubber",
   "sdf-blob-transition",
   "sdf-circle-transition",
+  "seat-sightline",
   "sector-scan",
   "select",
   "separator",
@@ -361,6 +362,7 @@
   "warped-circle-transition",
   "wave-shift",
   "wave-text",
+  "week-rail",
   "width-switch",
   "window-light"
 ]

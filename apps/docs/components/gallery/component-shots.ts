@@ -213,6 +213,7 @@ import scrollableCardStack from "./covers/components/scrollable-card-stack.webp"
 import scrubber from "./covers/components/scrubber.webp";
 import sdfBlobTransition from "./covers/components/sdf-blob-transition.webp";
 import sdfCircleTransition from "./covers/components/sdf-circle-transition.webp";
+import seatSightline from "./covers/components/seat-sightline.webp";
 import sectorScan from "./covers/components/sector-scan.webp";
 import shaderRevealCircleTransition from "./covers/components/shader-reveal-circle-transition.webp";
 import shaderRevealLumaTransition from "./covers/components/shader-reveal-luma-transition.webp";
@@ -273,6 +274,7 @@ import walletCard from "./covers/components/wallet-card.webp";
 import warpedCircleTransition from "./covers/components/warped-circle-transition.webp";
 import waveShift from "./covers/components/wave-shift.webp";
 import waveText from "./covers/components/wave-text.webp";
+import weekRail from "./covers/components/week-rail.webp";
 import widthSwitch from "./covers/components/width-switch.webp";
 import windowLight from "./covers/components/window-light.webp";
 
@@ -494,6 +496,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   scrubber,
   "sdf-blob-transition": sdfBlobTransition,
   "sdf-circle-transition": sdfCircleTransition,
+  "seat-sightline": seatSightline,
   "sector-scan": sectorScan,
   "shader-reveal-circle-transition": shaderRevealCircleTransition,
   "shader-reveal-luma-transition": shaderRevealLumaTransition,
@@ -554,6 +557,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "warped-circle-transition": warpedCircleTransition,
   "wave-shift": waveShift,
   "wave-text": waveText,
+  "week-rail": weekRail,
   "width-switch": widthSwitch,
   "window-light": windowLight,
 };

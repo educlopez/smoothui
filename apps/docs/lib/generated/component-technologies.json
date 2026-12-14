@@ -212,6 +212,7 @@
   "scrubber": ["motion"],
   "sdf-blob-transition": ["shaders"],
   "sdf-circle-transition": ["shaders"],
+  "seat-sightline": ["motion"],
   "sector-scan": [],
   "shader-reveal-circle-transition": ["shaders"],
   "shader-reveal-luma-transition": ["shaders"],
@@ -272,6 +273,7 @@
   "warped-circle-transition": ["shaders"],
   "wave-shift": ["motion"],
   "wave-text": ["motion"],
+  "week-rail": ["motion"],
   "width-switch": ["motion"],
   "window-light": ["shaders"]
 }
