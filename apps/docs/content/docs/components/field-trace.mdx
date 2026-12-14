@@ -1,0 +1,29 @@
+---
+title: Field Trace
+description: Animated connectors from a submit action to the fields that need attention.
+icon: GitBranch
+dependencies:
+  - motion.dev
+installer: field-trace
+---
+
+## Usage
+
+```tsx
+import FieldTrace from "@/components/smoothui/field-trace"
+
+<FieldTrace targets={invalidFields}>
+  <form>
+    <Input data-trace-target="email" name="email" />
+    <button data-trace-origin type="submit">Continue</button>
+  </form>
+</FieldTrace>
+```
+
+## Accessibility
+
+Pass the invalid identifiers after an attempted submit. Keep a conventional error message, aria-invalid and aria-describedby on the underlying control. The traces are decorative and never replace form validation.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/field-trace/index.tsx" name="FieldTraceProps" />

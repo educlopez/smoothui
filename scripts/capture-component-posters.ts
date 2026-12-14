@@ -293,8 +293,36 @@ const captureSlug = async (page: Page, slug: string) => {
     await wait(SETTLE_MS);
   }
 
+  let interactiveBounds: PosterBounds | undefined;
+  if (rooted && slug === "invoice-pleat") {
+    await page.getByRole("button", { name: "Get invoice" }).click();
+    await page.waitForFunction(
+      () => {
+        const sheet = document.querySelector("[data-invoice-flat]");
+        return sheet && getComputedStyle(sheet).opacity === "1";
+      },
+      undefined,
+      { timeout: 4500 }
+    );
+    interactiveBounds = await page
+      .locator("[data-invoice-flat]")
+      .evaluate((sheet) => {
+        const rect = sheet.getBoundingClientRect();
+        return {
+          bottom: rect.bottom,
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          viewportHeight: innerHeight,
+          viewportWidth: innerWidth,
+        };
+      });
+  }
+  if (rooted && slug === "certificate-stack") {
+    await page.locator('[data-certificate-state="settled"]').waitFor();
+  }
   let bounds: PosterBounds = rooted
-    ? await measure(page)
+    ? (interactiveBounds ?? (await measure(page)))
     : {
         bottom: 0,
         left: 0,
@@ -437,7 +465,6 @@ const main = async () => {
               continue;
             }
             try {
-              // biome-ignore lint/performance/noAwaitInLoops: one page captures slugs one after another
               await captureSlug(page, slug);
               console.log(`  ${index + 1}/${pending.length} ${slug}`);
             } catch (error) {

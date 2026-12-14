@@ -77,6 +77,10 @@ export { default as ButtonCopy } from "./button-copy";
 export { default as Calendar } from "./calendar";
 export { default as CardSwipeDeck } from "./card-swipe-deck";
 export { type CeramicTideProps, default as CeramicTide } from "./ceramic-tide";
+export {
+  type CertificateStackProps,
+  default as CertificateStack,
+} from "./certificate-stack";
 export { default as Checkbox } from "./checkbox";
 export { CheckboxGroup, CheckboxGroupItem } from "./checkbox-group";
 export { default as ChromaBlurTransition } from "./chroma-blur-transition";
@@ -131,6 +135,7 @@ export { default as CursorImageTrail } from "./cursor-image-trail";
 export { default as DepthParallaxWords } from "./depth-parallax-words";
 export { type DetentDialProps, default as DetentDial } from "./detent-dial";
 export {
+  type DetentPickerOption,
   type DetentPickerProps,
   default as DetentPicker,
 } from "./detent-picker";
@@ -190,7 +195,12 @@ export {
   FieldError,
   FieldLabel,
 } from "./field";
+export { default as FieldTrace, type FieldTraceProps } from "./field-trace";
 export { default as FigmaComment } from "./figma-comment";
+export {
+  default as FilamentTimer,
+  type FilamentTimerProps,
+} from "./filament-timer";
 export { default as FileTree } from "./file-tree";
 export {
   default as FlexReel,
@@ -260,6 +270,10 @@ export {
   InputGroupText,
 } from "./input-group";
 export { default as InteractiveImageSelector } from "./interactive-image-selector";
+export {
+  default as InvoicePleat,
+  type InvoicePleatProps,
+} from "./invoice-pleat";
 export { default as IonTunnel, type IonTunnelProps } from "./ion-tunnel";
 export { default as IrisFolds, type IrisFoldsProps } from "./iris-folds";
 export { default as JadeCore, type JadeCoreProps } from "./jade-core";
@@ -299,6 +313,7 @@ export { default as MailPocket, type MailPocketProps } from "./mail-pocket";
 export { default as MarkerSwipe, type MarkerSwipeProps } from "./marker-swipe";
 export { default as MaskRevealUp } from "./mask-reveal-up";
 export { default as MeadowType, type MeadowTypeProps } from "./meadow-type";
+export { default as MeasureLens, type MeasureLensProps } from "./measure-lens";
 export {
   default as Menubar,
   MenubarContent,
@@ -398,10 +413,15 @@ export { default as PerCharacterRise } from "./per-character-rise";
 export { default as PerWordCrossfade } from "./per-word-crossfade";
 export { default as PerspectiveText3D } from "./perspective-text-3d";
 export { default as PhaseLedger, type PhaseLedgerProps } from "./phase-ledger";
+export { default as PhotoReflow, type PhotoReflowProps } from "./photo-reflow";
 export { default as PhotoStack } from "./photo-stack";
 export { default as Phototab } from "./phototab";
 export { default as PinnedList } from "./pinned-list";
 export { default as PixelBrushCanvas } from "./pixel-brush-canvas";
+export {
+  default as PixelCascade,
+  type PixelCascadeProps,
+} from "./pixel-cascade";
 export { default as PixelDelta, type PixelDeltaProps } from "./pixel-delta";
 export { default as PixelFlowField } from "./pixel-flow-field";
 export { default as PixelLoupe, type PixelLoupeProps } from "./pixel-loupe";
@@ -456,6 +476,7 @@ export {
 } from "./radar-terrain";
 export { default as RadialCirclesTransition } from "./radial-circles-transition";
 export { default as RadioGroup, Radio } from "./radio-group";
+export { default as RailDrawer, type RailDrawerProps } from "./rail-drawer";
 export { default as RainCursor, type RainCursorProps } from "./rain-cursor";
 export {
   createSeededRandom,
@@ -589,6 +610,10 @@ export {
 } from "./squircle";
 export { default as StaggerFromCenter } from "./stagger-from-center";
 export { default as StaggerFromEdges } from "./stagger-from-edges";
+export {
+  default as StretchStepper,
+  type StretchStepperProps,
+} from "./stretch-stepper";
 export { default as StudioDial, type StudioDialProps } from "./studio-dial";
 export {
   default as SurveyCursor,

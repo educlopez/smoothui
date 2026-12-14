@@ -48,21 +48,56 @@ function run(command, values) {
 }
 
 async function clickFollowups(page, recipe) {
-  for (const step of recipe.thenClicks ?? []) {
-    // biome-ignore lint/performance/noAwaitInLoops: each action must follow the preceding motion.
+  for (const step of recipe.thenClicks ??
+    (recipe.thenClick ? [recipe.thenClick] : [])) {
     await sleep(step.delay);
-    await page
-      .getByRole("button", { exact: true, name: step.name })
-      .first()
-      .click({ timeout: 1100 });
+    if (step.key) {
+      await page.keyboard.press(step.key);
+      continue;
+    }
+    const target = step.selector
+      ? page.locator(step.selector).first()
+      : page
+          .getByRole(step.role ?? "button", { exact: true, name: step.name })
+          .first();
+    if (step.dragPath) {
+      await dragGesture(page, step, target);
+    } else if (step.fill !== undefined) {
+      await target.fill(step.fill, { timeout: 1100 });
+    } else if (step.hover) {
+      await target.hover({ position: step.position, timeout: 1100 });
+    } else {
+      await target.click({ timeout: 1100 });
+    }
   }
+}
+
+async function dragGesture(page, recipe, target) {
+  const box = await target.boundingBox({ timeout: 1100 });
+  if (!box) {
+    throw new Error("No object to drag");
+  }
+  const x = box.x + box.width * (recipe.startX ?? 0.62);
+  const y = box.y + box.height * (recipe.startY ?? 0.55);
+  const path = recipe.dragPath ?? [
+    { dx: recipe.dx ?? 72, dy: recipe.dy ?? -52 },
+  ];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  for (const point of path) {
+    await page.mouse.move(x + point.dx, y + point.dy, { steps: 14 });
+    if (point.hold) {
+      await sleep(point.hold);
+    }
+  }
+  await page.mouse.up();
 }
 
 async function act(page, recipe) {
   const target = recipe.selector
     ? page.locator(recipe.selector).first()
     : page
-        .getByRole(recipe.role, { name: recipe.name })
+        .getByRole(recipe.role ?? "button", { name: recipe.name })
         .filter({ visible: true })
         .first();
 
@@ -232,21 +267,10 @@ async function act(page, recipe) {
       await page.locator("input").first().focus({ timeout: 1100 });
       await page.keyboard.type(recipe.name, { delay: 92 });
       break;
-    case "drag": {
-      const box = await target.boundingBox({ timeout: 1100 });
-      if (!box) {
-        throw new Error("No object to drag");
-      }
-      const x = box.x + box.width * 0.62;
-      const y = box.y + box.height * 0.55;
-      await page.mouse.move(x, y);
-      await page.mouse.down();
-      await page.mouse.move(x + (recipe.dx ?? 72), y + (recipe.dy ?? -52), {
-        steps: 14,
-      });
-      await page.mouse.up();
+    case "drag":
+      await dragGesture(page, recipe, target);
+      await clickFollowups(page, recipe);
       break;
-    }
     default:
       throw new Error("No reviewed action");
   }
@@ -330,7 +354,10 @@ async function capture(page, slug, recipe, folder) {
     });
     frames.push(frame);
     await sleep(
-      Math.max(0, start + frames.length * FRAME_MS - performance.now())
+      Math.max(
+        0,
+        start + frames.length * (recipe.frameMs ?? FRAME_MS) - performance.now()
+      )
     );
   }
   await interaction;

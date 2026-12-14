@@ -12,6 +12,175 @@ const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
   [
+    "certificate-stack",
+    { frameMs: 43, kind: "auto", minDelta: 0.008, ms: 2700, poster: 1 },
+  ],
+  [
+    "detent-picker",
+    {
+      dragPath: [
+        { dx: 0, dy: -19, hold: 120 },
+        { dx: 0, dy: -45, hold: 270 },
+      ],
+      kind: "drag",
+      ms: 2500,
+      selector: 'input[type="range"]',
+      startX: 0.5,
+      startY: 0.5,
+    },
+  ],
+  [
+    "field-trace",
+    {
+      kind: "click",
+      ms: 3100,
+      name: "Explains",
+      thenClicks: [
+        {
+          delay: 600,
+          fill: "studio@example.com",
+          selector: 'input[type="email"]',
+        },
+        { delay: 600, name: "I agree to the terms", role: "checkbox" },
+      ],
+    },
+  ],
+  [
+    "filament-timer",
+    {
+      frameMs: 48,
+      kind: "auto",
+      minDelta: 0.003,
+      ms: 3200,
+    },
+  ],
+  [
+    "invoice-pleat",
+    {
+      kind: "click",
+      ms: 2800,
+      name: "Get invoice",
+      thenClicks: [
+        {
+          delay: 880,
+          key: "Escape",
+        },
+      ],
+    },
+  ],
+  [
+    "measure-lens",
+    {
+      dragPath: [
+        {
+          dx: 100,
+          dy: 60,
+          hold: 110,
+        },
+        {
+          dx: 240,
+          dy: 154,
+          hold: 610,
+        },
+      ],
+      kind: "drag",
+      ms: 2600,
+      selector: 'button[aria-label^="Measure the layout"]',
+      startX: 0.19,
+      startY: 0.19,
+    },
+  ],
+  [
+    "photo-reflow",
+    {
+      kind: "click",
+      ms: 3400,
+      name: "Feature",
+      thenClicks: [
+        {
+          delay: 550,
+          name: "Row",
+        },
+        {
+          delay: 650,
+          name: "Terracotta dunes",
+        },
+        {
+          delay: 610,
+          key: "Escape",
+        },
+      ],
+    },
+  ],
+  [
+    "pixel-cascade",
+    {
+      kind: "click",
+      ms: 3100,
+      name: "Vibe Obsidian Glow",
+      role: "combobox",
+      selector: '[role="combobox"]',
+      thenClicks: [
+        {
+          delay: 560,
+          name: "Cobalt Haze",
+          role: "option",
+        },
+        {
+          delay: 560,
+          selector: '[role="combobox"]',
+        },
+      ],
+    },
+  ],
+  [
+    "rail-drawer",
+    {
+      kind: "hover",
+      ms: 2900,
+      name: "Projects",
+      thenClicks: [
+        {
+          delay: 500,
+          hover: true,
+          name: "Library",
+        },
+        {
+          delay: 530,
+          name: "Collections",
+        },
+      ],
+    },
+  ],
+  [
+    "stretch-stepper",
+    {
+      dragPath: [{ dx: 45, dy: 0, hold: 300 }],
+      kind: "drag",
+      ms: 4100,
+      selector: '[aria-label^="Current value:"]',
+      startX: 0.5,
+      startY: 0.5,
+      thenClicks: [
+        {
+          delay: 450,
+          dragPath: [{ dx: -45, dy: 0, hold: 280 }],
+          selector: '[aria-label^="Current value:"]',
+          startX: 0.5,
+          startY: 0.5,
+        },
+        {
+          delay: 440,
+          dragPath: [{ dx: 0, dy: 37, hold: 235 }],
+          selector: '[aria-label^="Current value:"]',
+          startX: 0.5,
+          startY: 0.5,
+        },
+        { delay: 360, name: "Reset to zero" },
+      ],
+    },
+  ],
+  [
     "week-rail",
     {
       dx: -185,
@@ -94,10 +263,6 @@ export const recipes = new Map([
     { kind: "hover", minFrames: 1, poster: 0, selector: "button" },
   ],
   ["download-fold", { kind: "click", minFrames: 1, poster: 0, selector: "a" }],
-  [
-    "detent-picker",
-    { dx: 0, dy: -82, kind: "drag", poster: 0, selector: "input" },
-  ],
   [
     "ambient-fader",
     { dx: -105, dy: 0, kind: "drag", poster: 0, selector: "input" },
