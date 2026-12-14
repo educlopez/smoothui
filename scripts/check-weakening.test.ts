@@ -132,6 +132,26 @@ describe("findWeakenings", () => {
     ).toEqual([]);
   });
 
+  it("flags ESLint directives, which do not silence Biome", () => {
+    expect(
+      rulesFor("a.tsx", "// eslint-disable-next-line no-explicit-any")
+    ).toEqual(["eslint-disable"]);
+    expect(
+      rulesFor("a.tsx", "/* eslint-disable react/no-array-index-key */")
+    ).toEqual(["eslint-disable"]);
+    expect(
+      rulesFor("a.tsx", "const value = 1; // eslint-disable-line")
+    ).toEqual(["eslint-disable"]);
+    expect(
+      rulesFor("a.tsx", "{/* eslint-disable react/no-array-index-key */}")
+    ).toEqual(["eslint-disable"]);
+    expect(rulesFor("a.tsx", 'const text = "eslint-disable";')).toEqual([]);
+    expect(rulesFor("a.tsx", 'const text = "// eslint-disable";')).toEqual([]);
+    expect(
+      rulesFor("docs/guide.mdx", "Use eslint-disable-next-line sparingly.")
+    ).toEqual([]);
+  });
+
   it("flags TypeScript suppressions that switch checking off", () => {
     expect(rulesFor("a.ts", "// @ts-ignore")).toEqual(["ts-check-disabled"]);
     expect(rulesFor("a.ts", "// @ts-nocheck")).toEqual(["ts-check-disabled"]);

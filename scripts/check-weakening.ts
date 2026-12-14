@@ -1,6 +1,7 @@
 // Fails when a diff weakens the checks that guard this repository: a skipped
-// or focused test, a lint or type suppression without a reason, a CI step
-// allowed to fail, a hook bypass, or a wider ignore list. It complements
+// or focused test, a lint or type suppression without a reason, an ESLint
+// directive (it does not silence Biome), a CI step allowed to fail, a hook
+// bypass, or a wider ignore list. It complements
 // gitleaks and the lockfile audit: those catch bad content, this one catches a
 // change that turns a check green by switching it off.
 //
@@ -79,6 +80,9 @@ const BIOME_SUPPRESSION =
   /biome-ignore(?!-end)(?:-all|-start)?\b[^:\n]*(?::(.*))?$/;
 const TS_EXPECT_ERROR = /@ts-expect-error\b(.*)$/;
 const TS_DISABLE = /@ts-(?:ignore|nocheck)\b/;
+const ESLINT_DISABLE =
+  /(?:\/\/|\/\*)[^\n]*\beslint-disable(?:-next-line|-line)?\b/;
+const STRING_LITERAL = /(["'`])(?:\\.|(?!\1)[^\\\n])*\1/g;
 const COMMENT_LINE = /^\s*(?:#|\/\/|\/\*|\*)/;
 const REASON_LEAD = /^[\s:-]+/;
 const PACKAGE_JSON = /(?:^|\/)package\.json$/;
@@ -153,6 +157,13 @@ export const RULES: readonly Rule[] = [
       return match !== null && isWeakReason(match[1]);
     },
     message: `Expects a type error without a reason. Write why after the directive (at least ${MIN_REASON_LENGTH} characters).`,
+  },
+  {
+    appliesTo: isCode,
+    id: "eslint-disable",
+    matches: (text) => ESLINT_DISABLE.test(text.replace(STRING_LITERAL, "''")),
+    message:
+      "ESLint directives do not silence Biome. Remove `eslint-disable`, or replace it with `biome-ignore` and a reason of at least 10 characters.",
   },
   {
     appliesTo: isWorkflow,
