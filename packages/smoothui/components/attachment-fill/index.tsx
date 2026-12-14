@@ -45,7 +45,10 @@ export default function AttachmentFill({
   return (
     <ul
       aria-label="Attachments"
-      className={cn("focus-ring flex min-h-0 flex-wrap gap-2 rounded-xl outline-none", className)}
+      className={cn(
+        "focus-ring flex min-h-0 flex-wrap gap-2 rounded-xl outline-none",
+        className
+      )}
       ref={strip}
       tabIndex={-1}
     >
