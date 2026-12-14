@@ -80,7 +80,9 @@ const BIOME_SUPPRESSION =
   /biome-ignore(?!-end)(?:-all|-start)?\b[^:\n]*(?::(.*))?$/;
 const TS_EXPECT_ERROR = /@ts-expect-error\b(.*)$/;
 const TS_DISABLE = /@ts-(?:ignore|nocheck)\b/;
-const ESLINT_DISABLE = /\beslint-disable(?:-next-line|-line)?\b/;
+const ESLINT_DISABLE =
+  /(?:\/\/|\/\*)[^\n]*\beslint-disable(?:-next-line|-line)?\b/;
+const STRING_LITERAL = /(["'`])(?:\\.|(?!\1)[^\\\n])*\1/g;
 const COMMENT_LINE = /^\s*(?:#|\/\/|\/\*|\*)/;
 const REASON_LEAD = /^[\s:-]+/;
 const PACKAGE_JSON = /(?:^|\/)package\.json$/;
@@ -159,7 +161,7 @@ export const RULES: readonly Rule[] = [
   {
     appliesTo: isCode,
     id: "eslint-disable",
-    matches: (text) => ESLINT_DISABLE.test(text),
+    matches: (text) => ESLINT_DISABLE.test(text.replace(STRING_LITERAL, "''")),
     message:
       "ESLint directives do not silence Biome. Remove `eslint-disable`, or replace it with `biome-ignore` and a reason of at least 10 characters.",
   },

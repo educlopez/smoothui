@@ -143,6 +143,11 @@ describe("findWeakenings", () => {
       rulesFor("a.tsx", "const value = 1; // eslint-disable-line")
     ).toEqual(["eslint-disable"]);
     expect(
+      rulesFor("a.tsx", "{/* eslint-disable react/no-array-index-key */}")
+    ).toEqual(["eslint-disable"]);
+    expect(rulesFor("a.tsx", 'const text = "eslint-disable";')).toEqual([]);
+    expect(rulesFor("a.tsx", 'const text = "// eslint-disable";')).toEqual([]);
+    expect(
       rulesFor("docs/guide.mdx", "Use eslint-disable-next-line sparingly.")
     ).toEqual([]);
   });
