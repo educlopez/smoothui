@@ -503,6 +503,10 @@ export { default as Scrubber } from "./scrubber";
 export { default as SdfBlobTransition } from "./sdf-blob-transition";
 export { default as SdfCircleTransition } from "./sdf-circle-transition";
 export {
+  default as SeatSightline,
+  type SeatSightlineProps,
+} from "./seat-sightline";
+export {
   default as SectorScan,
   type Sector,
   type SectorScanProps,
@@ -661,5 +665,10 @@ export { default as WalletCard } from "./wallet-card";
 export { default as WarpedCircleTransition } from "./warped-circle-transition";
 export { default as WaveShift, type WaveShiftProps } from "./wave-shift";
 export { default as WaveText } from "./wave-text";
+export {
+  default as WeekRail,
+  type WeekRailDay,
+  type WeekRailProps,
+} from "./week-rail";
 export { default as WidthSwitch, type WidthSwitchProps } from "./width-switch";
 export { default as WindowLight, type WindowLightProps } from "./window-light";

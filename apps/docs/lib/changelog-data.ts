@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 14, 2026",
+    description:
+      "Swipe through weeks of activity or preview a pair of seats in a 3D cinema.",
+    href: "/docs/guides/changelog#week-rail-and-seat-sightline",
+    id: "week-rail-and-seat-sightline",
+    title: "Week Rail and Seat Sightline",
+    version: "December 2026",
+  },
+  {
     date: "Dec 13, 2026",
     description:
       "Scan and clear simulated storage, reveal images through an aurora, or use the standalone Dust Away dissolve.",
