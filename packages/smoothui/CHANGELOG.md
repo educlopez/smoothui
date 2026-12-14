@@ -1,5 +1,34 @@
 # Changelog
 
+## [4.6.0](https://github.com/educlopez/smoothui/compare/v4.5.0...v4.6.0) (2026-12-14)
+
+
+### Features
+
+* add a responsive combobox powered by Vercel UI SDK ([3587088](https://github.com/educlopez/smoothui/commit/358708862f5a4fe9b442957df33e3473427d1fdc))
+* add a responsive combobox powered by Vercel UI SDK ([320dbf8](https://github.com/educlopez/smoothui/commit/320dbf8da1e4342e1a5e39204f97bd24501c2888))
+* add the complete opt-in UI SDK registry ([d27da13](https://github.com/educlopez/smoothui/commit/d27da13628d6f3ebee796aeaddbda0a14d327c53))
+* add the complete opt-in UI SDK registry ([9403658](https://github.com/educlopez/smoothui/commit/94036586b6d0c316c803166c567d68a91bf05eb4))
+* release the Vercel UI SDK edition ([61643fe](https://github.com/educlopez/smoothui/commit/61643fe1080fa34ece0f54b52ecb9edc6f7d85d5))
+
+
+### Bug Fixes
+
+* address UI SDK release review findings ([95a4e11](https://github.com/educlopez/smoothui/commit/95a4e119a25098ba3ab2ce41a1df9ae3afd3f8cc))
+* address UI SDK release review findings ([dbd6062](https://github.com/educlopez/smoothui/commit/dbd6062a74efca69eed22977dc5b33afc33ecd13))
+* keep consumer hover overrides on magnetic-button and ai-branch ([9820a7a](https://github.com/educlopez/smoothui/commit/9820a7ac3ff858f22a7a5983f5b5ce9c0e378833))
+* keep SDK close part types portable ([5aadfbb](https://github.com/educlopez/smoothui/commit/5aadfbb32c9b42e5fd516f7ca94b01d3f4fbc39d))
+* render CommandGroup heading and drop dead cmdk selectors in UI SDK command ([#284](https://github.com/educlopez/smoothui/issues/284)) ([b7fee83](https://github.com/educlopez/smoothui/commit/b7fee83574c3a16d03104c072d094aa3e522bdec))
+* respect read-only state across SDK Number Field ([f2e0a1b](https://github.com/educlopez/smoothui/commit/f2e0a1b468b7b25c3fc0b93d64225a45e04784c5))
+* respect read-only state across SDK Number Field ([e456531](https://github.com/educlopez/smoothui/commit/e4565314cb95bc7f5f93613d2f612af1844fd615))
+* restore overlay surface styles on UI SDK NavigationMenu viewport ([#285](https://github.com/educlopez/smoothui/issues/285)) ([3922027](https://github.com/educlopez/smoothui/commit/392202741b817d9dd145e96ae151e13f81859fef))
+* shared focus ring on inputs and align the UI SDK editions ([eb281dd](https://github.com/educlopez/smoothui/commit/eb281ddf00eaa8db87402a1b8cd64972b8869a0f))
+* skip hover on disabled magnetic buttons and keep focus in forced colors ([126624a](https://github.com/educlopez/smoothui/commit/126624afa4c6fa56818c51ceec187306e0ec0edb))
+* stabilize the SDK toast server snapshot ([f28680b](https://github.com/educlopez/smoothui/commit/f28680be30da0f6d8a82440bb307d851a71b2d88))
+* submit SDK Number Field to its external form ([c95bfbc](https://github.com/educlopez/smoothui/commit/c95bfbcb6a43684862bebdd0aa006acfcdc61741))
+* visible keyboard focus and safer interaction states ([37addd7](https://github.com/educlopez/smoothui/commit/37addd74621bbfff175a2bad5fbb5cd885df6ef6))
+* visible keyboard focus and safer interaction states ([a43cf05](https://github.com/educlopez/smoothui/commit/a43cf058643c7898ef573671e8f930250cc95af7))
+
 ## [4.5.0](https://github.com/educlopez/smoothui/compare/v4.4.1...v4.5.0) (2026-12-06)
 
 
