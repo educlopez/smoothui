@@ -143,7 +143,10 @@ const CoverflowCarousel = ({
     <div
       aria-label="Coverflow carousel"
       aria-roledescription="carousel"
-      className={cn("relative w-full select-none outline-none", className)}
+      className={cn(
+        "relative w-full select-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        className
+      )}
       onBlur={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onKeyDown={handleKeyDown}

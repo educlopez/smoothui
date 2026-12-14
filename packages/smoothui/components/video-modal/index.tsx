@@ -506,7 +506,7 @@ const VideoModal = ({
                     animate={{ opacity: 1 }}
                     aria-label={title}
                     aria-modal="true"
-                    className="relative z-10 w-full max-w-3xl overflow-hidden rounded-xl bg-black outline-none"
+                    className="relative z-10 w-full max-w-3xl overflow-hidden rounded-xl bg-black outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                     exit={
                       shouldReduceMotion
                         ? { opacity: 0, transition: { duration: 0 } }

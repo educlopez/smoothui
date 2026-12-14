@@ -248,7 +248,7 @@ function Feedback({
               </button>
             </div>
             <textarea
-              className="h-full w-full resize-none scroll-py-2 rounded-md bg-primary p-4 outline-0"
+              className="h-full w-full resize-none scroll-py-2 rounded-md bg-primary p-4 outline-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
               name="message"
               onKeyDown={onKeyDown}
               placeholder="Ask me anything..."

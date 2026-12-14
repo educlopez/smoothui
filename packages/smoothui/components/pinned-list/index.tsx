@@ -129,7 +129,7 @@ const Row = ({
         aria-label={`${isPinned ? "Unpin" : "Pin"} ${item.title}`}
         aria-pressed={isPinned}
         className={cn(
-          "group relative flex items-center gap-3 rounded-xl border p-3 outline-none",
+          "group relative flex items-center gap-3 rounded-xl border p-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "transition-[background-color,border-color,box-shadow] duration-200 ease-out",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           // Pinned rows are raised, not tinted: a solid surface lifted off the

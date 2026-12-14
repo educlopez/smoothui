@@ -158,7 +158,7 @@ export default function Phototab({
             }}
             value={toTabValue(tab.name)}
           >
-            <span className="relative z-10 rounded-full focus:outline-none">
+            <span className="relative z-10 rounded-full">
               {tab.icon}
               <span className="sr-only">{tab.name}</span>
             </span>

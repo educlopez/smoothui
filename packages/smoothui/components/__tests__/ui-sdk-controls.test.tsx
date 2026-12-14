@@ -4,7 +4,21 @@ import { describe, expect, it, vi } from "vitest";
 import CheckboxGroup, {
   CheckboxGroupItem,
 } from "../checkbox-group/checkbox-group.ui-sdk";
+import Command, {
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "../command/command.ui-sdk";
 import MagneticButton from "../magnetic-button/magnetic-button.ui-sdk";
+import NavigationMenu, {
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+} from "../navigation-menu/navigation-menu.ui-sdk";
 import NumberField from "../number-field/number-field.ui-sdk";
 import OTPField from "../otp-field/otp-field.ui-sdk";
 import Switch from "../switch/switch.ui-sdk";
@@ -161,5 +175,51 @@ describe("UI SDK control adapters", () => {
     } finally {
       toast.close(id);
     }
+  });
+
+  it("renders CommandGroup headings as visible group labels", () => {
+    render(
+      <Command>
+        <CommandInput aria-label="Type a command" />
+        <CommandList>
+          <CommandGroup heading="Suggestions">
+            <CommandItem value="calendar">Calendar</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    );
+
+    const group = screen.getByRole("group", { name: "Suggestions" });
+    const heading = group.querySelector('[data-slot="command-group-label"]');
+    expect(heading).toHaveTextContent("Suggestions");
+    expect(group).not.toHaveAttribute("heading");
+  });
+
+  it("renders NavigationMenu trigger without leading whitespace and styles the viewport as an overlay surface", () => {
+    render(
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem value="product">
+            <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#docs">Docs</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+        <NavigationMenuViewport />
+      </NavigationMenu>
+    );
+
+    const trigger = screen.getByRole("button", { name: "Product" });
+    expect(trigger.textContent).toBe("Product");
+
+    fireEvent.click(trigger);
+    const viewport = document.querySelector(
+      '[data-slot="navigation-menu-viewport"]'
+    );
+    expect(viewport).not.toBeNull();
+    expect(viewport?.className).toContain("overlay-surface");
+    expect(viewport?.className).toContain("bg-popover");
+    expect(viewport?.className).toContain("text-popover-foreground");
   });
 });
