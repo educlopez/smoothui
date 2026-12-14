@@ -102,6 +102,7 @@
   "folder-reveal": ["motion"],
   "folding-atlas": ["motion"],
   "form": ["motion"],
+  "gel-type": ["shaders"],
   "github-stars-animation": ["motion"],
   "glass-card": ["motion"],
   "glow-hover-card": [],
