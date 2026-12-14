@@ -12,6 +12,24 @@ const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
   [
+    "gel-type",
+    {
+      dragPath: [
+        { dx: -37, dy: 38, hold: 290 },
+        { dx: -62, dy: 67, hold: 340 },
+        { dx: -37, dy: 39, hold: 160 },
+      ],
+      frameMs: 42,
+      kind: "drag",
+      minDelta: 0.002,
+      ms: 3100,
+      requireWebgl: true,
+      selector: "[data-gel-type] [data-glyph]",
+      startX: 0.77,
+      startY: 0.145,
+    },
+  ],
+  [
     "certificate-stack",
     { frameMs: 43, kind: "auto", minDelta: 0.008, ms: 2700, poster: 1 },
   ],

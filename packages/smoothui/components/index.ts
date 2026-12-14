@@ -235,6 +235,7 @@ export {
   FormLabel,
   FormMessage,
 } from "./form";
+export { default as GelType, type GelTypeProps } from "./gel-type";
 export { default as GitHubStarsAnimation } from "./github-stars-animation";
 export { default as GlassCard } from "./glass-card";
 export { default as GlowHoverCards } from "./glow-hover-card";

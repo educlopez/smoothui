@@ -103,6 +103,7 @@ import focusImage from "./covers/components/focus-image.webp";
 import folderReveal from "./covers/components/folder-reveal.webp";
 import foldingAtlas from "./covers/components/folding-atlas.webp";
 import form from "./covers/components/form.webp";
+import gelType from "./covers/components/gel-type.webp";
 import githubStarsAnimation from "./covers/components/github-stars-animation.webp";
 import glassCard from "./covers/components/glass-card.webp";
 import glowHoverCard from "./covers/components/glow-hover-card.webp";
@@ -405,6 +406,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "folder-reveal": folderReveal,
   "folding-atlas": foldingAtlas,
   form,
+  "gel-type": gelType,
   "github-stars-animation": githubStarsAnimation,
   "glass-card": glassCard,
   "glow-hover-card": glowHoverCard,
