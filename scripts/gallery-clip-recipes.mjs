@@ -12,6 +12,131 @@ const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
   [
+    "anatomy-deck",
+    {
+      frameMs: 42,
+      kind: "click",
+      minDelta: 0.001,
+      ms: 2600,
+      name: "Explode",
+      thenClicks: [{ delay: 1150, name: "Assemble" }],
+    },
+  ],
+  [
+    "attachment-fill",
+    {
+      fixture: "glacial-lagoon.webp",
+      frameMs: 42,
+      kind: "attachFiles",
+      minDelta: 0.001,
+      ms: 3100,
+      selector: 'input[type="file"]',
+      thenClicks: [
+        { delay: 1840, hover: true, name: "Remove glacial-lagoon.webp" },
+      ],
+    },
+  ],
+  [
+    "backplate-composer",
+    {
+      frameMs: 44,
+      kind: "click",
+      minDelta: 0.001,
+      ms: 2700,
+      name: "Connect apps",
+      thenClicks: [{ delay: 690, name: "Request approval" }],
+    },
+  ],
+  [
+    "corner-tabs",
+    {
+      frameMs: 43,
+      kind: "curvedTabs",
+      labels: ["First Light · Alpine Journal", "Atlas", "Waterlines"],
+      minDelta: 0.001,
+      ms: 3200,
+    },
+  ],
+  [
+    "dock-ledger",
+    {
+      beforeHovers: [
+        { delay: 0, hover: true, name: "Home" },
+        { delay: 350, hover: true, name: "Discover" },
+        { delay: 350, hover: true, name: "Notebooks" },
+        { delay: 350, hover: true, name: "More" },
+        { delay: 280, hover: true, name: "More" },
+      ],
+      frameMs: 43,
+      kind: "click",
+      minDelta: 0.003,
+      ms: 4600,
+      name: "More",
+      thenClicks: [
+        { delay: 620, name: "Notebooks" },
+        { delay: 540, name: "Back" },
+        { delay: 530, name: "Settings" },
+      ],
+    },
+  ],
+  [
+    "linked-columns",
+    {
+      dragPath: [
+        { dx: 63, dy: 0, hold: 350 },
+        { dx: 104, dy: 0, hold: 290 },
+      ],
+      frameMs: 44,
+      kind: "drag",
+      minDelta: 0.003,
+      ms: 3100,
+      name: "Resize all columns at Workbench",
+    },
+  ],
+  [
+    "paper-toss",
+    {
+      dragPath: [
+        { dx: 21, dy: -74, hold: 290 },
+        { dx: 0, dy: -132, hold: 280 },
+      ],
+      frameMs: 42,
+      kind: "paperToss",
+      minDelta: 0.001,
+      missPath: [{ dx: 89, dy: -68 }],
+      ms: 5600,
+      name: "Toss Alpine study.png into the bin",
+      thenClicks: [{ delay: 700, name: "Undo" }],
+      wide: true,
+    },
+  ],
+  [
+    "prism-mosaic",
+    {
+      dragPath: [
+        { dx: -73, dy: 21, hold: 450 },
+        { dx: 55, dy: -27, hold: 400 },
+      ],
+      frameMs: 44,
+      kind: "drag",
+      minDelta: 0.001,
+      ms: 3850,
+      requireWebgl: true,
+      selector: "[data-prism-mosaic]",
+    },
+  ],
+  ["step-layers", { frameMs: 44, kind: "auto", minDelta: 0.001, ms: 4600 }],
+  [
+    "velocity-prints",
+    {
+      kind: "scroll",
+      ms: 2400,
+      poster: 0,
+      scrollStep: 44,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
     "assembly-loader",
     { frameMs: 46, kind: "auto", minDelta: 0.001, ms: 3900, zoom: 1.24 },
   ],

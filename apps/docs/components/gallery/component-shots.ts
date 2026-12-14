@@ -20,6 +20,7 @@ import aiTaskList from "./covers/components/ai-task-list.webp";
 import aiToolCall from "./covers/components/ai-tool-call.webp";
 import alloySurface from "./covers/components/alloy-surface.webp";
 import ambientFader from "./covers/components/ambient-fader.webp";
+import anatomyDeck from "./covers/components/anatomy-deck.webp";
 import animatedAvatarGroup from "./covers/components/animated-avatar-group.webp";
 import animatedFileUpload from "./covers/components/animated-file-upload.webp";
 import animatedList from "./covers/components/animated-list.webp";
@@ -32,8 +33,10 @@ import apricotVeil from "./covers/components/apricot-veil.webp";
 import arcadePixel from "./covers/components/arcade-pixel.webp";
 import asciiRender from "./covers/components/ascii-render.webp";
 import assemblyLoader from "./covers/components/assembly-loader.webp";
+import attachmentFill from "./covers/components/attachment-fill.webp";
 import auroraCurtain from "./covers/components/aurora-curtain.webp";
 import authForm from "./covers/components/auth-form.webp";
+import backplateComposer from "./covers/components/backplate-composer.webp";
 import blurOutUp from "./covers/components/blur-out-up.webp";
 import bokehFlight from "./covers/components/bokeh-flight.webp";
 import book from "./covers/components/book.webp";
@@ -56,6 +59,7 @@ import colourWindow from "./covers/components/colour-window.webp";
 import contactCursor from "./covers/components/contact-cursor.webp";
 import contentSkeleton from "./covers/components/content-skeleton.webp";
 import contributionGraph from "./covers/components/contribution-graph.webp";
+import cornerTabs from "./covers/components/corner-tabs.webp";
 import countBadge from "./covers/components/count-badge.webp";
 import countryPicker from "./covers/components/country-picker.webp";
 import coverflowCarousel from "./covers/components/coverflow-carousel.webp";
@@ -70,6 +74,7 @@ import digitRoll from "./covers/components/digit-roll.webp";
 import ditherChart from "./covers/components/dither-chart.webp";
 import ditherImage from "./covers/components/dither-image.webp";
 import dock from "./covers/components/dock.webp";
+import dockLedger from "./covers/components/dock-ledger.webp";
 import dotMorphButton from "./covers/components/dot-morph-button.webp";
 import downloadFold from "./covers/components/download-fold.webp";
 import drawingCursor from "./covers/components/drawing-cursor.webp";
@@ -142,6 +147,7 @@ import latchKey from "./covers/components/latch-key.webp";
 import lensLine from "./covers/components/lens-line.webp";
 import lenticularPrint from "./covers/components/lenticular-print.webp";
 import lineByLineSlide from "./covers/components/line-by-line-slide.webp";
+import linkedColumns from "./covers/components/linked-columns.webp";
 import liquidCluster from "./covers/components/liquid-cluster.webp";
 import liquidGrip from "./covers/components/liquid-grip.webp";
 import liquidMetal from "./covers/components/liquid-metal.webp";
@@ -176,6 +182,7 @@ import otpSlots from "./covers/components/otp-slots.webp";
 import pagePreloader from "./covers/components/page-preloader.webp";
 import paperFan from "./covers/components/paper-fan.webp";
 import paperFans from "./covers/components/paper-fans.webp";
+import paperToss from "./covers/components/paper-toss.webp";
 import parallaxLayers from "./covers/components/parallax-layers.webp";
 import particleAtlas from "./covers/components/particle-atlas.webp";
 import peakHalo from "./covers/components/peak-halo.webp";
@@ -202,6 +209,7 @@ import priceFlow from "./covers/components/price-flow.webp";
 import printStack from "./covers/components/print-stack.webp";
 import prismBeam from "./covers/components/prism-beam.webp";
 import prismCursor from "./covers/components/prism-cursor.webp";
+import prismMosaic from "./covers/components/prism-mosaic.webp";
 import prismReel from "./covers/components/prism-reel.webp";
 import prismSweepTransition from "./covers/components/prism-sweep-transition.webp";
 import productCard from "./covers/components/product-card.webp";
@@ -273,6 +281,7 @@ import springScaleIn from "./covers/components/spring-scale-in.webp";
 import squircle from "./covers/components/squircle.webp";
 import staggerFromCenter from "./covers/components/stagger-from-center.webp";
 import staggerFromEdges from "./covers/components/stagger-from-edges.webp";
+import stepLayers from "./covers/components/step-layers.webp";
 import stretchStepper from "./covers/components/stretch-stepper.webp";
 import studioDial from "./covers/components/studio-dial.webp";
 import surveyCursor from "./covers/components/survey-cursor.webp";
@@ -295,6 +304,7 @@ import undoRow from "./covers/components/undo-row.webp";
 import unlockFaceId from "./covers/components/unlock-face-id.webp";
 import userAccountAvatar from "./covers/components/user-account-avatar.webp";
 import vectorEditorToolbar from "./covers/components/vector-editor-toolbar.webp";
+import velocityPrints from "./covers/components/velocity-prints.webp";
 import velvetOrbit from "./covers/components/velvet-orbit.webp";
 import videoAmbient from "./covers/components/video-ambient.webp";
 import videoModal from "./covers/components/video-modal.webp";
@@ -332,6 +342,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "ai-tool-call": aiToolCall,
   "alloy-surface": alloySurface,
   "ambient-fader": ambientFader,
+  "anatomy-deck": anatomyDeck,
   "animated-avatar-group": animatedAvatarGroup,
   "animated-file-upload": animatedFileUpload,
   "animated-list": animatedList,
@@ -344,8 +355,10 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "arcade-pixel": arcadePixel,
   "ascii-render": asciiRender,
   "assembly-loader": assemblyLoader,
+  "attachment-fill": attachmentFill,
   "aurora-curtain": auroraCurtain,
   "auth-form": authForm,
+  "backplate-composer": backplateComposer,
   "blur-out-up": blurOutUp,
   "bokeh-flight": bokehFlight,
   book,
@@ -368,6 +381,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "contact-cursor": contactCursor,
   "content-skeleton": contentSkeleton,
   "contribution-graph": contributionGraph,
+  "corner-tabs": cornerTabs,
   "count-badge": countBadge,
   "country-picker": countryPicker,
   "coverflow-carousel": coverflowCarousel,
@@ -382,6 +396,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "dither-chart": ditherChart,
   "dither-image": ditherImage,
   dock,
+  "dock-ledger": dockLedger,
   "dot-morph-button": dotMorphButton,
   "download-fold": downloadFold,
   "drawing-cursor": drawingCursor,
@@ -454,6 +469,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "lens-line": lensLine,
   "lenticular-print": lenticularPrint,
   "line-by-line-slide": lineByLineSlide,
+  "linked-columns": linkedColumns,
   "liquid-cluster": liquidCluster,
   "liquid-grip": liquidGrip,
   "liquid-metal": liquidMetal,
@@ -488,6 +504,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "page-preloader": pagePreloader,
   "paper-fan": paperFan,
   "paper-fans": paperFans,
+  "paper-toss": paperToss,
   "parallax-layers": parallaxLayers,
   "particle-atlas": particleAtlas,
   "peak-halo": peakHalo,
@@ -514,6 +531,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "print-stack": printStack,
   "prism-beam": prismBeam,
   "prism-cursor": prismCursor,
+  "prism-mosaic": prismMosaic,
   "prism-reel": prismReel,
   "prism-sweep-transition": prismSweepTransition,
   "product-card": productCard,
@@ -585,6 +603,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   squircle,
   "stagger-from-center": staggerFromCenter,
   "stagger-from-edges": staggerFromEdges,
+  "step-layers": stepLayers,
   "stretch-stepper": stretchStepper,
   "studio-dial": studioDial,
   "survey-cursor": surveyCursor,
@@ -607,6 +626,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "unlock-face-id": unlockFaceId,
   "user-account-avatar": userAccountAvatar,
   "vector-editor-toolbar": vectorEditorToolbar,
+  "velocity-prints": velocityPrints,
   "velvet-orbit": velvetOrbit,
   "video-ambient": videoAmbient,
   "video-modal": videoModal,

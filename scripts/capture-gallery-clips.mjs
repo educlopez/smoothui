@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { recipes } from "./gallery-clip-recipes.mjs";
 
@@ -137,7 +138,46 @@ async function act(page, recipe) {
       }
       break;
     }
+    case "attachFiles": {
+      const fixture = new URL(
+        `../apps/docs/public/examples/gallery-art/${recipe.fixture}`,
+        import.meta.url
+      );
+      await target.setInputFiles(fileURLToPath(fixture), { timeout: 1300 });
+      await clickFollowups(page, recipe);
+      break;
+    }
+    case "curvedTabs": {
+      for (const label of recipe.labels) {
+        const path = page
+          .getByRole("tab", { exact: true, name: label })
+          .locator("[data-corner-hit]");
+        const { x, y } = await path.evaluate((element) => {
+          const point = element.getPointAtLength(
+            element.getTotalLength() * Number(element.dataset.cornerHit)
+          );
+          const screen = point.matrixTransform(element.getScreenCTM());
+          return { x: screen.x, y: screen.y };
+        });
+        await page.mouse.move(x, y, { steps: 12 });
+        await sleep(190);
+        await page.mouse.click(x, y);
+        await sleep(420);
+      }
+      break;
+    }
+    case "paperToss":
+      await dragGesture(page, { dragPath: recipe.missPath }, target);
+      await page.locator('[data-paper-phase="ready"]').waitFor({
+        timeout: 1750,
+      });
+      await sleep(180);
+      await dragGesture(page, recipe, target);
+      break;
     case "click":
+      if (recipe.beforeHovers) {
+        await clickFollowups(page, { thenClicks: recipe.beforeHovers });
+      }
       await target.click({ timeout: 1100 });
       await clickFollowups(page, recipe);
       break;
@@ -501,7 +541,8 @@ async function main() {
       (slug) =>
         slug.startsWith("block-") ||
         slug.startsWith("template-") ||
-        recipes.get(slug)?.kind === "reflow"
+        recipes.get(slug)?.kind === "reflow" ||
+        recipes.get(slug)?.wide === true
     );
     const page = await browser.newPage({
       colorScheme: "light",

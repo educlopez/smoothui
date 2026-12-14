@@ -1,0 +1,21 @@
+---
+title: Prism Mosaic
+description: A photo mosaic with moving prismatic refraction along its edges and true-color photos between the lenses.
+icon: Images
+dependencies:
+  - motion.dev
+installer: prism-mosaic
+---
+
+## Usage
+
+Arrange tiles with percentage positions and individual aspect ratios. Drag the scene to move the photos through the lenses. The lenses stay at the viewport edges and refract the image texture; the center of the field keeps the original photo colors. Use same-origin image URLs or images that allow canvas access.
+
+## Accessibility
+
+Use the arrow keys while the mosaic is focused to pan without dragging. Each image retains its alternative text. With reduced motion or without WebGL, the original mosaic remains visible as a static photo arrangement.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/prism-mosaic/index.tsx"
+  name="PrismMosaicProps"
+/>
