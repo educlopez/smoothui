@@ -82,6 +82,7 @@ export { CheckboxGroup, CheckboxGroupItem } from "./checkbox-group";
 export { default as ChromaBlurTransition } from "./chroma-blur-transition";
 export { type ChromaVaultProps, default as ChromaVault } from "./chroma-vault";
 export { type CinderCardProps, default as CinderCard } from "./cinder-card";
+export { type CiteDeckProps, default as CiteDeck } from "./cite-deck";
 export { default as ClipCornersButton } from "./clip-corners-button";
 export { type ClothDrapeProps, default as ClothDrape } from "./cloth-drape";
 export { default as CodeBlock } from "./code-block";
@@ -128,6 +129,7 @@ export {
 export { default as CursorFollow } from "./cursor-follow";
 export { default as CursorImageTrail } from "./cursor-image-trail";
 export { default as DepthParallaxWords } from "./depth-parallax-words";
+export { type DetentDialProps, default as DetentDial } from "./detent-dial";
 export {
   type DetentPickerProps,
   default as DetentPicker,
@@ -196,6 +198,7 @@ export {
 } from "./flex-reel";
 export { default as FloatInput } from "./float-input";
 export { default as FloatingNavbar } from "./floating-navbar";
+export { default as FlowHint, type FlowHintProps } from "./flow-hint";
 export type {
   FluidHoverHighlightProps,
   FluidHoverSource,
@@ -394,6 +397,7 @@ export { default as PeelableSticker } from "./peelable-sticker";
 export { default as PerCharacterRise } from "./per-character-rise";
 export { default as PerWordCrossfade } from "./per-word-crossfade";
 export { default as PerspectiveText3D } from "./perspective-text-3d";
+export { default as PhaseLedger, type PhaseLedgerProps } from "./phase-ledger";
 export { default as PhotoStack } from "./photo-stack";
 export { default as Phototab } from "./phototab";
 export { default as PinnedList } from "./pinned-list";
@@ -401,6 +405,7 @@ export { default as PixelBrushCanvas } from "./pixel-brush-canvas";
 export { default as PixelDelta, type PixelDeltaProps } from "./pixel-delta";
 export { default as PixelFlowField } from "./pixel-flow-field";
 export { default as PixelLoupe, type PixelLoupeProps } from "./pixel-loupe";
+export { default as PocketCards, type PocketCardsProps } from "./pocket-cards";
 export {
   default as Popover,
   PopoverClose,
@@ -460,6 +465,7 @@ export {
   default as RasterSwell,
   type RasterSwellProps,
 } from "./raster-swell";
+export { default as RatioFrame, type RatioFrameProps } from "./ratio-frame";
 export {
   default as ReactionPicker,
   type ReactionPickerProps,
@@ -564,7 +570,12 @@ export { default as SmoothButton } from "./smooth-button";
 export { default as SocialHoverCard } from "./social-hover-card";
 export { default as SocialSelector } from "./social-selector";
 export { default as SoftBlurIn } from "./soft-blur-in";
+export { default as SoftDock, type SoftDockProps } from "./soft-dock";
 export { default as SolarBlinds, type SolarBlindsProps } from "./solar-blinds";
+export {
+  default as SpectralPass,
+  type SpectralPassProps,
+} from "./spectral-pass";
 export {
   default as SpectrumLink,
   type SpectrumLinkProps,
@@ -647,6 +658,10 @@ export {
 } from "./tooltip";
 export { default as TopDownLetters } from "./top-down-letters";
 export {
+  default as TransferDial,
+  type TransferDialProps,
+} from "./transfer-dial";
+export {
   ClientTweetCard,
   default as TweetCard,
   TweetNotFound,
@@ -654,6 +669,7 @@ export {
 } from "./tweet-card";
 export { default as TypeScanner, type TypeScannerProps } from "./type-scanner";
 export { default as TypewriterText } from "./typewriter-text";
+export { default as UndoRow, type UndoRowProps } from "./undo-row";
 export { default as UnlockFaceId } from "./unlock-face-id";
 export { default as UserAccountAvatar } from "./user-account-avatar";
 export { default as VectorEditorToolbar } from "./vector-editor-toolbar";

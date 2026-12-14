@@ -46,6 +46,7 @@ import ceramicTide from "./covers/components/ceramic-tide.webp";
 import chromaBlurTransition from "./covers/components/chroma-blur-transition.webp";
 import chromaVault from "./covers/components/chroma-vault.webp";
 import cinderCard from "./covers/components/cinder-card.webp";
+import citeDeck from "./covers/components/cite-deck.webp";
 import clipCornersButton from "./covers/components/clip-corners-button.webp";
 import clothDrape from "./covers/components/cloth-drape.webp";
 import colourWindow from "./covers/components/colour-window.webp";
@@ -60,6 +61,7 @@ import crystalLoupe from "./covers/components/crystal-loupe.webp";
 import cursorFollow from "./covers/components/cursor-follow.webp";
 import cursorImageTrail from "./covers/components/cursor-image-trail.webp";
 import depthParallaxWords from "./covers/components/depth-parallax-words.webp";
+import detentDial from "./covers/components/detent-dial.webp";
 import detentPicker from "./covers/components/detent-picker.webp";
 import digitRoll from "./covers/components/digit-roll.webp";
 import ditherChart from "./covers/components/dither-chart.webp";
@@ -90,6 +92,7 @@ import fileTree from "./covers/components/file-tree.webp";
 import flexReel from "./covers/components/flex-reel.webp";
 import floatInput from "./covers/components/float-input.webp";
 import floatingNavbar from "./covers/components/floating-navbar.webp";
+import flowHint from "./covers/components/flow-hint.webp";
 import fluidHoverHighlight from "./covers/components/fluid-hover-highlight.webp";
 import focusBlurResolve from "./covers/components/focus-blur-resolve.webp";
 import focusCursor from "./covers/components/focus-cursor.webp";
@@ -168,6 +171,7 @@ import peelableSticker from "./covers/components/peelable-sticker.webp";
 import perCharacterRise from "./covers/components/per-character-rise.webp";
 import perWordCrossfade from "./covers/components/per-word-crossfade.webp";
 import perspectiveText3d from "./covers/components/perspective-text-3d.webp";
+import phaseLedger from "./covers/components/phase-ledger.webp";
 import photoStack from "./covers/components/photo-stack.webp";
 import phototab from "./covers/components/phototab.webp";
 import pinnedList from "./covers/components/pinned-list.webp";
@@ -175,6 +179,7 @@ import pixelBrushCanvas from "./covers/components/pixel-brush-canvas.webp";
 import pixelDelta from "./covers/components/pixel-delta.webp";
 import pixelFlowField from "./covers/components/pixel-flow-field.webp";
 import pixelLoupe from "./covers/components/pixel-loupe.webp";
+import pocketCards from "./covers/components/pocket-cards.webp";
 import porcelainHills from "./covers/components/porcelain-hills.webp";
 import powerOffSlide from "./covers/components/power-off-slide.webp";
 import previewTrail from "./covers/components/preview-trail.webp";
@@ -193,6 +198,7 @@ import radialCirclesTransition from "./covers/components/radial-circles-transiti
 import rainCursor from "./covers/components/rain-cursor.webp";
 import ransomNote from "./covers/components/ransom-note.webp";
 import rasterSwell from "./covers/components/raster-swell.webp";
+import ratioFrame from "./covers/components/ratio-frame.webp";
 import reactionPicker from "./covers/components/reaction-picker.webp";
 import reedCursor from "./covers/components/reed-cursor.webp";
 import refractedCompare from "./covers/components/refracted-compare.webp";
@@ -240,7 +246,9 @@ import slideVault from "./covers/components/slide-vault.webp";
 import socialHoverCard from "./covers/components/social-hover-card.webp";
 import socialSelector from "./covers/components/social-selector.webp";
 import softBlurIn from "./covers/components/soft-blur-in.webp";
+import softDock from "./covers/components/soft-dock.webp";
 import solarBlinds from "./covers/components/solar-blinds.webp";
+import spectralPass from "./covers/components/spectral-pass.webp";
 import spectrumLink from "./covers/components/spectrum-link.webp";
 import spinBloom from "./covers/components/spin-bloom.webp";
 import springScaleIn from "./covers/components/spring-scale-in.webp";
@@ -260,9 +268,11 @@ import tidalGauge from "./covers/components/tidal-gauge.webp";
 import tiltCard from "./covers/components/tilt-card.webp";
 import timeMachineStack from "./covers/components/time-machine-stack.webp";
 import topDownLetters from "./covers/components/top-down-letters.webp";
+import transferDial from "./covers/components/transfer-dial.webp";
 import tweetCard from "./covers/components/tweet-card.webp";
 import typeScanner from "./covers/components/type-scanner.webp";
 import typewriterText from "./covers/components/typewriter-text.webp";
+import undoRow from "./covers/components/undo-row.webp";
 import unlockFaceId from "./covers/components/unlock-face-id.webp";
 import userAccountAvatar from "./covers/components/user-account-avatar.webp";
 import vectorEditorToolbar from "./covers/components/vector-editor-toolbar.webp";
@@ -329,6 +339,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "chroma-blur-transition": chromaBlurTransition,
   "chroma-vault": chromaVault,
   "cinder-card": cinderCard,
+  "cite-deck": citeDeck,
   "clip-corners-button": clipCornersButton,
   "cloth-drape": clothDrape,
   "colour-window": colourWindow,
@@ -343,6 +354,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "cursor-follow": cursorFollow,
   "cursor-image-trail": cursorImageTrail,
   "depth-parallax-words": depthParallaxWords,
+  "detent-dial": detentDial,
   "detent-picker": detentPicker,
   "digit-roll": digitRoll,
   "dither-chart": ditherChart,
@@ -373,6 +385,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "flex-reel": flexReel,
   "float-input": floatInput,
   "floating-navbar": floatingNavbar,
+  "flow-hint": flowHint,
   "fluid-hover-highlight": fluidHoverHighlight,
   "focus-blur-resolve": focusBlurResolve,
   "focus-cursor": focusCursor,
@@ -451,6 +464,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "per-character-rise": perCharacterRise,
   "per-word-crossfade": perWordCrossfade,
   "perspective-text-3d": perspectiveText3d,
+  "phase-ledger": phaseLedger,
   "photo-stack": photoStack,
   phototab,
   "pinned-list": pinnedList,
@@ -458,6 +472,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "pixel-delta": pixelDelta,
   "pixel-flow-field": pixelFlowField,
   "pixel-loupe": pixelLoupe,
+  "pocket-cards": pocketCards,
   "porcelain-hills": porcelainHills,
   "power-off-slide": powerOffSlide,
   "preview-trail": previewTrail,
@@ -476,6 +491,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "rain-cursor": rainCursor,
   "ransom-note": ransomNote,
   "raster-swell": rasterSwell,
+  "ratio-frame": ratioFrame,
   "reaction-picker": reactionPicker,
   "reed-cursor": reedCursor,
   "refracted-compare": refractedCompare,
@@ -523,7 +539,9 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "social-hover-card": socialHoverCard,
   "social-selector": socialSelector,
   "soft-blur-in": softBlurIn,
+  "soft-dock": softDock,
   "solar-blinds": solarBlinds,
+  "spectral-pass": spectralPass,
   "spectrum-link": spectrumLink,
   "spin-bloom": spinBloom,
   "spring-scale-in": springScaleIn,
@@ -543,9 +561,11 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "tilt-card": tiltCard,
   "time-machine-stack": timeMachineStack,
   "top-down-letters": topDownLetters,
+  "transfer-dial": transferDial,
   "tweet-card": tweetCard,
   "type-scanner": typeScanner,
   "typewriter-text": typewriterText,
+  "undo-row": undoRow,
   "unlock-face-id": unlockFaceId,
   "user-account-avatar": userAccountAvatar,
   "vector-editor-toolbar": vectorEditorToolbar,

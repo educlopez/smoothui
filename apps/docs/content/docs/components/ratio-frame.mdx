@@ -1,0 +1,24 @@
+---
+title: Ratio Frame
+description: Preview and edit aspect ratios using geometric presets and linked dimensions.
+icon: Crop
+dependencies:
+  - motion.dev
+installer: ratio-frame
+---
+
+## Usage
+
+```tsx
+import RatioFrame from "@/components/smoothui/ratio-frame"
+
+<RatioFrame initial={{ width: 800, height: 1000 }} />
+```
+
+## Accessibility
+
+Hover a preset to preview and activate it to apply. Edit width and height directly or scrub their labels. The link control preserves aspect while editing either dimension.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ratio-frame/index.tsx" name="RatioFrameProps" />

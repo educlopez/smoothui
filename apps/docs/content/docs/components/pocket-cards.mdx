@@ -1,0 +1,24 @@
+---
+title: Pocket Cards
+description: Fan cards above a fixed wallet sleeve and lift a card to reveal its balance.
+icon: Wallet
+dependencies:
+  - motion.dev
+installer: pocket-cards
+---
+
+## Usage
+
+```tsx
+import PocketCards from "@/components/smoothui/pocket-cards"
+
+<PocketCards cards={cards} />
+```
+
+## Accessibility
+
+Hover a card edge or focus its button to lift the card. Activating a lifted card calls the optional onSelect callback. Pointer exit tucks the cards back in.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/pocket-cards/index.tsx" name="PocketCardsProps" />

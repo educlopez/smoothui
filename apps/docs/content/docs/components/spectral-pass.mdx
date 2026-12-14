@@ -1,0 +1,24 @@
+---
+title: Spectral Pass
+description: Reveal a changing iridescent membership card through a moving sleeve.
+icon: BadgeCheck
+dependencies:
+  - motion.dev
+installer: spectral-pass
+---
+
+## Usage
+
+```tsx
+import SpectralPass from "@/components/smoothui/spectral-pass"
+
+<SpectralPass collection="Fieldwork Society" members={members} />
+```
+
+## Accessibility
+
+Select a member with a button. The sleeve conceals the swap and motion can be reduced to an instant change. The foil has a static fallback without WebGL. The demo uses licensed photographs with fictional member records.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/spectral-pass/index.tsx" name="SpectralPassProps" />
