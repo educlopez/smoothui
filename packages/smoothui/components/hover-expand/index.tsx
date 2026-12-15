@@ -4,6 +4,7 @@ import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
 import type { KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
+import { DURATION_INSTANT, SPRING_DEFAULT } from "../../lib/animation";
 
 export type HoverExpandOrientation = "horizontal" | "vertical";
 
@@ -28,7 +29,6 @@ export interface HoverExpandProps {
 
 const DEFAULT_EXPANDED_FLEX = 4;
 const DEFAULT_COLLAPSED_FLEX = 1;
-const LABEL_ROTATION = -90;
 
 const HoverExpand = ({
   items,
@@ -42,8 +42,10 @@ const HoverExpand = ({
 }: HoverExpandProps) => {
   const shouldReduceMotion = useReducedMotion();
   const [internalActive, setInternalActive] = useState(0);
-  const isControlled = activeIndexProp !== undefined;
-  const activeIndex = isControlled ? activeIndexProp : internalActive;
+  const activeIndex = Math.max(
+    0,
+    Math.min(items.length - 1, activeIndexProp ?? internalActive)
+  );
   const [isHoverDevice, setIsHoverDevice] = useState(false);
   const panelRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const isHorizontal = orientation === "horizontal";
@@ -61,9 +63,10 @@ const HoverExpand = ({
   }, []);
 
   const setActive = (index: number) => {
-    if (!isControlled) {
-      setInternalActive(index);
+    if (index === activeIndex || !items[index]) {
+      return;
     }
+    setInternalActive(index);
     onActiveIndexChange?.(index);
   };
 
@@ -71,50 +74,62 @@ const HoverExpand = ({
     event: KeyboardEvent<HTMLButtonElement>,
     index: number
   ) => {
-    const nextKey = isHorizontal ? "ArrowRight" : "ArrowDown";
-    const prevKey = isHorizontal ? "ArrowLeft" : "ArrowUp";
-
-    if (event.key === nextKey) {
-      event.preventDefault();
-      const next = Math.min(index + 1, items.length - 1);
+    const isRtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    const horizontalNext = isRtl ? "ArrowLeft" : "ArrowRight";
+    const horizontalPrev = isRtl ? "ArrowRight" : "ArrowLeft";
+    const nextKey = isHorizontal ? horizontalNext : "ArrowDown";
+    const prevKey = isHorizontal ? horizontalPrev : "ArrowUp";
+    let next: number;
+    switch (event.key) {
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = items.length - 1;
+        break;
+      case nextKey:
+        next = (index + 1) % items.length;
+        break;
+      case prevKey:
+        next = (index + items.length - 1) % items.length;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    if (next === index) {
       setActive(next);
+    } else {
       panelRefs.current[next]?.focus();
-    } else if (event.key === prevKey) {
-      event.preventDefault();
-      const prev = Math.max(index - 1, 0);
-      setActive(prev);
-      panelRefs.current[prev]?.focus();
     }
   };
 
   return (
-    <div
+    <fieldset
       aria-label="Expandable image panels"
       className={cn(
-        "flex w-full gap-2",
+        "flex w-full min-w-0 gap-2",
         isHorizontal ? "h-[360px] flex-row" : "h-[520px] flex-col",
         className
       )}
-      role="group"
     >
       {items.map((item, index) => {
         const isActive = index === activeIndex;
-        const shouldShowLabel = isActive || showLabelsWhenCollapsed;
 
         return (
           <motion.button
             animate={{ flexGrow: isActive ? expandedFlex : collapsedFlex }}
             aria-label={item.title}
             aria-pressed={isActive}
-            className="relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl border border-foreground/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="focus-ring relative min-h-0 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-2xl border border-border bg-muted text-left outline-none focus-visible:ring-inset"
             initial={false}
             key={item.id}
-            onClick={() => {
-              if (!isHoverDevice) {
+            onClick={() => setActive(index)}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible")) {
                 setActive(index);
               }
             }}
-            onFocus={() => setActive(index)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             onMouseEnter={() => {
               if (isHoverDevice) {
@@ -125,11 +140,7 @@ const HoverExpand = ({
               panelRefs.current[index] = el;
             }}
             style={{ flexBasis: 0 }}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { bounce: 0.1, duration: 0.25, type: "spring" }
-            }
+            transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_DEFAULT}
             type="button"
           >
             {item.image ? (
@@ -140,43 +151,57 @@ const HoverExpand = ({
                 src={item.image}
               />
             ) : null}
-            <div
+            {item.image ? (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent"
+              />
+            ) : null}
+            {showLabelsWhenCollapsed ? (
+              <motion.span
+                animate={{ opacity: isActive ? 0 : 1 }}
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap font-medium text-xs",
+                  item.image ? "text-white" : "text-foreground",
+                  isHorizontal && "rotate-180 [writing-mode:vertical-rl]"
+                )}
+                initial={false}
+                transition={
+                  shouldReduceMotion ? DURATION_INSTANT : SPRING_DEFAULT
+                }
+              >
+                {item.title}
+              </motion.span>
+            ) : null}
+            <motion.span
+              animate={{
+                opacity: isActive ? 1 : 0,
+                y: shouldReduceMotion || isActive ? 0 : 5,
+              }}
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
-            />
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? { opacity: shouldShowLabel ? 1 : 0 }
-                  : {
-                      opacity: shouldShowLabel ? 1 : 0,
-                      rotate: isHorizontal && !isActive ? LABEL_ROTATION : 0,
-                    }
-              }
-              className="absolute inset-0 flex items-end p-4"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 bottom-0 flex min-w-0 flex-col gap-1 p-3 sm:p-4",
+                item.image ? "text-white" : "text-foreground"
+              )}
+              initial={false}
               transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : { bounce: 0.1, duration: 0.25, type: "spring" }
+                shouldReduceMotion ? DURATION_INSTANT : SPRING_DEFAULT
               }
             >
-              <div
-                className={cn(
-                  isHorizontal && !isActive && "origin-left whitespace-nowrap"
-                )}
-              >
-                <p className="font-semibold text-sm text-white">{item.title}</p>
-                {isActive && item.description ? (
-                  <p className="mt-1 text-white/80 text-xs">
-                    {item.description}
-                  </p>
-                ) : null}
-              </div>
-            </motion.div>
+              <span className="truncate font-semibold text-sm">
+                {item.title}
+              </span>
+              {item.description ? (
+                <span className="line-clamp-2 text-xs opacity-85">
+                  {item.description}
+                </span>
+              ) : null}
+            </motion.span>
           </motion.button>
         );
       })}
-    </div>
+    </fieldset>
   );
 };
 

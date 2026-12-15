@@ -884,7 +884,19 @@ export const recipes = new Map([
     "country-picker",
     select('button[aria-haspopup="dialog"],button[aria-expanded="false"]'),
   ],
-  ["hover-image-list", { kind: "hover", role: "link" }],
+  [
+    "hover-image-list",
+    {
+      kind: "hover",
+      ms: 1750,
+      selector: "li:first-child button",
+      thenClick: {
+        delay: 400,
+        hover: true,
+        selector: "li:nth-child(2) button",
+      },
+    },
+  ],
   ["rich-popover", { kind: "hover", name: /^smoothui\.dev$/, role: "button" }],
   ["coverflow-carousel", click(/^Next slide$/)],
   ["unlock-face-id", click(/^Scan your face to unlock$/)],
@@ -895,7 +907,7 @@ export const recipes = new Map([
     "hover-expand",
     {
       kind: "hover",
-      selector: '[aria-label="Expandable image panels"] button',
+      selector: '[aria-label="Expandable image panels"] button:nth-child(3)',
     },
   ],
   [
@@ -984,7 +996,15 @@ export const recipes = new Map([
   ],
   ["figma-comment", { kind: "click", role: "button" }],
   ["gooey-popover", { kind: "click", role: "button" }],
-  ["interactive-image-selector", { kind: "click", role: "button" }],
+  [
+    "interactive-image-selector",
+    {
+      kind: "click",
+      ms: 3100,
+      name: /^Select images$/i,
+      thenClicks: [{ delay: 500, selector: "li button:first-child" }],
+    },
+  ],
   ["morph-surface", { kind: "click", role: "button" }],
   ["photo-stack", { kind: "drag", selector: "img" }],
   ["reviews-carousel", click(/next/i)],

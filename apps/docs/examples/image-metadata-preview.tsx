@@ -7,23 +7,16 @@ import {
 } from "@docs/examples/shared/demo-fixtures";
 import ImageMetadataPreview from "@repo/smoothui/components/image-metadata-preview";
 
-const Example = () => {
-  const handleShare = () => {
-    console.log("Share clicked!");
-  };
-
-  return (
-    <div className="flex min-h-[600px] items-center justify-center">
-      <ImageMetadataPreview
-        alt={METADATA_SCENE.alt}
-        description={METADATA_DESCRIPTION}
-        filename={`${METADATA_SCENE.id}.webp`}
-        imageSrc={`${METADATA_SCENE.src}?tr=w-800,f-auto`}
-        metadata={METADATA_DETAILS}
-        onShare={handleShare}
-      />
-    </div>
-  );
-};
+const Example = () => (
+  <div className="flex min-h-96 items-center justify-center">
+    <ImageMetadataPreview
+      alt={METADATA_SCENE.alt}
+      description={METADATA_DESCRIPTION}
+      filename={`${METADATA_SCENE.id}.webp`}
+      imageSrc={`${METADATA_SCENE.src}?tr=w-800,f-auto`}
+      metadata={METADATA_DETAILS}
+    />
+  </div>
+);
 
 export default Example;

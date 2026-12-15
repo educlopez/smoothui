@@ -20,8 +20,10 @@ const items: HoverExpandItem[] = [
 
 export default function HoverExpandDemo() {
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-12">
-      <HoverExpand items={items} orientation="horizontal" />
-    </div>
+    <HoverExpand
+      className="mx-auto h-64 max-w-4xl sm:h-80"
+      items={items}
+      orientation="horizontal"
+    />
   );
 }

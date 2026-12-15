@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Explore steadier photo previews, keyboard-friendly galleries, and a way to restore removed photos.",
+    href: "/docs/guides/changelog#image-galleries-and-previews",
+    id: "image-galleries-and-previews",
+    title: "Image galleries and previews",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Try keyboard-friendly controls, clearer copy feedback, and four refreshed text effects.",
     href: "/docs/guides/changelog#refined-controls-and-kinetic-type",
     id: "refined-controls-and-kinetic-type",

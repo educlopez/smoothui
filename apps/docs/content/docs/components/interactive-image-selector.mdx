@@ -11,9 +11,8 @@ installer: interactive-image-selector
 ## Features
 
 - Toggle selection with keyboard and pointer
-- Animated selection ring and scales
-- Custom renderers and captions
-- Responsive grid
+- Remove selected photos, then restore local removals for items still in the supplied images array.
+- Supply `onShare` to show the Share action; receive selected IDs through `onChange`.
 
 ## Accessibility
 
@@ -21,18 +20,18 @@ installer: interactive-image-selector
 
 | Attribute | Element | Purpose |
 |-----------|---------|---------|
-| `aria-label` | Reset button | Provides accessible name "Reset selection" |
 | `aria-label` | Select/Cancel button | Dynamically describes current action |
+| `aria-pressed` | Image button | Announces the selection state |
 
 ### Screen Reader
 
-- Each gallery image has an `alt` attribute (e.g., "Gallery item 1").
-- The selection count is displayed as visible text in the action bar.
-- The Share and Delete buttons use icon-only presentation without accessible labels.
+- Supply descriptive `alt` text for each photo. The selection count is announced as status text.
+- The Share and Remove buttons have accessible names.
+- Escape cancels selection; after removing photos, focus returns to the selection control.
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, shake and slide-in animations are disabled.
+With reduced motion, photos and controls change without movement.
 
 ## Props
 
