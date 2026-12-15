@@ -39,11 +39,11 @@ function RecordingStage({
     <div
       className={
         wide
-          ? "light min-h-dvh w-full bg-muted text-foreground"
-          : "light relative isolate grid min-h-dvh w-full place-items-center overflow-hidden bg-muted px-5 text-foreground"
+          ? "light min-h-dvh w-full bg-muted text-foreground [--demo-stage-height:100dvh]"
+          : "light relative isolate grid min-h-dvh w-full grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden bg-muted px-5 text-foreground [--demo-stage-height:100dvh]"
       }
       data-gallery-capture=""
-      id="poster-root"
+      id={wide ? undefined : "poster-root"}
     >
       <style>{`
         nextjs-portal, [data-demo-options], [data-demo-options-island] { display: none !important }
@@ -118,7 +118,17 @@ export default async function Capture({
       </RecordingStage>
     );
   }
-  if (!(catalogue.pages.includes(scene) || primitives.pages.includes(scene))) {
+  const isStandaloneVariant =
+    scene === "toast-fold-stack" ||
+    scene === "island-ruler" ||
+    scene === "genie-popover";
+  if (
+    !(
+      isStandaloneVariant ||
+      catalogue.pages.includes(scene) ||
+      primitives.pages.includes(scene)
+    )
+  ) {
     notFound();
   }
   if (CONTEXTUAL_PRIMITIVES.has(scene)) {

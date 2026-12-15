@@ -1383,3 +1383,155 @@ recipes.set(
   "kinetic-type-scroll",
   decisive({ kind: "scroll", ms: 3000, scrollStep: 26 })
 );
+
+recipes.set("flex-reel", {
+  dragPath: [
+    { dx: -85, dy: 0, hold: 220 },
+    { dx: -175, dy: 0, hold: 330 },
+    { dx: -127, dy: 0, hold: 170 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 3100,
+  selector: "[data-flex-reel-card][aria-pressed=true]",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("crystal-loupe", {
+  kind: "pointer",
+  minDelta: 0.001,
+  ms: 3600,
+  pointerPath: [
+    [100, 18],
+    [260, 74],
+    [375, 190],
+    [260, 300],
+    [90, 332],
+    [190, -45],
+  ],
+  requireWebgl: true,
+  selector: "[data-gallery-capture] img",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("sector-scan", {
+  kind: "pointer",
+  minDelta: 0.001,
+  ms: 4600,
+  pointerPath: [
+    [72, 180],
+    [140, 180],
+    [225, 180],
+    [292, 180],
+    [348, 180],
+    [72, 180],
+  ],
+  pointerPause: 240,
+  selector: "[data-liquid-meter]",
+  thenClicks: [{ delay: 280, name: "Clear caches" }],
+});
+recipes.set("toast-fold-stack", {
+  kind: "hover",
+  minDelta: 0.001,
+  ms: 4600,
+  selector: "[data-toast-peek]",
+  thenClicks: [
+    { delay: 750, name: "Bring Review requested to front" },
+    { delay: 500, hover: true, name: "Bring Archive complete to front" },
+    { delay: 650, name: "Bring Archive complete to front" },
+    { delay: 580, name: "Dismiss Archive complete" },
+  ],
+});
+recipes.set("island-ruler", {
+  kind: "click",
+  minDelta: 0.001,
+  ms: 3850,
+  name: "Open timer ruler",
+  thenClicks: [
+    {
+      delay: 600,
+      dragPath: [
+        { dx: -72, dy: 0, hold: 210 },
+        { dx: -152, dy: 0, hold: 260 },
+      ],
+      name: "Timer duration",
+      role: "slider",
+    },
+    { delay: 480, name: "Start timer" },
+  ],
+});
+recipes.set("genie-popover", {
+  kind: "click",
+  minDelta: 0.001,
+  ms: 3600,
+  name: "Folder actions",
+  thenClicks: [
+    { delay: 900, key: "Escape" },
+    { delay: 600, name: "Folder actions" },
+  ],
+});
+recipes.set("dimension-frame", {
+  dragPath: [
+    { dx: 32, dy: 21, hold: 280 },
+    { dx: 65, dy: 35, hold: 260 },
+    { dx: 54, dy: 26, hold: 170 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 4300,
+  name: "Resize bottom right",
+  thenClicks: [
+    { delay: 500, selector: "[data-frame-dimension=width]" },
+    { delay: 180, fill: "198", name: "Frame width", role: "textbox" },
+    { delay: 240, key: "Enter" },
+  ],
+});
+recipes.set("pin-gallery", {
+  kind: "pointer",
+  minDelta: 0.001,
+  ms: 3750,
+  pointerPath: [
+    [62, 158],
+    [154, 158],
+    [240, 158],
+    [319, 158],
+    [408, 158],
+    [420, 16],
+  ],
+  pointerPause: 370,
+  selector: "[data-pin-gallery]",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("ascii-wake", {
+  kind: "pointer",
+  minDelta: 0.001,
+  ms: 3750,
+  pointerPath: [
+    [62, 120],
+    [100, 91],
+    [155, 80],
+    [216, 77],
+    [312, 99],
+    [385, 155],
+    [366, 229],
+    [286, 289],
+    [163, 284],
+    [83, 233],
+    [104, 173],
+    [200, 137],
+    [290, 170],
+    [340, 212],
+  ],
+  pointerPause: 45,
+  selector: "[data-ascii-wake]",
+});
+recipes.set("pendulum-badge", {
+  dragPath: [
+    { dx: -52, dy: -57, hold: 280 },
+    { dx: 98, dy: -31, hold: 210 },
+    { dx: 3, dy: 110, hold: 550 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 5100,
+  requireWebgl: true,
+  selector: "[data-renderer='rapier-webgl'] [data-pendulum-card]",
+});

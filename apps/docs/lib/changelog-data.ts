@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 15, 2026",
+    description:
+      "Tension a 3D lanyard, resize a frame, flip hanging prints, and explore new effects and control variants.",
+    href: "/docs/guides/changelog#tactile-effects-and-controls",
+    id: "tactile-effects-and-controls",
+    title: "Tactile effects and controls",
+    version: "December 2026",
+  },
+  {
     date: "Dec 14, 2026",
     description:
       "Swipe through weeks of activity or preview a pair of seats in a 3D cinema.",

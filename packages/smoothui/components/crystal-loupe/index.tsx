@@ -6,30 +6,25 @@ import { useDrawableStage } from "../../lib/drawable-stage";
 const shader = `
 vec4 effect(vec2 p){
  vec2 v=(p-cursor)*size;
- float R=power*min(size.x,size.y);
+ float R=max(1.,power*min(size.x,size.y));
  float r=length(v);
  vec2 n=v/max(r,1.);
  float edge=r/R;
- float roll=smoothstep(.78,1.,edge);
- vec2 q=cursor+v*mix(.49,.73,roll)/size;
- vec2 fringe=n*roll*1.35/size;
+ float roll=smoothstep(.57,1.0,edge);
+ float curve=.58+.62*roll;
+ vec2 q=cursor+v*curve/size;
+ vec2 fringe=n*pow(roll,2.)*2.7/size;
  vec4 lens=readAt(q);
  lens.r=readAt(q+fringe).r;
  lens.b=readAt(q-fringe).b;
  float light=dot(n,normalize(vec2(-.66,-1.)));
- float spec=pow(abs(light),7.);
- lens.rgb+=lens.a*(.065*max(0.,light)*edge+(.10+.58*spec)*exp(-abs(r-R+2.)*.88));
- lens.rgb*=1.-.19*roll*(1.-spec);
- vec4 back=readAt(p);
- back.rgb*=1.-.26*exp(-abs(length(v-vec2(1.,5.))-R)*.11);
- vec4 c=mix(lens,back,smoothstep(R-1.,R,r));
- float ring=1.-smoothstep(.2,1.1,abs(r-R-1.));
- c.rgb=mix(c.rgb,vec3(c.a),ring*(.28+spec*.56));
- float angle=atan(n.y,n.x);
- float tick=abs(fract(angle*12.7324+.5)-.5);
- float notch=1.-smoothstep(.03,.13,tick);
- float rim=step(R+4.,r)*step(r,R+8.);
- c.rgb=mix(c.rgb,vec3(c.a),notch*rim*.68);
+ float border=exp(-abs(r-R+1.6)*.82);
+ lens.rgb*=1.-.24*roll*(1.-max(0.,light));
+ lens.rgb+=lens.a*border*(.09+.34*pow(max(0.,light),5.));
+ vec4 base=readAt(p);
+ float contact=exp(-abs(length(v-vec2(0.,3.))-R)*.37);
+ base.rgb*=1.-.11*contact*smoothstep(R-.5,R+1.,r);
+ vec4 c=mix(lens,base,smoothstep(R-1.1,R+.4,r));
  return c;
 }
 `;
@@ -40,6 +35,12 @@ export type CrystalLoupeProps = ComponentPropsWithRef<"div"> & {
   alt: string;
   /** Optional layout magnified with the photo. Keep controls in children. */
   artwork?: ReactNode;
+  /** Optional cover placement within an editorial layout. */
+  imageClassName?: string;
+  /** Enable fallback painting of marked, single-line artwork. */
+  markFallback?: boolean;
+  /** Background styling for the captured layout. */
+  sourceClassName?: string;
   /** Fraction of the shorter edge, from 0.09 to 0.45. */
   radius?: number;
   paused?: boolean;
@@ -50,6 +51,9 @@ export default function CrystalLoupe({
   src,
   alt,
   artwork,
+  imageClassName,
+  markFallback,
+  sourceClassName,
   radius = 0.23,
   paused,
   ...props
@@ -57,6 +61,7 @@ export default function CrystalLoupe({
   const { source, output } = useDrawableStage(shader, {
     duration: 0,
     intensity: Math.min(0.45, Math.max(0.09, radius)),
+    markFallback,
     paused,
     trigger: "move",
   });
@@ -65,12 +70,19 @@ export default function CrystalLoupe({
       {...props}
       className={cn("relative isolate overflow-hidden", className)}
     >
-      <div ref={source} className="absolute inset-0 -z-10">
+      <div
+        ref={source}
+        className={cn("absolute inset-0 -z-10", sourceClassName)}
+      >
         <img
           src={src}
           alt={alt}
           draggable={false}
-          className="absolute inset-0 size-full object-cover"
+          className={cn(
+            "absolute inset-0 size-full object-cover",
+            imageClassName
+          )}
+          data-loupe-layer={markFallback ? "" : undefined}
         />
         {artwork}
       </div>

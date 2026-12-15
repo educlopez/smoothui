@@ -10,6 +10,7 @@ import {
   DemoOptionSelect,
   DemoOptionsPanel,
 } from "./demo-options";
+import ReferenceScene from "./island-ruler";
 import { homeTime, type StatusId } from "./portfolio-island/island-status";
 import { ReadingPill } from "./portfolio-island/reading";
 import {
@@ -215,4 +216,5 @@ function ViewsDemo() {
 export const demoScenes = {
   "Built-in views": ViewsDemo,
   Features: PortfolioIslandDemo,
+  "Ruler timer": ReferenceScene,
 };

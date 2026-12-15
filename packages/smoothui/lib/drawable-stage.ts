@@ -16,6 +16,7 @@ const android = /Android/i;
 interface Settings {
   duration?: number;
   intensity: number;
+  markFallback?: boolean;
   paused?: boolean;
   replay?: string | number;
   trigger: "press" | "move" | "reveal";
@@ -142,13 +143,76 @@ function renderer(canvas: HTMLCanvasElement, shader: string) {
   };
 }
 
+// Restricted fallback: only explicitly marked image boxes and single-line
+// text runs are painted; the original DOM continues to provide semantics.
+function paintMarkedSource(
+  ctx: CanvasRenderingContext2D,
+  source: HTMLElement,
+  width: number,
+  height: number
+) {
+  const box = source.getBoundingClientRect();
+  const marked = Array.from(
+    source.querySelectorAll<HTMLElement>("[data-loupe-layer]")
+  );
+  if (!(box.width && box.height && marked.length)) {
+    return false;
+  }
+  ctx.save();
+  ctx.scale(width / box.width, height / box.height);
+  ctx.fillStyle = getComputedStyle(source).backgroundColor;
+  ctx.fillRect(0, 0, box.width, box.height);
+  for (const element of marked) {
+    const rect = element.getBoundingClientRect();
+    const x = rect.x - box.x;
+    const y = rect.y - box.y;
+    if (
+      element instanceof HTMLImageElement &&
+      element.complete &&
+      element.naturalWidth
+    ) {
+      const ratio = Math.max(
+        rect.width / element.naturalWidth,
+        rect.height / element.naturalHeight
+      );
+      const w = rect.width / ratio;
+      const h = rect.height / ratio;
+      ctx.drawImage(
+        element,
+        (element.naturalWidth - w) / 2,
+        (element.naturalHeight - h) / 2,
+        w,
+        h,
+        x,
+        y,
+        rect.width,
+        rect.height
+      );
+    } else if (!(element instanceof HTMLImageElement)) {
+      const style = getComputedStyle(element);
+      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      ctx.fillStyle = style.color;
+      ctx.textBaseline = "middle";
+      ctx.fillText(
+        element.textContent ?? "",
+        x,
+        y + rect.height / 2,
+        rect.width
+      );
+    }
+  }
+  ctx.restore();
+  return true;
+}
+
 // Keep the original in normal layout. Only a non-interactive snapshot goes
 // into the drawable subtree; controls, forms and focus stay on the page.
 export function attachDrawableSource(
   source: HTMLDivElement,
   output: HTMLCanvasElement,
   upload: (input: HTMLCanvasElement) => void,
-  reset: () => void
+  reset: () => void,
+  markFallback = false
 ) {
   const input: SourceCanvas = document.createElement("canvas");
   const ctx: DrawableContext | null = input.getContext("2d");
@@ -212,6 +276,10 @@ export function attachDrawableSource(
     input.width = width;
     input.height = height;
     if (!native) {
+      if (markFallback && paintMarkedSource(ctx, source, width, height)) {
+        submit();
+        return;
+      }
       const img = source.firstElementChild;
       if (
         !(img instanceof HTMLImageElement) ||
@@ -283,7 +351,14 @@ export function attachDrawableSource(
 
 export function useDrawableStage(
   shader: string,
-  { intensity, paused = false, duration = 1200, trigger, replay }: Settings
+  {
+    intensity,
+    markFallback,
+    paused = false,
+    duration = 1200,
+    trigger,
+    replay,
+  }: Settings
 ) {
   const source = useRef<HTMLDivElement>(null),
     output = useRef<HTMLCanvasElement>(null);
@@ -374,7 +449,8 @@ export function useDrawableStage(
         }
         refresh();
       },
-      reset
+      reset,
+      markFallback
     );
     function interact(e: PointerEvent) {
       if (!canvas || paused) {
@@ -412,7 +488,7 @@ export function useDrawableStage(
       host.removeEventListener(event, interact);
       gpu.dispose();
     };
-  }, [shader, trigger, paused, intensity, reduced, duration]);
+  }, [shader, trigger, paused, intensity, reduced, duration, markFallback]);
   useEffect(() => {
     if (replay !== undefined) {
       restart.current?.();

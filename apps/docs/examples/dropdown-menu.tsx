@@ -3,23 +3,26 @@
 import type { DropdownMenuItemConfig } from "@repo/smoothui/components/dropdown-menu";
 import DropdownMenu from "@repo/smoothui/components/dropdown-menu";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
+import ReferenceScene from "./genie-popover";
 
 const items: DropdownMenuItemConfig[] = [
   {
     key: "profile",
     label: "Profile",
+    onSelect: () => undefined,
     shortcut: "\u2318P",
   },
   {
     key: "settings",
     label: "Settings",
+    onSelect: () => undefined,
     shortcut: "\u2318,",
   },
   { key: "sep-1", label: "", separator: true },
   {
     children: [
-      { key: "invite", label: "Invite Members" },
-      { key: "manage", label: "Manage Team" },
+      { key: "invite", label: "Invite Members", onSelect: () => undefined },
+      { key: "manage", label: "Manage Team", onSelect: () => undefined },
     ],
     key: "team",
     label: "Team",
@@ -28,6 +31,7 @@ const items: DropdownMenuItemConfig[] = [
   {
     key: "logout",
     label: "Log Out",
+    onSelect: () => undefined,
     shortcut: "\u2318Q",
     variant: "destructive",
   },
@@ -44,3 +48,5 @@ export default function DropdownMenuDemo() {
     </div>
   );
 }
+
+export const demoScenes = { "Genie reveal": ReferenceScene };

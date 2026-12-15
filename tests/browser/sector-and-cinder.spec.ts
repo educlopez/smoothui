@@ -8,7 +8,7 @@ test("Sector Scan counts upward and removes only cache space", async ({
   await page.goto("/preview/sector-scan?embed=1");
 
   const panel = page.getByRole("region", { name: "Storage breakdown" });
-  const canvas = panel.locator("[data-sector-field]");
+  const band = panel.locator('[data-liquid-band="apps"]');
   const total = panel.locator("[data-sector-total]");
   await expect(total).toHaveText("357.8 GB");
   const meter = panel.locator("[data-sector-meter]");
@@ -18,12 +18,9 @@ test("Sector Scan counts upward and removes only cache space", async ({
   await panel.getByRole("button", { exact: true, name: "Scan" }).click();
   await expect(panel).toHaveAttribute("data-sector-state", "scanning");
   await expect(total).not.toHaveText("357.8 GB");
-  const early = await canvas.evaluate((node: HTMLCanvasElement) =>
-    node.toDataURL()
-  );
-  await expect
-    .poll(() => canvas.evaluate((node: HTMLCanvasElement) => node.toDataURL()))
-    .not.toBe(early);
+  const early = await band.getAttribute("d");
+  expect(early).toBeTruthy();
+  await expect(band).not.toHaveAttribute("d", early ?? "");
   await expect(panel).toHaveAttribute("data-sector-state", "ready");
   await expect(total).toHaveText("357.8 GB");
 
@@ -37,6 +34,9 @@ test("Sector Scan counts upward and removes only cache space", async ({
   await expect(panel.getByRole("button", { name: APPS })).toContainText(
     "78.9 GB"
   );
+  await page.getByRole("button", { exact: true, name: "Options" }).click();
+  await page.getByRole("button", { name: "Show pixels" }).click();
+  await expect(panel.locator("[data-sector-field]")).toBeVisible();
 });
 
 test("Cinder Card reveals a photo then paints source-coloured dust", async ({

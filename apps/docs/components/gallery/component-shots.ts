@@ -1,5 +1,4 @@
 import type { StaticImageData } from "next/image";
-
 import agentAvatar from "./covers/components/agent-avatar.webp";
 import aiApproval from "./covers/components/ai-approval.webp";
 import aiArtifact from "./covers/components/ai-artifact.webp";
@@ -32,6 +31,7 @@ import appleInvites from "./covers/components/apple-invites.webp";
 import apricotVeil from "./covers/components/apricot-veil.webp";
 import arcadePixel from "./covers/components/arcade-pixel.webp";
 import asciiRender from "./covers/components/ascii-render.webp";
+import asciiWake from "./covers/components/ascii-wake.webp";
 import assemblyLoader from "./covers/components/assembly-loader.webp";
 import attachmentFill from "./covers/components/attachment-fill.webp";
 import auroraCurtain from "./covers/components/aurora-curtain.webp";
@@ -71,6 +71,7 @@ import depthParallaxWords from "./covers/components/depth-parallax-words.webp";
 import detentDial from "./covers/components/detent-dial.webp";
 import detentPicker from "./covers/components/detent-picker.webp";
 import digitRoll from "./covers/components/digit-roll.webp";
+import dimensionFrame from "./covers/components/dimension-frame.webp";
 import ditherChart from "./covers/components/dither-chart.webp";
 import ditherImage from "./covers/components/dither-image.webp";
 import dock from "./covers/components/dock.webp";
@@ -188,6 +189,7 @@ import particleAtlas from "./covers/components/particle-atlas.webp";
 import peakHalo from "./covers/components/peak-halo.webp";
 import pearlPress from "./covers/components/pearl-press.webp";
 import peelableSticker from "./covers/components/peelable-sticker.webp";
+import pendulumBadge from "./covers/components/pendulum-badge.webp";
 import perCharacterRise from "./covers/components/per-character-rise.webp";
 import perWordCrossfade from "./covers/components/per-word-crossfade.webp";
 import perspectiveText3d from "./covers/components/perspective-text-3d.webp";
@@ -195,6 +197,7 @@ import phaseLedger from "./covers/components/phase-ledger.webp";
 import photoReflow from "./covers/components/photo-reflow.webp";
 import photoStack from "./covers/components/photo-stack.webp";
 import phototab from "./covers/components/phototab.webp";
+import pinGallery from "./covers/components/pin-gallery.webp";
 import pinnedList from "./covers/components/pinned-list.webp";
 import pixelBrushCanvas from "./covers/components/pixel-brush-canvas.webp";
 import pixelCascade from "./covers/components/pixel-cascade.webp";
@@ -354,6 +357,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "apricot-veil": apricotVeil,
   "arcade-pixel": arcadePixel,
   "ascii-render": asciiRender,
+  "ascii-wake": asciiWake,
   "assembly-loader": assemblyLoader,
   "attachment-fill": attachmentFill,
   "aurora-curtain": auroraCurtain,
@@ -393,6 +397,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "detent-dial": detentDial,
   "detent-picker": detentPicker,
   "digit-roll": digitRoll,
+  "dimension-frame": dimensionFrame,
   "dither-chart": ditherChart,
   "dither-image": ditherImage,
   dock,
@@ -510,6 +515,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "peak-halo": peakHalo,
   "pearl-press": pearlPress,
   "peelable-sticker": peelableSticker,
+  "pendulum-badge": pendulumBadge,
   "per-character-rise": perCharacterRise,
   "per-word-crossfade": perWordCrossfade,
   "perspective-text-3d": perspectiveText3d,
@@ -517,6 +523,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "photo-reflow": photoReflow,
   "photo-stack": photoStack,
   phototab,
+  "pin-gallery": pinGallery,
   "pinned-list": pinnedList,
   "pixel-brush-canvas": pixelBrushCanvas,
   "pixel-cascade": pixelCascade,

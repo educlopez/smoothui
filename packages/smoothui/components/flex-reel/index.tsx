@@ -2,13 +2,7 @@
 import { cn } from "@repo/smoothui-utils";
 import gsap from "gsap";
 import { useReducedMotion } from "motion/react";
-import {
-  type ComponentPropsWithRef,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { type ComponentPropsWithRef, useEffect, useRef, useState } from "react";
 import { DURATION } from "../../lib/animation";
 
 export type FlexReelProps = ComponentPropsWithRef<"div"> & {
@@ -16,52 +10,89 @@ export type FlexReelProps = ComponentPropsWithRef<"div"> & {
   onSelection?: (index: number) => void;
 };
 const wrap = (n: number, count: number) => ((n % count) + count) % count;
-const RED = "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0";
-const GREEN = "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0";
-const BLUE = "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0";
+// The whole strip shares one projection. The same horizontal coordinate
+// always maps to the same height, even at the seam between two posters.
+export function ribbonHeight(x: number, width: number, height: number) {
+  const edge = Math.min(1, Math.abs((x / Math.max(1, width)) * 2 - 1));
+  const bend = Math.max(0, (edge - 0.32) / 0.68);
+  return height * (0.46 + 0.51 * bend ** 2.45);
+}
 
-/**
- * The colour fringes of the strip's lens, one filter per side and
- * strength: the card blurs sideways and its red and blue split apart, red
- * toward the rim and blue toward the middle, the way a cheap lens does.
- */
-function LensFilters({ id }: { id: string }) {
-  const levels = Array.from({ length: 4 }, (_, i) => i + 1);
-  return (
-    <svg aria-hidden="true" className="absolute size-0" focusable="false">
-      <defs>
-        {(["left", "right"] as const).flatMap((side) =>
-          levels.map((level) => {
-            const shift = (side === "right" ? 1 : -1) * level * 1.3;
-            return (
-              <filter
-                colorInterpolationFilters="sRGB"
-                height="110%"
-                id={`${id}-${side}-${level}`}
-                key={`${side}-${level}`}
-                width="130%"
-                x="-15%"
-                y="-5%"
-              >
-                <feGaussianBlur
-                  in="SourceGraphic"
-                  result="soft"
-                  stdDeviation={`${level * 0.55} 0`}
-                />
-                <feColorMatrix in="soft" result="red" values={RED} />
-                <feOffset dx={shift} in="red" result="redShift" />
-                <feColorMatrix in="soft" result="green" values={GREEN} />
-                <feColorMatrix in="soft" result="blue" values={BLUE} />
-                <feOffset dx={-shift} in="blue" result="blueShift" />
-                <feBlend in="redShift" in2="green" mode="screen" result="rg" />
-                <feBlend in="rg" in2="blueShift" mode="screen" />
-              </filter>
-            );
-          })
-        )}
-      </defs>
-    </svg>
+// Inverse projection: the flat center is unchanged, and the same vanishing
+// point compresses the texture and the geometry of every card at either edge.
+export function ribbonSourceX(x: number, width: number) {
+  const half = width / 2;
+  const normalized = (x - half) / Math.max(1, half);
+  const side = Math.abs(normalized);
+  const bend = Math.max(0, (side - 0.32) / 0.68);
+  return x + Math.sign(normalized) * half * 0.19 * bend ** 2.7;
+}
+
+function ribbonDisplayX(source: number, width: number) {
+  if (source <= ribbonSourceX(0, width)) {
+    return 0;
+  }
+  if (source >= ribbonSourceX(width, width)) {
+    return width;
+  }
+  let low = 0;
+  let high = width;
+  for (let i = 0; i < 16; i++) {
+    const midpoint = (low + high) / 2;
+    if (ribbonSourceX(midpoint, width) < source) {
+      low = midpoint;
+    } else {
+      high = midpoint;
+    }
+  }
+  return (low + high) / 2;
+}
+
+function paintRibbon(
+  ctx: CanvasRenderingContext2D,
+  image: HTMLImageElement,
+  left: number,
+  span: number,
+  width: number,
+  height: number
+) {
+  const desiredRatio = span / (height * 0.46);
+  const cropWidth = Math.min(
+    image.naturalWidth,
+    image.naturalHeight * desiredRatio
   );
+  const cropHeight = Math.min(
+    image.naturalHeight,
+    image.naturalWidth / desiredRatio
+  );
+  const sourceX = (image.naturalWidth - cropWidth) / 2;
+  const sourceY = (image.naturalHeight - cropHeight) / 2;
+  const start = ribbonDisplayX(left, width);
+  const stop = ribbonDisplayX(left + span, width);
+  for (let x = Math.floor(start); x < stop; x += 1) {
+    const from = Math.max(x, start);
+    const to = Math.min(x + 1.25, stop);
+    if (to <= from) {
+      continue;
+    }
+    const displayHeight = ribbonHeight((from + to) / 2, width, height);
+    const sourceFrom = Math.max(left, ribbonSourceX(from, width));
+    const sourceTo = Math.min(left + span, ribbonSourceX(to, width));
+    if (sourceTo <= sourceFrom) {
+      continue;
+    }
+    ctx.drawImage(
+      image,
+      sourceX + ((sourceFrom - left) / span) * cropWidth,
+      sourceY,
+      ((sourceTo - sourceFrom) / span) * cropWidth,
+      cropHeight,
+      from,
+      (height - displayHeight) / 2,
+      to - from,
+      displayHeight
+    );
+  }
 }
 
 export function edgeLens(position: number) {
@@ -74,7 +105,6 @@ export function edgeLens(position: number) {
     turn: -Math.sign(position) * 32 * amount,
   };
 }
-const poses = [-3, 2, -1.7, 3.2, -2.5, 1.8];
 
 export default function FlexReel({
   images,
@@ -83,13 +113,13 @@ export default function FlexReel({
   ...props
 }: FlexReelProps) {
   const n = images.length,
-    id = useId(),
     mid = Math.floor(n / 2);
   const total = n < 2 ? n : Math.ceil(5 / n) * n;
   const [selected, setSelected] = useState(mid);
   const active = n ? wrap(selected, n) : 0;
   const reduced = useReducedMotion();
   const strip = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
   const state = useRef({
     moved: false,
     pointer: -1,
@@ -112,33 +142,60 @@ export default function FlexReel({
     const cards = Array.from(
       root.querySelectorAll<HTMLButtonElement>("button")
     );
-    const faces = cards.map((card) => card.firstElementChild as HTMLElement);
-    const inner = faces.map((face) => face.firstElementChild);
+    const imagesOnStrip = cards.map((card) => card.querySelector("img"));
+    const surface = canvas.current;
+    const context = reduced ? null : surface?.getContext("2d");
     let width = 0;
+    let height = 0;
     const paint = () => {
       if (!width) {
         return;
       }
+      context?.clearRect(0, 0, width, height);
+      let painted = false;
       for (const [i, card] of cards.entries()) {
         const units = wrap(i - moved.position + total / 2, total) - total / 2;
         const x = units * moved.step;
-        const lens = edgeLens(reduced ? 0 : (2 * x) / width);
-        const face = faces[i];
-        card.style.transform = `translate3d(calc(-50% + ${x}px),-50%,0)`;
-        card.style.visibility =
-          Math.abs(x) > width * 0.5 + moved.step * 0.7 ? "hidden" : "visible";
-        face.style.transform =
-          lens.scale === 1
-            ? "none"
-            : `perspective(700px) rotateY(${lens.turn}deg) scaleX(${lens.scale})`;
-        face.style.filter = lens.level
-          ? `url(#${id}-${x < 0 ? "left" : "right"}-${lens.level})`
-          : "none";
+        const visible = Math.abs(x) < width * 0.6 + moved.step * 0.52;
+        const left = width / 2 + x - moved.step / 2;
+        const start = context ? ribbonDisplayX(left, width) : left;
+        const end = context
+          ? ribbonDisplayX(left + moved.step, width)
+          : left + moved.step;
+        const center = (start + end) / 2;
+        const scaleX = Math.max(0.01, (end - start) / moved.step);
+        const scaleY = context
+          ? Math.max(
+              ribbonHeight(start, width, height),
+              ribbonHeight(end, width, height)
+            ) / Math.max(1, card.offsetHeight)
+          : 1;
+        card.style.transform = `translate3d(calc(-50% + ${center - width / 2}px),-50%,0) scale(${scaleX},${scaleY})`;
+        card.style.visibility = visible && end > start ? "visible" : "hidden";
+        const image = imagesOnStrip[i];
+        if (
+          context &&
+          height &&
+          visible &&
+          image?.complete &&
+          image.naturalWidth
+        ) {
+          paintRibbon(context, image, left, moved.step, width, height);
+          painted = true;
+        }
       }
+      root.toggleAttribute("data-ribbon-ready", painted);
     };
     const measure = () => {
       width = root.clientWidth;
-      moved.step = cards[0].offsetWidth + Math.min(12, width * 0.025);
+      height = root.clientHeight;
+      moved.step = cards[0].offsetWidth;
+      if (surface && context) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        surface.width = width * dpr;
+        surface.height = height * dpr;
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
       paint();
     };
     repaint.current = paint;
@@ -166,14 +223,16 @@ export default function FlexReel({
       );
     }
     root.addEventListener("wheel", scroll, { passive: false });
+    root.addEventListener("load", paint, true);
     return () => {
       clearTimeout(wheel.current);
       observer.disconnect();
       root.removeEventListener("wheel", scroll);
       gsap.killTweensOf(moved);
-      gsap.killTweensOf(inner);
+      root.removeEventListener("load", paint, true);
+      root.removeAttribute("data-ribbon-ready");
     };
-  }, [id, n, total, reduced, moved]);
+  }, [n, total, reduced, moved]);
   const settle = useRef<(i: number) => void>(() => undefined);
   function choose(next: number) {
     if (!n) {
@@ -201,29 +260,26 @@ export default function FlexReel({
   useEffect(() => {
     settle.current = choose;
   });
-  function lift(pressed: boolean) {
-    if (reduced || !strip.current) {
+  function finishDrag(pointer: number, timeStamp: number, cancel = false) {
+    if (moved.pointer !== pointer) {
       return;
     }
-    const cards = strip.current.querySelectorAll("[data-photo]");
-    const offset = (i: number) => (pressed ? poses[i % poses.length] : 0);
-    gsap.to(cards, {
-      duration: DURATION.default,
-      ease: "power2.out",
-      overwrite: true,
-      rotation: offset,
-      scale: pressed ? 0.95 : 1,
-      stagger: { each: 0.012, from: "center" },
-      xPercent: offset,
-      yPercent: offset,
-    });
+    moved.pointer = -1;
+    const speed = timeStamp - moved.stamp > 90 ? 0 : moved.velocity;
+    if (moved.moved && !cancel) {
+      choose(
+        Math.round(moved.position + Math.max(-1.3, Math.min(1.3, speed * 105)))
+      );
+    } else {
+      choose(moved.target);
+    }
   }
+
   return (
     <div {...props} className={cn("relative w-full max-w-4xl", className)}>
-      <LensFilters id={id} />
       <div
         ref={strip}
-        className="@container relative aspect-[2.24] w-full touch-pan-y select-none overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+        className="@container group relative aspect-[2.24] w-full touch-pan-y select-none overflow-hidden"
         onPointerDownCapture={(e) => {
           if (n < 2 || !e.isPrimary || e.button !== 0) {
             return;
@@ -241,7 +297,6 @@ export default function FlexReel({
           if (e.target instanceof HTMLElement) {
             e.target.setPointerCapture(e.pointerId);
           }
-          lift(true);
         }}
         onPointerMoveCapture={(e) => {
           if (moved.pointer !== e.pointerId) {
@@ -265,24 +320,21 @@ export default function FlexReel({
             repaint.current();
           }
         }}
-        onLostPointerCapture={(e) => {
-          if (moved.pointer !== e.pointerId) {
-            return;
-          }
-          moved.pointer = -1;
-          lift(false);
-          const speed = e.timeStamp - moved.stamp > 90 ? 0 : moved.velocity;
-          if (moved.moved) {
-            choose(
-              Math.round(
-                moved.position + Math.max(-1.3, Math.min(1.3, speed * 105))
-              )
-            );
-          } else {
-            choose(moved.target);
-          }
-        }}
+        onPointerUpCapture={(event) =>
+          finishDrag(event.pointerId, event.timeStamp)
+        }
+        onPointerCancelCapture={(event) =>
+          finishDrag(event.pointerId, event.timeStamp, true)
+        }
+        onLostPointerCapture={(event) =>
+          finishDrag(event.pointerId, event.timeStamp, true)
+        }
       >
+        <canvas
+          inert
+          className="pointer-events-none absolute inset-0 size-full"
+          ref={canvas}
+        />
         {Array.from({ length: total }, (_, i) => ({
           index: i,
           photo: images[i % n],
@@ -294,11 +346,12 @@ export default function FlexReel({
               aria-label={photo.alt}
               key={`${photo.src}-${index}`}
               aria-pressed={current}
+              data-flex-reel-card=""
               tabIndex={current ? 0 : -1}
               className="focus-ring absolute top-1/2 left-1/2 aspect-[1.65] @md:w-[42%] w-[56%] cursor-grab rounded-xl outline-none active:cursor-grabbing"
               style={{
                 transform: "translate(-50%,-50%)",
-                visibility: "hidden",
+                visibility: current ? "visible" : "hidden",
               }}
               onKeyDown={(e) => {
                 if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -322,7 +375,7 @@ export default function FlexReel({
               <span className="pointer-events-none block size-full">
                 <span
                   data-photo=""
-                  className="block size-full overflow-hidden rounded-xl bg-muted"
+                  className="block size-full overflow-hidden bg-muted group-data-ribbon-ready:opacity-0"
                 >
                   <img
                     src={photo.src}
