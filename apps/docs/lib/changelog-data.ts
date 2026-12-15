@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Explore three photographic parallax planes, scroll-aware blur, and smoother image and motion effects.",
+    href: "/docs/guides/changelog#refined-motion-and-image-effects",
+    id: "refined-motion-and-image-effects",
+    title: "Refined motion and image effects",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Tension a 3D lanyard, resize a frame, flip hanging prints, and explore new effects and control variants.",
     href: "/docs/guides/changelog#tactile-effects-and-controls",
     id: "tactile-effects-and-controls",
