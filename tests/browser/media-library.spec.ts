@@ -160,9 +160,9 @@ for (const demo of [
   test(`${demo} renders imported cast imagery`, async ({ page }) => {
     await page.goto(`/preview/${demo}`);
     if (demo === "hover-image-list") {
-      const link = page.getByRole("link").first();
-      await link.scrollIntoViewIfNeeded();
-      await link.hover({ force: true });
+      const row = page.getByRole("button", { name: /Maya Solis/ });
+      await row.scrollIntoViewIfNeeded();
+      await row.hover({ force: true });
       await expect
         .poll(() => page.locator('img[src*="troupe-"]').count())
         .toBeGreaterThan(0);

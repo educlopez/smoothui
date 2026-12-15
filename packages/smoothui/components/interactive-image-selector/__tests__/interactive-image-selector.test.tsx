@@ -1,4 +1,4 @@
-import { act, fireEvent, waitFor } from "@testing-library/react";
+import { fireEvent, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { render } from "../../../test-utils/render";
@@ -8,16 +8,6 @@ const images: ImageData[] = [
   { id: 1, src: "https://example.com/1.jpg" },
   { id: 2, src: "https://example.com/2.jpg" },
 ];
-
-const findButtonByIconClass = (
-  buttons: HTMLElement[],
-  iconClass: string
-): HTMLElement | undefined =>
-  buttons.find(
-    (button) =>
-      !button.hasAttribute("disabled") &&
-      button.querySelector(`svg.${iconClass}`)
-  );
 
 describe("InteractiveImageSelector", () => {
   it("renders without throwing", () => {
@@ -46,19 +36,19 @@ describe("InteractiveImageSelector", () => {
   });
 
   it("selects an image and reports the count uncontrolled", () => {
-    const { getAllByRole, getByRole, getByText } = render(
+    const { getByRole, getByText } = render(
       <InteractiveImageSelector images={images} />
     );
 
     fireEvent.click(getByRole("button", { name: "Select images" }));
-    fireEvent.click(getAllByRole("img")[0]);
+    fireEvent.click(getByRole("button", { name: "Gallery item 1" }));
 
     expect(getByText("1 selected")).toBeInTheDocument();
   });
 
   it("calls onChange with the newly selected ids when controlled", () => {
     const onChange = vi.fn();
-    const { getAllByRole } = render(
+    const { getByRole } = render(
       <InteractiveImageSelector
         images={images}
         onChange={onChange}
@@ -67,7 +57,7 @@ describe("InteractiveImageSelector", () => {
       />
     );
 
-    fireEvent.click(getAllByRole("img")[1]);
+    fireEvent.click(getByRole("button", { name: "Gallery item 2" }));
 
     expect(onChange).toHaveBeenCalledWith([2]);
   });
@@ -85,26 +75,19 @@ describe("InteractiveImageSelector", () => {
 
   it("calls onShare with selected image ids", () => {
     const onShare = vi.fn();
-    const { getAllByRole } = render(
+    const { getByRole } = render(
       <InteractiveImageSelector images={images} onShare={onShare} selectable />
     );
 
-    fireEvent.click(getAllByRole("img")[0]);
-    const shareButton = findButtonByIconClass(
-      getAllByRole("button"),
-      "lucide-share2"
-    );
-    expect(shareButton).toBeDefined();
-    if (shareButton) {
-      fireEvent.click(shareButton);
-    }
+    fireEvent.click(getByRole("button", { name: "Gallery item 1" }));
+    fireEvent.click(getByRole("button", { name: "Share selected images" }));
 
     expect(onShare).toHaveBeenCalledWith([1]);
   });
 
   it("calls onDelete and removes the selected image", async () => {
     const onDelete = vi.fn();
-    const { getAllByRole } = render(
+    const { getByRole, queryByRole } = render(
       <InteractiveImageSelector
         images={images}
         onDelete={onDelete}
@@ -112,50 +95,44 @@ describe("InteractiveImageSelector", () => {
       />
     );
 
-    fireEvent.click(getAllByRole("img")[0]);
-    const deleteButton = findButtonByIconClass(
-      getAllByRole("button"),
-      "lucide-trash2"
-    );
-    expect(deleteButton).toBeDefined();
-    if (deleteButton) {
-      fireEvent.click(deleteButton);
-    }
+    fireEvent.click(getByRole("button", { name: "Gallery item 1" }));
+    fireEvent.click(getByRole("button", { name: "Remove selected images" }));
 
     expect(onDelete).toHaveBeenCalledWith([1]);
-    await waitFor(() => expect(getAllByRole("img")).toHaveLength(1));
+    await waitFor(() => {
+      expect(queryByRole("button", { name: "Gallery item 1" })).toBeNull();
+    });
   });
 
   it("cancels selection and clears selected images", async () => {
-    const { getAllByRole, getByRole, queryByText } = render(
+    const { getByRole, queryByText } = render(
       <InteractiveImageSelector images={images} selectable />
     );
 
-    fireEvent.click(getAllByRole("img")[0]);
-    fireEvent.click(getByRole("button", { name: "Cancel selection" }));
+    const tile = getByRole("button", { name: "Gallery item 1" });
+    fireEvent.click(tile);
+    fireEvent.keyDown(tile, { key: "Escape" });
 
     await waitFor(() =>
       expect(queryByText("1 selected")).not.toBeInTheDocument()
     );
+    expect(getByRole("button", { name: "Select images" })).toHaveFocus();
   });
 
-  it("resets images after the reset delay", () => {
-    vi.useFakeTimers();
-    const { getAllByRole, getByRole } = render(
+  it("offers restore only after an image is removed", async () => {
+    const { getByRole, queryByRole } = render(
       <InteractiveImageSelector images={images} selectable />
     );
 
-    fireEvent.click(getAllByRole("img")[0]);
-    fireEvent.click(getByRole("button", { name: "Reset selection" }));
-
-    expect(getByRole("button", { name: "Reset selection" })).toBeDisabled();
-
-    act(() => {
-      vi.advanceTimersByTime(200);
+    expect(queryByRole("button", { name: "Restore" })).toBeNull();
+    fireEvent.click(getByRole("button", { name: "Gallery item 1" }));
+    fireEvent.click(getByRole("button", { name: "Remove selected images" }));
+    await waitFor(() => {
+      expect(queryByRole("button", { name: "Gallery item 1" })).toBeNull();
     });
-
-    expect(getByRole("button", { name: "Reset selection" })).not.toBeDisabled();
-    vi.useRealTimers();
+    fireEvent.click(getByRole("button", { name: "Restore" }));
+    expect(getByRole("img", { name: "Gallery item 1" })).toBeInTheDocument();
+    expect(getByRole("button", { name: "Select images" })).toHaveFocus();
   });
 
   it("has no accessibility violations", async () => {

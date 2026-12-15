@@ -47,7 +47,7 @@ function MetadataDemo() {
   return (
     <div
       data-metadata-stage
-      className="relative h-[520px] w-full [&>div]:left-1/2 [&>div]:w-full [&>div]:max-w-[300px] [&>div]:-translate-x-1/2 [&_button[aria-label=Connect]]:hidden [&_img]:h-auto [&_img]:w-full"
+      className="relative flex h-[520px] w-full items-center justify-center px-4 [&>div]:max-w-[300px]"
     >
       <ImageMetadataPreview
         imageSrc={SCENE}
