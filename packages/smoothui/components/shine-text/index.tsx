@@ -1,7 +1,13 @@
 "use client";
 
+import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
-import { EASE_LINEAR } from "../../lib/animation";
+import { useRef } from "react";
+import {
+  DURATION_INSTANT,
+  EASE_LINEAR,
+  useLoopInView,
+} from "../../lib/animation";
 
 export interface ShineTextProps {
   /** Base text color (any CSS color). */
@@ -16,49 +22,50 @@ export interface ShineTextProps {
   shineColor?: string;
 }
 
-/**
- * ShineText — a literal light sweep that glides across the text on a loop,
- * using a clipped moving gradient (metallic "shine" / shimmer). For the
- * catalog's fade+slide reveal see `shimmer-sweep`.
- */
 export default function ShineText({
   children,
-  className = "",
+  className,
   duration = 2.5,
   repeatDelay = 0.6,
   baseColor = "var(--color-muted-foreground)",
   shineColor = "var(--color-foreground)",
 }: ShineTextProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return (
-      <span className={className} style={{ color: baseColor }}>
-        {children}
-      </span>
-    );
-  }
-
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
+  const inView = useLoopInView(ref);
+  const playing = !reduce && inView;
+  const start = "125%";
   return (
-    <motion.span
-      animate={{ backgroundPositionX: ["150%", "-150%"] }}
-      className={className}
-      style={{
-        backgroundClip: "text",
-        backgroundImage: `linear-gradient(110deg, ${baseColor} 40%, ${shineColor} 50%, ${baseColor} 60%)`,
-        backgroundSize: "250% 100%",
-        color: "transparent",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-      }}
-      transition={{
-        duration,
-        ease: EASE_LINEAR,
-        repeat: Number.POSITIVE_INFINITY,
-        repeatDelay,
-      }}
+    <span
+      className={cn("relative inline-block max-w-full", className)}
+      ref={ref}
+      style={{ color: baseColor }}
     >
       {children}
-    </motion.span>
+      <motion.span
+        animate={{ backgroundPositionX: playing ? [start, "-25%"] : start }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none bg-clip-text text-transparent motion-reduce:hidden forced-colors:hidden"
+        initial={false}
+        style={{
+          backgroundImage: `linear-gradient(112deg, transparent 37%, color-mix(in oklab, ${shineColor} 40%, transparent) 46%, ${shineColor} 50%, color-mix(in oklab, ${shineColor} 58%, transparent) 54%, transparent 64%)`,
+          backgroundPositionX: start,
+          backgroundSize: "285% 100%",
+          WebkitTextFillColor: "transparent",
+        }}
+        transition={
+          playing
+            ? {
+                duration,
+                ease: EASE_LINEAR,
+                repeat: Number.POSITIVE_INFINITY,
+                repeatDelay,
+              }
+            : DURATION_INSTANT
+        }
+      >
+        {children}
+      </motion.span>
+    </span>
   );
 }

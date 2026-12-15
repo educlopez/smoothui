@@ -3,12 +3,15 @@
 import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { DURATION_INSTANT, SPRING_DEFAULT } from "../../lib/animation";
 
 export interface CountBadgeProps {
   children?: ReactNode;
   className?: string;
   count?: number;
+  /** Optional accessible label for the true count, before it is capped visually. */
+  getCountLabel?: (count: number) => string;
   max?: number;
   ping?: boolean;
   position?: "top-right" | "top-left" | "bottom-right" | "bottom-left";
@@ -31,39 +34,41 @@ const positionClasses = {
   "top-right": "-top-1 -right-1",
 };
 
-const AnimatedCount = ({
-  value,
-  max,
-  shouldReduceMotion,
-}: {
-  value: number;
-  max: number;
-  shouldReduceMotion: boolean | null;
-}) => {
-  const displayValue = value > max ? `${max}+` : value.toString();
-  const prevValueRef = useRef(value);
-  const direction = value > prevValueRef.current ? 1 : -1;
+const roll = {
+  enter: (direction: number) => ({ opacity: 0, y: direction * 10 }),
+  exit: (direction: number) => ({ opacity: 0, y: -direction * 10 }),
+  rest: { opacity: 1, y: 0 },
+};
 
+const AnimatedCount = ({
+  display,
+  reduce,
+  value,
+}: {
+  display: string;
+  reduce: boolean | null;
+  value: number;
+}) => {
+  const previous = useRef(value);
+  const direction = value >= previous.current ? 1 : -1;
   useEffect(() => {
-    prevValueRef.current = value;
+    previous.current = value;
   }, [value]);
 
-  if (shouldReduceMotion) {
-    return <span className="font-medium leading-none">{displayValue}</span>;
-  }
-
   return (
-    <span className="relative overflow-hidden font-medium leading-none">
-      <AnimatePresence initial={false} mode="popLayout">
+    <span className="relative overflow-hidden px-px font-semibold tabular-nums leading-none">
+      <AnimatePresence custom={direction} initial={false} mode="popLayout">
         <motion.span
-          animate={{ opacity: 1, y: 0 }}
+          animate="rest"
           className="inline-block"
-          exit={{ opacity: 0, y: direction * -12 }}
-          initial={{ opacity: 0, y: direction * 12 }}
-          key={value}
-          transition={{ bounce: 0.1, duration: 0.3, type: "spring" as const }}
+          custom={direction}
+          exit={reduce ? { opacity: 0 } : "exit"}
+          initial={reduce ? false : "enter"}
+          key={display}
+          transition={reduce ? DURATION_INSTANT : SPRING_DEFAULT}
+          variants={roll}
         >
-          {displayValue}
+          {display}
         </motion.span>
       </AnimatePresence>
     </span>
@@ -73,6 +78,7 @@ const AnimatedCount = ({
 const CountBadge = ({
   variant = "dot",
   count = 0,
+  getCountLabel,
   max = 99,
   status = "online",
   showZero = false,
@@ -82,15 +88,18 @@ const CountBadge = ({
   className,
 }: CountBadgeProps) => {
   const shouldReduceMotion = useReducedMotion();
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const shouldShow =
-      variant === "dot" ||
-      variant === "status" ||
-      (variant === "count" && (count > 0 || showZero));
-    setIsVisible(shouldShow);
-  }, [variant, count, showZero]);
+  const value = Number.isFinite(count) ? Math.max(0, Math.trunc(count)) : 0;
+  const limit = Number.isFinite(max) ? Math.max(0, Math.trunc(max)) : 99;
+  const display = value > limit ? `${limit}+` : value.toString();
+  const isVisible = variant !== "count" || value > 0 || showZero;
+  let announcement = "New activity";
+  if (variant === "count") {
+    announcement =
+      getCountLabel?.(value) ??
+      `${value} ${value === 1 ? "notification" : "notifications"}`;
+  } else if (variant === "status") {
+    announcement = `Status: ${status}`;
+  }
 
   const getBadgeClasses = () => {
     if (variant === "dot") {
@@ -99,11 +108,10 @@ const CountBadge = ({
     if (variant === "status") {
       return "h-3 w-3";
     }
-    const displayValue = count > max ? `${max}+` : count.toString();
-    if (displayValue.length === 1) {
+    if (display.length === 1) {
       return "h-5 w-5 text-xs";
     }
-    if (displayValue.length === 2) {
+    if (display.length === 2) {
       return "h-5 min-w-5 px-1 text-xs";
     }
     return "h-5 min-w-6 px-1 text-xs";
@@ -113,16 +121,19 @@ const CountBadge = ({
     if (variant === "status") {
       return statusColors[status];
     }
-    return "bg-brand";
+    return variant === "count"
+      ? "bg-brand/12 text-brand-ink ring-1 ring-brand/25"
+      : "bg-brand";
   };
 
   const badgeElement = (
-    <AnimatePresence mode="wait">
+    <AnimatePresence initial={false} mode="wait">
       {isVisible ? (
         <motion.span
           animate={{ opacity: 1, scale: 1 }}
+          aria-hidden="true"
           className={cn(
-            "absolute flex items-center justify-center rounded-full text-on-brand",
+            "pointer-events-none absolute flex items-center justify-center rounded-full",
             getBackgroundColor(),
             getBadgeClasses(),
             positionClasses[position],
@@ -145,39 +156,33 @@ const CountBadge = ({
         >
           {variant === "count" && (
             <AnimatedCount
-              max={max}
-              shouldReduceMotion={shouldReduceMotion}
-              value={count}
+              display={display}
+              reduce={shouldReduceMotion}
+              value={value}
             />
           )}
 
-          {ping && !shouldReduceMotion && (
+          {ping ? (
             <span
               aria-hidden="true"
               className={cn(
-                "absolute inset-0 animate-ping rounded-full opacity-75",
+                "absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping motion-reduce:hidden",
                 getBackgroundColor()
               )}
             />
-          )}
+          ) : null}
         </motion.span>
       ) : null}
     </AnimatePresence>
   );
 
-  if (!children) {
-    return (
-      <span className="relative inline-flex">
-        <span className="h-4 w-4" />
-        {badgeElement}
-      </span>
-    );
-  }
-
   return (
     <span className="relative inline-flex">
-      {children}
+      {children ?? <span aria-hidden="true" className="size-4" />}
       {badgeElement}
+      <span className="sr-only" role="status">
+        {announcement}
+      </span>
     </span>
   );
 };

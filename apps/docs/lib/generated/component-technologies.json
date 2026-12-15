@@ -53,7 +53,7 @@
   "chroma-vault": ["shaders"],
   "cinder-card": ["motion"],
   "cite-deck": ["motion"],
-  "clip-corners-button": ["motion"],
+  "clip-corners-button": [],
   "cloth-drape": [],
   "colour-window": ["shaders"],
   "contact-cursor": ["shaders"],

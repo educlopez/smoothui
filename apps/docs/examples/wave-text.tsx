@@ -2,30 +2,16 @@
 
 import WaveText from "@repo/smoothui/components/wave-text";
 
-const Example = () => (
-  <div className="flex min-h-[300px] flex-col items-center justify-center space-y-8">
-    <div className="space-y-4 text-center">
-      <div className="space-y-6">
-        <div className="font-bold text-3xl">
-          <WaveText amplitude={12} duration={1.0} staggerDelay={0.04}>
-            SmoothUI Components
-          </WaveText>
-        </div>
-
-        <div className="text-xl">
-          <WaveText amplitude={8} duration={1.2} staggerDelay={0.05}>
-            Beautiful animations made easy
-          </WaveText>
-        </div>
-
-        <div className="text-gray-600 text-lg dark:text-gray-300">
-          <WaveText amplitude={6} duration={1.4} staggerDelay={0.06}>
-            Smooth wave animations for your text!
-          </WaveText>
-        </div>
-      </div>
+export default function WaveTextDemo() {
+  return (
+    <div className="grid min-h-56 w-full place-items-center text-center">
+      <WaveText
+        amplitude={7}
+        className="font-allo-display font-semibold text-4xl text-foreground leading-tight tracking-tight sm:text-6xl"
+        duration={1.05}
+      >
+        Good things take time.
+      </WaveText>
     </div>
-  </div>
-);
-
-export default Example;
+  );
+}

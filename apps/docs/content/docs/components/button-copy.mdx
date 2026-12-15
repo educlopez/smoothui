@@ -8,30 +8,13 @@ dependencies:
 installer: button-copy
 ---
 
-## Features
+## Usage
 
-- One-click copy with success state
-- Optional tooltip and label
-- Accessible with aria-live
-- Themable and lightweight
+Pass `text` to copy a string with the Clipboard API, or supply `onCopy` for a custom operation. If that promise rejects, the button offers a retry rather than reporting completion. `loadingDuration` sets the minimum total pending time and does not add a second wait after a slow operation.
 
 ## Accessibility
 
-### ARIA Attributes
-
-| Attribute | Element | Purpose |
-|-----------|---------|---------|
-| `aria-label` | Button | Dynamically updates to reflect the current state: "Copy", "Copying...", or "Copied" |
-| `aria-live="polite"` | Button | Announces state changes to screen readers without interrupting current speech |
-
-### Screen Reader
-
-- State transitions (idle, loading, success) are announced via the `aria-live="polite"` region
-- The button is automatically disabled during loading and success states to prevent double-clicks
-
-### Reduced Motion
-
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the icon swap blur and slide animations are disabled instantly.
+The focused button stays in place during the copy. Presses are ignored while the operation is pending, and a separate status region announces success or failure. A successful copy can be repeated immediately. Reduced motion swaps the icons without translating them.
 
 ## Props
 

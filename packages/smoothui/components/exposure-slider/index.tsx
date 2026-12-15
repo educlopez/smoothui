@@ -9,182 +9,227 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useCallback, useRef } from "react";
+import {
+  type CSSProperties,
+  type PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 export interface ExposureSliderProps {
-  /** Accent color for the active notch and progress ring (CSS color value) */
   accentColor?: string;
-  /** Additional CSS classes */
   className?: string;
-  /** Initial value */
   defaultValue?: number;
-  /** Maximum value */
+  /** Accessible name of the ruler. */
+  label?: string;
   max?: number;
-  /** Minimum value */
   min?: number;
-  /** Callback fired when the value changes */
   onChange?: (value: number) => void;
-  /** Show the circular progress indicator with the current value */
   showIndicator?: boolean;
-  /** Step size between values */
   step?: number;
 }
 
-const NOTCH_WIDTH = 13; // px per notch (3px notch + 10px gap)
+const NOTCH_WIDTH = 13;
+const VISIBLE_TICKS = 24;
 const SPRING_CONFIG = { damping: 30, mass: 0.5, stiffness: 300 };
+const DEFAULT_ACCENT = "var(--color-brand)";
 
-const DEFAULT_ACCENT = "var(--color-brand, oklch(0.65 0.25 12))";
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
 
 const ExposureSlider = ({
   min = -20,
   max = 20,
   step = 1,
   defaultValue = 0,
+  label = "Exposure",
   onChange,
   showIndicator = true,
   accentColor,
   className,
 }: ExposureSliderProps) => {
-  const shouldReduceMotion = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isDragging = useRef(false);
-
-  const count = Math.floor((max - min) / step) + 1;
-  const centerIndex = Math.floor((defaultValue - min) / step);
-
-  const rawX = useMotionValue(0);
+  const reduce = useReducedMotion();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [pointerFocus, setPointerFocus] = useState(false);
+  const drag = useRef<{
+    id: number;
+    x: number;
+    offset: number;
+    index: number;
+  } | null>(null);
+  const lower = Number.isFinite(min) ? min : -20;
+  const upper = Number.isFinite(max)
+    ? Math.max(lower, max)
+    : Math.max(lower, 20);
+  const increment = Number.isFinite(step) && step > 0 ? step : 1;
+  const last = Math.max(
+    0,
+    Math.round(Math.floor((upper - lower) / increment + 1e-8))
+  );
+  const [storedIndex, setStoredIndex] = useState(() =>
+    Number.isFinite(defaultValue)
+      ? clamp(Math.round((defaultValue - lower) / increment), 0, last)
+      : 0
+  );
+  const index = clamp(storedIndex, 0, last);
+  const latestIndex = useRef(index);
+  const toValue = (i: number) =>
+    Number((lower + i * increment).toPrecision(12));
+  const rawX = useMotionValue(-index * NOTCH_WIDTH);
   const springX = useSpring(rawX, SPRING_CONFIG);
-  const x = shouldReduceMotion ? rawX : springX;
-
-  // Current value derived from offset
-  const currentValue = useTransform(x, (latest) => {
-    const indexOffset = Math.round(-latest / NOTCH_WIDTH);
-    const val = Math.max(
-      min,
-      Math.min(max, (centerIndex + indexOffset) * step + min)
-    );
-    return val;
+  const x = reduce ? rawX : springX;
+  const displayValue = useTransform(x, (left) =>
+    toValue(clamp(Math.round(-left / NOTCH_WIDTH), 0, last))
+  );
+  const normalizedValue = useTransform(x, (left) => {
+    const value = toValue(clamp(Math.round(-left / NOTCH_WIDTH), 0, last));
+    const neutral = clamp(0, lower, upper);
+    const span = value >= neutral ? upper - neutral : neutral - lower;
+    return span > 0 ? clamp((value - neutral) / span, -1, 1) : 0;
   });
 
-  // Track value for circle and display
-  const displayValue = useTransform(currentValue, (v) => Math.round(v));
-  const normalizedValue = useTransform(currentValue, [min, max], [-1, 1]);
+  useEffect(() => {
+    if (!drag.current) {
+      latestIndex.current = index;
+      rawX.set(-index * NOTCH_WIDTH);
+    }
+  }, [index, rawX]);
 
-  const snapToNearest = useCallback(() => {
-    const current = rawX.get();
-    const snapped = Math.round(current / NOTCH_WIDTH) * NOTCH_WIDTH;
-    rawX.set(snapped);
-  }, [rawX]);
+  const setIndex = (next: number) => {
+    if (latestIndex.current !== next) {
+      latestIndex.current = next;
+      setStoredIndex(next);
+      onChange?.(toValue(next));
+    }
+  };
 
-  const handlePointerDown = useCallback(
-    (e: React.PointerEvent) => {
-      isDragging.current = true;
-      const startX = e.clientX;
-      const startOffset = rawX.get();
+  const start = (event: PointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary || event.button !== 0 || last === 0) {
+      return;
+    }
+    event.preventDefault();
+    setPointerFocus(true);
+    inputRef.current?.focus({ preventScroll: true });
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = {
+      id: event.pointerId,
+      index: latestIndex.current,
+      offset: rawX.get(),
+      x: event.clientX,
+    };
+  };
 
-      const handleMove = (moveEvent: PointerEvent) => {
-        const delta = moveEvent.clientX - startX;
-        const newOffset = startOffset + delta;
-        // Clamp to bounds
-        const maxOffset = (count - 1 - centerIndex) * NOTCH_WIDTH;
-        const minOffset = -centerIndex * NOTCH_WIDTH;
-        rawX.set(Math.max(-maxOffset, Math.min(-minOffset, newOffset)));
+  const move = (event: PointerEvent<HTMLDivElement>) => {
+    const active = drag.current;
+    if (active?.id !== event.pointerId) {
+      return;
+    }
+    const offset = clamp(
+      active.offset + event.clientX - active.x,
+      -last * NOTCH_WIDTH,
+      0
+    );
+    rawX.set(offset);
+    setIndex(clamp(Math.round(-offset / NOTCH_WIDTH), 0, last));
+  };
 
-        // Fire onChange
-        const indexOffset = Math.round(-rawX.get() / NOTCH_WIDTH);
-        const val = Math.max(
-          min,
-          Math.min(max, (centerIndex + indexOffset) * step + min)
-        );
-        onChange?.(Math.round(val));
-      };
+  const finish = (event: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const active = drag.current;
+    if (active?.id !== event.pointerId) {
+      return;
+    }
+    drag.current = null;
+    if (cancelled) {
+      setIndex(clamp(active.index, 0, last));
+    }
+    rawX.set(-latestIndex.current * NOTCH_WIDTH);
+  };
 
-      const handleUp = () => {
-        isDragging.current = false;
-        snapToNearest();
-        // Fire final onChange
-        const indexOffset = Math.round(-rawX.get() / NOTCH_WIDTH);
-        const val = Math.max(
-          min,
-          Math.min(max, (centerIndex + indexOffset) * step + min)
-        );
-        onChange?.(Math.round(val));
-        window.removeEventListener("pointermove", handleMove);
-        window.removeEventListener("pointerup", handleUp);
-      };
-
-      window.addEventListener("pointermove", handleMove);
-      window.addEventListener("pointerup", handleUp);
-    },
-    [rawX, centerIndex, count, min, max, step, onChange, snapToNearest]
-  );
-
-  const items = Array.from({ length: count }, (_, i) => i);
+  const firstTick = Math.max(0, index - VISIBLE_TICKS);
+  const lastTick = Math.min(last, index + VISIBLE_TICKS);
 
   return (
     <div
       className={cn(
-        "flex w-full max-w-[500px] flex-col items-center gap-6 text-foreground",
+        "flex w-full max-w-[500px] flex-col items-center gap-4 text-foreground",
         className
       )}
-      style={
-        { "--es-accent": accentColor ?? DEFAULT_ACCENT } as React.CSSProperties
-      }
+      style={{ "--es-accent": accentColor ?? DEFAULT_ACCENT } as CSSProperties}
     >
-      {/* Progress circle */}
       {showIndicator ? (
         <ProgressCircle
           displayValue={displayValue}
           normalizedValue={normalizedValue}
         />
       ) : null}
-
-      {/* Ticker slider */}
-      <div
-        className="relative flex h-10 w-full items-center justify-center"
-        style={{
-          maskImage:
-            "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%)",
-        }}
-      >
+      <div className="relative h-12 w-full">
+        <input
+          aria-label={label}
+          aria-valuetext={String(toValue(index))}
+          className="peer pointer-events-none absolute inset-0 size-full opacity-0"
+          disabled={last === 0}
+          max={toValue(last)}
+          min={lower}
+          onBlur={() => setPointerFocus(false)}
+          onKeyDown={() => setPointerFocus(false)}
+          onChange={(event) => {
+            const next = clamp(
+              Math.round(
+                (event.currentTarget.valueAsNumber - lower) / increment
+              ),
+              0,
+              last
+            );
+            setIndex(next);
+            rawX.set(-next * NOTCH_WIDTH);
+          }}
+          ref={inputRef}
+          step={increment}
+          type="range"
+          value={toValue(index)}
+        />
         <div
-          className="relative h-full w-full cursor-grab select-none active:cursor-grabbing"
-          onPointerDown={handlePointerDown}
-          ref={containerRef}
+          aria-hidden="true"
+          className="relative h-full w-full cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing"
+          onLostPointerCapture={(event) => finish(event, true)}
+          onPointerCancel={(event) => finish(event, true)}
+          onPointerDown={start}
+          onPointerMove={move}
+          onPointerUp={(event) => finish(event, false)}
           style={{
-            padding: `0 calc(50% - ${NOTCH_WIDTH / 2}px)`,
-            touchAction: "pan-y",
+            maskImage:
+              "linear-gradient(to right, transparent, currentColor 20%, currentColor 80%, transparent)",
           }}
         >
           <motion.ul
-            className="relative m-0 flex h-full list-none items-center p-0"
-            style={{ marginLeft: -centerIndex * NOTCH_WIDTH, x }}
+            className="absolute inset-y-0 my-0 list-none p-0"
+            style={{ left: `calc(50% - ${NOTCH_WIDTH / 2}px)`, x }}
           >
-            {items.map((i) => (
-              <Notch centerIndex={centerIndex} index={i} key={i} x={x} />
-            ))}
+            {Array.from({ length: lastTick - firstTick + 1 }, (_, slot) => {
+              const tick = slot + firstTick;
+              return <Notch index={tick} key={tick} x={x} />;
+            })}
           </motion.ul>
         </div>
+        <span
+          aria-hidden="true"
+          className={cn(
+            "-translate-1/2 pointer-events-none absolute top-1/2 left-1/2 h-10 w-px rounded-full opacity-0 outline outline-2 outline-ring outline-offset-2",
+            !pointerFocus && "peer-focus-visible:opacity-100"
+          )}
+          data-exposure-focus=""
+        />
       </div>
     </div>
   );
 };
 
 /** Individual notch mark in the ticker */
-const Notch = ({
-  index,
-  centerIndex,
-  x,
-}: {
-  index: number;
-  centerIndex: number;
-  x: MotionValue<number>;
-}) => {
+const Notch = ({ index, x }: { index: number; x: MotionValue<number> }) => {
   // Distance from center in notch units
   const distance = useTransform(x, (latest) => {
-    const currentCenter = centerIndex + -latest / NOTCH_WIDTH;
+    const currentCenter = -latest / NOTCH_WIDTH;
     return Math.abs(index - currentCenter);
   });
 
@@ -199,8 +244,8 @@ const Notch = ({
 
   return (
     <li
-      className="relative flex-shrink-0 flex-grow-0"
-      style={{ height: "fit-content" }}
+      className="absolute top-1/2 -translate-y-1/2"
+      style={{ left: index * NOTCH_WIDTH }}
     >
       <div style={{ padding: "0 5px" }}>
         <motion.div
@@ -243,7 +288,10 @@ const ProgressCircle = ({
   );
 
   return (
-    <div className="relative flex h-[75px] w-[75px] items-center justify-center">
+    <div
+      aria-hidden="true"
+      className="relative flex size-16 items-center justify-center"
+    >
       <svg
         aria-hidden="true"
         className="absolute inset-0 h-full w-full"

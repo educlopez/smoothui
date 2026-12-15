@@ -9,7 +9,7 @@ installer: morph-toggle
 
 ## Features
 
-A toggle switch with spring motion, controlled or uncontrolled, three sizes, and full keyboard access. Pick a variant below — the panel beside this column shows that one alone.
+A toggle switch with a sliding thumb, controlled or uncontrolled, three sizes, and native keyboard activation. Pick a variant below — the panel beside this column shows that one alone.
 
 ## Variants
 
@@ -19,11 +19,11 @@ A smooth sliding thumb. The usual on/off control.
 
 ### Morph
 
-The thumb changes shape while it travels — `borderRadius` animates with the position.
+The thumb stretches into a soft oval in transit and settles into a circle at either end.
 
 ### Icon
 
-Crossfades and scales between custom icons. Pass `icons={{ on, off }}`.
+Crossfades and rotates between custom icons. Pass `icons={{ on, off }}`.
 
 ## Sizes
 
@@ -44,7 +44,7 @@ Crossfades and scales between custom icons. Pass `icons={{ on, off }}`.
 |-----------|---------|---------|
 | `role="switch"` | Button | Identifies the element as a toggle switch |
 | `aria-checked` | Button | Reflects the current on/off state |
-| `aria-label` | Button | Provides an accessible name via the `label` prop |
+| `aria-label` | Button | Provides an accessible name via `label` or `aria-label`; use `aria-labelledby` to point to visible text |
 | `disabled` | Button | Indicates when the toggle is non-interactive |
 
 ### Screen Reader
