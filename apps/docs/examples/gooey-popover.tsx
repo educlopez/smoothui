@@ -1,28 +1,57 @@
 "use client";
 
 import GooeyPopover from "@repo/smoothui/components/gooey-popover";
+import SmoothButton from "@repo/smoothui/components/smooth-button";
+import { useState } from "react";
+import { DemoOptionRange, DemoOptionsPanel } from "./demo-options";
 
 export default function GooeyPopoverDemo() {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [speed, setSpeed] = useState(320);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText("https://smoothui.dev");
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <div className="flex min-h-[300px] flex-col items-center justify-end gap-8 p-8 pb-16">
-      <GooeyPopover contentWidth={260}>
-        <div className="flex flex-col gap-3">
-          <div className="flex gap-2">
-            <button
-              className="rounded-lg bg-white/10 px-3 py-1.5 text-sm text-white transition-colors hover:bg-white/20"
-              type="button"
-            >
-              Cancel
-            </button>
-            <button
-              className="rounded-lg bg-white px-3 py-1.5 text-neutral-900 text-sm transition-colors hover:bg-white/90"
-              type="button"
-            >
-              Confirm
-            </button>
-          </div>
+    <div className="flex min-h-52 w-full items-center justify-center pt-14">
+      <GooeyPopover
+        contentWidth={248}
+        isOpen={open}
+        onOpenChange={setOpen}
+        speed={speed / 1000}
+        triggerLabel="Share link"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="min-w-0 truncate text-sm">smoothui.dev</span>
+          <SmoothButton
+            aria-label={copied ? "Link copied" : "Copy link"}
+            onClick={copyLink}
+            size="sm"
+            type="button"
+            variant="outline"
+          >
+            {copied ? "Copied" : "Copy link"}
+          </SmoothButton>
         </div>
       </GooeyPopover>
+      <DemoOptionsPanel>
+        <DemoOptionRange
+          label="Motion duration"
+          max={500}
+          min={150}
+          onChange={(event) => setSpeed(event.currentTarget.valueAsNumber)}
+          step={10}
+          unit="ms"
+          value={speed}
+        />
+      </DemoOptionsPanel>
     </div>
   );
 }

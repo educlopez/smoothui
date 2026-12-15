@@ -4,11 +4,12 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "motion": "^12.23.25",
+    "@repo/shine-text": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
     "lucide-react": "^0.545.0",
-    "@repo/smoothui-utils": "workspace:*"
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",

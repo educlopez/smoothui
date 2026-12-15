@@ -151,7 +151,11 @@ export default function MacTerminal({
   title = DEFAULT_TITLE,
   typingSpeed = DEFAULT_TYPING_SPEED,
 }: MacTerminalProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const motionPreference = useReducedMotion();
+  const [shouldReduceMotion, setShouldReduceMotion] = useState(false);
+  useEffect(() => {
+    setShouldReduceMotion(Boolean(motionPreference));
+  }, [motionPreference]);
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const machineRef = useRef<Machine>(createMachine());

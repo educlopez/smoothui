@@ -42,12 +42,8 @@ const STORY = `The brief was small: make the dashboard feel fast. {{${lead.id}}}
 
 export default function InlineTestimonialsDemo() {
   return (
-    <div className="flex min-h-[22rem] w-full items-center justify-center py-6">
-      <div className="flex w-full max-w-xl flex-col gap-4">
-        <span className="font-medium text-[11px] text-muted-foreground uppercase tracking-[0.14em]">
-          Case study
-        </span>
-
+    <div className="flex w-full items-center justify-center px-5 py-6">
+      <div className="w-full max-w-xl">
         <InlineTestimonials
           className="text-lg leading-8"
           testimonials={TESTIMONIALS}

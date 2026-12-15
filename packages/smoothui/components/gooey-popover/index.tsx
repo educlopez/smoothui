@@ -5,8 +5,6 @@ import gsap from "gsap";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useClickOutside } from "./use-click-outside";
 
-const MEASURE_DELAY_SHORT = 100;
-const MEASURE_DELAY_LONG = 500;
 const DEFAULT_TRIGGER_SIZE = 44;
 const DEFAULT_CONTENT_WIDTH = 240;
 const DEFAULT_SIDE_OFFSET = 24;
@@ -47,7 +45,7 @@ export default function GooeyPopover({
   sideOffset = DEFAULT_SIDE_OFFSET,
   contentWidth = DEFAULT_CONTENT_WIDTH,
   speed = DEFAULT_SPEED,
-  bgClassName = "bg-neutral-900",
+  bgClassName = "bg-popover",
   contentClassName,
   className,
 }: GooeyPopoverProps) {
@@ -58,8 +56,10 @@ export default function GooeyPopover({
   const [isVisible, setIsVisible] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const filteredContentRef = useRef<HTMLDivElement>(null);
+  const bridgeRef = useRef<HTMLDivElement>(null);
   const unfilteredContentRef = useRef<HTMLDivElement>(null);
   const innerContentRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
@@ -99,30 +99,28 @@ export default function GooeyPopover({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && isOpen) {
         setIsOpen(false);
+        if (containerRef.current?.contains(document.activeElement)) {
+          triggerRef.current?.focus({ preventScroll: true });
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, setIsOpen]);
 
-  // Measure content height
   useEffect(() => {
+    const node = measureRef.current;
+    if (!node) {
+      return;
+    }
     const measureHeight = () => {
-      if (measureRef.current) {
-        const height = measureRef.current.scrollHeight;
-        if (height > 0) {
-          setContentHeight(height);
-        }
-      }
+      setContentHeight(node.scrollHeight);
     };
-
-    const timeoutId = setTimeout(measureHeight, MEASURE_DELAY_SHORT);
-    const timeoutId2 = setTimeout(measureHeight, MEASURE_DELAY_LONG);
-    return () => {
-      clearTimeout(timeoutId);
-      clearTimeout(timeoutId2);
-    };
-  }, [children]);
+    measureHeight();
+    const observer = new ResizeObserver(measureHeight);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const triggerRadius = triggerSize / 2;
   // Position content so its edge clears the trigger with sideOffset gap
@@ -142,6 +140,7 @@ export default function GooeyPopover({
     }
 
     const filteredTarget = filteredContentRef.current;
+    const bridge = bridgeRef.current;
     const unfilteredTarget = unfilteredContentRef.current;
     const innerTarget = innerContentRef.current;
 
@@ -188,13 +187,40 @@ export default function GooeyPopover({
         x: 0,
         y: 0,
       };
-      if (filteredTarget) {
-        gsap.set(filteredTarget, startProps);
+      if (Number(gsap.getProperty(unfilteredTarget, "opacity")) === 0) {
+        if (filteredTarget) {
+          gsap.set(filteredTarget, startProps);
+        }
+        gsap.set(unfilteredTarget, startProps);
+        gsap.set(innerTarget, { opacity: 0, y: 16 });
       }
-      gsap.set(unfilteredTarget, startProps);
-      gsap.set(innerTarget, { opacity: 0, y: 16 });
 
       const tl = gsap.timeline();
+      if (bridge) {
+        tl.to(
+          bridge,
+          {
+            duration: speed * 0.62,
+            ease: "power1.out",
+            opacity: 1,
+            scaleX: 0.72,
+            scaleY: 1.65,
+            y: side === "top" ? -triggerRadius : triggerRadius,
+          },
+          0
+        );
+        tl.to(
+          bridge,
+          {
+            duration: speed * 0.42,
+            ease: "power2.in",
+            opacity: 0,
+            scaleX: 0.25,
+            scaleY: 0.8,
+          },
+          speed * 0.59
+        );
+      }
 
       // Filtered content: morph to rectangle with borderRadius=0
       // The goo filter softens the edges naturally
@@ -206,6 +232,7 @@ export default function GooeyPopover({
             duration: speed,
             ease: "power1.in",
             height: contentHeight,
+            opacity: 1,
             width: contentWidth,
             x: contentLeft,
             y: translateY,
@@ -222,6 +249,7 @@ export default function GooeyPopover({
           duration: speed,
           ease: "power1.in",
           height: contentHeight,
+          opacity: 1,
           width: contentWidth,
           x: contentLeft,
           y: translateY,
@@ -249,6 +277,32 @@ export default function GooeyPopover({
           setIsVisible(false);
         },
       });
+      if (bridge) {
+        tl.to(
+          bridge,
+          {
+            duration: speed * 0.38,
+            ease: "power2.out",
+            opacity: 1,
+            scaleX: 0.66,
+            scaleY: 1.48,
+            y: side === "top" ? -triggerRadius : triggerRadius,
+          },
+          speed * 0.28
+        );
+        tl.to(
+          bridge,
+          {
+            duration: speed * 0.42,
+            ease: "power2.in",
+            opacity: 0,
+            scaleX: 0.42,
+            scaleY: 0.9,
+            y: 0,
+          },
+          speed * 0.7
+        );
+      }
 
       tl.to(innerTarget, {
         duration: speed * 0.4,
@@ -301,6 +355,7 @@ export default function GooeyPopover({
     contentLeft,
     translateY,
     speed,
+    side,
     prefersReducedMotion,
   ]);
 
@@ -323,7 +378,13 @@ export default function GooeyPopover({
   );
 
   return (
-    <div className={cn("relative inline-flex", className)} ref={containerRef}>
+    <div
+      className={cn(
+        "overlay-surface relative inline-flex rounded-full shadow-none!",
+        className
+      )}
+      ref={containerRef}
+    >
       {/* SVG goo filter definition */}
       <svg
         aria-hidden="true"
@@ -331,7 +392,7 @@ export default function GooeyPopover({
         style={{ height: 0, width: 0 }}
       >
         <defs>
-          <filter id={filterId}>
+          <filter height="230%" id={filterId} width="190%" x="-45%" y="-65%">
             <feGaussianBlur
               in="SourceGraphic"
               result="blur"
@@ -352,6 +413,7 @@ export default function GooeyPopover({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute"
+        inert
         ref={measureRef}
         style={{
           left: -9999,
@@ -384,6 +446,12 @@ export default function GooeyPopover({
 
           {/* Content shape: morphs from circle to rectangle (borderRadius=0, goo softens edges) */}
           <div
+            className={cn("absolute top-0 left-0 rounded-full", bgClassName)}
+            data-gooey-bridge=""
+            ref={bridgeRef}
+            style={{ height: triggerSize, opacity: 0, width: triggerSize }}
+          />
+          <div
             className={cn("absolute", bgClassName)}
             ref={filteredContentRef}
             style={{
@@ -400,14 +468,16 @@ export default function GooeyPopover({
 
       {/* Trigger button (z-10, sits on top of filtered blob) */}
       <button
+        aria-controls={isOpen ? `${filterId}-panel` : undefined}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         aria-label={triggerLabel ?? (trigger ? undefined : "Open popover")}
         className={cn(
-          "relative z-10 flex cursor-pointer items-center justify-center rounded-full text-white transition-colors",
+          "state-transition focus-ring relative z-10 flex cursor-pointer items-center justify-center rounded-full text-popover-foreground outline-none",
           bgClassName
         )}
         onClick={() => setIsOpen(!isOpen)}
+        ref={triggerRef}
         style={{
           height: triggerSize,
           width: triggerSize,
@@ -420,10 +490,13 @@ export default function GooeyPopover({
       {/* Unfiltered content panel (z-10, clean edges, actual text) */}
       {isOpen || isVisible ? (
         <div
+          aria-label={triggerLabel ?? "Popover"}
           className={cn(
-            "absolute z-10 overflow-hidden text-white",
+            "overlay-surface absolute z-10 overflow-hidden text-popover-foreground",
             bgClassName
           )}
+          id={`${filterId}-panel`}
+          inert={!isOpen}
           ref={unfilteredContentRef}
           role="dialog"
           style={{

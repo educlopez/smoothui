@@ -13,7 +13,10 @@ A preview is counted as **reviewed in depth** once its usable states and interac
 | Navigation and file browsing | 4 | In develop, PR #317 |
 | Form interactions | 3 | Float Input, OTP Slots, and Animated File Upload in develop, PR #318 |
 | Scrubber | 1 | Reviewed; keep the original |
-| Remaining forms | 5 | Auth Form, Country Picker, Duration Picker, Form, and Responsive Combobox in the second forms batch |
-| **Reviewed in depth** | **43** | **42 improvements including this batch, 1 original retained** |
-| **Pending visual review** | **216** | Route and poster audit only |
+| Remaining forms | 5 | Auth Form, Country Picker, Duration Picker, Form, and Responsive Combobox in develop, PR #319 |
+| Interface and interactions | 20 | 14 improvements in the interface batch, 6 originals retained after live checks |
+| **Reviewed in depth** | **63** | **56 improvements including this batch, 7 originals retained** |
+| **Pending visual review** | **196** | Route and poster audit only |
+
+The interface batch retains Ambient Fader, Detent Picker, Expandable Cards, Favicon Search, Morph Surface, and Music Toggle without changes.
 

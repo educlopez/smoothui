@@ -20,8 +20,8 @@ installer: figma-comment
 
 ### Screen Reader
 
-- The avatar uses an `AvatarImage` with an `alt` attribute and an `AvatarFallback` showing the author's initial.
-- The click-outside handler allows dismissing the comment by interacting elsewhere.
+- The avatar is a native toggle button with the author's name. Enter or Space toggles the comment; Escape closes it and leaves focus on the button.
+- Clicking outside also closes the comment. The hidden measuring copy is not announced.
 
 ### Reduced Motion
 

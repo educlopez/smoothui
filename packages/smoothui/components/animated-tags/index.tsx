@@ -2,8 +2,15 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { CircleX, Plus } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import {
+  type MouseEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { DURATION_INSTANT, spring } from "../../lib/animation";
 
 export interface AnimatedTagsProps {
   className?: string;
@@ -12,114 +19,123 @@ export interface AnimatedTagsProps {
   selectedTags?: string[];
 }
 
+function TagButton({
+  tag,
+  selected,
+  onSelect,
+}: {
+  tag: string;
+  selected: boolean;
+  onSelect: (tag: string, event: MouseEvent<HTMLButtonElement>) => void;
+}) {
+  const reduced = useReducedMotion();
+  const Icon = selected ? CircleX : Plus;
+
+  return (
+    <motion.button
+      aria-label={`${selected ? "Remove" : "Add"} ${tag}`}
+      className={cn(
+        "state-transition focus-ring flex min-h-10 max-w-full items-center gap-1.5 rounded-md border border-border px-2.5 text-sm outline-none hover:bg-muted",
+        selected
+          ? "bg-primary text-primary-foreground"
+          : "bg-card text-foreground"
+      )}
+      data-selected={selected}
+      data-tag={tag}
+      initial={false}
+      layout={reduced ? false : "position"}
+      layoutId={reduced ? undefined : tag}
+      onClick={(event) => onSelect(tag, event)}
+      transition={reduced ? DURATION_INSTANT : spring.moderate}
+      type="button"
+    >
+      <span className="truncate">{tag}</span>
+      <Icon aria-hidden="true" size={14} />
+    </motion.button>
+  );
+}
+
 export default function AnimatedTags({
   initialTags = ["react", "tailwindcss", "javascript"],
   selectedTags: controlledSelectedTags,
   onChange,
-  className = "",
+  className,
 }: AnimatedTagsProps) {
   const [internalSelected, setInternalSelected] = useState<string[]>([]);
-  const shouldReduceMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const layoutGroupId = useId();
+  const pendingFocus = useRef<{ selected: boolean; tag: string }>(null);
+  const selectedTags = controlledSelectedTags ?? internalSelected;
+  const availableTags = initialTags.filter(
+    (tag) => !selectedTags.includes(tag)
+  );
 
-  const selectedTag = controlledSelectedTags ?? internalSelected;
-  const tags = initialTags.filter((tag) => !selectedTag.includes(tag));
+  useLayoutEffect(() => {
+    const next = pendingFocus.current;
+    if (!next || selectedTags.includes(next.tag) !== next.selected) {
+      return;
+    }
+    const buttons =
+      rootRef.current?.querySelectorAll<HTMLButtonElement>("button[data-tag]");
+    for (const button of buttons ?? []) {
+      if (
+        button.dataset.tag === next.tag &&
+        button.dataset.selected === String(next.selected)
+      ) {
+        button.focus({ preventScroll: true });
+        break;
+      }
+    }
+    pendingFocus.current = null;
+  }, [selectedTags]);
 
-  const handleTagClick = (tag: string) => {
-    const newSelected = [...selectedTag, tag];
-    setInternalSelected(newSelected);
-    onChange?.(newSelected);
+  const moveTag = (
+    tag: string,
+    selected: boolean,
+    event: MouseEvent<HTMLButtonElement>
+  ) => {
+    pendingFocus.current = event.detail === 0 ? { selected, tag } : null;
+    const updated = selected
+      ? [...selectedTags, tag]
+      : selectedTags.filter((value) => value !== tag);
+    setInternalSelected(updated);
+    onChange?.(updated);
   };
-  const handleDeleteTag = (tag: string) => {
-    const newSelectedTag = selectedTag.filter((selected) => selected !== tag);
-    setInternalSelected(newSelectedTag);
-    onChange?.(newSelectedTag);
-  };
+
   return (
-    <div className={cn("flex w-[300px] flex-col gap-4 p-4", className)}>
-      <div className="flex flex-col items-start justify-center gap-1">
-        <p>Selected Tags</p>
-        <AnimatePresence>
-          <div className="flex min-h-12 w-full flex-wrap items-center gap-1 rounded-xl border bg-background p-2">
-            {selectedTag?.map((tag) => (
-              <motion.button
-                animate={
-                  shouldReduceMotion
-                    ? { opacity: 1 }
-                    : {
-                        filter: "blur(0px)",
-                        opacity: 1,
-                        y: 0,
-                      }
-                }
-                aria-label={`Remove ${tag}`}
-                className="focus-ring flex cursor-pointer flex-row items-center justify-center gap-2 rounded-md border bg-primary px-2 py-1 text-primary-foreground outline-none transition-colors hover:bg-muted"
-                exit={
-                  shouldReduceMotion
-                    ? { opacity: 0, transition: { duration: 0 } }
-                    : { filter: "blur(4px)", opacity: 0, y: 20 }
-                }
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1 }
-                    : { filter: "blur(4px)", opacity: 0, y: 20 }
-                }
+    <LayoutGroup id={layoutGroupId}>
+      <div
+        className={cn("flex w-full min-w-0 max-w-80 flex-col gap-3", className)}
+        ref={rootRef}
+      >
+        <div aria-label="Selected tags" className="grid gap-1.5" role="group">
+          <p className="font-medium text-sm">Selected tags</p>
+          <div className="flex min-h-14 w-full flex-wrap items-center gap-1.5 rounded-xl border border-input bg-card p-1.5">
+            {selectedTags.map((tag) => (
+              <TagButton
                 key={tag}
-                layout
-                onClick={() => handleDeleteTag(tag)}
-                type="button"
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { bounce: 0, duration: 0.25, type: "spring" as const }
-                }
-              >
-                {tag}{" "}
-                <CircleX aria-hidden="true" className="shrink-0" size={16} />
-              </motion.button>
+                onSelect={(value, event) => moveTag(value, false, event)}
+                selected
+                tag={tag}
+              />
             ))}
           </div>
-        </AnimatePresence>
-      </div>
-      <AnimatePresence>
-        <div className="flex flex-wrap items-center gap-1">
-          {tags.map((tag) => (
-            <motion.button
-              animate={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : {
-                      filter: "blur(0px)",
-                      opacity: 1,
-                      y: 0,
-                    }
-              }
-              aria-label={`Add ${tag}`}
-              className="focus-ring flex cursor-pointer flex-row items-center justify-center gap-2 rounded-md border bg-background px-2 py-1 text-primary-foreground outline-none transition-colors hover:bg-muted"
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0, transition: { duration: 0 } }
-                  : { filter: "blur(4px)", opacity: 0, y: -20 }
-              }
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { filter: "blur(4px)", opacity: 0, y: -20 }
-              }
+        </div>
+        <div
+          aria-label="Available tags"
+          className="flex flex-wrap gap-1.5"
+          role="group"
+        >
+          {availableTags.map((tag) => (
+            <TagButton
               key={tag}
-              layout
-              onClick={() => handleTagClick(tag)}
-              type="button"
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : { bounce: 0, duration: 0.25, type: "spring" as const }
-              }
-            >
-              {tag} <Plus aria-hidden="true" className="shrink-0" size={16} />
-            </motion.button>
+              onSelect={(value, event) => moveTag(value, true, event)}
+              selected={false}
+              tag={tag}
+            />
           ))}
         </div>
-      </AnimatePresence>
-    </div>
+      </div>
+    </LayoutGroup>
   );
 }

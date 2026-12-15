@@ -7,7 +7,7 @@ const Example = () => {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
   return (
-    <div className="flex min-h-[400px] items-center justify-center">
+    <div className="flex w-full items-center justify-center px-4">
       <AnimatedTags
         initialTags={[
           "react",

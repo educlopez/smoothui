@@ -178,8 +178,8 @@ const FolderReveal = ({
     }
   };
 
-  const handleFocus = () => {
-    if (trigger === "hover") {
+  const handleFocus = (event: React.FocusEvent<HTMLButtonElement>) => {
+    if (trigger === "hover" && event.currentTarget.matches(":focus-visible")) {
       setOpen(true);
     }
   };
@@ -191,12 +191,18 @@ const FolderReveal = ({
   };
 
   const handleClick = () => {
-    if (trigger === "click") {
+    if (trigger === "click" || !isHoverCapableRef.current) {
       setOpen(!open);
     }
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (open && event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+      return;
+    }
     if (trigger === "hover" && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       setOpen(!open);

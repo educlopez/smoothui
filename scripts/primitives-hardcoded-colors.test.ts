@@ -69,8 +69,6 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "White overlay text and play glyph over full-bleed photography cards",
   "components/folder-reveal/index.tsx":
     "Physical manila/paper folder crease inset shadows",
-  "components/gooey-popover/index.tsx":
-    "Inverted dark gooey SVG filter surface requiring light ink inside the metaball",
   "components/gravity-stars/index.tsx":
     "2D canvas radial starfield gradients requiring numeric RGBA channels",
   "components/grid-loader/index.tsx":
@@ -98,7 +96,7 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
   "components/ransom-note/index.tsx":
     "Physical magazine/newsprint paper cutout background swatches",
   "components/rich-popover/index.tsx":
-    "Dark media preview card with brand YouTube badge and light ink",
+    "Official YouTube brand icon; the preview surface uses popover tokens",
   "components/scroll-image-reveal/index.tsx":
     "CSS mask-image blind gradient stops (#000 -> transparent), not visible paint",
   "components/theme-toggle/index.tsx":

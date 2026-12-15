@@ -44,11 +44,8 @@ const Example = () => {
   ];
 
   return (
-    <div className="flex min-h-[600px] items-center justify-center">
-      <JobListingComponent
-        jobs={sampleJobs}
-        onJobClick={(job) => console.log("Job clicked:", job.company)}
-      />
+    <div className="relative flex w-full items-center justify-center px-4 py-8">
+      <JobListingComponent jobs={sampleJobs} />
     </div>
   );
 };

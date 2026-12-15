@@ -186,13 +186,13 @@ describe("AppDownloadStack", () => {
 
       expect(onDownload).toHaveBeenCalledWith([1]);
       expect(
-        await waitForElement(() => screen.queryByText("Downloading..."))
+        await waitForElement(() => screen.queryByText("Downloading…"))
       ).toBeInTheDocument();
 
       // Past the download timeout the complete label takes over...
       skipGate(DOWNLOAD_DURATION_MS);
       expect(
-        await waitForElement(() => screen.queryByText("Download Complete!"))
+        await waitForElement(() => screen.queryByText("Download complete"))
       ).toBeInTheDocument();
 
       // ...and past the reset delay the whole thing collapses back to its

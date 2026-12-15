@@ -8660,6 +8660,9 @@ importers:
 
   packages/smoothui/components/power-off-slide:
     dependencies:
+      '@repo/shine-text':
+        specifier: workspace:*
+        version: link:../shine-text
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils

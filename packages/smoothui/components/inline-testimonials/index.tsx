@@ -4,7 +4,15 @@ import { cn } from "@repo/smoothui-utils";
 import { Star } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { FocusEvent } from "react";
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { DURATION_INSTANT, EASE_OUT } from "../../lib/animation";
 
 const TOKEN_PATTERN = /\{\{([\w-]+)\}\}/g;
 const DEFAULT_AVATAR_SIZE = 22;
@@ -12,14 +20,12 @@ const CARD_AVATAR_MULTIPLIER = 2;
 const CARD_WIDTH_PX = 288;
 const EDGE_PADDING_PX = 8;
 const CARD_GAP_PX = 8;
-const ENTER_OFFSET_PX = 4;
+const ENTER_OFFSET_PX = 10;
 const CLOSE_DELAY_MS = 140;
 const STAR_COUNT = 5;
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-const SPRING = { bounce: 0.1, duration: 0.25, type: "spring" } as const;
+const POPOVER_ENTER = { bounce: 0.08, duration: 0.3, type: "spring" } as const;
 /** Leaving is a decision already made — get out of the way faster. */
 const EXIT_TRANSITION = { duration: 0.15, ease: EASE_OUT } as const;
-const INSTANT = { duration: 0 } as const;
 
 type TextSegment =
   | { type: "text"; value: string }
@@ -259,7 +265,7 @@ const InlineTestimonials = ({
   // Clamping happens against live measurements, so the card can never
   // overflow the container sideways — and it follows the trigger on
   // resize and scroll.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!activeOpenId) {
       return;
     }
@@ -275,12 +281,17 @@ const InlineTestimonials = ({
 
   // The rendered popover's own height decides whether it still fits below.
   // This measures the gap-plus-card wrapper, not the card alone.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = cardRef.current;
-    if (node) {
-      setCardHeight(node.offsetHeight);
+    if (!(node && activeOpenId && position?.width)) {
+      return;
     }
-  }, [activeOpenId, position]);
+    const updateHeight = () => setCardHeight(node.offsetHeight);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [activeOpenId, position?.width]);
 
   useEffect(() => {
     if (!activeOpenId) {
@@ -434,9 +445,10 @@ const InlineTestimonials = ({
           <motion.div
             animate={{ opacity: 1, scale: 1, y: 0 }}
             className={cn("absolute z-20", flipUp ? "pb-2" : "pt-2")}
+            data-inline-quote=""
             exit={
               shouldReduceMotion
-                ? { opacity: 0, transition: INSTANT }
+                ? { opacity: 0, transition: DURATION_INSTANT }
                 : {
                     opacity: 0,
                     scale: 0.97,
@@ -447,7 +459,7 @@ const InlineTestimonials = ({
             initial={
               shouldReduceMotion
                 ? { opacity: 1 }
-                : { opacity: 0, scale: 0.97, y: enterOffset }
+                : { opacity: 0, scale: 0.95, y: enterOffset }
             }
             key="inline-testimonial-popover"
             onMouseEnter={clearCloseTimer}
@@ -465,13 +477,28 @@ const InlineTestimonials = ({
               }`,
               width: position.width,
             }}
-            transition={shouldReduceMotion ? INSTANT : SPRING}
+            transition={shouldReduceMotion ? DURATION_INSTANT : POPOVER_ENTER}
           >
-            <QuoteCard
-              avatarSize={avatarSize}
-              cardId={`inline-testimonial-${activeTestimonial.id}`}
-              testimonial={activeTestimonial}
-            />
+            <motion.div
+              animate={{ opacity: 1, y: 0 }}
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: enterOffset * 0.4 }
+              }
+              key={activeTestimonial.id}
+              transition={
+                shouldReduceMotion
+                  ? DURATION_INSTANT
+                  : { duration: 0.2, ease: EASE_OUT }
+              }
+            >
+              <QuoteCard
+                avatarSize={avatarSize}
+                cardId={`inline-testimonial-${activeTestimonial.id}`}
+                testimonial={activeTestimonial}
+              />
+            </motion.div>
           </motion.div>
         ) : null}
       </AnimatePresence>
