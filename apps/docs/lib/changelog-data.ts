@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Explore contribution dates by keyboard or touch, use the vector editor on mobile, and preview four materials without WebGL.",
+    href: "/docs/guides/changelog#preview-controls-and-webgl-fallbacks",
+    id: "preview-controls-and-webgl-fallbacks",
+    title: "Preview controls and WebGL fallbacks",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Open 43 previews with a stable first render and their original animations when motion is enabled.",
     href: "/docs/guides/changelog#stable-first-renders-with-reduced-motion",
     id: "stable-first-renders-with-reduced-motion",

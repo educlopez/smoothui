@@ -762,6 +762,7 @@ const createStarController = (
 };
 
 import { useLightStage } from "../../lib/light-stage";
+import { FALLBACK } from "./fallback";
 
 const orbit = `
 vec3 paint(vec2 uv){
@@ -800,7 +801,8 @@ function DustLane({ paused, speed }: { paused: boolean; speed: number }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-linear-to-tr from-smooth-1000 via-info/20 to-smooth-1000"
+      className="pointer-events-none absolute inset-0 bg-center bg-cover"
+      style={{ backgroundImage: `url(${FALLBACK})` }}
     >
       <canvas ref={canvas} className="size-full opacity-0" />
     </div>

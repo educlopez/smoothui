@@ -4,6 +4,7 @@ import { cn } from "@repo/smoothui-utils";
 import { useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { useLightStage } from "../../lib/light-stage";
+import { FALLBACKS } from "./fallback";
 
 export type LiquidMetalVariant = "chrome" | "gold" | "mercury" | "oil";
 
@@ -105,7 +106,8 @@ function Sheet({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0 -z-10 bg-center bg-cover"
+        style={{ backgroundImage: `url(${FALLBACKS[variant]})` }}
       >
         <canvas className="size-full opacity-0" ref={canvas} />
       </div>
