@@ -1,136 +1,81 @@
+"use client";
+
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
-import { useId, useRef, useState } from "react";
+import {
+  type ComponentPropsWithRef,
+  type ReactNode,
+  useId,
+  useState,
+} from "react";
 
-const EASE_IN_OUT_CUBIC_X1 = 0.4;
-const EASE_IN_OUT_CUBIC_Y1 = 0;
-const EASE_IN_OUT_CUBIC_X2 = 0.2;
-const EASE_IN_OUT_CUBIC_Y2 = 1;
-
-const LABEL_TRANSITION = {
-  duration: 0.28,
-  ease: [
-    EASE_IN_OUT_CUBIC_X1,
-    EASE_IN_OUT_CUBIC_Y1,
-    EASE_IN_OUT_CUBIC_X2,
-    EASE_IN_OUT_CUBIC_Y2,
-  ] as [number, number, number, number], // cubic-bezier tuple
-};
-
-export interface FloatInputProps {
-  className?: string;
+export type FloatInputProps = Omit<
+  ComponentPropsWithRef<"input">,
+  "onChange" | "value" | "defaultValue" | "children"
+> & {
   defaultValue?: string;
-  disabled?: boolean;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   inputClassName?: string;
   label: string;
   labelClassName?: string;
   onChange?: (value: string) => void;
-  placeholder?: string;
   value?: string;
-}
+};
 
 export default function FloatInput({
   value,
   defaultValue = "",
   onChange,
   label,
-  placeholder = "",
-  disabled = false,
-  className = "",
-  inputClassName = "",
-  labelClassName = "",
+  placeholder,
+  className,
+  inputClassName,
+  labelClassName,
   icon,
+  id,
+  type = "text",
+  ...inputProps
 }: FloatInputProps) {
-  const [internalValue, setInternalValue] = useState(defaultValue);
-  const isControlled = value !== undefined;
-  const val = isControlled ? value : internalValue;
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [isFocused, setIsFocused] = useState(false);
-  const isFloating = !!val || isFocused;
-  const shouldReduceMotion = useReducedMotion();
-  const reactId = useId();
-  const inputId = `float-input-${reactId.replace(/:/g, "")}`;
-
-  const getLabelAnimation = () => {
-    if (shouldReduceMotion) {
-      return {};
-    }
-    if (isFloating) {
-      return {
-        borderColor: "var(--color-brand)",
-        color: "var(--color-brand)",
-        scale: 0.85,
-        y: -24,
-      };
-    }
-    return { color: "var(--muted-foreground)", scale: 1, y: 0 };
-  };
-
-  const getLabelStyle = () => {
-    if (!shouldReduceMotion) {
-      return {};
-    }
-    if (isFloating) {
-      return {
-        borderColor: "var(--color-brand)",
-        color: "var(--color-brand)",
-        transform: "translateY(-24px) scale(0.85)",
-      };
-    }
-    return {
-      color: "var(--muted-foreground)",
-      transform: "translateY(0) scale(1)",
-    };
-  };
+  const generated = useId();
+  const fieldId = id ?? generated;
+  const [uncontrolled, setUncontrolled] = useState(defaultValue);
 
   return (
-    <div className={cn("relative flex items-center", className)}>
+    <div className={cn("relative flex w-full items-center", className)}>
+      <input
+        {...inputProps}
+        className={cn(
+          "peer focus-ring min-h-12 w-full rounded-lg border border-input bg-card px-3 text-base text-foreground outline-none placeholder:text-transparent focus:placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive md:text-sm",
+          icon && "ps-10",
+          inputClassName
+        )}
+        id={fieldId}
+        onChange={(event) => {
+          const next = event.currentTarget.value;
+          setUncontrolled(next);
+          onChange?.(next);
+        }}
+        placeholder={placeholder || " "}
+        type={type}
+        value={value ?? uncontrolled}
+      />
       {icon ? (
         <span
           aria-hidden="true"
-          className="absolute top-1/2 left-3 -translate-y-1/2"
+          className="pointer-events-none absolute start-3 top-1/2 grid size-4 -translate-y-1/2 place-items-center text-muted-foreground peer-focus:text-foreground peer-disabled:opacity-60 [&>svg]:size-4"
         >
           {icon}
         </span>
       ) : null}
-      <input
-        aria-label={label}
+      <label
         className={cn(
-          "peer w-full rounded-sm border bg-background px-3 py-2 text-base outline-none transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:text-sm",
-          icon ? "pl-10" : "",
-          inputClassName
-        )}
-        disabled={disabled}
-        id={inputId}
-        onBlur={() => setIsFocused(false)}
-        onChange={(e) => {
-          if (!isControlled) {
-            setInternalValue(e.target.value);
-          }
-          onChange?.(e.target.value);
-        }}
-        onFocus={() => setIsFocused(true)}
-        placeholder={isFloating ? placeholder : ""}
-        ref={inputRef}
-        type="text"
-        value={val}
-      />
-      <motion.label
-        animate={getLabelAnimation()}
-        className={cn(
-          "pointer-events-none absolute top-1/2 left-3 origin-left -translate-y-1/2 rounded-sm border border-transparent bg-background px-1 text-foreground",
+          "pointer-events-none absolute top-0 max-w-[calc(100%-1.5rem)] origin-left -translate-y-1/2 truncate rounded-sm bg-card px-1 text-muted-foreground text-xs transition-[translate,scale,color] duration-200 peer-placeholder-shown:translate-y-[calc(1.5rem-50%)] peer-placeholder-shown:scale-[1.16] peer-focus:-translate-y-1/2 peer-focus:scale-100 peer-focus:text-brand-ink peer-disabled:opacity-60 peer-aria-invalid:text-destructive motion-reduce:transition-none rtl:origin-right",
+          icon ? "start-9 max-w-[calc(100%-3rem)]" : "start-2",
           labelClassName
         )}
-        htmlFor={inputId}
-        style={{
-          zIndex: 2,
-          ...getLabelStyle(),
-        }}
-        transition={shouldReduceMotion ? { duration: 0 } : LABEL_TRANSITION}
+        htmlFor={fieldId}
       >
         {label}
-      </motion.label>
+      </label>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { fireEvent, render, screen } from "../../../test-utils/render";
@@ -89,7 +90,7 @@ describe("AnimatedFileUpload", () => {
     fireEvent.change(input, { target: { files: [oversized] } });
 
     expect(
-      screen.getByText("1 file(s) exceed the 1.0 KB limit")
+      screen.getByText("This file exceeds the 1.0 KB limit.")
     ).toBeInTheDocument();
     expect(onFilesSelected).not.toHaveBeenCalled();
   });
@@ -103,10 +104,10 @@ describe("AnimatedFileUpload", () => {
     );
 
     fireEvent.dragEnter(dropzone);
-    expect(dropzone.className).toContain("border-primary");
+    expect(dropzone.className).toContain("border-brand");
 
     fireEvent.dragLeave(dropzone);
-    expect(dropzone.className).not.toContain("border-primary");
+    expect(dropzone.className).not.toContain("border-brand");
   });
 
   it("adds files dropped on the dropzone", () => {
@@ -123,6 +124,24 @@ describe("AnimatedFileUpload", () => {
 
     expect(screen.getByText("dropped.png")).toBeInTheDocument();
     expect(onFilesSelected).toHaveBeenCalledWith([file]);
+  });
+
+  it("filters both dropped types and duplicate files and restores picker focus", () => {
+    const onFilesSelected = vi.fn();
+    render(
+      <AnimatedFileUpload
+        accept="image/*,.pdf"
+        onFilesSelected={onFilesSelected}
+      />
+    );
+    const picker = screen.getByRole("button", { name: /File upload area/ });
+    const good = createFile("notes.PDF", 300, "");
+    const bad = createFile("notes.zip", 450, "application/zip");
+    fireEvent.drop(picker, { dataTransfer: { files: [bad, good, good] } });
+    expect(screen.getByRole("alert")).toHaveTextContent("not accepted");
+    expect(onFilesSelected).toHaveBeenLastCalledWith([good]);
+    fireEvent.click(screen.getByRole("button", { name: "Remove notes.PDF" }));
+    expect(picker).toHaveFocus();
   });
 
   it("does not open the file picker or accept drops when disabled", () => {
@@ -144,7 +163,7 @@ describe("AnimatedFileUpload", () => {
     expect(onFilesSelected).not.toHaveBeenCalled();
   });
 
-  it("opens the file picker on Enter and Space keys", () => {
+  it("opens the file picker on Enter and Space keys", async () => {
     const { container, getByLabelText } = render(
       <AnimatedFileUpload onFilesSelected={vi.fn()} />
     );
@@ -158,8 +177,9 @@ describe("AnimatedFileUpload", () => {
     ) as HTMLInputElement;
     const clickSpy = vi.spyOn(input, "click");
 
-    fireEvent.keyDown(dropzone, { key: "Enter" });
-    fireEvent.keyDown(dropzone, { key: " " });
+    const user = userEvent.setup();
+    dropzone.focus();
+    await user.keyboard("{Enter} ");
 
     expect(clickSpy.mock.calls.length).toBeGreaterThanOrEqual(2);
   });

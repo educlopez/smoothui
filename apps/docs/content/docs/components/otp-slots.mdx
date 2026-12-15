@@ -22,8 +22,8 @@ In your app, validate the code on the server. Keep input, error feedback, and re
 ## Features
 
 - Auto-advance and backspace support
-- Animated focus and validation
-- Masking options
+- The number of visible slots matches `maxLength` (1–12 in the composed component)
+- Paste accepts separators such as spaces and hyphens while keeping only the digits
 - Accessible and mobile-friendly
 
 ## Accessibility
@@ -45,7 +45,7 @@ In your app, validate the code on the server. Keep input, error feedback, and re
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, slot entrance animations, digit flip transitions, and the blinking caret are all disabled.
+Digits enter without motion when reduced motion is preferred. The caret remains steady in both modes.
 
 ## Related
 
