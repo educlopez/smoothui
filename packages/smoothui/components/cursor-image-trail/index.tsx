@@ -37,7 +37,7 @@ const DEFAULT_LIFETIME = 700;
 const DEFAULT_ROTATE = 12;
 const DEFAULT_VELOCITY_SCALE = 0.5;
 const DEFAULT_IMAGE_SIZE = 96;
-const ENTER_RATIO = 0.25;
+const ENTER_RATIO = 0.2;
 const EXIT_RATIO = 0.35;
 const MAX_FRAME_DELTA_MS = 50;
 
@@ -111,6 +111,8 @@ const CursorImageTrail = ({
     slotStateRef.current = createSlots(poolSize, lifetime);
     nextSlotRef.current = 0;
     nextImageRef.current = 0;
+    pointerRef.current = null;
+    isInsideRef.current = false;
     lastFrameRef.current = null;
     lastSpawnRef.current = null;
 
@@ -144,6 +146,7 @@ const CursorImageTrail = ({
     };
 
     const tick = (now: number) => {
+      rafRef.current = null;
       if (pointerRef.current && isInsideRef.current) {
         const rect = container.getBoundingClientRect();
         const x = pointerRef.current.x - rect.left;
@@ -170,8 +173,10 @@ const CursorImageTrail = ({
         } else {
           lastSpawnRef.current = { x, y };
         }
+        pointerRef.current = null;
       }
 
+      let hasActiveSlot = false;
       for (let i = 0; i < slotStateRef.current.length; i++) {
         const slot = slotStateRef.current[i];
         const el = slotRefs.current[i];
@@ -189,7 +194,7 @@ const CursorImageTrail = ({
           const enterProgress = progress / ENTER_RATIO;
           const eased = easeOutQuint(enterProgress);
           opacity = eased;
-          scale = eased * slot.scale;
+          scale = slot.scale * (0.95 + 0.05 * eased);
         } else if (progress >= 1 - EXIT_RATIO) {
           const exitProgress = (progress - (1 - EXIT_RATIO)) / EXIT_RATIO;
           const eased = easeInOutCubic(exitProgress);
@@ -206,35 +211,48 @@ const CursorImageTrail = ({
         if (progress >= 1) {
           slot.active = false;
           el.style.opacity = "0";
+        } else {
+          hasActiveSlot = true;
         }
       }
 
-      rafRef.current = requestAnimationFrame(tick);
+      if (hasActiveSlot) {
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    const wake = () => {
+      rafRef.current ??= requestAnimationFrame(tick);
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") {
+        return;
+      }
       pointerRef.current = { x: event.clientX, y: event.clientY };
       isInsideRef.current = true;
+      wake();
     };
     const handlePointerEnter = (event: PointerEvent) => {
-      pointerRef.current = { x: event.clientX, y: event.clientY };
-      isInsideRef.current = true;
       lastSpawnRef.current = null;
       lastFrameRef.current = null;
+      handlePointerMove(event);
     };
     const handlePointerLeave = () => {
       isInsideRef.current = false;
+      pointerRef.current = null;
     };
 
     container.addEventListener("pointermove", handlePointerMove);
     container.addEventListener("pointerenter", handlePointerEnter);
     container.addEventListener("pointerleave", handlePointerLeave);
-    rafRef.current = requestAnimationFrame(tick);
+    container.addEventListener("pointercancel", handlePointerLeave);
 
     return () => {
       container.removeEventListener("pointermove", handlePointerMove);
       container.removeEventListener("pointerenter", handlePointerEnter);
       container.removeEventListener("pointerleave", handlePointerLeave);
+      container.removeEventListener("pointercancel", handlePointerLeave);
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;

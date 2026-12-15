@@ -13,7 +13,7 @@ installer: cursor-image-trail
 - Distance-gated spawning so images appear at a consistent spacing along the path
 - Pointer velocity scales the spawned image's size and lifetime — faster movement, bigger and longer-lived images
 - Random rotation per spawn for a natural, scattered trail look
-- All position/opacity/scale writes happen directly on refs inside a single `requestAnimationFrame` loop
+- All position/opacity/scale writes happen directly on refs in a frame loop that sleeps after the last image settles
 - Automatically disabled on touch/coarse-pointer devices and when reduced motion is preferred
 
 ## Accessibility

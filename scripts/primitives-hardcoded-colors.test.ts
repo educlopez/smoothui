@@ -69,8 +69,6 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "White overlay text and play glyph over full-bleed photography cards",
   "components/folder-reveal/index.tsx":
     "Physical manila/paper folder crease inset shadows",
-  "components/glow-hover-card/index.tsx":
-    "CSS radial-gradient alpha mask (#000 -> transparent) controlling visibility, not paint",
   "components/gooey-popover/index.tsx":
     "Inverted dark gooey SVG filter surface requiring light ink inside the metaball",
   "components/gravity-stars/index.tsx":

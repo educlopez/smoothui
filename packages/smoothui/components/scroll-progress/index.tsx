@@ -176,6 +176,10 @@ export default function ScrollProgress({
   useMotionValueEvent(value, "change", (latest) => {
     setPercent(Math.round(clampPercent(latest * PERCENT_MULTIPLIER)));
   });
+  const [actualPercent, setActualPercent] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    setActualPercent(Math.round(clampPercent(latest * PERCENT_MULTIPLIER)));
+  });
 
   // The fill is full-width and slides in from the left instead of being
   // scaled: a translate leaves the gradient and the rounded cap undistorted,
@@ -190,7 +194,7 @@ export default function ScrollProgress({
     "aria-label": "Reading progress",
     "aria-valuemax": MAX_PERCENT,
     "aria-valuemin": MIN_PERCENT,
-    "aria-valuenow": percent,
+    "aria-valuenow": actualPercent,
     role: "progressbar" as const,
   };
 
@@ -213,7 +217,7 @@ export default function ScrollProgress({
           />
         </div>
         {showLabel ? (
-          <span className="sr-only">{`${percent}% read`}</span>
+          <span className="sr-only">{`${actualPercent}% read`}</span>
         ) : null}
       </div>
     );

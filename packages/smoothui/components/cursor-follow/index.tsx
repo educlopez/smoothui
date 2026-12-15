@@ -2,220 +2,125 @@
 
 import { cn } from "@repo/smoothui-utils";
 import {
+  AnimatePresence,
   motion,
-  useMotionValue,
   useReducedMotion,
   useSpring,
 } from "motion/react";
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
-
-import { useCursorPosition } from "./use-cursor-position";
+import {
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { DURATION, EASE_OUT, SPRING_SNAPPY } from "../../lib/animation";
 
 export interface CursorFollowProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }
 
-const CIRCLE_SIZE = 16;
-const MIN_BUBBLE_WIDTH = 40;
-const BUBBLE_HEIGHT = 40;
-const TEXT_PADDING = 32;
-
-const CursorFollow: React.FC<CursorFollowProps> = ({
+export default function CursorFollow({
   children,
-  className = "",
-}) => {
-  const { x: mouseX, y: mouseY } = useCursorPosition();
-  const [cursorText, setCursorText] = useState<string | null>(null);
-  const [pendingText, setPendingText] = useState<string | null>(null);
-  const [textWidth, setTextWidth] = useState<number>(0);
-  const measureRef = useRef<HTMLSpanElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  className,
+}: CursorFollowProps) {
+  const reduce = useReducedMotion();
+  const fine = useRef<MediaQueryList | null>(null);
+  const currentLabel = useRef<string | null>(null);
+  const [label, setLabel] = useState<string | null>(null);
+  const x = useSpring(0, SPRING_SNAPPY);
+  const y = useSpring(0, SPRING_SNAPPY);
 
-  // Motion values for smooth follow
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { damping: 40, stiffness: 350 });
-  const springY = useSpring(y, { damping: 40, stiffness: 350 });
+  const updateLabel = (next: string | null) => {
+    if (currentLabel.current !== next) {
+      currentLabel.current = next;
+      setLabel(next);
+    }
+  };
 
-  // Calculate bubble width and height
-  const bubbleWidth = cursorText
-    ? Math.max(textWidth + TEXT_PADDING, MIN_BUBBLE_WIDTH)
-    : CIRCLE_SIZE;
-  const bubbleHeight = cursorText ? BUBBLE_HEIGHT : CIRCLE_SIZE;
-
-  // Update target position on mouse move
   useEffect(() => {
-    x.set(mouseX - bubbleWidth / 2);
-    y.set(mouseY - bubbleHeight / 2);
-  }, [mouseX, mouseY, bubbleWidth, bubbleHeight, x, y]);
+    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
+    fine.current = media;
+    const reset = () => {
+      currentLabel.current = null;
+      setLabel(null);
+    };
+    if (reduce) {
+      reset();
+    }
+    media.addEventListener("change", reset);
+    return () => media.removeEventListener("change", reset);
+  }, [reduce]);
 
-  // Pre-measure text width before showing bubble
-  useEffect(() => {
-    if (pendingText && measureRef.current) {
-      const width = measureRef.current.offsetWidth;
-      setTextWidth(width);
-      setCursorText(pendingText);
-      setPendingText(null);
+  const handlePointer = (event: PointerEvent<HTMLDivElement>) => {
+    if (reduce || event.pointerType !== "mouse" || !fine.current?.matches) {
+      return;
     }
-    if (!(pendingText || cursorText)) {
-      setTextWidth(0);
+    const root = event.currentTarget;
+    const area = root.getBoundingClientRect();
+    const px = event.clientX - area.left - root.clientLeft + root.scrollLeft;
+    const py = event.clientY - area.top - root.clientTop + root.scrollTop;
+    if (currentLabel.current === null) {
+      x.jump(px);
+      y.jump(py);
+    } else {
+      x.set(px);
+      y.set(py);
     }
-  }, [pendingText, cursorText]);
+    const tagged =
+      event.target instanceof Element
+        ? event.target.closest("[data-cursor-text]")
+        : null;
+    updateLabel(
+      tagged && root.contains(tagged)
+        ? (tagged.getAttribute("data-cursor-text") ?? "")
+        : ""
+    );
+  };
 
-  // Handlers for child hover
-  const handleMouseOver = (e: React.MouseEvent) => {
-    const target = e.target as HTMLElement;
-    const text = target.getAttribute("data-cursor-text");
-    if (text) {
-      setPendingText(text);
-    }
-  };
-  const handleMouseOut = () => {
-    setCursorText(null);
-    setPendingText(null);
-  };
-  const handleFocus = (e: React.FocusEvent) => {
-    const target = e.target as HTMLElement;
-    const text = target.getAttribute("data-cursor-text");
-    if (text) {
-      setPendingText(text);
-    }
-  };
-  const handleBlur = () => {
-    setCursorText(null);
-    setPendingText(null);
-  };
+  const clear = () => updateLabel(null);
+  const active = !reduce && label !== null;
 
   return (
-    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: Interactive cursor tracking widget requires mouse events
     <div
-      className={cn("relative h-full w-full", className)}
-      onBlur={handleBlur}
-      onFocus={handleFocus}
-      onMouseOut={handleMouseOut}
-      onMouseOver={handleMouseOver}
-      role="application"
-      style={{ cursor: "none", minHeight: 300 }}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: Interactive cursor tracking widget requires focus
-      tabIndex={0}
+      className={cn(
+        "relative min-h-64 w-full",
+        active && "cursor-none",
+        className
+      )}
+      onPointerCancel={clear}
+      onPointerEnter={handlePointer}
+      onPointerLeave={clear}
+      onPointerMove={handlePointer}
     >
       {children}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? { opacity: 1, scale: 1 }
-            : {
-                opacity: 1,
-                scale: 1,
-                transition: {
-                  duration: 0.25,
-                  ease: [0.645, 0.045, 0.355, 1],
-                },
-              }
-        }
-        className="pointer-events-none fixed z-50"
-        exit={shouldReduceMotion ? {} : { opacity: 0, scale: 0.7 }}
-        initial={
-          shouldReduceMotion
-            ? { opacity: 1, scale: 1 }
-            : { opacity: 0, scale: 0.7 }
-        }
-        style={{ left: 0, top: 0, x: springX, y: springY }}
-      >
+      {active ? (
         <motion.div
-          animate={
-            cursorText
-              ? {
-                  background: "var(--color-brand)",
-                  borderRadius: 20,
-                  color: "var(--on-brand)",
-                  height: 40,
-                  minHeight: 32,
-                  minWidth: 40,
-                  paddingLeft: 16,
-                  paddingRight: 16,
-                  scale: 1.1,
-                  width: bubbleWidth,
-                }
-              : {
-                  background: "var(--color-brand)",
-                  borderRadius: 999,
-                  color: "var(--on-brand)",
-                  height: CIRCLE_SIZE,
-                  minHeight: CIRCLE_SIZE,
-                  minWidth: CIRCLE_SIZE,
-                  paddingLeft: 0,
-                  paddingRight: 0,
-                  scale: 1,
-                  width: CIRCLE_SIZE,
-                }
-          }
-          className="flex items-center justify-center font-medium text-xs shadow-lg"
-          layout
-          style={{
-            alignItems: "center",
-            boxShadow:
-              "0 2px 8px 0 color-mix(in oklch, var(--foreground) 10%, transparent)",
-            display: "flex",
-            justifyContent: "center",
-            position: "relative",
-            zIndex: 1,
-          }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { duration: 0.25, ease: [0.645, 0.045, 0.355, 1] }
-          }
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 z-10"
+          style={{ x, y }}
         >
-          {cursorText ? (
-            <motion.span
-              animate={{ filter: "blur(0px)", opacity: 1 }}
-              exit={{ filter: "blur(8px)", opacity: 0 }}
-              initial={{ filter: "blur(8px)", opacity: 0 }}
-              style={{
-                color: "var(--on-brand)",
-                textAlign: "center",
-                whiteSpace: "nowrap",
-                width: "100%",
-              }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : {
-                      delay: 0.05,
-                      duration: 0.2,
-                      ease: [0.645, 0.045, 0.355, 1],
-                    }
-              }
-            >
-              {cursorText}
-            </motion.span>
-          ) : null}
+          <div className="-translate-x-1/2 -translate-y-1/2">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span
+                animate={{ opacity: 1, scale: 1 }}
+                className={
+                  label
+                    ? "overlay-surface block w-max max-w-48 truncate rounded-full bg-popover px-3 py-2 font-medium text-popover-foreground text-xs"
+                    : "block size-3 rounded-full bg-brand"
+                }
+                exit={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                key={label}
+                transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+              >
+                {label}
+              </motion.span>
+            </AnimatePresence>
+          </div>
         </motion.div>
-        {/* Hidden span for pre-measuring text width */}
-        {pendingText || cursorText ? (
-          <span
-            ref={measureRef}
-            style={{
-              fontFamily: "inherit",
-              fontSize: "0.75rem",
-              fontWeight: 500,
-              paddingLeft: 16,
-              paddingRight: 16,
-              pointerEvents: "none",
-              position: "absolute",
-              visibility: "hidden",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {pendingText || cursorText}
-          </span>
-        ) : null}
-      </motion.div>
+      ) : null}
     </div>
   );
-};
-
-export default CursorFollow;
+}

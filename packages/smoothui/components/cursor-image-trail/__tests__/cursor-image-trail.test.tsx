@@ -142,6 +142,7 @@ describe("CursorImageTrail", () => {
     const root = container.firstChild as HTMLElement;
     const img = container.querySelector("img") as HTMLImageElement;
 
+    expect(scheduled.size).toBe(0);
     fireEvent.pointerEnter(root, { clientX: 0, clientY: 0 });
     runFrameAt(10); // Establishes the spawn baseline; no spawn yet.
 
@@ -224,6 +225,7 @@ describe("CursorImageTrail", () => {
 
     runFrameAt(130); // elapsed=110 > lifetime: slot deactivates and clears.
     expect(img.style.opacity).toBe("0");
+    expect(scheduled.size).toBe(0);
   });
 
   // NOTE: this test permanently flips motion's cached reduced-motion
