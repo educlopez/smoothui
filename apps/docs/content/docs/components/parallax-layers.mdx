@@ -13,8 +13,11 @@ installer: parallax-layers
 - Vertical, horizontal, or combined scroll-driven movement
 - Optional pointer-driven parallax on hover-capable devices, springed independently from scroll
 - Works against the window or any scrollable ancestor via the `container` prop
+- For a sticky scene, set `track` to the taller wrapper and use `offset={["start start", "end end"]}` to travel through its scroll interval
 - Only animates `transform` (`x`/`y`) — compositor-friendly
 - Full `prefers-reduced-motion` support
+
+The demo separates the sky, granite ridges and forest from Ted Wakabayashi's [Tunnel View photograph of Yosemite](https://commons.wikimedia.org/wiki/File:Tunnel_view,_Yosemite.jpg), released into the public domain.
 
 ## Accessibility
 

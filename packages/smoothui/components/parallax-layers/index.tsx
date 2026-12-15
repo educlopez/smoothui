@@ -53,10 +53,13 @@ export interface ParallaxLayersProps {
   container?: RefObject<HTMLElement | null>;
   direction?: ParallaxDirection;
   layers: ParallaxLayer[];
+  offset?: ScrollOffset;
   /** Also react to pointer position on hover-capable devices. */
   pointerParallax?: boolean;
   /** Maximum travel, in pixels, at depth 1. */
   range?: number;
+  /** Bounds to track when the painted layers are sticky inside a taller region. */
+  track?: RefObject<HTMLElement | null>;
 }
 
 interface ParallaxLayerItemProps {
@@ -76,38 +79,37 @@ const ParallaxLayerItem = ({
   direction,
   range,
 }: ParallaxLayerItemProps) => {
-  const shouldReduceMotion = useReducedMotion();
   const { depth, blur, opacity } = layer;
+  const amount =
+    range * (Number.isFinite(depth) ? Math.min(1, Math.max(0, depth)) : 0);
 
-  const scrollX = useTransform(
-    progress,
-    [0, 1],
-    [-range * depth, range * depth]
+  const scrollX = useTransform(progress, [0, 1], [-amount, amount]);
+  const scrollY = useTransform(progress, [0, 1], [-amount, amount]);
+  const pointerDepth = Number.isFinite(depth)
+    ? Math.min(1, Math.max(0, depth))
+    : 0;
+  const pointerOffsetX = useTransform(
+    pointerX,
+    (latest) => latest * pointerDepth
   );
-  const scrollY = useTransform(
-    progress,
-    [0, 1],
-    [-range * depth, range * depth]
+  const pointerOffsetY = useTransform(
+    pointerY,
+    (latest) => latest * pointerDepth
   );
-  const pointerOffsetX = useTransform(pointerX, (latest) => latest * depth);
-  const pointerOffsetY = useTransform(pointerY, (latest) => latest * depth);
 
   const x = useTransform([scrollX, pointerOffsetX], (latest) => {
     const [scrollValue, pointerValue] = latest as [number, number];
-    return shouldReduceMotion || direction === "vertical"
-      ? 0
-      : scrollValue + pointerValue;
+    return direction === "vertical" ? 0 : scrollValue + pointerValue;
   });
   const y = useTransform([scrollY, pointerOffsetY], (latest) => {
     const [scrollValue, pointerValue] = latest as [number, number];
-    return shouldReduceMotion || direction === "horizontal"
-      ? 0
-      : scrollValue + pointerValue;
+    return direction === "horizontal" ? 0 : scrollValue + pointerValue;
   });
 
   return (
     <motion.div
-      className="absolute inset-0"
+      className="motion-reduce:transform-none! absolute inset-0"
+      data-parallax-layer={layer.id}
       style={{
         filter: blur ? `blur(${blur}px)` : undefined,
         opacity: opacity ?? 1,
@@ -127,6 +129,8 @@ export default function ParallaxLayers({
   pointerParallax = false,
   container,
   className,
+  offset = DEFAULT_OFFSET,
+  track,
 }: ParallaxLayersProps) {
   const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -134,8 +138,8 @@ export default function ParallaxLayers({
 
   const { scrollYProgress } = useScroll({
     container,
-    offset: DEFAULT_OFFSET,
-    target: ref,
+    offset,
+    target: track ?? ref,
   });
   const springProgress = useSpring(scrollYProgress, SCROLL_SPRING_CONFIG);
 
@@ -170,6 +174,7 @@ export default function ParallaxLayers({
     node.addEventListener("pointerleave", handlePointerLeave);
 
     return () => {
+      handlePointerLeave();
       node.removeEventListener("pointermove", handlePointerMove);
       node.removeEventListener("pointerleave", handlePointerLeave);
     };

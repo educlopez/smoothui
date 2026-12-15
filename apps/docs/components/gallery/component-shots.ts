@@ -315,7 +315,6 @@ import velocityPrints from "./covers/components/velocity-prints.webp";
 import velvetOrbit from "./covers/components/velvet-orbit.webp";
 import videoAmbient from "./covers/components/video-ambient.webp";
 import videoModal from "./covers/components/video-modal.webp";
-import voiceTide from "./covers/components/voice-tide.webp";
 import walletCard from "./covers/components/wallet-card.webp";
 import warpedCircleTransition from "./covers/components/warped-circle-transition.webp";
 import waveShift from "./covers/components/wave-shift.webp";
@@ -644,7 +643,6 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "velvet-orbit": velvetOrbit,
   "video-ambient": videoAmbient,
   "video-modal": videoModal,
-  "voice-tide": voiceTide,
   "wallet-card": walletCard,
   "warped-circle-transition": warpedCircleTransition,
   "wave-shift": waveShift,

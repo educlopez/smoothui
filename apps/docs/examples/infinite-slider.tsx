@@ -42,9 +42,9 @@ export default function InfiniteSliderDemo() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div className="grid min-h-56 w-full max-w-xl content-center">
+    <div className="grid min-h-56 w-full min-w-0 content-center">
       <InfiniteSlider
-        className="mask-x-from-80%"
+        className="mask-x-from-83%"
         gap={32}
         paused={paused}
         reverse={reverse}

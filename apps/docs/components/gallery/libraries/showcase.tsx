@@ -1,6 +1,5 @@
 "use client";
 import { GALLERY_ART as art } from "@docs/examples/shared/gallery-art";
-import { peaks } from "@docs/examples/shared/pronunciation";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -14,7 +13,6 @@ import { ElementStudio } from "./element-studio";
 import GradientPicker from "./gradient";
 import MemberPass from "./pass";
 import Reactions from "./reactions";
-import Pronunciation from "./voice";
 import WaterLog from "./water";
 
 const photos = [art.coast, art.cove, art.dawn, art.terracotta, art.river];
@@ -40,20 +38,6 @@ const examples = [
     note: "Pass a title and photos with src and alt fields.",
     preview: <Album photos={photos} title="Along the coast" />,
     slug: "paper-fan",
-  },
-  {
-    effect: "Voice Tide",
-    id: "voice",
-    name: "Audio preview",
-    note: "Pass the word, audio src and normalized peaks from the recording.",
-    preview: (
-      <Pronunciation
-        src="/smoothui-pronunciation.mp3"
-        word="SmoothUI"
-        peaks={peaks}
-      />
-    ),
-    slug: "voice-tide",
   },
   {
     effect: "Liquid Cluster",

@@ -2,9 +2,19 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  animate,
+  type MotionValue,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SPRING_DEFAULT } from "../../lib/animation";
+import { railOffset, railPose, wrapIndex } from "./rail";
 
 export interface CoverflowCarouselItem {
   alt?: string;
@@ -28,231 +38,324 @@ export interface CoverflowCarouselProps {
   spacing?: number;
 }
 
-interface DragInfo {
-  offset: { x: number; y: number };
-  velocity: { x: number; y: number };
-}
-
-const DEFAULT_DEPTH = 180;
-const DEFAULT_ROTATION = 45;
-const DEFAULT_SPACING = 220;
-const DEFAULT_SCALE_STEP = 0.15;
-const DEFAULT_AUTOPLAY_DELAY = 4000;
-const SWIPE_VELOCITY_THRESHOLD = 500;
-const SWIPE_DISTANCE_THRESHOLD = 80;
-const MAX_VISIBLE_OFFSET = 3;
-const MIN_SCALE = 0.4;
+const clampIndex = (index: number, total: number) =>
+  Math.max(0, Math.min(index, total - 1));
 
 const CoverflowCarousel = ({
   items,
   index: indexProp,
   onIndexChange,
   inverted = false,
-  depth = DEFAULT_DEPTH,
-  rotation = DEFAULT_ROTATION,
-  spacing = DEFAULT_SPACING,
-  scaleStep = DEFAULT_SCALE_STEP,
+  depth = 180,
+  rotation = 45,
+  spacing = 220,
+  scaleStep = 0.15,
   loop = false,
   autoplay = false,
-  autoplayDelay = DEFAULT_AUTOPLAY_DELAY,
+  autoplayDelay = 4000,
   className,
 }: CoverflowCarouselProps) => {
-  const shouldReduceMotion = useReducedMotion();
-  const [internalIndex, setInternalIndex] = useState(0);
-  const isControlled = indexProp !== undefined;
-  const activeIndex = isControlled ? indexProp : internalIndex;
-  const [isPaused, setIsPaused] = useState(false);
+  const reduce = useReducedMotion();
   const total = items.length;
+  const [internalIndex, setInternalIndex] = useState(0);
+  const controlled = indexProp !== undefined;
+  const active = clampIndex(indexProp ?? internalIndex, total);
+  const cursor = useMotionValue(active);
+  const region = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const playback = useRef<ReturnType<typeof animate>>(undefined);
+  const gesture = useRef<{ baseline: number; pixels: number }>(undefined);
+  const [held, setHeld] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  const snap = useCallback(
+    (index: number) => {
+      playback.current?.stop();
+      const from = cursor.get();
+      const end = from + railOffset(index, from, total, loop);
+      if (reduce) {
+        cursor.jump(end);
+      } else {
+        playback.current = animate(cursor, end, SPRING_DEFAULT);
+      }
+    },
+    [cursor, loop, reduce, total]
+  );
 
   const goTo = useCallback(
-    (next: number) => {
-      const clamped = loop
-        ? ((next % total) + total) % total
-        : Math.min(Math.max(next, 0), total - 1);
-
-      if (!isControlled) {
-        setInternalIndex(clamped);
+    (index: number) => {
+      if (total < 2) {
+        return;
       }
-      onIndexChange?.(clamped);
+      const next = loop ? wrapIndex(index, total) : clampIndex(index, total);
+      if (!controlled) {
+        setInternalIndex(next);
+      }
+      onIndexChange?.(next);
+      if (controlled || next === active) {
+        // Reset the held pose even when a controlled consumer rejects the change.
+        snap(active);
+      }
     },
-    [isControlled, loop, onIndexChange, total]
+    [active, controlled, loop, onIndexChange, snap, total]
   );
 
   useEffect(() => {
-    if (!autoplay || shouldReduceMotion || isPaused || total <= 1) {
+    if (!gesture.current) {
+      snap(active);
+    }
+    return () => playback.current?.stop();
+  }, [active, snap]);
+
+  useEffect(() => {
+    if (
+      !(autoplay && total > 1) ||
+      reduce ||
+      hovered ||
+      focused ||
+      hidden ||
+      held
+    ) {
       return;
     }
-
-    const timer = setInterval(() => {
-      goTo(activeIndex + 1);
-    }, autoplayDelay);
-
-    return () => clearInterval(timer);
+    const timer = window.setTimeout(() => goTo(active + 1), autoplayDelay);
+    return () => window.clearTimeout(timer);
   }, [
+    active,
     autoplay,
-    shouldReduceMotion,
-    isPaused,
-    activeIndex,
     autoplayDelay,
+    focused,
     goTo,
+    held,
+    hidden,
+    hovered,
+    reduce,
     total,
   ]);
 
   useEffect(() => {
-    const handleVisibility = () => {
-      setIsPaused(document.hidden);
-    };
-
-    document.addEventListener("visibilitychange", handleVisibility);
-    return () =>
-      document.removeEventListener("visibilitychange", handleVisibility);
+    const visibility = () => setHidden(document.hidden);
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
+    return () => document.removeEventListener("visibilitychange", visibility);
   }, []);
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowRight") {
+  const keyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape" && gesture.current) {
+      gesture.current = undefined;
+      setHeld(false);
+      snap(active);
+      return;
+    }
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
-      goTo(activeIndex + 1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goTo(activeIndex - 1);
+      goTo(active + (event.key === "ArrowRight" ? 1 : -1));
     }
   };
 
-  const handleDragEnd = (
-    _event: MouseEvent | TouchEvent | PointerEvent,
-    info: DragInfo
-  ) => {
-    const isSwipeLeft =
-      info.offset.x < -SWIPE_DISTANCE_THRESHOLD ||
-      info.velocity.x < -SWIPE_VELOCITY_THRESHOLD;
-    const isSwipeRight =
-      info.offset.x > SWIPE_DISTANCE_THRESHOLD ||
-      info.velocity.x > SWIPE_VELOCITY_THRESHOLD;
-
-    if (isSwipeLeft) {
-      goTo(activeIndex + 1);
-    } else if (isSwipeRight) {
-      goTo(activeIndex - 1);
-    }
-  };
-
-  const dragEndRef = useRef(handleDragEnd);
-  dragEndRef.current = handleDragEnd;
+  if (!total) {
+    return null;
+  }
+  const dragCursor = held ? "grabbing" : "grab";
 
   return (
-    <div
+    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: the labelled carousel supports the APG arrow-key pattern alongside native navigation buttons.
+    <section
       aria-label="Coverflow carousel"
       aria-roledescription="carousel"
       className={cn(
-        "relative w-full select-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        "focus-ring relative w-full min-w-0 select-none rounded-2xl outline-none focus-visible:ring-inset",
         className
       )}
-      onBlur={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      role="region"
-      style={{ perspective: shouldReduceMotion ? undefined : 1200 }}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: this WAI-ARIA APG carousel widget intentionally accepts focus so ArrowLeft/ArrowRight can move slides while the region is focused (in addition to the Previous/Next buttons below); removing tabIndex would remove that keyboard-navigation path entirely.
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+        }
+      }}
+      onFocus={() => setFocused(true)}
+      onKeyDown={keyDown}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      ref={region}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: the carousel region accepts arrow keys in addition to its native buttons.
       tabIndex={0}
     >
-      <motion.div
-        className="relative mx-auto flex h-[320px] items-center justify-center"
-        drag={total > 1 && !shouldReduceMotion ? "x" : false}
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.12}
-        onDragEnd={(event, info) => dragEndRef.current(event, info)}
-        style={{ transformStyle: "preserve-3d" }}
-      >
-        {items.map((item, i) => {
-          const offset = i - activeIndex;
-          const isVisible = Math.abs(offset) <= MAX_VISIBLE_OFFSET;
-          const isActive = offset === 0;
-
-          if (!isVisible) {
-            return null;
-          }
-
-          const direction = inverted ? -1 : 1;
-          const rotateY = shouldReduceMotion
-            ? 0
-            : direction * -offset * rotation;
-          const translateX = offset * spacing;
-          const translateZ = shouldReduceMotion ? 0 : -Math.abs(offset) * depth;
-          const scale = Math.max(1 - Math.abs(offset) * scaleStep, MIN_SCALE);
-
-          return (
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? { opacity: isActive ? 1 : 0, x: translateX }
-                  : {
-                      opacity: 1,
-                      rotateY,
-                      scale,
-                      x: translateX,
-                      z: translateZ,
-                    }
-              }
-              aria-hidden={!isActive}
-              className="absolute h-[220px] w-[280px] overflow-hidden rounded-2xl border border-foreground/10 bg-background shadow-xl"
+      <div className="@container overflow-hidden px-2">
+        <motion.div
+          className="perspective-[1200px] relative grid h-76 w-full touch-pan-y place-items-center [grid-template-areas:'print']"
+          data-coverflow-drag=""
+          onPanStart={() => {
+            if (total < 2) {
+              return;
+            }
+            playback.current?.stop();
+            region.current?.focus({ preventScroll: true });
+            gesture.current = {
+              baseline: cursor.get(),
+              pixels: Math.max(
+                100,
+                Math.min(280, (stage.current?.clientWidth ?? spacing) * 0.46)
+              ),
+            };
+            setHeld(true);
+          }}
+          onPan={(_, info) => {
+            const drag = gesture.current;
+            if (!(drag && !reduce)) {
+              return;
+            }
+            const relative = Math.max(
+              -1.16,
+              Math.min(1.16, -info.offset.x / drag.pixels)
+            );
+            const candidate = drag.baseline + relative;
+            const edge = clampIndex(candidate, total);
+            cursor.set(loop ? candidate : edge + (candidate - edge) * 0.2);
+          }}
+          onPanEnd={(event, info) => {
+            const drag = gesture.current;
+            if (!drag) {
+              return;
+            }
+            gesture.current = undefined;
+            setHeld(false);
+            if (event.type === "pointercancel") {
+              snap(active);
+              return;
+            }
+            const intention = info.offset.x + 0.13 * info.velocity.x;
+            if (Math.abs(intention) < drag.pixels * 0.31) {
+              snap(active);
+            } else {
+              goTo(active - Math.sign(intention));
+            }
+          }}
+          ref={stage}
+          style={{ cursor: total > 1 ? dragCursor : undefined }}
+        >
+          {items.map((item, index) => (
+            <Slide
+              active={active === index}
+              cursor={cursor}
+              depth={depth}
+              index={index}
+              item={item}
               key={item.id}
-              style={{
-                transformStyle: "preserve-3d",
-                zIndex: total - Math.abs(offset),
-              }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : { bounce: 0.1, duration: 0.25, type: "spring" }
-              }
-            >
-              {item.image ? (
-                <img
-                  alt={item.alt ?? ""}
-                  className="h-full w-full object-cover"
-                  draggable={false}
-                  src={item.image}
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center p-4 text-sm">
-                  {item.content}
-                </div>
-              )}
-            </motion.div>
-          );
-        })}
-      </motion.div>
-
-      <div className="mt-4 flex items-center justify-center gap-4">
-        <SmoothButton
-          aria-label="Previous slide"
-          disabled={!loop && activeIndex === 0}
-          onClick={() => goTo(activeIndex - 1)}
-          shape="pill"
-          size="sm"
-          variant="outline"
-        >
-          Prev
-        </SmoothButton>
-        <SmoothButton
-          aria-label="Next slide"
-          disabled={!loop && activeIndex === total - 1}
-          onClick={() => goTo(activeIndex + 1)}
-          shape="pill"
-          size="sm"
-          variant="outline"
-        >
-          Next
-        </SmoothButton>
+              loop={loop}
+              rotation={inverted ? -rotation : rotation}
+              scaleStep={scaleStep}
+              spacing={spacing}
+              total={total}
+            />
+          ))}
+        </motion.div>
       </div>
-
-      <div aria-live="polite" className="sr-only">
-        {`Slide ${activeIndex + 1} of ${total}`}
-      </div>
-    </div>
+      {total > 1 && (
+        <div className="flex items-center justify-center gap-2">
+          <SmoothButton
+            aria-label="Previous slide"
+            disabled={!loop && active === 0}
+            onClick={() => goTo(active - 1)}
+            shape="pill"
+            size="sm"
+            variant="outline"
+          >
+            <ChevronLeft aria-hidden="true" size={16} />
+          </SmoothButton>
+          <span
+            aria-live={autoplay && !(focused || hovered) ? "off" : "polite"}
+            className="min-w-16 px-1 text-center text-muted-foreground text-xs tabular-nums"
+          >
+            {active + 1} / {total}
+          </span>
+          <SmoothButton
+            aria-label="Next slide"
+            disabled={!loop && active === total - 1}
+            onClick={() => goTo(active + 1)}
+            shape="pill"
+            size="sm"
+            variant="outline"
+          >
+            <ChevronRight aria-hidden="true" size={16} />
+          </SmoothButton>
+        </div>
+      )}
+    </section>
   );
 };
+
+function Slide({
+  active,
+  cursor,
+  depth,
+  index,
+  item,
+  loop,
+  rotation,
+  scaleStep,
+  spacing,
+  total,
+}: {
+  active: boolean;
+  cursor: MotionValue<number>;
+  depth: number;
+  index: number;
+  item: CoverflowCarouselItem;
+  loop: boolean;
+  rotation: number;
+  scaleStep: number;
+  spacing: number;
+  total: number;
+}) {
+  const pose = useTransform(cursor, (value) =>
+    railPose(
+      railOffset(index, value, total, loop),
+      spacing,
+      depth,
+      rotation,
+      scaleStep
+    )
+  );
+  const transform = useTransform(
+    pose,
+    ({ angle, scale, x, z }) =>
+      `translate3d(clamp(${-Math.abs(x)}px, ${x / 8.5}cqw, ${Math.abs(x)}px),0,${z}px) rotateY(${angle}deg) scale(${scale})`
+  );
+  const opacity = useTransform(pose, (value) => value.opacity);
+  const zIndex = useTransform(pose, (value) => Math.round(2000 + value.z));
+  return (
+    <motion.div
+      className={cn(
+        "motion-reduce:transform-none! relative aspect-[1.4] w-[min(70cqw,21rem)] overflow-hidden rounded-xl border border-border bg-card [grid-area:print]",
+        item.image && "pointer-events-none",
+        active
+          ? "shadow-lg motion-reduce:opacity-100!"
+          : "shadow-sm motion-reduce:opacity-0!"
+      )}
+      data-coverflow-slide={item.id}
+      data-slide-active={active ? "" : undefined}
+      inert={!active}
+      style={{ opacity, transform, zIndex }}
+    >
+      {item.image ? (
+        <img
+          alt={item.alt ?? ""}
+          className="size-full object-cover"
+          draggable={false}
+          src={item.image}
+        />
+      ) : (
+        <div className="grid size-full place-items-center p-4 text-sm">
+          {item.content}
+        </div>
+      )}
+    </motion.div>
+  );
+}
 
 export default CoverflowCarousel;

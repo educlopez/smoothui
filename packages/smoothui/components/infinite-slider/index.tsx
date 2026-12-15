@@ -2,17 +2,18 @@
 
 import { cn } from "@repo/smoothui-utils";
 import {
-  animate,
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
-import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import useMeasure from "react-use-measure";
-import { EASE_LINEAR } from "../../lib/animation";
+import { advanceBelt } from "./phase";
 
 export interface InfiniteSliderProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   direction?: "horizontal" | "vertical";
   gap?: number;
@@ -32,107 +33,123 @@ export default function InfiniteSlider({
   reverse = false,
   className,
 }: InfiniteSliderProps) {
-  const [currentSpeed, setCurrentSpeed] = useState(speed);
-  const [ref, { width, height }] = useMeasure();
-  const translation = useMotionValue(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [_key, setKey] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
+  const horizontal = direction === "horizontal";
+  const safeGap = Number.isFinite(gap) ? Math.max(0, gap) : 0;
+  const host = useRef<HTMLDivElement>(null);
+  const [measureHost, frame] = useMeasure();
+  const setHost = useCallback(
+    (node: HTMLDivElement | null) => {
+      host.current = node;
+      measureHost(node);
+    },
+    [measureHost]
+  );
+  const [measureRun, run] = useMeasure();
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const inView = useInView(host);
+  const reduce = useReducedMotion();
+  const displacement = useMotionValue(0);
+  const velocity = useRef(0);
+  const span = (horizontal ? run.width : run.height) + safeGap;
+  const frameSpan = horizontal ? frame.width : frame.height;
+  const copies =
+    span > safeGap
+      ? Math.min(20, Math.max(2, Math.ceil(frameSpan / span) + 1))
+      : 2;
+  const chosenSpeed = hovering ? (speedOnHover ?? speed) : speed;
+  const rate = Number.isFinite(chosenSpeed) ? Math.max(0, chosenSpeed) : 0;
 
   useEffect(() => {
-    if (shouldReduceMotion) {
-      translation.set(0);
+    if (reduce) {
+      displacement.jump(0);
+    }
+    if (
+      !inView ||
+      reduce ||
+      focused ||
+      paused ||
+      rate === 0 ||
+      span <= safeGap
+    ) {
+      velocity.current = 0;
       return;
     }
-
-    if (paused || currentSpeed <= 0) {
-      setIsTransitioning(true);
-      return;
+    let timer = 0;
+    let previous: number | undefined;
+    function tick(now: number) {
+      const dt = previous === undefined ? 0 : Math.min(48, now - previous);
+      previous = now;
+      const next = advanceBelt(
+        displacement.get(),
+        velocity.current,
+        reverse ? rate : -rate,
+        dt,
+        span
+      );
+      velocity.current = next.velocity;
+      displacement.set(next.position);
+      timer = requestAnimationFrame(tick);
     }
-
-    let controls:
-      | {
-          stop: () => void;
-        }
-      | undefined;
-    const size = direction === "horizontal" ? width : height;
-    const contentSize = size + gap;
-    const from = reverse ? -contentSize / 2 : 0;
-    const to = reverse ? 0 : -contentSize / 2;
-
-    const distanceToTravel = Math.abs(to - from);
-    const duration = distanceToTravel / currentSpeed;
-
-    if (isTransitioning) {
-      const remainingDistance = Math.abs(translation.get() - to);
-      const transitionDuration = remainingDistance / currentSpeed;
-
-      controls = animate(translation, [translation.get(), to], {
-        duration: transitionDuration,
-        ease: EASE_LINEAR,
-        onComplete: () => {
-          setIsTransitioning(false);
-          setKey((prevKey) => prevKey + 1);
-        },
-      });
-    } else {
-      controls = animate(translation, [from, to], {
-        duration,
-        ease: EASE_LINEAR,
-        onRepeat: () => {
-          translation.set(from);
-        },
-        repeat: Number.POSITIVE_INFINITY,
-        repeatDelay: 0,
-        repeatType: "loop",
-      });
-    }
-
-    return controls?.stop;
+    timer = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(timer);
   }, [
+    displacement,
+    focused,
+    inView,
     paused,
-    translation,
-    currentSpeed,
-    width,
-    height,
-    gap,
-    isTransitioning,
-    direction,
+    rate,
+    reduce,
     reverse,
-    shouldReduceMotion,
+    safeGap,
+    span,
   ]);
 
-  const hoverProps =
-    speedOnHover === undefined
-      ? {}
-      : {
-          onHoverEnd: () => {
-            setIsTransitioning(true);
-            setCurrentSpeed(speed);
-          },
-          onHoverStart: () => {
-            setIsTransitioning(true);
-            setCurrentSpeed(speedOnHover);
-          },
-        };
-
   return (
-    <div className={cn("overflow-hidden", className)}>
+    <motion.div
+      className={cn("overflow-hidden motion-reduce:overflow-auto", className)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+        }
+      }}
+      onFocus={() => setFocused(true)}
+      onHoverEnd={() => setHovering(false)}
+      onHoverStart={() => setHovering(true)}
+      ref={setHost}
+    >
       <motion.div
-        className="flex w-max"
-        ref={ref}
+        className="motion-reduce:transform-none! flex w-max"
+        data-infinite-belt=""
         style={{
-          ...(direction === "horizontal"
-            ? { x: translation }
-            : { y: translation }),
-          flexDirection: direction === "horizontal" ? "row" : "column",
-          gap: `${gap}px`,
+          flexDirection: horizontal ? "row" : "column",
+          gap: safeGap,
+          x: horizontal ? displacement : 0,
+          y: horizontal ? 0 : displacement,
         }}
-        {...hoverProps}
       >
-        {children}
-        {children}
+        <div
+          className="flex shrink-0"
+          ref={measureRun}
+          style={{ flexDirection: horizontal ? "row" : "column", gap: safeGap }}
+        >
+          {children}
+        </div>
+        {Array.from({ length: copies - 1 }, (_, index) => (
+          <div
+            className="pointer-events-none flex shrink-0 motion-reduce:hidden"
+            inert
+            // biome-ignore lint/suspicious/noArrayIndexKey: visual, interchangeable replicas have no application identity.
+            key={index}
+            style={{
+              flexDirection: horizontal ? "row" : "column",
+              gap: safeGap,
+            }}
+          >
+            {children}
+          </div>
+        ))}
       </motion.div>
-    </div>
+    </motion.div>
   );
 }

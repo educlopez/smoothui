@@ -1,46 +1,55 @@
-import { animate } from "motion/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { render } from "../../../test-utils/render";
 import InfiniteSlider from "../index";
 
 vi.mock("motion/react", async (importOriginal) => {
   const actual = await importOriginal<typeof import("motion/react")>();
-  return { ...actual, animate: vi.fn(() => ({ stop: vi.fn() })) };
+  return { ...actual, useInView: () => true };
 });
 
+vi.mock("react-use-measure", () => ({
+  default: () => [() => undefined, { height: 80, width: 360 }],
+}));
+
+afterEach(() => vi.restoreAllMocks());
+
 describe("InfiniteSlider", () => {
-  it("defaults to running and pauses without scheduling infinite durations", () => {
-    vi.mocked(animate).mockClear();
+  it("starts a frame loop only while active and cancels it when paused", () => {
+    const schedule = vi
+      .spyOn(window, "requestAnimationFrame")
+      .mockReturnValue(22);
+    const cancel = vi.spyOn(window, "cancelAnimationFrame");
     const { rerender } = render(
       <InfiniteSlider paused>
         <span>One</span>
       </InfiniteSlider>
     );
-    expect(animate).not.toHaveBeenCalled();
+    expect(schedule).not.toHaveBeenCalled();
     rerender(
       <InfiniteSlider>
         <span>One</span>
       </InfiniteSlider>
     );
-    expect(animate).toHaveBeenCalled();
-    vi.mocked(animate).mockClear();
+    expect(schedule).toHaveBeenCalledTimes(1);
     rerender(
-      <InfiniteSlider speed={0} paused>
+      <InfiniteSlider paused>
         <span>One</span>
       </InfiniteSlider>
     );
-    expect(animate).not.toHaveBeenCalled();
+    expect(cancel).toHaveBeenCalledWith(22);
   });
-  it("does not schedule animation when initial speed is zero", () => {
-    vi.mocked(animate).mockClear();
+
+  it("does not schedule animation when speed is zero", () => {
+    const schedule = vi.spyOn(window, "requestAnimationFrame");
     render(
-      <InfiniteSlider speed={0} speedOnHover={0}>
+      <InfiniteSlider speed={0}>
         <span>One</span>
       </InfiniteSlider>
     );
-    expect(animate).not.toHaveBeenCalled();
+    expect(schedule).not.toHaveBeenCalled();
   });
+
   it("renders without throwing", () => {
     const { container } = render(
       <InfiniteSlider>
