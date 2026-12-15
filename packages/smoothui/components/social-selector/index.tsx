@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
 type XIconProps = React.SVGProps<SVGSVGElement> & {
@@ -62,9 +62,6 @@ export interface Platform {
   url: string;
 }
 
-const ICON_SIZE = 36;
-const ICON_GAP = 16;
-
 const defaultPlatforms: Platform[] = [
   {
     domain: "x.com",
@@ -105,18 +102,32 @@ export default function SocialSelector({
     platforms[0]
   );
   const shouldReduceMotion = useReducedMotion();
-  const selectedPlatform = controlledSelected ?? internalSelected;
+  const selectedIndex = Math.max(
+    0,
+    platforms.findIndex(
+      (platform) =>
+        platform.name === (controlledSelected ?? internalSelected)?.name
+    )
+  );
+  const selectedPlatform = platforms[selectedIndex];
+  if (!selectedPlatform) {
+    return null;
+  }
 
   return (
     <div className={cn("mx-auto my-4 w-full max-w-2xl text-center", className)}>
       <div className="space-y-6">
         <div className="flex items-center justify-center">
-          <div className="relative flex w-fit items-center justify-center gap-4">
+          <div
+            className="relative flex w-fit items-center justify-center gap-4"
+            dir="ltr"
+          >
             {platforms.map((platform) => (
               <button
                 aria-label={`Select ${platform.name} platform`}
+                aria-pressed={selectedPlatform.name === platform.name}
                 className={cn(
-                  "relative z-10 cursor-pointer rounded-full p-2 transition-colors",
+                  "focus-ring state-transition relative z-10 grid size-10 cursor-pointer place-items-center rounded-full outline-none",
                   selectedPlatform.name === platform.name
                     ? "fill-foreground"
                     : "fill-primary-foreground hover:bg-primary"
@@ -128,25 +139,23 @@ export default function SocialSelector({
                 }}
                 type="button"
               >
-                {platform.icon}
-                <span className="sr-only">{platform.name}</span>
+                <span aria-hidden="true">{platform.icon}</span>
               </button>
             ))}
             <motion.div
               animate={
                 shouldReduceMotion
-                  ? {}
-                  : {
-                      x:
-                        platforms.findIndex(
-                          (p) => p.name === selectedPlatform.name
-                        ) *
-                        (ICON_SIZE + ICON_GAP),
-                    }
+                  ? undefined
+                  : { x: `${selectedIndex * 100}%` }
               }
-              className="absolute inset-0 z-0 h-9 w-9 rounded-full border bg-background"
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 h-10 w-14"
               initial={false}
-              layoutId={shouldReduceMotion ? undefined : "background"}
+              style={
+                shouldReduceMotion
+                  ? { x: `${selectedIndex * 100}%` }
+                  : undefined
+              }
               transition={
                 shouldReduceMotion
                   ? { duration: 0 }
@@ -157,42 +166,38 @@ export default function SocialSelector({
                       type: "spring" as const,
                     }
               }
-            />
+            >
+              <span className="block size-10 rounded-full border border-input bg-card" />
+            </motion.div>
           </div>
         </div>
         <p className="text-md text-primary-foreground">
           Updates on{" "}
           <span className="font-medium text-foreground">
-            <motion.a
-              animate={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { filter: "blur(0px)", opacity: 1, y: 0 }
-              }
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0, transition: { duration: 0 } }
-                  : { filter: "blur(5px)", opacity: 0, y: -10 }
-              }
-              href={selectedPlatform.url}
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { filter: "blur(5px)", opacity: 0, y: 10 }
-              }
-              key={selectedPlatform.domain}
-              rel="noopener noreferrer"
-              target="_blank"
-              transition={
-                shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }
-              }
-            >
-              {selectedPlatform.domain}
-            </motion.a>
+            <AnimatePresence initial={false}>
+              <motion.a
+                className="focus-ring inline-block rounded-sm outline-none"
+                animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+                href={selectedPlatform.url}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { filter: "blur(5px)", opacity: 0, y: 10 }
+                }
+                key={selectedPlatform.domain}
+                rel="noopener noreferrer"
+                target="_blank"
+                transition={
+                  shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }
+                }
+              >
+                {selectedPlatform.domain}
+              </motion.a>
+            </AnimatePresence>
           </span>
           <br />
           <a
-            className="font-medium text-foreground"
+            className="focus-ring rounded-sm font-medium text-foreground outline-none"
             href={selectedPlatform.url}
             rel="noopener noreferrer"
             target="_blank"

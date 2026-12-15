@@ -27,6 +27,27 @@ describe("DigitRoll", () => {
 });
 
 describe("DigitRoll interactions", () => {
+  it("commits localized decimals once when Enter is followed by blur", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <DigitRoll
+        defaultValue={24.5}
+        locale="es-ES"
+        precision={2}
+        onValueChange={onValueChange}
+      />
+    );
+    const input = screen.getByRole("spinbutton");
+    expect(input).toHaveAttribute("aria-valuetext", "24,50");
+    await user.click(input);
+    await user.clear(input);
+    await user.type(input, "100,25{Enter}");
+    await user.tab();
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(100.25);
+    expect(input).toHaveAttribute("aria-valuetext", "100,25");
+  });
+
   it("steps the value with Arrow Up and Arrow Down", () => {
     const onValueChange = vi.fn();
     render(<DigitRoll defaultValue={5} onValueChange={onValueChange} />);

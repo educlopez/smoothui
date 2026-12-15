@@ -3,7 +3,8 @@
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { DURATION_INSTANT, SPRING_SNAPPY } from "../../lib/animation";
 
 export interface DotMorphButtonProps {
   className?: string;
@@ -18,19 +19,7 @@ export function DotMorphButton({
 }: DotMorphButtonProps) {
   const [isHovered, setIsHovered] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const [isHoverDevice, setIsHoverDevice] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverDevice(mediaQuery.matches);
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      setIsHoverDevice(e.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
+  const [isFocused, setIsFocused] = useState(false);
 
   return (
     <SmoothButton
@@ -39,44 +28,31 @@ export function DotMorphButton({
         className
       )}
       onClick={onClick}
-      onMouseEnter={() => {
-        if (isHoverDevice) {
+      onBlur={() => setIsFocused(false)}
+      onFocus={(event) =>
+        setIsFocused(event.currentTarget.matches(":focus-visible"))
+      }
+      onPointerEnter={(event) => {
+        if (
+          event.pointerType === "mouse" &&
+          window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        ) {
           setIsHovered(true);
         }
       }}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerLeave={() => setIsHovered(false)}
       type="button"
     >
       <motion.span
         animate={
-          shouldReduceMotion || !isHoverDevice || !isHovered
-            ? {
-                borderRadius: 999,
-                height: 16,
-                width: 16,
-              }
-            : {
-                borderRadius: 999,
-                height: 28,
-                width: 12,
-              }
+          !shouldReduceMotion && (isHovered || isFocused)
+            ? { scaleX: 0.75, scaleY: 1.75 }
+            : { scaleX: 1, scaleY: 1 }
         }
-        className="flex items-center justify-center"
+        aria-hidden="true"
+        className="inline-block size-4 shrink-0 rounded-full bg-brand"
         initial={false}
-        style={{
-          background: "var(--color-brand)",
-          display: "inline-block",
-        }}
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : {
-                damping: 22,
-                duration: 0.25,
-                stiffness: 600,
-                type: "spring" as const,
-              }
-        }
+        transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
       />
       <span className="select-none font-medium text-2xl text-foreground">
         {label}
