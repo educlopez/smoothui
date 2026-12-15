@@ -187,6 +187,7 @@ import paperFan from "./covers/components/paper-fan.webp";
 import paperFans from "./covers/components/paper-fans.webp";
 import paperToss from "./covers/components/paper-toss.webp";
 import parallaxLayers from "./covers/components/parallax-layers.webp";
+import parcelStack from "./covers/components/parcel-stack.webp";
 import particleAtlas from "./covers/components/particle-atlas.webp";
 import peakHalo from "./covers/components/peak-halo.webp";
 import pearlPress from "./covers/components/pearl-press.webp";
@@ -515,6 +516,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "paper-fans": paperFans,
   "paper-toss": paperToss,
   "parallax-layers": parallaxLayers,
+  "parcel-stack": parcelStack,
   "particle-atlas": particleAtlas,
   "peak-halo": peakHalo,
   "pearl-press": pearlPress,

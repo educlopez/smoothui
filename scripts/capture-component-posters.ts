@@ -224,6 +224,7 @@ const MEASURE_BOUNDS = `(() => {
   let bottom = Number.NEGATIVE_INFINITY;
   let left = Number.POSITIVE_INFINITY;
   let right = Number.NEGATIVE_INFINITY;
+  let canvasBounds;
 
   if (root) {
     const nodes = [root, ...root.querySelectorAll("*")];
@@ -236,6 +237,9 @@ const MEASURE_BOUNDS = `(() => {
         continue;
       }
       if (rect.width > window.innerWidth * 0.92) {
+        if (node instanceof HTMLCanvasElement && !canvasBounds) {
+          canvasBounds = rect;
+        }
         continue;
       }
       top = Math.min(top, rect.top);
@@ -243,6 +247,10 @@ const MEASURE_BOUNDS = `(() => {
       left = Math.min(left, rect.left);
       right = Math.max(right, rect.right);
     }
+  }
+
+  if (!Number.isFinite(top) && canvasBounds) {
+    ({ top, bottom, left, right } = canvasBounds);
   }
 
   return {

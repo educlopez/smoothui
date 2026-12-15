@@ -1639,6 +1639,14 @@ recipes.set("ascii-wake", {
   pointerPause: 45,
   selector: "[data-ascii-wake]",
 });
+recipes.set("parcel-stack", {
+  frameMs: 42,
+  kind: "pointer",
+  minDelta: 0.003,
+  ms: 3100,
+  requireWebgl: true,
+  selector: '[data-parcel-stack="physics"] canvas',
+});
 recipes.set("pendulum-badge", {
   dragPath: [
     { dx: -52, dy: -57, hold: 280 },

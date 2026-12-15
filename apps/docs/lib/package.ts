@@ -101,6 +101,11 @@ const RADIX_ONLY_DEPS = new Set(["radix-ui", "@radix-ui/react-slot"]);
 const LEGACY_ONLY_ADAPTERS = new Set(["cmdk", "react-day-picker"]);
 // The UI SDK adapter and its core must ship at the same tested beta.
 const PINNED_NPM_DEPS = new Set(["@ui-sdk/core", "@ui-sdk/react"]);
+// Physics behavior is tuned against the workspace Rapier build.
+const REGISTRY_VERSIONED_DEPS = new Set([
+  ...PINNED_NPM_DEPS,
+  "@dimforge/rapier3d-compat",
+]);
 const FILTERED_DEV_DEPS = new Set([
   "@repo/typescript-config",
   "@types/react",
@@ -315,7 +320,7 @@ export const getPackage = cache(
       return true;
     });
     const dependencies = dependencyNames.map((dep) =>
-      PINNED_NPM_DEPS.has(dep) ? `${dep}@${deps[dep]}` : dep
+      REGISTRY_VERSIONED_DEPS.has(dep) ? `${dep}@${deps[dep]}` : dep
     );
 
     const devDeps = packageJson.devDependencies || {};

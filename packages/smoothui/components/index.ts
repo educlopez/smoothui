@@ -453,6 +453,15 @@ export { default as PaperFans, type PaperFansProps } from "./paper-fans";
 export { default as PaperToss, type PaperTossProps } from "./paper-toss";
 export { default as ParallaxLayers } from "./parallax-layers";
 export {
+  default as ParcelStack,
+  type ParcelBox,
+  type ParcelMark,
+  type ParcelRows,
+  type ParcelStackActions,
+  type ParcelStackProps,
+  type ParcelSticker,
+} from "./parcel-stack";
+export {
   default as ParticleAtlas,
   type ParticleAtlasProps,
 } from "./particle-atlas";
