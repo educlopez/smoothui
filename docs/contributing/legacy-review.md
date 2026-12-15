@@ -17,20 +17,21 @@ A preview is counted as **reviewed in depth** once its usable states and interac
 | Interface and interactions | 20 | 14 improvements in develop, PR #320; 6 originals retained after live checks |
 | Interface, controls, feedback, and data display | 20 | 6 improvements in develop, PR #322; 14 originals retained after live checks |
 | Priority regressions from the catalogue triage | 10 | Responsive geometry, currency formatting, and reduced-motion hydration in develop, PR #323 |
-| **Reviewed in depth** | **93** | **72 improvements in develop, 21 originals retained** |
-| **Pending visual review** | **166** | Triage complete; not all interactions have been reviewed in depth |
+| Targeted touch, rendering, and compatibility checks | 21 | 6 local improvements, 15 originals retained |
+| **Reviewed in depth** | **114** | **72 improvements in develop, 6 local improvements, 36 originals retained** |
+| **Pending visual review** | **145** | Triage complete; not all interactions have been reviewed in depth |
 
 The interface batch retains Ambient Fader, Detent Picker, Expandable Cards, Favicon Search, Morph Surface, and Music Toggle without changes.
 
 The controls batch improves Digit Roll, Dot Morph Button, Download Fold, Pearl Press, Price Flow, and Social Selector. It retains Dither Chart, Dynamic Island, Emoji Reaction, GitHub Stars Animation, Motion Loader, Number Flow, Reaction Picker, Swap Panel, Switchboard Card, Theme Toggle, Tweet Card, Unlock Face ID, User Account Avatar, and Width Switch.
 
-Follow-up: Development checks revealed hydration attribute warnings in Dynamic Island, Emoji Reaction, Swap Panel, and Unlock Face ID when the browser starts with reduced motion. Their tested gestures and controls work, but those initial attributes still need a separate SSR consistency pass.
+The separate SSR consistency pass addressed the warnings found in Dynamic Island, Emoji Reaction, Swap Panel, and Unlock Face ID. Their gestures were not redesigned.
 
 The priority batch covers Perspective Text 3D, Orbital Image Wheel, and Wallet Card first. Gravity Letters, Kinetic Center Build, Scroll Reveal Paragraph, Short Slide Down, Preview Trail, Arcade Pixel, and AI Task List share a static first render that hydrates before enabling optional animation.
 
 ## Hydration follow-up
 
-The triage flagged 43 previews with hydration attribute warnings. This batch fixes their initial render and is tracked separately from the in-depth counter; a clean hydration pass does not certify every animation or gesture.
+The triage flagged 43 previews with hydration attribute warnings. [PR #324](https://github.com/educlopez/smoothui/pull/324) fixed their initial render in develop. This is tracked separately from the in-depth counter; a clean hydration pass does not certify every animation or gesture.
 
 | Cause | Previews | Fix |
 | --- | ---: | --- |
@@ -43,3 +44,8 @@ The triage flagged 43 previews with hydration attribute warnings. This batch fix
 
 All 43 previews loaded in Chrome without hydration errors or attribute warnings at 375px in dark/reduced-motion mode and in the desktop motion-enabled pass. The original entrance movement was sampled on all 17 text entrances. Representative gestures were checked separately.
 
+## Targeted validation
+
+Six of 21 previews needed changes. Contribution Graph now reports dates consistently across time zones and exposes day details by keyboard and touch. The Vector Editor Toolbar demo fits its scene on narrow screens and maps touch coordinates to the scaled drawing. Gravity Stars, Jade Core, Liquid Metal, and Mercury Knot show stills from the existing render when WebGL is unavailable; the live animations are unchanged.
+
+The other 15 kept their original implementations after scenario-specific checks: AI Orb Face, Cloth Drape, Drift Pool, Echo Basin, Facet Drift, Holographic Foil, Ink Studio, Orbital Prints, Particle Atlas, Pixel Loupe, Prism Reel, Proof Cursor, Rime Pane, Thermal Print, and Type Scanner. Thermal Print and Type Scanner keep legible live HTML without native canvas capture; they do not simulate the GPU animation in that mode.

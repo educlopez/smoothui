@@ -3,6 +3,7 @@ import { cn } from "@repo/smoothui-utils";
 import { useReducedMotion } from "motion/react";
 import type { ComponentPropsWithRef } from "react";
 import { useLightStage } from "../../lib/light-stage";
+import { FALLBACK } from "./fallback";
 
 const shader = `
 mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
@@ -76,7 +77,8 @@ export default function JadeCore({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0 -z-10 bg-center bg-contain bg-smooth-1000 bg-no-repeat dark:bg-smooth-50"
+        style={{ backgroundImage: `url(${FALLBACK})` }}
       >
         <canvas className="size-full opacity-0" ref={canvas} />
       </div>

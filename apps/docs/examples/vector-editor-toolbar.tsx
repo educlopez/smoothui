@@ -3,6 +3,7 @@
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import type { VectorTool } from "@repo/smoothui/components/vector-editor-toolbar";
 import VectorEditorToolbar from "@repo/smoothui/components/vector-editor-toolbar";
+import { cn } from "@repo/smoothui-utils";
 import {
   Circle,
   MousePointer2,
@@ -12,7 +13,13 @@ import {
   Square,
 } from "lucide-react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 const tools: VectorTool[] = [
   { icon: MousePointer2, id: "select", label: "Select", shortcut: "v" },
@@ -96,6 +103,8 @@ const HANDLE_SIZE = 7;
 const FILL_OPACITY = 0.22;
 const MAX_STROKE_WIDTH = 12;
 const MAX_CORNER_RADIUS = 60;
+const MIN_DRAWING_WIDTH = 420;
+const PREVIEW_HEIGHT = 440;
 
 const SEED_SHAPES: Shape[] = [
   {
@@ -236,6 +245,11 @@ export default function VectorEditorToolbarDemo() {
   const [draft, setDraft] = useState<Draft>({ kind: "none" });
   const [penPoints, setPenPoints] = useState<Point[]>([]);
   const [pointer, setPointer] = useState<Point | null>(null);
+  const [canvasBox, setCanvasBox] = useState({
+    height: PREVIEW_HEIGHT,
+    width: MIN_DRAWING_WIDTH,
+  });
+  const canvas = useRef<SVGSVGElement>(null);
 
   const nextIdRef = useRef(1);
   const isPenTool = activeTool.startsWith("pen");
@@ -314,7 +328,35 @@ export default function VectorEditorToolbarDemo() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [commitPenPath, penPoints.length, selectedId]);
 
+  useLayoutEffect(() => {
+    const element = canvas.current;
+    if (!element) {
+      return;
+    }
+    const update = () => {
+      const { width, height } = element.getBoundingClientRect();
+      if (!(width && height)) {
+        return;
+      }
+      const drawingWidth = Math.max(MIN_DRAWING_WIDTH, width);
+      setCanvasBox({
+        height: (height * drawingWidth) / width,
+        width: drawingWidth,
+      });
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   const toLocal = (event: ReactPointerEvent<SVGSVGElement>): Point => {
+    const matrix = event.currentTarget.getScreenCTM();
+    if (matrix) {
+      return new DOMPoint(event.clientX, event.clientY).matrixTransform(
+        matrix.inverse()
+      );
+    }
     const rect = event.currentTarget.getBoundingClientRect();
     return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
@@ -613,13 +655,19 @@ export default function VectorEditorToolbarDemo() {
 
         <svg
           aria-label="Vector canvas"
-          className="absolute inset-0 h-full w-full"
+          className={cn(
+            "absolute inset-0 h-full w-full",
+            (activeTool === "move" || isShapeTool) && "touch-none"
+          )}
+          onPointerCancel={() => setDraft({ kind: "none" })}
           onPointerDown={handlePointerDown}
           onPointerLeave={() => setPointer(null)}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          ref={canvas}
           role="application"
           style={{ cursor: isPenTool || isShapeTool ? "crosshair" : "default" }}
+          viewBox={`0 0 ${canvasBox.width} ${canvasBox.height}`}
         >
           <title>Vector canvas</title>
           {shapes.map((shape) => (
