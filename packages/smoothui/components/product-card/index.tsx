@@ -295,11 +295,11 @@ export default function ProductCard({
               ? `Remove ${title} from wishlist`
               : `Add ${title} to wishlist`
           }
+          aria-pressed={isWishlisted}
           className={cn(
-            "absolute top-3 right-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background/80 backdrop-blur-sm",
-            "transition-colors duration-150",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            isHoverDevice ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+            "state-transition focus-ring absolute top-3 right-3 flex size-10 cursor-pointer items-center justify-center rounded-full bg-background/80 outline-none backdrop-blur-sm",
+            isHoverDevice &&
+              "opacity-0 focus-visible:opacity-100 group-hover:opacity-100"
           )}
           onClick={handleWishlist}
           type="button"

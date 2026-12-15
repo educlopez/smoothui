@@ -122,10 +122,18 @@ export default function JobListingComponent({
 }: JobListingComponentProps) {
   const [activeItem, setActiveItem] = useState<Job | null>(null);
   const ref = useRef<HTMLDivElement>(null) as React.RefObject<HTMLDivElement>;
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const shouldReduceMotion = useReducedMotion();
   useOnClickOutside(ref, () => setActiveItem(null));
 
   useEffect(() => {
+    if (!activeItem) {
+      openerRef.current?.focus({ preventScroll: true });
+      return;
+    }
+
+    closeRef.current?.focus({ preventScroll: true });
     function onKeyDown(event: { key: string }) {
       if (event.key === "Escape") {
         setActiveItem(null);
@@ -134,7 +142,7 @@ export default function JobListingComponent({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [activeItem]);
 
   return (
     <>
@@ -161,13 +169,16 @@ export default function JobListingComponent({
         {activeItem ? (
           <div className="group absolute inset-0 z-10 grid place-items-center">
             <motion.div
-              className="flex h-fit w-[90%] max-w-2xl cursor-pointer select-none flex-col items-start gap-4 overflow-hidden border bg-background p-4 shadow-xs"
+              aria-label={`${activeItem.company}: ${activeItem.title}`}
+              aria-modal="true"
+              className="flex max-h-[85dvh] w-[90%] max-w-2xl flex-col items-start gap-4 overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-xs"
               layoutId={
                 shouldReduceMotion
                   ? undefined
                   : `workItem-${activeItem.company}`
               }
               ref={ref}
+              role="dialog"
               style={{
                 borderRadius: 12,
                 willChange: shouldReduceMotion ? "auto" : "transform",
@@ -220,6 +231,20 @@ export default function JobListingComponent({
                     </div>
                   </div>
                 </div>
+                <button
+                  aria-label="Close job details"
+                  className="state-transition focus-ring grid min-h-10 shrink-0 place-items-center self-start rounded-md px-2 text-muted-foreground text-xs outline-none hover:bg-muted hover:text-foreground"
+                  onClick={() => setActiveItem(null)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Tab") {
+                      event.preventDefault();
+                    }
+                  }}
+                  ref={closeRef}
+                  type="button"
+                >
+                  Close
+                </button>
               </div>
               <motion.p
                 animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1 }}
@@ -246,16 +271,21 @@ export default function JobListingComponent({
           </div>
         ) : null}
       </AnimatePresence>
-      <div className={cn("relative flex items-start p-6", className)}>
+      <div
+        className={cn("relative flex items-start p-2 sm:p-6", className)}
+        inert={activeItem !== null}
+      >
         <div className="relative flex w-full flex-col items-center gap-4 px-2">
           {jobs.map((role) => (
-            <motion.div
-              className="group relative flex w-full cursor-pointer select-none flex-row items-center gap-4 overflow-hidden border bg-background p-2 shadow-xs md:p-4"
+            <motion.button
+              aria-haspopup="dialog"
+              className="state-transition focus-ring relative flex w-full cursor-pointer select-none flex-row items-center gap-3 rounded-lg border border-border bg-card p-3 text-left outline-none hover:bg-muted sm:gap-4 sm:p-4"
               key={role.company}
               layoutId={
                 shouldReduceMotion ? undefined : `workItem-${role.company}`
               }
-              onClick={() => {
+              onClick={(event) => {
+                openerRef.current = event.currentTarget;
                 setActiveItem(role);
                 if (onJobClick) {
                   onJobClick(role);
@@ -278,9 +308,10 @@ export default function JobListingComponent({
                       type: "spring" as const,
                     }
               }
+              type="button"
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
             >
-              <motion.div
+              <motion.span
                 layoutId={
                   shouldReduceMotion
                     ? undefined
@@ -292,34 +323,24 @@ export default function JobListingComponent({
                 }}
               >
                 {role.logo}
-              </motion.div>
-              <div className="flex w-full flex-col items-start justify-between gap-0.5">
-                <div className="font-medium text-foreground">
+              </motion.span>
+              <span className="flex w-full min-w-0 flex-col items-start justify-between gap-0.5">
+                <span className="font-medium text-foreground">
                   {role.company}
-                </div>
-                <div className="text-primary-foreground text-xs">
+                </span>
+                <span className="text-muted-foreground text-xs">
                   {role.title} / {role.salary}
-                </div>
+                </span>
 
-                <div className="flex min-w-0 flex-row flex-wrap gap-2 text-primary-foreground text-xs">
+                <span className="flex min-w-0 flex-row flex-wrap gap-2 text-muted-foreground text-xs">
                   {role.remote === "Yes" && ` ${role.location} `}
                   {role.remote === "No" && ` ${role.location} `}
                   {role.remote === "Hybrid" &&
                     ` ${role.remote} / ${role.location} `}
                   | {role.job_time}
-                </div>
-              </div>
-              <div
-                style={{
-                  opacity: 0,
-                  pointerEvents: "none",
-                  position: "absolute",
-                  top: "100%",
-                }}
-              >
-                {role.job_description}
-              </div>
-            </motion.div>
+                </span>
+              </span>
+            </motion.button>
           ))}
         </div>
       </div>

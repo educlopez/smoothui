@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Try a more visible liquid popover, a brighter slide-to-power-off sweep, and steadier keyboard focus.",
+    href: "/docs/guides/changelog#interface-motion-and-focus",
+    id: "interface-motion-and-focus",
+    title: "Interface motion and focus",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Keep focus through validation, choose countries with SVG flags, and try a tighter touch combobox.",
     href: "/docs/guides/changelog#sign-in-and-form-interactions",
     id: "sign-in-and-form-interactions",

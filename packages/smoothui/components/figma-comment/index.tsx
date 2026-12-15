@@ -5,7 +5,7 @@ import { cn } from "@repo/smoothui-utils";
 import { getImageKitUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useClickOutside } from "./use-click-outside";
 
 const [DEFAULT_AUTHOR] = somePeople(1, 11);
@@ -18,8 +18,6 @@ const AVATAR_OPEN_TOP = 12;
 const CONTENT_DELAY = 0.15;
 const INITIAL_BLUR_PX = 6;
 const EXIT_BLUR_PX = 3;
-const MEASURE_DELAY_SHORT = 100;
-const MEASURE_DELAY_LONG = 500;
 const CONTAINER_CLOSE_DELAY = 0.08;
 const _BLUR_DURATION = 0.4;
 const BLUR_EASE_X1 = 0.22;
@@ -60,6 +58,7 @@ export default function FigmaComment({
   onOpenChange,
 }: FigmaCommentProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const commentId = useId();
   const contentRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [contentHeight, setContentHeight] = useState(CLOSED_SIZE);
@@ -77,27 +76,18 @@ export default function FigmaComment({
     onOpenChange?.(isOpen);
   }, [isOpen, onOpenChange]);
 
-  // Measure content height when component mounts or message changes
   useEffect(() => {
+    const body = contentRef.current?.firstElementChild;
+    if (!(body instanceof HTMLElement)) {
+      return;
+    }
     const measureHeight = () => {
-      if (contentRef.current) {
-        const innerDiv = contentRef.current.firstElementChild as HTMLElement;
-        if (innerDiv) {
-          const height = innerDiv.scrollHeight;
-          if (height > 0) {
-            setContentHeight(height);
-          }
-        }
-      }
+      setContentHeight(body.scrollHeight);
     };
-
-    // Use setTimeout to ensure DOM is fully rendered
-    const timeoutId = setTimeout(measureHeight, MEASURE_DELAY_SHORT);
-    const timeoutId2 = setTimeout(measureHeight, MEASURE_DELAY_LONG);
-    return () => {
-      clearTimeout(timeoutId);
-      clearTimeout(timeoutId2);
-    };
+    measureHeight();
+    const observer = new ResizeObserver(measureHeight);
+    observer.observe(body);
+    return () => observer.disconnect();
   }, []);
 
   const handleToggle = () => {
@@ -107,25 +97,13 @@ export default function FigmaComment({
   return (
     <div className={cn("relative", className)}>
       <motion.div
-        animate={
-          shouldReduceMotion
-            ? {}
-            : {
-                height: isOpen ? contentHeight : CLOSED_SIZE,
-                width: isOpen ? width : CLOSED_SIZE,
-              }
-        }
-        className="absolute bottom-0 left-0 cursor-pointer overflow-hidden rounded-2xl rounded-bl-none bg-background shadow-[0px_0px_0.5px_0px_rgba(0,0,0,0.18),0px_3px_8px_0px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]"
-        onClick={handleToggle}
+        animate={{
+          height: isOpen ? contentHeight : CLOSED_SIZE,
+          width: isOpen ? width : CLOSED_SIZE,
+        }}
+        className="absolute bottom-0 left-0 overflow-hidden rounded-2xl rounded-bl-none bg-card shadow-sm ring-1 ring-border ring-inset"
         ref={containerRef}
-        style={
-          shouldReduceMotion
-            ? {
-                height: isOpen ? contentHeight : CLOSED_SIZE,
-                width: isOpen ? width : CLOSED_SIZE,
-              }
-            : undefined
-        }
+        initial={false}
         transition={
           shouldReduceMotion
             ? { duration: 0 }
@@ -140,24 +118,24 @@ export default function FigmaComment({
         }
       >
         {/* Avatar - animates position */}
-        <motion.div
-          animate={
-            shouldReduceMotion
-              ? {}
-              : {
-                  left: isOpen ? AVATAR_OPEN_LEFT : AVATAR_CLOSED_LEFT,
-                  top: isOpen ? AVATAR_OPEN_TOP : AVATAR_CLOSED_TOP,
-                }
-          }
-          className="absolute z-10"
-          style={
-            shouldReduceMotion
-              ? {
-                  left: isOpen ? AVATAR_OPEN_LEFT : AVATAR_CLOSED_LEFT,
-                  top: isOpen ? AVATAR_OPEN_TOP : AVATAR_CLOSED_TOP,
-                }
-              : undefined
-          }
+        <motion.button
+          animate={{
+            x: isOpen ? AVATAR_OPEN_LEFT - AVATAR_CLOSED_LEFT : 0,
+            y: isOpen ? AVATAR_OPEN_TOP - AVATAR_CLOSED_TOP : 0,
+          }}
+          aria-controls={isOpen ? commentId : undefined}
+          aria-expanded={isOpen}
+          aria-label={`Comment by ${authorName}`}
+          className="focus-ring absolute z-10 grid size-6 cursor-pointer place-items-center rounded-full outline-none"
+          initial={false}
+          onClick={handleToggle}
+          onKeyDown={(event) => {
+            if (isOpen && event.key === "Escape") {
+              event.stopPropagation();
+              setIsOpen(false);
+            }
+          }}
+          style={{ left: AVATAR_CLOSED_LEFT, top: AVATAR_CLOSED_TOP }}
           transition={
             shouldReduceMotion
               ? { duration: 0 }
@@ -168,17 +146,19 @@ export default function FigmaComment({
                   type: "spring" as const,
                 }
           }
+          type="button"
         >
           <Avatar
             alt={avatarAlt}
-            className="size-6 overflow-hidden rounded-full"
+            className="size-6 overflow-hidden rounded-full ring-2 ring-card dark:ring-foreground"
             fallback={authorName.charAt(0)}
             src={avatarUrl}
           />
-        </motion.div>
+        </motion.button>
 
         {/* Content - always rendered but hidden when closed for measurement */}
         <div
+          aria-hidden="true"
           className="pointer-events-none absolute"
           ref={contentRef}
           style={{
@@ -218,6 +198,7 @@ export default function FigmaComment({
                     }
               }
               className="absolute inset-0 flex flex-col items-start gap-0.5 py-3 pr-4 pl-11"
+              id={commentId}
               exit={
                 shouldReduceMotion
                   ? { opacity: 0, transition: { duration: 0 } }

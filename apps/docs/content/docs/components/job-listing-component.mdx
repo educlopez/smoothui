@@ -21,11 +21,12 @@ installer: job-listing-component
 
 | Key | Description |
 |-----|-------------|
-| `Escape` | Closes the expanded job detail overlay |
+| `Enter` / `Space` | Opens the focused job and moves focus to Close |
+| `Escape` | Closes the detail dialog and restores focus to the job |
 
 ### Screen Reader
 
-- Job cards use layout animations via `layoutId` for smooth shared element transitions.
+- Job cards are native buttons. The list is inert while the detail dialog is open.
 - The expanded detail view uses a click-outside handler to dismiss, and `Escape` key support for keyboard users.
 - SVG logo icons (Resend, Turso, Supabase) include `title` elements for screen reader identification.
 

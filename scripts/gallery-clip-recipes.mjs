@@ -1059,7 +1059,7 @@ export const recipes = new Map([
       dx: 182,
       dy: 0,
       kind: "drag",
-      selector: '[aria-disabled="false"][tabindex="0"]',
+      selector: 'button[aria-label="Power off"]',
     },
   ],
 ]);
@@ -1263,7 +1263,7 @@ for (const [slug, step] of [
     { kind: "draw", name: "Pen", selector: '[aria-label="Vector canvas"]' },
   ],
   ["animated-tags", click(/^Add react$/i)],
-  ["gooey-popover", click(/^Open popover$/)],
+  ["gooey-popover", click(/^Share link$/)],
   ["social-selector", click(/^Select Bluesky platform$/)],
   [
     "user-account-avatar",
@@ -1337,7 +1337,12 @@ for (const [slug, step] of [
     },
   ],
   ["book", { kind: "hoverText", name: "The art of smooth interfaces" }],
-  ["job-listing-component", { kind: "scroll", ms: 2900, zoom: 0.72 }],
+  [
+    "job-listing-component",
+    { ...click(/Senior Frontend Engineer/), zoom: 0.8 },
+  ],
+  ["animated-avatar-group", { kind: "hover", selector: '[role="group"]' }],
+  ["product-card", { ...click(/Add Ivory runner to wishlist/), zoom: 0.82 }],
   ["contribution-graph", { kind: "pointer", ms: 2650 }],
   ["ascii-render", { kind: "scroll", ms: 2600 }],
   ["progressive-blur", { kind: "scroll", ms: 2850 }],

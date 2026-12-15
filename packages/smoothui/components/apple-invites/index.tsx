@@ -2,7 +2,12 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { Crown } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import { wrap } from "popmotion";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -189,6 +194,8 @@ export default function AppleInvites({
   aspectRatio = DEFAULT_ASPECT_RATIO,
 }: AppleInvitesProps) {
   const shouldReduceMotion = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(stageRef);
   const [internalPage, setInternalPage] = useState(0);
   const [direction, setDirection] = useState(0);
   const responsiveWidth = useResponsiveSize(cardWidth, DEFAULT_CARD_WIDTH);
@@ -353,21 +360,36 @@ export default function AppleInvites({
   });
 
   useEffect(() => {
+    if (shouldReduceMotion || !isInView || events.length < 2 || interval <= 0) {
+      return;
+    }
     const timer = setInterval(() => {
-      setPageRef.current(page + 1, 1);
+      if (!document.hidden) {
+        setPageRef.current(page + 1, 1);
+      }
     }, interval);
     return () => clearInterval(timer);
-  }, [page, interval]);
+  }, [events.length, interval, isInView, page, shouldReduceMotion]);
 
-  const visibleEvents = [-1, 0, 1].map(
-    (offset) => events[wrap(0, events.length, activeIndex + offset)]
-  );
+  const offsets = [0];
+  if (events.length > 1) {
+    offsets.push(1);
+  }
+  if (events.length > 2) {
+    offsets.unshift(-1);
+  }
+  const visibleEvents = events.length
+    ? offsets.map((offset) => ({
+        event: events[wrap(0, events.length, activeIndex + offset)],
+        offset,
+      }))
+    : [];
 
-  const getVariant = (index: number) => {
-    if (index === 1) {
+  const getVariant = (offset: number) => {
+    if (offset === 0) {
       return "center";
     }
-    if (index === 0) {
+    if (offset < 0) {
       return "left";
     }
     return "right";
@@ -398,11 +420,12 @@ export default function AppleInvites({
         "relative flex h-full w-full items-center justify-center",
         className
       )}
+      ref={stageRef}
     >
       <AnimatePresence custom={direction} initial={false}>
-        {visibleEvents.map((event, index) => (
+        {visibleEvents.map(({ event, offset }) => (
           <motion.div
-            animate={getVariant(index)}
+            animate={getVariant(offset)}
             className={cn(
               "absolute top-1/2 left-1/2 origin-center -translate-y-1/2",
               cardClassName
