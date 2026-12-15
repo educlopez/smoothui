@@ -84,14 +84,15 @@ describe("ShortSlideDown with reduced motion", () => {
 
   afterEach(() => {
     vi.useRealTimers();
-    vi.doUnmock("motion/react");
+    vi.restoreAllMocks();
   });
 
   it("shows the full phrase immediately and advances only via the interval", async () => {
-    vi.doMock("motion/react", async (importOriginal) => {
-      const actual = await importOriginal<typeof import("motion/react")>();
-      return { ...actual, useReducedMotion: () => true };
-    });
+    const matchMedia = window.matchMedia.bind(window);
+    vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
+      ...matchMedia(query),
+      matches: query === "(prefers-reduced-motion: reduce)",
+    }));
     const { default: ShortSlideDownReduced } = await import("../index");
 
     render(

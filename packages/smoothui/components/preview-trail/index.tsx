@@ -1,8 +1,8 @@
 "use client";
 import { cn } from "@repo/smoothui-utils";
-import { useReducedMotion } from "motion/react";
 import { type ComponentPropsWithRef, useEffect, useRef } from "react";
 
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 export type PreviewTrailProps = Omit<ComponentPropsWithRef<"a">, "children"> & {
   children: string;
   href: string;
@@ -23,7 +23,7 @@ export default function PreviewTrail({
   onPointerMove,
   ...props
 }: PreviewTrailProps) {
-  const reduced = useReducedMotion();
+  const reduced = useHydrationSafeReducedMotion();
   const stage = useRef<HTMLSpanElement>(null);
   const trail = useRef({
     frame: 0,
@@ -34,8 +34,20 @@ export default function PreviewTrail({
   });
   useEffect(() => {
     const state = trail.current;
-    return () => cancelAnimationFrame(state.frame);
-  }, []);
+    const root = stage.current;
+    if (reduced) {
+      state.resume = undefined;
+    }
+    return () => {
+      cancelAnimationFrame(state.frame);
+      state.frame = 0;
+      state.resume = undefined;
+      state.visible = false;
+      if (root) {
+        root.style.opacity = "0";
+      }
+    };
+  }, [reduced]);
   function point(anchor: HTMLAnchorElement, x?: number, y?: number) {
     const box = anchor.getBoundingClientRect(),
       state = trail.current;

@@ -1,8 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { Fragment } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -73,6 +74,7 @@ const TaskBox = ({
           }}
           fill={isFailed ? DANGER_COLOR : SUCCESS_COLOR}
           height={12}
+          initial={false}
           rx={3.5}
           strokeWidth={1.4}
           transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}
@@ -188,7 +190,7 @@ const TaskRow = ({
  * in the whole panel.
  */
 const AITaskList = ({ className, label = "Plan", tasks }: AITaskListProps) => {
-  const shouldReduceMotion = Boolean(useReducedMotion());
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const all = flatten(tasks);
   const done = all.filter((task) => task.status === "done").length;
 
