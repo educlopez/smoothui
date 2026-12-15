@@ -8,6 +8,7 @@ import Form, {
   FormLabel,
   FormMessage,
 } from "@repo/smoothui/components/form";
+import Input from "@repo/smoothui/components/input";
 import Select from "@repo/smoothui/components/select";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import type React from "react";
@@ -74,7 +75,9 @@ const FormDemo = () => {
   if (submitted) {
     return (
       <div className="flex w-full max-w-md flex-col items-center gap-2 p-8 text-center">
-        <p className="font-medium text-lg">Form submitted successfully!</p>
+        <p className="font-medium text-lg" role="status">
+          Request sent
+        </p>
         <p className="text-muted-foreground text-sm">
           Thank you, {formData.name}.
         </p>
@@ -100,14 +103,16 @@ const FormDemo = () => {
   }
 
   return (
-    <div className="flex w-full justify-center p-8">
+    <div className="flex w-full justify-center px-4 py-6">
       <div className="w-full max-w-md">
         <Form errors={errors} onFormSubmit={handleSubmit}>
           <FormField name="name">
             <FormLabel>Name</FormLabel>
             <FormControl>
-              <input
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:font-medium file:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              <Input
+                autoComplete="name"
+                className="h-11 bg-card"
+                name="name"
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, name: e.target.value }))
                 }
@@ -122,8 +127,10 @@ const FormDemo = () => {
           <FormField name="email">
             <FormLabel>Email</FormLabel>
             <FormControl>
-              <input
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:font-medium file:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              <Input
+                autoComplete="email"
+                className="h-11 bg-card"
+                name="email"
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, email: e.target.value }))
                 }

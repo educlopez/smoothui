@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { DURATION_INSTANT, spring } from "../../lib/animation";
 
 export type DurationUnit = "hours" | "minutes" | "seconds";
 
@@ -60,8 +61,7 @@ const SHIFT_MULTIPLIER = 10;
 const PAGE_STEP_MULTIPLIER = 5;
 const TYPE_BUFFER_TIMEOUT_MS = 600;
 const PX_PER_DRAG_STEP = 6;
-const DIGIT_HEIGHT = 24;
-const DIGIT_ROLL_DISTANCE = 12;
+const DIGIT_ROLL_DISTANCE = 10;
 const DIGIT_KEY_PATTERN = /^[0-9]$/;
 
 const PAD_FORMATTER = new Intl.NumberFormat(undefined, {
@@ -120,34 +120,41 @@ export const formatDuration = (
 
 interface AnimatedDigitProps {
   char: string;
+  direction: number;
   reduceMotion: boolean;
 }
 
-const AnimatedDigit = ({ char, reduceMotion }: AnimatedDigitProps) => (
+const rollVariants = {
+  enter: (direction: number) => ({
+    opacity: direction === 0 ? 1 : 0,
+    y: direction * DIGIT_ROLL_DISTANCE,
+  }),
+  exit: (direction: number) => ({
+    opacity: 0,
+    y: -direction * DIGIT_ROLL_DISTANCE,
+  }),
+  rest: { opacity: 1, y: 0 },
+};
+
+const AnimatedDigit = ({
+  char,
+  direction,
+  reduceMotion,
+}: AnimatedDigitProps) => (
   <span
-    className="relative inline-block w-[0.62em] text-center"
-    style={{ height: DIGIT_HEIGHT }}
+    aria-hidden="true"
+    className="relative inline-block h-6 w-[0.62em] overflow-hidden text-center"
   >
-    <AnimatePresence initial={false} mode="popLayout">
+    <AnimatePresence custom={direction} initial={false}>
       <motion.span
-        animate={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+        animate="rest"
         className="absolute inset-0 flex items-center justify-center"
-        exit={
-          reduceMotion
-            ? { opacity: 0, transition: { duration: 0 } }
-            : { opacity: 0, y: DIGIT_ROLL_DISTANCE }
-        }
-        initial={
-          reduceMotion
-            ? { opacity: 1, y: 0 }
-            : { opacity: 0, y: -DIGIT_ROLL_DISTANCE }
-        }
+        custom={direction}
+        exit="exit"
+        initial="enter"
         key={char}
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { bounce: 0.1, duration: 0.25, type: "spring" }
-        }
+        transition={reduceMotion ? DURATION_INSTANT : spring.moderate}
+        variants={rollVariants}
       >
         {char}
       </motion.span>
@@ -180,6 +187,10 @@ const DurationPicker = ({
     clamp(defaultValue, min, max)
   );
   const value = isControlled ? controlledValue : internalValue;
+  const [roll, setRoll] = useState({ direction: 0, value });
+  if (value !== roll.value) {
+    setRoll({ direction: value > roll.value ? 1 : -1, value });
+  }
 
   const sortedUnits = useMemo(() => sortUnits(units), [units]);
   const values = useMemo(
@@ -342,7 +353,7 @@ const DurationPicker = ({
 
   const handlePointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>, index: number) => {
-      if (!scrub || disabled) {
+      if (!scrub || disabled || event.button !== 0 || dragStateRef.current) {
         return;
       }
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -377,7 +388,7 @@ const DurationPicker = ({
   }, []);
 
   return (
-    <div className={cn("inline-flex flex-col gap-1.5", className)}>
+    <div className={cn("inline-flex flex-col gap-2", className)}>
       {label ? (
         <span
           className="font-medium text-muted-foreground text-xs"
@@ -390,7 +401,7 @@ const DurationPicker = ({
         aria-label={label ? undefined : "Duration"}
         aria-labelledby={label ? labelId : undefined}
         className={cn(
-          "inline-flex items-center gap-0.5 rounded-lg border border-border bg-muted/40 px-2 py-1.5",
+          "inline-flex items-center gap-0.5 rounded-lg border border-input bg-card p-1",
           disabled && "opacity-50"
         )}
         role="group"
@@ -413,14 +424,17 @@ const DurationPicker = ({
                 aria-valuenow={values[index]}
                 aria-valuetext={pluralize(values[index], unit)}
                 className={cn(
-                  "relative flex select-none items-center justify-center rounded-md px-1 py-0.5 font-medium text-foreground tabular-nums outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                  scrub && !disabled && "cursor-ew-resize",
+                  "state-transition focus-ring relative flex min-h-10 min-w-10 select-none items-center justify-center rounded-md px-1 font-medium text-foreground text-lg tabular-nums outline-none focus-visible:ring-inset",
+                  scrub &&
+                    !disabled &&
+                    "cursor-ew-resize touch-pan-y hover:bg-muted",
                   disabled && "pointer-events-none",
-                  isDragging && "bg-foreground/10"
+                  isDragging && "bg-muted"
                 )}
                 onBlur={() => handleSegmentBlur(index)}
                 onKeyDown={(event) => handleSegmentKeyDown(event, index)}
+                onLostPointerCapture={handlePointerUp}
+                onPointerCancel={handlePointerUp}
                 onPointerDown={(event) => handlePointerDown(event, index)}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
@@ -428,12 +442,12 @@ const DurationPicker = ({
                   segmentRefs.current[index] = el;
                 }}
                 role="spinbutton"
-                style={{ fontSize: 18, touchAction: "none" }}
                 tabIndex={disabled ? -1 : 0}
               >
                 {text.split("").map((char, charIndex) => (
                   <AnimatedDigit
                     char={char}
+                    direction={shouldReduceMotion ? 0 : roll.direction}
                     // biome-ignore lint/suspicious/noArrayIndexKey: digit position within a segment is stable
                     key={charIndex}
                     reduceMotion={Boolean(shouldReduceMotion)}

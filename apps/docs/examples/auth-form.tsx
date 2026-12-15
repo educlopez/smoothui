@@ -6,8 +6,7 @@ import type {
   AuthFormValues,
 } from "@repo/smoothui/components/auth-form";
 import AuthForm from "@repo/smoothui/components/auth-form";
-import { Chrome, Github } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const SUBMIT_DELAY_MS = 1200;
 
@@ -15,8 +14,12 @@ export default function AuthFormDemo() {
   const [mode, setMode] = useState<AuthFormMode>("sign-in");
   const [status, setStatus] = useState<AuthFormStatus>("idle");
   const [error, setError] = useState<string | undefined>(undefined);
+  const pendingRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(pendingRef.current), []);
 
   const handleModeChange = (nextMode: AuthFormMode) => {
+    clearTimeout(pendingRef.current);
     setMode(nextMode);
     setStatus("idle");
     setError(undefined);
@@ -26,7 +29,8 @@ export default function AuthFormDemo() {
     setStatus("submitting");
     setError(undefined);
 
-    setTimeout(() => {
+    clearTimeout(pendingRef.current);
+    pendingRef.current = setTimeout(() => {
       if (values.password.length > 0 && values.password.length < 8) {
         setStatus("error");
         setError("That password looks too short. Try again.");
@@ -43,19 +47,6 @@ export default function AuthFormDemo() {
         mode={mode}
         onModeChange={handleModeChange}
         onSubmit={handleSubmit}
-        providers={[
-          {
-            icon: <Chrome className="h-4 w-4" />,
-            id: "google",
-            label: "Google",
-          },
-          {
-            icon: <Github className="h-4 w-4" />,
-            id: "github",
-            label: "GitHub",
-          },
-        ]}
-        showMagicLink
         status={status}
       />
     </div>

@@ -4,6 +4,7 @@ description: A searchable, virtualized country and region picker dialog with gro
 icon: Globe
 dependencies:
   - motion.dev
+  - npmjs.com/package/country-flag-icons
 installer: country-picker
 ---
 
@@ -14,7 +15,7 @@ installer: country-picker
 - Optional "Recent" group shown above the full list when the search field is empty
 - Optional grouping by region (`group`) with section headers
 - Windowed rendering (simple slice-window, no external library) once the list crosses a size threshold
-- Emoji flags derived automatically from the ISO code, with a text fallback
+- SVG flags resolved from the ISO code, with a text fallback and optional custom markers through `flag`
 - Full keyboard support via the ARIA combobox + listbox pattern (`aria-activedescendant`)
 
 ## Scope
@@ -35,7 +36,7 @@ This component is presentation only. It ships with no network calls, no geolocat
 | `role="listbox"` | Results container | Identifies the results as a selectable listbox |
 | `role="option"` / `aria-selected` | Each country row | Identifies each row as a selectable option and its selection state |
 | `role="presentation"` | Group/"Recent" headers | Hides purely visual section labels from the accessibility tree as list semantics |
-| `aria-hidden="true"` | Flag emoji | The country name already carries the accessible label, so the decorative flag is hidden |
+| `aria-hidden="true"` | Flag or country code | The country name already carries the accessible label, so the marker is decorative |
 
 ### Keyboard
 

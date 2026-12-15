@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Keep focus through validation, choose countries with SVG flags, and try a tighter touch combobox.",
+    href: "/docs/guides/changelog#sign-in-and-form-interactions",
+    id: "sign-in-and-form-interactions",
+    title: "Sign-in and form interactions",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Try a native floating input, flexible one-time codes, and clearer file selection feedback.",
     href: "/docs/guides/changelog#form-input-and-file-selection",
     id: "form-input-and-file-selection",
