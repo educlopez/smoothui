@@ -145,6 +145,7 @@ import kineticEcho from "./covers/components/kinetic-echo.webp";
 import kineticTypeScroll from "./covers/components/kinetic-type-scroll.webp";
 import lagoonFloor from "./covers/components/lagoon-floor.webp";
 import latchKey from "./covers/components/latch-key.webp";
+import lensArchive from "./covers/components/lens-archive.webp";
 import lensLine from "./covers/components/lens-line.webp";
 import lenticularPrint from "./covers/components/lenticular-print.webp";
 import lineByLineSlide from "./covers/components/line-by-line-slide.webp";
@@ -209,6 +210,7 @@ import porcelainHills from "./covers/components/porcelain-hills.webp";
 import powerOffSlide from "./covers/components/power-off-slide.webp";
 import previewTrail from "./covers/components/preview-trail.webp";
 import priceFlow from "./covers/components/price-flow.webp";
+import printDrum from "./covers/components/print-drum.webp";
 import printStack from "./covers/components/print-stack.webp";
 import prismBeam from "./covers/components/prism-beam.webp";
 import prismCursor from "./covers/components/prism-cursor.webp";
@@ -285,6 +287,7 @@ import squircle from "./covers/components/squircle.webp";
 import staggerFromCenter from "./covers/components/stagger-from-center.webp";
 import staggerFromEdges from "./covers/components/stagger-from-edges.webp";
 import stepLayers from "./covers/components/step-layers.webp";
+import streamFunnel from "./covers/components/stream-funnel.webp";
 import stretchStepper from "./covers/components/stretch-stepper.webp";
 import studioDial from "./covers/components/studio-dial.webp";
 import surveyCursor from "./covers/components/survey-cursor.webp";
@@ -471,6 +474,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "kinetic-type-scroll": kineticTypeScroll,
   "lagoon-floor": lagoonFloor,
   "latch-key": latchKey,
+  "lens-archive": lensArchive,
   "lens-line": lensLine,
   "lenticular-print": lenticularPrint,
   "line-by-line-slide": lineByLineSlide,
@@ -535,6 +539,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "power-off-slide": powerOffSlide,
   "preview-trail": previewTrail,
   "price-flow": priceFlow,
+  "print-drum": printDrum,
   "print-stack": printStack,
   "prism-beam": prismBeam,
   "prism-cursor": prismCursor,
@@ -611,6 +616,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "stagger-from-center": staggerFromCenter,
   "stagger-from-edges": staggerFromEdges,
   "step-layers": stepLayers,
+  "stream-funnel": streamFunnel,
   "stretch-stepper": stretchStepper,
   "studio-dial": studioDial,
   "survey-cursor": surveyCursor,

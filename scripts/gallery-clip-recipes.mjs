@@ -1535,3 +1535,43 @@ recipes.set("pendulum-badge", {
   requireWebgl: true,
   selector: "[data-renderer='rapier-webgl'] [data-pendulum-card]",
 });
+
+recipes.set("split-activity", {
+  kind: "click",
+  minDelta: 0.001,
+  ms: 3500,
+  name: "Start review",
+  thenClicks: [
+    { delay: 650, name: "Review handoff" },
+    { delay: 1350, name: "All done" },
+  ],
+});
+recipes.set("print-drum", {
+  dragPath: [
+    { dx: -90, dy: 0, hold: 175 },
+    { dx: 100, dy: 0, hold: 240 },
+    { dx: 134, dy: 0, hold: 90 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 3900,
+  requireWebgl: true,
+  selector: "[data-drum-renderer='webgl']",
+});
+recipes.set("lens-archive", {
+  kind: "scroll",
+  minDelta: 0.001,
+  ms: 4100,
+  scrollStep: 114,
+  selector: "[aria-label='Scroll the print archive']",
+});
+recipes.set("stream-funnel", {
+  kind: "click",
+  minDelta: 0.001,
+  ms: 4100,
+  name: "Physio",
+  thenClicks: [
+    { delay: 790, name: "Rehab" },
+    { delay: 790, name: "Day ward" },
+  ],
+});

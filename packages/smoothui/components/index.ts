@@ -323,6 +323,7 @@ export { default as KineticEcho, type KineticEchoProps } from "./kinetic-echo";
 export { default as KineticTypeScroll } from "./kinetic-type-scroll";
 export { default as LagoonFloor, type LagoonFloorProps } from "./lagoon-floor";
 export { default as LatchKey, type LatchKeyProps } from "./latch-key";
+export { default as LensArchive, type LensArchiveProps } from "./lens-archive";
 export {
   default as LensLine,
   type LensLineProps,
@@ -507,6 +508,7 @@ export {
   type PreviewTrailProps,
 } from "./preview-trail";
 export { default as PriceFlow } from "./price-flow";
+export { default as PrintDrum, type PrintDrumProps } from "./print-drum";
 export { default as PrintStack, type PrintStackProps } from "./print-stack";
 export { default as PrismBeam, type PrismBeamProps } from "./prism-beam";
 export { default as PrismCursor, type PrismCursorProps } from "./prism-cursor";
@@ -676,6 +678,10 @@ export {
   type StepLayer,
   type StepLayersProps,
 } from "./step-layers";
+export {
+  default as StreamFunnel,
+  type StreamFunnelProps,
+} from "./stream-funnel";
 export {
   default as StretchStepper,
   type StretchStepperProps,
