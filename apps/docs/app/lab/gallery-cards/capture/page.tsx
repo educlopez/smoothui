@@ -121,7 +121,8 @@ export default async function Capture({
   const isStandaloneVariant =
     scene === "toast-fold-stack" ||
     scene === "island-ruler" ||
-    scene === "genie-popover";
+    scene === "genie-popover" ||
+    scene === "split-activity";
   if (
     !(
       isStandaloneVariant ||

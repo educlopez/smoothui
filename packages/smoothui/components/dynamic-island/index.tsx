@@ -295,4 +295,5 @@ export default function DynamicIsland({
   );
 }
 
+export { SplitActivity, type SplitActivityProps } from "./split-activity";
 export { IslandTimerRuler, type IslandTimerRulerProps } from "./timer-ruler";

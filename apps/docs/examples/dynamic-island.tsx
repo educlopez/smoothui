@@ -19,6 +19,7 @@ import {
   StatusView,
 } from "./portfolio-island/status";
 import { SongView, SoundView, ThemeView } from "./portfolio-island/views";
+import SplitScene from "./split-activity";
 
 const SCENES = {
   dog: "Dog walk",
@@ -217,4 +218,5 @@ export const demoScenes = {
   "Built-in views": ViewsDemo,
   Features: PortfolioIslandDemo,
   "Ruler timer": ReferenceScene,
+  "Split activity": SplitScene,
 };
