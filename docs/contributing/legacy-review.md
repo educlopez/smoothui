@@ -14,9 +14,14 @@ A preview is counted as **reviewed in depth** once its usable states and interac
 | Form interactions | 3 | Float Input, OTP Slots, and Animated File Upload in develop, PR #318 |
 | Scrubber | 1 | Reviewed; keep the original |
 | Remaining forms | 5 | Auth Form, Country Picker, Duration Picker, Form, and Responsive Combobox in develop, PR #319 |
-| Interface and interactions | 20 | 14 improvements in the interface batch, 6 originals retained after live checks |
-| **Reviewed in depth** | **63** | **56 improvements including this batch, 7 originals retained** |
-| **Pending visual review** | **196** | Route and poster audit only |
+| Interface and interactions | 20 | 14 improvements in develop, PR #320; 6 originals retained after live checks |
+| Interface, controls, feedback, and data display | 20 | 6 local improvements, 14 originals retained after live checks |
+| **Reviewed in depth** | **83** | **56 improvements in develop, 6 local only, 21 originals retained** |
+| **Pending visual review** | **176** | Route and poster audit only |
 
 The interface batch retains Ambient Fader, Detent Picker, Expandable Cards, Favicon Search, Morph Surface, and Music Toggle without changes.
+
+The controls batch improves Digit Roll, Dot Morph Button, Download Fold, Pearl Press, Price Flow, and Social Selector. It retains Dither Chart, Dynamic Island, Emoji Reaction, GitHub Stars Animation, Motion Loader, Number Flow, Reaction Picker, Swap Panel, Switchboard Card, Theme Toggle, Tweet Card, Unlock Face ID, User Account Avatar, and Width Switch.
+
+Follow-up: Development checks revealed hydration attribute warnings in Dynamic Island, Emoji Reaction, Swap Panel, and Unlock Face ID when the browser starts with reduced motion. Their tested gestures and controls work, but those initial attributes still need a separate SSR consistency pass.
 

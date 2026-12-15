@@ -148,6 +148,7 @@ export default function DownloadFold({
           href={href}
           download={download}
           aria-disabled={busy}
+          aria-label={props["aria-label"] ?? `Download ${download}`}
           className={cn(
             "focus-ring state-transition relative flex h-[68px] items-center gap-4 rounded-2xl bg-card px-5 text-foreground shadow-sm outline-none ring-1 ring-border hover:bg-muted",
             className

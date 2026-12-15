@@ -1,6 +1,6 @@
 ---
 title: Price Flow
-description: Animated React pricing component with smooth number transitions for monthly and annual plan toggles with locale formatting support.
+description: Animated React pricing component with staggered digit rolls for monthly and annual plan toggles.
 icon: BadgeDollarSign
 dependencies: []
 installer: price-flow
@@ -10,14 +10,14 @@ installer: price-flow
 
 - Smooth number swaps for pricing
 - Works with monthly/annual toggles
-- Locale formatting
+- Supports values with more than two digits
 - Accessible labeling
 
 ## Accessibility
 
 ### Reduced Motion
 
-This component does not currently support the `prefers-reduced-motion` media query. Digit slide animations will play regardless of user preference.
+When reduced motion is enabled, values update instantly. Only the current value is exposed to assistive technology; the outgoing digits are decorative.
 
 ## Props
 

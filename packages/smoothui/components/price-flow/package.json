@@ -35,6 +35,6 @@
       "Use in pricing blocks alongside number-flow",
       "Pair with morph-toggle for pricing interval switcher"
     ],
-    "hasReducedMotion": false
+    "hasReducedMotion": true
   }
 }
