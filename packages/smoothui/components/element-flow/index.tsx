@@ -17,6 +17,7 @@ import {
   useState,
 } from "react";
 import { DURATION, EASE_IN_OUT, EASE_LINEAR } from "../../lib/animation";
+import { MATERIAL_STILLS } from "./fallback";
 import type { createSurface, Material, View } from "./renderer";
 
 export type { Material } from "./renderer";
@@ -30,12 +31,28 @@ interface SurfaceProps {
   view: View;
 }
 
-const fallback = {
-  air: "from-info to-on-brand",
-  earth: "from-amber-ink to-success",
-  fire: "from-destructive to-warning",
-  water: "from-info to-success",
-};
+const CREST = [0, -0.5, -0.85, -1, -0.6, 0, 0.6, 0.85, 0.6];
+
+function materialClip(level: number, view: View) {
+  const horizontal = view === "horizontal";
+  if (level <= 0) {
+    return horizontal ? "inset(0 100% 0 0)" : "inset(100% 0 0 0)";
+  }
+  if (level >= 1) {
+    return "none";
+  }
+
+  const amplitude = Math.min(1.8, level * 100, (1 - level) * 100);
+  const position = horizontal ? level * 100 : (1 - level) * 100;
+  const edge = CREST.map((height, index) => {
+    const across = (index / (CREST.length - 1)) * 100;
+    const wave = position + height * amplitude;
+    return horizontal ? `${wave}% ${across}%` : `${across}% ${wave}%`;
+  });
+  const ends = horizontal ? "0 100%, 0 0" : "100% 100%, 0 100%";
+  return `polygon(${edge.join(", ")}, ${ends})`;
+}
+
 type SurfaceEngine = NonNullable<Awaited<ReturnType<typeof createSurface>>>;
 function Surface({
   material,
@@ -49,6 +66,7 @@ function Surface({
   const [version, restore] = useState(0);
 
   const playing = useMotionValue(Number(running));
+  const clipPath = useTransform(progress, (level) => materialClip(level, view));
 
   useEffect(() => playing.set(Number(running)), [playing, running]);
   useEffect(() => {
@@ -195,15 +213,11 @@ function Surface({
     <>
       {!ready && view !== "band" ? (
         <motion.span
-          className={cn(
-            "absolute inset-0 origin-bottom bg-linear-to-t",
-            fallback[material]
-          )}
-          style={
-            view === "horizontal"
-              ? { scaleX: progress, transformOrigin: "left" }
-              : { scaleY: progress }
-          }
+          className="absolute inset-0 bg-center bg-cover bg-info"
+          style={{
+            backgroundImage: `url("${MATERIAL_STILLS[material]}")`,
+            clipPath,
+          }}
         />
       ) : null}
       <canvas

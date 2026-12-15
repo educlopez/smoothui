@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Keep water, fire, earth, and air visible without WebGL and open token details on the first tap.",
+    href: "/docs/guides/changelog#element-materials-and-token-details",
+    id: "element-materials-and-token-details",
+    title: "Element materials and token details",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Explore contribution dates by keyboard or touch, use the vector editor on mobile, and preview four materials without WebGL.",
     href: "/docs/guides/changelog#preview-controls-and-webgl-fallbacks",
     id: "preview-controls-and-webgl-fallbacks",
