@@ -11,13 +11,18 @@ describe("HelpfulPulse", () => {
     );
     fireEvent.click(getByRole("button", { name: "Not helpful" }));
     expect(onResponse).toHaveBeenCalledWith(false);
+    expect(getByRole("textbox")).toHaveFocus();
+    fireEvent.change(getByRole("textbox"), { target: { value: "  " } });
+    expect(getByRole("button", { name: "Send comment" })).toBeDisabled();
     fireEvent.change(getByRole("textbox"), {
       target: { value: "  More detail  " },
     });
     fireEvent.click(getByRole("button", { name: "Send comment" }));
     expect(onComment).toHaveBeenCalledWith(false, "More detail");
+    expect(getByRole("button", { name: "Undo" })).toHaveFocus();
     fireEvent.click(getByRole("button", { name: "Undo" }));
     expect(onResponse).toHaveBeenLastCalledWith(null);
+    expect(getByRole("button", { name: "Not helpful" })).toHaveFocus();
   });
   it("returns to the question on Escape without submitting", () => {
     const onComment = vi.fn();

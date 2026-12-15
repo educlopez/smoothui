@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Try a keyboard-friendly stepper, clearer feedback, and refreshed loading and responsive indicators.",
+    href: "/docs/guides/changelog#progress-and-feedback",
+    id: "progress-and-feedback",
+    title: "Progress and feedback",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Explore steadier photo previews, keyboard-friendly galleries, and a way to restore removed photos.",
     href: "/docs/guides/changelog#image-galleries-and-previews",
     id: "image-galleries-and-previews",

@@ -2,7 +2,7 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 // Grid matrix type: 3x3 array of 0s and 1s
 export type GridMatrix = [
@@ -110,6 +110,8 @@ export interface GridLoaderProps {
   color?: "white" | "red" | "blue" | "green" | "amber" | string;
   /** Gap between cells in pixels */
   gap?: number;
+  /** Accessible status for the loading operation */
+  label?: string;
   /** Animation mode */
   mode?: "pulse" | "sequence" | "stagger";
   /** Pattern to display - preset name or custom 3x3 matrix */
@@ -578,6 +580,7 @@ const GridCell = ({
 }) => {
   const glowSize = cellSize * 0.8;
   const borderRadius = rounded ? "50%" : undefined;
+  const shadow = `0 0 ${glowSize * 0.3}px color-mix(in srgb, ${color} 45%, transparent), 0 0 ${glowSize * 0.8}px color-mix(in srgb, ${color} 18%, transparent)`;
 
   if (!active) {
     return (
@@ -597,11 +600,7 @@ const GridCell = ({
         style={{
           backgroundColor: color,
           borderRadius,
-          boxShadow: `
-            0 0 ${glowSize * 0.3}px ${color},
-            0 0 ${glowSize * 0.6}px ${color}40,
-            0 0 ${glowSize * 1.2}px ${color}20
-          `,
+          boxShadow: shadow,
           height: cellSize,
           width: cellSize,
         }}
@@ -625,11 +624,7 @@ const GridCell = ({
       style={{
         backgroundColor: color,
         borderRadius,
-        boxShadow: `
-          0 0 ${glowSize * 0.3}px ${color},
-          0 0 ${glowSize * 0.6}px ${color}40,
-          0 0 ${glowSize * 1.2}px ${color}20
-        `,
+        boxShadow: shadow,
         height: cellSize,
         width: cellSize,
       }}
@@ -653,21 +648,37 @@ const GridLoader = ({
   size,
   blur,
   gap: gapProp,
+  label = "Loading",
   rounded,
   static: isStatic,
   className,
 }: GridLoaderProps) => {
   const shouldReduceMotion = useReducedMotion();
+  const root = useRef<HTMLOutputElement>(null);
   const [sequenceIndex, setSequenceIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
 
-  const sizeInPx = resolveSize(size);
-  const gapSize = gapProp ?? 0;
+  const sizeInPx = Math.max(3, resolveSize(size));
+  const gapSize = Math.max(0, Math.min(gapProp ?? 0, (sizeInPx - 3) / 2));
   const cellSize = (sizeInPx - gapSize * 2) / 3;
   const resolvedColor = resolveColor(color);
   const cycleDuration = SPEEDS[speed] ?? SPEEDS.normal;
-  const disableAnimation = isStatic || shouldReduceMotion;
+  const disableAnimation = isStatic || shouldReduceMotion || !visible;
 
-  // Handle sequence mode
+  useEffect(() => {
+    const node = root.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) {
+        setVisible(entry.isIntersecting);
+      }
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (mode !== "sequence" || !sequence || sequence.length === 0) {
       return;
@@ -686,7 +697,7 @@ const GridLoader = ({
   // Determine current grid to display
   const currentGrid = useMemo(() => {
     if (mode === "sequence" && sequence && sequence.length > 0) {
-      return resolvePattern(sequence[sequenceIndex]);
+      return resolvePattern(sequence[sequenceIndex % sequence.length]);
     }
     return resolvePattern(pattern);
   }, [mode, sequence, sequenceIndex, pattern]);
@@ -723,8 +734,9 @@ const GridLoader = ({
 
   return (
     <output
-      aria-label="Loading"
+      aria-label={label}
       className={cn("grid grid-cols-3", className)}
+      ref={root}
       style={{
         filter: blur ? `blur(${blur}px)` : undefined,
         gap: gapSize,

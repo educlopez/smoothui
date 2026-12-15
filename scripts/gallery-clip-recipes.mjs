@@ -513,9 +513,19 @@ export const recipes = new Map([
     {
       kind: "click",
       minFrames: 1,
+      ms: 3100,
       name: /^Helpful$/,
       poster: 0,
       role: "button",
+      thenClicks: [
+        {
+          delay: 430,
+          fill: "Clear examples",
+          name: "Comment",
+          role: "textbox",
+        },
+        { delay: 420, name: "Send comment" },
+      ],
     },
   ],
   [
@@ -869,7 +879,7 @@ export const recipes = new Map([
   ["otp-slots", pressed("123456")],
   [
     "animated-stepper",
-    { kind: "click", minDelta: 0.008, name: /Step 2: Profile/, role: "tab" },
+    { kind: "click", minDelta: 0.008, name: /Step 3: In transit/, role: "tab" },
   ],
   ["ai-suggestions", click(/^Swap the set$/)],
   ["ai-tool-call", { kind: "auto", minDelta: 0.008, ms: 3500 }],
@@ -1338,6 +1348,7 @@ recipes.set("breakpoint-indicator", {
   minFrames: 1,
   ms: 2900,
   poster: 0,
+  reflowFrom: 768,
   variant: "responsive",
 });
 recipes.set("ascii-render", {

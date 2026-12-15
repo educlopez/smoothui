@@ -1,6 +1,6 @@
 ---
 title: Animated Stepper
-description: Animated React stepper wizard with horizontal and vertical variants, progress line animations, and directional slide transitions.
+description: A horizontal or vertical React stepper with an animated progress rail, optional navigation, and preserved step content.
 icon: ListOrdered
 dependencies:
   - motion.dev
@@ -12,7 +12,7 @@ new: 2026-03-13
 
 - Horizontal and vertical variants
 - Animated progress line between steps
-- Directional slide transitions for step content
+- Step content animates in and stays mounted when hidden, so returning to a step retains fields and selections
 - Controlled and uncontrolled modes
 - Click navigation support
 - Full keyboard navigation
@@ -27,16 +27,18 @@ new: 2026-03-13
 |-----|-------------|
 | `Arrow Right/Down` | Moves to the next step (when click navigation enabled) |
 | `Arrow Left/Up` | Moves to the previous step (when click navigation enabled) |
+| `Home/End` | Selects and focuses the first or last step |
 
 ### ARIA Attributes
 
 | Attribute | Element | Purpose |
 |-----------|---------|---------|
-| `role="group"` | Container | Identifies the step group |
+| `role="tablist"` | Interactive step group | Exposes tab semantics when navigation is enabled |
 | `aria-label="Progress steps"` | Container | Provides an accessible name |
 | `role="tab"` | Step indicator | Identifies each step button |
 | `aria-selected` | Step indicator | Indicates the current step |
 | `role="tabpanel"` | Content area | Identifies the step content |
+| `aria-current="step"` | Read-only step marker | Identifies the current step in the passive list |
 
 ### Reduced Motion
 
