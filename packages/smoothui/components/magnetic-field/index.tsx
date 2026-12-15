@@ -127,6 +127,7 @@ const MagneticField = ({
   const elementsRef = useRef<Map<HTMLElement, ParticipantState>>(new Map());
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
+  const wakeRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -183,9 +184,12 @@ const MagneticField = ({
           continue;
         }
         const rect = node.getBoundingClientRect();
-        state.centerX = rect.left + rect.width / 2 - containerRect.left;
-        state.centerY = rect.top + rect.height / 2 - containerRect.top;
+        state.centerX =
+          rect.left + rect.width / 2 - containerRect.left - state.x.get();
+        state.centerY =
+          rect.top + rect.height / 2 - containerRect.top - state.y.get();
       }
+      wakeRef.current?.();
     };
 
     measure();
@@ -234,9 +238,12 @@ const MagneticField = ({
           continue;
         }
         const rect = el.getBoundingClientRect();
-        state.centerX = rect.left + rect.width / 2 - containerRect.left;
-        state.centerY = rect.top + rect.height / 2 - containerRect.top;
+        state.centerX =
+          rect.left + rect.width / 2 - containerRect.left - state.x.get();
+        state.centerY =
+          rect.top + rect.height / 2 - containerRect.top - state.y.get();
       }
+      wakeRef.current?.();
     };
 
     syncElements();
@@ -269,14 +276,19 @@ const MagneticField = ({
     }
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") {
+        return;
+      }
       const rect = container.getBoundingClientRect();
       pointerRef.current = {
         x: event.clientX - rect.left,
         y: event.clientY - rect.top,
       };
+      wakeRef.current?.();
     };
     const handlePointerLeave = () => {
       pointerRef.current = null;
+      wakeRef.current?.();
     };
 
     container.addEventListener("pointermove", handlePointerMove, {
@@ -286,9 +298,11 @@ const MagneticField = ({
       passive: true,
     });
 
+    container.addEventListener("pointercancel", handlePointerLeave);
     return () => {
       container.removeEventListener("pointermove", handlePointerMove);
       container.removeEventListener("pointerleave", handlePointerLeave);
+      container.removeEventListener("pointercancel", handlePointerLeave);
     };
   }, [isEffectDisabled]);
 
@@ -341,6 +355,23 @@ const MagneticField = ({
       const currentY = state.y.get();
       const currentRotate = state.rotate.get();
 
+      const settled =
+        Math.max(
+          Math.abs(targetX - currentX),
+          Math.abs(targetY - currentY),
+          Math.abs(targetRotate - currentRotate)
+        ) < 0.05 &&
+        Math.max(Math.abs(state.vx), Math.abs(state.vy), Math.abs(state.vr)) <
+          0.5;
+      if (settled) {
+        state.x.set(targetX);
+        state.y.set(targetY);
+        state.rotate.set(targetRotate);
+        state.vx = 0;
+        state.vy = 0;
+        state.vr = 0;
+        return false;
+      }
       state.vx += ((targetX - currentX) * stiffness - state.vx * damping) * dt;
       state.vy += ((targetY - currentY) * stiffness - state.vy * damping) * dt;
       state.vr +=
@@ -349,6 +380,7 @@ const MagneticField = ({
       state.x.set(currentX + state.vx * dt);
       state.y.set(currentY + state.vy * dt);
       state.rotate.set(currentRotate + state.vr * dt);
+      return true;
     };
 
     const step = (time: number) => {
@@ -356,25 +388,37 @@ const MagneticField = ({
       const dt = clamp((time - last) / 1000, 0, MAX_DELTA_SECONDS);
       lastFrameRef.current = time;
 
+      rafRef.current = null;
+      let moving = false;
       for (const state of participantsRef.current.values()) {
-        applyPhysics(state, dt);
+        moving = applyPhysics(state, dt) || moving;
       }
       for (const [el, state] of elementsRef.current) {
-        applyPhysics(state, dt);
+        moving = applyPhysics(state, dt) || moving;
         const x = state.x.get();
         const y = state.y.get();
         const r = state.rotate.get();
         el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${r}deg)`;
       }
 
-      rafRef.current = requestAnimationFrame(step);
+      if (moving) {
+        rafRef.current = requestAnimationFrame(step);
+      } else {
+        lastFrameRef.current = null;
+      }
     };
 
-    rafRef.current = requestAnimationFrame(step);
+    const wake = () => {
+      rafRef.current ??= requestAnimationFrame(step);
+    };
+    wakeRef.current = wake;
+    wake();
 
     return () => {
-      if (rafRef.current) {
+      wakeRef.current = null;
+      if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
       }
       lastFrameRef.current = null;
     };

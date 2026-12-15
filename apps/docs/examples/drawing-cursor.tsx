@@ -3,34 +3,41 @@
 import DrawingCursor, {
   type DrawingCursorHandle,
 } from "@repo/smoothui/components/drawing-cursor";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
-const CLEAR_LABEL = "Clear";
+export const fullCanvas = true;
 
 export default function DrawingCursorDemo() {
   const handleRef = useRef<DrawingCursorHandle>(null);
+  const [persistent, setPersistent] = useState(false);
 
   return (
-    <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-foreground/10 bg-background">
+    <div className="relative w-full">
       <DrawingCursor
-        blend="source-over"
-        className="h-80 w-full"
-        color="var(--color-brand, #6366f1)"
-        decay={900}
-        lineWidth={4}
+        className="grid h-[var(--demo-stage-height,100dvh)] in-[#poster-root]:h-80 min-h-64 w-full place-items-center"
+        clearOnLeave={false}
+        decay={persistent ? 0 : 900}
+        lineWidth={5}
         ref={handleRef}
         smoothing={0.6}
         taper
       >
-        <div className="flex h-80 w-full flex-col items-center justify-center gap-2 p-8 text-center" />
+        <span className="select-none font-light text-5xl text-foreground/30 tracking-tight sm:text-7xl">
+          Ink study
+        </span>
       </DrawingCursor>
-      <button
-        className="absolute right-4 bottom-4 rounded-md border border-foreground/10 bg-background px-3 py-1.5 text-xs hover:bg-muted/60"
-        onClick={() => handleRef.current?.clear()}
-        type="button"
-      >
-        {CLEAR_LABEL}
-      </button>
+      <DemoOptionsPanel>
+        <DemoOptionButton
+          aria-pressed={persistent}
+          onClick={() => setPersistent((value) => !value)}
+        >
+          Keep strokes
+        </DemoOptionButton>
+        <DemoOptionButton onClick={() => handleRef.current?.clear()}>
+          Clear
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Explore smoother pointer effects, clearer reading progress, and refreshed feed and loader demos.",
+    href: "/docs/guides/changelog#pointer-effects-and-live-previews",
+    id: "pointer-effects-and-live-previews",
+    title: "Pointer effects and live previews",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Explore three photographic parallax planes, scroll-aware blur, and smoother image and motion effects.",
     href: "/docs/guides/changelog#refined-motion-and-image-effects",
     id: "refined-motion-and-image-effects",

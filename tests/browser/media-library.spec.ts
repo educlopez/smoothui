@@ -153,7 +153,6 @@ test("people filters preserve catalog labels and animal separation", async ({
 
 for (const demo of [
   "card-swipe-deck",
-  "cursor-follow",
   "interactive-image-selector",
   "hover-expand",
   "hover-image-list",
@@ -177,6 +176,32 @@ for (const demo of [
       .toBeGreaterThan(0);
   });
 }
+
+test("cursor-follow decodes both local landscapes and preserves their captions", async ({
+  page,
+}) => {
+  await page.goto("/preview/cursor-follow");
+  const landscapes = page.getByRole("figure");
+  await expect(landscapes).toHaveCount(2);
+  for (const [index, title, source] of [
+    [0, "Volcanic Coast", "/examples/gallery-art/volcanic-coast.webp"],
+    [1, "Glacial Lagoon", "/examples/gallery-art/glacial-lagoon.webp"],
+  ] as const) {
+    const figure = landscapes.nth(index);
+    await expect(figure).toContainText(title);
+    await expect
+      .poll(() =>
+        figure.locator("img").evaluate((image: HTMLImageElement) => {
+          if (!image.naturalWidth) {
+            return null;
+          }
+          const url = new URL(image.currentSrc, location.origin);
+          return url.searchParams.get("url") ?? url.pathname;
+        })
+      )
+      .toBe(source);
+  }
+});
 
 test("Photo Stack decodes local landscape art and keeps focus while cycling", async ({
   page,

@@ -33,7 +33,6 @@ for (const width of [390, 1440]) {
 }
 
 for (const demo of [
-  "animated-list",
   "user-account-avatar",
   "wallet-card",
   "figma-comment",
@@ -47,6 +46,31 @@ for (const demo of [
     expect(await page.locator('img[src*="smoothui/people/"]').count()).toBe(0);
   });
 }
+
+test("animated-list starts with decoded local portraits", async ({ page }) => {
+  await page.goto("/preview/animated-list");
+  const photos = page.getByRole("list").locator("img");
+  await expect(photos.first()).toBeVisible();
+  await expect
+    .poll(() =>
+      photos.evaluateAll(
+        (images) =>
+          images.filter((image) => {
+            if (!(image instanceof HTMLImageElement)) {
+              return false;
+            }
+            const url = new URL(image.currentSrc, location.origin);
+            return (
+              image.naturalWidth > 0 &&
+              (url.searchParams.get("url") ?? url.pathname).startsWith(
+                "/examples/portraits/"
+              )
+            );
+          }).length
+      )
+    )
+    .toBeGreaterThanOrEqual(2);
+});
 
 test("social hover reveals its generated profile portrait", async ({
   page,

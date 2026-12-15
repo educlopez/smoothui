@@ -3,48 +3,61 @@
 import MagneticField, {
   type MagneticFieldMode,
 } from "@repo/smoothui/components/magnetic-field";
+import { Asterisk, Circle, Plus, Square } from "lucide-react";
 import { useState } from "react";
+import { DemoOptionSelect, DemoOptionsPanel } from "./demo-options";
 
-const MODES: MagneticFieldMode[] = ["attract", "repel", "orbit"];
+const modes = [
+  { label: "Attract", value: "attract" },
+  { label: "Repel", value: "repel" },
+  { label: "Orbit", value: "orbit" },
+] as const;
+
+const glyphs = [
+  { Icon: Plus, id: "plus" },
+  { Icon: Circle, id: "ring" },
+  { Icon: Asterisk, id: "star" },
+  { Icon: Square, id: "square" },
+];
+
+export const fullCanvas = true;
 
 export default function MagneticFieldDemo() {
   const [mode, setMode] = useState<MagneticFieldMode>("attract");
 
   return (
-    <div className="relative flex w-full max-w-2xl flex-col gap-6 overflow-hidden rounded-2xl border border-foreground/10 bg-background p-8">
-      <div className="flex flex-wrap gap-2">
-        {MODES.map((value) => (
-          <button
-            className={
-              value === mode
-                ? "rounded-md border border-brand bg-brand/10 px-3 py-1.5 text-brand text-xs capitalize"
-                : "rounded-md border border-foreground/10 px-3 py-1.5 text-muted-foreground text-xs capitalize hover:bg-muted/60"
-            }
-            key={value}
-            onClick={() => setMode(value)}
-            type="button"
-          >
-            {value}
-          </button>
-        ))}
-      </div>
+    <div className="relative w-full">
       <MagneticField
-        className="flex min-h-64 flex-wrap items-center justify-center gap-6"
+        className="flex h-[var(--demo-stage-height,100dvh)] in-[#poster-root]:h-80 min-h-64 items-center justify-center gap-3 sm:gap-6"
         mode={mode}
-        radius={140}
+        radius={154}
         rotate
-        strength={0.4}
+        strength={0.62}
       >
-        {["Design", "Motion", "Code", "Ship"].map((label) => (
+        {glyphs.map(({ id, Icon }) => (
           <div
-            className="flex h-20 w-20 items-center justify-center rounded-2xl border border-foreground/10 bg-muted/40 font-medium text-sm"
+            aria-hidden="true"
+            className="grid size-12 place-items-center rounded-2xl border border-border bg-card text-foreground shadow-sm sm:size-16"
             data-magnetic
-            key={label}
+            key={id}
           >
-            {label}
+            <Icon className="size-5 stroke-[1.5] sm:size-6" />
           </div>
         ))}
       </MagneticField>
+      <DemoOptionsPanel>
+        <DemoOptionSelect
+          label="Force"
+          onChange={(event) =>
+            setMode(
+              modes.find(({ value }) => value === event.target.value)?.value ??
+                "attract"
+            )
+          }
+          options={modes}
+          value={mode}
+        />
+      </DemoOptionsPanel>
     </div>
   );
 }

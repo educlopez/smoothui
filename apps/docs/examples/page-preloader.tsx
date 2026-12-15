@@ -25,8 +25,10 @@ const OPTIONS = PAGE_PRELOADER_VARIANTS.map((value) => ({
 }));
 const WORDS = ["Fieldwork", "Journal"];
 
+export const fullCanvas = true;
+
 export default function PagePreloaderDemo() {
-  const [variant, setVariant] = useState<PagePreloaderVariant>("curtain");
+  const [variant, setVariant] = useState<PagePreloaderVariant>("words");
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState(true);
   const replay = () => {
@@ -35,19 +37,20 @@ export default function PagePreloaderDemo() {
   };
 
   return (
-    <div className="w-full max-w-lg">
-      <div className="relative isolate aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted">
+    <div className="relative w-full">
+      <div className="relative isolate mx-auto h-[var(--demo-stage-height,100dvh)] in-[#poster-root]:h-80 w-full in-[#poster-root]:max-w-xl overflow-hidden bg-muted">
         <Image
           {...GALLERY_ART.cove}
           className="object-cover"
           fill
           loading="eager"
-          sizes="(min-width: 640px) 512px, 100vw"
+          sizes="100vw"
           unoptimized
         />
         <PagePreloader
+          background="bg-card"
           container
-          duration={1400}
+          duration={680}
           key={run}
           onComplete={() => setPlaying(false)}
           variant={variant}

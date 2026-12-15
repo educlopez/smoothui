@@ -76,20 +76,24 @@ describe("DrawingCursor draw loop", () => {
     });
   };
 
-  it("sizes the canvas from the container and starts the loop", () => {
-    const { context } = setup();
+  it("sizes the canvas and starts its clock only after input", () => {
+    const { context, host } = setup();
     expect(context?.setTransform).toHaveBeenCalledWith(1, 0, 0, 1, 0, 0);
-    expect(pendingFrameCount()).toBeGreaterThan(0);
+    expect(pendingFrameCount()).toBe(0);
+    move(host, 10, 10);
+    expect(pendingFrameCount()).toBe(1);
   });
 
-  it("clears the surface on every frame", () => {
-    const { context } = setup();
+  it("clears the surface on each active frame until the trace has expired", () => {
+    const { context, host } = setup();
+    move(host, 10, 10);
+    move(host, 20, 20);
     context?.resetRecords();
-
     flushFrames(3);
-
     expect(context?.clearRect).toHaveBeenCalledTimes(3);
     expect(context?.globalCompositeOperation).toBe("source-over");
+    runFramesFor(1000);
+    expect(pendingFrameCount()).toBe(0);
   });
 
   it("strokes a straight segment for a two-point stroke", () => {
@@ -178,11 +182,15 @@ describe("DrawingCursor draw loop", () => {
     move(host, 40, 40);
     move(host, 70, 70);
 
+    flushFrame();
+    expect(context?.stroke).toHaveBeenCalled();
+    expect(pendingFrameCount()).toBe(0);
     runFramesFor(2000);
     context?.resetRecords();
+    move(host, 100, 100);
+    move(host, 120, 120);
     flushFrame();
-
-    expect(context?.stroke).toHaveBeenCalled();
+    expect(context?.stroke).toHaveBeenCalledTimes(2);
   });
 
   it("drops the strokes when the pointer leaves", () => {
@@ -240,7 +248,8 @@ describe("DrawingCursor draw loop", () => {
   });
 
   it("cancels the loop on unmount", () => {
-    const { unmount } = setup();
+    const { host, unmount } = setup();
+    move(host, 10, 10);
     flushFrame();
     expect(pendingFrameCount()).toBeGreaterThan(0);
 
