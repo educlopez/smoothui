@@ -37,6 +37,21 @@ describe("WalletCard", () => {
     expect(container).toBeInTheDocument();
   });
 
+  it("uses the supplied locale for the labelled balance", () => {
+    const { container } = render(
+      <WalletCard accounts={accounts} locale="es-ES" />
+    );
+    const amount = new Intl.NumberFormat("es-ES", {
+      currency: "USD",
+      style: "currency",
+    }).format(accounts[0].balance);
+    expect(
+      Array.from(container.querySelectorAll(".sr-only")).find(
+        (element) => element.textContent === amount
+      )
+    ).toBeInTheDocument();
+  });
+
   it("has no accessibility violations", async () => {
     const { container } = render(
       <WalletCard accounts={accounts} members={members} />

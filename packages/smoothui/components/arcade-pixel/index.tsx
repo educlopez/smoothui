@@ -1,8 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 /**
  * 5x7 pixel font glyphs expressed as readable row strings ("#" = lit pixel,
@@ -516,7 +517,7 @@ const ArcadePixel = ({
   loop = false,
   className,
 }: ArcadePixelProps) => {
-  const shouldReduceMotion = Boolean(useReducedMotion());
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

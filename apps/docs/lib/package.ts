@@ -44,6 +44,10 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
     /(?:\.\.\/)+lib\/drawable-stage/g,
     "@/components/smoothui/lib/drawable-stage",
   ],
+  [
+    /(?:\.\.\/)+lib\/hydration-motion/g,
+    "@/components/smoothui/lib/hydration-motion",
+  ],
   [/(?:\.\.\/)+lib\/light-stage/g, "@/components/smoothui/lib/light-stage"],
   [/(?:\.\.\/)+lib\/pointer-plane/g, "@/components/smoothui/lib/pointer-plane"],
   // Same for the spring presets and the fluid-hover hook: both ship inside the

@@ -48,3 +48,10 @@ Run a separate final polish pass before every handoff, even when implementation 
 3. Compare visible size, clipping, silhouette, geometry, deformation, easing and colour. Temporarily use the same test pattern where possible. Different art is acceptable; wrong motion or a tinted source is not. Keep SmoothUI naming and DS chrome independent.
 4. Verify the docs route at desktop and 375px, light and dark, plus reduced motion. Set reduced motion before a fresh navigation and check for hydration errors, not just layout. Open dropdowns, move the pointer between items, cancel async work, use Tab/Escape, and zoom the result. Inspect the live example, captured WebP and actual intermediate MP4 frames. A PASS only proves capture, not quality.
 5. Record what you saw and which gestures remain untested. If the reference is unavailable, state that rather than claiming exact parity. Recapture changed scenes using capture-component-posters and smoothui-catalogue-release.
+
+If motion preference changes the initial DOM or inline styles, use
+`useHydrationSafeReducedMotion` from `packages/smoothui/lib/hydration-motion.ts`.
+The server and first client render must show the same readable static content.
+Mount a scroll driver only when its referenced element exists. Check a fresh
+reduced-motion navigation for both browser errors and hydration console warnings;
+then switch the preference live to check that the interactive path still works.

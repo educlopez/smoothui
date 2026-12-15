@@ -372,7 +372,10 @@ export default function OrbitalImageWheel({
     // biome-ignore lint/a11y/noNoninteractiveElementInteractions: Interactive draggable widget requires event handlers
     <div
       aria-label="Orbital image wheel"
-      className={cn("relative mx-auto touch-none select-none", className)}
+      className={cn(
+        "relative mx-auto aspect-square max-w-full touch-none select-none",
+        className
+      )}
       onBlur={handleBlur}
       onFocus={handleFocus}
       onKeyDown={handleKeyDown}
@@ -382,7 +385,7 @@ export default function OrbitalImageWheel({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       role="application"
-      style={{ height: diameter, width: diameter }}
+      style={{ width: diameter }}
     >
       {items.map((item, position) => {
         const angle = normalizeAngle(position * itemAngle + currentRotation);
@@ -396,17 +399,16 @@ export default function OrbitalImageWheel({
             aria-current={isActive ? "true" : undefined}
             aria-label={item.label ?? item.alt}
             className={cn(
-              "absolute top-1/2 left-1/2 flex items-center justify-center overflow-hidden rounded-full border-2 border-transparent shadow-md transition-[border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2",
+              "absolute top-1/2 left-1/2 flex aspect-square items-center justify-center overflow-hidden rounded-full border-2 border-transparent shadow-md transition-[border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2",
               isActive && "border-brand shadow-lg"
             )}
             key={item.id}
             onClick={() => handleItemActivate(position)}
             style={{
-              height: ITEM_SIZE,
-              transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${
+              transform: `translate(-50%, -50%) translate(${(x / ITEM_SIZE) * 100}%, ${(y / ITEM_SIZE) * 100}%) rotate(${
                 faceOutward ? angle : 0
               }deg)`,
-              width: ITEM_SIZE,
+              width: `${(ITEM_SIZE / diameter) * 100}%`,
               zIndex: Math.round(y),
             }}
             type="button"

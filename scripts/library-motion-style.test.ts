@@ -10,15 +10,16 @@ const MOTION_IMPORT = /from\s+["']motion\/react["']/;
 
 /**
  * Files allowed to import `motion/react` without `useReducedMotion`, each with
- * the reason. Keep it short: every rendered animated component must read
- * `useReducedMotion`.
+ * the reason. Keep it short: every rendered animated component must read the
+ * reduced-motion preference.
  */
 const REDUCED_MOTION_ALLOWLIST: Record<string, string> = {
   "components/ai-core/index.tsx":
     "Exports shared MotionValue amplitude hooks and presets, not rendered motion components.",
 };
 
-const USE_REDUCED_MOTION_CALL = /\buseReducedMotion\s*\(/;
+const USE_REDUCED_MOTION_CALL =
+  /\b(?:useReducedMotion|useHydrationSafeReducedMotion)\s*\(/;
 
 const FORBIDDEN_PATTERNS: readonly [string, RegExp][] = [
   [
@@ -103,7 +104,7 @@ export const findMotionAndStyleViolations = (
     !REDUCED_MOTION_ALLOWLIST[file]
   ) {
     issues.push(
-      'imports "motion/react" without calling useReducedMotion() (respect prefers-reduced-motion per AGENTS.md)'
+      'imports "motion/react" without checking prefers-reduced-motion'
     );
   }
 
@@ -156,6 +157,11 @@ describe("SmoothUI library motion and className guards", () => {
     expect(
       findMotionAndStyleViolations(
         'import { motion, useReducedMotion } from "motion/react";\nconst reduced = useReducedMotion();\nconst ok = <div className={cn("state-transition")} />;'
+      )
+    ).toEqual([]);
+    expect(
+      findMotionAndStyleViolations(
+        'import { motion } from "motion/react";\nimport { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";\nconst reduced = useHydrationSafeReducedMotion();'
       )
     ).toEqual([]);
   });
