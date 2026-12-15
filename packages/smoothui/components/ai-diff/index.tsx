@@ -2,8 +2,9 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -57,7 +58,7 @@ const AIDiff = ({
   onReject,
   title,
 }: AIDiffProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [decision, setDecision] = useState<"accepted" | "rejected" | null>(
     null
   );

@@ -5,7 +5,6 @@ import {
   AnimatePresence,
   motion,
   type TargetAndTransition,
-  useReducedMotion,
 } from "motion/react";
 import {
   type KeyboardEvent,
@@ -17,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const DEFAULT_DEPTH = 50;
 const DEFAULT_OFFSET_Y = 36;
@@ -84,7 +84,7 @@ export default function TimeMachineStack({
   scaleStep = DEFAULT_SCALE_STEP,
   visibleCount = DEFAULT_VISIBLE_COUNT,
 }: TimeMachineStackProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const listboxId = useId();
   const lastIndex = Math.max(items.length - 1, 0);
   const isControlled = index !== undefined;

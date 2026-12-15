@@ -3,8 +3,9 @@
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const FRAME_OFFSET = -30;
 const FRAMES_VISIBLE_LENGTH = 3;
@@ -33,7 +34,7 @@ function ReviewCard({
   activeIndex,
   totalCards,
 }: ReviewCardProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const offsetIndex = index - activeIndex;
 
   // Same logic as time-machine

@@ -4,13 +4,13 @@ import { cn } from "@repo/smoothui-utils";
 import {
   type MotionValue,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
 import type { RefObject } from "react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type KineticTypeScrollAlign = "start" | "center" | "end";
 
@@ -188,7 +188,7 @@ export default function KineticTypeScroll({
   weightRange = DEFAULT_WEIGHT_RANGE,
 }: KineticTypeScrollProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const { scrollYProgress } = useScroll({
     container,
     offset,

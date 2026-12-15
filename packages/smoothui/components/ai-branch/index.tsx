@@ -2,9 +2,10 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { ChevronLeftIcon, ChevronRightIcon, Copy, Pencil } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { HTMLAttributes, ReactElement, ReactNode } from "react";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 interface AIBranchContextType {
   branches: ReactElement[];
@@ -100,7 +101,7 @@ export interface AIBranchMessagesProps {
 
 export const AIBranchMessages = ({ children }: AIBranchMessagesProps) => {
   const { currentBranch, setBranches, branches } = useAIBranch();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const childrenArray = useMemo(
     () => (Array.isArray(children) ? children : [children]),
     [children]
@@ -177,7 +178,7 @@ export const AIBranchPrevious = ({
   children,
 }: AIBranchPreviousProps) => {
   const { goToPrevious, totalBranches } = useAIBranch();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
 
   return (
     <motion.button
@@ -210,7 +211,7 @@ export interface AIBranchNextProps {
 
 export const AIBranchNext = ({ className, children }: AIBranchNextProps) => {
   const { goToNext, totalBranches } = useAIBranch();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
 
   return (
     <motion.button
@@ -279,7 +280,7 @@ export function LegacyAiBranch({
   onBranchSelect,
   className,
 }: LegacyAiBranchProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [currentBranchIndex, setCurrentBranchIndex] = useState(() =>
     branches.findIndex((branch) => branch.isActive)
   );

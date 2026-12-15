@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface MicroScaleFadeProps {
   children: string;
@@ -30,30 +31,31 @@ export default function MicroScaleFade({
 }: MicroScaleFadeProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
 
   return (
-    <motion.span
-      animate={play ? { opacity: 1, scale: 1 } : undefined}
-      aria-label={children}
-      className={className}
-      initial={
-        shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }
-      }
-      ref={ref}
-      style={{ display: "inline-block" }}
-      transition={
-        shouldReduceMotion
-          ? { duration: 0 }
-          : {
-              delay: delay / MS,
-              duration: DURATION_S,
-              ease: EASE,
-            }
-      }
-    >
-      {children}
-    </motion.span>
+    <span className={className} ref={ref} style={{ display: "inline-block" }}>
+      <motion.span
+        key={shouldReduceMotion ? "static" : "motion"}
+        animate={play ? { opacity: 1, scale: 1 } : undefined}
+        aria-label={children}
+        initial={
+          shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }
+        }
+        style={{ display: "inline-block" }}
+        transition={
+          shouldReduceMotion
+            ? { duration: 0 }
+            : {
+                delay: delay / MS,
+                duration: DURATION_S,
+                ease: EASE,
+              }
+        }
+      >
+        {children}
+      </motion.span>
+    </span>
   );
 }

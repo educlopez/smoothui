@@ -1,12 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import {
-  motion,
-  type TargetAndTransition,
-  useReducedMotion,
-} from "motion/react";
+import { motion, type TargetAndTransition } from "motion/react";
 import { useMemo } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type RansomNoteAnimate = "none" | "assemble" | "jitter";
 
@@ -144,7 +141,7 @@ const RansomNote = ({
   stagger = DEFAULT_STAGGER_SECONDS,
   text,
 }: RansomNoteProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const clampedIntensity = clamp(intensity, MIN_INTENSITY, MAX_INTENSITY);
 
   const scraps = useMemo<RansomNoteScrap[]>(() => {

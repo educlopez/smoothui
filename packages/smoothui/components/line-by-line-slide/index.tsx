@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface LineByLineSlideProps {
   /** Text content. Use "\n" to separate lines, or pass `lines` instead. */
@@ -37,7 +38,7 @@ export default function LineByLineSlide({
 }: LineByLineSlideProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
 
   const lines = linesProp ?? (children ? children.split("\n") : []);
@@ -56,7 +57,7 @@ export default function LineByLineSlide({
           aria-hidden="true"
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -48 }}
           // biome-ignore lint/suspicious/noArrayIndexKey: lines have no stable id
-          key={index}
+          key={`${shouldReduceMotion ? "static" : "motion"}-${index}`}
           style={{ display: "block" }}
           transition={
             shouldReduceMotion

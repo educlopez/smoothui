@@ -6,9 +6,9 @@ import {
   motion,
   type TargetAndTransition,
   type Transition,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 import {
   type AIAmplitude,
   type AIState,
@@ -98,7 +98,7 @@ const OrbRenderer = ({
   state = "idle",
   surfaceOnly = false,
 }: SiriOrbProps & { surfaceOnly?: boolean }) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const amplitudeValue = useAmplitudeValue(amplitude);
   const stateMotion = getAIStateMotion(state);
 

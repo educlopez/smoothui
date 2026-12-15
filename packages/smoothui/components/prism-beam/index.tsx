@@ -1,12 +1,13 @@
 "use client";
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { type ComponentPropsWithRef, useRef } from "react";
 import {
   DURATION_INSTANT,
   EASE_LINEAR,
   useLoopInView,
 } from "../../lib/animation";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 export type PrismBeamProps = ComponentPropsWithRef<"div"> & {
   active?: boolean;
   reverse?: boolean;
@@ -24,7 +25,7 @@ export default function PrismBeam({
   children,
   ...props
 }: PrismBeamProps) {
-  const reduced = useReducedMotion();
+  const reduced = useHydrationSafeReducedMotion();
   const rim = useRef<HTMLDivElement>(null);
   const visible = useLoopInView(rim);
   const run = active && visible && !reduced;
