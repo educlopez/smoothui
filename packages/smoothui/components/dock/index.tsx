@@ -176,9 +176,9 @@ interface DockIconProps {
   influence: MotionValue<number>;
   isTooltipInstant: boolean;
   item: DockItem;
-  onFocusItem: () => void;
+  onFocusItem: (event: ReactFocusEvent<DockIconElement>) => void;
   onKeyDown: (event: ReactKeyboardEvent<DockIconElement>) => void;
-  onPointerEnter: () => void;
+  onPointerEnter: (event: ReactPointerEvent<HTMLDivElement>) => void;
   orientation: DockOrientation;
   pointer: MotionValue<number>;
   registerRef: (element: DockIconElement | null) => void;
@@ -271,8 +271,9 @@ const DockIcon = ({
         {showTooltip ? (
           <motion.span
             animate={{ opacity: 1, scale: 1 }}
+            aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute z-20 whitespace-nowrap rounded-md bg-foreground px-2 py-1 font-medium text-[11px] text-background shadow-sm",
+              "overlay-surface pointer-events-none absolute z-20 whitespace-nowrap rounded-md bg-popover px-2 py-1 font-medium text-popover-foreground text-xs",
               isHorizontal
                 ? "bottom-full left-1/2 mb-2.5"
                 : "top-1/2 right-full mr-2.5"
@@ -397,6 +398,7 @@ export default function Dock({
 
   const [focusedIndex, setFocusedIndex] = useState(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [keyboardId, setKeyboardId] = useState<string | null>(null);
   const [isTooltipInstant, setIsTooltipInstant] = useState(false);
 
   const releasePointer = () => {
@@ -406,7 +408,7 @@ export default function Dock({
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
     const frame = frameRef.current;
-    if (!(isMagnetic && frame)) {
+    if (!(isMagnetic && frame) || event.pointerType !== "mouse") {
       return;
     }
     const rect = frame.getBoundingClientRect();
@@ -423,11 +425,25 @@ export default function Dock({
     rawInfluence.set(1);
   };
 
+  const targetKeyboard = (index: number) => {
+    if (shouldReduceMotion) {
+      return;
+    }
+    const target = restingCenter(index, fieldRef.current);
+    rawPointer.jump(target);
+    smoothPointer.jump(target);
+    rawInfluence.set(1);
+  };
+
   const handlePointerLeave = () => {
     releasePointer();
     setHoveredId(null);
     setIsTooltipInstant(false);
     hasOpenTooltipRef.current = false;
+    const keyboardIndex = items.findIndex((item) => item.id === keyboardId);
+    if (keyboardIndex >= 0) {
+      targetKeyboard(keyboardIndex);
+    }
   };
 
   const handleItemPointerEnter = (id: string) => {
@@ -467,35 +483,41 @@ export default function Dock({
     }
   };
 
-  const handleFocusItem = (index: number, id: string) => {
+  const handleFocusItem = (
+    index: number,
+    id: string,
+    event: ReactFocusEvent<DockIconElement>
+  ) => {
     setFocusedIndex(index);
-    setHoveredId(id);
-    if (shouldReduceMotion) {
-      return;
+    const keyboard = event.currentTarget.matches(":focus-visible");
+    setKeyboardId(keyboard ? id : null);
+    if (keyboard) {
+      setHoveredId(null);
+      isTrackingRef.current = false;
+      targetKeyboard(index);
     }
-    const target = restingCenter(index, fieldRef.current);
-    rawPointer.jump(target);
-    smoothPointer.jump(target);
-    isTrackingRef.current = true;
-    rawInfluence.set(1);
   };
 
   const handleBlur = (event: ReactFocusEvent<HTMLElement>) => {
     if (event.currentTarget.contains(event.relatedTarget)) {
       return;
     }
-    setHoveredId(null);
-    releasePointer();
+    setKeyboardId(null);
+    if (!isTrackingRef.current) {
+      releasePointer();
+    }
   };
 
   const axisReserve = CHROME_PADDING + (magnification - 1) * distance * HALF;
   const crossReserve = CHROME_PADDING + baseSize * (magnification - 1);
 
   return (
+    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: The nav only tracks pointer position; activation belongs to its links and buttons.
     <nav
       aria-label="Application dock"
       className={cn("relative inline-flex", className)}
       onBlur={handleBlur}
+      onPointerCancel={handlePointerLeave}
       onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}
       style={
@@ -527,7 +549,7 @@ export default function Dock({
       >
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 rounded-[18px] border border-foreground/10 border-t-foreground/20 bg-background/65 shadow-black/10 shadow-lg backdrop-blur-xl"
+          className="pointer-events-none absolute top-1/2 left-1/2 rounded-2xl border border-border bg-card/85 shadow-sm backdrop-blur-xl"
           style={
             isHorizontal
               ? {
@@ -559,17 +581,21 @@ export default function Dock({
               isTooltipInstant={isTooltipInstant}
               item={item}
               key={item.id}
-              onFocusItem={() => handleFocusItem(index, item.id)}
+              onFocusItem={(event) => handleFocusItem(index, item.id, event)}
               onKeyDown={handleKeyDown}
-              onPointerEnter={() => handleItemPointerEnter(item.id)}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") {
+                  handleItemPointerEnter(item.id);
+                }
+              }}
               orientation={orientation}
               pointer={fieldPointer}
               registerRef={(element) => {
                 itemRefs.current[index] = element;
               }}
               shouldReduceMotion={shouldReduceMotion}
-              showTooltip={showLabels || hoveredId === item.id}
-              tabIndex={index === focusedIndex ? 0 : -1}
+              showTooltip={showLabels || (hoveredId ?? keyboardId) === item.id}
+              tabIndex={index === Math.min(focusedIndex, count - 1) ? 0 : -1}
             />
           ))}
         </div>

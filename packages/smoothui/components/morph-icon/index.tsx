@@ -2,6 +2,7 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
+import { useId } from "react";
 
 export const MORPH_ICON_VARIANTS = [
   "sidebar",
@@ -261,6 +262,7 @@ export default function MorphIcon({
   className,
 }: MorphIconProps) {
   const shouldReduceMotion = useReducedMotion();
+  const titleId = useId();
   const transition: Transition = shouldReduceMotion
     ? INSTANT
     : { duration, ease: MOVEMENT_EASE };
@@ -308,8 +310,8 @@ export default function MorphIcon({
 
   if (label) {
     return (
-      <svg role="img" {...svgProps}>
-        <title>{label}</title>
+      <svg aria-labelledby={titleId} role="img" {...svgProps}>
+        <title id={titleId}>{label}</title>
         {glyph}
       </svg>
     );

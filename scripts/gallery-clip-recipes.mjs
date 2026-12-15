@@ -941,8 +941,30 @@ export const recipes = new Map([
     { ...click(/^Increase value$/), minDelta: 0.01, minFrames: 1 },
   ],
   ["duration-picker", control("spinbutton", undefined, "ArrowUp")],
-  ["file-tree", control("treeitem", undefined, "ArrowRight")],
-  ["expandable-navbar", { kind: "hover", name: /^Product$/, role: "button" }],
+  [
+    "file-tree",
+    {
+      kind: "click",
+      ms: 2650,
+      selector:
+        '[role="treeitem"][aria-label="components"] > [data-file-tree-row]',
+      thenClick: {
+        delay: 480,
+        selector:
+          '[role="treeitem"][aria-label="button.tsx"] > [data-file-tree-row]',
+      },
+    },
+  ],
+  [
+    "expandable-navbar",
+    {
+      kind: "hover",
+      ms: 2650,
+      name: /^Product$/,
+      role: "button",
+      thenClick: { delay: 590, hover: true, name: "Resources" },
+    },
+  ],
   ["morph-icon", click(/^Toggle .* icon$/)],
   ["price-flow", click(/change|update|^next$/i)],
   ["ai-citation", { kind: "hover", role: "link" }],
@@ -1218,7 +1240,24 @@ for (const [slug, step] of [
   ["meter", click(/^Add files$/)],
   ["separator", click(/^Switch layout$/)],
   ["pinned-list", click(/^Pin Design tokens/i)],
-  ["dock", { kind: "hover", name: /Photos/, role: "button" }],
+  [
+    "dock",
+    {
+      kind: "hover",
+      ms: 2900,
+      name: /Photos/,
+      role: "button",
+      thenClicks: [
+        { delay: 400, hover: true, name: "Contacts" },
+        {
+          delay: 330,
+          hover: true,
+          position: { x: 8, y: 8 },
+          selector: "[data-gallery-capture]",
+        },
+      ],
+    },
+  ],
   [
     "vector-editor-toolbar",
     { kind: "draw", name: "Pen", selector: '[aria-label="Vector canvas"]' },
