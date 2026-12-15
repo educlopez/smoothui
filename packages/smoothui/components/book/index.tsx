@@ -1,8 +1,8 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type BookVariant = "stripe" | "simple";
 
@@ -43,7 +43,7 @@ const Book = ({
   logo,
   className,
 }: BookProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const bookWidth = `${width}px`;
 
   return (

@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 /**
  * SpringScaleIn — per-word scale-in with a soft overshoot, iOS app icon-style pop.
@@ -31,7 +32,7 @@ export default function SpringScaleIn({
 }: SpringScaleInProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
   const words = children.split(" ");
 
@@ -41,6 +42,7 @@ export default function SpringScaleIn({
         // biome-ignore lint/suspicious/noArrayIndexKey: words have no stable id
         <span key={index}>
           <motion.span
+            key={shouldReduceMotion ? "static" : "motion"}
             animate={play ? { opacity: 1, scale: 1 } : undefined}
             aria-hidden="true"
             initial={

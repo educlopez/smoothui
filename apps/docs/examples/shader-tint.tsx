@@ -4,6 +4,7 @@ import ShaderTint, {
   type ShaderTintItem,
 } from "@repo/smoothui/components/shader-tint";
 import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
 
 const ITEMS: ShaderTintItem[] = (
   [
@@ -49,11 +50,16 @@ const ITEMS: ShaderTintItem[] = (
   palette,
 }));
 
+const subscribeToMount = () => () => undefined;
+const isMounted = () => true;
+const isServer = () => false;
+
 export default function ShaderTintDemo() {
   const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(subscribeToMount, isMounted, isServer);
   return (
     <div className="grid min-h-64 place-items-center px-4">
-      <ShaderTint dark={resolvedTheme === "dark"} items={ITEMS} />
+      <ShaderTint dark={mounted && resolvedTheme === "dark"} items={ITEMS} />
     </div>
   );
 }

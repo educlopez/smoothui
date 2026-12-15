@@ -55,3 +55,7 @@ The server and first client render must show the same readable static content.
 Mount a scroll driver only when its referenced element exists. Check a fresh
 reduced-motion navigation for both browser errors and hydration console warnings;
 then switch the preference live to check that the interactive path still works.
+For a one-shot entrance, remount just the animated layer when motion becomes
+available; keep its visibility observer on a stable parent. Verify a real
+intermediate frame through computed styles, since Web Animations need not
+write interpolated values into the inline style attribute.

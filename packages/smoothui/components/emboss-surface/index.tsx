@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
   type ElementType,
@@ -12,6 +11,7 @@ import {
   useId,
   useState,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type EmbossSurfaceVariant =
   | "emboss"
@@ -144,7 +144,7 @@ const EmbossSurface = ({
   softness = DEFAULT_SOFTNESS,
   variant = "emboss",
 }: EmbossSurfaceProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [isHoverDevice, setIsHoverDevice] = useState(false);
   const filterId = useId().replace(UNSAFE_ID_CHARS, "");
 

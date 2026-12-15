@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type PixelBrushCanvasBrush =
   | "pencil"
@@ -315,7 +316,7 @@ const ToolPalette = ({
   onSelectColor,
   palette,
 }: ToolPaletteProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const brushIndicatorId = `pixel-brush-tool-${useId()}`;
 
   return (

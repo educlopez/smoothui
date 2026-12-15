@@ -6,7 +6,6 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -19,6 +18,7 @@ import {
   useMemo,
   useRef,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 /** Motion scroll offset tuple, typed from `useScroll` itself. */
 export type ScrollOffset = NonNullable<
@@ -71,7 +71,7 @@ const DrawPath = ({
   stroke,
   strokeWidth,
 }: DrawPathProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const pathLength = useTransform(
     progress,
     range,
@@ -105,7 +105,7 @@ export default function SvgDrawOnScroll({
 }: SvgDrawOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const measureRef = useRef<SVGPathElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const maxProgressRef = useRef(0);
 
   const pathList = useMemo(() => {

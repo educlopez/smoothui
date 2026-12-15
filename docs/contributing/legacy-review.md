@@ -16,8 +16,8 @@ A preview is counted as **reviewed in depth** once its usable states and interac
 | Remaining forms | 5 | Auth Form, Country Picker, Duration Picker, Form, and Responsive Combobox in develop, PR #319 |
 | Interface and interactions | 20 | 14 improvements in develop, PR #320; 6 originals retained after live checks |
 | Interface, controls, feedback, and data display | 20 | 6 improvements in develop, PR #322; 14 originals retained after live checks |
-| Priority regressions from the catalogue triage | 10 | Local fixes for responsive geometry, currency formatting, and hydration with reduced motion |
-| **Reviewed in depth** | **93** | **62 improvements in develop, 10 local only, 21 originals retained** |
+| Priority regressions from the catalogue triage | 10 | Responsive geometry, currency formatting, and reduced-motion hydration in develop, PR #323 |
+| **Reviewed in depth** | **93** | **72 improvements in develop, 21 originals retained** |
 | **Pending visual review** | **166** | Triage complete; not all interactions have been reviewed in depth |
 
 The interface batch retains Ambient Fader, Detent Picker, Expandable Cards, Favicon Search, Morph Surface, and Music Toggle without changes.
@@ -27,4 +27,19 @@ The controls batch improves Digit Roll, Dot Morph Button, Download Fold, Pearl P
 Follow-up: Development checks revealed hydration attribute warnings in Dynamic Island, Emoji Reaction, Swap Panel, and Unlock Face ID when the browser starts with reduced motion. Their tested gestures and controls work, but those initial attributes still need a separate SSR consistency pass.
 
 The priority batch covers Perspective Text 3D, Orbital Image Wheel, and Wallet Card first. Gravity Letters, Kinetic Center Build, Scroll Reveal Paragraph, Short Slide Down, Preview Trail, Arcade Pixel, and AI Task List share a static first render that hydrates before enabling optional animation.
+
+## Hydration follow-up
+
+The triage flagged 43 previews with hydration attribute warnings. This batch fixes their initial render and is tracked separately from the in-depth counter; a clean hydration pass does not certify every animation or gesture.
+
+| Cause | Previews | Fix |
+| --- | ---: | --- |
+| Text entrance | 17 | Keep the first render readable; remount only the animated layer when motion is enabled so the authored entrance still plays. |
+| Phrase changes | 5 | Keep a stable first phrase and start the existing presence transitions once motion is allowed. |
+| Scroll progress | 3 | Resolve the initial pose consistently; keep the progress drivers and timing. |
+| Gesture and material styles | 9 | Render the same initial pose on client and server; leave the gestures and effects intact. |
+| AI states | 8 | Stabilize the status presentation and nested orb. AI Message benefits from the Siri Orb fix without changing its own component. |
+| Theme-dependent blending | 1 | Resolve the theme after hydration in the Shader Tint example; do not change the renderer. |
+
+All 43 previews loaded in Chrome without hydration errors or attribute warnings at 375px in dark/reduced-motion mode and in the desktop motion-enabled pass. The original entrance movement was sampled on all 17 text entrances. Representative gestures were checked separately.
 

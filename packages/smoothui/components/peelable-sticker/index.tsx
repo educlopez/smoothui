@@ -1,6 +1,5 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
 import {
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
@@ -16,6 +15,7 @@ export { type MaterialOutput, useMaterialAudio } from "./material-audio";
 export { createPeelSounds, grain, noiseFor, type Rasp } from "./peel-sounds";
 
 import { cn } from "@repo/smoothui-utils";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 type Vec = [number, number];
 
@@ -306,7 +306,7 @@ function StickerPiece({
   sounds,
   tearable,
 }: PieceProps) {
-  const reduce = useReducedMotion();
+  const reduce = useHydrationSafeReducedMotion();
   const [flipped, setFlipped] = useState(false);
   const refs = {
     backShade: useRef<HTMLDivElement>(null),

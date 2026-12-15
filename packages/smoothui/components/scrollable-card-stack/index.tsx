@@ -1,8 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { motion, useMotionValue, useReducedMotion } from "motion/react";
+import { motion, useMotionValue } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SCROLL_TIMEOUT_OFFSET = 100;
 const MIN_SCROLL_INTERVAL = 300;
@@ -46,7 +47,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollY = useMotionValue(0);
   const lastScrollTime = useRef(0);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
 
   // Calculate the total number of items
   const totalItems = items.length;

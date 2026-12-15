@@ -3,7 +3,7 @@
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
 import { ArrowDown } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   type ReactNode,
   useCallback,
@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -49,7 +50,7 @@ const AIConversation = ({
   className,
   contentKey,
 }: AIConversationProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const [isPinned, setIsPinned] = useState(true);
 

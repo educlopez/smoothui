@@ -1,8 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface SharedAxisXProps {
   className?: string;
@@ -25,7 +26,7 @@ export default function SharedAxisX({
   interval = 2500,
 }: SharedAxisXProps) {
   const [index, setIndex] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -39,7 +40,10 @@ export default function SharedAxisX({
       aria-live="polite"
       className={cn("relative inline-block overflow-hidden", className)}
     >
-      <AnimatePresence mode="wait">
+      <AnimatePresence
+        key={shouldReduceMotion ? "static" : "motion"}
+        mode="wait"
+      >
         <motion.span
           animate={
             shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, x: 0 }

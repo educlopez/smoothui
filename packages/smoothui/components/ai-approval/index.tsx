@@ -2,8 +2,9 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { Check } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -51,7 +52,7 @@ const AIApproval = ({
   question,
   resolvedId,
 }: AIApprovalProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [chosenId, setChosenId] = useState<string | null>(resolvedId ?? null);
 
   const chosen = options.find((option) => option.id === chosenId) ?? null;

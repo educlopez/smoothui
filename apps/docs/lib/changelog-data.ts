@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Open 43 previews with a stable first render and their original animations when motion is enabled.",
+    href: "/docs/guides/changelog#stable-first-renders-with-reduced-motion",
+    id: "stable-first-renders-with-reduced-motion",
+    title: "Stable first renders with reduced motion",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Use the image wheel and arcade scoreboard on mobile, and preview ten components with steadier first renders.",
     href: "/docs/guides/changelog#responsive-previews-and-reduced-motion",
     id: "responsive-previews-and-reduced-motion",
