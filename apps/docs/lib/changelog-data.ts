@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Use the image wheel and arcade scoreboard on mobile, and preview ten components with steadier first renders.",
+    href: "/docs/guides/changelog#responsive-previews-and-reduced-motion",
+    id: "responsive-previews-and-reduced-motion",
+    title: "Responsive previews and reduced motion",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Try a more visible liquid popover, a brighter slide-to-power-off sweep, and steadier keyboard focus.",
     href: "/docs/guides/changelog#interface-motion-and-focus",
     id: "interface-motion-and-focus",
