@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+
 import agentAvatar from "./covers/components/agent-avatar.webp";
 import aiApproval from "./covers/components/ai-approval.webp";
 import aiArtifact from "./covers/components/ai-artifact.webp";

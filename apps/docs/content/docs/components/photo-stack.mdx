@@ -9,7 +9,7 @@ installer: photo-stack
 
 ## Features
 
-- Draggable top card — drag it in any direction and release to send it to the back
+- Drag the top card horizontally in either direction and release to send it to the back; Escape cancels a held drag
 - Tap or keyboard (Enter / Space) to cycle the deck
 - Layered stack with per-position offset, scale, and dim
 - Optional caption (name + role) over the front card
@@ -27,12 +27,12 @@ installer: photo-stack
 
 ### Screen Reader
 
-- The front card exposes `role="button"` with an `aria-label` derived from the photo's name (or alt text).
-- Back cards are removed from the tab order (`tabIndex={-1}`) and their dim overlay is `aria-hidden`.
+- A native button keeps focus as the deck cycles. Its name updates with the current photo.
+- The visual copies behind the top card are hidden from assistive technology.
 
 ### Reduced Motion
 
-Respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, dragging is disabled and cards snap between positions with no spring animation (tap / keyboard still cycle the deck).
+Respects `prefers-reduced-motion`: a swipe, tap or keyboard action still cycles the deck, but the cards change instantly without a fling or spring.
 
 ## Props
 

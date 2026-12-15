@@ -1,7 +1,9 @@
 "use client";
+
 import { cn } from "@repo/smoothui-utils";
 import {
   animate,
+  type MotionValue,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -9,8 +11,9 @@ import {
 } from "motion/react";
 import { type ComponentPropsWithRef, useEffect, useState } from "react";
 import { DURATION, EASE_IN_OUT } from "../../lib/animation";
+import { atlasHinges } from "./hinges";
 
-const panels = [-1.5, -0.5, 0.5, 1.5];
+const leaves = ["west", "inner-west", "inner-east", "east"] as const;
 
 export type FoldingAtlasProps = Omit<
   ComponentPropsWithRef<"button">,
@@ -21,6 +24,7 @@ export type FoldingAtlasProps = Omit<
   onPressedChange?: (pressed: boolean) => void;
   src: string;
 };
+
 export default function FoldingAtlas({
   className,
   pressed,
@@ -34,21 +38,26 @@ export default function FoldingAtlas({
   const reduced = useReducedMotion();
   const [local, setLocal] = useState(defaultPressed);
   const active = pressed ?? local;
-  const angle = useMotionValue(active ? 9 : 73);
+  const position = useMotionValue(active ? 1 : 0);
   useEffect(() => {
-    const target = active ? 9 : 73;
+    const target = Number(active);
     if (reduced) {
-      angle.set(target);
+      position.set(target);
       return;
     }
-    const playback = animate(angle, target, {
+    const playback = animate(position, target, {
       duration: DURATION.complex,
       ease: EASE_IN_OUT,
     });
     return () => playback.stop();
-  }, [active, angle, reduced]);
-  const projection = useTransform(angle, (a) => Math.cos((a * Math.PI) / 180));
-  const shade = useTransform(angle, [0, 75], [0, 0.34]);
+  }, [active, position, reduced]);
+
+  const pose = useTransform(position, atlasHinges);
+  const shadow = useTransform(pose, (panels) => (0.5 - panels[0].x) * 2);
+  const pitch = useTransform(position, [0, 1], [16, 0]);
+  // The flat print covers subpixel raster seams once the rigid leaves align.
+  const flat = useTransform(position, [0.98, 1], [0, 1]);
+
   return (
     <button
       {...props}
@@ -56,82 +65,86 @@ export default function FoldingAtlas({
       aria-pressed={active}
       onClick={(event) => {
         onClick?.(event);
-        if (event.defaultPrevented) {
-          return;
+        if (!event.defaultPrevented) {
+          setLocal(!active);
+          onPressedChange?.(!active);
         }
-        setLocal(!active);
-        onPressedChange?.(!active);
       }}
       className={cn(
-        "focus-ring relative shrink-0 cursor-pointer select-none outline-none disabled:cursor-not-allowed disabled:opacity-50",
-        "aspect-[1.54] w-96 max-w-full",
+        "@container focus-ring relative aspect-[1.54] w-96 max-w-full shrink-0 cursor-pointer select-none outline-none disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
     >
-      <span className="perspective-[850px] absolute inset-0">
+      <span
+        aria-hidden="true"
+        className="perspective-[900px] pointer-events-none absolute inset-0"
+      >
         <motion.span
-          className="absolute inset-x-0 bottom-0 h-4 rounded-full bg-foreground/30 blur-md"
-          style={{ scaleX: projection }}
+          className="absolute inset-x-1 bottom-0 h-3 rounded-full bg-foreground/30 blur-md"
+          style={{ scaleX: shadow }}
         />
-        <span className="transform-3d absolute inset-0">
-          {panels.map((side, i) => (
-            <Leaf
-              key={side}
-              side={side}
-              index={i}
-              angle={angle}
-              src={src}
-              shade={shade}
-            />
+        <motion.span
+          className="transform-3d absolute inset-0"
+          style={{ rotateX: pitch }}
+        >
+          {leaves.map((leaf, index) => (
+            <Leaf index={index} key={leaf} pose={pose} src={src} />
           ))}
-        </span>
+          <motion.img
+            alt=""
+            className="absolute inset-0 size-full object-cover [transform:translateZ(0.1px)]"
+            draggable={false}
+            src={src}
+            style={{ opacity: flat }}
+          />
+        </motion.span>
       </span>
     </button>
   );
 }
 
-// All panel centres lie on the same depth plane. Project the centre spacing
-// from the hinge angle so neighbouring edges coincide even during reversals.
 function Leaf({
-  side,
   index,
-  angle,
+  pose,
   src,
-  shade,
 }: {
-  side: number;
   index: number;
-  angle: import("motion/react").MotionValue<number>;
+  pose: MotionValue<ReturnType<typeof atlasHinges>>;
   src: string;
-  shade: import("motion/react").MotionValue<number>;
 }) {
-  const fold = useTransform(
-    angle,
-    (a) =>
-      `translateX(${100 * side * Math.cos((a * Math.PI) / 180)}%) rotateY(${index % 2 ? a : -a}deg)`
+  const transform = useTransform(pose, (panels) => {
+    const { degrees, x, z } = panels[index];
+    return `translate3d(${400 * x}%,0,${100 * z}cqw) rotateY(${degrees}deg)`;
+  });
+  const shadow = useTransform(
+    pose,
+    (panels) =>
+      (Math.abs(panels[index].degrees) / 76) * (index % 2 ? 0.41 : 0.13)
   );
   return (
     <motion.span
-      className="absolute top-0 left-[37.5%] h-full w-1/4"
-      style={{ transform: fold }}
+      className="absolute inset-y-0 left-0 w-1/4 origin-left"
+      data-atlas-leaf={index}
+      style={{ transform }}
     >
-      <span className="absolute -inset-x-px inset-y-0 overflow-hidden">
+      <span className="absolute inset-0 overflow-hidden bg-card">
         <img
           alt=""
+          className="absolute inset-y-0 h-full w-[400%] max-w-none object-cover"
           draggable={false}
           src={src}
-          className="absolute top-0 h-full w-[400%] max-w-none object-cover"
           style={{ left: `${-100 * index}%` }}
         />
         <motion.span
-          style={{ opacity: shade }}
-          className={cn(
-            "absolute inset-0 bg-linear-to-r",
-            index % 2
-              ? "from-smooth-1000 to-smooth-1000/30"
-              : "from-transparent to-on-brand/70"
-          )}
+          className="absolute inset-0 bg-linear-to-r from-smooth-1000/20 to-smooth-1000"
+          style={{ opacity: shadow }}
         />
+        {index > 0 && (
+          <motion.span
+            className="absolute inset-y-0 left-0 w-px bg-foreground"
+            style={{ opacity: shadow }}
+          />
+        )}
       </span>
     </motion.span>
   );
