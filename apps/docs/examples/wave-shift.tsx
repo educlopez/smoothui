@@ -1,50 +1,66 @@
 "use client";
-import WaveShift from "@repo/smoothui/components/wave-shift";
-import { Moon, Sun } from "lucide-react";
-import { useState } from "react";
-import { DemoOptionSelect, DemoOptionsPanel } from "./demo-options";
 
-const modes = ["up", "right", "center"] as const;
+import WaveShift, {
+  type WaveShiftProps,
+} from "@repo/smoothui/components/wave-shift";
+import Image from "next/image";
+import { useState } from "react";
+import { preload } from "react-dom";
+import { DemoOptionSelect, DemoOptionsPanel } from "./demo-options";
+import { GALLERY_ART } from "./shared/gallery-art";
+
+const directions = [
+  { label: "Up", value: "up" },
+  { label: "Right", value: "right" },
+  { label: "Center", value: "center" },
+] as const;
+
 export default function WaveShiftDemo() {
-  const [mode, setMode] = useState<(typeof modes)[number]>("up");
+  const [direction, setDirection] = useState<WaveShiftProps["direction"]>("up");
   const [on, setOn] = useState(false);
-  const toggle = () => setOn((value) => !value);
+  const scene = on ? GALLERY_ART.coast : GALLERY_ART.glacier;
+  preload(GALLERY_ART.coast.src, { as: "image" });
+  preload(GALLERY_ART.glacier.src, { as: "image" });
+
   return (
-    <div className="flex flex-col items-center justify-center gap-4">
+    <div className="grid min-h-80 w-full min-w-0 grid-cols-[minmax(0,1fr)] place-items-center px-6 py-7">
       <button
-        aria-label="Night mode"
+        aria-label="Switch coastline"
         aria-pressed={on}
+        className="focus-ring block w-full max-w-lg cursor-pointer rounded-2xl outline-none"
+        onClick={() => setOn((value) => !value)}
         type="button"
-        className="focus-ring rounded-3xl outline-none"
-        onClick={toggle}
       >
-        <WaveShift scene={Number(on)} direction={mode} className="rounded-3xl">
-          <div
-            className={
-              on
-                ? "grid h-36 w-60 place-items-center bg-foreground text-background"
-                : "grid h-36 w-60 place-items-center bg-primary text-primary-foreground"
-            }
-          >
-            {on ? (
-              <Moon aria-label="Night" size={52} />
-            ) : (
-              <Sun aria-label="Day" size={52} />
-            )}
-          </div>
+        <WaveShift
+          className="aspect-video rounded-2xl"
+          direction={direction}
+          scene={Number(on)}
+        >
+          <Image
+            alt={scene.alt}
+            className="size-full object-cover"
+            draggable={false}
+            height={560}
+            loading="eager"
+            src={scene.src}
+            unoptimized
+            width={900}
+          />
         </WaveShift>
       </button>
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Direction"
-          options={modes.map((value) => ({ label: value, value }))}
-          value={mode}
           onChange={(event) => {
-            const next = modes.find((value) => value === event.target.value);
+            const next = directions.find(
+              ({ value }) => value === event.target.value
+            );
             if (next) {
-              setMode(next);
+              setDirection(next.value);
             }
           }}
+          options={directions}
+          value={direction ?? "up"}
         />
       </DemoOptionsPanel>
     </div>

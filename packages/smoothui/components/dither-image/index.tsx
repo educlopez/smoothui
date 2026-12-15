@@ -239,6 +239,10 @@ const RasterImage = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<RenderStatus>("loading");
+  const [source, setSource] = useState<{
+    src: string;
+    image: HTMLImageElement;
+  }>();
   const [isRevealed, setIsRevealed] = useState(false);
 
   const paletteKey = palette?.join("|") ?? "";
@@ -252,8 +256,44 @@ const RasterImage = ({
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    return () => {
+      if (canvas) {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    };
+  }, []);
+
+  // Loading and raster settings have independent lifecycles. Changing the
+  // pixel size or ink does not reload the same source or clear the last frame.
+  useEffect(() => {
+    const image = new Image();
+    let active = true;
+    setStatus("loading");
+    image.crossOrigin = "anonymous";
+    image.decoding = "async";
+    image.onload = () => {
+      if (active) {
+        setSource({ image, src });
+      }
+    };
+    image.onerror = () => {
+      if (active) {
+        setStatus("fallback");
+      }
+    };
+    image.src = src;
+    return () => {
+      active = false;
+      image.onload = null;
+      image.onerror = null;
+    };
+  }, [src]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
     const container = containerRef.current;
-    if (!(canvas && container)) {
+    if (!(canvas && container && source?.src === src)) {
       return;
     }
 
@@ -272,14 +312,24 @@ const RasterImage = ({
       return;
     }
 
-    let isCancelled = false;
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.decoding = "async";
+    const { image } = source;
 
     const render = () => {
-      const gridWidth = Math.max(1, Math.round(width / safePixelSize));
-      const gridHeight = Math.max(1, Math.round(height / safePixelSize));
+      const pixelBudget = 1_000_000;
+      const scaleToBudget = Math.min(
+        1,
+        Math.sqrt(
+          pixelBudget / Math.max(1, (width * height) / safePixelSize ** 2)
+        )
+      );
+      const gridWidth = Math.max(
+        1,
+        Math.round((width * scaleToBudget) / safePixelSize)
+      );
+      const gridHeight = Math.max(
+        1,
+        Math.round((height * scaleToBudget) / safePixelSize)
+      );
       grid.width = gridWidth;
       grid.height = gridHeight;
       gridContext.clearRect(0, 0, gridWidth, gridHeight);
@@ -304,6 +354,12 @@ const RasterImage = ({
 
       const frame = gridContext.getImageData(0, 0, gridWidth, gridHeight);
       const values = readLuminance(frame.data);
+      const sourceValues =
+        sourceColor &&
+        !resolvedPalette &&
+        (algorithm === "floyd-steinberg" || algorithm === "atkinson")
+          ? values.slice()
+          : values;
       let quantised: Uint8Array;
       if (algorithm === "floyd-steinberg") {
         quantised = diffuse(
@@ -334,9 +390,9 @@ const RasterImage = ({
         ? resolvedPalette.map((entry) => readCssColor(scratch, entry))
         : readThemeStops(scratch, container);
       if (sourceColor && !resolvedPalette) {
-        const luma = readLuminance(frame.data);
         for (let i = 0; i < quantised.length; i++) {
-          const delta = (quantised[i] / (safeLevels - 1) - luma[i]) * 0.66;
+          const delta =
+            (quantised[i] / (safeLevels - 1) - sourceValues[i]) * 0.66;
           for (let j = 0; j < 3; j++) {
             const offset = i * CHANNELS + j;
             const channel = frame.data[offset];
@@ -350,39 +406,24 @@ const RasterImage = ({
       gridContext.putImageData(frame, 0, 0);
 
       const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-      canvas.width = Math.max(1, Math.round(width * dpr));
-      canvas.height = Math.max(1, Math.round(height * dpr));
+      canvas.width = Math.max(1, Math.min(4096, Math.round(width * dpr)));
+      canvas.height = Math.max(1, Math.min(4096, Math.round(height * dpr)));
       context.imageSmoothingEnabled = false;
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.drawImage(grid, 0, 0, canvas.width, canvas.height);
       setStatus("ready");
     };
 
-    image.onload = () => {
-      if (isCancelled) {
-        return;
-      }
+    const frameId = requestAnimationFrame(() => {
       try {
         render();
       } catch {
         setStatus("fallback");
       }
-    };
-    image.onerror = () => {
-      if (!isCancelled) {
-        setStatus("fallback");
-      }
-    };
-    image.src = src;
+    });
 
     return () => {
-      isCancelled = true;
-      image.onload = null;
-      image.onerror = null;
-      image.src = "";
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      canvas.width = 0;
-      canvas.height = 0;
+      cancelAnimationFrame(frameId);
       grid.width = 0;
       grid.height = 0;
       scratchCanvas.width = 0;
@@ -394,6 +435,7 @@ const RasterImage = ({
     resolvedPalette,
     safeLevels,
     safePixelSize,
+    source,
     sourceColor,
     src,
     width,
@@ -427,7 +469,7 @@ const RasterImage = ({
     };
   }, [progressive, shouldReduceMotion]);
 
-  const isDithered = status === "ready";
+  const isDithered = status === "ready" && source?.src === src;
   const animatesReveal =
     coverage === undefined && progressive && !shouldReduceMotion;
   const progressiveClip =

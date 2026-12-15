@@ -3,6 +3,7 @@
 import { cn } from "@repo/smoothui-utils";
 import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { sampleVideoFrames, videoCover } from "./frame-clock";
 
 /* -------------------------------------------------------------------------- */
 /* Constants                                                                  */
@@ -32,9 +33,6 @@ const BLOOM_BLUR_FACTOR = 1.9;
 const BLOOM_SATURATION_FACTOR = 1.2;
 const BLOOM_OPACITY_FACTOR = 0.6;
 
-const MS_PER_SECOND = 1000;
-const MIN_SAMPLE_RATE = 1;
-const MAX_SAMPLE_RATE = 60;
 const GLOW_FADE_MS = 400;
 const STATIC_GRADIENT_OPACITY_FACTOR = 0.55;
 const HAVE_CURRENT_DATA = 2;
@@ -85,8 +83,8 @@ export interface VideoAmbientProps {
  *
  * Two passes make the effect read: an inner glow scaled just past the player's
  * edges, and a much larger, softer, more saturated bloom behind it. Both are
- * drawn from the same 24×14 grab, so the bleed costs two `drawImage` calls per
- * sample regardless of the video's real resolution.
+ * drawn from the same 24×14 grab, so only one copy touches the decoded video
+ * frame regardless of its original resolution.
  *
  * No pixel data is ever read back, so the effect survives a cross-origin source
  * with no CORS headers. The one thing that can still fail is `drawImage` itself,
@@ -135,36 +133,42 @@ const VideoAmbient = ({
 
   const sampleFrame = useCallback(() => {
     const video = videoRef.current;
-    if (!video || video.readyState < HAVE_CURRENT_DATA) {
+    const canvas = innerCanvasRef.current;
+    const bloom = bloomCanvasRef.current;
+    if (
+      !(video && canvas && bloom) ||
+      video.readyState < HAVE_CURRENT_DATA ||
+      !(video.videoWidth && video.videoHeight)
+    ) {
+      return;
+    }
+    const ctx = canvas.getContext("2d");
+    const outer = bloom.getContext("2d");
+    if (!(ctx && outer)) {
       return;
     }
     const extraGain = Math.max(0, gain - 1);
-    const canvases = [innerCanvasRef.current, bloomCanvasRef.current];
-    for (const canvas of canvases) {
-      const ctx = canvas?.getContext("2d");
-      if (!(canvas && ctx)) {
-        continue;
-      }
-      try {
+    const crop = videoCover(
+      video.videoWidth,
+      video.videoHeight,
+      video.clientWidth || video.videoWidth,
+      video.clientHeight || video.videoHeight
+    );
+    try {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      ctx.drawImage(video, ...crop, 0, 0, canvas.width, canvas.height);
+      if (extraGain > 0) {
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = Math.min(1, extraGain);
+        ctx.drawImage(canvas, 0, 0);
         ctx.globalCompositeOperation = "source-over";
         ctx.globalAlpha = 1;
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        if (extraGain > 0) {
-          // Composited onto itself with `lighter`, the frame gains light rather
-          // than paint. Without this the glow reads as a tint over whatever it
-          // sits on — the difference between a lamp and a coloured filter.
-          ctx.globalCompositeOperation = "lighter";
-          ctx.globalAlpha = extraGain;
-          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-          ctx.globalCompositeOperation = "source-over";
-          ctx.globalAlpha = 1;
-        }
-      } catch {
-        // A few strict configurations throw on drawImage for a tainted
-        // cross-origin source — the static fallback below takes over.
-        setIsBlocked(true);
-        return;
       }
+      outer.drawImage(canvas, 0, 0);
+    } catch {
+      setIsBlocked(true);
+      return;
     }
     if (!hasFrameRef.current) {
       hasFrameRef.current = true;
@@ -231,28 +235,28 @@ const VideoAmbient = ({
       document.removeEventListener("visibilitychange", handleVisibility);
   }, []);
 
-  // Reduced motion draws exactly one frame and stops there: the glow stays
-  // present, it just never moves again.
+  // Prime the still before playback, also when the source starts paused.
   useEffect(() => {
-    if (!(glow && shouldReduceMotion)) {
+    if (!glow || isBlocked) {
       return;
     }
     const video = videoRef.current;
     if (!video) {
       return;
     }
-    if (video.readyState >= HAVE_CURRENT_DATA) {
-      sampleFrame();
-      return;
+    sampleFrame();
+    video.addEventListener("loadeddata", sampleFrame);
+    if (!shouldReduceMotion) {
+      video.addEventListener("seeked", sampleFrame);
     }
-    video.addEventListener("loadeddata", sampleFrame, { once: true });
-    return () => video.removeEventListener("loadeddata", sampleFrame);
-  }, [glow, sampleFrame, shouldReduceMotion]);
+    return () => {
+      video.removeEventListener("loadeddata", sampleFrame);
+      video.removeEventListener("seeked", sampleFrame);
+    };
+  }, [glow, isBlocked, sampleFrame, shouldReduceMotion]);
 
   // Sampling only runs while there is something worth sampling: playing, on
-  // screen, and the tab actually visible. The loop is rAF-driven and throttled
-  // rather than interval-driven so it never fires on a frame the browser is
-  // already dropping.
+  // screen, and the tab actually visible.
   useEffect(() => {
     const isWorthSampling =
       glow &&
@@ -260,24 +264,11 @@ const VideoAmbient = ({
       isPlaying &&
       isOnScreen &&
       isTabVisible;
-    if (!isWorthSampling) {
+    const video = videoRef.current;
+    if (!(isWorthSampling && video)) {
       return;
     }
-    const minDelta =
-      MS_PER_SECOND /
-      Math.min(MAX_SAMPLE_RATE, Math.max(MIN_SAMPLE_RATE, sampleRate));
-    let frameId = 0;
-    let lastSampleAt = 0;
-    const tick = (now: number) => {
-      frameId = requestAnimationFrame(tick);
-      if (now - lastSampleAt < minDelta) {
-        return;
-      }
-      lastSampleAt = now;
-      sampleFrame();
-    };
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
+    return sampleVideoFrames(video, sampleRate, sampleFrame);
   }, [
     glow,
     isBlocked,
@@ -300,7 +291,7 @@ const VideoAmbient = ({
         >
           {/* Outer bloom: bigger, softer, more saturated. */}
           <canvas
-            className="absolute inset-0 size-full"
+            className="absolute inset-0 size-full motion-reduce:transition-none!"
             height={SAMPLE_HEIGHT}
             ref={bloomCanvasRef}
             style={{
@@ -313,7 +304,7 @@ const VideoAmbient = ({
           />
           {/* Inner glow: hugs the player, carries the colour. */}
           <canvas
-            className="absolute inset-0 size-full"
+            className="absolute inset-0 size-full motion-reduce:transition-none!"
             height={SAMPLE_HEIGHT}
             ref={innerCanvasRef}
             style={{
@@ -331,7 +322,7 @@ const VideoAmbient = ({
       {glow ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
+          className="pointer-events-none absolute inset-0 z-0 motion-reduce:transition-none!"
           style={{
             opacity: showFallbackGlow ? 1 : 0,
             transition: glowTransition,
@@ -365,11 +356,15 @@ const VideoAmbient = ({
 
       <video
         aria-label={alt}
-        autoPlay={effectiveAutoPlay}
         className="relative z-10 block size-full object-cover"
         controls={controls}
         loop={loop}
         muted={muted}
+        onEmptied={() => {
+          hasFrameRef.current = false;
+          setHasFrame(false);
+          setIsBlocked(false);
+        }}
         playsInline
         poster={poster}
         ref={videoRef}

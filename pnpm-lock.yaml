@@ -3950,6 +3950,9 @@ importers:
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
+      lucide-react:
+        specifier: ^0.555.0
+        version: 0.555.0(react@19.2.6)
       motion:
         specifier: ^12.23.25
         version: 12.38.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -9054,9 +9057,6 @@ importers:
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
-      motion:
-        specifier: ^12.23.25
-        version: 12.38.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       react:
         specifier: ^19.2.1
         version: 19.2.6
@@ -12402,34 +12402,6 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  packages/smoothui/components/voice-tide:
-    dependencies:
-      '@repo/smoothui-utils':
-        specifier: workspace:*
-        version: link:../../../smoothui-utils
-      motion:
-        specifier: ^12.23.25
-        version: 12.38.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react:
-        specifier: ^19.2.1
-        version: 19.2.6
-      react-dom:
-        specifier: ^19.2.1
-        version: 19.2.6(react@19.2.6)
-    devDependencies:
-      '@repo/typescript-config':
-        specifier: workspace:*
-        version: link:../../../typescript-config
-      '@types/react':
-        specifier: ^19.2.7
-        version: 19.2.14
-      '@types/react-dom':
-        specifier: ^19.2.3
-        version: 19.2.3(@types/react@19.2.14)
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
-
   packages/smoothui/components/wallet-card:
     dependencies:
       '@repo/smoothui-utils':
@@ -12491,6 +12463,9 @@ importers:
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
+      gsap:
+        specifier: ^3.15.0
+        version: 3.15.0
       motion:
         specifier: ^12.23.25
         version: 12.38.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)

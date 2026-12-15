@@ -2,8 +2,6 @@
 title: Progressive Blur
 description: A gradient blur built from stacked backdrop-filter layers, each masked by a shifted gradient, so the blur ramps smoothly instead of cutting off at a hard edge.
 icon: Aperture
-dependencies:
-  - motion.dev
 installer: progressive-blur
 ---
 
@@ -11,6 +9,8 @@ installer: progressive-blur
 
 - Stacked layers where every step doubles the blur radius and is masked by a gradient shifted one band further
 - Five ramp directions: `top`, `bottom`, `left`, `right` and `radial`
+- Set `extent` to a percentage to leave the center untouched; for a scroll edge, start around 30.
+- Pass the scroll viewport as `scrollRef` and set `direction="auto"` to show the blur only on edges with more content. At the end of the scroll, that edge becomes clear.
 - `layers` between 2 and 12 — more layers means a smoother, more expensive ramp
 - `intensity` dials the whole veil down without touching the blur radii
 - Pure CSS: `backdrop-filter` plus `mask-image`, with no `requestAnimationFrame` and no scroll listeners
@@ -43,7 +43,7 @@ placed on top of the ramp keep working.
 
 ### Reduced Motion
 
-This component respects `prefers-reduced-motion` via `useReducedMotion` from Motion. The blur itself is static and always safe, but when reduced motion is preferred the optional mount fade-in is skipped entirely: the stack is painted at full opacity on the first frame with no opacity transition.
+The blur itself is static. A CSS media query skips the optional mount fade-in when reduced motion is preferred, so the stack paints at full opacity on the first frame.
 
 ## Props
 

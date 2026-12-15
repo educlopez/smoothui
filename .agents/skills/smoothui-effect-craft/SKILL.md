@@ -29,7 +29,6 @@ primary effect per region. Do not layer a moving rim over a moving reflection.
 | --- | --- | --- | --- |
 | Waiting or active perimeter | prism-beam | active, reverse, glow, spectrum, thickness 1–8 | still gradient |
 | Connected droplets | liquid-cluster | expanded, layout row or fan | final positions |
-| Recording or playback | voice-tide | level 0–1 or peaks and progress 0–1 | static level |
 | Scene handoff | wave-shift | scene, direction up/right/center, origin 0–100 | next scene |
 | Material highlight | alloy-surface | finish silver/rose/titanium | fixed light |
 | Photo comparison | lenticular-print | value 0–100, strips 4–32 | direct scrub |

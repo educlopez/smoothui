@@ -15,7 +15,6 @@ export function librarySources() {
     gradient: source("gradient.tsx"),
     pass: source("pass.tsx"),
     reactions: source("reactions.tsx"),
-    voice: source("voice.tsx"),
     water: source("water.tsx"),
   };
 }

@@ -838,8 +838,10 @@ export const recipes = new Map([
   ["liquid-cluster", { ...click(/^Spread droplets$/), poster: 0 }],
   ["motion-switch", { ...click(/^Next track$/), minDelta: 0.008 }],
   ["prism-beam", { kind: "auto", minDelta: 0.005 }],
-  ["voice-tide", { kind: "auto", minDelta: 0.008, ms: 4200 }],
-  ["wave-shift", { ...click(/^Night mode$/), poster: 0 }],
+  [
+    "wave-shift",
+    { ...click(/^Switch coastline$/), mode: "example", poster: 0 },
+  ],
   ["ai-orb-face", { ...click(/^Play agent turn$/), ms: 3900, poster: 0 }],
   ["pagination", click(/^Go to next page$/)],
   ["button-copy", click(/^Copy$/i)],
@@ -1390,11 +1392,20 @@ recipes.set("page-preloader", { kind: "auto", ms: 3300 });
 recipes.set(
   "parallax-layers",
   decisive({
-    kind: "pointer",
+    kind: "scroll",
+    mode: "example",
     ms: 2800,
+    scrollStep: 36,
     selector: '[aria-label="Layered landscape"]',
   })
 );
+recipes.set("progressive-blur", {
+  kind: "scroll",
+  minDelta: 0.001,
+  mode: "example",
+  ms: 2800,
+  scrollStep: 72,
+});
 recipes.set("shader-tint", decisive({ ...click(/^Sparkbites$/), ms: 3000 }));
 recipes.set(
   "time-machine-stack",
@@ -1597,4 +1608,23 @@ recipes.set("stream-funnel", {
     { delay: 790, name: "Rehab" },
     { delay: 790, name: "Day ward" },
   ],
+});
+
+recipes.set("coverflow-carousel", {
+  dragPath: [
+    { dx: -74, dy: 0, hold: 190 },
+    { dx: -126, dy: 0, hold: 120 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  mode: "example",
+  ms: 3100,
+  selector: "[data-coverflow-drag]",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("video-ambient", {
+  kind: "auto",
+  minDelta: 0.001,
+  mode: "example",
+  ms: 4300,
 });

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import {
   type Canvas2DMock,
+  flushFrame,
   installCanvas2DMock,
   installIntersectionObserverMock,
   installMediaElementMock,
@@ -59,7 +60,8 @@ describe("DitherImage dither pass", () => {
 
   /** Renders and lets the stubbed image decode. */
   const setup = async (
-    props: Partial<Parameters<typeof DitherImage>[0]> = {}
+    props: Partial<Parameters<typeof DitherImage>[0]> = {},
+    expectRaster = true
   ) => {
     const result = render(
       <DitherImage
@@ -74,6 +76,10 @@ describe("DitherImage dither pass", () => {
     await act(async () => {
       await Promise.resolve();
     });
+    if (expectRaster) {
+      act(() => flushFrame());
+      expect(canvas2d.contexts[2]?.putImageData).toHaveBeenCalled();
+    }
     return result;
   };
 
@@ -223,9 +229,9 @@ describe("DitherImage dither pass", () => {
     uninstallMediaElementMock();
     installMediaElementMock({ fail: true });
 
-    await setup();
-
-    expect(canvas2d.contexts[2]?.putImageData).not.toHaveBeenCalled();
+    const { getByAltText } = await setup({}, false);
+    expect(getByAltText("A photo")).toBeVisible();
+    expect(canvas2d.contexts).toHaveLength(0);
   });
 });
 

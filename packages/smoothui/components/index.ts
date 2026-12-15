@@ -777,7 +777,6 @@ export {
 export { default as VelvetOrbit, type VelvetOrbitProps } from "./velvet-orbit";
 export { default as VideoAmbient } from "./video-ambient";
 export { default as VideoModal } from "./video-modal";
-export { default as VoiceTide, type VoiceTideProps } from "./voice-tide";
 export { default as WalletCard } from "./wallet-card";
 export { default as WarpedCircleTransition } from "./warped-circle-transition";
 export { default as WaveShift, type WaveShiftProps } from "./wave-shift";

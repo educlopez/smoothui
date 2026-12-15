@@ -1,9 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import LiquidCluster from "../../liquid-cluster";
 import PrismBeam from "../../prism-beam";
-import VoiceTide from "../../voice-tide";
 import WaveShift from "../../wave-shift";
 import MotionSwitch, { switchPresets } from "..";
 
@@ -22,16 +20,6 @@ describe("Motion library contracts", () => {
     expect(screen.getAllByText("Pick")).toHaveLength(1);
   });
 
-  it("highlights played bars without leaking invalid peaks into styles", () => {
-    const peaks = [Number.NaN, 0.5, 2];
-    const { container, rerender } = render(
-      <VoiceTide peaks={peaks} progress={0} />
-    );
-    expect(container.querySelectorAll(".opacity-40")).toHaveLength(31);
-    expect(container.innerHTML).not.toContain("NaN");
-    rerender(<VoiceTide peaks={peaks} progress={1} />);
-    expect(container.querySelectorAll(".opacity-40")).toHaveLength(0);
-  });
   it("gives each droplet group its own filter", () => {
     const { container } = render(
       <>
@@ -44,16 +32,6 @@ describe("Motion library contracts", () => {
       (filter) => filter.id
     );
     expect(new Set(filters).size).toBe(2);
-  });
-  it("clamps audio samples and ignores non-finite inputs", () => {
-    const sample = (level: number) => (
-      <VoiceTide level={level} state="listening" />
-    );
-    const idle = renderToStaticMarkup(sample(Number.NaN));
-    expect(renderToStaticMarkup(sample(-2))).toBe(idle);
-    const full = renderToStaticMarkup(sample(1));
-    expect(full).not.toBe(idle);
-    expect(renderToStaticMarkup(sample(42))).toBe(full);
   });
   it("keeps outgoing content inert during overlap", () => {
     preference.reduce = false;

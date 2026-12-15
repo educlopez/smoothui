@@ -22,7 +22,7 @@ const collections = {
       "emboss-surface",
     ],
     Optics: ["lenticular-print", "paper-fan"],
-    Voice: ["voice-tide", "ai-orb-face", "siri-orb"],
+    Voice: ["ai-orb-face", "siri-orb"],
     Waves: [
       "wave-shift",
       "warped-circle-transition",

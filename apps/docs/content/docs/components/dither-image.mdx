@@ -18,6 +18,7 @@ installer: dither-image
 - `levels` from `2` to `8` builds the tone ramp, so you get one-bit, tri-tone or eight-step results from the same source
 - `palette` accepts any list of CSS colours and is resampled across `levels`. With `sourceColor={false}`, the default ramp follows theme foreground and background.
 - Canvas 2D pipeline: the image is drawn downscaled to the `pixelSize` grid, quantised over `ImageData`, then upscaled with `imageSmoothingEnabled = false` for crisp blocks
+- Canvas 2D reuses the loaded image across raster settings and leaves the previous frame visible while repainting that same image.
 - `devicePixelRatio` aware backing store, capped at 2× so large images stay cheap
 - `progressive` wipes the dithered pass in when the image enters the viewport, driven by an `IntersectionObserver` that disconnects after the first hit
 - Graceful degradation: a cross-origin failure, a decode error or an unavailable 2D context leaves the plain `<img>` visible
