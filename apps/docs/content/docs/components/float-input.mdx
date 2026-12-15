@@ -10,7 +10,7 @@ installer: float-input
 
 ## Features
 
-Smooth focus animations with floating labels and optional leading icons.
+A floating label that stays above a filled field, with optional leading icons and support for native types, autocomplete, and validation attributes.
 
 ## Variants
 
@@ -34,17 +34,16 @@ Username field with a user icon — good for registration flows.
 
 | Attribute | Element | Purpose |
 |-----------|---------|---------|
-| `aria-label` | Input | Provides an accessible name matching the label text |
 | `aria-hidden="true"` | Icon container | Hides the decorative icon from screen readers |
 
 ### Screen Reader
 
 - The floating label is programmatically associated with the input via `htmlFor` and `id`
-- The `aria-label` attribute provides an accessible name for assistive technologies
+- Use native attributes such as `aria-describedby` and `aria-invalid` to connect form feedback to the field.
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the floating label transitions are applied instantly without animation.
+The label changes position immediately when reduced motion is preferred.
 
 ## Props
 

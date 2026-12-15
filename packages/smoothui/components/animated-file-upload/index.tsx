@@ -1,9 +1,14 @@
 "use client";
 
-import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useIsPresent,
+  useReducedMotion,
+} from "motion/react";
+import { useId, useRef, useState } from "react";
+import { DURATION_INSTANT, EASE_OUT, SPRING_SNAPPY } from "../../lib/animation";
 
 export interface AnimatedFileUploadProps {
   accept?: string;
@@ -13,28 +18,6 @@ export interface AnimatedFileUploadProps {
   multiple?: boolean;
   onFilesSelected: (files: File[]) => void;
 }
-
-/* ─────────────────────────────────────────────────────────
- * ANIMATION STORYBOARD
- *
- *    0ms   drop zone visible, dashed border idle
- *  drag    zone scales 1.02, border goes primary, icon floats up
- *  drop    icon bounces back, file rows slide in staggered
- * remove   file row slides out right + fades
- * layout   remaining files reorder with layout animation
- * ───────────────────────────────────────────────────────── */
-
-const SPRING = {
-  bounce: 0.1,
-  duration: 0.25,
-  type: "spring" as const,
-};
-
-const SPRING_BOUNCY = {
-  bounce: 0.2,
-  duration: 0.3,
-  type: "spring" as const,
-};
 
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) {
@@ -46,53 +29,109 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function FileIcon() {
+const fileId = (file: File) =>
+  JSON.stringify([file.name, file.size, file.lastModified, file.type]);
+
+function matchesAccept(file: File, accepted: string[]) {
+  const name = file.name.toLowerCase();
+  const type = file.type.toLowerCase();
+  return (
+    accepted.length === 0 ||
+    accepted.some((rule) => {
+      if (rule.startsWith(".")) {
+        return name.endsWith(rule);
+      }
+      return rule.endsWith("/*")
+        ? type.startsWith(rule.slice(0, -1))
+        : type === rule;
+    })
+  );
+}
+
+function formatAccept(rule: string) {
+  switch (rule) {
+    case "image/*":
+      return "Images";
+    case "audio/*":
+      return "Audio";
+    case "video/*":
+      return "Video";
+    case "application/pdf":
+      return "PDF";
+    default:
+      return rule.startsWith(".") ? rule.slice(1).toUpperCase() : rule;
+  }
+}
+
+function Icon({ kind }: { kind: "file" | "remove" | "upload" }) {
+  const path = {
+    file: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6",
+    remove: "m7 7 10 10M17 7 7 17",
+    upload: "M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3",
+  };
   return (
     <svg
       aria-hidden="true"
-      className="h-4 w-4 text-muted-foreground"
+      className="size-4"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.7"
       viewBox="0 0 24 24"
     >
-      <path
-        d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d={path[kind]} />
     </svg>
   );
 }
 
-function UploadIcon({ isDragOver }: { isDragOver: boolean }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  const iconAnimate = isDragOver ? { scale: 1.15, y: -4 } : { scale: 1, y: 0 };
-
+function FileRow({
+  disabled,
+  file,
+  onRemove,
+}: {
+  disabled: boolean;
+  file: File;
+  onRemove: () => void;
+}) {
+  const present = useIsPresent();
+  const reduce = useReducedMotion();
   return (
-    <motion.div
-      animate={shouldReduceMotion ? undefined : iconAnimate}
-      transition={shouldReduceMotion ? { duration: 0 } : SPRING_BOUNCY}
+    <motion.li
+      animate={{ opacity: 1, x: 0 }}
+      className="flex items-center gap-2 rounded-lg border border-border bg-card p-1.5 ps-2.5"
+      exit={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+      inert={!present}
+      initial={reduce ? false : { opacity: 0, x: -8 }}
+      layout={reduce ? false : "position"}
+      transition={
+        reduce ? DURATION_INSTANT : { duration: 0.18, ease: EASE_OUT }
+      }
     >
-      <svg
-        aria-hidden="true"
-        className={cn(
-          "mb-3 h-10 w-10 transition-colors duration-200",
-          isDragOver ? "text-foreground" : "text-muted-foreground"
-        )}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.5}
-        viewBox="0 0 24 24"
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary text-muted-foreground">
+        <Icon kind="file" />
+      </span>
+      <span className="grid min-w-0 flex-1">
+        <span
+          className="truncate font-medium text-foreground text-sm"
+          title={file.name}
+        >
+          {file.name}
+        </span>
+        <span className="text-muted-foreground text-xs">
+          {formatFileSize(file.size)}
+        </span>
+      </span>
+      <button
+        aria-label={`Remove ${file.name}`}
+        className="focus-ring state-transition grid size-10 shrink-0 place-items-center rounded-md text-muted-foreground outline-none enabled:hover:bg-muted disabled:opacity-50"
+        disabled={disabled}
+        onClick={onRemove}
+        type="button"
       >
-        <path
-          d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </motion.div>
+        <Icon kind="remove" />
+      </button>
+    </motion.li>
   );
 }
 
@@ -104,264 +143,162 @@ export default function AnimatedFileUpload({
   className,
   disabled = false,
 }: AnimatedFileUploadProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [isDragOver, setIsDragOver] = useState(false);
+  const reduce = useReducedMotion();
+  const input = useRef<HTMLInputElement>(null);
+  const control = useRef<HTMLButtonElement>(null);
+  const dragDepth = useRef(0);
+  const [dragging, setDragging] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const dragCounter = useRef(0);
+  const [errors, setErrors] = useState<string[]>([]);
+  const descriptionId = useId();
+  const accepted = (accept ?? "")
+    .split(",")
+    .map((rule) => rule.trim().toLowerCase())
+    .filter(Boolean);
 
-  const validateFiles = useCallback(
-    (newFiles: File[]): File[] => {
-      setError(null);
-      if (maxSize) {
-        const oversized = newFiles.filter((f) => f.size > maxSize);
-        if (oversized.length > 0) {
-          setError(
-            `${oversized.length} file(s) exceed the ${formatFileSize(maxSize)} limit`
-          );
-          return newFiles.filter((f) => f.size <= maxSize);
-        }
-      }
-      return newFiles;
-    },
-    [maxSize]
-  );
-
-  const handleFiles = useCallback(
-    (newFiles: File[]) => {
-      const valid = validateFiles(newFiles);
-      if (valid.length === 0) {
-        return;
-      }
-      const updated = multiple ? [...files, ...valid] : valid.slice(0, 1);
-      setFiles(updated);
-      onFilesSelected(updated);
-    },
-    [files, multiple, onFilesSelected, validateFiles]
-  );
-
-  const removeFile = useCallback(
-    (index: number) => {
-      const updated = files.filter((_, i) => i !== index);
-      setFiles(updated);
-      onFilesSelected(updated);
-    },
-    [files, onFilesSelected]
-  );
-
-  const handleDragEnter = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      if (disabled) {
-        return;
-      }
-      dragCounter.current += 1;
-      setIsDragOver(true);
-    },
-    [disabled]
-  );
-
-  const handleDragLeave = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    dragCounter.current -= 1;
-    if (dragCounter.current === 0) {
-      setIsDragOver(false);
-    }
-  }, []);
-
-  const handleDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-  }, []);
-
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      dragCounter.current = 0;
-      setIsDragOver(false);
-      if (disabled) {
-        return;
-      }
-      const droppedFiles = Array.from(e.dataTransfer.files);
-      handleFiles(droppedFiles);
-    },
-    [disabled, handleFiles]
-  );
-
-  const handleClick = () => {
-    if (!disabled) {
-      inputRef.current?.click();
-    }
+  const update = (next: File[]) => {
+    setFiles(next);
+    onFilesSelected(next);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if ((e.key === "Enter" || e.key === " ") && !disabled) {
-      e.preventDefault();
-      inputRef.current?.click();
+  const select = (incoming: File[]) => {
+    if (disabled || incoming.length === 0) {
+      return;
     }
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = e.target.files ? Array.from(e.target.files) : [];
-    handleFiles(selected);
-    if (inputRef.current) {
-      inputRef.current.value = "";
+    const candidates = incoming.filter((file) => matchesAccept(file, accepted));
+    const valid =
+      maxSize === undefined
+        ? candidates
+        : candidates.filter((file) => file.size <= maxSize);
+    const rejected = incoming.length - candidates.length;
+    const oversized = candidates.length - valid.length;
+    const messages: string[] = [];
+    if (rejected) {
+      messages.push(
+        rejected === 1
+          ? "This file type is not accepted."
+          : `${rejected} file types are not accepted.`
+      );
     }
+    if (oversized && maxSize !== undefined) {
+      const limit = formatFileSize(maxSize);
+      messages.push(
+        oversized === 1
+          ? `This file exceeds the ${limit} limit.`
+          : `${oversized} files exceed the ${limit} limit.`
+      );
+    }
+    setErrors(messages);
+    if (valid.length === 0) {
+      return;
+    }
+    if (!multiple) {
+      update(valid.slice(0, 1));
+      return;
+    }
+    const unique = new Map(
+      [...files, ...valid].map((file) => [fileId(file), file])
+    );
+    update([...unique.values()]);
   };
 
   return (
-    <div className={cn("w-full space-y-3", className)}>
-      {/* The dropzone below is the control: it owns the accessible name and the
-          keyboard activation. This input is only ever clicked through the ref,
-          so it sits outside the dropzone and out of the accessibility tree —
-          nested inside it, it was an unlabelled field within another control. */}
+    <div className={cn("w-full space-y-2", className)}>
       <input
         accept={accept}
-        aria-hidden="true"
-        className="sr-only"
         disabled={disabled}
+        hidden
         multiple={multiple}
-        onChange={handleInputChange}
-        ref={inputRef}
-        tabIndex={-1}
+        onChange={(event) => {
+          select(Array.from(event.currentTarget.files ?? []));
+          event.currentTarget.value = "";
+        }}
+        ref={input}
         type="file"
       />
-
-      <motion.div
-        animate={
-          shouldReduceMotion ? undefined : { scale: isDragOver ? 1.02 : 1 }
-        }
+      <motion.button
+        aria-describedby={descriptionId}
         aria-label="File upload area. Drag and drop files or press to browse"
         className={cn(
-          "relative flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-6 py-10",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          "transition-colors duration-200",
-          isDragOver
-            ? "border-primary bg-primary/5"
-            : "border-muted-foreground/25 hover:border-muted-foreground/40 hover:bg-muted/30",
-          disabled && "pointer-events-none opacity-50"
+          "focus-ring state-transition flex w-full flex-col items-center gap-1.5 rounded-xl border border-dashed px-3 py-6 outline-none enabled:cursor-pointer disabled:opacity-50",
+          dragging && !disabled
+            ? "border-brand bg-brand/10"
+            : "border-input bg-card enabled:hover:bg-muted/50"
         )}
-        onClick={handleClick}
-        onDragEnter={handleDragEnter}
-        onDragLeave={handleDragLeave}
-        onDragOver={handleDragOver}
-        onDrop={handleDrop}
-        onKeyDown={handleKeyDown}
-        role="button"
-        tabIndex={disabled ? -1 : 0}
-        transition={shouldReduceMotion ? { duration: 0 } : SPRING}
+        disabled={disabled}
+        onClick={() => input.current?.click()}
+        onDragEnter={(event) => {
+          event.preventDefault();
+          if (
+            !disabled &&
+            (event.dataTransfer?.types?.includes("Files") ?? true)
+          ) {
+            dragDepth.current += 1;
+            setDragging(true);
+          }
+        }}
+        onDragLeave={() => {
+          dragDepth.current = Math.max(0, dragDepth.current - 1);
+          if (!dragDepth.current) {
+            setDragging(false);
+          }
+        }}
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => {
+          event.preventDefault();
+          dragDepth.current = 0;
+          setDragging(false);
+          select(Array.from(event.dataTransfer.files));
+        }}
+        ref={control}
+        tabIndex={disabled ? -1 : undefined}
+        type="button"
       >
-        <UploadIcon isDragOver={isDragOver} />
-
-        <AnimatePresence initial={false} mode="wait">
-          <motion.p
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            className="font-medium text-foreground text-sm"
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
-            key={isDragOver ? "drop" : "idle"}
-            transition={
-              shouldReduceMotion ? { duration: 0 } : { duration: 0.15 }
-            }
-          >
-            {isDragOver ? "Drop files here" : "Drag & drop or click to upload"}
-          </motion.p>
-        </AnimatePresence>
-        <p className="mt-1 text-muted-foreground text-xs">
-          {accept ? accept.replace(/,/g, ", ") : "Any file type"}
-          {maxSize ? ` \u2022 Max ${formatFileSize(maxSize)}` : null}
+        <motion.span
+          animate={{
+            scale: dragging && !reduce ? 1.08 : 1,
+            y: dragging && !reduce ? -2 : 0,
+          }}
+          className="grid size-9 place-items-center rounded-lg bg-primary text-brand-ink"
+          initial={false}
+          transition={reduce ? DURATION_INSTANT : SPRING_SNAPPY}
+        >
+          <Icon kind="upload" />
+        </motion.span>
+        <span className="font-medium text-sm">
+          {dragging && !disabled ? "Drop files here" : "Choose files"}
+        </span>
+        <span className="text-muted-foreground text-xs" id={descriptionId}>
+          {accepted.length
+            ? [...new Set(accepted.map(formatAccept))].join(", ")
+            : "Any file type"}
+          {maxSize === undefined
+            ? ""
+            : ` · Up to ${formatFileSize(maxSize)} per file`}
+        </span>
+      </motion.button>
+      {errors.length ? (
+        <p className="text-destructive text-sm" role="alert">
+          {errors.join(" ")}
         </p>
-      </motion.div>
-
-      <AnimatePresence>
-        {error ? (
-          <motion.p
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            className="text-destructive text-sm"
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0, transition: { duration: 0 } }
-                : { opacity: 0, y: -4 }
-            }
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
-            role="alert"
-            transition={shouldReduceMotion ? { duration: 0 } : SPRING}
-          >
-            {error}
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
-
-      {files.length > 0 && (
-        <ul aria-label="Selected files" className="space-y-2">
+      ) : null}
+      {files.length ? (
+        <ul aria-label="Selected files" className="space-y-1">
           <AnimatePresence initial={false}>
-            {files.map((file, index) => (
-              <motion.li
-                animate={
-                  shouldReduceMotion
-                    ? { opacity: 1 }
-                    : { opacity: 1, scale: 1, x: 0 }
-                }
-                className="flex items-center gap-3 rounded-md border bg-muted/50 px-3 py-2"
-                exit={
-                  shouldReduceMotion
-                    ? { opacity: 0, transition: { duration: 0 } }
-                    : {
-                        opacity: 0,
-                        scale: 0.95,
-                        transition: { duration: 0.15 },
-                        x: 24,
-                      }
-                }
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, scale: 0.95, x: -16 }
-                }
-                key={`${file.name}-${file.size}-${file.lastModified}`}
-                layout={!shouldReduceMotion}
-                transition={shouldReduceMotion ? { duration: 0 } : SPRING}
-              >
-                <FileIcon />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-foreground text-sm">
-                    {file.name}
-                  </p>
-                  <p className="text-muted-foreground text-xs">
-                    {formatFileSize(file.size)}
-                  </p>
-                </div>
-                <SmoothButton
-                  aria-label={`Remove ${file.name}`}
-                  className="shrink-0 text-muted-foreground"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    removeFile(index);
-                  }}
-                  size="icon-sm"
-                  type="button"
-                  variant="ghost"
-                >
-                  <svg
-                    aria-hidden="true"
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 18L18 6M6 6l12 12"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </SmoothButton>
-              </motion.li>
+            {files.map((file) => (
+              <FileRow
+                disabled={disabled}
+                file={file}
+                key={fileId(file)}
+                onRemove={() => {
+                  control.current?.focus({ preventScroll: true });
+                  update(files.filter((item) => fileId(item) !== fileId(file)));
+                }}
+              />
             ))}
           </AnimatePresence>
         </ul>
-      )}
+      ) : null}
     </div>
   );
 }

@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Try a native floating input, flexible one-time codes, and clearer file selection feedback.",
+    href: "/docs/guides/changelog#form-input-and-file-selection",
+    id: "form-input-and-file-selection",
+    title: "Form input and file selection",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Try keyboard-friendly navigation panels, steadier dock labels, and a refreshed file browser.",
     href: "/docs/guides/changelog#navigation-and-file-browsing",
     id: "navigation-and-file-browsing",
