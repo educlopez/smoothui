@@ -2,7 +2,8 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { DURATION_INSTANT, SPRING_SNAPPY } from "../../lib/animation";
 
 const STORAGE_KEY = "smoothui:breakpoint-indicator:visible";
 const DEFAULT_HOTKEY = "b";
@@ -65,19 +66,14 @@ const getActiveBreakpoint = (
   breakpoints: Breakpoint[],
   width: number
 ): { active: Breakpoint; next: Breakpoint | null } => {
-  const sorted = [...breakpoints].sort((a, b) => a.min - b.min);
   let active: Breakpoint = { min: 0, name: BASE_BREAKPOINT_NAME };
-  let next: Breakpoint | null = sorted[0] ?? null;
-
-  for (let index = 0; index < sorted.length; index += 1) {
-    const candidate = sorted[index];
-    if (width >= candidate.min) {
-      active = candidate;
-      next = sorted[index + 1] ?? null;
+  for (const candidate of breakpoints) {
+    if (width < candidate.min) {
+      return { active, next: candidate };
     }
+    active = candidate;
   }
-
-  return { active, next };
+  return { active, next: null };
 };
 
 const clampPercent = (value: number): number =>
@@ -94,20 +90,36 @@ export default function BreakpointIndicator({
   showSize = true,
 }: BreakpointIndicatorProps) {
   const shouldReduceMotion = useReducedMotion();
-  const [width, setWidth] = useState(0);
-  const [height, setHeight] = useState(0);
-  const [visible, setVisible] = useState<boolean>(readStoredVisibility);
+  const [size, setSize] = useState<{ height: number; width: number }>();
+  const [visible, setVisible] = useState<boolean | undefined>(undefined);
+  const ordered = useMemo(
+    () =>
+      [...breakpoints]
+        .filter(({ min }) => Number.isFinite(min) && min >= 0)
+        .sort((a, b) => a.min - b.min),
+    [breakpoints]
+  );
+  const labelSize = Math.max(
+    BASE_BREAKPOINT_NAME.length,
+    ...ordered.map(({ name }) => name.length)
+  );
 
   useEffect(() => {
-    if (!enabled || typeof document === "undefined") {
+    if (!enabled) {
       return;
     }
+    setVisible(readStoredVisibility());
 
     let frame = 0;
     const measure = () => {
       frame = 0;
-      setWidth(document.documentElement.clientWidth);
-      setHeight(document.documentElement.clientHeight);
+      const { clientHeight: height, clientWidth: width } =
+        document.documentElement;
+      setSize((previous) =>
+        previous?.height === height && previous.width === width
+          ? previous
+          : { height, width }
+      );
     };
 
     const observer = new ResizeObserver(() => {
@@ -136,35 +148,38 @@ export default function BreakpointIndicator({
     const normalizedHotkey = hotkey.toLowerCase();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
-        (event.metaKey || event.ctrlKey) &&
-        event.key.toLowerCase() === normalizedHotkey
+        event.defaultPrevented ||
+        event.repeat ||
+        event.altKey ||
+        event.shiftKey ||
+        !(event.metaKey || event.ctrlKey) ||
+        event.key.toLowerCase() !== normalizedHotkey ||
+        (event.target instanceof HTMLElement &&
+          (event.target.isContentEditable ||
+            event.target.closest("input, textarea, select")))
       ) {
-        event.preventDefault();
-        setVisible((prev) => !prev);
+        return;
+      }
+      event.preventDefault();
+      const next = !visible;
+      setVisible(next);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, String(next));
+      } catch {
+        // The toggle still works when storage is unavailable.
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [enabled, hotkey]);
+  }, [enabled, hotkey, visible]);
 
-  useEffect(() => {
-    if (!enabled) {
-      return;
-    }
-
-    try {
-      window.localStorage.setItem(STORAGE_KEY, String(visible));
-    } catch {
-      // localStorage unavailable (private mode, blocked storage, etc.)
-    }
-  }, [enabled, visible]);
-
-  if (!(enabled && visible)) {
+  if (!(enabled && visible && size)) {
     return null;
   }
 
-  const { active, next } = getActiveBreakpoint(breakpoints, width);
+  const { height, width } = size;
+  const { active, next } = getActiveBreakpoint(ordered, width);
   const rulerPercent = next
     ? clampPercent(((width - active.min) / (next.min - active.min)) * 100)
     : RULER_MAX_PERCENT;
@@ -172,22 +187,24 @@ export default function BreakpointIndicator({
 
   return (
     <div
-      aria-label={`Current breakpoint ${active.name}, viewport ${width} by ${height} pixels`}
-      aria-live="polite"
       className={cn(
-        "z-50 flex items-center gap-2 rounded-full border border-foreground/10 bg-background/95 px-3 py-1.5 font-mono text-foreground text-xs shadow-lg backdrop-blur",
+        "z-50 flex items-center gap-2 rounded-full border border-border bg-card px-2 py-1 font-mono text-foreground text-xs tabular-nums shadow-sm",
         fixed ? "fixed" : "absolute",
         POSITION_CLASSES[position],
         className
       )}
-      role="status"
     >
-      <div className="relative h-4 overflow-hidden">
+      <span className="sr-only" role="status">
+        Current breakpoint {active.name}
+      </span>
+      <div
+        aria-hidden="true"
+        className="relative grid h-6 place-items-center overflow-hidden rounded-full bg-primary px-2"
+        style={{ width: `calc(${labelSize}ch + 1rem)` }}
+      >
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
-            animate={
-              shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }
-            }
+            animate={{ opacity: 1, y: 0 }}
             className="inline-block font-semibold uppercase tracking-wide"
             exit={
               shouldReduceMotion
@@ -198,11 +215,7 @@ export default function BreakpointIndicator({
               shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }
             }
             key={active.name}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { bounce: 0.1, duration: 0.25, type: "spring" }
-            }
+            transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
           >
             {active.name}
           </motion.span>
@@ -210,21 +223,23 @@ export default function BreakpointIndicator({
       </div>
 
       {showSize ? (
-        <span className="text-foreground/60">
-          {width}×{height}
+        <span className="text-muted-foreground">
+          {width} × {height}
         </span>
       ) : null}
 
       {showRuler ? (
         <div aria-hidden="true" className="flex items-center gap-1.5">
-          <div className="h-1 w-16 overflow-hidden rounded-full bg-foreground/10">
-            <div
-              className="h-full bg-foreground/60"
-              style={{ width: `${rulerPercent}%` }}
+          <div className="h-1 w-12 overflow-hidden rounded-full bg-muted">
+            <motion.div
+              animate={{ scaleX: rulerPercent / 100 }}
+              className="h-full w-full origin-left bg-brand rtl:origin-right"
+              initial={false}
+              transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
             />
           </div>
           {next ? (
-            <span className="text-foreground/40">{remainingPx}px</span>
+            <span className="text-muted-foreground">{remainingPx}px</span>
           ) : null}
         </div>
       ) : null}

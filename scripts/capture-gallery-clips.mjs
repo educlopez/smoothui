@@ -369,11 +369,22 @@ async function capture(page, slug, recipe, folder) {
     );
   }
   if (recipe.kind === "reflow") {
-    await page
-      .locator("[data-responsive-block]")
+    const responsive = page.locator("[data-responsive-block]");
+    await responsive
       .contentFrame()
       .locator("#poster-root, [data-live-demo-preview]")
       .waitFor({ timeout: 3300 });
+    if (recipe.reflowFrom) {
+      await responsive.evaluate((node, width) => {
+        Object.assign(node.style, {
+          left: "50%",
+          maxWidth: "none",
+          position: "absolute",
+          transform: "translateX(-50%)",
+          width: `${width}px`,
+        });
+      }, recipe.reflowFrom);
+    }
     await sleep(450);
   }
   if (recipe.zoom) {
