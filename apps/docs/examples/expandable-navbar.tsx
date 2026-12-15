@@ -1,87 +1,88 @@
 "use client";
 
-import type { ExpandableNavbarItem } from "@repo/smoothui/components/expandable-navbar";
 import ExpandableNavbar from "@repo/smoothui/components/expandable-navbar";
-import { ArrowRight, Layers, Palette, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Grid2X2,
+  Layers,
+  ListChecks,
+  SwatchBook,
+} from "lucide-react";
 
-const PRODUCT_LINKS = [
-  { description: "Buttons, inputs, and form controls", label: "Components" },
-  { description: "Ready-made page sections", label: "Blocks" },
-  { description: "Reusable animation hooks", label: "Hooks" },
+const LINKS = [
+  {
+    href: "/docs/components",
+    icon: Grid2X2,
+    label: "Components",
+    text: "Interactive React components",
+  },
+  {
+    href: "/docs/blocks",
+    icon: Layers,
+    label: "Blocks",
+    text: "Page sections ready to compose",
+  },
+  {
+    href: "/docs/templates",
+    icon: SwatchBook,
+    label: "Templates",
+    text: "Complete starter layouts",
+  },
+  {
+    href: "/docs/guides",
+    icon: BookOpen,
+    label: "Guides",
+    text: "Install and customize SmoothUI",
+  },
+  {
+    href: "/docs/guides/changelog",
+    icon: ListChecks,
+    label: "Changelog",
+    text: "Recent updates to the catalogue",
+  },
 ];
 
-const RESOURCE_LINKS = [
-  { description: "Guides and API references", label: "Documentation" },
-  { description: "Live component playground", label: "Showcase" },
-  { description: "Release notes and updates", label: "Changelog" },
-];
+function NavLinks({ from, to }: { from: number; to: number }) {
+  return (
+    <ul className="grid gap-0.5">
+      {LINKS.slice(from, to).map(({ href, icon: Icon, label, text }) => (
+        <li key={href}>
+          <a
+            className="focus-ring state-transition group flex min-h-11 items-center gap-2.5 rounded-lg px-2 py-1.5 outline-none hover:bg-primary"
+            href={href}
+            rel="noopener"
+            target="_blank"
+          >
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-card">
+              <Icon aria-hidden="true" className="size-4 text-brand-ink" />
+            </span>
+            <span className="grid min-w-0 flex-1">
+              <span className="font-medium text-sm">{label}</span>
+              <span className="text-muted-foreground text-xs">{text}</span>
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-3.5 text-muted-foreground"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-const NAV_ITEMS: ExpandableNavbarItem[] = [
-  {
-    id: "product",
-    label: "Product",
-    panel: (
-      <div className="grid grid-cols-3 gap-3">
-        {PRODUCT_LINKS.map((link) => (
-          <div className="flex flex-col gap-1" key={link.label}>
-            <span className="flex items-center gap-1.5 font-medium text-foreground text-sm">
-              <Layers aria-hidden="true" className="size-4 text-brand" />
-              {link.label}
-            </span>
-            <span className="text-muted-foreground text-xs">
-              {link.description}
-            </span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    id: "resources",
-    label: "Resources",
-    panel: (
-      <div className="grid grid-cols-3 gap-3">
-        {RESOURCE_LINKS.map((link) => (
-          <div className="flex flex-col gap-1" key={link.label}>
-            <span className="flex items-center gap-1.5 font-medium text-foreground text-sm">
-              <Sparkles aria-hidden="true" className="size-4 text-brand" />
-              {link.label}
-            </span>
-            <span className="text-muted-foreground text-xs">
-              {link.description}
-            </span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    id: "pricing",
-    label: "Pricing",
-    panel: (
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <span className="flex items-center gap-1.5 font-medium text-foreground text-sm">
-            <Palette aria-hidden="true" className="size-4 text-brand" />
-            Simple, transparent pricing
-          </span>
-          <span className="text-muted-foreground text-xs">
-            Free for personal projects. Upgrade any time.
-          </span>
-        </div>
-        <span className="flex items-center gap-1 font-medium text-brand text-sm">
-          View plans
-          <ArrowRight aria-hidden="true" className="size-3.5" />
-        </span>
-      </div>
-    ),
-  },
+const items = [
+  { id: "product", label: "Product", panel: <NavLinks from={0} to={3} /> },
+  { id: "resources", label: "Resources", panel: <NavLinks from={3} to={5} /> },
 ];
 
 export default function ExpandableNavbarDemo() {
   return (
-    <div className="flex w-full justify-center px-4 py-16">
-      <ExpandableNavbar items={NAV_ITEMS} width={480} />
+    <div className="flex min-h-72 w-full justify-center px-1 pt-6">
+      <div className="w-full max-w-sm">
+        <ExpandableNavbar items={items} width="100%" />
+      </div>
     </div>
   );
 }

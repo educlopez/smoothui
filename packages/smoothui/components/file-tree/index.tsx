@@ -4,6 +4,7 @@ import { cn } from "@repo/smoothui-utils";
 import { ChevronRight, File, Folder, FolderOpen } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import {
+  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
   useCallback,
@@ -12,6 +13,8 @@ import {
   useRef,
   useState,
 } from "react";
+
+import { DURATION_INSTANT, SPRING_SNAPPY } from "../../lib/animation";
 
 export interface FileTreeItem {
   badge?: ReactNode;
@@ -83,6 +86,7 @@ interface FileTreeRowProps {
   indent: number;
   level: number;
   node: FileTreeItem;
+  onFocusItem: (id: string) => void;
   onKeyDown: (event: KeyboardEvent<HTMLDivElement>, id: string) => void;
   onSelect: (id: string) => void;
   onToggle: (id: string, force?: boolean) => void;
@@ -103,6 +107,7 @@ const FileTreeRow = ({
   shouldReduceMotion,
   onToggle,
   onSelect,
+  onFocusItem,
   onKeyDown,
   registerRef,
 }: FileTreeRowProps) => {
@@ -111,33 +116,6 @@ const FileTreeRow = ({
   const isOpen = hasChildren && expandedSet.has(node.id);
   const isSelected = selectedId === node.id;
   const isFocused = focusedId === node.id;
-  const contentRef = useRef<HTMLDivElement>(null);
-  const wasOpenRef = useRef(isOpen);
-  const [height, setHeight] = useState<number | "auto">(isOpen ? "auto" : 0);
-
-  useLayoutEffect(() => {
-    if (!hasChildren) {
-      return;
-    }
-    if (wasOpenRef.current === isOpen) {
-      return;
-    }
-    wasOpenRef.current = isOpen;
-    const el = contentRef.current;
-    if (!el) {
-      return;
-    }
-
-    if (isOpen) {
-      setHeight(el.scrollHeight);
-      return;
-    }
-
-    setHeight(el.scrollHeight);
-    const raf = requestAnimationFrame(() => setHeight(0));
-    return () => cancelAnimationFrame(raf);
-  }, [isOpen, hasChildren]);
-
   const folderIcon = isOpen ? (
     <FolderOpen className="text-brand" size={16} />
   ) : (
@@ -153,101 +131,97 @@ const FileTreeRow = ({
   );
 
   return (
-    <div role="none">
+    <div
+      aria-expanded={hasChildren ? isOpen : undefined}
+      aria-label={node.name}
+      aria-level={level}
+      aria-selected={isSelected}
+      className="outline-none forced-colors:focus-visible:outline-2 [&:focus-visible>[data-file-tree-row]]:ring-2 [&:focus-visible>[data-file-tree-row]]:ring-ring [&:focus-visible>[data-file-tree-row]]:ring-inset"
+      onClick={(event) => {
+        if (
+          event.target !== event.currentTarget &&
+          (!(event.target instanceof Element) ||
+            event.target.closest("[data-file-tree-row]")?.parentElement !==
+              event.currentTarget)
+        ) {
+          return;
+        }
+        event.currentTarget.focus();
+        onSelect(node.id);
+        if (hasChildren) {
+          onToggle(node.id);
+        }
+      }}
+      onFocus={(event) => {
+        if (event.currentTarget === event.target) {
+          onFocusItem(node.id);
+        }
+      }}
+      onKeyDown={(event) => {
+        if (event.currentTarget === event.target) {
+          event.stopPropagation();
+          onKeyDown(event, node.id);
+        }
+      }}
+      ref={(el) => registerRef(node.id, el)}
+      role="treeitem"
+      tabIndex={isFocused ? 0 : -1}
+    >
       <div
-        aria-expanded={isFolder ? isOpen : undefined}
-        aria-level={level}
-        aria-selected={isSelected}
         className={cn(
-          "flex cursor-pointer select-none items-center gap-1.5 rounded-md px-1.5 py-1 outline-none",
-          "transition-[background-color,box-shadow] duration-150 ease-out",
-          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          // A left rail would sit exactly on the indentation guide, so the
-          // selected row lifts instead: a solid surface with a hairline edge
-          // and a shallow shadow, reading along the whole row. Dark mode lifts
-          // with light, because a shadow has nothing to fall on there.
+          "state-transition flex min-h-10 cursor-pointer items-center gap-1.5 rounded-md px-2 py-1",
           isSelected
-            ? "bg-background shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_-1px_rgb(0_0_0/0.10)] dark:bg-foreground/[0.07] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.10)]"
-            : "hover:bg-foreground/[0.04]"
+            ? "bg-primary font-medium text-primary-foreground"
+            : "hover:bg-muted"
         )}
-        onClick={() => {
-          onSelect(node.id);
-          if (isFolder) {
-            onToggle(node.id);
-          }
-        }}
-        onKeyDown={(event) => onKeyDown(event, node.id)}
-        ref={(el) => registerRef(node.id, el)}
-        role="treeitem"
-        style={{ paddingLeft: level * indent }}
-        tabIndex={isFocused ? 0 : -1}
+        data-file-tree-row=""
+        style={{ paddingInlineStart: level * indent }}
       >
-        <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-          {isFolder && (
+        <span
+          aria-hidden="true"
+          className="flex size-4 shrink-0 items-center justify-center rtl:-scale-x-100"
+        >
+          {hasChildren ? (
             <motion.span
               animate={{ rotate: isOpen ? ROTATE_OPEN : ROTATE_CLOSED }}
               className="flex"
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : { bounce: 0.1, duration: 0.25, type: "spring" }
-              }
+              initial={false}
+              transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
             >
               <ChevronRight size={14} />
             </motion.span>
-          )}
+          ) : null}
         </span>
-        <span className="flex shrink-0 items-center">
+        <span aria-hidden="true" className="flex shrink-0 items-center">
           {node.icon ?? defaultIcon}
         </span>
-        <span
-          className={cn(
-            "flex-1 truncate text-foreground text-sm",
-            isSelected && "font-medium"
-          )}
-        >
-          {node.name}
-        </span>
+        <span className="min-w-0 flex-1 truncate text-sm">{node.name}</span>
         {node.badge ? (
-          <span className="ml-auto shrink-0 text-muted-foreground text-xs">
+          <span className="ms-auto shrink-0 rounded-full bg-card px-2 py-0.5 text-muted-foreground text-xs">
             {node.badge}
           </span>
         ) : null}
       </div>
-
       {hasChildren ? (
-        // The subtree stays mounted so the height can animate, which would
-        // otherwise leave collapsed children exposed as reachable `treeitem`s:
-        // `height: 0` hides them visually but not from assistive tech, so a
-        // screen reader walking the DOM meets rows the widget considers hidden.
-        // `aria-hidden` + `inert` take them out of both the a11y tree and the
-        // tab order while collapsed, without giving up the animation.
-        <motion.div
-          animate={{ height }}
+        <div
           aria-hidden={isOpen ? undefined : "true"}
-          inert={isOpen ? undefined : true}
-          initial={false}
-          onAnimationComplete={() => {
-            if (isOpen) {
-              setHeight("auto");
-            }
-          }}
-          style={{ overflow: "hidden" }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { duration: 0.25, ease: [0.645, 0.045, 0.355, 1] }
-          }
+          className={cn(
+            "grid transition-[grid-template-rows] duration-250 ease-out motion-reduce:transition-none",
+            isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          )}
+          inert={!isOpen}
         >
+          {/* biome-ignore lint/a11y/useSemanticElements: Tree descendants require a group, not a form fieldset. */}
           <div
             className={cn(
-              "relative",
+              "relative min-h-0 overflow-hidden",
               showLines &&
-                "before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-border before:content-['']"
+                "before:absolute before:inset-y-0 before:w-px before:bg-border before:[inset-inline-start:var(--tree-guide)]"
             )}
-            ref={contentRef}
             role="group"
-            style={{ marginLeft: (level - 1) * indent + indent / 2 }}
+            style={
+              { "--tree-guide": `${level * indent + 7}px` } as CSSProperties
+            }
           >
             {node.children?.map((child) => (
               <FileTreeRow
@@ -257,6 +231,7 @@ const FileTreeRow = ({
                 key={child.id}
                 level={level + 1}
                 node={child}
+                onFocusItem={onFocusItem}
                 onKeyDown={onKeyDown}
                 onSelect={onSelect}
                 onToggle={onToggle}
@@ -267,7 +242,7 @@ const FileTreeRow = ({
               />
             ))}
           </div>
-        </motion.div>
+        </div>
       ) : null}
     </div>
   );
@@ -303,7 +278,31 @@ const FileTree = ({
     [items, expandedSet]
   );
   const [focusedId, setFocusedId] = useState<string | undefined>(undefined);
-  const activeFocusId = focusedId ?? selectedId ?? flatList[0]?.item.id;
+  const visible = useMemo(
+    () => new Set(flatList.map(({ item }) => item.id)),
+    [flatList]
+  );
+  const parents = useMemo(() => {
+    const index = new Map<string, string>();
+    const visit = (nodes: FileTreeItem[], parent?: string) => {
+      for (const node of nodes) {
+        if (parent) {
+          index.set(node.id, parent);
+        }
+        if (node.children) {
+          visit(node.children, node.id);
+        }
+      }
+    };
+    visit(items);
+    return index;
+  }, [items]);
+  let activeFocusId = focusedId ?? selectedId;
+  while (activeFocusId && !visible.has(activeFocusId)) {
+    activeFocusId = parents.get(activeFocusId);
+  }
+  activeFocusId ??= flatList[0]?.item.id;
+  const treeRef = useRef<HTMLDivElement>(null);
 
   const itemRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const registerRef = useCallback((id: string, el: HTMLDivElement | null) => {
@@ -319,14 +318,23 @@ const FileTree = ({
     }
   }, []);
 
+  useLayoutEffect(() => {
+    if (
+      focusedId &&
+      activeFocusId !== focusedId &&
+      treeRef.current?.contains(document.activeElement)
+    ) {
+      setFocusedId(activeFocusId);
+      focusItem(activeFocusId);
+    }
+  }, [activeFocusId, focusedId, focusItem]);
+
   const setExpandedList = useCallback(
     (next: string[]) => {
-      if (!isExpandedControlled) {
-        setInternalExpanded(next);
-      }
+      setInternalExpanded(next);
       onExpandedChange?.(next);
     },
-    [isExpandedControlled, onExpandedChange]
+    [onExpandedChange]
   );
 
   const toggleExpanded = useCallback(
@@ -347,13 +355,11 @@ const FileTree = ({
 
   const handleSelect = useCallback(
     (id: string) => {
-      if (!isSelectedControlled) {
-        setInternalSelected(id);
-      }
+      setInternalSelected(id);
       onSelectedChange?.(id);
       setFocusedId(id);
     },
-    [isSelectedControlled, onSelectedChange]
+    [onSelectedChange]
   );
 
   const flatIndexById = useMemo(() => {
@@ -399,6 +405,9 @@ const FileTree = ({
       const entry = flatList[index];
       const node = entry.item;
 
+      const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+      const openKey = rtl ? "ArrowLeft" : "ArrowRight";
+      const closeKey = rtl ? "ArrowRight" : "ArrowLeft";
       switch (event.key) {
         case "ArrowDown":
           event.preventDefault();
@@ -408,9 +417,9 @@ const FileTree = ({
           event.preventDefault();
           moveFocusTo(flatList[index - 1]?.item.id);
           break;
-        case "ArrowRight":
+        case openKey:
           event.preventDefault();
-          if (node.type === "folder") {
+          if (node.type === "folder" && node.children?.length) {
             if (expandedSet.has(node.id)) {
               const next = flatList[index + 1];
               if (next && next.parentId === node.id) {
@@ -421,7 +430,7 @@ const FileTree = ({
             }
           }
           break;
-        case "ArrowLeft":
+        case closeKey:
           event.preventDefault();
           if (node.type === "folder" && expandedSet.has(node.id)) {
             toggleExpanded(node.id, false);
@@ -443,7 +452,10 @@ const FileTree = ({
           handleSelect(node.id);
           break;
         default:
-          if (TYPEAHEAD_PATTERN.test(event.key)) {
+          if (
+            !(event.metaKey || event.ctrlKey || event.altKey) &&
+            TYPEAHEAD_PATTERN.test(event.key)
+          ) {
             event.preventDefault();
             typeahead(event.key, index);
           }
@@ -462,7 +474,12 @@ const FileTree = ({
   );
 
   return (
-    <div className={cn("select-none text-sm", className)} role="tree">
+    <div
+      aria-label="Files"
+      className={cn("select-none text-sm", className)}
+      ref={treeRef}
+      role="tree"
+    >
       {items.map((node) => (
         <FileTreeRow
           expandedSet={expandedSet}
@@ -471,6 +488,7 @@ const FileTree = ({
           key={node.id}
           level={1}
           node={node}
+          onFocusItem={setFocusedId}
           onKeyDown={handleKeyDown}
           onSelect={handleSelect}
           onToggle={toggleExpanded}

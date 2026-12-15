@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Try keyboard-friendly navigation panels, steadier dock labels, and a refreshed file browser.",
+    href: "/docs/guides/changelog#navigation-and-file-browsing",
+    id: "navigation-and-file-browsing",
+    title: "Navigation and file browsing",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Try a keyboard-friendly stepper, clearer feedback, and refreshed loading and responsive indicators.",
     href: "/docs/guides/changelog#progress-and-feedback",
     id: "progress-and-feedback",
