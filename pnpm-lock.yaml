@@ -3919,6 +3919,9 @@ importers:
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
+      country-flag-icons:
+        specifier: 1.6.20
+        version: 1.6.20
       lucide-react:
         specifier: ^0.545.0
         version: 0.545.0(react@19.2.6)
@@ -15664,6 +15667,9 @@ packages:
     resolution: {integrity: sha512-pondGvTuVYDk++upghXJabWzL6Kxu6f26ljFw64Swq9v6sQPUL3EUlVDV56diOjpCayKihL6hVe8exIACU4XcA==}
     engines: {node: '>=10'}
 
+  country-flag-icons@1.6.20:
+    resolution: {integrity: sha512-py8JiEKzjhYw6HPJ0L7SxLgCYim36UPRTZX43/kqGueUCZLSvnrqAiwW8HtQibur7mdkFQUkjOgdK+o/9FBtaw==}
+
   create-require@1.1.1:
     resolution: {integrity: sha512-dcKFX3jn0MpIaXjisoRvexIJVEKzaq7z2rZKxf+MSr9TkdmHmsU4m2lcLojrj/FHl8mk5VxMmYA+ftRkP/3oKQ==}
 
@@ -21648,6 +21654,8 @@ snapshots:
       parse-json: 5.2.0
       path-type: 4.0.0
       yaml: 2.9.0
+
+  country-flag-icons@1.6.20: {}
 
   create-require@1.1.1: {}
 

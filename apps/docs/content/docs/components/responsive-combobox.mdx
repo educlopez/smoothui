@@ -51,6 +51,8 @@ Requires React 19, Tailwind CSS 4 and `@types/react` 19.2.10 or newer when using
 
 UI SDK is in beta. Test on your target touch devices before using the sheet in a critical form. Set `presentation="popover"` if you need an anchored list on all devices.
 
+The anchored list sizes to the available space, including its padding. The touch sheet keeps the search and a scrollable list inside the visual viewport, and uses the SDK's own movement rather than layering a second entrance on top.
+
 ## Accessibility
 
 Provide a visible `label` for the field. Type to filter, use the arrow keys to navigate, press Enter to select, and press Escape to close. In the popover, focus stays in the input while options are highlighted. Touch users can open the sheet without immediately raising the keyboard, then tap its search field when needed. The popover fade is disabled when reduced motion is requested.

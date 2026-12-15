@@ -3,7 +3,24 @@ import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { fireEvent, render, screen, waitFor } from "../../../test-utils/render";
-import CountryPicker, { type Country, type CountryPickerProps } from "../index";
+import CountryPicker, {
+  type Country,
+  CountryFlag,
+  type CountryPickerProps,
+} from "../index";
+
+describe("CountryFlag", () => {
+  it("looks up lowercase ISO codes and uses a text fallback for unknown codes", () => {
+    const { container, rerender } = render(<CountryFlag code="es" />);
+    expect(
+      container.querySelector('[data-country-flag="ES"] svg')
+    ).toBeTruthy();
+
+    rerender(<CountryFlag code="INVALID" />);
+    expect(screen.getByText("INVALID")).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector("svg")).toBeNull();
+  });
+});
 
 const countries: Country[] = [
   { code: "ES", dialCode: "+34", group: "Europe", name: "Spain" },

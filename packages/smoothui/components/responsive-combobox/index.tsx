@@ -60,20 +60,26 @@ export default function ResponsiveCombobox({
         <ComboboxLabel className="mb-1.5 block font-medium text-foreground text-sm">
           {label}
         </ComboboxLabel>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center rounded-md border border-input bg-card">
           <ComboboxInput
-            className="focus-ring h-11 w-full min-w-0 flex-1 rounded-md border border-input bg-card px-3 text-base text-foreground outline-none placeholder:text-muted-foreground md:text-sm"
+            className="focus-ring h-11 w-full min-w-0 flex-1 rounded-l-md bg-transparent px-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-inset md:text-sm"
             placeholder={placeholder}
           />
           <ComboboxTrigger
             aria-label={`Show options for ${label}`}
-            className="state-transition focus-ring grid size-11 shrink-0 place-items-center rounded-md border border-input bg-card text-foreground outline-none hover:bg-muted"
+            className="state-transition focus-ring ml-auto grid h-11 w-10 shrink-0 place-items-center rounded-r-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-inset"
           >
             <ChevronsUpDownIcon aria-hidden="true" className="size-4" />
           </ComboboxTrigger>
         </div>
         <ComboboxContent
-          className="group/sheet overlay-surface focus-ring m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:var(--available-height)] focus-visible:ring-inset data-[presentation=sheet]:flex data-[presentation=sheet]:h-[var(--visual-viewport-height,100dvh)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:flex-col data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-200"
+          className={cn(
+            "group/sheet overlay-surface focus-ring m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:calc(var(--available-height,18rem)-0.875rem)] focus-visible:ring-inset",
+            "data-[presentation=sheet]:flex data-[presentation=sheet]:h-[min(22rem,calc(var(--visual-viewport-height,100dvh)/2))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:flex-col data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3",
+            "motion-safe:data-[presentation=popover]:transition-[opacity,translate] motion-safe:data-[presentation=popover]:duration-[var(--combobox-enter,200ms)] motion-safe:data-[presentation=popover]:[transition-timing-function:cubic-bezier(.23,1,.32,1)]",
+            "motion-safe:data-[presentation=popover]:data-ending-style:translate-y-1 motion-safe:data-[presentation=popover]:data-starting-style:translate-y-1 motion-safe:data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:opacity-0 motion-safe:data-[presentation=popover]:data-ending-style:duration-[var(--combobox-exit,140ms)]"
+          )}
+          collisionPadding={12}
           sideOffset={6}
         >
           <ComboboxEmpty className="px-3 py-4 text-muted-foreground text-sm empty:hidden">

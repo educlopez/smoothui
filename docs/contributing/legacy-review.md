@@ -11,8 +11,9 @@ A preview is counted as **reviewed in depth** once its usable states and interac
 | Image and gallery | 5 | In develop, PR #315 |
 | Progress and feedback | 4 | In develop, PR #316 |
 | Navigation and file browsing | 4 | In develop, PR #317 |
-| Form interactions | 3 | Float Input, OTP Slots, and Animated File Upload in the forms batch |
+| Form interactions | 3 | Float Input, OTP Slots, and Animated File Upload in develop, PR #318 |
 | Scrubber | 1 | Reviewed; keep the original |
-| **Reviewed in depth** | **38** | **37 improvements including this batch, 1 original retained** |
-| **Pending visual review** | **221** | Route and poster audit only |
+| Remaining forms | 5 | Auth Form, Country Picker, Duration Picker, Form, and Responsive Combobox in the second forms batch |
+| **Reviewed in depth** | **43** | **42 improvements including this batch, 1 original retained** |
+| **Pending visual review** | **216** | Route and poster audit only |
 

@@ -1015,7 +1015,7 @@ export const recipes = new Map([
     "favicon-search",
     { kind: "type", selector: 'input[aria-label="Search"]', value: "motion" },
   ],
-  ["form", { kind: "type", value: "Ava" }],
+  ["form", { ...click(/^Submit$/), zoom: 0.8 }],
   ["pinned-list", control("option", undefined, "p")],
   ["image-generation-panel", { kind: "type", value: "A paper-cut landscape" }],
   ["glass-card", click(/^Next track$/)],

@@ -2,7 +2,12 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { Check } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useAnimationControls,
+  useReducedMotion,
+} from "motion/react";
 import type React from "react";
 import {
   cloneElement,
@@ -12,21 +17,20 @@ import {
   useEffect,
   useId,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import {
   DURATION_INSTANT,
+  EASE_OUT,
   SPRING_DEFAULT,
-  SPRING_SNAPPY,
+  spring,
 } from "../../lib/animation";
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
 
-const STAGGER_DELAY = 0.04;
-const SHAKE_KEYFRAMES = [0, -6, 5, -4, 3, -1, 0];
+const SHAKE_KEYFRAMES = [0, -4, 3, -2, 1, 0];
 
 // ---------------------------------------------------------------------------
 // Types
@@ -87,7 +91,6 @@ interface FormContextValue {
 
 interface FormFieldContextValue {
   error: string | undefined;
-  fieldIndex: number;
   formDescriptionId: string;
   formItemId: string;
   formMessageId: string;
@@ -126,7 +129,6 @@ export default function Form({
   ...props
 }: FormProps) {
   const [submitCount, setSubmitCount] = useState(0);
-  const prevErrorsRef = useRef<FormErrors>({});
   const [prevErrors, setPrevErrors] = useState<FormErrors>({});
 
   const ctxValue = useMemo(
@@ -136,8 +138,7 @@ export default function Form({
 
   const handleSubmit = useCallback(
     (e: React.FormEvent<HTMLFormElement>) => {
-      setPrevErrors(prevErrorsRef.current);
-      prevErrorsRef.current = errors;
+      setPrevErrors(errors);
       setSubmitCount((c) => c + 1);
       if (onFormSubmit) {
         onFormSubmit(e);
@@ -161,10 +162,8 @@ export default function Form({
 }
 
 // ---------------------------------------------------------------------------
-// FormField — staggered entrance + validation shake
+// FormField — keep fields mounted through validation feedback
 // ---------------------------------------------------------------------------
-
-let fieldCounter = 0;
 
 export function FormField({ name, className, children }: FormFieldProps) {
   const { errors, submitCount, prevErrors } = useFormCtx();
@@ -172,27 +171,9 @@ export function FormField({ name, className, children }: FormFieldProps) {
   const error = errors[name];
   const prevError = prevErrors[name];
 
-  // Stable field index for stagger animation
-  const fieldIndexRef = useRef<number | null>(null);
-  if (fieldIndexRef.current === null) {
-    fieldIndexRef.current = fieldCounter;
-    fieldCounter += 1;
-  }
-
-  // Reset counter on unmount of the first field (index 0)
-  useEffect(
-    () => () => {
-      if (fieldIndexRef.current === 0) {
-        fieldCounter = 0;
-      }
-    },
-    []
-  );
-
   const ctxValue = useMemo(
     () => ({
       error,
-      fieldIndex: fieldIndexRef.current ?? 0,
       formDescriptionId: `${id}-form-item-description`,
       formItemId: `${id}-form-item`,
       formMessageId: `${id}-form-item-message`,
@@ -220,47 +201,29 @@ function FormFieldInner({
   children: React.ReactNode;
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const { error, fieldIndex, submitCount } = useFormFieldCtx();
-
-  // Shake when a new error appears on submit
-  const shouldShake = error && submitCount > 0;
-  const [shakeKey, setShakeKey] = useState(0);
+  const { error, submitCount } = useFormFieldCtx();
+  const controls = useAnimationControls();
 
   useEffect(() => {
-    if (shouldShake) {
-      setShakeKey((k) => k + 1);
+    controls.stop();
+    controls.set({ x: 0 });
+    if (error && submitCount > 0 && !shouldReduceMotion) {
+      controls.start({
+        transition: { duration: spring.slow.duration, ease: EASE_OUT },
+        x: SHAKE_KEYFRAMES,
+      });
     }
-  }, [shouldShake, submitCount]);
+    return () => controls.stop();
+  }, [controls, error, shouldReduceMotion, submitCount]);
 
   return (
     <motion.div
-      animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      animate={controls}
       className={cn("grid gap-1.5", className)}
       data-slot="form-field"
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-      transition={
-        shouldReduceMotion
-          ? DURATION_INSTANT
-          : {
-              ...SPRING_DEFAULT,
-              delay: fieldIndex * STAGGER_DELAY,
-            }
-      }
+      initial={false}
     >
-      <motion.div
-        animate={
-          shouldShake && !shouldReduceMotion ? { x: SHAKE_KEYFRAMES } : { x: 0 }
-        }
-        className="grid gap-1.5"
-        key={shakeKey}
-        transition={
-          shouldReduceMotion
-            ? DURATION_INSTANT
-            : { duration: 0.4, ease: [0.36, 0.07, 0.19, 0.97] }
-        }
-      >
-        {children}
-      </motion.div>
+      {children}
     </motion.div>
   );
 }
@@ -289,7 +252,7 @@ export function FormLabel({ className, children, ...props }: FormLabelProps) {
 }
 
 // ---------------------------------------------------------------------------
-// FormControl — renders a wrapper with animated focus ring
+// FormControl — connects the native control to its label and messages
 // ---------------------------------------------------------------------------
 
 export function FormControl({
@@ -299,28 +262,11 @@ export function FormControl({
   children: React.ReactNode;
   className?: string;
 }) {
-  const shouldReduceMotion = useReducedMotion();
   const { formItemId, formDescriptionId, formMessageId, error } =
     useFormFieldCtx();
-  const [isFocused, setIsFocused] = useState(false);
 
   return (
-    <motion.div
-      animate={
-        shouldReduceMotion
-          ? {}
-          : {
-              boxShadow: isFocused
-                ? "0 0 0 3px hsl(var(--ring) / 0.3)"
-                : "0 0 0 0px hsl(var(--ring) / 0)",
-            }
-      }
-      className={cn("rounded-md", className)}
-      data-slot="form-control"
-      onBlur={() => setIsFocused(false)}
-      onFocus={() => setIsFocused(true)}
-      transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
-    >
+    <div className={cn("rounded-md", className)} data-slot="form-control">
       {cloneChildWithA11y(children, {
         "aria-describedby": error
           ? `${formDescriptionId} ${formMessageId}`
@@ -328,7 +274,7 @@ export function FormControl({
         "aria-invalid": error ? true : undefined,
         id: formItemId,
       })}
-    </motion.div>
+    </div>
   );
 }
 
@@ -422,23 +368,16 @@ export function FormMessage({ className, children }: FormMessageProps) {
                 exit={
                   shouldReduceMotion
                     ? { opacity: 0, transition: { duration: 0 } }
-                    : { opacity: 0, scale: 0.9 }
+                    : { opacity: 0, scale: 0.97 }
                 }
                 initial={
                   shouldReduceMotion
                     ? { opacity: 1 }
-                    : { opacity: 0, scale: 0.8 }
+                    : { opacity: 0, scale: 0.97 }
                 }
                 key="success"
                 transition={
-                  shouldReduceMotion
-                    ? DURATION_INSTANT
-                    : {
-                        damping: 20,
-                        duration: 0.25,
-                        stiffness: 300,
-                        type: "spring" as const,
-                      }
+                  shouldReduceMotion ? DURATION_INSTANT : spring.moderate
                 }
               >
                 <motion.span
@@ -447,15 +386,7 @@ export function FormMessage({ className, children }: FormMessageProps) {
                     shouldReduceMotion ? {} : { opacity: 0, scale: 0.95 }
                   }
                   transition={
-                    shouldReduceMotion
-                      ? DURATION_INSTANT
-                      : {
-                          damping: 15,
-                          delay: 0.05,
-                          duration: 0.2,
-                          stiffness: 400,
-                          type: "spring" as const,
-                        }
+                    shouldReduceMotion ? DURATION_INSTANT : spring.moderate
                   }
                 >
                   <Check className="size-3.5 text-success" />

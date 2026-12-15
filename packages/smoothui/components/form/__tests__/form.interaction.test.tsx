@@ -46,6 +46,34 @@ describe("Form interactions", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Email is required");
   });
 
+  it("keeps the original uncontrolled input and focus after a failed submit", async () => {
+    const user = userEvent.setup();
+    const onFormSubmit = vi.fn((event: React.FormEvent) =>
+      event.preventDefault()
+    );
+    render(
+      <Form errors={{ name: "Check the name" }} onFormSubmit={onFormSubmit}>
+        <FormField name="name">
+          <FormLabel>Name</FormLabel>
+          <FormControl>
+            <input defaultValue="June" />
+          </FormControl>
+          <FormMessage />
+        </FormField>
+        <button type="submit">Submit</button>
+      </Form>
+    );
+
+    const input = screen.getByRole("textbox", { name: "Name" });
+    await user.click(input);
+    await user.type(input, " Wilder{Enter}");
+
+    expect(onFormSubmit).toHaveBeenCalledOnce();
+    expect(screen.getByRole("textbox", { name: "Name" })).toBe(input);
+    expect(input).toHaveValue("June Wilder");
+    expect(input).toHaveFocus();
+  });
+
   it("displays description text", () => {
     render(
       <Form>

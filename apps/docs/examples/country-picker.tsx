@@ -1,7 +1,9 @@
 "use client";
 
 import type { Country } from "@repo/smoothui/components/country-picker";
-import CountryPicker from "@repo/smoothui/components/country-picker";
+import CountryPicker, {
+  CountryFlag,
+} from "@repo/smoothui/components/country-picker";
 import { useState } from "react";
 
 const COUNTRIES: Country[] = [
@@ -34,7 +36,7 @@ export default function CountryPickerDemo() {
   const selected = COUNTRIES.find((country) => country.code === value);
 
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-3 px-4 py-8">
+    <div className="flex w-full justify-center px-4">
       <CountryPicker
         countries={COUNTRIES}
         emptyMessage="No matching countries"
@@ -47,12 +49,7 @@ export default function CountryPickerDemo() {
         trigger={
           selected ? (
             <span className="flex items-center gap-2">
-              <span aria-hidden="true">
-                {String.fromCodePoint(
-                  0x1_f1_e6 + (selected.code.charCodeAt(0) - 65),
-                  0x1_f1_e6 + (selected.code.charCodeAt(1) - 65)
-                )}
-              </span>
+              <CountryFlag code={selected.code} flag={selected.flag} />
               <span>{selected.name}</span>
               <span className="text-muted-foreground">{selected.dialCode}</span>
             </span>
@@ -62,9 +59,6 @@ export default function CountryPickerDemo() {
         }
         value={value}
       />
-      <p className="text-muted-foreground text-xs">
-        Selected code: <span className="font-medium">{value}</span>
-      </p>
     </div>
   );
 }

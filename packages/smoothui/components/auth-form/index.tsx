@@ -75,50 +75,50 @@ const DEFAULT_REQUIREMENTS: AuthPasswordRequirement[] = [
   },
 ];
 
-const SLIDE_SPRING = { ...SPRING_DEFAULT, bounce: 0 };
-
-const panelInitial = (direction: number) => ({
-  opacity: 0,
-  x: direction * 16,
-});
-const panelExit = (direction: number) => ({ opacity: 0, x: -direction * 16 });
+const HEADER_OFFSET = 8;
 
 // ---------------------------------------------------------------------------
 // AuthModeHeader — direction-aware cross-fade between sign-in / sign-up copy
 // ---------------------------------------------------------------------------
 
 interface AuthModeHeaderProps {
-  direction: number;
-  isSignUp: boolean;
   mode: AuthFormMode;
   shouldReduceMotion: boolean | null;
 }
 
-const AuthModeHeader = ({
-  mode,
-  isSignUp,
-  direction,
-  shouldReduceMotion,
-}: AuthModeHeaderProps) => (
-  <AnimatePresence custom={direction} initial={false} mode="wait">
-    <motion.div
-      animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
-      custom={direction}
-      exit={shouldReduceMotion ? { opacity: 0 } : panelExit(direction)}
-      initial={shouldReduceMotion ? { opacity: 0 } : panelInitial(direction)}
-      key={mode}
-      transition={shouldReduceMotion ? DURATION_INSTANT : SLIDE_SPRING}
-    >
-      <h2 className="font-semibold text-foreground text-xl">
-        {isSignUp ? "Create your account" : "Welcome back"}
-      </h2>
-      <p className="mt-1 text-muted-foreground text-sm">
-        {isSignUp
-          ? "Start with your email — we'll take it from there."
-          : "Sign in to continue where you left off."}
-      </p>
-    </motion.div>
-  </AnimatePresence>
+const AuthModeHeader = ({ mode, shouldReduceMotion }: AuthModeHeaderProps) => (
+  <div className="grid">
+    {(["sign-in", "sign-up"] as const).map((panel) => {
+      const active = panel === mode;
+      const isSignUp = panel === "sign-up";
+      return (
+        <motion.div
+          animate={{
+            opacity: active ? 1 : 0,
+            x:
+              active || shouldReduceMotion
+                ? 0
+                : (isSignUp ? 1 : -1) * HEADER_OFFSET,
+          }}
+          aria-hidden={!active}
+          className="col-start-1 row-start-1"
+          inert={!active}
+          initial={false}
+          key={panel}
+          transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
+        >
+          <h2 className="font-semibold text-foreground text-xl">
+            {isSignUp ? "Create your account" : "Welcome back"}
+          </h2>
+          <p className="mt-1 text-muted-foreground text-sm">
+            {isSignUp
+              ? "Start with your email — we'll take it from there."
+              : "Sign in to continue where you left off."}
+          </p>
+        </motion.div>
+      );
+    })}
+  </div>
 );
 
 // ---------------------------------------------------------------------------
@@ -382,8 +382,6 @@ export default function AuthForm({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [direction, setDirection] = useState(0);
-  const prevModeRef = useRef(mode);
   const passwordContentRef = useRef<HTMLDivElement>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const [passwordHeight, setPasswordHeight] = useState(0);
@@ -398,13 +396,6 @@ export default function AuthForm({
   const passwordId = `${uid}-password`;
   const passwordErrorId = `${uid}-password-error`;
   const requirementsId = `${uid}-requirements`;
-
-  useEffect(() => {
-    if (prevModeRef.current !== mode) {
-      setDirection(mode === "sign-up" ? 1 : -1);
-      prevModeRef.current = mode;
-    }
-  }, [mode]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: isSignUp/password/requirements/fieldErrors intentionally re-measure the reveal height whenever the field's rendered content changes
   useLayoutEffect(() => {
@@ -435,10 +426,7 @@ export default function AuthForm({
       return "Submitting…";
     }
     if (isSuccess) {
-      return "Success. You're signed in.";
-    }
-    if (status === "error" && error) {
-      return error;
+      return isSignUp ? "Your account is ready." : "Success. You're signed in.";
     }
     return "";
   };
@@ -453,12 +441,7 @@ export default function AuthForm({
 
   return (
     <div className={cn("w-full max-w-sm", className)}>
-      <AuthModeHeader
-        direction={direction}
-        isSignUp={isSignUp}
-        mode={mode}
-        shouldReduceMotion={shouldReduceMotion}
-      />
+      <AuthModeHeader mode={mode} shouldReduceMotion={shouldReduceMotion} />
 
       <AuthProviderList providers={providers} />
 
@@ -481,7 +464,7 @@ export default function AuthForm({
             aria-describedby={fieldErrors?.email ? emailErrorId : undefined}
             aria-invalid={Boolean(fieldErrors?.email)}
             autoComplete="email"
-            className="min-h-[44px] w-full rounded-lg border bg-background px-3 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:border-destructive md:text-sm"
+            className="state-transition focus-ring min-h-11 w-full rounded-lg border border-input bg-card px-3 text-base outline-none aria-invalid:border-destructive md:text-sm"
             disabled={isSubmitting || isSuccess}
             id={emailId}
             inputMode="email"
@@ -509,6 +492,7 @@ export default function AuthForm({
               : { height: passwordHeight, opacity: isEmailValid ? 1 : 0 }
           }
           aria-hidden={!isEmailValid}
+          inert={!isEmailValid}
           initial={false}
           style={
             shouldReduceMotion
@@ -529,7 +513,7 @@ export default function AuthForm({
                 aria-describedby={passwordDescribedBy}
                 aria-invalid={Boolean(fieldErrors?.password)}
                 autoComplete={isSignUp ? "new-password" : "current-password"}
-                className="min-h-[44px] w-full rounded-lg border bg-background px-3 pr-11 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:border-destructive md:text-sm"
+                className="state-transition focus-ring min-h-11 w-full rounded-lg border border-input bg-card px-3 pr-11 text-base outline-none focus-visible:ring-inset aria-invalid:border-destructive md:text-sm"
                 disabled={isSubmitting || isSuccess}
                 id={passwordId}
                 minLength={isSignUp ? 8 : undefined}
@@ -581,6 +565,7 @@ export default function AuthForm({
                 color="accent"
                 onClick={handleMagicLink}
                 size="sm"
+                type="button"
                 variant="link"
               >
                 Send a magic link instead
