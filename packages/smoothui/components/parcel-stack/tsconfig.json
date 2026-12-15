@@ -1,1 +1,4 @@
-{ "extends": "@repo/typescript-config/nextjs.json", "include": ["**/*.tsx"] }
+{
+  "extends": "@repo/typescript-config/nextjs.json",
+  "include": ["**/*.ts", "**/*.tsx"]
+}
