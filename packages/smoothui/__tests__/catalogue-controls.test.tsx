@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import DownloadFold from "../components/download-fold";
 import FannedPrints from "../components/fanned-prints";
-import FlexReel from "../components/flex-reel";
+import FlexReel, { ribbonHeight, ribbonSourceX } from "../components/flex-reel";
 import FocusImage from "../components/focus-image";
 import InkStudio from "../components/ink-studio";
 import PreviewTrail from "../components/preview-trail";
@@ -82,7 +82,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
-function drag(node: Element) {
+function drag(node: Element, endX = 50) {
   Object.assign(node, { setPointerCapture: vi.fn() });
   const pointer = {
     button: 0,
@@ -92,7 +92,12 @@ function drag(node: Element) {
     pointerId: 1,
   };
   fireEvent.pointerDown(node, pointer);
-  fireEvent.pointerMove(node, { ...pointer, buttons: 1, clientX: 50 });
+  fireEvent.pointerMove(node, { ...pointer, buttons: 1, clientX: endX });
+  if (endX !== 50) {
+    for (let i = 0; i < 5; i += 1) {
+      fireEvent.pointerMove(node, { ...pointer, buttons: 1, clientX: endX });
+    }
+  }
   fireEvent.pointerUp(node, pointer);
   fireEvent.lostPointerCapture(node, pointer);
 }
@@ -100,15 +105,15 @@ function drag(node: Element) {
 it("keeps the active photo flat, wraps selection and yields vertical wheel to the page", () => {
   vi.useFakeTimers();
   const select = vi.fn();
-  const { container, unmount } = render(
-    <FlexReel images={images} onSelection={select} />
-  );
+  const { unmount } = render(<FlexReel images={images} onSelection={select} />);
   const current = screen.getByRole("button", { name: "Shore", pressed: true });
   expect(current).toHaveAccessibleName("Shore");
-  expect(current.firstElementChild).toHaveStyle({ filter: "none" });
-  expect(
-    container.querySelectorAll('[style*="rotateY"]').length
-  ).toBeGreaterThan(0);
+  expect(ribbonHeight(240, 480, 200)).toBe(ribbonHeight(190, 480, 200));
+  expect(ribbonHeight(12, 480, 200)).toBeGreaterThan(
+    ribbonHeight(240, 480, 200)
+  );
+  expect(ribbonSourceX(240, 480)).toBe(240);
+  expect(ribbonSourceX(12, 480)).toBeLessThan(12);
   fireEvent.keyDown(current, { key: "ArrowRight" });
   expect(select).toHaveBeenLastCalledWith(2);
   expect(
@@ -128,7 +133,7 @@ it("snaps a wheel gesture to the adjacent image and accepts a drag", () => {
   expect(fireEvent.wheel(current, { deltaX: 212 })).toBe(false);
   act(() => vi.advanceTimersByTime(140));
   expect(select).toHaveBeenLastCalledWith(2);
-  drag(current);
+  drag(screen.getByRole("button", { name: "Forest", pressed: true }), -70);
   expect(select.mock.calls.length).toBeGreaterThan(1);
   unmount();
 });

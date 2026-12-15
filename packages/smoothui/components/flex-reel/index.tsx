@@ -148,7 +148,7 @@ export default function FlexReel({
     let width = 0;
     let height = 0;
     const paint = () => {
-      if (!(width && height)) {
+      if (!width) {
         return;
       }
       context?.clearRect(0, 0, width, height);
@@ -173,7 +173,13 @@ export default function FlexReel({
         card.style.transform = `translate3d(calc(-50% + ${center - width / 2}px),-50%,0) scale(${scaleX},${scaleY})`;
         card.style.visibility = visible && end > start ? "visible" : "hidden";
         const image = imagesOnStrip[i];
-        if (context && visible && image?.complete && image.naturalWidth) {
+        if (
+          context &&
+          height &&
+          visible &&
+          image?.complete &&
+          image.naturalWidth
+        ) {
           paintRibbon(context, image, left, moved.step, width, height);
           painted = true;
         }
@@ -254,6 +260,21 @@ export default function FlexReel({
   useEffect(() => {
     settle.current = choose;
   });
+  function finishDrag(pointer: number, timeStamp: number, cancel = false) {
+    if (moved.pointer !== pointer) {
+      return;
+    }
+    moved.pointer = -1;
+    const speed = timeStamp - moved.stamp > 90 ? 0 : moved.velocity;
+    if (moved.moved && !cancel) {
+      choose(
+        Math.round(moved.position + Math.max(-1.3, Math.min(1.3, speed * 105)))
+      );
+    } else {
+      choose(moved.target);
+    }
+  }
+
   return (
     <div {...props} className={cn("relative w-full max-w-4xl", className)}>
       <div
@@ -299,22 +320,15 @@ export default function FlexReel({
             repaint.current();
           }
         }}
-        onLostPointerCapture={(e) => {
-          if (moved.pointer !== e.pointerId) {
-            return;
-          }
-          moved.pointer = -1;
-          const speed = e.timeStamp - moved.stamp > 90 ? 0 : moved.velocity;
-          if (moved.moved) {
-            choose(
-              Math.round(
-                moved.position + Math.max(-1.3, Math.min(1.3, speed * 105))
-              )
-            );
-          } else {
-            choose(moved.target);
-          }
-        }}
+        onPointerUpCapture={(event) =>
+          finishDrag(event.pointerId, event.timeStamp)
+        }
+        onPointerCancelCapture={(event) =>
+          finishDrag(event.pointerId, event.timeStamp, true)
+        }
+        onLostPointerCapture={(event) =>
+          finishDrag(event.pointerId, event.timeStamp, true)
+        }
       >
         <canvas
           inert
@@ -337,7 +351,7 @@ export default function FlexReel({
               className="focus-ring absolute top-1/2 left-1/2 aspect-[1.65] @md:w-[42%] w-[56%] cursor-grab rounded-xl outline-none active:cursor-grabbing"
               style={{
                 transform: "translate(-50%,-50%)",
-                visibility: "hidden",
+                visibility: current ? "visible" : "hidden",
               }}
               onKeyDown={(e) => {
                 if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
