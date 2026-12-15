@@ -1351,8 +1351,31 @@ recipes.set("dynamic-island", {
 });
 recipes.set(
   "tilt-card",
-  decisive({ kind: "pointer", selector: "[data-gallery-tilt] > div" })
+  decisive({
+    kind: "pointer",
+    mode: "example",
+    selector: "[data-tilt-depth]",
+    waitForImages: "[data-gallery-capture] img",
+  })
 );
+recipes.set("photo-stack", {
+  dragPath: [
+    { dx: 71, dy: 0, hold: 240 },
+    { dx: 122, dy: 0, hold: 180 },
+  ],
+  kind: "drag",
+  mode: "example",
+  ms: 3100,
+  selector: "[data-photo-stack-control]",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("scroll-image-reveal", {
+  kind: "scroll",
+  mode: "example",
+  ms: 3000,
+  scrollStep: 23,
+  waitForImages: "[data-gallery-capture] img",
+});
 recipes.set("toggle", {
   ...decisive(click(/^Italic$/)),
   minDelta: 0.004,

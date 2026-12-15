@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { type RefObject, useRef } from "react";
+import { type RefObject, useRef, useSyncExternalStore } from "react";
 
 /** Motion scroll offset tuple, typed from `useScroll` itself. */
 export type ScrollOffset = NonNullable<
@@ -29,6 +29,15 @@ const SPRING_CONFIG = { damping: 32, mass: 0.4, stiffness: 260 } as const;
 const DEFAULT_OFFSET: ScrollOffset = ["start 0.9", "end 0.6"];
 const DEFAULT_ROUNDED = "rounded-2xl";
 const NO_CLIP = "inset(0% 0% 0% 0%)";
+const subscribeToHydration = () => () => undefined;
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+const BLINDS_AXIS = {
+  down: "to bottom",
+  left: "to left",
+  right: "to right",
+  up: "to top",
+};
 
 export type ScrollImageRevealMask =
   | "wipe"
@@ -93,8 +102,7 @@ const buildBlindsMask = (
   progress: number
 ): string => {
   const revealPx = clampUnit(progress) * BLIND_BAND_SIZE_PX;
-  const axis =
-    direction === "left" || direction === "right" ? "to right" : "to bottom";
+  const axis = BLINDS_AXIS[direction];
 
   return `repeating-linear-gradient(${axis}, #000 0px, #000 ${revealPx}px, transparent ${revealPx}px, transparent ${BLIND_BAND_SIZE_PX}px)`;
 };
@@ -112,7 +120,15 @@ export default function ScrollImageReveal({
   className,
 }: ScrollImageRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const reduced = useReducedMotion();
+  // Keep the inline Motion styles stable during hydration. The CSS counterpart
+  // already removes masking/translation on the first paint in reduced motion.
+  const hydrated = useSyncExternalStore(
+    subscribeToHydration,
+    clientSnapshot,
+    serverSnapshot
+  );
+  const shouldReduceMotion = hydrated && reduced;
   const maxRevealRef = useRef(0);
 
   const { scrollYProgress } = useScroll({ container, offset, target: ref });
@@ -157,12 +173,16 @@ export default function ScrollImageReveal({
   const overscan = shouldReduceMotion ? 0 : Math.abs(parallax);
 
   const parallaxY = useTransform(baseSpring, (latest) =>
-    shouldReduceMotion ? 0 : overscan - latest * overscan * 2
+    shouldReduceMotion ? 0 : (1 - 2 * clampUnit(latest)) * parallax
   );
 
   return (
     <motion.div
-      className={cn("relative overflow-hidden", rounded, className)}
+      className={cn(
+        "relative overflow-hidden motion-reduce:[clip-path:none]! motion-reduce:[mask-image:none]!",
+        rounded,
+        className
+      )}
       ref={ref}
       style={{
         clipPath,
@@ -172,7 +192,7 @@ export default function ScrollImageReveal({
     >
       <motion.img
         alt={alt}
-        className="absolute inset-x-0 w-full object-cover"
+        className="motion-reduce:transform-none! absolute inset-x-0 w-full object-cover motion-reduce:top-0! motion-reduce:h-full! motion-reduce:opacity-100!"
         decoding="async"
         src={src}
         style={{

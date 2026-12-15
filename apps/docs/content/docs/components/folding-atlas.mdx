@@ -17,6 +17,8 @@ import FoldingAtlas from "@/components/smoothui/folding-atlas"
 
 Use `defaultPressed` for local state or drive `pressed` through `onPressedChange`. The control forwards native button attributes.
 
+The four image panels are positioned in 3D from shared hinge coordinates. They stay connected through intermediate poses and reversals; the map opens without WebGL or a texture upload.
+
 ## Accessibility
 
 Provide an accessible name that stays stable across states. Space and Enter toggle the button. Reduced motion applies the final pose immediately.

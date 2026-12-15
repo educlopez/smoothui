@@ -155,7 +155,6 @@ for (const demo of [
   "card-swipe-deck",
   "cursor-follow",
   "interactive-image-selector",
-  "photo-stack",
   "hover-expand",
   "hover-image-list",
 ]) {
@@ -178,6 +177,25 @@ for (const demo of [
       .toBeGreaterThan(0);
   });
 }
+
+test("Photo Stack decodes local landscape art and keeps focus while cycling", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/preview/photo-stack");
+  const first = page.locator('[data-front-photo="cove"] img');
+  await expect(first).toHaveAttribute("src", /\/tidal-cove\.webp$/);
+  await expect
+    .poll(() => first.evaluate((node: HTMLImageElement) => node.naturalWidth))
+    .toBeGreaterThan(0);
+  const control = page.getByRole("button", { name: /Tidal cove.*next photo/ });
+  await control.press("Enter");
+  const next = page.getByRole("button", { name: /Rice terraces.*next photo/ });
+  await expect(next).toBeFocused();
+  await expect(
+    page.locator('[data-front-photo="terraces"] img')
+  ).toHaveAttribute("src", /\/emerald-terraces\.webp$/);
+});
 
 test("Time Machine Stack renders local landscape art and advances with the keyboard", async ({
   page,

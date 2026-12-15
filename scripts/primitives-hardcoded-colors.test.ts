@@ -91,8 +91,6 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "Default shader palette prop passed to WebGL orb shader",
   "components/peelable-sticker/index.tsx":
     "Physical paper sticker curl shadow and adhesive peel lighting",
-  "components/photo-stack/index.tsx":
-    "White Polaroid frame border and white caption over dark photo bottom scrim",
   "components/pixel-brush-canvas/index.tsx":
     "Drawing canvas grid stroke and user-selectable paint swatch palette",
   "components/pixel-flow-field/index.tsx":
@@ -107,8 +105,6 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "CSS mask-image blind gradient stops (#000 -> transparent), not visible paint",
   "components/theme-toggle/index.tsx":
     "Celestial sun/moon sky gradient and star highlights representing light/dark modes",
-  "components/tilt-card/index.tsx":
-    "Optical white specular glare highlight over tilted card surface",
   "components/video-modal/index.tsx":
     "White video player scrubber and transport controls over dark video frame",
   "components/wallet-card/index.tsx":

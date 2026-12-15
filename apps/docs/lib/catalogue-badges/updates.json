@@ -1,3 +1,4 @@
 {
-  "dynamic-island-split-activity": ["dynamic-island"]
+  "dynamic-island-split-activity": ["dynamic-island"],
+  "legacy-hinges-and-photo-deck": ["folding-atlas", "photo-stack"]
 }

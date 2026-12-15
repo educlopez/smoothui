@@ -24,7 +24,6 @@ const CONTEXTUAL_PRIMITIVES = new Set([
 const CONTEXTUAL_SURFACES = new Set([
   "emboss-surface",
   "squircle",
-  "tilt-card",
   "tweet-card",
 ]);
 

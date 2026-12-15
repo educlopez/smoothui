@@ -25,7 +25,7 @@ const SPRING_BOUNCE = 0.1;
 const FOCUS_TILT_RATIO = 0.35;
 const PARALLAX_STRENGTH = 24;
 const GLARE_CENTER_PERCENT = 50;
-const NORMALIZED_RANGE = 100;
+const clampAxis = (value: number) => Math.max(-1, Math.min(1, value));
 
 export interface TiltCardProps {
   children: ReactNode;
@@ -53,7 +53,7 @@ const applyParallax = (
       : 0;
     const translateX = normalizedX * boundedDepth * PARALLAX_STRENGTH;
     const translateY = normalizedY * boundedDepth * PARALLAX_STRENGTH;
-    element.style.transform = `translate3d(${translateX}px, ${translateY}px, 0)`;
+    element.style.translate = `${translateX}px ${translateY}px`;
   }
 };
 
@@ -61,7 +61,7 @@ const resetParallax = (container: HTMLElement) => {
   const depthElements =
     container.querySelectorAll<HTMLElement>("[data-tilt-depth]");
   for (const element of depthElements) {
-    element.style.transform = "translate3d(0, 0, 0)";
+    element.style.removeProperty("translate");
   }
 };
 
@@ -80,6 +80,7 @@ export default function TiltCard({
   const isInteractive = isHoverCapable && !shouldReduceMotion;
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const pointerCenter = useRef<{ x: number; y: number }>(undefined);
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
   const scaleValue = useMotionValue(1);
@@ -95,17 +96,38 @@ export default function TiltCard({
   const springGlareY = useSpring(glareY, springConfig);
   const springGlareStrength = useSpring(glareStrength, springConfig);
 
-  const glareBackground = useMotionTemplate`radial-gradient(circle at ${springGlareX}% ${springGlareY}%, rgba(255,255,255,${springGlareStrength}), transparent 60%)`;
+  const glareBackground = useMotionTemplate`radial-gradient(circle at ${springGlareX}% ${springGlareY}%, color-mix(in srgb, var(--color-on-brand) calc(${springGlareStrength} * 100%), transparent), transparent 60%)`;
 
   useEffect(() => {
-    if (parallax) {
-      return;
-    }
     const container = containerRef.current;
-    if (container) {
+    if (container && !(parallax && isInteractive)) {
       resetParallax(container);
     }
-  }, [parallax]);
+  }, [isInteractive, parallax]);
+
+  useEffect(() => {
+    if (!isInteractive) {
+      pointerCenter.current = undefined;
+      rotateX.jump(0);
+      rotateY.jump(0);
+      scaleValue.jump(1);
+      glareStrength.jump(0);
+      springRotateX.jump(0);
+      springRotateY.jump(0);
+      springScale.jump(1);
+      springGlareStrength.jump(0);
+    }
+  }, [
+    glareStrength,
+    isInteractive,
+    rotateX,
+    rotateY,
+    scaleValue,
+    springGlareStrength,
+    springRotateX,
+    springRotateY,
+    springScale,
+  ]);
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!isInteractive) {
@@ -117,15 +139,29 @@ export default function TiltCard({
       return;
     }
 
-    const rect = container.getBoundingClientRect();
-    const normalizedX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    const normalizedY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    if (!pointerCenter.current) {
+      const rect = container.getBoundingClientRect();
+      pointerCenter.current = {
+        x: rect.left + rect.width / 2 + window.scrollX,
+        y: rect.top + rect.height / 2 + window.scrollY,
+      };
+    }
+    // Measure against the resting card, not the box that moves under the
+    // pointer every time an angle changes. Page coordinates survive scrolling.
+    const normalizedX = clampAxis(
+      ((event.pageX - pointerCenter.current.x) * 2) /
+        Math.max(1, container.offsetWidth)
+    );
+    const normalizedY = clampAxis(
+      ((event.pageY - pointerCenter.current.y) * 2) /
+        Math.max(1, container.offsetHeight)
+    );
 
     rotateY.set(normalizedX * maxTilt);
     rotateX.set(-normalizedY * maxTilt);
     scaleValue.set(scale);
-    glareX.set(GLARE_CENTER_PERCENT + normalizedX * (NORMALIZED_RANGE / 2));
-    glareY.set(GLARE_CENTER_PERCENT + normalizedY * (NORMALIZED_RANGE / 2));
+    glareX.set(GLARE_CENTER_PERCENT * (1 + normalizedX));
+    glareY.set(GLARE_CENTER_PERCENT * (1 + normalizedY));
     glareStrength.set(glareOpacity);
 
     if (parallax) {
@@ -134,6 +170,7 @@ export default function TiltCard({
   };
 
   const handlePointerLeave = () => {
+    pointerCenter.current = undefined;
     if (!isInteractive) {
       return;
     }
