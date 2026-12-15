@@ -56,7 +56,7 @@ export const SceneTabs = ({
   return (
     <div
       className={cn(
-        "absolute right-4 bottom-16 z-20 max-w-[calc(100%-2rem)] lg:bottom-6",
+        "absolute right-4 bottom-16 z-20 max-w-[calc(100%-2rem)]",
         className
       )}
     >
