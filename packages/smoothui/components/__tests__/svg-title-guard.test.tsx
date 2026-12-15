@@ -15,8 +15,6 @@ const ALLOWED_TITLE_FILES: Record<string, string> = {
     "the SVG is a standalone character illustration named by its aria-label",
   "app-download-stack/index.tsx":
     "checkmark inside a showcase illustration, not an interactive control",
-  "clip-corners-button/index.tsx":
-    "corner triangles are named shapes of a decorative button frame",
   "emboss-surface/index.tsx":
     "title of an SVG filter definition, not rendered content",
   "folder-reveal/index.tsx": "folder illustration named for assistive tech",
@@ -36,6 +34,7 @@ const ALLOWED_TITLE_FILES: Record<string, string> = {
 const TITLE_FREE_CONTROLS = [
   "checkbox",
   "checkbox-group",
+  "clip-corners-button",
   "number-field",
   "navigation-menu",
 ];

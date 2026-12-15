@@ -3,57 +3,49 @@
 import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  type KeyboardEvent,
+  type ComponentPropsWithRef,
   type ReactNode,
-  useCallback,
+  useEffect,
+  useRef,
   useState,
 } from "react";
+import { DURATION_INSTANT, SPRING_DEFAULT } from "../../lib/animation";
 
-export interface MorphToggleProps {
-  /** Controlled checked state */
+export type MorphToggleProps = Omit<
+  ComponentPropsWithRef<"button">,
+  "children" | "onChange" | "role" | "aria-checked"
+> & {
+  /** Controlled checked state. */
   checked?: boolean;
-  /** Additional CSS classes */
-  className?: string;
-  /** Default checked state for uncontrolled mode */
+  /** Initial checked state when uncontrolled. */
   defaultChecked?: boolean;
-  /** Whether the toggle is disabled */
-  disabled?: boolean;
-  /** Icons for on/off states (only used with icon variant) */
+  /** Icons for on/off states, used with the icon variant. */
   icons?: { on: ReactNode; off: ReactNode };
-  /** Accessible label for the toggle */
+  /** Accessible label. Use aria-labelledby to link visible text instead. */
   label?: string;
-  /** Callback when checked state changes */
   onChange?: (checked: boolean) => void;
-  /** Size of the toggle */
   size?: "sm" | "md" | "lg";
-  /** Visual variant of the toggle */
   variant?: "default" | "morph" | "icon";
-}
-
-const SPRING = {
-  bounce: 0.1,
-  duration: 0.25,
-  type: "spring" as const,
 };
 
 const SIZES = {
   lg: {
     icon: "size-3.5",
     thumb: "size-6",
-    thumbTranslate: 24,
     track: "w-[52px] h-7",
+    travel: "translate-x-6 rtl:-translate-x-6",
   },
   md: {
     icon: "size-3",
     thumb: "size-5",
-    thumbTranslate: 20,
     track: "w-11 h-6",
+    travel: "translate-x-5 rtl:-translate-x-5",
   },
   sm: {
     icon: "size-2.5",
     thumb: "size-4",
-    thumbTranslate: 16,
     track: "w-9 h-5",
+    travel: "translate-x-4 rtl:-translate-x-4",
   },
 };
 
@@ -67,119 +59,104 @@ const MorphToggle = ({
   disabled = false,
   label,
   className,
+  onClick,
+  type = "button",
+  "aria-label": ariaLabel,
+  "aria-disabled": ariaDisabled,
+  ...props
 }: MorphToggleProps) => {
-  const shouldReduceMotion = useReducedMotion();
-
+  const reduce = useReducedMotion();
   const [internalChecked, setInternalChecked] = useState(defaultChecked);
+  const checked = controlledChecked ?? internalChecked;
+  const blocked = disabled || ariaDisabled === true || ariaDisabled === "true";
+  const config = SIZES[size];
+  const thumbRef = useRef<HTMLSpanElement>(null);
+  const deformation = useRef<Animation | null>(null);
+  const previous = useRef(checked);
 
-  const isControlled = controlledChecked !== undefined;
-  const checked = isControlled ? controlledChecked : internalChecked;
-
-  const handleToggle = useCallback(() => {
-    if (disabled) {
+  useEffect(() => {
+    const changed = previous.current !== checked;
+    previous.current = checked;
+    const thumb = thumbRef.current;
+    if (variant !== "morph" || reduce || typeof thumb?.animate !== "function") {
+      deformation.current?.cancel();
       return;
     }
-
-    const newValue = !checked;
-    if (!isControlled) {
-      setInternalChecked(newValue);
+    if (!changed) {
+      return;
     }
-    onChange?.(newValue);
-  }, [checked, disabled, isControlled, onChange]);
+    const start = getComputedStyle(thumb).transform;
+    deformation.current?.cancel();
+    deformation.current = thumb.animate(
+      [
+        { transform: start === "none" ? "scale(1)" : start },
+        { offset: 0.42, transform: "scale(1.16, 0.91)" },
+        { transform: "scale(1)" },
+      ],
+      { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+    );
+  }, [checked, reduce, variant]);
 
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent<HTMLButtonElement>) => {
-      if (event.key === " " || event.key === "Enter") {
-        event.preventDefault();
-        handleToggle();
-      }
-    },
-    [handleToggle]
-  );
-
-  const sizeConfig = SIZES[size];
-
-  const getThumbBorderRadius = () => {
-    if (variant !== "morph" || shouldReduceMotion) {
-      return 9999;
-    }
-    return checked ? 9999 : 6;
-  };
-
-  const getThumbTransform = () => {
-    const translateX = checked ? sizeConfig.thumbTranslate : 0;
-    return translateX;
-  };
+  useEffect(() => () => deformation.current?.cancel(), []);
 
   return (
     <button
+      {...props}
       aria-checked={checked}
-      aria-label={label}
+      aria-disabled={ariaDisabled}
+      aria-label={ariaLabel ?? label}
       className={cn(
-        "relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-ring state-transition relative inline-flex shrink-0 items-center rounded-full p-0.5 outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:min-h-10 pointer-coarse:after:min-w-10 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:content-[''] enabled:cursor-pointer disabled:opacity-50",
         checked ? "bg-brand" : "bg-muted-foreground/30",
-        disabled && "cursor-not-allowed opacity-50",
-        sizeConfig.track,
+        config.track,
         className
       )}
       disabled={disabled}
-      onClick={handleToggle}
-      onKeyDown={handleKeyDown}
-      role="switch"
-      type="button"
-    >
-      <motion.span
-        animate={
-          shouldReduceMotion
-            ? {
-                x: getThumbTransform(),
-              }
-            : {
-                borderRadius: getThumbBorderRadius(),
-                x: getThumbTransform(),
-              }
+      onClick={(event) => {
+        if (blocked) {
+          event.preventDefault();
+          return;
         }
+        onClick?.(event);
+        if (!event.defaultPrevented) {
+          setInternalChecked(!checked);
+          onChange?.(!checked);
+        }
+      }}
+      role="switch"
+      type={type}
+    >
+      <span
+        aria-hidden="true"
         className={cn(
-          "pointer-events-none flex items-center justify-center rounded-full border border-border bg-background shadow-sm",
-          sizeConfig.thumb
+          "pointer-events-none relative grid place-items-center transition-transform duration-200 ease-out motion-reduce:transition-none",
+          config.thumb,
+          checked && config.travel
         )}
-        initial={false}
-        style={{
-          borderRadius: getThumbBorderRadius(),
-        }}
-        transition={shouldReduceMotion ? { duration: 0 } : SPRING}
       >
-        {variant === "icon" && icons && (
-          <AnimatePresence initial={false} mode="wait">
+        <span
+          className="absolute inset-0 rounded-full border border-border bg-background shadow-sm"
+          data-morph-thumb=""
+          ref={thumbRef}
+        />
+        {variant === "icon" && icons ? (
+          <AnimatePresence initial={false}>
             <motion.span
-              animate={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 1, rotate: 0, scale: 1 }
-              }
+              animate={{ opacity: 1, rotate: 0 }}
               className={cn(
-                "flex items-center justify-center text-muted-foreground",
-                sizeConfig.icon
+                "absolute grid place-items-center text-muted-foreground",
+                config.icon
               )}
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0, transition: { duration: 0 } }
-                  : { opacity: 0, rotate: -90, scale: 0.5 }
-              }
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, rotate: 90, scale: 0.5 }
-              }
+              exit={reduce ? { opacity: 0 } : { opacity: 0, rotate: -35 }}
+              initial={reduce ? { opacity: 1 } : { opacity: 0, rotate: 35 }}
               key={checked ? "on" : "off"}
-              transition={shouldReduceMotion ? { duration: 0 } : SPRING}
+              transition={reduce ? DURATION_INSTANT : SPRING_DEFAULT}
             >
               {checked ? icons.on : icons.off}
             </motion.span>
           </AnimatePresence>
-        )}
-      </motion.span>
+        ) : null}
+      </span>
     </button>
   );
 };

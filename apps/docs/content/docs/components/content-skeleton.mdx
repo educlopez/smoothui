@@ -8,23 +8,11 @@ installer: content-skeleton
 
 ## Features
 
-- **Auto-adaptive**: Wrap any component and skeleton matches its exact shape
-- Uses Tailwind's `animate-pulse` for smooth animation
-- Toggle between loading/loaded states with `loading` prop
-- Works with any component structure
-- Accessible with ARIA attributes
+`loading` toggles a placeholder over the existing content. The wrapper and content remain mounted, preserving layout, form input and local state. With no children, apply dimensions through `className` to show a standalone block.
 
 ## Accessibility
 
-### ARIA Attributes
-
-- Sets `aria-busy="true"` on the container while loading, signaling to assistive technologies that content is being loaded.
-- Uses `aria-live="polite"` so screen readers announce when content finishes loading.
-- Marks the pulse overlay with `aria-hidden="true"` to hide decorative elements from the accessibility tree.
-
-### Reduced Motion
-
-Uses Tailwind's `animate-pulse` for the shimmer effect. Tailwind respects the `prefers-reduced-motion` media query at the CSS level, but the component does not include an explicit JavaScript-level `useReducedMotion` check.
+During loading, the wrapper reports `aria-busy` and the invisible content is inert, so it cannot receive keyboard focus or clicks. The visual pulse is decorative and stops under reduced motion.
 
 ## Props
 

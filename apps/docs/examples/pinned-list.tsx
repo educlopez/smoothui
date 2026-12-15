@@ -2,7 +2,7 @@
 
 import type { PinnedListItem } from "@repo/smoothui/components/pinned-list";
 import PinnedList from "@repo/smoothui/components/pinned-list";
-import SmoothButton from "@repo/smoothui/components/smooth-button";
+
 import {
   Figma,
   FileText,
@@ -14,6 +14,9 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
+
+export const fullCanvas = true;
 
 const MAX_PINNED = 4;
 
@@ -74,78 +77,36 @@ export default function PinnedListDemo() {
   const [pinned, setPinned] = useState<string[]>(DEFAULT_PINNED);
 
   return (
-    <div className="flex h-[26rem] w-full gap-4 overflow-hidden rounded-2xl border border-border bg-muted/30 p-4">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2.5">
-        <header className="flex shrink-0 items-baseline justify-between gap-3">
-          <h3 className="font-semibold text-base text-foreground tracking-tight">
-            Inbox
-          </h3>
-          <span className="text-muted-foreground text-xs tabular-nums">
-            {pinned.length} / {MAX_PINNED} pinned
-          </span>
-        </header>
-
-        <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-          <PinnedList
-            emptyPinnedMessage="Nothing pinned — pin a row to keep it up here."
-            items={ITEMS}
-            label="Inbox items"
-            maxPinned={MAX_PINNED}
-            onPinnedChange={setPinned}
-            pinnedIds={pinned}
-            showDivider
-          />
-        </div>
+    <div className="relative in-[#poster-root]:mx-auto flex h-[var(--demo-stage-height,100dvh)] in-[#poster-root]:h-80 w-full in-[#poster-root]:max-w-xl flex-col">
+      <header className="flex shrink-0 items-center justify-between gap-3 px-5 pt-4 pb-2">
+        <h2 className="font-semibold text-foreground">Inbox</h2>
+        <span className="text-muted-foreground text-xs tabular-nums">
+          {pinned.length} / {MAX_PINNED} pinned
+        </span>
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-14">
+        <PinnedList
+          className="mx-auto max-w-xl"
+          emptyPinnedMessage="Nothing pinned yet"
+          items={ITEMS}
+          label="Inbox items"
+          maxPinned={MAX_PINNED}
+          onPinnedChange={setPinned}
+          pinnedIds={pinned}
+          showDivider
+        />
       </div>
-
-      <aside className="hidden w-52 shrink-0 flex-col gap-3 rounded-xl border border-border bg-background/70 p-3 sm:flex">
-        <div />
-
-        <ul className="flex flex-col gap-1.5 text-muted-foreground text-xs">
-          <li className="flex items-center gap-1.5">
-            <kbd className="rounded border border-border bg-muted px-1.5 font-mono">
-              ↑
-            </kbd>
-            <kbd className="rounded border border-border bg-muted px-1.5 font-mono">
-              ↓
-            </kbd>
-            Move between rows
-          </li>
-          <li className="flex items-center gap-1.5">
-            <kbd className="rounded border border-border bg-muted px-1.5 font-mono">
-              P
-            </kbd>
-            Pin / unpin the focused row
-          </li>
-          <li className="flex items-center gap-1.5">
-            <kbd className="rounded border border-border bg-muted px-1.5 font-mono">
-              Home
-            </kbd>
-            <kbd className="rounded border border-border bg-muted px-1.5 font-mono">
-              End
-            </kbd>
-            First / last
-          </li>
-        </ul>
-
-        <div className="mt-auto flex flex-col gap-1.5">
-          <SmoothButton
-            onClick={() => setPinned(DEFAULT_PINNED)}
-            size="xs"
-            variant="outline"
-          >
-            Reset
-          </SmoothButton>
-          <SmoothButton
-            disabled={pinned.length === 0}
-            onClick={() => setPinned([])}
-            size="xs"
-            variant="ghost"
-          >
-            Unpin all
-          </SmoothButton>
-        </div>
-      </aside>
+      <DemoOptionsPanel>
+        <DemoOptionButton onClick={() => setPinned(DEFAULT_PINNED)}>
+          Reset pins
+        </DemoOptionButton>
+        <DemoOptionButton
+          disabled={pinned.length === 0}
+          onClick={() => setPinned([])}
+        >
+          Unpin all
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

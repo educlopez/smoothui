@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 15, 2026",
     description:
+      "Try keyboard-friendly controls, clearer copy feedback, and four refreshed text effects.",
+    href: "/docs/guides/changelog#refined-controls-and-kinetic-type",
+    id: "refined-controls-and-kinetic-type",
+    title: "Refined controls and kinetic type",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
       "Explore smoother pointer effects, clearer reading progress, and refreshed feed and loader demos.",
     href: "/docs/guides/changelog#pointer-effects-and-live-previews",
     id: "pointer-effects-and-live-previews",

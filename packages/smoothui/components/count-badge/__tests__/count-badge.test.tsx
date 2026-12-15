@@ -4,6 +4,16 @@ import { render } from "../../../test-utils/render";
 import CountBadge from "../index";
 
 describe("CountBadge", () => {
+  it("exposes one true count announcement when the visual count is capped", () => {
+    const { getByRole, getByText } = render(
+      <CountBadge count={104} max={99} variant="count" />
+    );
+    expect(getByRole("status")).toHaveTextContent("104 notifications");
+    expect(
+      getByText("99+", { exact: true }).closest("[aria-hidden='true']")
+    ).not.toBeNull();
+  });
+
   it("renders without throwing", () => {
     const { container } = render(<CountBadge />);
     expect(container).toBeInTheDocument();

@@ -67,13 +67,17 @@ const buildRamp = (
   target: string,
   pool: string[],
   rampLength: number,
-  direction: RollingTextDirection
+  direction: RollingTextDirection,
+  seed: number
 ): string[] => {
-  const randomGlyphs = Array.from(
-    { length: rampLength },
-    () => pool[Math.floor(Math.random() * pool.length)] ?? target
-  );
-  const ramp = [...randomGlyphs, target];
+  const count = Number.isFinite(rampLength)
+    ? Math.min(24, Math.max(0, Math.floor(rampLength)))
+    : DEFAULT_RAMP_LENGTH;
+  const glyphs = Array.from({ length: count }, (_, index) => {
+    const value = Math.imul(seed + index, 1_664_525) + 1_013_904_223;
+    return pool[Math.abs(value) % pool.length] ?? target;
+  });
+  const ramp = [...glyphs, target];
   return direction === "down" ? ramp.reverse() : ramp;
 };
 
@@ -81,16 +85,23 @@ const buildCharacters = (
   text: string,
   pool: string[],
   rampLength: number,
-  direction: RollingTextDirection
+  direction: RollingTextDirection,
+  playCount: number
 ): RollingCharacter[] => {
   const occurrences = new Map<string, number>();
-  return segmentGraphemes(text).map((char) => {
+  return segmentGraphemes(text).map((char, index) => {
     const count = occurrences.get(char) ?? 0;
     occurrences.set(char, count + 1);
     const isWhitespace = char.trim().length === 0;
     const items = isWhitespace
       ? [char]
-      : buildRamp(char, pool, rampLength, direction);
+      : buildRamp(
+          char,
+          pool,
+          rampLength,
+          direction,
+          (char.codePointAt(0) ?? 0) + index * 31 + playCount * 97
+        );
     return {
       isWhitespace,
       items,
@@ -119,9 +130,12 @@ export default function RollingText({
   const containerRef = useRef<HTMLSpanElement>(null);
   const inView = useInView(containerRef, { once: true });
   const shouldReduceMotion = useReducedMotion();
-  const [playCount, setPlayCount] = useState(() =>
-    trigger === "mount" ? 1 : 0
-  );
+  const [playCount, setPlayCount] = useState(0);
+  useEffect(() => {
+    if (trigger === "mount" && !shouldReduceMotion) {
+      setPlayCount((count) => count + 1);
+    }
+  }, [trigger, shouldReduceMotion]);
   const [isHoverDevice, setIsHoverDevice] = useState(false);
   const wasPlayingRef = useRef(playing);
 
@@ -155,7 +169,7 @@ export default function RollingText({
 
   const pool = useMemo(() => buildGlyphPool(text, glyphs), [text, glyphs]);
   const characters = useMemo(
-    () => buildCharacters(text, pool, rampLength, direction),
+    () => buildCharacters(text, pool, rampLength, direction, playCount),
     [text, pool, rampLength, direction, playCount]
   );
 
@@ -165,10 +179,6 @@ export default function RollingText({
     }
   };
 
-  if (shouldReduceMotion) {
-    return <span className={className}>{text}</span>;
-  }
-
   return (
     <span
       className={className}
@@ -177,63 +187,64 @@ export default function RollingText({
     >
       {/* Every glyph below is aria-hidden, so the readable copy lives here. An
           aria-label on this plain span would be dropped by assistive tech. */}
-      <span className="sr-only">{text}</span>
-      {characters.map((character, characterIndex) =>
-        character.isWhitespace ? (
-          <span
-            aria-hidden="true"
-            key={character.key}
-            style={{ display: "inline-block", whiteSpace: "pre" }}
-          >
-            {character.items[0]}
-          </span>
-        ) : (
-          <span
-            aria-hidden="true"
-            key={character.key}
-            style={{
-              display: "inline-block",
-              height: "1em",
-              lineHeight: "1em",
-              overflow: "hidden",
-              verticalAlign: "bottom",
-            }}
-          >
-            <motion.span
-              animate={{
-                y: `${-(character.targetIndex / character.items.length) * PERCENT}%`,
-              }}
-              initial={{
-                y:
-                  direction === "down"
-                    ? `${-((character.items.length - 1) / character.items.length) * PERCENT}%`
-                    : "0%",
-              }}
-              key={playCount}
-              style={{ display: "flex", flexDirection: "column" }}
-              transition={{
-                delay: (characterIndex * stagger) / MS,
-                duration: duration / MS,
-                ease: MOVEMENT_EASE,
-              }}
+      <span className="sr-only whitespace-pre-wrap motion-reduce:not-sr-only">
+        {text}
+      </span>
+      <span aria-hidden="true" className="motion-reduce:hidden">
+        {characters.map((character, characterIndex) =>
+          character.isWhitespace ? (
+            <span
+              aria-hidden="true"
+              key={character.key}
+              style={{ display: "inline-block", whiteSpace: "pre" }}
             >
-              {character.items.map((glyph, glyphIndex) => (
-                <span
-                  // biome-ignore lint/suspicious/noArrayIndexKey: ramp glyphs have no stable id
-                  key={glyphIndex}
-                  style={{
-                    display: "block",
-                    height: "1em",
-                    lineHeight: "1em",
-                  }}
-                >
-                  {glyph}
-                </span>
-              ))}
-            </motion.span>
-          </span>
-        )
-      )}
+              {character.items[0]}
+            </span>
+          ) : (
+            <span
+              aria-hidden="true"
+              key={character.key}
+              className="relative inline-grid h-[1.14em] overflow-hidden align-bottom leading-[1.14]"
+            >
+              <span className="invisible whitespace-pre">
+                {character.items[character.targetIndex]}
+              </span>
+              <motion.span
+                animate={{
+                  y: `${-(character.targetIndex / character.items.length) * PERCENT}%`,
+                }}
+                initial={
+                  playCount > 0 && !shouldReduceMotion
+                    ? {
+                        y:
+                          direction === "down"
+                            ? `${-((character.items.length - 1) / character.items.length) * PERCENT}%`
+                            : "0%",
+                      }
+                    : false
+                }
+                key={playCount}
+                className="absolute inset-x-0 top-0 flex flex-col items-center whitespace-pre"
+                transition={{
+                  delay: (characterIndex * stagger) / MS,
+                  duration: duration / MS,
+                  ease: MOVEMENT_EASE,
+                }}
+              >
+                {character.items.map((glyph, glyphIndex) => (
+                  <span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: ramp glyphs have no stable id
+                    key={glyphIndex}
+                    className="block h-[1.14em] leading-[1.14]"
+                  >
+                    {glyph}
+                  </span>
+                ))}
+              </motion.span>
+            </span>
+          )
+        )}
+      </span>
     </span>
   );
 }

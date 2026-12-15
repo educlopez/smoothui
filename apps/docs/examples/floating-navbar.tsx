@@ -1,76 +1,111 @@
 "use client";
 
-import type { FloatingNavbarItem } from "@repo/smoothui/components/floating-navbar";
-import FloatingNavbar from "@repo/smoothui/components/floating-navbar";
-import { Home, Layers, Settings, Sparkles } from "lucide-react";
+import FloatingNavbar, {
+  type FloatingNavbarItem,
+} from "@repo/smoothui/components/floating-navbar";
+import { useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GALLERY_ART } from "./shared/gallery-art";
 
-const NAV_ITEMS: FloatingNavbarItem[] = [
-  { icon: <Home className="size-4" />, id: "home", label: "Home" },
-  { icon: <Layers className="size-4" />, id: "features", label: "Features" },
-  {
-    icon: <Sparkles className="size-4" />,
-    id: "pricing",
-    label: "Pricing",
-  },
-  {
-    icon: <Settings className="size-4" />,
-    id: "settings",
-    label: "Settings",
-  },
-];
+export const fullCanvas = true;
 
-const IMAGES = [
-  GALLERY_ART.cove,
-  GALLERY_ART.river,
-  GALLERY_ART.alpine,
-  GALLERY_ART.coast,
-];
+const PLACES = [
+  { id: "cove", label: "Cove", photo: GALLERY_ART.cove },
+  { id: "river", label: "Canyon", photo: GALLERY_ART.river },
+  { id: "alpine", label: "Alpine", photo: GALLERY_ART.alpine },
+  { id: "coast", label: "Coast", photo: GALLERY_ART.coast },
+] as const;
+const LINKS: FloatingNavbarItem[] = PLACES.map(({ id, label }) => ({
+  id,
+  label,
+}));
 
 export default function FloatingNavbarDemo() {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState("home");
+  const destination = useRef<number | null>(null);
+  const reduce = useReducedMotion();
+  const clearDestination = useCallback(() => {
+    destination.current = null;
+  }, []);
+  useEffect(() => {
+    const scroller = scrollRef.current;
+    scroller?.addEventListener("scrollend", clearDestination);
+    return () => scroller?.removeEventListener("scrollend", clearDestination);
+  }, [clearDestination]);
+
+  const [activeId, setActiveId] = useState<string>(PLACES[0].id);
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-8">
-      <div className="relative h-80 overflow-hidden rounded-2xl border border-foreground/10 bg-muted/30">
-        <FloatingNavbar
-          activeId={activeId}
-          containerRef={scrollRef}
-          items={NAV_ITEMS}
-          onActiveChange={(id) => {
-            setActiveId(id);
-            const scroll = scrollRef.current;
-            const index = NAV_ITEMS.findIndex((item) => item.id === id);
-            const target =
-              scroll?.querySelectorAll<HTMLElement>("[data-nav-photo]")[index];
-            if (target) {
-              scroll?.scrollTo({ top: Math.max(0, target.offsetTop - 80) });
+    <div className="relative mx-auto h-[var(--demo-stage-height,100dvh)] in-[#poster-root]:h-80 w-full in-[#poster-root]:max-w-xl overflow-hidden">
+      <FloatingNavbar
+        activeId={activeId}
+        containerRef={scrollRef}
+        items={LINKS}
+        onActiveChange={(id) => {
+          const scroll = scrollRef.current;
+          const target = scroll?.querySelector<HTMLElement>(
+            `[data-location="${id}"]`
+          );
+          if (
+            scroll &&
+            target &&
+            Math.abs(scroll.scrollTop - target.offsetTop) > 1
+          ) {
+            const behavior = reduce ? "instant" : "smooth";
+            destination.current = target.offsetTop;
+            scroll.scrollTo({ behavior, top: target.offsetTop });
+          }
+          setActiveId(id);
+        }}
+      />
+      <section
+        aria-label="Landscape collection"
+        className="focus-ring relative h-full overflow-y-auto overscroll-contain outline-none focus-visible:ring-inset"
+        onScroll={(event) => {
+          const scroller = event.currentTarget;
+          if (destination.current !== null) {
+            if (Math.abs(scroller.scrollTop - destination.current) > 1) {
+              return;
             }
-          }}
-        />
-        <div className="relative h-full overflow-y-auto" ref={scrollRef}>
-          <div className="flex flex-col gap-4 px-6 pt-20 pb-10">
-            {IMAGES.map((photo) => (
-              <div
-                data-nav-photo=""
-                className="relative aspect-[16/8] overflow-hidden rounded-xl"
-                key={photo.src}
-              >
-                <Image
-                  {...photo}
-                  className="object-cover"
-                  fill
-                  sizes="(min-width: 640px) 480px, 100vw"
-                  unoptimized
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+            clearDestination();
+          }
+          const offset = scroller.scrollTop + scroller.clientHeight / 2;
+          const sections = Array.from(
+            scroller.querySelectorAll<HTMLElement>("[data-location]")
+          );
+          const visible = sections.find(
+            (section) => section.offsetTop + section.offsetHeight > offset
+          );
+          if (visible?.dataset.location) {
+            setActiveId(visible.dataset.location);
+          }
+        }}
+        onTouchStart={clearDestination}
+        onWheel={clearDestination}
+        ref={scrollRef}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the gallery needs a keyboard scroll target
+        tabIndex={0}
+      >
+        {PLACES.map(({ id, label, photo }) => (
+          <figure
+            className="relative h-full min-h-56 w-full"
+            data-location={id}
+            key={id}
+          >
+            <Image
+              {...photo}
+              className="object-cover"
+              fill
+              loading={id === PLACES[0].id ? "eager" : "lazy"}
+              sizes="100vw"
+            />
+            <figcaption className="absolute bottom-4 left-4 rounded-full bg-card px-3 py-1 font-medium text-foreground text-sm">
+              {label}
+            </figcaption>
+          </figure>
+        ))}
+      </section>
     </div>
   );
 }

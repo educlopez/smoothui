@@ -844,17 +844,17 @@ export const recipes = new Map([
   ],
   ["ai-orb-face", { ...click(/^Play agent turn$/), ms: 3900, poster: 0 }],
   ["pagination", click(/^Go to next page$/)],
-  ["button-copy", click(/^Copy$/i)],
+  ["button-copy", click(/^Copy install command$/i)],
   ["theme-toggle", click(/dark|switch|toggle|theme/i)],
   ["number-flow", click(/^Increase number$/)],
   [
     "morph-toggle",
     { kind: "click", minDelta: 0.01, minFrames: 1, role: "switch" },
   ],
-  ["count-badge", click(/increase|increment|^\+$/i)],
+  ["count-badge", click(/^Mark notifications as read$/i)],
   ["music-toggle", click(/^Play/i)],
   ["folder-reveal", { kind: "hover", name: /Invoices/i, role: "button" }],
-  ["floating-navbar", click(/Features/i)],
+  ["floating-navbar", click(/^Canyon$/i)],
   ["dot-morph-button", { kind: "hover", name: /Dot-Morph/i, role: "button" }],
   ["magnetic-button", sweep(/Get Started/i)],
   ["scramble-hover", hoverText("SmoothUI")],
@@ -1344,6 +1344,7 @@ recipes.set("aurora-curtain", {
   ms: 4400,
   requireWebgl: true,
 });
+recipes.set("clip-corners-button", click(/^Select frame$/i));
 recipes.set("content-skeleton", { kind: "auto", ms: 2450, poster: 0 });
 recipes.set("emoji-reaction", decisive(click(/^Love\b/i)));
 recipes.set("dynamic-island", {
@@ -1387,6 +1388,12 @@ recipes.set(
   decisive({ key: "ArrowRight", kind: "key", name: /^Bold$/, role: "button" })
 );
 recipes.set("text-morph", { kind: "auto", ms: 3300, poster: 0 });
+recipes.set("shine-text", {
+  kind: "auto",
+  minDelta: 0.0015,
+  minFrames: 4,
+  ms: 3000,
+});
 recipes.set("infinite-slider", { kind: "auto", ms: 3000, poster: 0 });
 recipes.set("page-preloader", { kind: "auto", ms: 3300 });
 recipes.set(

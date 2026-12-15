@@ -76,10 +76,13 @@ interface RowProps {
   isPinned: boolean;
   item: PinnedListItem;
   justPinned: boolean;
-  onKeyDownRow: (event: KeyboardEvent<HTMLDivElement>, index: number) => void;
+  onKeyDownRow: (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => void;
   onTogglePin: (id: string) => void;
   pinDisabled: boolean;
-  registerRef: (id: string, el: HTMLDivElement | null) => void;
+  registerRef: (id: string, el: HTMLButtonElement | null) => void;
   renderItem?: (item: PinnedListItem, isPinned: boolean) => ReactNode;
   rowIndex: number;
   shouldReduceMotion: boolean;
@@ -119,7 +122,7 @@ const Row = ({
     >
       {/* The row itself is the control: it carries the roving tabindex, so
           Arrow/Home/End/P all reach a handler that is actually focused. */}
-      <motion.div
+      <motion.button
         animate={
           justPinned && !shouldReduceMotion
             ? { scale: POP_SCALE }
@@ -129,9 +132,7 @@ const Row = ({
         aria-label={`${isPinned ? "Unpin" : "Pin"} ${item.title}`}
         aria-pressed={isPinned}
         className={cn(
-          "group relative flex items-center gap-3 rounded-xl border p-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          "transition-[background-color,border-color,box-shadow] duration-200 ease-out",
-          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "focus-ring state-transition group relative flex min-h-11 w-full items-center gap-3 rounded-xl border p-3 text-left outline-none enabled:cursor-pointer aria-disabled:cursor-default",
           // Pinned rows are raised, not tinted: a solid surface lifted off the
           // list with a real shadow and a crisper edge, the way the rest of the
           // library marks a selected surface. Dark mode lifts with light
@@ -153,7 +154,7 @@ const Row = ({
         ref={(el) => {
           registerRef(item.id, el);
         }}
-        role="button"
+        type="button"
         tabIndex={isFocused ? 0 : -1}
         transition={
           shouldReduceMotion
@@ -175,11 +176,11 @@ const Row = ({
           style={{ y: "-50%" }}
           transition={shouldReduceMotion ? INSTANT : PIN_SPRING}
         />
-        <div className="min-w-0 flex-1">
+        <span className="min-w-0 flex-1">
           {renderItem ? (
             renderItem(item, isPinned)
           ) : (
-            <div className="flex items-center gap-2">
+            <span className="flex items-center gap-2">
               {item.icon ? (
                 <span
                   aria-hidden="true"
@@ -191,19 +192,19 @@ const Row = ({
                   {item.icon}
                 </span>
               ) : null}
-              <div className="min-w-0">
-                <p className="truncate font-medium text-foreground text-sm">
+              <span className="min-w-0">
+                <span className="block truncate font-medium text-foreground text-sm">
                   {item.title}
-                </p>
+                </span>
                 {item.meta ? (
-                  <p className="truncate text-muted-foreground text-xs">
+                  <span className="block truncate text-muted-foreground text-xs">
                     {item.meta}
-                  </p>
+                  </span>
                 ) : null}
-              </div>
-            </div>
+              </span>
+            </span>
           )}
-        </div>
+        </span>
         <span
           aria-hidden="true"
           className={cn(
@@ -222,7 +223,7 @@ const Row = ({
             <Pin className={cn("size-4", isPinned && "fill-current")} />
           </motion.span>
         </span>
-      </motion.div>
+      </motion.button>
     </motion.li>
   );
 };
@@ -248,13 +249,17 @@ const PinnedList = ({
   );
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [justPinnedId, setJustPinnedId] = useState<string | null>(null);
-  const rowRefs = useRef(new Map<string, HTMLDivElement>());
+  const rowRefs = useRef(new Map<string, HTMLButtonElement>());
   // A row that moves between the two groups is re-inserted in the DOM, which
   // can drop focus. Remember which row to hand focus back to after the move.
   const restoreFocusRef = useRef<string | null>(null);
 
   const isControlled = pinnedIds !== undefined;
-  const pinned = isControlled ? pinnedIds : internalPinned;
+  const sourcePinned = isControlled ? pinnedIds : internalPinned;
+  const pinned = useMemo(() => {
+    const ids = new Set(items.map((item) => item.id));
+    return [...new Set(sourcePinned)].filter((id) => ids.has(id));
+  }, [items, sourcePinned]);
 
   useEffect(() => {
     if (!justPinnedId) {
@@ -283,13 +288,16 @@ const PinnedList = ({
       ? focusedId
       : (orderedItems[0]?.id ?? null);
 
-  const registerRef = useCallback((id: string, el: HTMLDivElement | null) => {
-    if (el) {
-      rowRefs.current.set(id, el);
-    } else {
-      rowRefs.current.delete(id);
-    }
-  }, []);
+  const registerRef = useCallback(
+    (id: string, el: HTMLButtonElement | null) => {
+      if (el) {
+        rowRefs.current.set(id, el);
+      } else {
+        rowRefs.current.delete(id);
+      }
+    },
+    []
+  );
 
   const setPinned = (next: string[]) => {
     if (!isControlled) {
@@ -337,7 +345,7 @@ const PinnedList = ({
   };
 
   const handleKeyDownRow = (
-    event: KeyboardEvent<HTMLDivElement>,
+    event: KeyboardEvent<HTMLButtonElement>,
     index: number
   ) => {
     if (event.key === "ArrowDown" || event.key === "ArrowRight") {
@@ -360,12 +368,7 @@ const PinnedList = ({
       focusRowAt(orderedItems.length - 1);
       return;
     }
-    if (
-      event.key === "p" ||
-      event.key === "P" ||
-      event.key === "Enter" ||
-      event.key === " "
-    ) {
+    if (!event.repeat && event.key.toLowerCase() === "p") {
       event.preventDefault();
       const item = orderedItems[index];
       if (item) {
