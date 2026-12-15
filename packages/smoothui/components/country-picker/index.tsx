@@ -2,6 +2,7 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
+// biome-ignore lint/performance/noNamespaceImport: The caller supplies ISO codes at runtime; support the full set with no network request.
 import * as flags from "country-flag-icons/react/3x2";
 import { Check, Search, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -39,11 +40,17 @@ export interface Country {
   name: string;
 }
 
+function resolveFlag(iso: string) {
+  if (!Object.hasOwn(flags, iso)) {
+    return;
+  }
+  // biome-ignore lint/performance/noDynamicNamespaceImportAccess: Unknown and caller-defined ISO codes must be resolved at runtime.
+  return flags[iso as keyof typeof flags];
+}
+
 export function CountryFlag({ code, flag }: Pick<Country, "code" | "flag">) {
   const iso = code.toUpperCase();
-  const Flag = Object.hasOwn(flags, iso)
-    ? flags[iso as keyof typeof flags]
-    : undefined;
+  const Flag = resolveFlag(iso);
 
   return (
     <span
