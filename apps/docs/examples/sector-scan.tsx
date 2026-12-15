@@ -16,6 +16,7 @@ const sample: readonly Sector[] = [
 ];
 
 export default function SectorScanDemo() {
+  const [visual, setVisual] = useState<"liquid" | "cells">("liquid");
   const [items, setItems] = useState(sample);
   return (
     <div className="relative grid in-[#poster-root:not([data-gallery-capture])]:min-h-0 min-h-dvh w-full place-items-center px-2 py-4 sm:px-4">
@@ -23,6 +24,7 @@ export default function SectorScanDemo() {
         capacity={512}
         className="in-[[data-gallery-capture]]:p-3 in-[[data-gallery-capture]]:[&_[data-sector-meter]]:h-16 in-[[data-gallery-capture]]:[&_button]:min-h-8 in-[[data-gallery-capture]]:[&_footer]:mt-2"
         items={items}
+        visual={visual}
         onClear={(ids) => {
           setItems((current) =>
             current.map((item) =>
@@ -32,6 +34,11 @@ export default function SectorScanDemo() {
         }}
       />
       <DemoOptionsPanel>
+        <DemoOptionButton
+          onClick={() => setVisual(visual === "liquid" ? "cells" : "liquid")}
+        >
+          {visual === "liquid" ? "Show pixels" : "Show liquid"}
+        </DemoOptionButton>
         <DemoOptionButton onClick={() => setItems(sample)}>
           Reset sample
         </DemoOptionButton>

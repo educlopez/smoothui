@@ -6,35 +6,68 @@ import {
   DemoOptionRange,
   DemoOptionsPanel,
 } from "./demo-options";
-
 import { GALLERY_ART } from "./shared/gallery-art";
+
 export const fullCanvas = true;
+
 export default function CrystalLoupeDemo() {
-  const [amount, setAmount] = useState(0.23);
+  const [radius, setRadius] = useState(0.18);
   const [paused, setPaused] = useState(false);
   return (
     <div className="relative w-full">
       <CrystalLoupe
-        radius={amount}
-        className="in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl"
-        {...GALLERY_ART.glacier}
+        radius={radius}
+        className="h-[var(--demo-stage-height,24rem)] min-h-[22rem] w-full"
+        {...GALLERY_ART.alpine}
+        imageClassName="inset-auto top-[34%] left-[20%] h-[45%] w-[60%]"
+        sourceClassName="bg-card text-foreground"
+        markFallback
+        paused={paused}
         artwork={
-          <div className="absolute inset-0 grid place-items-center font-semibold text-5xl text-on-brand tracking-tighter drop-shadow-sm">
-            Fjord
+          <div className="absolute inset-0 px-[20%]">
+            <div className="absolute inset-x-[20%] top-[12%] space-y-1">
+              <p
+                className="text-muted-foreground text-xs uppercase tracking-widest"
+                data-loupe-layer=""
+              >
+                Issue 01 · Field notes
+              </p>
+              <p
+                className="whitespace-nowrap font-serif text-lg leading-tight sm:text-3xl"
+                data-loupe-layer=""
+              >
+                At the snow line
+              </p>
+              <p
+                className="whitespace-nowrap text-muted-foreground text-xs"
+                data-loupe-layer=""
+              >
+                The first light moves across the ridge.
+              </p>
+            </div>
+            <div className="absolute inset-x-[20%] top-[83%] space-y-1">
+              <p className="font-medium text-sm" data-loupe-layer="">
+                Light and elevation
+              </p>
+              <p
+                className="whitespace-nowrap text-muted-foreground text-xs"
+                data-loupe-layer=""
+              >
+                A study of the changing alpine landscape.
+              </p>
+            </div>
           </div>
         }
-        paused={paused}
       />
       <DemoOptionsPanel>
         <DemoOptionRange
           label="Radius"
           min={0.09}
-          max={0.45}
+          max={0.35}
           step={0.01}
-          value={amount}
-          onChange={(event) => setAmount(event.currentTarget.valueAsNumber)}
+          value={radius}
+          onChange={(event) => setRadius(event.currentTarget.valueAsNumber)}
         />
-
         <DemoOptionButton onClick={() => setPaused(!paused)}>
           {paused ? "Resume" : "Pause"}
         </DemoOptionButton>

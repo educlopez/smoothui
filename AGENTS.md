@@ -89,9 +89,11 @@ Rules for every animated component. `packages/smoothui/lib/animation.ts` holds t
 
 For reference recreations, choose the library or renderer that reproduces the
 interaction and material faithfully. Motion is the default for ordinary UI,
-not a requirement for effects. Use Three.js, WebGL, WebGPU, GSAP, or another
-tool when it better matches the reference; preserve approved gestures and
-provide an appropriate fallback.
+not a requirement for effects. Use Three.js, React Three Fiber, Rapier, WebGL,
+WebGPU, GSAP, or another tool when it better matches the reference. If an
+interaction depends on forces, constraints, or inertia, verify the loaded
+and released states with the chosen simulation rather than substituting a
+visual spring. Preserve approved gestures and provide an appropriate fallback.
 
 1. Import `useReducedMotion` from `motion/react` and, when it is true, drop movement and make transitions instant (`DURATION_INSTANT`).
 2. Animate `transform` and `opacity` only. Not `width`, `height`, `top`, `left` or `margin`; use `scale` with a `transform-origin` instead.

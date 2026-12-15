@@ -4,6 +4,7 @@ import { cn } from "@repo/smoothui-utils";
 import { RotateCw, Sparkles } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { type ComponentPropsWithRef, useEffect, useRef, useState } from "react";
+import LiquidMeter from "./liquid-meter";
 import {
   paintSectors,
   type ScanPhase,
@@ -23,6 +24,8 @@ export type SectorScanProps = Omit<
   capacity: number;
   items: readonly Sector[];
   unit?: string;
+  /** Choose a continuous ribbon or the pixel scan surface. */
+  visual?: "cells" | "liquid";
   /** Called after the visual removal finishes. Update the displayed items from your data source. */
   onClear?: (ids: string[]) => void;
 };
@@ -168,6 +171,7 @@ export default function SectorScan({
   capacity,
   items,
   unit = "GB",
+  visual = "cells",
   onClear,
   className,
   ...props
@@ -291,7 +295,12 @@ export default function SectorScan({
       </div>
       <div
         aria-hidden="true"
-        className="relative my-4 h-20 rounded-lg border border-current/15 bg-smooth-50/5 dark:bg-smooth-1000/5"
+        className={cn(
+          "relative my-4",
+          visual === "liquid"
+            ? "h-12"
+            : "h-20 rounded-lg border border-current/15 bg-smooth-50/5 dark:bg-smooth-1000/5"
+        )}
         data-sector-focus={hovered ?? selection}
         data-sector-meter=""
         onPointerLeave={() => setHovered(undefined)}
@@ -308,13 +317,24 @@ export default function SectorScan({
           }
         }}
       >
-        <SectorField
-          capacity={capacity}
-          focus={hovered ?? selection}
-          items={items}
-          phase={phase}
-          progress={progress}
-        />
+        {visual === "liquid" ? (
+          <LiquidMeter
+            capacity={capacity}
+            focus={hovered ?? selection}
+            items={items}
+            phase={phase}
+            progress={progress}
+            reduced={reduced}
+          />
+        ) : (
+          <SectorField
+            capacity={capacity}
+            focus={hovered ?? selection}
+            items={items}
+            phase={phase}
+            progress={progress}
+          />
+        )}
       </div>
       <div className="grid grid-cols-2 gap-1 sm:grid-cols-3">
         {items.map((item, index) => {

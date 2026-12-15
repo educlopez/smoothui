@@ -304,3 +304,9 @@ export default function Toaster({
     </ToastPrimitive.Provider>
   );
 }
+
+export {
+  type FoldToastItem,
+  FoldToastStack,
+  type FoldToastStackProps,
+} from "./fold-stack";

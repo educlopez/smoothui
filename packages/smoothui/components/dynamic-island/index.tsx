@@ -255,13 +255,13 @@ export default function DynamicIsland({
         </IslandSurface>
 
         {showControls ? (
-          <fieldset className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 justify-center gap-0.5 rounded-xl border border-border bg-background p-1">
+          <fieldset className="overlay-surface absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 justify-center gap-0.5 rounded-lg border border-border bg-popover p-1 text-popover-foreground">
             <legend className="sr-only">Island views</legend>
             {VIEWS.map(({ id, icon: Icon }) => (
               <button
                 aria-label={id}
                 aria-pressed={view === id}
-                className="focus-ring state-transition relative grid size-10 cursor-pointer place-items-center rounded-lg text-muted-foreground outline-none hover:text-foreground aria-pressed:text-foreground"
+                className="focus-ring state-transition relative grid size-10 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none hover:bg-card hover:text-popover-foreground aria-pressed:text-popover-foreground"
                 key={id}
                 onClick={(event) => {
                   playPress(event);
@@ -278,7 +278,7 @@ export default function DynamicIsland({
                 {view === id ? (
                   <motion.span
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-lg bg-accent"
+                    className="absolute inset-0 rounded-md bg-card"
                     layoutId={shouldReduceMotion ? undefined : selectionId}
                     transition={
                       shouldReduceMotion ? DURATION_INSTANT : spring.fast
@@ -294,3 +294,5 @@ export default function DynamicIsland({
     </div>
   );
 }
+
+export { IslandTimerRuler, type IslandTimerRulerProps } from "./timer-ruler";

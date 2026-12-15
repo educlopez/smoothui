@@ -57,6 +57,7 @@ export {
   PIXEL_FONT_5X7,
 } from "./arcade-pixel";
 export { default as AsciiRender } from "./ascii-render";
+export { type AsciiWakeProps, default as AsciiWake } from "./ascii-wake";
 export {
   type AssemblyLoaderProps,
   default as AssemblyLoader,
@@ -164,6 +165,10 @@ export {
 } from "./detent-picker";
 export { AlertDialog, default as Dialog } from "./dialog";
 export { default as DigitRoll } from "./digit-roll";
+export {
+  type DimensionFrameProps,
+  default as DimensionFrame,
+} from "./dimension-frame";
 export {
   DITHER_CHART_VARIANTS,
   default as DitherChart,
@@ -453,6 +458,10 @@ export {
 export { default as PeakHalo, type PeakHaloProps } from "./peak-halo";
 export { default as PearlPress, type PearlPressProps } from "./pearl-press";
 export { default as PeelableSticker } from "./peelable-sticker";
+export {
+  default as PendulumBadge,
+  type PendulumBadgeProps,
+} from "./pendulum-badge";
 export { default as PerCharacterRise } from "./per-character-rise";
 export { default as PerWordCrossfade } from "./per-word-crossfade";
 export { default as PerspectiveText3D } from "./perspective-text-3d";
@@ -460,6 +469,7 @@ export { default as PhaseLedger, type PhaseLedgerProps } from "./phase-ledger";
 export { default as PhotoReflow, type PhotoReflowProps } from "./photo-reflow";
 export { default as PhotoStack } from "./photo-stack";
 export { default as Phototab } from "./phototab";
+export { default as PinGallery, type PinGalleryProps } from "./pin-gallery";
 export { default as PinnedList } from "./pinned-list";
 export { default as PixelBrushCanvas } from "./pixel-brush-canvas";
 export {
