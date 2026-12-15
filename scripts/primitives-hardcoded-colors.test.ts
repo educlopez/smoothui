@@ -85,6 +85,10 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "Authentic macOS terminal dark chrome and ANSI syntax palette",
   "components/orb/index.tsx":
     "Default shader palette prop passed to WebGL orb shader",
+  "components/parcel-stack/parcel-art.ts":
+    "Physical cardboard fiber, tape and printed shipping label in Canvas 2D textures",
+  "components/parcel-stack/parcel-config.ts":
+    "Physical kraft and print-ink defaults shared by the WebGL scene and its static SVG",
   "components/peelable-sticker/index.tsx":
     "Physical paper sticker curl shadow and adhesive peel lighting",
   "components/pixel-brush-canvas/index.tsx":

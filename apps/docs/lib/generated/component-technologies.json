@@ -186,6 +186,7 @@
   "paper-fans": ["shaders"],
   "paper-toss": ["motion"],
   "parallax-layers": ["motion"],
+  "parcel-stack": [],
   "particle-atlas": [],
   "peak-halo": ["shaders"],
   "pearl-press": ["motion"],
