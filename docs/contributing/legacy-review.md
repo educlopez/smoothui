@@ -17,9 +17,10 @@ A preview is counted as **reviewed in depth** once its usable states and interac
 | Interface and interactions | 20 | 14 improvements in develop, PR #320; 6 originals retained after live checks |
 | Interface, controls, feedback, and data display | 20 | 6 improvements in develop, PR #322; 14 originals retained after live checks |
 | Priority regressions from the catalogue triage | 10 | Responsive geometry, currency formatting, and reduced-motion hydration in develop, PR #323 |
-| Targeted touch, rendering, and compatibility checks | 21 | 6 local improvements, 15 originals retained |
-| **Reviewed in depth** | **114** | **72 improvements in develop, 6 local improvements, 36 originals retained** |
-| **Pending visual review** | **145** | Triage complete; not all interactions have been reviewed in depth |
+| Targeted touch, rendering, and compatibility checks | 21 | 6 improvements in develop, PR #325, 15 originals retained |
+| Final live review | 145 | 3 improvements in develop, 142 originals retained |
+| **Reviewed in depth** | **259** | **81 improvements in develop, 178 originals retained** |
+| **Pending visual review** | **0** | Fixed legacy cohort complete |
 
 The interface batch retains Ambient Fader, Detent Picker, Expandable Cards, Favicon Search, Morph Surface, and Music Toggle without changes.
 
@@ -49,3 +50,9 @@ All 43 previews loaded in Chrome without hydration errors or attribute warnings 
 Six of 21 previews needed changes. Contribution Graph now reports dates consistently across time zones and exposes day details by keyboard and touch. The Vector Editor Toolbar demo fits its scene on narrow screens and maps touch coordinates to the scaled drawing. Gravity Stars, Jade Core, Liquid Metal, and Mercury Knot show stills from the existing render when WebGL is unavailable; the live animations are unchanged.
 
 The other 15 kept their original implementations after scenario-specific checks: AI Orb Face, Cloth Drape, Drift Pool, Echo Basin, Facet Drift, Holographic Foil, Ink Studio, Orbital Prints, Particle Atlas, Pixel Loupe, Prism Reel, Proof Cursor, Rime Pane, Thermal Print, and Type Scanner. Thermal Print and Type Scanner keep legible live HTML without native canvas capture; they do not simulate the GPU animation in that mode.
+
+## Final live review
+
+All 145 remaining previews were checked at 375px in dark/reduced-motion mode and at desktop width in light/full-motion mode. Checks confirmed that the primary demo rendered with no page overflow or runtime errors. Depending on the component, a further probe verified a control, pointer movement, scroll, a settled transition, or changes between two live frames. Seventeen image transitions were also sampled at rest, mid-transition, and after settling. A motion sample does not certify every intermediate frame or optional setting.
+
+Only three needed changes: Element Flow and Tidal Gauge now preserve their material without WebGL, and AI Context Meter opens its token breakdown on the first touch. Forced context loss and restoration were checked for Element Flow. AI Context Meter also dismisses the breakdown with Escape.

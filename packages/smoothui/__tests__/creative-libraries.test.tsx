@@ -20,8 +20,11 @@ describe("creative library contracts", () => {
         />
       );
       expect(ref.current).toHaveAttribute("aria-hidden", "true");
-      expect(container.innerHTML).not.toContain("NaN");
-      expect(container.querySelector("canvas")).not.toBeNull();
+      const canvas = container.querySelector("canvas");
+      expect(canvas).toHaveAttribute("data-renderer", "fallback");
+      expect(canvas?.previousElementSibling).toHaveStyle({
+        clipPath: "inset(100% 0 0 0)",
+      });
     }
   );
 

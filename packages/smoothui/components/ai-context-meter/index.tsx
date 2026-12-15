@@ -101,9 +101,30 @@ const AIContextMeter = ({
         disabled={!hasBreakdown}
         onBlur={() => setIsOpen(false)}
         onClick={() => setIsOpen((current) => !current)}
-        onFocus={() => hasBreakdown && setIsOpen(true)}
-        onMouseEnter={() => hasBreakdown && setIsOpen(true)}
-        onMouseLeave={() => setIsOpen(false)}
+        onFocus={(event) => {
+          if (hasBreakdown && event.currentTarget.matches(":focus-visible")) {
+            setIsOpen(true);
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && isOpen) {
+            event.stopPropagation();
+            setIsOpen(false);
+          }
+        }}
+        onPointerEnter={(event) => {
+          if (hasBreakdown && event.pointerType === "mouse") {
+            setIsOpen(true);
+          }
+        }}
+        onPointerLeave={(event) => {
+          if (
+            event.pointerType === "mouse" &&
+            !event.currentTarget.matches(":focus-visible")
+          ) {
+            setIsOpen(false);
+          }
+        }}
         type="button"
       >
         <svg

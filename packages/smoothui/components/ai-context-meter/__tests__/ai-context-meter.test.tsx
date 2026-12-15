@@ -1,4 +1,5 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { render } from "../../../test-utils/render";
@@ -36,7 +37,8 @@ describe("AIContextMeter", () => {
     expect(screen.getByRole("button")).toBeDisabled();
   });
 
-  it("opens the breakdown on hover", () => {
+  it("opens the breakdown on mouse hover", async () => {
+    const user = userEvent.setup();
     render(
       <AIContextMeter
         breakdown={[{ label: "System prompt", tokens: 1800 }]}
@@ -44,7 +46,7 @@ describe("AIContextMeter", () => {
         used={48_000}
       />
     );
-    fireEvent.mouseEnter(screen.getByRole("button"));
+    await user.hover(screen.getByRole("button"));
     expect(screen.getByText("System prompt")).toBeInTheDocument();
     expect(screen.getByText("1.8k")).toBeInTheDocument();
   });
