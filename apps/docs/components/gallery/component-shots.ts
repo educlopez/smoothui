@@ -304,6 +304,7 @@ import tidalGauge from "./covers/components/tidal-gauge.webp";
 import tiltCard from "./covers/components/tilt-card.webp";
 import timeMachineStack from "./covers/components/time-machine-stack.webp";
 import topDownLetters from "./covers/components/top-down-letters.webp";
+import trackingStub from "./covers/components/tracking-stub.webp";
 import transferDial from "./covers/components/transfer-dial.webp";
 import tweetCard from "./covers/components/tweet-card.webp";
 import typeScanner from "./covers/components/type-scanner.webp";
@@ -633,6 +634,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "tilt-card": tiltCard,
   "time-machine-stack": timeMachineStack,
   "top-down-letters": topDownLetters,
+  "tracking-stub": trackingStub,
   "transfer-dial": transferDial,
   "tweet-card": tweetCard,
   "type-scanner": typeScanner,

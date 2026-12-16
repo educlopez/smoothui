@@ -1,0 +1,35 @@
+---
+title: Tracking Stub
+description: Peel a perforated shipping stub to uncover a message beneath the label.
+icon: Box
+dependencies:
+  - motion.dev
+installer: tracking-stub
+---
+
+## Usage
+
+Drag the bottom-right corner of the barcode toward the label. Let go before half of the paper has lifted and the stub settles back. Pull farther and the stub comes away along the perforation. If you've already lifted the whole stub, it follows your pointer until you let go.
+
+```tsx
+import TrackingStub from "@/components/smoothui/tracking-stub";
+
+<TrackingStub
+  brand="North Studio"
+  destination={["NORTH STUDIO", "12 WAREHOUSE ROAD", "MADRID, ES"]}
+  message="Made it to the studio."
+/>;
+```
+
+The paper, box and barcode are inline SVG; they require no external assets. The message is printed beneath the detachable part of the label. Keep the sender, destination lines and message short enough for their printed areas. To restore the label in a demo, remount the component with a new React `key`.
+
+## Accessibility
+
+A named native button can remove the stub with Enter or Space. Touch users can pull the same corner. The revealed message is announced when the animation finishes. With reduced motion enabled, removal is immediate instead of animating the paper.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/tracking-stub/index.tsx"
+  name="TrackingStubProps"
+/>

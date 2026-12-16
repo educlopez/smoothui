@@ -1639,6 +1639,18 @@ recipes.set("ascii-wake", {
   pointerPause: 45,
   selector: "[data-ascii-wake]",
 });
+recipes.set("tracking-stub", {
+  dragPath: [
+    { dx: -36, dy: -35, hold: 245 },
+    { dx: -151, dy: -162, hold: 140 },
+  ],
+  frameMs: 42,
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 3900,
+  selector: '[aria-label="Peel off the tracking stub"]',
+});
+
 recipes.set("parcel-stack", {
   frameMs: 42,
   kind: "pointer",

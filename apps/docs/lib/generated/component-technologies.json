@@ -303,6 +303,7 @@
   "tilt-card": ["motion"],
   "time-machine-stack": ["motion"],
   "top-down-letters": ["motion"],
+  "tracking-stub": [],
   "transfer-dial": [],
   "tweet-card": [],
   "type-scanner": ["html-in-canvas", "shaders"],
