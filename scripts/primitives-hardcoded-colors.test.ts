@@ -105,6 +105,8 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "CSS mask-image blind gradient stops (#000 -> transparent), not visible paint",
   "components/theme-toggle/index.tsx":
     "Celestial sun/moon sky gradient and star highlights representing light/dark modes",
+  "components/tracking-stub/stub-art.tsx":
+    "Physical graphite cardboard, black print, white paper, tape and peel lighting in SVG artwork",
   "components/video-modal/index.tsx":
     "White video player scrubber and transport controls over dark video frame",
   "components/wallet-card/index.tsx":

@@ -5,7 +5,7 @@
 export const PRIMITIVE_COUNT = 47;
 
 /** Documented components, one per page under /docs/components. */
-export const COMPONENT_COUNT = 323;
+export const COMPONENT_COUNT = 324;
 
 /** Individual blocks — every <Preview> across the block category pages. */
 export const BLOCK_COUNT = 34;

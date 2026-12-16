@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 16, 2026",
+    description:
+      "Peel a paper tracking stub along its perforation to reveal a message.",
+    href: "/docs/guides/changelog#tracking-stub",
+    id: "tracking-stub",
+    title: "Tracking Stub",
+    version: "December 2026",
+  },
+  {
     date: "Dec 15, 2026",
     description:
       "Keep water, fire, earth, and air visible without WebGL and open token details on the first tap.",
