@@ -1,0 +1,32 @@
+---
+title: Field Passport
+description: A three-dimensional passport with a prismatic edge, a tucked boarding pass, and interactive ink stamps.
+icon: BookOpen
+dependencies:
+  - lucide.dev
+installer: field-passport
+---
+
+## Usage
+
+```tsx
+import FieldPassport from "@/components/smoothui/field-passport"
+
+<FieldPassport
+  stamps={[{ label: "Copenhagen", mark: "CPH", details: "Arrival recorded" }]}
+  ticket={{
+    airline: "Smooth Air", from: "LIS", to: "CPH", passenger: "A. Rivera",
+    gate: "B40", flight: "SM 204", seat: "3B", boardTime: "07:15", departureTime: "07:42",
+  }}
+/>
+```
+
+Hover or focus **Open** to see the light at the fore-edge. Open the passport to reveal the boarding pass and up to five stamps. The cover and the loose leaf share a spine but stop at different angles. Use `defaultOpen` for local state, or pass `open` and `onOpenChange` to control it.
+
+## Accessibility
+
+Open and close with Space or Enter. Focus a stamp to read its tooltip, or tap it on a touchscreen. Escape dismisses the tooltip before closing the book. With reduced motion, the book goes directly to its next pose.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/field-passport/index.tsx" name="FieldPassportProps" />

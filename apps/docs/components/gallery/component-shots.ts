@@ -98,6 +98,7 @@ import facetDrift from "./covers/components/facet-drift.webp";
 import fadeThrough from "./covers/components/fade-through.webp";
 import fannedPrints from "./covers/components/fanned-prints.webp";
 import faviconSearch from "./covers/components/favicon-search.webp";
+import fieldPassport from "./covers/components/field-passport.webp";
 import fieldTrace from "./covers/components/field-trace.webp";
 import figmaComment from "./covers/components/figma-comment.webp";
 import filamentTimer from "./covers/components/filament-timer.webp";
@@ -430,6 +431,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "fade-through": fadeThrough,
   "fanned-prints": fannedPrints,
   "favicon-search": faviconSearch,
+  "field-passport": fieldPassport,
   "field-trace": fieldTrace,
   "figma-comment": figmaComment,
   "filament-timer": filamentTimer,

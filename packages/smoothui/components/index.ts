@@ -230,6 +230,12 @@ export {
   FieldError,
   FieldLabel,
 } from "./field";
+export {
+  default as FieldPassport,
+  type FieldPassportProps,
+  type PassportStamp,
+  type PassportTicket,
+} from "./field-passport";
 export { default as FieldTrace, type FieldTraceProps } from "./field-trace";
 export { default as FigmaComment } from "./figma-comment";
 export {
