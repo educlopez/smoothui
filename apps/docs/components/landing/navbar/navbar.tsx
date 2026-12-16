@@ -259,8 +259,8 @@ export default function Navbar({ className }: NavbarProps) {
       </div>
       <NavigationMenuList className="menu-list">
         <li className="nav-slot" inert={scrolled ? undefined : true}>
-          <a aria-label="Smooth UI" href="/">
-            <Logo classNameIcon="h-5 w-auto" mark />
+          <a aria-label="SmoothUI" href="/">
+            <Logo mark />
           </a>
         </li>
         <NavigationMenuItem>
