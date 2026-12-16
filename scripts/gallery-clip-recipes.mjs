@@ -48,6 +48,18 @@ export const recipes = new Map([
     },
   ],
   [
+    "barcode-scan",
+    {
+      frameMs: 34,
+      hoverAt: { x: 110, y: 29 },
+      kind: "hover",
+      minDelta: 0.0007,
+      ms: 1750,
+      name: "Scan checkout barcode",
+      thenClicks: [{ delay: 650, name: "Scan checkout barcode" }],
+    },
+  ],
+  [
     "corner-tabs",
     {
       frameMs: 43,

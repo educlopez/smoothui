@@ -20,6 +20,7 @@ import { EASE_LINEAR } from "../../lib/animation";
 import type { AIState } from "../ai-core";
 import AILoader from "../ai-loader";
 import AIPromptInput from "../ai-prompt-input";
+import { ScanBeam } from "../barcode-scan";
 
 /* -------------------------------------------------------------------------- */
 /* Motion + layout constants                                                  */
@@ -346,12 +347,7 @@ const ImageGenerationTile = ({
             repeat: Number.POSITIVE_INFINITY,
           }}
         >
-          {/* Gradient trail — dark at the tail, brightening toward the edge. */}
-          <span className="absolute inset-0 bg-gradient-to-b from-transparent via-brand/30 to-brand/70" />
-          {/* Soft leading edge: a blurred bloom that glows over the image. */}
-          <span className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-white/75 blur-[7px]" />
-          {/* The band itself — a crisp, clearly visible bright line. */}
-          <span className="absolute inset-x-0 bottom-0 h-[2px] bg-white/95" />
+          <ScanBeam position={0.96} tone="brand" trail="above" />
         </motion.span>
       ) : null}
 

@@ -19,6 +19,10 @@
   --color-destructive-edge: var(--color-destructive-edge);
   --color-btn-drop: var(--color-btn-drop);
   --color-btn-sheen: var(--color-btn-sheen);
+  --color-scan-core: var(--color-scan-core);
+  --color-scan-glow: var(--color-scan-glow);
+  --color-scan-mid: var(--color-scan-mid);
+  --color-scan-tail: var(--color-scan-tail);
   --color-thumb: var(--color-thumb);
   --color-blue: var(--color-blue);
   --color-blue-hover: var(--color-blue-hover);
@@ -108,6 +112,11 @@
   );
   --color-destructive-top: #fd4b4e;
   --color-destructive-edge: #f61418;
+  /* Optical scanner: core, bloom and desaturated tail. */
+  --color-scan-core: oklch(0.625565 0.19334 23.02607);
+  --color-scan-glow: oklch(0.7128 0.164615 20.81758);
+  --color-scan-mid: oklch(0.843381 0.073251 18.71675);
+  --color-scan-tail: oklch(0.913253 0.041373 17.93498);
   /* Button drop shadow and inner sheen. */
   --color-btn-drop: rgb(0 0 0 / 0.4);
   --color-btn-sheen: rgb(255 255 255 / 0.2);
