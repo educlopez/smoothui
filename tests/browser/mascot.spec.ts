@@ -236,13 +236,19 @@ test("the resting navbar mark follows a nearby pointer before it dresses", async
   const nav = page.locator("[data-navbar-mark]:visible").first();
   const mark = nav.locator("[data-mascot]");
   await expect(mark).toBeVisible();
-  const box = await mark.boundingBox();
-  if (!box) {
-    throw new Error("Missing navbar mascot");
-  }
-  await page.mouse.move(box.x + 85, box.y + box.height / 2);
+  // The server-rendered SVG can be visible before the in-view effect
+  // subscribes to pointer movement. Keep moving nearby, never over the mark.
+  let offset = 85;
   await expect
-    .poll(() => gazeX(mark.locator("[data-mascot-gaze]")))
+    .poll(async () => {
+      const box = await mark.boundingBox();
+      if (!box) {
+        throw new Error("Missing navbar mascot");
+      }
+      offset = offset === 85 ? 86 : 85;
+      await page.mouse.move(box.x + offset, box.y + box.height / 2);
+      return gazeX(mark.locator("[data-mascot-gaze]"));
+    })
     .toBeGreaterThan(15);
   await expect(mark).toHaveAttribute("data-expression", "neutral");
   await expect(nav.locator("canvas")).toHaveCount(0);
