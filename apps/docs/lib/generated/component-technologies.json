@@ -323,5 +323,6 @@
   "wave-text": ["motion"],
   "week-rail": ["motion"],
   "width-switch": ["motion"],
-  "window-light": ["shaders"]
+  "window-light": ["shaders"],
+  "word-relay": ["motion"]
 }

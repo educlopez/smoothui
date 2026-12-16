@@ -12,6 +12,23 @@ const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
   [
+    "word-relay",
+    {
+      dragPath: [
+        { dx: -42, dy: -34, hold: 140 },
+        { dx: -94, dy: -57, hold: 270 },
+        { dx: 36, dy: -60, hold: 230 },
+      ],
+      frameMs: 34,
+      kind: "drag",
+      minDelta: 0.0007,
+      ms: 2300,
+      selector: "[data-relay-word]",
+      startX: 0.5,
+      startY: 0.5,
+    },
+  ],
+  [
     "anatomy-deck",
     {
       frameMs: 42,

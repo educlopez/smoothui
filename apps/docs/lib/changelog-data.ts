@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 16, 2026",
     description:
+      "Click or drag a word across a headline and send a ripple through its destination.",
+    href: "/docs/guides/changelog#word-relay",
+    id: "word-relay",
+    title: "Word Relay",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
       "Sweep a laser across a barcode and flash the registration corners on click or tap.",
     href: "/docs/guides/changelog#barcode-scan",
     id: "barcode-scan",
