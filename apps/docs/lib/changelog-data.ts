@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 16, 2026",
     description:
+      "Turn a headline with the new Detent Dial Orbit variant. The needle follows your drag one-to-one.",
+    href: "/docs/guides/changelog#detent-dial-orbit",
+    id: "detent-dial-orbit",
+    title: "Detent Dial Orbit",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
       "Peel a paper tracking stub along its perforation to reveal a message.",
     href: "/docs/guides/changelog#tracking-stub",
     id: "tracking-stub",
