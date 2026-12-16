@@ -12,6 +12,25 @@ const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
   [
+    "field-passport",
+    {
+      beforeHovers: [
+        { delay: 0, hover: true, name: "Open" },
+        { delay: 490, hover: true, name: "Open" },
+      ],
+      frameMs: 42,
+      kind: "click",
+      minDelta: 0.0007,
+      ms: 4240,
+      name: "Open",
+      thenClicks: [
+        { delay: 650, hover: true, selector: "[data-passport-ticket]" },
+        { delay: 490, hover: true, name: "Lisbon departure" },
+        { delay: 680, name: "Close" },
+      ],
+    },
+  ],
+  [
     "word-relay",
     {
       dragPath: [

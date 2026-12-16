@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 16, 2026",
     description:
+      "Open a hinged passport with a prismatic edge, boarding pass, and interactive stamps.",
+    href: "/docs/guides/changelog#field-passport",
+    id: "field-passport",
+    title: "Field Passport",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
       "Click or drag a word across a headline and send a ripple through its destination.",
     href: "/docs/guides/changelog#word-relay",
     id: "word-relay",
