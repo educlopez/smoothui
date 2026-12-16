@@ -4,6 +4,7 @@ import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
 import { type PointerEvent, useRef, useState } from "react";
 import { DURATION_INSTANT, EASE_OUT } from "../../lib/animation";
+import DetentOrbit from "./orbit";
 
 export interface DetentMode {
   description: string;
@@ -18,9 +19,21 @@ export interface DetentDialProps {
   modes: readonly DetentMode[];
   onModeChange?: (mode: DetentMode) => void;
   title?: string;
+  variant?: "panel" | "orbit";
 }
 
 export default function DetentDial({
+  variant = "panel",
+  ...props
+}: DetentDialProps) {
+  return variant === "orbit" ? (
+    <DetentOrbit {...props} />
+  ) : (
+    <DetentPanel {...props} />
+  );
+}
+
+function DetentPanel({
   className,
   defaultMode,
   modes,
