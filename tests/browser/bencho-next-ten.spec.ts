@@ -168,14 +168,20 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await open("detent-dial");
   const grip = page.getByRole("slider", { name: "Rotate mode dial" });
   const pos = await center(grip);
-  await page.mouse.move(pos.x - 12, pos.y - 27);
+  await page.mouse.move(pos.x, pos.y - 19);
   await page.mouse.down();
-  await page.mouse.move(pos.x + 42, pos.y - 17, { steps: 16 });
-  await expect(grip).toHaveAttribute("aria-valuetext", "Research");
+  await page.mouse.move(pos.x + 19, pos.y, { steps: 16 });
+  await expect(grip).toHaveAttribute("aria-valuetext", "design systems");
+  await expect(
+    page.getByRole("heading", { name: "Make room for product demos" })
+  ).toHaveCount(1);
   await page.mouse.up();
+  await expect(
+    page.getByRole("heading", { name: "Make room for design systems" })
+  ).toHaveCount(1);
   await expect(page.locator("[data-detent-mode]")).toHaveAttribute(
     "data-detent-mode",
-    "research"
+    "design"
   );
 
   await open("ratio-frame");
