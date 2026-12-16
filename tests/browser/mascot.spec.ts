@@ -228,3 +228,48 @@ test("changing command invalidates a pending clipboard result", async ({
   await expect(page.getByText("Yours now. Make it your own.")).toBeHidden();
   await expect(copy.locator("[aria-live]")).toBeEmpty();
 });
+
+test("the resting navbar mark follows a nearby pointer before it dresses", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const nav = page.locator("[data-navbar-mark]:visible").first();
+  const mark = nav.locator("[data-mascot]");
+  await expect(mark).toBeVisible();
+  // The server-rendered SVG can be visible before the in-view effect
+  // subscribes to pointer movement. Keep moving nearby, never over the mark.
+  let offset = 85;
+  await expect
+    .poll(async () => {
+      const box = await mark.boundingBox();
+      if (!box) {
+        throw new Error("Missing navbar mascot");
+      }
+      offset = offset === 85 ? 86 : 85;
+      await page.mouse.move(box.x + offset, box.y + box.height / 2);
+      return gazeX(mark.locator("[data-mascot-gaze]"));
+    })
+    .toBeGreaterThan(15);
+  await expect(mark).toHaveAttribute("data-expression", "neutral");
+  await expect(nav.locator("canvas")).toHaveCount(0);
+  await nav.hover();
+  await expect(mark).toHaveAttribute("data-expression", "curious");
+  await page.mouse.move(400, 200);
+  await expect(nav.locator("canvas")).toHaveCount(0);
+  await expect(mark).toHaveAttribute("data-expression", "neutral");
+});
+
+test("installer and navigation use the same accessible, reduced-motion mark", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/docs/components/siri-orb");
+  await readyInstaller(page);
+  const tab = page.getByRole("button", { exact: true, name: "SmoothUI CLI" });
+  await expect(tab.locator("[data-mascot]")).toBeVisible();
+  await tab.hover();
+  await expect(tab.locator("canvas")).toHaveCount(0);
+  await expect(
+    page.locator("[data-navbar-mark]:visible [data-mascot]").first()
+  ).toBeVisible();
+});

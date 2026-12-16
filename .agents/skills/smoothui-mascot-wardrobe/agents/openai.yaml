@@ -1,0 +1,4 @@
+interface:
+  display_name: "SmoothUI Mascot Wardrobe"
+  short_description: "Design and verify SmoothUI cup outfits and drinks"
+  default_prompt: "Use $smoothui-mascot-wardrobe to create and inspect a new low-poly outfit in the SmoothUI mascot lab."

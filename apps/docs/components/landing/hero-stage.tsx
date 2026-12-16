@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon as BrandMark } from "@docs/components/icon";
 import { Button } from "@docs/components/smoothbutton";
 import { useUiSound } from "@docs/components/sound-provider";
 import { sceneSrc } from "@docs/examples/shared/demo-fixtures";
@@ -499,16 +500,20 @@ function ProjectLogo({
         className
       )}
     >
-      <img
-        alt=""
-        className="size-6 object-contain"
-        height={36}
-        onError={() => {
-          setSourceIndex((current) => current + 1);
-        }}
-        src={src}
-        width={36}
-      />
+      {src === "/logomark-smoothui.svg" ? (
+        <BrandMark className="size-6" />
+      ) : (
+        <img
+          alt=""
+          className="size-6 object-contain"
+          height={36}
+          onError={() => {
+            setSourceIndex((current) => current + 1);
+          }}
+          src={src}
+          width={36}
+        />
+      )}
     </span>
   );
 }

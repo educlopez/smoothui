@@ -109,9 +109,7 @@ export default function NotFound() {
             >
               <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-border/50 bg-muted/40">
                 <SmoothUiIcon className="h-20 w-20 text-foreground" />
-                <span className="sr-only">
-                  SmoothUI mascot looking confused
-                </span>
+                <span className="sr-only">SmoothUI mascot</span>
               </div>
               <div className="space-y-3">
                 <p className="font-semibold text-brand-ink text-sm uppercase tracking-[0.3em]">

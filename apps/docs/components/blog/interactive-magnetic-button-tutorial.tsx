@@ -1,4 +1,5 @@
 "use client";
+import { Icon as BrandMark } from "@docs/components/icon";
 
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
@@ -13,14 +14,7 @@ import {
 
 const SmoothUIIsotype = () => (
   <div className="flex size-7 items-center justify-center rounded-full bg-brand/20">
-    <svg
-      aria-hidden="true"
-      className="size-4 text-brand"
-      fill="currentColor"
-      viewBox="0 0 512 512"
-    >
-      <circle cx="256" cy="256" r="200" />
-    </svg>
+    <BrandMark className="size-4 text-brand" />
   </div>
 );
 
