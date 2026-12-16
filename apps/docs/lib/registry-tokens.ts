@@ -36,6 +36,10 @@ const CONSTANT_TOKENS: Record<string, string> = {
   // Foreground on brand and destructive fills. White on the brand pink is about
   // 3:1 and is a deliberate brand decision, so the value is pinned.
   "on-brand": "#fff",
+  "scan-core": "oklch(0.625565 0.193340 23.02607)",
+  "scan-glow": "oklch(0.712800 0.164615 20.81758)",
+  "scan-mid": "oklch(0.843381 0.073251 18.71675)",
+  "scan-tail": "oklch(0.913253 0.041373 17.93498)",
 };
 
 const SMOOTH_STEPS = [

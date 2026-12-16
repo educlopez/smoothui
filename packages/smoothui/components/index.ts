@@ -82,6 +82,12 @@ export {
   default as BackplateComposer,
 } from "./backplate-composer";
 export { default as Badge, StatusDot } from "./badge";
+export {
+  type BarcodeScanProps,
+  default as BarcodeScan,
+  ScanBeam,
+  type ScanBeamProps,
+} from "./barcode-scan";
 // Text animation components (animate-text catalog)
 export { default as BlurOutUp } from "./blur-out-up";
 export { type BokehFlightProps, default as BokehFlight } from "./bokeh-flight";

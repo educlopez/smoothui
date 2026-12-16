@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 16, 2026",
     description:
+      "Sweep a laser across a barcode and flash the registration corners on click or tap.",
+    href: "/docs/guides/changelog#barcode-scan",
+    id: "barcode-scan",
+    title: "Barcode Scan",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
       "Turn a headline with the new Detent Dial Orbit variant. The needle follows your drag one-to-one.",
     href: "/docs/guides/changelog#detent-dial-orbit",
     id: "detent-dial-orbit",

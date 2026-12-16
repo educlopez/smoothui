@@ -38,6 +38,7 @@ import attachmentFill from "./covers/components/attachment-fill.webp";
 import auroraCurtain from "./covers/components/aurora-curtain.webp";
 import authForm from "./covers/components/auth-form.webp";
 import backplateComposer from "./covers/components/backplate-composer.webp";
+import barcodeScan from "./covers/components/barcode-scan.webp";
 import blurOutUp from "./covers/components/blur-out-up.webp";
 import bokehFlight from "./covers/components/bokeh-flight.webp";
 import book from "./covers/components/book.webp";
@@ -368,6 +369,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "aurora-curtain": auroraCurtain,
   "auth-form": authForm,
   "backplate-composer": backplateComposer,
+  "barcode-scan": barcodeScan,
   "blur-out-up": blurOutUp,
   "bokeh-flight": bokehFlight,
   book,
