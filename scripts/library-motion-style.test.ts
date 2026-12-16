@@ -16,6 +16,8 @@ const MOTION_IMPORT = /from\s+["']motion\/react["']/;
 const REDUCED_MOTION_ALLOWLIST: Record<string, string> = {
   "components/ai-core/index.tsx":
     "Exports shared MotionValue amplitude hooks and presets, not rendered motion components.",
+  "components/word-relay/flight.ts":
+    "The controller receives the reactive reduced-motion preference from the rendering component and gates flight and rebound.",
 };
 
 const USE_REDUCED_MOTION_CALL =

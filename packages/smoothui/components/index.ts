@@ -807,3 +807,4 @@ export {
 } from "./week-rail";
 export { default as WidthSwitch, type WidthSwitchProps } from "./width-switch";
 export { default as WindowLight, type WindowLightProps } from "./window-light";
+export { default as WordRelay, type WordRelayProps } from "./word-relay";
