@@ -22,6 +22,8 @@ interface InstallerProps {
   /** Show the "Add to bundle" button (default true). */
   addToKit?: boolean;
   packageName: string;
+  /** Require the UI SDK shadcn registry instead of offering a choice. */
+  uiSdk?: boolean | "required";
 }
 
 export const SmoothUIIcon = () => <BrandMark className="size-4" />;
