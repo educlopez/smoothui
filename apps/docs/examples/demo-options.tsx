@@ -2,6 +2,10 @@
 
 import { useOutsidePress } from "@docs/hooks/use-outside-press";
 import { cn } from "@repo/shadcn-ui/lib/utils";
+import Select, {
+  type SelectOptionProps,
+  type SelectProps,
+} from "@repo/smoothui/components/select";
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import {
   type ComponentPropsWithoutRef,
@@ -43,7 +47,16 @@ export function DemoOptionsPanel({
   const trigger = useRef<HTMLButtonElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLFieldSetElement>(null);
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback((event: PointerEvent) => {
+    const shell = shellRef.current;
+    const menuId = shell
+      ?.querySelector('[role="combobox"][aria-expanded="true"]')
+      ?.getAttribute("aria-controls");
+    const menu = menuId ? shell?.ownerDocument.getElementById(menuId) : null;
+    if (!(menu && event.composedPath().includes(menu))) {
+      setOpen(false);
+    }
+  }, []);
   useOutsidePress({
     active: open,
     boundary: shellRef,
@@ -124,7 +137,13 @@ export function DemoOptionsPanel({
         data-demo-options-island=""
         ref={shellRef}
         onKeyDown={(event) => {
-          if (open && event.key === "Escape") {
+          if (
+            open &&
+            event.key === "Escape" &&
+            !shellRef.current?.querySelector(
+              '[role="combobox"][aria-expanded="true"]'
+            )
+          ) {
             event.stopPropagation();
             setOpen(false);
             trigger.current?.focus({ preventScroll: true });
@@ -182,35 +201,31 @@ export function DemoOptionSelect({
   label,
   options,
   value,
+  "aria-label": ariaLabel = label,
   ...props
-}: Omit<ComponentPropsWithoutRef<"select">, "children" | "value"> & {
+}: Omit<SelectProps, "children" | "options" | "value"> & {
   label: string;
-  options: readonly { label: string; value: string }[];
+  options: readonly SelectOptionProps[];
   value: string;
 }) {
   return (
-    <label
+    <div
       className={cn(
         ROW,
-        INPUT_FOCUS,
-        "justify-between has-disabled:opacity-60"
+        "grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] bg-transparent px-1 hover:bg-transparent"
       )}
     >
-      <span className={LABEL}>{label}</span>
-      <span aria-hidden="true" className="flex min-w-0 items-center gap-2">
-        <span className="truncate">
-          {options.find((option) => option.value === value)?.label}
-        </span>
-        <ChevronDown className="size-4 shrink-0 text-foreground/55" />
+      <span aria-hidden="true" className={LABEL}>
+        {label}
       </span>
-      <select className={INPUT_AREA} value={value} {...props}>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
+      <Select
+        {...props}
+        aria-label={ariaLabel}
+        className="min-w-0 bg-foreground/[0.04] text-foreground"
+        options={[...options]}
+        value={value}
+      />
+    </div>
   );
 }
 

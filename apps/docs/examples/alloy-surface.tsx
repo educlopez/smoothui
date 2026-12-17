@@ -26,8 +26,8 @@ export default function AlloySurfaceDemo() {
           label="Finish"
           options={modes.map((value) => ({ label: value, value }))}
           value={mode}
-          onChange={(event) => {
-            const next = modes.find((value) => value === event.target.value);
+          onValueChange={(selectedValue) => {
+            const next = modes.find((value) => value === selectedValue);
             if (next) {
               setMode(next);
             }

@@ -44,10 +44,8 @@ export default function ScrollImageRevealDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Mask"
-          onChange={(event) => {
-            const selected = MASKS.find(
-              ({ value }) => value === event.currentTarget.value
-            );
+          onValueChange={(selectedValue) => {
+            const selected = MASKS.find(({ value }) => value === selectedValue);
             if (selected) {
               setMask(selected.value);
               scroll.current?.scrollTo({ top: 0 });

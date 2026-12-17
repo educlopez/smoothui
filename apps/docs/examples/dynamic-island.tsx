@@ -153,9 +153,9 @@ export function IslandTourDemo({ autoplay = false }: { autoplay?: boolean }) {
               value,
             }))}
             disabled={time === "--:--"}
-            onChange={(event) => {
+            onValueChange={(selectedValue) => {
               setTour(null);
-              setScene(event.target.value as Scene);
+              setScene(selectedValue as Scene);
             }}
             value={scene}
           />
@@ -205,7 +205,7 @@ function ViewsDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Island view"
-          onChange={(event) => setView(event.currentTarget.value)}
+          onValueChange={(selectedValue) => setView(selectedValue)}
           options={options}
           value={view}
         />

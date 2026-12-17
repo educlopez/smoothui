@@ -51,9 +51,9 @@ export default function WaveShiftDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Direction"
-          onChange={(event) => {
+          onValueChange={(selectedValue) => {
             const next = directions.find(
-              ({ value }) => value === event.target.value
+              ({ value }) => value === selectedValue
             );
             if (next) {
               setDirection(next.value);

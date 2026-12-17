@@ -21,7 +21,7 @@ and control panel; do not copy portfolio application state into a library demo.
    Browse the static catalogue as well as the clips. Give every transition a
    distinct opening image, use local reviewed images or original fictitious
    marks for visual examples, and avoid numbering rows just to fill a stage.
-2. **Separate the controls.** Use one compact token-based panel separate from the
+2. **Separate the controls.** Use SmoothUI’s custom `Select` through `DemoOptionSelect` for dropdowns in Options and Examples, never a native `<select>`. A portalled menu belongs to its panel: selection keeps the panel open, and Escape closes the menu before the panel. Use one compact token-based panel separate from the
    stage. Use segmented buttons for a few modes, a select for a longer list,
    switches for toggles, and labelled sliders for continuous values. Use text
    only when it is the shortest clear control label. Include Reset and

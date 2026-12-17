@@ -30,8 +30,8 @@ export default function PrismBeamDemo() {
           label="Direction"
           options={modes.map((value) => ({ label: value, value }))}
           value={mode}
-          onChange={(event) => {
-            const next = modes.find((value) => value === event.target.value);
+          onValueChange={(selectedValue) => {
+            const next = modes.find((value) => value === selectedValue);
             if (next) {
               setMode(next);
             }

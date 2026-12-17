@@ -31,8 +31,8 @@ export default function ElementFlowDemo() {
           label="Element"
           value={material}
           options={materials.map((item) => ({ label: item, value: item }))}
-          onChange={(event) => {
-            const next = materials.find((m) => m === event.target.value);
+          onValueChange={(selectedValue) => {
+            const next = materials.find((m) => m === selectedValue);
             if (next) {
               setMaterial(next);
             }

@@ -63,7 +63,7 @@ export const SceneTabs = ({
       <DemoOptionsPanel includeChildFrames label="Examples">
         <DemoOptionSelect
           label="Scene"
-          onChange={(event) => onSelect(event.currentTarget.value)}
+          onValueChange={(selectedValue) => onSelect(selectedValue)}
           options={options}
           value={active || (hasDefault ? "default" : (chips[0] ?? ""))}
         />

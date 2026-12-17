@@ -112,10 +112,10 @@ export default function ScrollProgressDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Indicator"
-          onChange={(event) =>
+          onValueChange={(selectedValue) =>
             setVariant(
-              variants.find(({ value }) => value === event.target.value)
-                ?.value ?? "bar"
+              variants.find(({ value }) => value === selectedValue)?.value ??
+                "bar"
             )
           }
           options={variants}

@@ -49,7 +49,7 @@ export default function TiltCardDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Finish"
-          onChange={(event) => setSurface(event.currentTarget.value)}
+          onValueChange={(selectedValue) => setSurface(selectedValue)}
           options={surfaces}
           value={surface}
         />

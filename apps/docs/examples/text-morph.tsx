@@ -66,8 +66,8 @@ export default function TextMorphDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="State"
-          onChange={(event) => {
-            const next = WORDS.indexOf(event.currentTarget.value);
+          onValueChange={(selectedValue) => {
+            const next = WORDS.indexOf(selectedValue);
             if (next >= 0) {
               setPlaying(false);
               setIndex(next);
