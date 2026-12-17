@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       {
         alt: "SmoothUI components",
         height: 630,
-        url: "/social/og-animated-poster.png",
+        url: "/og/edition/docs",
         width: 1200,
       },
     ],
@@ -32,7 +32,9 @@ export const metadata: Metadata = {
   },
   title: "Documentation",
   twitter: {
+    card: "summary_large_image",
     description: DOCS_DESCRIPTION,
+    images: ["/og/edition/docs"],
     title: "Documentation",
   },
 };

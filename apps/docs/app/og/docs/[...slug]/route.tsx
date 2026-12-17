@@ -1,8 +1,7 @@
+import { socialPrint } from "@docs/lib/social-print";
 import { getPageImage, source } from "@docs/lib/source";
 import type { InferPageType } from "fumadocs-core/source";
 import { notFound } from "next/navigation";
-import { ImageResponse } from "next/og";
-import { getImageResponseOptions, generate as MetadataImage } from "./generate";
 
 export const revalidate = false;
 
@@ -18,13 +17,7 @@ export async function GET(_req: Request, { params }: RouteParams) {
     notFound();
   }
 
-  return new ImageResponse(
-    <MetadataImage
-      description={page.data.description}
-      title={page.data.title}
-    />,
-    getImageResponseOptions()
-  );
+  return socialPrint(page.data.title);
 }
 
 export function generateStaticParams(): { slug: string[] }[] {
