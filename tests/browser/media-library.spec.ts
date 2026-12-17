@@ -290,39 +290,63 @@ for (const width of [390, 1440]) {
 }
 
 for (const width of [390, 1440]) {
-  test(`Nymara artwork stays complete and foil controls work at ${width}px`, async ({
+  test(`card art stays complete and foil controls work at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ height: 1000, width });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/preview/holographic-foil");
-    const image = page.locator('img[src*="/cards/nymara.webp"]');
+    const image = page.getByRole("img", {
+      exact: true,
+      name: "Japanese Lugia V holographic trading card",
+    });
     await expect(image).toBeVisible();
     await expect
       .poll(() =>
         image.evaluate((node) => (node as HTMLImageElement).naturalWidth)
       )
-      .toBeGreaterThan(0);
-    await expect(image).toHaveCSS("object-fit", "contain");
+      .toBe(868);
     const bounds = await image.boundingBox();
     expect((bounds?.width ?? 0) / (bounds?.height ?? 1)).toBeCloseTo(
-      896 / 1200,
+      868 / 1212,
       2
     );
+    const flip = page.getByRole("button", { name: "Show back of card" });
+    await flip.press("Enter");
+    await expect(
+      page.getByRole("img", {
+        name: "Back of Japanese Lugia V holographic trading card",
+      })
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Show front of card" })
+      .press("Space");
+    await expect(image).toBeVisible();
+    const options = page.getByRole("button", { name: "Options" });
+    await options.click();
+    const preset = page.getByRole("combobox", { name: "Preset" });
     for (const name of [
-      "Subtle",
-      "Full holo",
-      "Standard",
-      "aurora",
-      "gold",
-      "oil",
-      "prism",
+      "Stars",
+      "Shards",
+      "Cosmos",
+      "Rainbow",
+      "Swirl",
+      "Glitter",
+      "Gold",
+      "Bursts",
     ]) {
-      const control = page.getByRole("button", { exact: true, name });
-      await control.click();
-      await expect(control).toHaveAttribute("aria-pressed", "true");
+      await preset.click();
+      await page.getByRole("option", { exact: true, name }).click();
+      await expect(preset).toHaveText(name);
+      await expect(options).toHaveAttribute("aria-expanded", "true");
     }
-    await page.screenshot({ path: `/tmp/smoothui-nymara-foil-${width}.png` });
+    await preset.press("Enter");
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await preset.press("Escape");
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+    await expect(options).toHaveAttribute("aria-expanded", "true");
+    await preset.press("Escape");
+    await expect(options).toHaveAttribute("aria-expanded", "false");
     await page.goto("/media");
     await page.getByRole("button", { exact: true, name: "Card art" }).click();
     await expect(page.locator("[data-media-card]")).toHaveCount(1);

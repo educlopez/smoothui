@@ -775,14 +775,14 @@ test("component docs Examples use the Options island and switch the real iframe 
   await expect(trigger).toBeFocused();
   await expect(control).toHaveCount(0);
   await trigger.click();
-  await expect(control).toHaveValue("Error");
+  await expect(control).toHaveText("Error");
   await mesh.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await page.locator("#thinking").evaluate((heading) => {
     window.scrollBy(0, heading.getBoundingClientRect().top - 320);
   });
   await trigger.click();
-  await expect(control).toHaveValue("Thinking");
+  await expect(control).toHaveText("Thinking");
 });
 
 for (const { route, scene } of [
