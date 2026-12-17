@@ -1,6 +1,11 @@
 import { SoundProvider } from "@docs/components/sound-provider";
 import { COMPONENT_COUNT } from "@docs/lib/generated/counts";
 import { KitProvider } from "@docs/lib/kit-context";
+import {
+  homeSocialImage,
+  homeSocialPoster,
+  homeSocialVideo,
+} from "@docs/lib/metadata";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { RootProvider } from "fumadocs-ui/provider/next";
@@ -41,28 +46,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://smoothui.dev"),
   openGraph: {
     description: SOCIAL_DESCRIPTION,
-    images: [
-      {
-        alt: "SmoothUI: real components fanning out between Smooth and UI",
-        height: 630,
-        type: "image/gif",
-        url: "https://smoothui.dev/social/og-animated.gif",
-        width: 1200,
-      },
-    ],
+    images: [homeSocialImage, homeSocialPoster],
     locale: "en_US",
     siteName: "SmoothUI",
     title: "SmoothUI - Animated React Components for shadcn/ui",
     type: "website",
     url: "https://smoothui.dev",
-    videos: [
-      {
-        height: 630,
-        type: "video/mp4",
-        url: "https://smoothui.dev/social/og-animated.mp4",
-        width: 1200,
-      },
-    ],
+    videos: [homeSocialVideo],
   },
   robots: {
     follow: true,
@@ -85,14 +75,7 @@ export const metadata: Metadata = {
     creator: "@educalvolpz",
     description: SOCIAL_DESCRIPTION,
     // X does not animate GIFs or play og:video, so it gets the static poster.
-    images: [
-      {
-        alt: "SmoothUI: real components fanning out between Smooth and UI",
-        height: 630,
-        url: "https://smoothui.dev/social/og-animated-poster.png",
-        width: 1200,
-      },
-    ],
+    images: [homeSocialPoster],
     site: "@educalvolpz",
     title: "SmoothUI - Animated React Components for shadcn/ui",
   },
