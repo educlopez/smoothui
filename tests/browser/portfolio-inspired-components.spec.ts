@@ -143,24 +143,31 @@ test("the portfolio island exposes all eight scenes", async ({ page }) => {
   const scene = page.getByRole("combobox", { name: "Island scene" });
   await expect(scene).toHaveCount(0);
   await page.getByRole("button", { name: "Options" }).click();
-  await expect(scene.locator("option")).toHaveCount(8);
   await expect(scene).toBeEnabled();
-  for (const option of [
-    "dog",
-    "weekend",
-    "sleep",
-    "spotify",
-    "theme",
-    "sound",
-    "reading",
-    "work",
+  const menu = page.getByRole("listbox");
+  const pickScene = async (label: string) => {
+    await scene.click();
+    await menu.getByRole("option", { exact: true, name: label }).click();
+  };
+  await scene.click();
+  await expect(menu.getByRole("option")).toHaveCount(8);
+  await scene.press("Escape");
+  for (const [option, label] of [
+    ["dog", "Dog walk"],
+    ["weekend", "Weekend"],
+    ["sleep", "Asleep"],
+    ["spotify", "New song"],
+    ["theme", "Theme"],
+    ["sound", "Sound"],
+    ["reading", "Reading"],
+    ["work", "Working"],
   ]) {
-    await scene.selectOption(option);
+    await pickScene(label);
     await expect(page.locator(`[data-island-scene="${option}"]`)).toBeVisible();
   }
-  await scene.selectOption("spotify");
+  await pickScene("New song");
   await expect(page.getByText("In the End", { exact: true })).toBeVisible();
-  await scene.selectOption("reading");
+  await pickScene("Reading");
   await expect(page.getByRole("button", { name: "Reading 64%" })).toBeVisible();
 });
 
@@ -287,8 +294,9 @@ test("the options select keeps focus and updates the demo scene", async ({
   const controls = page.getByRole("group", { name: "Controls" });
   const select = controls.getByRole("combobox", { name: "Island scene" });
   await expect(select).toBeFocused();
-  await select.selectOption("dog");
-  await expect(select).toHaveValue("dog");
+  await select.click();
+  await page.getByRole("option", { exact: true, name: "Dog walk" }).click();
+  await expect(select).toHaveText("Dog walk");
   await expect(page.locator('[data-island-scene="dog"]')).toBeVisible();
 });
 
@@ -382,7 +390,8 @@ test("both floats close on outside presses, including across the live demo ifram
 
   await options.click();
   await expect(options).toHaveAttribute("aria-expanded", "true");
-  await scene.selectOption("dog");
+  await scene.click();
+  await frame.getByRole("option", { exact: true, name: "Dog walk" }).click();
   await expect(options).toHaveAttribute("aria-expanded", "true");
   await frame
     .locator("[data-live-demo-preview]")
@@ -757,7 +766,8 @@ test("component docs Examples use the Options island and switch the real iframe 
   );
   await trigger.press("Enter");
   await expect(control).toBeFocused();
-  await control.selectOption("Error");
+  await control.click();
+  await page.getByRole("option", { exact: true, name: "Error" }).click();
   await expect
     .poll(() => mesh.evaluate((orb) => getComputedStyle(orb).filter))
     .not.toBe(initialFilter);
@@ -792,8 +802,9 @@ for (const { route, scene } of [
     await expect(control).toHaveCount(0);
     await trigger.click();
     await expect(control).toBeFocused();
-    await control.selectOption(scene);
-    await expect(control).toHaveValue(scene);
+    await control.click();
+    await page.getByRole("option", { exact: true, name: scene }).click();
+    await expect(control).toHaveText(scene);
   });
 }
 

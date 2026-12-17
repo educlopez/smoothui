@@ -60,9 +60,9 @@ export default function PagePreloaderDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Style"
-          onChange={(event) => {
+          onValueChange={(selectedValue) => {
             const next = PAGE_PRELOADER_VARIANTS.find(
-              (item) => item === event.currentTarget.value
+              (item) => item === selectedValue
             );
             if (next) {
               setVariant(next);

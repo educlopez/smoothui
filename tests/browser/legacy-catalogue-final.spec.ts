@@ -42,7 +42,8 @@ test.describe("Legacy mobile previews", () => {
     const still = page.locator("span:has(+ canvas[data-renderer=fallback])");
     const finishes = new Set<string>();
     for (const option of ["water", "fire", "earth", "air"]) {
-      await material.selectOption(option);
+      await material.click();
+      await page.getByRole("option", { exact: true, name: option }).click();
       const image = await still.evaluate(
         (element) => getComputedStyle(element).backgroundImage
       );

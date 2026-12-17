@@ -68,34 +68,30 @@ export default function GridLoaderDemo() {
         <DemoOptionSelect
           disabled={mode === "sequence"}
           label="Pattern"
-          onChange={(event) =>
-            setPattern(event.currentTarget.value as PresetPattern)
+          onValueChange={(selectedValue) =>
+            setPattern(selectedValue as PresetPattern)
           }
           options={patterns}
           value={pattern}
         />
         <DemoOptionSelect
           label="Motion"
-          onChange={(event) =>
-            setMode(
-              event.currentTarget.value as NonNullable<GridLoaderProps["mode"]>
-            )
+          onValueChange={(selectedValue) =>
+            setMode(selectedValue as NonNullable<GridLoaderProps["mode"]>)
           }
           options={modes}
           value={mode}
         />
         <DemoOptionSelect
           label="Color"
-          onChange={(event) => setColor(event.currentTarget.value)}
+          onValueChange={(selectedValue) => setColor(selectedValue)}
           options={colorOptions}
           value={color}
         />
         <DemoOptionSelect
           label="Speed"
-          onChange={(event) =>
-            setSpeed(
-              event.currentTarget.value as NonNullable<GridLoaderProps["speed"]>
-            )
+          onValueChange={(selectedValue) =>
+            setSpeed(selectedValue as NonNullable<GridLoaderProps["speed"]>)
           }
           options={[
             { label: "Normal", value: "normal" },

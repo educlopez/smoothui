@@ -23,8 +23,8 @@ export default function AsciiWakeDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Pattern"
-          onChange={(event) =>
-            setPattern(event.currentTarget.value as AsciiWakeProps["pattern"])
+          onValueChange={(selectedValue) =>
+            setPattern(selectedValue as AsciiWakeProps["pattern"])
           }
           options={[
             { label: "Type", value: "type" },

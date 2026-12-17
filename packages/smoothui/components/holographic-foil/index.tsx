@@ -18,15 +18,29 @@ import {
   useState,
 } from "react";
 
+import { CollectibleFoil } from "./collectible-foil";
+import type { HolographicFoilPreset } from "./foil-materials";
+
+export type { HolographicFoilPreset } from "./foil-materials";
+export { HOLO_PRESETS } from "./foil-materials";
+
 type BlendMode = NonNullable<CSSProperties["mixBlendMode"]>;
 
 export type HolographicFoilPattern = "aurora" | "gold" | "oil" | "prism";
 
 export interface HolographicFoilProps {
+  /** Accessible description of the artwork. */
+  alt?: string;
+  /** Optional reverse face. Enables click and keyboard flipping. */
+  backImage?: string;
   /** Card content. It renders above the foil, so give text a solid backing. */
-  children: ReactNode;
+  children?: ReactNode;
   /** Extra classes for the card surface. */
   className?: string;
+  /** Strength of the reflective edge texture, from 0 to 1. */
+  edgeSparkle?: number;
+  /** Tint of the reflective metal stock. Accepts any CSS color. */
+  foilColor?: string;
   /**
    * Lay the foil over the content instead of printing it underneath.
    *
@@ -36,18 +50,40 @@ export interface HolographicFoilProps {
    * foil completely.
    */
   foilOver?: boolean;
+  /** Width of the foil edge in percent of the card width. */
+  frame?: number;
   /** Strength of the highlight that passes over the content, `0` to `1`. */
   glare?: number;
+  /** Multiplier when the fine pointer is over the card. */
+  hoverScale?: number;
+  /** Allow the light to drift while the card rests. */
+  idle?: boolean;
+  /** Front image. Its dimensions set the card's aspect ratio. */
+  image?: string;
   /** Foil strength, `0` (barely there) to `1` (full holo). */
   intensity?: number;
   /** Which foil material the card is printed with. */
   pattern?: HolographicFoilPattern;
+  /** Etched foil texture. Enables the collectible renderer with children or an image. */
+  preset?: HolographicFoilPreset;
+  /** Corner radius in CSS pixels. */
+  radius?: number;
+  /** Texture density; higher values make the texture finer. */
+  scale?: number;
+  /** Draw a soft shadow beneath the card. */
+  shadow?: boolean;
   /** Speed multiplier for the idle sheen sweep. `1` is the default cadence. */
   sheenSpeed?: number;
+  /** Custom root styles. */
+  style?: CSSProperties;
   /** Couple the foil to a subtle 3D card tilt. */
   tilt?: boolean;
+  /** Maximum pointer tilt, in degrees. */
+  tiltMax?: number;
   /** Opt into device tilt on touch devices. Permission is requested on demand. */
   useDeviceOrientation?: boolean;
+  /** Preferred width in CSS pixels; constrained by the parent. */
+  width?: number;
 }
 
 interface FoilMaterial {
@@ -167,7 +203,7 @@ const readOrientationApi = (): OrientationPermissionApi | undefined => {
   return window.DeviceOrientationEvent as unknown as OrientationPermissionApi;
 };
 
-const HolographicFoil = ({
+const ClassicFoil = ({
   children,
   className,
   foilOver = false,
@@ -175,6 +211,7 @@ const HolographicFoil = ({
   intensity = 0.6,
   pattern = "prism",
   sheenSpeed = 1,
+  style,
   tilt = true,
   useDeviceOrientation = false,
 }: HolographicFoilProps) => {
@@ -368,12 +405,13 @@ const HolographicFoil = ({
       style={
         tilt && isLive
           ? {
+              ...style,
               rotateX,
               rotateY,
               transformPerspective: PERSPECTIVE_PX,
               transformStyle: "preserve-3d",
             }
-          : undefined
+          : style
       }
     >
       <div className="relative h-full">
@@ -452,4 +490,26 @@ const HolographicFoil = ({
   );
 };
 
-export default HolographicFoil;
+export default function HolographicFoil(props: HolographicFoilProps) {
+  const hasCollectibleOptions = [
+    props.image,
+    props.backImage,
+    props.preset,
+    props.foilColor,
+    props.scale,
+    props.edgeSparkle,
+    props.frame,
+    props.tiltMax,
+    props.hoverScale,
+    props.radius,
+    props.width,
+    props.idle,
+    props.shadow,
+  ].some((value) => value !== undefined);
+
+  return hasCollectibleOptions ? (
+    <CollectibleFoil {...props} />
+  ) : (
+    <ClassicFoil {...props} />
+  );
+}

@@ -204,6 +204,8 @@ Use the relevant project skills under `.agents/skills/<name>/SKILL.md`. These ar
 
 ## Demo craft
 
+Use SmoothUI’s custom `Select` through `DemoOptionSelect` for dropdowns in Options and Examples, never a native `<select>`. A portalled menu belongs to its panel: selection keeps the panel open, and Escape closes the menu before the panel.
+
 When a demo depicts a person, use a real photograph for the avatar or portrait
 by default. Use a licensed or owned local image and record its source in
 `docs/contributing/media-provenance/`. Reserve illustrations, initials and

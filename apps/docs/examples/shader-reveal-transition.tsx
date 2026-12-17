@@ -36,10 +36,8 @@ const ShaderRevealTransitionDemo = () => {
       toolbar={
         <DemoOptionSelect
           label="Effect"
-          onChange={(event) => {
-            const next = VARIANTS.find(
-              ({ value }) => value === event.currentTarget.value
-            );
+          onValueChange={(selectedValue) => {
+            const next = VARIANTS.find(({ value }) => value === selectedValue);
             if (next) {
               setVariant(next.value);
             }

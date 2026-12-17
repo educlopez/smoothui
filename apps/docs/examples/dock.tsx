@@ -55,11 +55,9 @@ export default function DockDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Orientation"
-          onChange={(event) =>
+          onValueChange={(selectedValue) =>
             setOrientation(
-              event.currentTarget.value === "vertical"
-                ? "vertical"
-                : "horizontal"
+              selectedValue === "vertical" ? "vertical" : "horizontal"
             )
           }
           options={orientations}

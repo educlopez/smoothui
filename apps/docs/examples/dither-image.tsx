@@ -87,18 +87,17 @@ export default function DitherImageDemo() {
           label="Photo"
           value={photo}
           options={photos.map((value) => ({ label: value, value }))}
-          onChange={(event) =>
-            setPhoto(photos.find((v) => v === event.target.value) ?? "river")
+          onValueChange={(selectedValue) =>
+            setPhoto(photos.find((v) => v === selectedValue) ?? "river")
           }
         />
         <DemoOptionSelect
           label="Algorithm"
           value={algorithm}
           options={methods.map((value) => ({ label: value, value }))}
-          onChange={(event) =>
+          onValueChange={(selectedValue) =>
             setAlgorithm(
-              methods.find((method) => method === event.target.value) ??
-                "atkinson"
+              methods.find((method) => method === selectedValue) ?? "atkinson"
             )
           }
         />

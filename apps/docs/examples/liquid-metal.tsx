@@ -29,9 +29,9 @@ export default function LiquidMetalDemo() {
           label="Finish"
           value={variant}
           options={finishes.map((value) => ({ label: value, value }))}
-          onChange={(event) =>
+          onValueChange={(selectedValue) =>
             setVariant(
-              finishes.find((name) => name === event.target.value) ?? "chrome"
+              finishes.find((name) => name === selectedValue) ?? "chrome"
             )
           }
         />

@@ -48,9 +48,9 @@ export default function MagneticFieldDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Force"
-          onChange={(event) =>
+          onValueChange={(selectedValue) =>
             setMode(
-              modes.find(({ value }) => value === event.target.value)?.value ??
+              modes.find(({ value }) => value === selectedValue)?.value ??
                 "attract"
             )
           }

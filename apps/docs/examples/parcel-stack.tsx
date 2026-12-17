@@ -38,7 +38,7 @@ export default function ParcelStackDemo() {
         <DemoOptionsPanel>
           <DemoOptionSelect
             label="Artwork"
-            onChange={(event) => setStyle(event.target.value)}
+            onValueChange={(selectedValue) => setStyle(selectedValue)}
             options={STYLES}
             value={style}
           />

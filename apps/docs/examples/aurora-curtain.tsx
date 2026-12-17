@@ -63,14 +63,14 @@ export default function AuroraCurtainDemo() {
         />
         <DemoOptionSelect
           label="Palette"
-          onChange={(event) => setPaletteName(event.currentTarget.value)}
+          onValueChange={(selectedValue) => setPaletteName(selectedValue)}
           options={PALETTES}
           value={paletteName}
         />
         <DemoOptionSelect
           label="Direction"
-          onChange={(event) =>
-            setDirection(event.currentTarget.value === "down" ? "down" : "up")
+          onValueChange={(selectedValue) =>
+            setDirection(selectedValue === "down" ? "down" : "up")
           }
           options={DIRECTIONS}
           value={direction}
