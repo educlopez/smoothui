@@ -6,10 +6,10 @@ import {
   Root as TabsRoot,
   Trigger as TabsTrigger,
 } from "@radix-ui/react-tabs";
-import { DURATION_INSTANT, spring } from "@repo/smoothui/lib/animation";
 import { cn } from "@repo/smoothui-utils";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { useId, useState } from "react";
+import { DURATION_INSTANT, spring } from "../../lib/animation";
 
 /**
  * Tab definition for Phototab

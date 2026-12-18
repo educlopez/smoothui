@@ -1,6 +1,5 @@
 "use client";
 
-import { DURATION_INSTANT, spring } from "@repo/smoothui/lib/animation";
 import { cn } from "@repo/smoothui-utils";
 import {
   TabsPanel as TabsContent,
@@ -10,6 +9,7 @@ import {
 } from "@ui-sdk/react/tabs";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { useId, useState } from "react";
+import { DURATION_INSTANT, spring } from "../../lib/animation";
 
 /**
  * Tab definition for Phototab
