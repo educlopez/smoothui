@@ -89,6 +89,7 @@ import echoBasin from "./covers/components/echo-basin.webp";
 import echoRings from "./covers/components/echo-rings.webp";
 import elementFlow from "./covers/components/element-flow.webp";
 import emberCoast from "./covers/components/ember-coast.webp";
+import emberWave from "./covers/components/ember-wave.webp";
 import embossSurface from "./covers/components/emboss-surface.webp";
 import emojiReaction from "./covers/components/emoji-reaction.webp";
 import expandableCards from "./covers/components/expandable-cards.webp";
@@ -422,6 +423,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "echo-rings": echoRings,
   "element-flow": elementFlow,
   "ember-coast": emberCoast,
+  "ember-wave": emberWave,
   "emboss-surface": embossSurface,
   "emoji-reaction": emojiReaction,
   "expandable-cards": expandableCards,

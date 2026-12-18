@@ -870,6 +870,20 @@ export const recipes = new Map([
     },
   ],
   ["ember-coast", { kind: "pointer", ms: 3100, requireWebgl: true }],
+  [
+    "ember-wave",
+    {
+      dragPath: [{ dx: 60, dy: 38, hold: 300 }],
+      frameMs: 42,
+      kind: "drag",
+      minDelta: 0.001,
+      ms: 3000,
+      name: "Send a wave through the particles",
+      requireWebgl: true,
+      startX: 0.46,
+      startY: 0.17,
+    },
+  ],
   ["chroma-vault", { kind: "pointer", ms: 3100, requireWebgl: true }],
   ["porcelain-hills", { kind: "pointer", ms: 3100, requireWebgl: true }],
   [
