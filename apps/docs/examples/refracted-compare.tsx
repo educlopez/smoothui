@@ -2,7 +2,7 @@
 import RefractedCompare from "@repo/smoothui/components/refracted-compare";
 import { GripVertical } from "lucide-react";
 import { useState } from "react";
-import { GALLERY_ART as art } from "./shared/gallery-art";
+import { IRIDESCENT_ART as art } from "./shared/demo-art";
 
 export const fullCanvas = true;
 export default function RefractedCompareDemo() {
@@ -13,9 +13,9 @@ export default function RefractedCompareDemo() {
       <RefractedCompare
         position={amount}
         className="in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl"
-        first={art.coast.src}
-        second={art.terracotta.src}
-        description="Black sand coastline and terracotta dunes"
+        first={art[0].src}
+        second={art[1].src}
+        description="Two iridescent portraits by Maxim Berg"
       >
         <span
           aria-hidden="true"
@@ -25,12 +25,12 @@ export default function RefractedCompareDemo() {
           <GripVertical size={18} />
         </span>
         <input
-          aria-label="Reveal dunes"
+          aria-label="Reveal the second iridescent portrait"
           type="range"
           min={0}
           max={1}
           step={0.01}
-          aria-valuetext={`${Math.round(amount * 100)}% dunes`}
+          aria-valuetext={`${Math.round(amount * 100)}% second portrait`}
           value={amount}
           onChange={(event) => setAmount(event.currentTarget.valueAsNumber)}
           className="focus-ring absolute inset-0 size-full cursor-ew-resize appearance-none bg-transparent outline-none focus-visible:ring-inset [&::-moz-range-thumb]:opacity-0 [&::-webkit-slider-thumb]:size-px [&::-webkit-slider-thumb]:appearance-none"

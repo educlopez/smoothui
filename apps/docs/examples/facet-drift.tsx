@@ -7,8 +7,8 @@ export default function FacetDriftDemo() {
   return (
     <FacetDrift className="in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl">
       <Image
-        src={art.terracotta.src}
-        alt={art.terracotta.alt}
+        src={art.roseSlot.src}
+        alt={art.roseSlot.alt}
         width={1200}
         height={800}
         unoptimized

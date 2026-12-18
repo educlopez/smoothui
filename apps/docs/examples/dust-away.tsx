@@ -15,7 +15,7 @@ export default function DustAwayDemo() {
           active={active}
           className="aspect-square rounded-2xl"
           onComplete={() => setFinished(true)}
-          {...GALLERY_ART.terracotta}
+          {...GALLERY_ART.striatedDunes}
         />
         <button
           aria-disabled={active && !finished}

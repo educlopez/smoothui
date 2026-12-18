@@ -10,41 +10,41 @@
   <defs>
     <path
       d="M237.6 95L187.6 95L187.6 45L237.6 45L237.6 95Z"
-      id="b45vdTD8hs"
+      id="arNRoK435"
     ></path>
     <path
       d="M182.59 95L132.59 95L132.59 45L182.59 45L182.59 95Z"
-      id="a40WtxIl8d"
+      id="a3H2WU7Px"
     ></path>
     <path
       d="M127.59 95L77.59 95L77.59 45L127.59 45L127.59 95Z"
-      id="h2CN9AEEpe"
+      id="b1DInM56vl"
     ></path>
     <path
       d="M237.6 150L187.6 150L187.6 100L237.6 100L237.6 150Z"
-      id="dqv5133G8"
+      id="a7LFlgQIwu"
     ></path>
     <path
       d="M182.59 150L132.59 150L132.59 100L182.59 100L182.59 150Z"
-      id="b1Lv79ypvm"
+      id="amwLiZcuo"
     ></path>
     <path
       d="M182.59 205L132.59 205L132.59 155L182.59 155L182.59 205Z"
-      id="hy1IZWwLX"
+      id="f3Peu5RWan"
     ></path>
     <path
       d="M237.6 205L187.6 205L187.6 155L237.6 155L237.6 205Z"
-      id="akQfjxQes"
+      id="a6DXBfqPa"
     ></path>
     <path
       d="M127.59 205L77.59 205L77.59 155L127.59 155L127.59 205Z"
-      id="bdSrwE5pk"
+      id="c1GWSTH1z7"
     ></path>
   </defs>
   <g>
     <g>
       <use
-        xlink:href="#b45vdTD8hs"
+        xlink:href="#arNRoK435"
         opacity="1"
         fill="#f9ad00"
         fill-opacity="1"
@@ -52,7 +52,7 @@
     </g>
     <g>
       <use
-        xlink:href="#a40WtxIl8d"
+        xlink:href="#a3H2WU7Px"
         opacity="1"
         fill="#f9ad00"
         fill-opacity="1"
@@ -60,7 +60,7 @@
     </g>
     <g>
       <use
-        xlink:href="#h2CN9AEEpe"
+        xlink:href="#b1DInM56vl"
         opacity="1"
         fill="#f9ad00"
         fill-opacity="1"
@@ -68,7 +68,7 @@
     </g>
     <g>
       <use
-        xlink:href="#dqv5133G8"
+        xlink:href="#a7LFlgQIwu"
         opacity="1"
         fill="#f9ad00"
         fill-opacity="1"
@@ -76,33 +76,33 @@
     </g>
     <g>
       <use
-        xlink:href="#b1Lv79ypvm"
+        xlink:href="#amwLiZcuo"
         opacity="1"
-        fill="#ffffff"
+        fill="#4e4e4e"
         fill-opacity="1"
       ></use>
     </g>
     <g>
       <use
-        xlink:href="#hy1IZWwLX"
+        xlink:href="#f3Peu5RWan"
         opacity="1"
-        fill="#ffffff"
+        fill="#4e4e4e"
         fill-opacity="1"
       ></use>
     </g>
     <g>
       <use
-        xlink:href="#akQfjxQes"
+        xlink:href="#a6DXBfqPa"
         opacity="1"
-        fill="#ffffff"
+        fill="#4e4e4e"
         fill-opacity="1"
       ></use>
     </g>
     <g>
       <use
-        xlink:href="#bdSrwE5pk"
+        xlink:href="#c1GWSTH1z7"
         opacity="1"
-        fill="#ffffff"
+        fill="#4e4e4e"
         fill-opacity="1"
       ></use>
     </g>

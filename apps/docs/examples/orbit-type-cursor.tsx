@@ -13,8 +13,8 @@ export default function OrbitTypeCursorDemo() {
       <Image
         unoptimized
         fill
-        {...art.canyon}
-        alt={art.canyon.alt}
+        {...art.inkTide}
+        alt={art.inkTide.alt}
         className="size-full object-cover brightness-75"
       />
     </OrbitTypeCursor>

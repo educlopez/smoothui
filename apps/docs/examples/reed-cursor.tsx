@@ -17,7 +17,7 @@ export default function ReedCursorDemo() {
       <ReedCursor
         radius={amount}
         className="in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl"
-        {...GALLERY_ART.wind}
+        {...GALLERY_ART.summit}
         paused={paused}
       />
       <DemoOptionsPanel>

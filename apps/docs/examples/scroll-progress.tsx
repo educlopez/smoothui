@@ -90,11 +90,11 @@ export default function ScrollProgressDemo() {
       >
         <article className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-5 sm:px-7">
           <Image
-            alt={GALLERY_ART.terracotta.alt}
+            alt={GALLERY_ART.goldenHeadland.alt}
             className="h-40 w-full rounded-xl object-cover sm:h-48"
             height={240}
             loading="eager"
-            src={GALLERY_ART.terracotta.src}
+            src={GALLERY_ART.goldenHeadland.src}
             width={600}
           />
           {SECTIONS.map((section) => (

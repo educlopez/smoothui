@@ -12,8 +12,8 @@ export default function SurveyCursorDemo() {
       <Image
         unoptimized
         fill
-        {...art.estuary}
-        alt={art.estuary.alt}
+        {...art.winter}
+        alt={art.winter.alt}
         className="size-full object-cover"
       />
     </SurveyCursor>

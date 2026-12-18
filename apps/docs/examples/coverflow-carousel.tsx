@@ -3,15 +3,9 @@
 import type { CoverflowCarouselItem } from "@repo/smoothui/components/coverflow-carousel";
 import CoverflowCarousel from "@repo/smoothui/components/coverflow-carousel";
 
-import { GALLERY_ART } from "./shared/gallery-art";
+import { SATURATED_ACRYLIC as art } from "./shared/demo-art";
 
-const ART = [
-  GALLERY_ART.terraces,
-  GALLERY_ART.cove,
-  GALLERY_ART.glacier,
-  GALLERY_ART.terracotta,
-  GALLERY_ART.forest,
-];
+const ART = [art[0], art[8], art[4], art[6], art[9]];
 
 const items: CoverflowCarouselItem[] = ART.map(({ alt, src }) => ({
   alt,

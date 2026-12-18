@@ -1,6 +1,8 @@
+import { collectibleCard } from "@smoothui/data/scenes";
+
 export const holographicFoilCard = {
-  alt: "Japanese Lugia V holographic trading card",
+  ...collectibleCard.front,
   height: 1212,
-  src: "/examples/holographic-foil/lugia-v.webp",
+  reverse: collectibleCard.back.src,
   width: 868,
 } as const;

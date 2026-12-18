@@ -5,25 +5,25 @@ const lanes = [
   [
     "Field notes",
     "Dispatches from a slower landscape.",
-    "alpine-dawn",
-    "Above the tree line",
+    "mirrored-peak",
+    "Still water",
   ],
   [
     "Workbench",
     "Editor studies and working drafts.",
-    "terracotta-dunes",
-    "Clay and shadow",
+    "red-escarpment",
+    "Red rock and shadow",
   ],
   [
     "Photos",
     "An ongoing study of colour and terrain.",
-    "turquoise-canyon",
-    "The river bend",
+    "turquoise-falls",
+    "The river falls",
   ],
   [
     "Writing",
     "Loose ideas collected on the way.",
-    "volcanic-coast",
+    "golden-headland",
     "An edge of the island",
   ],
 ].map(([title, description, slug, caption]) => ({

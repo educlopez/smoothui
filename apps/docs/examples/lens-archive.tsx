@@ -4,14 +4,14 @@ import { GALLERY_ART as a } from "./shared/gallery-art";
 export const fullCanvas = true;
 const pictures = [
   a.cinema,
-  a.wind,
-  a.canyon,
-  a.alpine,
+  a.summit,
+  a.roseSlot,
+  a.mirroredPeak,
   a.terraces,
-  a.cove,
+  a.coastalCurve,
   a.glacier,
-  a.forest,
-  a.river,
+  a.cloudForest,
+  a.roseSlot,
 ].map(({ alt, src }) => ({ id: src, src, title: alt }));
 export default function LensArchiveDemo() {
   return <LensArchive items={pictures} />;

@@ -7,7 +7,11 @@ import { GALLERY_ART } from "./shared/gallery-art";
 
 export const fullCanvas = true;
 
-const images = [GALLERY_ART.dawn, GALLERY_ART.terracotta, GALLERY_ART.coast];
+const images = [
+  GALLERY_ART.dawn,
+  GALLERY_ART.redEscarpment,
+  GALLERY_ART.inkTide,
+];
 const motionPreference = "(prefers-reduced-motion: reduce)";
 
 export default function CinderCardDemo() {

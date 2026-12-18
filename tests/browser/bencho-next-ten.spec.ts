@@ -130,7 +130,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   const portrait = page.locator("[data-spectral-portrait]");
   await expect(portrait).toHaveAttribute(
     "src",
-    "/examples/portraits/studio-side.webp"
+    /troupe-people-v2\/zara-ndiaye\.webp$/
   );
   await expect
     .poll(() =>
@@ -142,13 +142,13 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
       )
     )
     .toBe(true);
-  await page.getByRole("button", { name: "Teo" }).click();
+  await page.getByRole("button", { name: "Jun" }).click();
   await expect(card).toHaveAttribute("data-spectral-busy", "true");
   await expect(page.locator('[data-spectral-sleeve="covered"]')).toBeVisible();
-  await expect(page.locator("[data-spectral-member]")).toHaveText("Teo Chen");
+  await expect(page.locator("[data-spectral-member]")).toHaveText("Jun Park");
   await expect(portrait).toHaveAttribute(
     "src",
-    "/examples/portraits/studio-front.webp"
+    /troupe-people-v2\/jun-park\.webp$/
   );
   await expect(card).toHaveAttribute("data-spectral-busy", "false");
 
@@ -218,7 +218,6 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
     "detent-dial",
     "ratio-frame",
   ]) {
-    // biome-ignore lint/performance/noAwaitInLoops: Reuse the same browser page for each layout.
     await open(slug);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)

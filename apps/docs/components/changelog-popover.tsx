@@ -134,47 +134,56 @@ export function ChangelogPopover() {
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="docs-changelog-popover w-[340px] overflow-hidden rounded-2xl p-0"
+        aria-label="What’s new"
+        className="docs-float-panel overlay-surface portfolio-float-surface w-80 max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border-border p-[var(--portfolio-float-padding)] motion-reduce:animate-none"
         sideOffset={8}
       >
-        <div className="flex items-center justify-between border-b px-4 py-3">
+        <div className="flex items-center justify-between gap-2 border-border border-b px-2.5 py-1.5">
           <span className="font-semibold text-sm">What's new</span>
           <Link
-            className="text-muted-foreground text-xs transition-colors hover:text-foreground"
+            className="focus-ring state-transition inline-flex min-h-8 items-center rounded-sm px-2 text-muted-foreground text-xs outline-none hover:bg-accent hover:text-popover-foreground"
             href="/docs/guides/changelog"
           >
             View all →
           </Link>
         </div>
-        <ul className="max-h-[420px] divide-y overflow-y-auto">
-          {CHANGELOG.map((entry) => (
-            <li
-              className="group relative px-4 py-3.5 transition-colors hover:bg-fd-accent"
-              key={entry.id}
-            >
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-brand/10 px-1.5 py-0.5 font-mono text-[10px] text-brand">
-                  {formatChangelogVersion(entry.version)}
-                </span>
-                <span className="text-muted-foreground/60 text-xs">
-                  {entry.date}
-                </span>
-              </div>
-              <h3 className="mt-1.5 font-semibold text-sm leading-snug">
-                <Link
-                  className="outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                  href={entry.href}
-                >
-                  <span className="absolute inset-0 z-10" />
-                  {entry.title}
-                  <ArrowIcon />
-                </Link>
-              </h3>
-              <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
-                {entry.description}
-              </p>
-            </li>
-          ))}
+        <ul className="grid max-h-[min(25rem,60dvh)] gap-0.5 overflow-y-auto overscroll-contain pt-1">
+          {CHANGELOG.map((entry) => {
+            const versionLabel = formatChangelogVersion(entry.version);
+            return (
+              <li
+                className="group state-transition relative rounded-sm px-2.5 py-2.5 focus-within:bg-accent hover:bg-accent"
+                key={entry.id}
+              >
+                <div className="flex items-center gap-2">
+                  {versionLabel !== entry.version && (
+                    <span className="rounded-sm bg-background px-1.5 py-0.5 font-mono text-[11px] text-[var(--brand-ink)]">
+                      {versionLabel}
+                    </span>
+                  )}
+                  <span className="text-muted-foreground text-xs">
+                    {entry.date}
+                  </span>
+                </div>
+                <h3 className="mt-1.5 font-semibold text-sm leading-snug">
+                  <Link
+                    className="focus-ring rounded-sm outline-none"
+                    href={entry.href}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 z-10"
+                    />
+                    {entry.title}
+                    <ArrowIcon />
+                  </Link>
+                </h3>
+                <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
+                  {entry.description}
+                </p>
+              </li>
+            );
+          })}
         </ul>
       </PopoverContent>
     </Popover>

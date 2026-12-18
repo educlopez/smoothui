@@ -7,8 +7,8 @@ export default function EchoBasinDemo() {
   return (
     <EchoBasin className="in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl cursor-pointer">
       <Image
-        src={art.cove.src}
-        alt={art.cove.alt}
+        src={art.turquoiseFalls.src}
+        alt={art.turquoiseFalls.alt}
         width={1200}
         height={800}
         unoptimized

@@ -5,7 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ShaderRevealPlanetaryTransitionDemo = () => (
   <TransitionDemoFrame
-    artwork={["glacier", "coast"]}
+    artwork={["roseIce", "shoreFoam"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ShaderRevealPlanetaryTransition
         className={className}

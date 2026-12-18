@@ -8,14 +8,8 @@ for (const width of [390, 1440]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     for (const [surface, src] of [
-      [
-        "features",
-        "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/turquoise-canyon.webp?tr=w-1280,f-auto",
-      ],
-      [
-        "ai",
-        "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/volcanic-coast.webp?tr=w-1280,f-auto",
-      ],
+      ["features", "/examples/gallery-art/turquoise-canyon.webp"],
+      ["ai", "/examples/gallery-art/volcanic-coast.webp"],
     ] as const) {
       const image = page.locator(`[data-landing-background="${surface}"]`);
       await image.scrollIntoViewIfNeeded();
@@ -77,7 +71,7 @@ for (const width of [390, 1440]) {
     await testimonial.scrollIntoViewIfNeeded();
     await expect(testimonial).toHaveAttribute(
       "src",
-      "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/alpine-dawn.webp?tr=w-800,f-auto"
+      "/examples/gallery-art/alpine-dawn.webp"
     );
     await expect
       .poll(() =>
@@ -92,7 +86,7 @@ for (const width of [390, 1440]) {
       .click();
     await expect(testimonial).toHaveAttribute(
       "src",
-      "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/tidal-cove.webp?tr=w-800,f-auto"
+      "/examples/gallery-art/tidal-cove.webp"
     );
     await expect
       .poll(() =>

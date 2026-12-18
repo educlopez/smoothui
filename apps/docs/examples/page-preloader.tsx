@@ -40,7 +40,7 @@ export default function PagePreloaderDemo() {
     <div className="relative w-full">
       <div className="relative isolate mx-auto h-[var(--demo-stage-height,100dvh)] in-[#poster-root]:h-80 w-full in-[#poster-root]:max-w-xl overflow-hidden bg-muted">
         <Image
-          {...GALLERY_ART.cove}
+          {...GALLERY_ART.mirroredPeak}
           className="object-cover"
           fill
           loading="eager"

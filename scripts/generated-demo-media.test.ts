@@ -40,7 +40,7 @@ it("gives all blog posts catalog landscapes with cover variety", () => {
   for (const file of posts) {
     const artwork = blogArtwork(`/blog/${file.replace(".mdx", "")}`);
     expect(artwork?.kind).toBe("photo");
-    expect(artwork?.src).toContain("landscapes-v2");
+    expect(artwork?.src).toContain("/examples/gallery-art/");
   }
 });
 
@@ -51,7 +51,7 @@ it("matches semantic tab and event imagery to their subjects", async () => {
   const { landscapes, events, sceneById } = await import(
     "../packages/data/scenes"
   );
-  expect(landscapes).toHaveLength(8);
+  expect(landscapes).toHaveLength(31);
   expect(events).toHaveLength(4);
   expect(PHOTO_TABS.map((tab) => tab.name)).toEqual([
     "Mountains",
@@ -104,8 +104,7 @@ it("shares five new landscape subjects without relabeling real authors", async (
     expect(landscapes.some((asset) => asset.id === id)).toBe(true);
   }
   expect(METADATA_SCENE.id).toBe("turquoise-canyon");
-  expect(METADATA_DETAILS.by).toContain("AI-generated");
-  expect(METADATA_DETAILS.source).toBe(
-    "https://magnific.com/app/creation/3zovpIvREY"
-  );
+  expect(METADATA_DETAILS.by).toBe(METADATA_SCENE.author);
+  expect(METADATA_DETAILS.source).toBe(METADATA_SCENE.source);
+  expect(METADATA_DETAILS.source).toContain("unsplash.com");
 });

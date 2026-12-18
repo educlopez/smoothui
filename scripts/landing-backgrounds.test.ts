@@ -10,7 +10,7 @@ describe("landing background selection", () => {
     expect(landingBackgrounds.ai.id).toBe("volcanic-coast");
     expect(landingBackgrounds.testimonialFirst.id).toBe("alpine-dawn");
     expect(landingBackgrounds.testimonialSecond.id).toBe("tidal-cove");
-    expect(mediaCatalog).toHaveLength(95);
+    expect(mediaCatalog).toHaveLength(107);
     const backgrounds = Object.values(landingBackgrounds);
     expect(backgrounds).toHaveLength(4);
     expect(new Set(backgrounds.map((asset) => asset.id)).size).toBe(4);

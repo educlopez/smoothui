@@ -6,7 +6,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const PrismSweepTransitionDemo = () => (
   <TransitionDemoFrame
-    artwork={["canyon", "river"]}
+    artwork={["coast", "river"]}
     renderTransition={({ children, className, transitionKey }) => (
       <PrismSweepTransition
         className={className}
@@ -17,7 +17,7 @@ const PrismSweepTransitionDemo = () => (
         <div className="relative">
           {children}
           <div className="pointer-events-none absolute inset-0 grid place-items-center bg-smooth-1000/15 font-semibold text-4xl text-on-brand tracking-tighter drop-shadow-sm sm:text-6xl">
-            {transitionKey === GALLERY_ART.canyon.src ? "Canyon" : "River"}
+            {transitionKey === GALLERY_ART.coast.src ? "Coast" : "River"}
           </div>
         </div>
       </PrismSweepTransition>

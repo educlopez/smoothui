@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ExperimentCanvas } from "./experiment-canvas";
 import { ExperimentControls } from "./experiment-controls";
+import { DEMO_CAST } from "./shared/demo-cast";
 
 export const fullCanvas = true;
 
@@ -23,11 +24,8 @@ export default function PeelableStickerDemo() {
       {(boundsRef) => (
         <PeelableSticker
           back={
-            <div
-              className="grid size-full place-items-center bg-card p-3 font-medium text-sm"
-              aria-label="Photo back"
-            >
-              Aren
+            <div className="grid size-full place-items-center bg-card p-3 font-medium text-sm">
+              {DEMO_CAST.maple.name}
             </div>
           }
           backClassName="size-full rounded-sm"
@@ -39,11 +37,11 @@ export default function PeelableStickerDemo() {
         >
           <div className="relative h-36 w-36 rounded-sm bg-card p-1.5 pb-5 shadow-sm">
             <Image
-              alt="Aren"
+              alt={DEMO_CAST.maple.alt}
               className="size-full select-none object-cover"
               draggable={false}
               height={144}
-              src="/examples/dynamic-island/aren.webp"
+              src={DEMO_CAST.maple.src}
               width={144}
             />
           </div>

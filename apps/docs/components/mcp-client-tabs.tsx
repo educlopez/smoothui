@@ -11,11 +11,11 @@ import { type ReactNode, useId, useState } from "react";
 import { DocsTabButton } from "./docs-tab-button";
 
 const CLIENTS = [
-  { icon: "claude-app.png", label: "Claude Code", value: "claude" },
-  { icon: "cursor-app.png", label: "Grok Build", value: "cursor" },
+  { icon: "claude.png", label: "Claude Code", value: "claude" },
+  { icon: "cursor.png", label: "Grok Build", value: "cursor" },
   { icon: "vscode.svg", label: "VS Code", value: "vscode" },
-  { icon: "codex.png", label: "Codex", value: "codex" },
-  { icon: "chatgpt-app.png", label: "ChatGPT", value: "chatgpt" },
+  { icon: "chatgpt.png", label: "Codex", value: "codex" },
+  { icon: "chatgpt.png", label: "ChatGPT", value: "chatgpt" },
 ] as const;
 
 export function McpClientTabs({ children }: { children: ReactNode }) {

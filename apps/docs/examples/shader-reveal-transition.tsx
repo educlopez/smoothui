@@ -23,7 +23,7 @@ const ShaderRevealTransitionDemo = () => {
 
   return (
     <TransitionDemoFrame
-      artwork={["dunes", "meadow"]}
+      artwork={["goldenMeadow", "mossWaterfall"]}
       renderTransition={({ children, className, transitionKey }) => (
         <ShaderRevealTransition
           className={className}

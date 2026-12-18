@@ -58,9 +58,7 @@ export default function HolographicFoilDemo() {
       <HolographicFoil
         {...values}
         alt={holographicFoilCard.alt}
-        backImage={
-          reverse ? "/examples/holographic-foil/reverse.webp" : undefined
-        }
+        backImage={reverse ? holographicFoilCard.reverse : undefined}
         foilColor={foilColor}
         idle={idle}
         image={holographicFoilCard.src}

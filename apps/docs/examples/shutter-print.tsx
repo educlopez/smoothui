@@ -5,8 +5,8 @@ export default function ShutterPrintDemo() {
   return (
     <ShutterPrint
       aria-label="Flip print"
-      src={art.terraces.src}
-      back={art.river.src}
+      src={art.goldenMeadow.src}
+      back={art.shoreFoam.src}
     />
   );
 }

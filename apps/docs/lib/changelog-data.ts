@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 18, 2026",
+    description:
+      "Search and the changelog share the floating docs style. Community requests and projects move to GitHub Discussions.",
+    href: "/docs/guides/changelog#documentation-search-and-updates",
+    id: "documentation-search-and-updates",
+    title: "Documentation search and updates",
+    version: "December 2026",
+  },
+  {
     date: "Dec 16, 2026",
     description:
       "Open a hinged passport with a prismatic edge, boarding pass, and interactive stamps.",

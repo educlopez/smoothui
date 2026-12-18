@@ -6,14 +6,14 @@ export default function MarkerSwipeDemo() {
     <div className="flex max-w-sm flex-col gap-5 text-pretty text-foreground leading-relaxed">
       <p>
         We reached the{" "}
-        <MarkerSwipe preview={art.glacier.src} alt={art.glacier.alt}>
+        <MarkerSwipe preview={art.roseIce.src} alt={art.roseIce.alt}>
           lagoon
         </MarkerSwipe>{" "}
         just before dawn.
       </p>
       <p>
         By noon, the{" "}
-        <MarkerSwipe preview={art.coast.src} alt={art.coast.alt}>
+        <MarkerSwipe preview={art.poppyField.src} alt={art.poppyField.alt}>
           black sand
         </MarkerSwipe>{" "}
         was warm.

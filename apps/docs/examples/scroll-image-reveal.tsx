@@ -32,7 +32,7 @@ export default function ScrollImageRevealDemo() {
       >
         <div aria-hidden="true" className="h-[44%]" />
         <ScrollImageReveal
-          {...GALLERY_ART.river}
+          {...GALLERY_ART.coastalCurve}
           className="mx-auto aspect-[1.5] w-[calc(100%-3rem)] max-w-lg"
           container={scroll}
           mask={mask}

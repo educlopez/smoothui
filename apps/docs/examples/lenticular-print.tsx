@@ -9,8 +9,8 @@ export default function LenticularPrintDemo() {
     <div className="flex flex-col items-center justify-center gap-4">
       <LenticularPrint
         label="Icebergs to sandstone"
-        first={GALLERY_ART.glacier.src}
-        second={GALLERY_ART.terracotta.src}
+        first={GALLERY_ART.roseIce.src}
+        second={GALLERY_ART.sandstoneWindow.src}
         value={value}
         onValueChange={setValue}
       />

@@ -6,10 +6,10 @@ import { GALLERY_ART } from "./shared/gallery-art";
 
 const photos = [
   GALLERY_ART.cove.src,
-  GALLERY_ART.terracotta.src,
-  GALLERY_ART.forest.src,
+  GALLERY_ART.goldenMeadow.src,
+  GALLERY_ART.autumnPath.src,
   GALLERY_ART.dawn.src,
-  GALLERY_ART.coast.src,
+  GALLERY_ART.goldenHeadland.src,
 ];
 export default function PaperFanDemo() {
   const [value, setValue] = useState(114);

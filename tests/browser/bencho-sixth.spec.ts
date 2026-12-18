@@ -106,7 +106,7 @@ test("shared photo and invoice states return to the same keyboard anchor", async
 }) => {
   await page.goto("/preview/photo-reflow");
   await page.getByRole("button", { exact: true, name: "Row" }).click();
-  const tile = page.getByRole("button", { name: "Terracotta dunes" });
+  const tile = page.getByRole("button", { name: "Rose sandstone" });
   await tile.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");

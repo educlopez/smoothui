@@ -1,3 +1,4 @@
+import { DocsSearchDialog } from "@docs/components/docs-search-dialog";
 import { SoundProvider } from "@docs/components/sound-provider";
 import { COMPONENT_COUNT } from "@docs/lib/generated/counts";
 import { KitProvider } from "@docs/lib/kit-context";
@@ -108,7 +109,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col font-sans">
         {enableVercelAnalytics && <Analytics />}
         {enableVercelAnalytics && <SpeedInsights />}
-        <RootProvider>
+        <RootProvider search={{ SearchDialog: DocsSearchDialog }}>
           <SoundProvider>
             <KitProvider>{children}</KitProvider>
           </SoundProvider>

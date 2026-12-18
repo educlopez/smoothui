@@ -1,6 +1,7 @@
 import FlowHint from "@repo/smoothui/components/flow-hint";
 import { CalendarDays, CircleDot, Clock3, Settings2, Sun } from "lucide-react";
 import Image from "next/image";
+import { DEMO_CAST } from "./shared/demo-cast";
 
 const items = [
   { icon: <Sun />, id: "today", label: "Today", shortcut: "1" },
@@ -20,7 +21,7 @@ const items = [
         className="size-7 rounded-full border border-foreground/15 object-cover"
         data-flow-hint-avatar=""
         height={160}
-        src="/examples/portraits/field-profile.webp"
+        src={DEMO_CAST.diego.src}
         unoptimized
         width={160}
       />

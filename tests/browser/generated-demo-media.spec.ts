@@ -6,7 +6,7 @@ for (const width of [390, 1440]) {
     await page.goto("/blog");
     const cover = page
       .locator(
-        'img[src*="smoothui/landscapes"], img[src*="smoothui%2Flandscapes"]'
+        'img[src*="/examples/gallery-art/"], img[src*="%2Fexamples%2Fgallery-art%2F"]'
       )
       .first();
     await expect(cover).toBeVisible();
@@ -47,7 +47,7 @@ for (const demo of [
   });
 }
 
-test("animated-list starts with decoded local portraits", async ({ page }) => {
+test("animated-list starts with decoded shared portraits", async ({ page }) => {
   await page.goto("/preview/animated-list");
   const photos = page.getByRole("list").locator("img");
   await expect(photos.first()).toBeVisible();
@@ -62,9 +62,10 @@ test("animated-list starts with decoded local portraits", async ({ page }) => {
             const url = new URL(image.currentSrc, location.origin);
             return (
               image.naturalWidth > 0 &&
-              (url.searchParams.get("url") ?? url.pathname).startsWith(
-                "/examples/portraits/"
-              )
+              new URL(
+                url.searchParams.get("url") ?? url.pathname,
+                location.origin
+              ).pathname.includes("/smoothui/troupe-people-v2/")
             );
           }).length
       )
@@ -102,18 +103,23 @@ for (const width of [390, 1440]) {
     test(`${demo} semantic images at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ height: 1000, width });
       await page.goto(`/preview/${demo}`);
-      const images = page.locator(
-        demo === "phototab" ? 'img[src*="landscapes"]' : 'img[src*="events"]'
-      );
+      const images = page.locator('img[src*="/examples/gallery-art/"]');
       await expect(images.first()).toBeVisible();
       await expect(images.first()).toHaveJSProperty("complete", true);
       if (demo === "phototab") {
+        const tabs = page.getByRole("tablist", { name: "Phototab Tabs" });
+        await images.first().hover();
+        await expect(tabs).toHaveCSS("translate", "0px");
         for (const name of ["Sea", "Forest", "Mountains"]) {
-          await page.getByRole("tab", { exact: true, name }).click();
+          const tab = tabs.getByRole("tab", { exact: true, name });
+          await tab.click();
+          await expect(tab).toHaveAttribute("aria-selected", "true");
           await expect(
             page.getByRole("img", { exact: true, name })
           ).toBeVisible();
         }
+        await page.mouse.move(1, 1);
+        await expect(tabs).not.toHaveCSS("translate", "0px");
       }
       await page.screenshot({
         path: `/tmp/smoothui-semantic-${demo}-${width}.png`,

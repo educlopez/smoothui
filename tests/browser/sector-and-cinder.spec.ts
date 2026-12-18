@@ -95,7 +95,9 @@ test("the extracted Dust Away effect dissolves and restores the image", async ({
   page,
 }) => {
   await page.goto("/preview/dust-away?embed=1");
-  const image = page.getByRole("img", { name: "Wind-shaped terracotta dunes" });
+  const image = page.getByRole("img", {
+    name: "Fine ridges on dark golden sand dunes in raking light",
+  });
   await expect
     .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
     .toBeGreaterThan(0);

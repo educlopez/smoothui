@@ -19,8 +19,8 @@ export default function AsciiRenderDemo() {
         <AsciiRender
           className="size-full"
           phosphor
-          source={{ src: GALLERY_ART.forest.src, type: "image" }}
-          alt={GALLERY_ART.forest.alt}
+          source={{ src: GALLERY_ART.winterCascade.src, type: "image" }}
+          alt={GALLERY_ART.winterCascade.alt}
           charset="@MH8#*+=-:. "
           invert
           columns={columns}

@@ -1,18 +1,19 @@
 import SpectralPass from "@repo/smoothui/components/spectral-pass";
+import { DEMO_CAST } from "./shared/demo-cast";
 
 const members = [
   {
-    id: "nia",
-    name: "Nia Duarte",
+    id: DEMO_CAST.zara.id,
+    name: DEMO_CAST.zara.name,
     number: "FIELD / M–02041",
-    portrait: "/examples/portraits/studio-side.webp",
+    portrait: DEMO_CAST.zara.src,
     title: "Field photographer",
   },
   {
-    id: "teo",
-    name: "Teo Chen",
+    id: DEMO_CAST.jun.id,
+    name: DEMO_CAST.jun.name,
     number: "FIELD / M–02042",
-    portrait: "/examples/portraits/studio-front.webp",
+    portrait: DEMO_CAST.jun.src,
     title: "Archive editor",
   },
 ];

@@ -34,7 +34,7 @@ export default function TransferDialDemo() {
         alt=""
         className="pointer-events-none absolute inset-0 -z-10 size-full object-cover"
         height={720}
-        src="/examples/gallery-art/terracotta-dunes.webp"
+        src="/examples/gallery-art/rose-slot.webp"
         width={1080}
       />
       <TransferDial

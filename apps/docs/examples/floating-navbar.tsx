@@ -11,10 +11,14 @@ import { GALLERY_ART } from "./shared/gallery-art";
 export const fullCanvas = true;
 
 const PLACES = [
-  { id: "cove", label: "Cove", photo: GALLERY_ART.cove },
-  { id: "river", label: "Canyon", photo: GALLERY_ART.river },
-  { id: "alpine", label: "Alpine", photo: GALLERY_ART.alpine },
-  { id: "coast", label: "Coast", photo: GALLERY_ART.coast },
+  { id: "goldenHeadland", label: "Cove", photo: GALLERY_ART.goldenHeadland },
+  {
+    id: "sandstoneWindow",
+    label: "Canyon",
+    photo: GALLERY_ART.sandstoneWindow,
+  },
+  { id: "sapphireLake", label: "Alpine", photo: GALLERY_ART.sapphireLake },
+  { id: "inkTide", label: "Coast", photo: GALLERY_ART.inkTide },
 ] as const;
 const LINKS: FloatingNavbarItem[] = PLACES.map(({ id, label }) => ({
   id,

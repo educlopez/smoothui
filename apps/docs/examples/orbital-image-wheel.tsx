@@ -10,8 +10,8 @@ const MOTIFS = [
   "coast",
   "glacier",
   "terraces",
-  "dunes",
-  "estuary",
+  "terracotta",
+  "winter",
   "river",
 ] as const;
 

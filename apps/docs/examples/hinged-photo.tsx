@@ -13,11 +13,11 @@ const photo = (slug: string, label: string) => ({
   ),
   label,
 });
-const cover = photo("alpine-dawn", "Alpine dawn");
+const cover = photo("mirrored-peak", "Mirrored peak");
 const photos = [
-  photo("turquoise-canyon", "Turquoise canyon"),
-  photo("volcanic-coast", "Volcanic coast"),
-  photo("terracotta-dunes", "Terracotta dunes"),
+  photo("turquoise-falls", "Turquoise falls"),
+  photo("coastal-curve", "Coastal curve"),
+  photo("sandstone-window", "Sandstone window"),
 ];
 export default function HingedPhotoDemo() {
   return <HingedPhoto cover={cover} photos={photos} />;

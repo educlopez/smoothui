@@ -9,7 +9,7 @@ import {
   DemoOptionSelect,
   DemoOptionsPanel,
 } from "./demo-options";
-import { GALLERY_ART } from "./shared/gallery-art";
+import { BLUE_BRUSHWORK as art } from "./shared/demo-art";
 
 const methods = [
   "screen",
@@ -18,10 +18,16 @@ const methods = [
   "floyd-steinberg",
   "threshold",
 ] as const;
-const photos = ["river", "forest", "glacier", "terracotta"] as const;
+const photos = {
+  "Blue and white": art[2],
+  "Bright blue": art[1],
+  "Deep blue": art[0],
+  "Layered blue": art[3],
+};
+const photoNames = Object.keys(photos);
 export const fullCanvas = true;
 export default function DitherImageDemo() {
-  const [photo, setPhoto] = useState<(typeof photos)[number]>("river");
+  const [photo, setPhoto] = useState<keyof typeof photos>("Deep blue");
   const stage = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ height: 450, width: 720 });
   useEffect(() => {
@@ -50,7 +56,7 @@ export default function DitherImageDemo() {
         ref={stage}
       >
         <DitherImage
-          {...GALLERY_ART[photo]}
+          {...photos[photo]}
           sourceColor
           className="size-full! rounded-none"
           width={size.width}
@@ -84,12 +90,14 @@ export default function DitherImageDemo() {
       </div>
       <DemoOptionsPanel>
         <DemoOptionSelect
-          label="Photo"
+          label="Artwork"
           value={photo}
-          options={photos.map((value) => ({ label: value, value }))}
-          onValueChange={(selectedValue) =>
-            setPhoto(photos.find((v) => v === selectedValue) ?? "river")
-          }
+          options={photoNames.map((value) => ({ label: value, value }))}
+          onValueChange={(selectedValue) => {
+            if (Object.hasOwn(photos, selectedValue)) {
+              setPhoto(selectedValue as keyof typeof photos);
+            }
+          }}
         />
         <DemoOptionSelect
           label="Algorithm"
