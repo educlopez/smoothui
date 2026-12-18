@@ -8,14 +8,8 @@ for (const width of [390, 1440]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     for (const [surface, src] of [
-      [
-        "features",
-        "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/turquoise-canyon.webp?tr=w-1280,f-auto",
-      ],
-      [
-        "ai",
-        "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/volcanic-coast.webp?tr=w-1280,f-auto",
-      ],
+      ["features", "/examples/gallery-art/turquoise-canyon.webp"],
+      ["ai", "/examples/gallery-art/volcanic-coast.webp"],
     ] as const) {
       const image = page.locator(`[data-landing-background="${surface}"]`);
       await image.scrollIntoViewIfNeeded();

@@ -16,11 +16,10 @@ const CATEGORY_ICONS: Record<string, string> = {
   "AI · Orbs": "Orbit",
   Backgrounds: "Image",
 
-  // Blocks / templates / community
+  // Blocks / templates
   Blocks: "Zap",
   Button: "Square",
   Buttons: "Square",
-  Community: "Users",
   Concepts: "Lightbulb",
   Creative: "Paintbrush",
   Cursor: "MousePointer",

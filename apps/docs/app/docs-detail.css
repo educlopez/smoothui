@@ -423,28 +423,6 @@ div.reading-veil {
   letter-spacing: 0.025em;
 }
 
-/* The search is portaled beside the notebook, so it needs the document scope. */
-:root:has(.docs-type) [role="dialog"]:has(input[placeholder="Search"]) {
-  border: 0;
-  border-radius: var(--radius);
-  box-shadow: 0 16px 40px -12px
-    color-mix(in oklab, var(--color-foreground) 23%, transparent);
-}
-
-:root:has(.docs-type) [role="dialog"]:has(input[placeholder="Search"]) input {
-  font-size: 1rem;
-}
-
-:root:has(.docs-type) .docs-changelog-popover {
-  box-shadow: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root:has(.docs-type) [role="dialog"]:has(input[placeholder="Search"]) {
-    animation: none;
-  }
-}
-
 .docs-type figure.shiki {
   border-radius: var(--docs-panel-radius);
   box-shadow: none;
