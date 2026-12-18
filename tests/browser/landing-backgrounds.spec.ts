@@ -71,7 +71,7 @@ for (const width of [390, 1440]) {
     await testimonial.scrollIntoViewIfNeeded();
     await expect(testimonial).toHaveAttribute(
       "src",
-      "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/alpine-dawn.webp?tr=w-800,f-auto"
+      "/examples/gallery-art/alpine-dawn.webp"
     );
     await expect
       .poll(() =>
@@ -86,7 +86,7 @@ for (const width of [390, 1440]) {
       .click();
     await expect(testimonial).toHaveAttribute(
       "src",
-      "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/tidal-cove.webp?tr=w-800,f-auto"
+      "/examples/gallery-art/tidal-cove.webp"
     );
     await expect
       .poll(() =>
