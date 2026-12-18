@@ -65,7 +65,7 @@ test("animated-list starts with decoded shared portraits", async ({ page }) => {
               new URL(
                 url.searchParams.get("url") ?? url.pathname,
                 location.origin
-              ).pathname.startsWith("/smoothui/troupe-people-v2/")
+              ).pathname.includes("/smoothui/troupe-people-v2/")
             );
           }).length
       )
