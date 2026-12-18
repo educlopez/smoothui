@@ -210,6 +210,7 @@ export {
   type Material as ElementMaterial,
 } from "./element-flow";
 export { default as EmberCoast, type EmberCoastProps } from "./ember-coast";
+export { default as EmberWave, type EmberWaveProps } from "./ember-wave";
 export { default as EmbossSurface } from "./emboss-surface";
 export { default as EmojiReaction } from "./emoji-reaction";
 export { default as Empty } from "./empty";

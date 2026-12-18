@@ -88,6 +88,7 @@
   "echo-rings": ["motion"],
   "element-flow": ["motion"],
   "ember-coast": ["shaders"],
+  "ember-wave": ["shaders"],
   "emboss-surface": [],
   "emoji-reaction": ["motion"],
   "expandable-cards": ["motion"],
