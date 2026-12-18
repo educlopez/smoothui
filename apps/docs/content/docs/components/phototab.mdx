@@ -3,13 +3,15 @@ title: Phototab
 description: A photo gallery with a floating tab bar, lazy-loaded images, and keyboard navigation.
 icon: Image
 dependencies:
+  - motion.dev
   - radix-ui.com
 installer: phototab
 ---
 
 ## Features
 
-- Floating tab bar with a visible selected state
+- The tab bar slides up on hover, also revealing itself on keyboard focus. It stays available on touch screens.
+- A sliding highlight follows the selected photo.
 - Lazy image loading friendly
 - Keyboard and ARIA tabs
 - Responsive grid
@@ -31,7 +33,7 @@ installer: phototab
 
 ### Reduced Motion
 
-The floating controls change state without a transition when reduced motion is preferred.
+The floating tab bar and active highlight move into place immediately when reduced motion is preferred.
 
 ## Props
 

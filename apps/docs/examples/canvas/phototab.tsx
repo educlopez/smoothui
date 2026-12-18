@@ -56,7 +56,12 @@ const PhototabCanvasDemo = () => {
 
   return (
     <div className="h-[240px] w-[240px]" ref={hostRef}>
-      <Phototab defaultTab={PHOTO_TABS[0].name} height={FRAME} tabs={tabs} />
+      <Phototab
+        defaultTab={PHOTO_TABS[0].name}
+        height={FRAME}
+        tabListClassName="translate-y-0!"
+        tabs={tabs}
+      />
     </div>
   );
 };

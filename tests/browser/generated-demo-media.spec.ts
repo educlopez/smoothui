@@ -106,12 +106,19 @@ for (const width of [390, 1440]) {
       await expect(images.first()).toBeVisible();
       await expect(images.first()).toHaveJSProperty("complete", true);
       if (demo === "phototab") {
+        const tabs = page.getByRole("tablist", { name: "Phototab Tabs" });
+        await images.first().hover();
+        await expect(tabs).toHaveCSS("translate", "0px");
         for (const name of ["Sea", "Forest", "Mountains"]) {
-          await page.getByRole("tab", { exact: true, name }).click();
+          const tab = tabs.getByRole("tab", { exact: true, name });
+          await tab.click();
+          await expect(tab).toHaveAttribute("aria-selected", "true");
           await expect(
             page.getByRole("img", { exact: true, name })
           ).toBeVisible();
         }
+        await page.mouse.move(1, 1);
+        await expect(tabs).not.toHaveCSS("translate", "0px");
       }
       await page.screenshot({
         path: `/tmp/smoothui-semantic-${demo}-${width}.png`,

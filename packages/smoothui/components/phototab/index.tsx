@@ -6,7 +6,10 @@ import {
   Root as TabsRoot,
   Trigger as TabsTrigger,
 } from "@radix-ui/react-tabs";
+import { DURATION_INSTANT, spring } from "@repo/smoothui/lib/animation";
 import { cn } from "@repo/smoothui-utils";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { useId, useState } from "react";
 
 /**
  * Tab definition for Phototab
@@ -56,37 +59,61 @@ export default function Phototab({
   tabTriggerClassName = "",
   imageClassName = "",
 }: PhototabProps) {
+  const layoutId = useId();
+  const reduced = useReducedMotion();
+  const [activeTab, setActiveTab] = useState(() =>
+    toTabValue(defaultTab || (tabs[0]?.name ?? ""))
+  );
+
   return (
     <TabsRoot
       className={cn(
-        "relative aspect-square w-auto max-w-full overflow-hidden",
+        "group/phototab relative aspect-square w-auto max-w-full overflow-hidden",
         className
       )}
-      defaultValue={toTabValue(defaultTab || (tabs[0]?.name ?? ""))}
+      onValueChange={(value) => {
+        if (typeof value === "string") {
+          setActiveTab(value);
+        }
+      }}
       orientation="horizontal"
       style={{ height: `${height}px` }}
+      value={activeTab}
     >
-      <TabsList
-        aria-label="Phototab Tabs"
-        className={cn(
-          "overlay-surface absolute inset-x-0 bottom-3 z-10 mx-auto flex w-max max-w-[calc(100%-1rem)] items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground",
-          tabListClassName
-        )}
-      >
-        {tabs.map((tab) => (
-          <TabsTrigger
-            aria-label={tab.name}
-            className={cn(
-              "focus-ring state-transition grid size-10 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none hover:bg-accent hover:text-popover-foreground focus-visible:ring-inset aria-selected:bg-background aria-selected:text-popover-foreground motion-reduce:transition-none [&_svg]:size-[18px]",
-              tabTriggerClassName
-            )}
-            key={tab.name}
-            value={toTabValue(tab.name)}
-          >
-            <span aria-hidden="true">{tab.icon}</span>
-          </TabsTrigger>
-        ))}
-      </TabsList>
+      <LayoutGroup id={layoutId}>
+        <TabsList
+          aria-label="Phototab Tabs"
+          className={cn(
+            "overlay-surface absolute inset-x-0 bottom-3 z-10 mx-auto flex w-max max-w-[calc(100%-1rem)] items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground transition-[translate] duration-300 ease-out group-hover/phototab:translate-y-0 group-has-[:focus-visible]/phototab:translate-y-0 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:translate-y-[calc(100%+1rem)]",
+            tabListClassName
+          )}
+        >
+          {tabs.map((tab) => (
+            <TabsTrigger
+              aria-label={tab.name}
+              className={cn(
+                "focus-ring state-transition relative isolate grid size-10 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none hover:text-popover-foreground focus-visible:ring-inset aria-selected:text-popover-foreground motion-reduce:transition-none [&_svg]:size-[18px]",
+                tabTriggerClassName
+              )}
+              key={tab.name}
+              value={toTabValue(tab.name)}
+            >
+              {activeTab === toTabValue(tab.name) ? (
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-sm bg-background"
+                  initial={false}
+                  layoutId="active-tab"
+                  transition={reduced ? DURATION_INSTANT : spring.moderate}
+                />
+              ) : null}
+              <span aria-hidden="true" className="relative">
+                {tab.icon}
+              </span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </LayoutGroup>
       {tabs.map((tab) => (
         <TabsContent
           className="h-full w-full"
