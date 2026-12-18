@@ -35,11 +35,11 @@ export default function ContentSkeletonDemo() {
           loading={pending}
         >
           <Image
-            alt={GALLERY_ART.alpine.alt}
+            alt={GALLERY_ART.cloudForest.alt}
             className="aspect-[16/9] w-full object-cover"
             height={168}
             loading="eager"
-            src={GALLERY_ART.alpine.src}
+            src={GALLERY_ART.cloudForest.src}
             width={300}
           />
         </ContentSkeleton>

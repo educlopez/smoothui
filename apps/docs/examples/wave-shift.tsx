@@ -18,9 +18,9 @@ const directions = [
 export default function WaveShiftDemo() {
   const [direction, setDirection] = useState<WaveShiftProps["direction"]>("up");
   const [on, setOn] = useState(false);
-  const scene = on ? GALLERY_ART.coast : GALLERY_ART.glacier;
-  preload(GALLERY_ART.coast.src, { as: "image" });
-  preload(GALLERY_ART.glacier.src, { as: "image" });
+  const scene = on ? GALLERY_ART.shoreFoam : GALLERY_ART.glacierFace;
+  preload(GALLERY_ART.shoreFoam.src, { as: "image" });
+  preload(GALLERY_ART.glacierFace.src, { as: "image" });
 
   return (
     <div className="grid min-h-80 w-full min-w-0 grid-cols-[minmax(0,1fr)] place-items-center px-6 py-7">

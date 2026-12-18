@@ -11,7 +11,7 @@ export default function PreviewTrailDemo() {
         className="min-h-10 items-center"
         href="/docs/components?category=Backgrounds"
         detail="Backgrounds"
-        previews={[art.alpine.src, art.dawn.src, art.cove.src]}
+        previews={[art.winterCascade.src, art.dawn.src, art.turquoiseFalls.src]}
       >
         Atmosphere
       </PreviewTrail>
@@ -19,7 +19,7 @@ export default function PreviewTrailDemo() {
         className="min-h-10 items-center"
         href="/docs/components?category=Text"
         detail="Text effects"
-        previews={[art.canyon.src, art.forest.src, art.cinema.src]}
+        previews={[art.striatedDunes.src, art.goldenMeadow.src, art.cinema.src]}
       >
         Typography
       </PreviewTrail>
@@ -27,7 +27,7 @@ export default function PreviewTrailDemo() {
         className="min-h-10 items-center"
         href="/docs/components?category=Apple"
         detail="Apple"
-        previews={[art.glacier.src, art.coast.src, art.dawn.src]}
+        previews={[art.glacierFace.src, art.goldenHeadland.src, art.dawn.src]}
       >
         Interactions
       </PreviewTrail>

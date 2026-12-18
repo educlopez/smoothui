@@ -11,8 +11,8 @@ export default function ThermalPrintDemo() {
       <ThermalPrint replay={step} className="w-full rounded-2xl shadow-sm">
         <article className="grid gap-2 bg-card p-4 text-foreground">
           <Image
-            src={art.alpine.src}
-            alt={art.alpine.alt}
+            src={art.glacierFace.src}
+            alt={art.glacierFace.alt}
             width={1200}
             height={800}
             unoptimized

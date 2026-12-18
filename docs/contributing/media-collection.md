@@ -1,5 +1,10 @@
-# Approved abstract collection
+# Demo image collections
 
+Current: the [Nature collection](media-provenance/nature-photographs.md) has 11 attributed photographs from Unsplash. Existing landscape IDs now point to the same local files used by demos, landing sections, and editorial covers. The 12 generated abstracts and their lookup aliases are no longer part of the active catalogue; historical source records below are retained and remote originals were not modified.
+
+Use the shared Troupe cast for fictional people and animals, and the nature collection for landscape examples. Give a retained one-off an explicit reason, such as a real person in a certificate or the subject of an effect. App marks and product imagery follow their own collections. Search runtime references (including constructed paths and collection consumers) before removing a local file.
+
+## Historical: approved abstract collection
 Four Magnific generations approved on 2026-09-19. The downloaded PNG originals
 are retained locally in the gitignored `.media-staging/magnific-originals/`.
 The approved exports are WebP quality 88 (method 6), preserving source dimensions,

@@ -7,8 +7,6 @@ import {
   Tabs as TabsRoot,
   TabsTab as TabsTrigger,
 } from "@ui-sdk/react/tabs";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useLayoutEffect, useRef, useState } from "react";
 
 /**
  * Tab definition for Phototab
@@ -57,44 +55,10 @@ export default function Phototab({
   tabTriggerClassName = "",
   imageClassName = "",
 }: PhototabProps) {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [bgStyle, setBgStyle] = useState<{
-    left: number;
-    top: number;
-    width: number;
-    height: number;
-  } | null>(null);
-  const triggersRef = useRef<(HTMLButtonElement | null)[]>([]);
-  const listRef = useRef<HTMLDivElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
-
-  useLayoutEffect(() => {
-    if (
-      hoveredIndex !== null &&
-      triggersRef.current[hoveredIndex] &&
-      listRef.current
-    ) {
-      const trigger = triggersRef.current[hoveredIndex];
-      if (!trigger) {
-        return;
-      }
-      const listRect = listRef.current.getBoundingClientRect();
-      const triggerRect = trigger.getBoundingClientRect();
-      setBgStyle({
-        height: triggerRect.height,
-        left: triggerRect.left - listRect.left,
-        top: triggerRect.top - listRect.top,
-        width: triggerRect.width,
-      });
-    } else {
-      setBgStyle(null);
-    }
-  }, [hoveredIndex]);
-
   return (
     <TabsRoot
       className={cn(
-        "group relative aspect-square w-auto overflow-hidden",
+        "relative aspect-square w-auto max-w-full overflow-hidden",
         className
       )}
       defaultValue={toTabValue(defaultTab || (tabs[0]?.name ?? ""))}
@@ -104,63 +68,21 @@ export default function Phototab({
       <TabsList
         aria-label="Phototab Tabs"
         className={cn(
-          "absolute right-0 bottom-2 left-0 mx-auto flex w-40 -translate-y-10 flex-row items-center justify-between rounded-full bg-primary/40 px-3 py-2 font-medium text-sm ring ring-border/70 backdrop-blur-sm transition hover:text-foreground md:translate-y-20 md:group-hover:translate-y-0",
+          "overlay-surface absolute inset-x-0 bottom-3 z-10 mx-auto flex w-max max-w-[calc(100%-1rem)] items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground",
           tabListClassName
         )}
-        ref={listRef}
-        style={{ pointerEvents: "auto" }}
       >
-        <AnimatePresence>
-          {bgStyle ? (
-            <motion.span
-              animate={{
-                height: bgStyle.height,
-                left: bgStyle.left,
-                opacity: 1,
-                top: bgStyle.top,
-                width: bgStyle.width,
-              }}
-              className="absolute z-0 rounded-full bg-primary transition-colors"
-              exit={{ opacity: 0 }}
-              initial={{ opacity: 0 }}
-              layoutId="hoverBackground"
-              style={{ position: "absolute" }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : {
-                      damping: 40,
-                      duration: 0.25,
-                      stiffness: 400,
-                      type: "spring" as const,
-                    }
-              }
-            />
-          ) : null}
-        </AnimatePresence>
-        {tabs.map((tab, index) => (
+        {tabs.map((tab) => (
           <TabsTrigger
             aria-label={tab.name}
             className={cn(
-              "relative z-10 cursor-pointer rounded-full p-2 aria-selected:bg-background",
+              "focus-ring state-transition grid size-10 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none hover:bg-accent hover:text-popover-foreground focus-visible:ring-inset aria-selected:bg-background aria-selected:text-popover-foreground motion-reduce:transition-none [&_svg]:size-[18px]",
               tabTriggerClassName
             )}
             key={tab.name}
-            onMouseEnter={() => {
-              setHoveredIndex(index);
-            }}
-            onMouseLeave={() => {
-              setHoveredIndex(null);
-            }}
-            ref={(el) => {
-              triggersRef.current[index] = el;
-            }}
             value={toTabValue(tab.name)}
           >
-            <span className="relative z-10 rounded-full">
-              {tab.icon}
-              <span className="sr-only">{tab.name}</span>
-            </span>
+            <span aria-hidden="true">{tab.icon}</span>
           </TabsTrigger>
         ))}
       </TabsList>

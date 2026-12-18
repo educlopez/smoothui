@@ -1,21 +1,20 @@
 import PinGallery from "@repo/smoothui/components/pin-gallery";
+import { natureScene } from "@smoothui/data/scenes";
 
 const items = [
-  ["Alpine Dawn", "alpine-dawn", "arch"],
-  ["Forest Canopy", "emerald-forest", "oval"],
-  ["Glacial Water", "glacial-lagoon", "coin"],
-  ["Terracotta Dunes", "terracotta-dunes", "scallop"],
-  ["Tidal Cove", "tidal-cove", "square"],
+  ["summit-clouds", "arch"],
+  ["mist-waterfall", "oval"],
+  ["glacial-lagoon", "coin"],
+  ["terracotta-dunes", "scallop"],
+  ["winter-river", "square"],
 ] as const;
 export default function PinGalleryDemo() {
   return (
     <PinGallery
-      items={items.map(([caption, id, style]) => ({
-        caption,
-        id,
-        src: `/examples/gallery-art/${id}.webp`,
-        style,
-      }))}
+      items={items.map(([id, style]) => {
+        const photo = natureScene(id);
+        return { caption: photo.title ?? photo.alt, id, src: photo.src, style };
+      })}
     />
   );
 }

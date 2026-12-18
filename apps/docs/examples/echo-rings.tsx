@@ -12,8 +12,8 @@ export default function EchoRingsDemo() {
       <Image
         unoptimized
         fill
-        {...art.dunes}
-        alt={art.dunes.alt}
+        {...art.mirroredPeak}
+        alt={art.mirroredPeak.alt}
         className="size-full object-cover"
       />
     </EchoRings>

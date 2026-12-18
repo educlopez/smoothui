@@ -5,7 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ShaderRevealCircleTransitionDemo = () => (
   <TransitionDemoFrame
-    artwork={["river", "terracotta"]}
+    artwork={["coastalCurve", "glacierFace"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ShaderRevealCircleTransition
         className={className}

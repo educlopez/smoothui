@@ -1,16 +1,15 @@
 ---
 title: Phototab
-description: Animated React tabbed photo gallery component with smooth swipe transitions, lazy loading support, and accessible keyboard navigation.
+description: A photo gallery with a floating tab bar, lazy-loaded images, and keyboard navigation.
 icon: Image
 dependencies:
-  - motion.dev
   - radix-ui.com
 installer: phototab
 ---
 
 ## Features
 
-- Tab and swipe transitions
+- Floating tab bar with a visible selected state
 - Lazy image loading friendly
 - Keyboard and ARIA tabs
 - Responsive grid
@@ -27,12 +26,12 @@ installer: phototab
 ### Screen Reader
 
 - Built on Radix UI's Tabs primitives, which provide built-in `role="tablist"`, `role="tab"`, and `role="tabpanel"` semantics with automatic `aria-selected` state management.
-- Each tab trigger includes a visually hidden `<span className="sr-only">` with the tab name.
+- Each icon-only trigger has the tab name as its accessible label.
 - Tab images have `alt` attributes matching the tab name.
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the hover background pill animation uses instant transitions instead of spring physics.
+The floating controls change state without a transition when reduced motion is preferred.
 
 ## Props
 

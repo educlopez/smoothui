@@ -6,7 +6,7 @@ for (const width of [390, 1440]) {
     await page.goto("/blog");
     const cover = page
       .locator(
-        'img[src*="smoothui/landscapes"], img[src*="smoothui%2Flandscapes"]'
+        'img[src*="/examples/gallery-art/"], img[src*="%2Fexamples%2Fgallery-art%2F"]'
       )
       .first();
     await expect(cover).toBeVisible();
@@ -102,9 +102,7 @@ for (const width of [390, 1440]) {
     test(`${demo} semantic images at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ height: 1000, width });
       await page.goto(`/preview/${demo}`);
-      const images = page.locator(
-        demo === "phototab" ? 'img[src*="landscapes"]' : 'img[src*="events"]'
-      );
+      const images = page.locator('img[src*="/examples/gallery-art/"]');
       await expect(images.first()).toBeVisible();
       await expect(images.first()).toHaveJSProperty("complete", true);
       if (demo === "phototab") {

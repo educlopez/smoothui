@@ -2,9 +2,9 @@ import PhotoReflow from "@repo/smoothui/components/photo-reflow";
 import Image from "next/image";
 
 const scenes = [
-  ["terracotta-dunes", "Terracotta dunes"],
-  ["turquoise-canyon", "Turquoise canyon"],
-  ["alpine-dawn", "Alpine dawn"],
+  ["rose-slot", "Rose sandstone"],
+  ["sapphire-lake", "Sapphire lake"],
+  ["autumn-path", "Autumn path"],
 ];
 const photos = scenes.map(([id, label]) => ({
   id,

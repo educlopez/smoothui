@@ -12,8 +12,8 @@ export default function InkInvertCursorDemo() {
       <Image
         unoptimized
         fill
-        {...art.meadow}
-        alt={art.meadow.alt}
+        {...art.waterfall}
+        alt={art.waterfall.alt}
         className="size-full object-cover"
       />
     </InkInvertCursor>

@@ -6,10 +6,10 @@ import Image from "next/image";
 import { GALLERY_ART } from "./shared/gallery-art";
 
 const trailImages = [
-  GALLERY_ART.alpine,
+  GALLERY_ART.sapphireLake,
   GALLERY_ART.cinema,
   GALLERY_ART.dawn,
-  GALLERY_ART.canyon,
+  GALLERY_ART.turquoiseFalls,
 ];
 
 export const fullCanvas = true;
@@ -21,11 +21,11 @@ export default function CursorImageTrailDemo() {
       images={trailImages}
     >
       <Image
-        alt={GALLERY_ART.alpine.alt}
+        alt={GALLERY_ART.sapphireLake.alt}
         className="aspect-[3/2] w-[min(60%,18rem)] rounded-2xl object-cover"
         height={192}
         loading="eager"
-        src={GALLERY_ART.alpine.src}
+        src={GALLERY_ART.sapphireLake.src}
         width={288}
       />
     </CursorImageTrail>

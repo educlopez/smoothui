@@ -14,7 +14,10 @@
 import { somePeople } from "@smoothui/data/people";
 import { sceneById } from "@smoothui/data/scenes";
 
-const src = (id: string, tr: string) => `${sceneById(id)?.src}?tr=${tr},f-auto`;
+const src = (id: string, tr: string) => {
+  const url = sceneById(id)?.src ?? "";
+  return url.includes("ik.imagekit.io") ? `${url}?tr=${tr},f-auto` : url;
+};
 
 /** Alt text always comes from the picture, never written alongside it. */
 export const sceneAlt = (id: string) => sceneById(id)?.alt ?? "";
@@ -96,7 +99,7 @@ export const STACK_SCENES = [
 // ---------------------------------------------------------------- tilt-card
 
 /** The photo the tilt is demonstrated on, in both demos. */
-export const TILT_SCENE = "golden-ridge";
+export const TILT_SCENE = "alpine-dawn";
 
 /** Abstract artwork framed as an exhibition pass. */
 export const TILT_CARD = {
@@ -107,18 +110,18 @@ export const TILT_CARD = {
 
 export const sceneSrc = src;
 
-/** One AI-generated subject shared by docs and the landing metadata preview. */
+/** The shared catalogue photo and its original credit. */
 const metadataScene = sceneById("turquoise-canyon");
-if (!metadataScene) {
-  throw new Error("Missing canonical metadata landscape: turquoise-canyon");
+if (
+  !(metadataScene?.author && metadataScene.source && metadataScene.published)
+) {
+  throw new Error("Missing provenance for the metadata landscape");
 }
 export const METADATA_SCENE = metadataScene;
 export const METADATA_DETAILS = {
-  by: "AI-generated",
-  created: "2026-09-27",
-  source: "https://magnific.com/app/creation/3zovpIvREY",
-  updated: "2026-09-27",
+  by: metadataScene.author,
+  created: metadataScene.published,
+  source: metadataScene.source,
+  updated: "Not provided",
 };
-
-export const METADATA_DESCRIPTION =
-  "A sandstone canyon and a dusty blue-green river in warm late light.";
+export const METADATA_DESCRIPTION = metadataScene.alt;

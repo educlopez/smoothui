@@ -9,7 +9,7 @@ import { GALLERY_ART } from "./shared/gallery-art";
 const BeamArt = () => (
   <div className="relative aspect-[16/9] w-56 overflow-hidden rounded-[inherit]">
     <Image
-      {...GALLERY_ART.terraces}
+      {...GALLERY_ART.sunlitGrove}
       className="object-cover"
       fill
       sizes="224px"

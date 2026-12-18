@@ -12,3 +12,5 @@ retired legacy portrait catalogue and do not replace the Troupe collection.
 
 [Pexels License](https://www.pexels.com/license/). Derivatives are cropped and
 resized for card or avatar use. Metadata is stripped.
+
+The three stock files above were retired from runtime and replaced by Troupe portraits. The links are retained for attribution history. The actual Edu Calvo portrait in the certificate and invoice demos remains in use.

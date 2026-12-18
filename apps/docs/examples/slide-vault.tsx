@@ -5,8 +5,8 @@ export default function SlideVaultDemo() {
   return (
     <SlideVault
       aria-label="Change slide"
-      src={art.dunes.src}
-      back={art.coast.src}
+      src={art.autumnPath.src}
+      back={art.shoreFoam.src}
     />
   );
 }

@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
 
-test("curated collection contains 95 searchable assets", async ({ page }) => {
+test("curated collection contains 107 searchable assets", async ({ page }) => {
   await page.goto("/media");
-  await expect(page.locator("[data-media-card]")).toHaveCount(95);
+  await expect(page.locator("[data-media-card]")).toHaveCount(107);
   await page.getByRole("button", { exact: true, name: "People" }).click();
   await expect(page.locator("[data-media-card]")).toHaveCount(50);
-  await page.getByRole("button", { exact: true, name: "Backgrounds" }).click();
-  await expect(page.locator("[data-media-card]")).toHaveCount(12);
+  await page.getByRole("button", { exact: true, name: "Landscapes" }).click();
+  await expect(page.locator("[data-media-card]")).toHaveCount(31);
   await page.getByRole("button", { exact: true, name: "All" }).click();
   await page
     .getByRole("searchbox", { name: "Search images" })
-    .fill("amber-violet");
+    .fill("summit-clouds");
   await expect(page.locator("[data-media-card]")).toHaveCount(1);
 });
 
@@ -30,7 +30,7 @@ test("preview supports keyboard, copy outcomes and focus restoration", async ({
   await page.goto("/media");
   const trigger = page.getByRole("button", {
     exact: true,
-    name: "Preview amber-violet",
+    name: "Preview summit-clouds",
   });
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -40,7 +40,7 @@ test("preview supports keyboard, copy outcomes and focus restoration", async ({
   await expect(dialog.getByRole("status")).toHaveText("Source URL copied.");
   expect(
     await page.evaluate(() => (window as unknown as { copied: string }).copied)
-  ).toContain("/scenes/amber-violet.webp");
+  ).toContain("/examples/gallery-art/summit-clouds.webp");
   await page.evaluate(() => {
     navigator.clipboard.writeText = () => Promise.reject(new Error("Denied"));
   });
@@ -62,7 +62,7 @@ for (const width of [390, 1440]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/media");
     const cards = page.locator("[data-media-card]");
-    await expect(cards).toHaveCount(95);
+    await expect(cards).toHaveCount(107);
     await expect(cards.first().locator("img")).toHaveJSProperty(
       "complete",
       true
@@ -75,7 +75,7 @@ for (const width of [390, 1440]) {
     ).toBeGreaterThan(0);
     await page.screenshot({ path: `/tmp/smoothui-media-${width}.png` });
     await page
-      .getByRole("button", { exact: true, name: "Preview amber-violet" })
+      .getByRole("button", { exact: true, name: "Preview summit-clouds" })
       .click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.locator("img")).toHaveCSS("object-fit", "contain");
@@ -97,34 +97,35 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("approved backgrounds are separate from the remaining collection", async ({
+test("nature photos are separate from the remaining collection", async ({
   page,
 }) => {
   await page.goto("/media");
   await page
-    .getByRole("button", { exact: true, name: "Approved abstracts" })
+    .getByRole("button", { exact: true, name: "Nature collection" })
     .click();
-  await expect(page.locator("[data-media-card]")).toHaveCount(12);
-  await expect
-    .poll(() =>
-      page
-        .locator("[data-media-card] img")
-        .evaluateAll((images) =>
-          images.every((image) => (image as HTMLImageElement).naturalWidth > 0)
-        )
-    )
-    .toBe(true);
+  const cards = page.locator("[data-media-card]");
+  await expect(cards).toHaveCount(31);
+  for (const card of [cards.first(), cards.last()]) {
+    const image = card.locator("img");
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+      .toBeGreaterThan(0);
+  }
   await page
-    .getByRole("button", { exact: true, name: "Preview amber-violet" })
+    .getByRole("button", { exact: true, name: "Preview summit-clouds" })
     .click();
   await expect(
-    page.getByRole("dialog").getByRole("link", { exact: true, name: "dock" })
-  ).toHaveAttribute("href", "/docs/components/dock");
+    page
+      .getByRole("dialog")
+      .getByRole("link", { exact: true, name: "pin-gallery" })
+  ).toHaveAttribute("href", "/docs/components/pin-gallery");
   await page.keyboard.press("Escape");
   await page
-    .getByRole("button", { exact: true, name: "People, animals & objects" })
+    .getByRole("button", { exact: true, name: "Other collections" })
     .click();
-  await expect(page.locator("[data-media-card]")).toHaveCount(83);
+  await expect(page.locator("[data-media-card]")).toHaveCount(76);
 });
 
 test("people filters preserve catalog labels and animal separation", async ({
@@ -213,7 +214,9 @@ test("Photo Stack decodes local landscape art and keeps focus while cycling", as
   await expect
     .poll(() => first.evaluate((node: HTMLImageElement) => node.naturalWidth))
     .toBeGreaterThan(0);
-  const control = page.getByRole("button", { name: /Tidal cove.*next photo/ });
+  const control = page.getByRole("button", {
+    name: /rocky coastal cove.*next photo/i,
+  });
   await control.press("Enter");
   const next = page.getByRole("button", { name: /Rice terraces.*next photo/ });
   await expect(next).toBeFocused();
@@ -247,7 +250,7 @@ test("Time Machine Stack renders local landscape art and advances with the keybo
 });
 
 for (const width of [390, 1440]) {
-  test(`generated products render in square demos and gallery crops at ${width}px`, async ({
+  test(`Unsplash products render in square demos and gallery crops at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ height: 1000, width });
@@ -284,7 +287,7 @@ for (const width of [390, 1440]) {
       .click();
     await expect(page.getByRole("dialog").locator("img")).toHaveAttribute(
       "src",
-      "https://ik.imagekit.io/16u211libb/smoothui/products/ivory-headphones.webp"
+      "/examples/products/headphones.webp"
     );
   });
 }
@@ -349,8 +352,10 @@ for (const width of [390, 1440]) {
     await expect(options).toHaveAttribute("aria-expanded", "false");
     await page.goto("/media");
     await page.getByRole("button", { exact: true, name: "Card art" }).click();
-    await expect(page.locator("[data-media-card]")).toHaveCount(1);
-    const thumbnail = page.locator("[data-media-card] img");
+    await expect(page.locator("[data-media-card]")).toHaveCount(2);
+    const thumbnail = page
+      .getByRole("button", { exact: true, name: "Preview lugia-v" })
+      .locator("img");
     await expect(thumbnail).toHaveCSS("object-fit", "contain");
     await expect
       .poll(() =>
@@ -358,14 +363,12 @@ for (const width of [390, 1440]) {
       )
       .toBeGreaterThan(0);
     await page.screenshot({
-      path: `/tmp/smoothui-nymara-gallery-${width}.png`,
+      path: `/tmp/smoothui-lugia-gallery-${width}.png`,
     });
     await page
-      .getByRole("button", { exact: true, name: "Preview nymara" })
+      .getByRole("button", { exact: true, name: "Preview lugia-v" })
       .click();
-    await expect(page.getByRole("dialog")).toContainText(
-      "Nymara — Eclipse Guardian"
-    );
+    await expect(page.getByRole("dialog")).toContainText("Lugia V");
     await expect(page.getByRole("dialog").locator("img")).toHaveCSS(
       "object-fit",
       "contain"

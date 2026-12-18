@@ -7,8 +7,8 @@ export default function RimePaneDemo() {
   return (
     <RimePane className="in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl">
       <Image
-        src={art.forest.src}
-        alt={art.forest.alt}
+        src={art.cloudForest.src}
+        alt={art.cloudForest.alt}
         width={1200}
         height={800}
         unoptimized

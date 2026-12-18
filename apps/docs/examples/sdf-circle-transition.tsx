@@ -5,7 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const SdfCircleTransitionDemo = () => (
   <TransitionDemoFrame
-    artwork={["dawn", "glacier"]}
+    artwork={["dawn", "winterCascade"]}
     renderTransition={({ children, className, transitionKey }) => (
       <SdfCircleTransition className={className} transitionKey={transitionKey}>
         {children}

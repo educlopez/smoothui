@@ -147,7 +147,7 @@ export const recipes: Recipe[] = [
     title: "Folder lift",
   },
   {
-    art: ["alpine", "estuary", "canyon"],
+    art: ["alpine", "winter", "river"],
     category: "Stacks",
     effect: "index",
     title: "Notification stack",
@@ -199,7 +199,7 @@ export const recipes: Recipe[] = [
     category: "Photos",
     effect: "film",
     first: "alpine",
-    second: "wind",
+    second: "summit",
     title: "Film advance",
   },
   {
@@ -210,7 +210,7 @@ export const recipes: Recipe[] = [
     title: "Instant print",
   },
   {
-    art: ["coast", "cove", "dunes"],
+    art: ["coast", "cove", "terracotta"],
     category: "Stacks",
     effect: "dock",
     title: "Dock lift",
@@ -238,7 +238,7 @@ export const recipes: Recipe[] = [
     title: "Stone ripple",
   },
   {
-    art: ["dunes", "forest", "glacier"],
+    art: ["terracotta", "forest", "glacier"],
     category: "Stacks",
     effect: "shuffle",
     title: "Dealer shuffle",
@@ -268,7 +268,7 @@ export const recipes: Recipe[] = [
     category: "Photos",
     effect: "mosaic",
     first: "terraces",
-    second: "meadow",
+    second: "waterfall",
     title: "Tile scatter",
   },
   {
@@ -384,7 +384,7 @@ export const recipes: Recipe[] = [
     title: "Playback pulse",
   },
   {
-    art: ["estuary", "cove", "meadow"],
+    art: ["winter", "cove", "waterfall"],
     category: "Stacks",
     effect: "deal",
     title: "Deal three",

@@ -11,7 +11,7 @@ export default function ExposureSliderDemo() {
     <div className="grid w-full max-w-md justify-items-center gap-4">
       <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl bg-muted">
         <Image
-          {...GALLERY_ART.alpine}
+          {...GALLERY_ART.sunlitGrove}
           className="object-cover"
           fill
           loading="eager"

@@ -7,12 +7,12 @@ export default function WidthSwitchDemo() {
       <article className="flex @xs:flex-row flex-col items-center gap-4 rounded-2xl border border-border bg-card p-3 shadow-sm">
         <svg
           role="img"
-          aria-label={art.alpine.alt}
+          aria-label={art.sapphireLake.alt}
           className="h-28 @xs:w-28 w-full shrink-0 rounded-xl"
         >
-          <title>{art.alpine.alt}</title>
+          <title>{art.sapphireLake.alt}</title>
           <image
-            href={art.alpine.src}
+            href={art.sapphireLake.src}
             width="100%"
             height="100%"
             preserveAspectRatio="xMidYMid slice"

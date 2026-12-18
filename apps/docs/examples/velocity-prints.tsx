@@ -3,18 +3,25 @@ import VelocityPrints, {
 } from "@repo/smoothui/components/velocity-prints";
 
 const layouts = [
-  ["alpine-dawn", "First light over the Alps", 9, 3, 26, 1.35],
-  ["terracotta-dunes", "Terracotta dunes", 49, 5, 15, 0.9],
-  ["glacial-lagoon", "Ice floating in a lagoon", 64, 15, 28, 1.2],
-  ["emerald-forest", "Dense canopy above a valley", 23, 24, 21, 0.84],
-  ["volcanic-coast", "Waves on a volcanic coast", 5, 38, 31, 1.4],
-  ["emerald-terraces", "Terraces striped in green", 56, 38, 25, 0.9],
-  ["turquoise-canyon", "Turquoise water in a canyon", 30, 52, 18, 1.1],
-  ["sunrise-yoga", "Soft sunrise in the mountains", 68, 61, 25, 1.25],
-  ["tidal-cove", "An inlet seen from above", 9, 67, 25, 0.95],
-  ["dawn-patrol", "Sun on a quiet bay", 43, 74, 26, 1.3],
-  ["current-oxbow", "A winding river", 25, 88, 19, 1.2],
-  ["current-campagna", "Fields seen from above", 70, 87, 22, 1.1],
+  ["mirrored-peak", "Mountain mirrored in a lake", 9, 3, 26, 1.35],
+  ["striated-dunes", "Ridges in golden sand", 49, 5, 15, 0.9],
+  ["glacier-face", "A glacier wall and its reflection", 64, 15, 28, 1.2],
+  ["cloud-forest", "Mist above a forested river", 23, 24, 21, 0.84],
+  ["shore-foam", "White foam around coastal stones", 5, 38, 31, 1.4],
+  ["poppy-field", "Scarlet poppies in a field", 56, 38, 25, 0.9],
+  ["turquoise-falls", "Waterfalls over layered rock", 30, 52, 18, 1.1],
+  ["golden-meadow", "Wildflowers in evening light", 68, 61, 25, 1.25],
+  ["coastal-curve", "A forested coastline from above", 9, 67, 25, 0.95],
+  [
+    "golden-headland",
+    "Sunlight falling on a coastal headland",
+    43,
+    74,
+    26,
+    1.3,
+  ],
+  ["winter-cascade", "A waterfall in a winter river", 25, 88, 19, 1.2],
+  ["rose-ice", "Icebergs under a pink sky", 70, 87, 22, 1.1],
 ] as const;
 
 const images: VelocityPrint[] = layouts.map(

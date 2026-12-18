@@ -8,13 +8,13 @@ export default function ProofCursorDemo() {
     <ProofCursor
       resting
       className="in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl"
-      preview={art.coast.src}
+      preview={art.inkTide.src}
     >
       <Image
         unoptimized
         fill
-        {...art.coast}
-        alt={art.coast.alt}
+        {...art.inkTide}
+        alt={art.inkTide.alt}
         className="size-full object-cover grayscale"
       />
     </ProofCursor>
