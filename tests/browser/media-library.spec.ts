@@ -215,7 +215,7 @@ test("Photo Stack decodes local landscape art and keeps focus while cycling", as
     .poll(() => first.evaluate((node: HTMLImageElement) => node.naturalWidth))
     .toBeGreaterThan(0);
   const control = page.getByRole("button", {
-    name: /rocky coastal cove.*next photo/i,
+    name: "Tidal cove — next photo",
   });
   await control.press("Enter");
   const next = page.getByRole("button", { name: /Rice terraces.*next photo/ });

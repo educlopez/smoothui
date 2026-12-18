@@ -47,7 +47,7 @@ for (const demo of [
   });
 }
 
-test("animated-list starts with decoded local portraits", async ({ page }) => {
+test("animated-list starts with decoded shared portraits", async ({ page }) => {
   await page.goto("/preview/animated-list");
   const photos = page.getByRole("list").locator("img");
   await expect(photos.first()).toBeVisible();
@@ -62,9 +62,10 @@ test("animated-list starts with decoded local portraits", async ({ page }) => {
             const url = new URL(image.currentSrc, location.origin);
             return (
               image.naturalWidth > 0 &&
-              (url.searchParams.get("url") ?? url.pathname).startsWith(
-                "/examples/portraits/"
-              )
+              new URL(
+                url.searchParams.get("url") ?? url.pathname,
+                location.origin
+              ).pathname.startsWith("/smoothui/troupe-people-v2/")
             );
           }).length
       )
