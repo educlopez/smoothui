@@ -29,6 +29,30 @@ describe("computeSankeyLayout", () => {
     });
   });
 
+  it("puts a short-path sink in the column it is drawn in", () => {
+    // Search -> Leave is one step, but justify draws Leave in the last column.
+    const layout = computeSankeyLayout(
+      {
+        links: [
+          { source: "Search", target: "Home", value: 30 },
+          { source: "Home", target: "Buy", value: 20 },
+          { source: "Search", target: "Leave", value: 10 },
+        ],
+        nodes: [
+          { name: "Search" },
+          { name: "Home" },
+          { name: "Buy" },
+          { name: "Leave" },
+        ],
+      },
+      BOX
+    );
+    const [, , buy, leave] = layout.nodes;
+    expect(leave.x0).toBe(buy.x0);
+    expect(leave.depth).toBe(buy.depth);
+    expect(layout.depth).toBe(3);
+  });
+
   it("lays out nodes in columns with in and out flows", () => {
     const layout = computeSankeyLayout(DATA, BOX);
     expect(layout.depth).toBe(3);

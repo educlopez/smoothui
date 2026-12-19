@@ -249,6 +249,8 @@ describe("DashboardTemplate mobile drawer", () => {
     const drawer = screen.getByRole("dialog", { name: "Navigation" });
     expect(drawer).toHaveAttribute("aria-modal", "true");
     expect(drawer).toContainElement(document.activeElement as HTMLElement);
+    // Focus lands on the current page's link, not the close button.
+    expect(document.activeElement).toHaveAttribute("aria-current", "page");
 
     await user.keyboard("{Escape}");
     expect(

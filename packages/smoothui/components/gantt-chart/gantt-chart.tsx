@@ -875,6 +875,9 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
     const map = new Map<string, string[]>();
     for (const r of rows) {
       for (const dep of r.dependencies) {
+        if (dep.id === r.id) {
+          continue;
+        }
         const list = map.get(dep.id) ?? [];
         list.push(r.name);
         map.set(dep.id, list);
@@ -888,6 +891,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
   );
   const descriptionOf = (row: GanttRow) => {
     const before = row.dependencies
+      .filter((d) => d.id !== row.id)
       .map((d) => rowById.get(d.id)?.name)
       .filter((n): n is string => Boolean(n));
     const after = successors.get(row.id) ?? [];

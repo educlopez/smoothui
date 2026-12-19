@@ -575,9 +575,11 @@ const MobileDrawer = ({
   useEffect(() => {
     if (open) {
       returnFocusRef.current = document.activeElement as HTMLElement | null;
-      panelRef.current
-        ?.querySelector<HTMLElement>("[aria-current='page'], button")
-        ?.focus();
+      const panel = panelRef.current;
+      (
+        panel?.querySelector<HTMLElement>("[aria-current='page']") ??
+        panel?.querySelector<HTMLElement>("button")
+      )?.focus();
       return;
     }
     returnFocusRef.current?.focus();

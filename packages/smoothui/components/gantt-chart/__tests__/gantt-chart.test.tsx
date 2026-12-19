@@ -242,9 +242,9 @@ describe("GanttChart rendering", () => {
 
     // Dependencies are described.
     expect(screen.getByText("Blocks Build.")).toBeInTheDocument();
-    // Build lists itself too: the self-dependency is skipped by the links but not by the description.
+    // Build also lists itself as a dependency: the description skips it, like the links do.
     expect(
-      screen.getByText("Depends on Design and Build. Blocks Build and Launch.")
+      screen.getByText("Depends on Design. Blocks Launch.")
     ).toBeInTheDocument();
     expect(screen.getByText("Depends on Build.")).toBeInTheDocument();
 
