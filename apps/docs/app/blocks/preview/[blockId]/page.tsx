@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { ColorSync } from "@docs/components/color-sync";
 import { BlockHeightSync } from "@docs/components/preview/block-height-sync";
 import { ClampNegativeBlur } from "@docs/components/preview/clamp-negative-blur";
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -85,11 +86,13 @@ export async function generateStaticParams() {
     const examplesDir = join(process.cwd(), "examples");
     const files = await readdir(examplesDir);
 
-    return files
-      .filter((file) => file.endsWith(".tsx"))
-      .map((file) => ({
-        blockId: file.replace(TSX_EXTENSION_REGEX, ""),
-      }));
+    return sampleStaticParams(
+      files
+        .filter((file) => file.endsWith(".tsx"))
+        .sort()
+        .map((file) => ({ blockId: file.replace(TSX_EXTENSION_REGEX, "") })),
+      ({ blockId }) => blockId
+    );
   } catch {
     return [];
   }

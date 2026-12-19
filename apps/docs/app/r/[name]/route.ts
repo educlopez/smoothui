@@ -1,3 +1,4 @@
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { LEGACY_REGISTRY_NAMES } from "@docs/lib/legacy-registry";
 import { getAllPackageNames } from "@docs/lib/package";
 import { getRegistryPackageResponse } from "@docs/lib/registry-response";
@@ -61,12 +62,15 @@ export const GET = async (_: NextRequest, { params }: RegistryParams) => {
 export const generateStaticParams = async () => {
   const allPackageNames = await getAllPackageNames();
 
-  return [
-    ...allPackageNames.map((packageName) => ({
-      name: packageName.split("/").at(-1) || packageName,
-    })),
-    ...LEGACY_REGISTRY_NAMES.map((name) => ({ name })),
-    ...getAllThemeNames().map((themeName) => ({ name: themeName })),
-    { name: SKILL_ITEM_NAME },
-  ];
+  return sampleStaticParams(
+    [
+      ...allPackageNames.map((packageName) => ({
+        name: packageName.split("/").at(-1) || packageName,
+      })),
+      ...LEGACY_REGISTRY_NAMES.map((name) => ({ name })),
+      ...getAllThemeNames().map((themeName) => ({ name: themeName })),
+      { name: SKILL_ITEM_NAME },
+    ],
+    ({ name }) => name
+  );
 };

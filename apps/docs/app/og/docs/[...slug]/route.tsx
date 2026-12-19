@@ -1,3 +1,4 @@
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { socialPrint } from "@docs/lib/social-print";
 import { getPageImage, source } from "@docs/lib/source";
 import type { InferPageType } from "fumadocs-core/source";
@@ -21,7 +22,10 @@ export async function GET(_req: Request, { params }: RouteParams) {
 }
 
 export function generateStaticParams(): { slug: string[] }[] {
-  return source.getPages().map((page: InferPageType<typeof source>) => ({
-    slug: getPageImage(page).segments,
-  }));
+  return sampleStaticParams(
+    source.getPages().map((page: InferPageType<typeof source>) => ({
+      slug: getPageImage(page).segments,
+    })),
+    ({ slug }) => slug
+  );
 }
