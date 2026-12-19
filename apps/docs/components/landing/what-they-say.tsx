@@ -1,356 +1,172 @@
 "use client";
 
-import { ArtworkPattern } from "@docs/components/landing/artwork-pattern";
-import { sceneSrc } from "@docs/examples/shared/demo-fixtures";
+import { SectionHeader } from "@docs/components/landing/section-header";
 import {
-  landingBackgrounds,
-  landingTestimonialImageClass,
-} from "@docs/lib/landing-backgrounds";
-import { cn } from "@repo/shadcn-ui/lib/utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+  TESTIMONIAL_CENTERS,
+  TESTIMONIAL_SIDES,
+} from "@docs/lib/home-testimonials";
 import Image from "next/image";
 import {
-  IconChevronLeftFill24,
-  IconChevronRightFill24,
+  IconArrowUpRightFill24,
+  IconChevronDownFill24,
 } from "nucleo-core-fill-24";
-import { useState } from "react";
+import { useId, useState } from "react";
 
-interface Testimonial {
-  handle: string;
-  id: string;
-  name: string;
-  quote: string;
-  tweetUrl: string;
+interface Mention {
+  detail: string;
+  handle?: string;
+  href: string;
+  image: string;
+  outlet: string;
+  title?: string;
 }
 
-const HANDLE_PREFIX = /^@/;
-const username = (handle: string) => handle.replace(HANDLE_PREFIX, "");
-const avatarUrl = (handle: string) =>
-  `https://unavatar.io/x/${username(handle)}`;
-
-const Avatar = ({ data, size }: { data: Testimonial; size: number }) => (
-  <Image
-    alt={data.name}
-    className="shrink-0 rounded-full object-cover"
-    draggable={false}
-    height={size}
-    src={avatarUrl(data.handle)}
-    width={size}
-  />
+const social = [
+  ...TESTIMONIAL_SIDES.flatMap((slot) =>
+    slot && (slot.data.id === "pete" || slot.data.id === "potato")
+      ? [slot.data]
+      : []
+  ),
+  ...TESTIMONIAL_CENTERS.flatMap(({ data }) =>
+    data.id === "orcdev" ? [data] : []
+  ),
+].map(
+  ({ id, handle, name, quote, tweetUrl }): Mention => ({
+    detail: quote,
+    handle,
+    href: tweetUrl,
+    image: `/community-marks/people/${id}.webp`,
+    outlet: name,
+  })
 );
 
-// Center feature card per page (crossfades).
-const CENTERS: { image: string; data: Testimonial }[] = [
+const coverage: Mention[] = [
   {
-    data: {
-      handle: "@orcdev",
-      id: "orcdev",
-      name: "OrcDev",
-      quote:
-        "Love your project Edu! Keep it up — can't wait to see what you cook next",
-      tweetUrl: "https://x.com/orcdev/status/2007091382784303330",
-    },
-    image: sceneSrc(landingBackgrounds.testimonialFirst.id, "w-800"),
+    detail:
+      "Shikhil Saxena on how the library approaches animation, themes and consistency.",
+    href: "https://peerlist.io/saxenashikhil/articles/smoothui-a-beautiful-motiondriven-ui-library-for-react-devel",
+    image: "/community-marks/peerlist.png",
+    outlet: "Peerlist",
+    title: "A closer look at SmoothUI’s motion",
   },
   {
-    data: {
-      handle: "@jaykosai",
-      id: "jaykosai",
-      name: "jeth.eth",
-      quote: "Planning to build something crazy with it.",
-      tweetUrl: "https://x.com/jaykosai/status/1919079453017231481",
-    },
-    image: sceneSrc(landingBackgrounds.testimonialSecond.id, "w-800"),
+    detail:
+      "jQueryScript takes a look at the registry, TypeScript support and installing components one at a time.",
+    href: "https://dev.to/jqueryscript/smoothui-40-animated-react-components-with-motion-8e5",
+    image: "/community-marks/dev.png",
+    outlet: "DEV Community",
+    title: "What ships when you install a component",
+  },
+  {
+    detail:
+      "An independent dashboard built with File Tree, Float Input, Pinned List, Rich Popover and Smooth Button.",
+    href: "https://componenthunt.dev/lands/smoothui",
+    image: "/community-marks/component-hunt.png",
+    outlet: "Component Hunt",
+    title: "Built with SmoothUI: Fieldwork",
   },
 ];
 
-// Each filled side slot is a card on its active page and a square otherwise.
-// A slot without a verified source stays decorative on every page.
-interface TestimonialSlot {
-  activePage: number;
-  data: Testimonial;
-}
+const mentions = social.flatMap((post, index) => {
+  const article = coverage[index];
+  return article ? [post, article] : [post];
+});
+const VISIBLE_COUNT = 4;
 
-const SIDE_SLOTS: (TestimonialSlot | null)[] = [
-  // left column: top, bottom
-  null,
-  {
-    activePage: 1,
-    data: {
-      handle: "@Potato___Dragon",
-      id: "potato",
-      name: "Potato Dragon",
-      quote:
-        "I really liked the buttons on SmoothUI — that clickable kind of animation. Can you share it?",
-      tweetUrl: "https://x.com/Potato___Dragon/status/1980544421121970512",
-    },
-  },
-  // right column: top, bottom
-  {
-    activePage: 1,
-    data: {
-      handle: "@openhunts",
-      id: "openhunts",
-      name: "openhunts",
-      quote: "I love this UI component from @educalvolpz!",
-      tweetUrl: "https://x.com/openhunts/status/1980911462030950489",
-    },
-  },
-  {
-    activePage: 0,
-    data: {
-      handle: "@PeteCapeCod",
-      id: "pete",
-      name: "Peter Cruckshank",
-      quote: "Checked out SmoothUI — some great stuff! Great job.",
-      tweetUrl: "https://x.com/PeteCapeCod/status/1962707094395556337",
-    },
-  },
-];
-
-const PAGE_COUNT = CENTERS.length;
-
-// Layout morph between pages: within the 0.4s / bounce 0.1 caps.
-const morphSpring = { bounce: 0.1, duration: 0.35, type: "spring" as const };
-const fadeTween = { duration: 0.25, ease: [0.23, 1, 0.32, 1] as const };
-
-const PlainCard = ({
-  data,
-  compact,
-}: {
-  data: Testimonial;
-  compact?: boolean;
-}) => (
-  <a
-    className="flex h-full flex-col justify-between rounded-2xl border bg-card p-4 shadow-sm transition-colors hover:bg-muted/50"
-    href={data.tweetUrl}
-    rel="noopener noreferrer"
-    target="_blank"
-  >
-    <p
-      className={cn(
-        "text-balance text-foreground/90 text-sm leading-relaxed",
-        compact && "line-clamp-4"
-      )}
-    >
-      {data.quote}
-    </p>
-    <div className="mt-3 flex items-center gap-2">
-      <Avatar data={data} size={28} />
-      <div className="leading-tight">
-        <div className="font-medium text-foreground text-xs">{data.name}</div>
-        <div className="text-[11px] text-muted-foreground">{data.handle}</div>
-      </div>
-    </div>
-  </a>
-);
-
-const FeatureCard = ({ data, image }: { data: Testimonial; image: string }) => (
-  <a
-    className="relative flex h-full flex-col justify-end overflow-hidden rounded-2xl p-6 text-white transition-[filter] hover:brightness-105"
-    href={data.tweetUrl}
-    rel="noopener noreferrer"
-    target="_blank"
-  >
-    <Image
-      alt=""
-      aria-hidden
-      className={landingTestimonialImageClass}
-      data-landing-background="testimonials"
-      draggable={false}
-      fill
-      sizes="(max-width: 768px) 100vw, 360px"
-      src={image}
-      unoptimized
-    />
-    <ArtworkPattern variant="squares" />
-    {/* legibility scrim over the blurred landscape */}
-    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/5" />
-    <p className="relative text-balance font-medium text-base leading-snug drop-shadow-sm">
-      {data.quote}
-    </p>
-    <div className="relative mt-5 flex items-center gap-2.5">
-      <Avatar data={data} size={32} />
-      <div className="leading-tight">
-        <div className="font-medium text-sm">{data.name}</div>
-        <div className="text-sm opacity-80">{data.handle}</div>
-      </div>
-    </div>
-  </a>
-);
-
-const SideTile = ({
-  slot,
-  page,
-  reduce,
-  align,
-}: {
-  slot: TestimonialSlot | null;
-  page: number;
-  reduce: boolean | null;
-  align: "start" | "end";
-}) => {
-  const active = slot?.activePage === page;
+function MentionEntry({ detail, handle, href, image, outlet, title }: Mention) {
   return (
-    <motion.div
-      className={cn(
-        "relative min-h-0 overflow-hidden rounded-2xl",
-        active
-          ? "w-full flex-[1.7]"
-          : cn(
-              "aspect-square flex-1",
-              align === "end" ? "self-end" : "self-start"
-            )
-      )}
-      layout
-      transition={reduce ? { duration: 0 } : morphSpring}
-    >
-      <AnimatePresence initial={false}>
-        {active && slot ? (
-          <motion.div
-            animate={{ opacity: 1 }}
-            className="absolute inset-0"
-            exit={{ opacity: 0 }}
-            initial={{ opacity: 0 }}
-            key="card"
-            transition={reduce ? { duration: 0 } : fadeTween}
-          >
-            <PlainCard compact data={slot.data} />
-          </motion.div>
-        ) : (
-          <motion.div
-            animate={{ opacity: 1 }}
-            className="absolute inset-0 rounded-2xl bg-smooth-200/60"
-            exit={{ opacity: 0 }}
-            initial={{ opacity: 0 }}
-            key="square"
-            transition={reduce ? { duration: 0 } : fadeTween}
-          />
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-};
-
-export function WhatTheySay() {
-  const [page, setPage] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
-
-  const goTo = (delta: number) =>
-    setPage((current) => (current + delta + PAGE_COUNT) % PAGE_COUNT);
-
-  const center = CENTERS[page];
-  const [lt, lb, rt, rb] = SIDE_SLOTS;
-  const mobileSlots = SIDE_SLOTS.filter(
-    (slot): slot is TestimonialSlot => slot?.activePage === page
-  );
-
-  const arrowClass =
-    "flex size-10 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted/50";
-
-  const renderCenter = (
-    <div className="relative size-full">
-      <AnimatePresence initial={false} mode="popLayout">
-        <motion.div
-          animate={{ opacity: 1 }}
-          className="absolute inset-0"
-          exit={{ opacity: 0 }}
-          initial={{ opacity: 0 }}
-          key={page}
-          transition={shouldReduceMotion ? { duration: 0 } : fadeTween}
-        >
-          <FeatureCard data={center.data} image={center.image} />
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
-
-  return (
-    <section className="relative w-full bg-background px-8 py-24">
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="mb-12 flex flex-col items-center gap-6 text-center">
-          <div className="max-w-2xl">
-            {/* Static: the heading should be readable the moment it scrolls in. */}
-            <h2 className="text-balance font-allo-display font-semibold text-[1.625rem] text-foreground leading-tight md:text-3xl">
-              What the community says
-            </h2>
-            <p className="mt-3 text-balance text-[0.9375rem] text-muted-foreground leading-relaxed">
-              Public reactions from developers and designers who explored
-              SmoothUI.
+    <li className="min-w-0 border-border border-t">
+      <a
+        className="group focus-ring state-transition flex h-full flex-col gap-3 px-4 py-5 outline-none hover:bg-muted/70 focus-visible:ring-inset sm:px-6 sm:py-7"
+        href={href}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <div className="flex items-center gap-3">
+          <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-card">
+            <Image
+              alt=""
+              className={
+                handle
+                  ? "size-full object-cover"
+                  : "max-h-4 w-auto max-w-7 object-contain"
+              }
+              height={36}
+              src={image}
+              width={36}
+            />
+          </span>
+          <div className="min-w-0 grow">
+            <p className="truncate font-medium text-sm">{outlet}</p>
+            <p className="truncate text-muted-foreground text-xs">
+              {handle || "Independent coverage"}
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              aria-label="Previous testimonials"
-              className={arrowClass}
-              onClick={() => goTo(-1)}
-              type="button"
-            >
-              <IconChevronLeftFill24 className="size-4" />
-            </button>
-            <button
-              aria-label="Next testimonials"
-              className={arrowClass}
-              onClick={() => goTo(1)}
-              type="button"
-            >
-              <IconChevronRightFill24 className="size-4" />
-            </button>
-          </div>
+          <IconArrowUpRightFill24
+            aria-hidden
+            className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground"
+          />
         </div>
+        {title ? (
+          <div>
+            <p className="font-medium text-sm">{title}</p>
+            <p className="mt-1 text-pretty text-muted-foreground text-sm leading-relaxed">
+              {detail}
+            </p>
+          </div>
+        ) : (
+          <blockquote className="text-pretty text-foreground leading-relaxed">
+            “{detail}”
+          </blockquote>
+        )}
+      </a>
+    </li>
+  );
+}
 
-        {/* Desktop: morphing card / square columns around a crossfading center */}
-        <div className="hidden items-stretch justify-center gap-3 md:flex">
-          <div className="flex w-[210px] flex-col gap-3">
-            <SideTile
-              page={page}
-              align="end"
-              reduce={shouldReduceMotion}
-              slot={lt}
-            />
-            <SideTile
-              page={page}
-              align="end"
-              reduce={shouldReduceMotion}
-              slot={lb}
-            />
-          </div>
-          <div className="h-80 w-[360px] shrink-0">{renderCenter}</div>
-          <div className="flex w-[210px] flex-col gap-3">
-            <SideTile
-              page={page}
-              align="start"
-              reduce={shouldReduceMotion}
-              slot={rt}
-            />
-            <SideTile
-              page={page}
-              align="start"
-              reduce={shouldReduceMotion}
-              slot={rb}
-            />
-          </div>
+export function WhatTheySay() {
+  const id = useId();
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <section
+      className="relative w-full bg-background px-8 py-20 md:py-28"
+      id="community-mentions"
+    >
+      <SectionHeader
+        align="left"
+        description="Direct reactions to SmoothUI, independent write-ups and an example of what someone built with the source."
+        title="SmoothUI out in the wild."
+      />
+      <div className="mt-8 overflow-hidden rounded-3xl border border-border bg-card">
+        <ul className="grid border-border border-b md:grid-cols-2 md:[&>li:nth-child(2)]:border-t-0 md:[&>li:nth-child(even)]:border-l [&>li]:first:border-t-0">
+          {mentions.slice(0, VISIBLE_COUNT).map((post) => (
+            <MentionEntry {...post} key={post.href} />
+          ))}
+        </ul>
+        <div hidden={!expanded} id={id}>
+          <ul className="grid border-border border-b md:grid-cols-2 md:[&>li:nth-child(2)]:border-t-0 md:[&>li:nth-child(even)]:border-l [&>li]:first:border-t-0">
+            {mentions.slice(VISIBLE_COUNT).map((post) => (
+              <MentionEntry {...post} key={post.href} />
+            ))}
+          </ul>
         </div>
-
-        {/* Mobile: simple stacked fade of the active page's cards */}
-        <div className="md:hidden">
-          <AnimatePresence initial={false} mode="popLayout">
-            <motion.div
-              animate={{ opacity: 1 }}
-              className="flex flex-col gap-4"
-              exit={{ opacity: 0 }}
-              initial={{ opacity: 0 }}
-              key={page}
-              transition={shouldReduceMotion ? { duration: 0 } : fadeTween}
-            >
-              <div className="h-72">
-                <FeatureCard data={center.data} image={center.image} />
-              </div>
-              {mobileSlots.map((slot) => (
-                <PlainCard data={slot.data} key={slot.data.id} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
+        <div className="flex justify-center bg-linear-to-b from-card to-primary/65 px-4 py-4">
+          <button
+            aria-controls={id}
+            aria-expanded={expanded}
+            className="group focus-ring state-transition inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-4 font-medium text-sm outline-none hover:bg-muted"
+            onClick={() => setExpanded(!expanded)}
+            type="button"
+          >
+            {expanded
+              ? "Show fewer posts"
+              : `Show all ${mentions.length} posts`}
+            <IconChevronDownFill24
+              aria-hidden
+              className="size-3 group-aria-expanded:rotate-180 motion-safe:transition-transform"
+            />
+          </button>
         </div>
       </div>
     </section>

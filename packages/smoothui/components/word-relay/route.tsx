@@ -131,7 +131,7 @@ export function RelayRoute({
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 size-full overflow-visible"
+      className="pointer-events-none absolute inset-0 size-full overflow-visible text-brand"
       fill="none"
       ref={graphic}
     >
@@ -167,7 +167,7 @@ export function RelayRoute({
         ? null
         : ["a", "b", "c", "d"].map((id) => (
             <circle
-              className="fill-blue stroke-background"
+              className="fill-brand stroke-background"
               data-relay-bead=""
               key={id}
               opacity={0}

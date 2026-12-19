@@ -56,6 +56,11 @@ const config: NextConfig = {
       // Component renames share their destination with the installer aliases.
       ...docsComponentRedirects(),
       {
+        destination: "/docs/components",
+        permanent: true,
+        source: "/docs/libraries",
+      },
+      {
         destination: "https://github.com/educlopez/smoothui/discussions",
         permanent: true,
         source: "/docs/community",

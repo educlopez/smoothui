@@ -27,17 +27,7 @@ for (const width of [390, 1440]) {
       ).toBe(true);
     }
     await page.goto("/");
-    const landingCover = page.locator("[data-blog-cover]").first();
-    await landingCover.scrollIntoViewIfNeeded();
-    await expect(landingCover).toBeVisible();
-    await landingCover
-      .locator("..")
-      .locator('img[data-nimg="fill"]')
-      .first()
-      .evaluate((image: HTMLImageElement) => image.decode());
-    await landingCover
-      .locator("..")
-      .screenshot({ path: `/tmp/smoothui-blog-landing-${width}.png` });
+    await expect(page.locator("[data-blog-cover]")).toHaveCount(0);
     await page.goto("/blog");
     await expect(page.locator("[data-blog-cover]")).toHaveCount(15);
     await page.screenshot({

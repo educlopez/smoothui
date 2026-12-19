@@ -9,9 +9,7 @@ import {
   InterfaceSoundProvider,
   SOUND_COLLECTIONS,
   type SoundCollection,
-  type SoundCue,
   SoundScope,
-  useInterfaceSound,
 } from "@repo/smoothui/components/interface-sounds";
 import {
   createContext,
@@ -133,24 +131,4 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
 export function useSoundToggle() {
   return useContext(SoundContext);
-}
-
-const legacyCues: Partial<Record<string, SoundCue>> = {
-  "/sounds/button.wav": "press",
-  "/sounds/celebration.wav": "success",
-  "/sounds/toggle_on.wav": "toggle-on",
-};
-
-/** Bridges the existing home handlers without coupling this change to a home redesign. */
-export function useUiSound(source: string, _volume?: number) {
-  const play = useInterfaceSound();
-  return useCallback(
-    (options?: { forceSoundEnabled?: boolean }) => {
-      const cue = legacyCues[source];
-      if (cue) {
-        play(cue, { preview: options?.forceSoundEnabled });
-      }
-    },
-    [play, source]
-  );
 }

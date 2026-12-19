@@ -5,7 +5,6 @@ import {
   ClaudeInstallIcon,
   NpxInstallIcon,
 } from "@docs/components/landing/logos/install-method-icons";
-import { useUiSound } from "@docs/components/sound-provider";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +12,9 @@ import {
   DropdownMenuTrigger,
 } from "@repo/shadcn-ui/components/ui/dropdown-menu";
 import { cn } from "@repo/shadcn-ui/lib/utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useInterfaceSound } from "@repo/smoothui/components/interface-sounds";
+import { useHydrationSafeReducedMotion } from "@repo/smoothui/lib/hydration-motion";
+import { AnimatePresence, motion } from "motion/react";
 import {
   IconCheckFill24,
   IconChevronDownFill24,
@@ -66,8 +67,8 @@ export function UiCraftInstallSelector({
   className,
   defaultMethod = "brew",
 }: UiCraftInstallSelectorProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const playCopied = useUiSound("/sounds/celebration.wav", 0.35);
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
+  const play = useInterfaceSound();
   const [methodId, setMethodId] = useState<InstallMethodId>(defaultMethod);
   const [copied, setCopied] = useState(false);
   const ghostRef = useRef<HTMLSpanElement>(null);
@@ -76,31 +77,29 @@ export function UiCraftInstallSelector({
   const method =
     INSTALL_METHODS.find((item) => item.id === methodId) ?? INSTALL_METHODS[0];
 
-  const sizeToCommand = () => {
-    if (!(ghostRef.current && wrapRef.current)) {
+  useEffect(() => {
+    const ghost = ghostRef.current;
+    const wrapper = wrapRef.current;
+    if (!(ghost && wrapper)) {
       return;
     }
-    wrapRef.current.style.width = `${ghostRef.current.offsetWidth}px`;
-  };
-
-  useEffect(() => {
+    const sizeToCommand = () => {
+      wrapper.style.width = `${ghost.offsetWidth}px`;
+    };
+    const observer = new ResizeObserver(sizeToCommand);
+    observer.observe(ghost);
     sizeToCommand();
-  }, [method.command]);
-
-  useEffect(() => {
-    const onResize = () => sizeToCommand();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [method.command]);
+    return () => observer.disconnect();
+  }, []);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(method.command);
       setCopied(true);
-      playCopied();
+      play("success");
       setTimeout(() => setCopied(false), 1600);
     } catch {
-      // clipboard unavailable — no-op
+      play("error");
     }
   };
 
@@ -191,6 +190,7 @@ export function UiCraftInstallSelector({
         <button
           aria-label="Copy install command"
           className="group relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          data-sui-sound="off"
           onClick={copy}
           type="button"
         >

@@ -244,6 +244,52 @@ function DiscFace({ cover, spinning }: { cover: string; spinning: boolean }) {
 /** How far the disc sticks out of the sleeve at rest, as a share of it. */
 const DISC_PEEK = 0.36;
 
+function SleeveFace({ alt, cover }: { alt: string; cover: string }) {
+  return (
+    <>
+      <img
+        alt={alt}
+        className="pointer-events-none absolute inset-0 size-full rounded-[6px] object-cover shadow-[0_1px_2px_rgb(0_0_0/0.14),0_6px_14px_-6px_rgb(0_0_0/0.3)]"
+        draggable={false}
+        src={cover}
+      />
+      {/* Gloss from the top left, shade toward the bottom right. */}
+      <span className="pointer-events-none absolute inset-0 rounded-[6px] bg-gradient-to-br from-white/30 via-white/0 to-black/25 mix-blend-overlay" />
+      {/* The open edge, where the record comes out. */}
+      <span className="pointer-events-none absolute inset-y-0 right-0 w-[4%] rounded-r-[6px] bg-gradient-to-l from-black/30 to-transparent" />
+      <span className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12),inset_0_1px_0_rgb(255_255_255/0.25)] ring-1 ring-black/15" />
+    </>
+  );
+}
+
+/** A read-only pose for interfaces where the gesture belongs to the caller. */
+export function VinylPreview({
+  className,
+  cover,
+  spinning = false,
+}: {
+  className?: string;
+  cover: string;
+  spinning?: boolean;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative block aspect-square",
+        className
+      )}
+    >
+      <span className="absolute inset-y-[3%] left-[35%] aspect-square rounded-full shadow-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1.5">
+        <DiscFace cover={cover} spinning={spinning} />
+      </span>
+      <span className="absolute inset-0">
+        <SleeveFace alt="" cover={cover} />
+      </span>
+    </span>
+  );
+}
+
 /**
  * A record sleeve with its disc half out, built like the home's now-playing
  * card: grooves, track gaps and a cover label that turn, a sheen that stays
@@ -604,17 +650,7 @@ export default function BreakableVinyl({
         transition={sleeve.lifted ? LIFT_SPRING : LAND}
         {...sleeve.handlers}
       >
-        <img
-          alt={alt}
-          className="pointer-events-none absolute inset-0 size-full rounded-[6px] object-cover shadow-[0_1px_2px_rgb(0_0_0/0.14),0_6px_14px_-6px_rgb(0_0_0/0.3)]"
-          draggable={false}
-          src={cover}
-        />
-        {/* Gloss from the top left, shade toward the bottom right. */}
-        <span className="pointer-events-none absolute inset-0 rounded-[6px] bg-gradient-to-br from-white/30 via-white/0 to-black/25 mix-blend-overlay" />
-        {/* The open edge, where the record comes out. */}
-        <span className="pointer-events-none absolute inset-y-0 right-0 w-[4%] rounded-r-[6px] bg-gradient-to-l from-black/30 to-transparent" />
-        <span className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12),inset_0_1px_0_rgb(255_255_255/0.25)] ring-1 ring-black/15" />
+        <SleeveFace alt={alt} cover={cover} />
       </motion.div>
     </div>
   );

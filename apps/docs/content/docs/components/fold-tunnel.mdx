@@ -1,0 +1,37 @@
+---
+title: Fold Tunnel
+description: A full-width WebGL gallery with hinged cards and spectral streaks at the tunnel exits.
+icon: Image
+dependencies:
+  - motion.dev
+installer: fold-tunnel
+---
+
+## Usage
+
+Each item can opt into a WebGL texture animation with `motion`: `foil`, `wave`, `fan`, `flow`, `swing`, `spin`, `bloom`, `gel`, `relay`, `scan`, `float`, `tilt` or `orbit`. Use `bloom` and `gel` only for isolated tinted artwork, and `relay` for a connector along the top and right. Leave transparent space around rotating artwork. These effects use the gallery render loop and stop for reduced motion.
+
+```tsx
+import FoldTunnel from "@/components/smoothui/fold-tunnel"
+
+<FoldTunnel
+  items={photos}
+  label="Featured work"
+  className="h-96"
+  autoPlay={false}
+/>
+```
+
+Set `src` and `label` on each item, plus `href` to link it. Square images keep the crop predictable. Serve images locally or from a CDN that permits CORS texture uploads. Horizontal wheel input is enabled by default so vertical page scrolling stays intact.
+
+Set `prism` above zero to add the two moving edge lenses from Prism Mosaic. They refract the whole rendered gallery, including gaps between cards. To use only those lenses, set `stretch`, `fringe`, and `haze` to zero.
+
+Use `centerHeight` to make isolated art easier to read in the center without enlarging the exits. Pass `loadingPreview` to show still artwork while WebGL loads its first frame. The native gallery appears if rendering is unavailable.
+
+## Accessibility
+
+Drag sideways or press Left and Right when the gallery has focus. The brief initial drift stops on interaction or settles on its own. If a card has a link, use the card in the centre to open it. With reduced motion, the gallery stays still until manually moved, and the fold is disabled. Browsers without WebGL get a scrollable row of images and native links.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/fold-tunnel/index.tsx" name="FoldTunnelProps" />

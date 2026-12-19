@@ -2,7 +2,13 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { useReducedMotion } from "motion/react";
-import { type ComponentPropsWithRef, useEffect, useRef, useState } from "react";
+import {
+  type ComponentPropsWithRef,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { dust, haze, screen, sparks } from "./field";
 
 function pass(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
@@ -31,6 +37,7 @@ function pass(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
   }
   const location = (name: string) => gl.getUniformLocation(program, name);
   return {
+    blendWithPage: location("blendWithPage"),
     brand: location("brand"),
     count: location("count"),
     cursor: location("cursor"),
@@ -38,6 +45,7 @@ function pass(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
     program,
     pulses: location("pulses[0]"),
     size: location("size"),
+    surface: location("surface"),
     time: location("time"),
   };
 }
@@ -48,16 +56,30 @@ interface Settings {
   paused: boolean;
   speed: number;
 }
+type WaveRotation = -90 | 0 | 90;
+
 export type EmberWaveProps = ComponentPropsWithRef<"div"> &
   Partial<Settings> & {
+    /** Composite the beam over the page instead of painting a dark backdrop. */
+    blendWithPage?: boolean;
+    /** Listen on a containing surface without covering its controls or links. */
+    interactionRef?: RefObject<HTMLElement | null>;
+    /** Rotation applied by CSS, used to map the pointer back into the beam. */
+    rotation?: WaveRotation;
     /** Accessible name of the wave trigger. */
     waveLabel?: string;
   };
 
-function mount(canvas: HTMLCanvasElement, initial: Settings) {
+function mount(
+  canvas: HTMLCanvasElement,
+  initial: Settings,
+  blendWithPage: boolean,
+  interactionTarget: HTMLElement | null,
+  rotation: WaveRotation
+) {
   let settings = initial;
   const gl = canvas.getContext("webgl2", {
-    alpha: false,
+    alpha: blendWithPage,
     antialias: false,
     depth: false,
     powerPreference: "low-power",
@@ -80,14 +102,23 @@ function mount(canvas: HTMLCanvasElement, initial: Settings) {
   swatch.height = 1;
   const paint = swatch.getContext("2d");
   const brand = new Float32Array(3);
+  const surface = new Float32Array(3);
   const updateBrand = () => {
     if (!paint) {
       return;
     }
-    paint.fillStyle = getComputedStyle(canvas).color;
-    paint.fillRect(0, 0, 1, 1);
-    const [r, g, b] = paint.getImageData(0, 0, 1, 1).data;
-    brand.set([r / 255, g / 255, b / 255]);
+    const tokens = getComputedStyle(canvas);
+    const resolve = (color: string, out: Float32Array) => {
+      paint.clearRect(0, 0, 1, 1);
+      paint.fillStyle = color;
+      paint.fillRect(0, 0, 1, 1);
+      const [r, g, b] = paint.getImageData(0, 0, 1, 1).data;
+      out.set([r / 255, g / 255, b / 255]);
+    };
+    resolve(tokens.color, brand);
+    if (blendWithPage) {
+      resolve(tokens.getPropertyValue("--color-background").trim(), surface);
+    }
   };
   updateBrand();
   const options = { signal: events.signal };
@@ -101,7 +132,11 @@ function mount(canvas: HTMLCanvasElement, initial: Settings) {
   let target = 0;
   let x = -5;
   let y = -5;
-  let aspect = 1;
+  // Pointer events can arrive before ResizeObserver delivers the first size.
+  const bounds = canvas.getBoundingClientRect();
+  const ratioAtMount =
+    bounds.width && bounds.height ? bounds.width / bounds.height : 1;
+  let aspect = Math.abs(rotation) === 90 ? 1 / ratioAtMount : ratioAtMount;
   function pulse(u: number, v: number) {
     if (settings.paused || !settings.interactive) {
       return;
@@ -126,6 +161,8 @@ function mount(canvas: HTMLCanvasElement, initial: Settings) {
       // biome-ignore lint/correctness/useHookAtTopLevel: WebGL program binding, not a React hook.
       gl.useProgram(layer.program);
       gl.uniform3fv(layer.brand, brand);
+      gl.uniform3fv(layer.surface, surface);
+      gl.uniform1i(layer.blendWithPage, blendWithPage ? 1 : 0);
       gl.uniform2f(layer.size, canvas.width, canvas.height);
       gl.uniform2f(layer.cursor, x, y);
       gl.uniform1f(layer.time, time);
@@ -137,7 +174,7 @@ function mount(canvas: HTMLCanvasElement, initial: Settings) {
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       } else {
         gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE);
+        gl.blendFunc(gl.ONE, blendWithPage ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
         gl.drawArraysInstanced(
           gl.TRIANGLE_STRIP,
           0,
@@ -179,12 +216,21 @@ function mount(canvas: HTMLCanvasElement, initial: Settings) {
     visible = entry.isIntersecting;
     restart();
   });
-  const point = (e: PointerEvent) => {
+  const targetElement = interactionTarget ?? host;
+  const point = (e: MouseEvent) => {
     const rect = canvas.getBoundingClientRect();
-    return [
-      (e.clientX - rect.left - rect.width * 0.5) / rect.height,
-      (e.clientY - rect.top) / rect.height,
-    ] as const;
+    const u = (e.clientX - rect.left) / rect.width;
+    const v = (e.clientY - rect.top) / rect.height;
+    if (!(u >= 0 && u <= 1 && v >= 0 && v <= 1)) {
+      return null;
+    }
+    if (rotation === 90) {
+      return [(v - 0.5) * aspect, 1 - u] as const;
+    }
+    if (rotation === -90) {
+      return [(0.5 - v) * aspect, u] as const;
+    }
+    return [(u - 0.5) * aspect, v] as const;
   };
   const leave = () => {
     x = -5;
@@ -196,11 +242,14 @@ function mount(canvas: HTMLCanvasElement, initial: Settings) {
       e.button === 0 &&
       e.type === (e.pointerType === "touch" ? "pointerup" : "pointerdown")
     ) {
-      pulse(...point(e));
+      const location = point(e);
+      if (location) {
+        pulse(...location);
+      }
     }
   };
   pulse(0, 0);
-  host.addEventListener(
+  targetElement.addEventListener(
     "pointermove",
     (e) => {
       if (
@@ -210,20 +259,47 @@ function mount(canvas: HTMLCanvasElement, initial: Settings) {
       ) {
         return;
       }
-      [x, y] = point(e);
+      const location = point(e);
+      if (!location) {
+        leave();
+        return;
+      }
+      [x, y] = location;
       target = (x / aspect) * 0.17;
     },
     options
   );
-  host.addEventListener("pointerleave", leave, options);
-  host.addEventListener("pointercancel", leave, options);
-  host.addEventListener("pointerdown", hit, options);
-  host.addEventListener("pointerup", hit, options);
-  host.addEventListener(
+  targetElement.addEventListener("pointerleave", leave, options);
+  targetElement.addEventListener("pointercancel", leave, options);
+  let press: readonly [number, number] | null = null;
+  if (interactionTarget) {
+    interactionTarget.addEventListener(
+      "pointerdown",
+      (e) => {
+        press = [e.clientX, e.clientY];
+      },
+      options
+    );
+  }
+  if (!interactionTarget) {
+    host.addEventListener("pointerdown", hit, options);
+    host.addEventListener("pointerup", hit, options);
+  }
+  targetElement.addEventListener(
     "click",
     (e) => {
       if (e.detail === 0) {
-        pulse(0, 0.5);
+        if (!interactionTarget) {
+          pulse(0, 0.5);
+        }
+      } else if (
+        interactionTarget &&
+        (!press || Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 8)
+      ) {
+        const location = point(e);
+        if (location) {
+          pulse(...location);
+        }
       }
     },
     options
@@ -267,11 +343,14 @@ function mount(canvas: HTMLCanvasElement, initial: Settings) {
 }
 
 export default function EmberWave({
+  blendWithPage = false,
   className,
   children,
   density = 1,
   speed = 1,
   interactive = true,
+  interactionRef,
+  rotation = 0,
   paused = false,
   waveLabel = "Send a wave through the particles",
   ...props
@@ -281,7 +360,7 @@ export default function EmberWave({
   const [ready, setReady] = useState(false);
   const reduced = useReducedMotion();
   const still = paused || Boolean(reduced);
-  const enabled = ready && interactive && !still;
+  const enabled = ready && interactive && !still && !interactionRef;
   const config = useRef<Settings>({
     density: 1,
     interactive: false,
@@ -309,7 +388,13 @@ export default function EmberWave({
       scene.current = undefined;
     };
     const restore = () => {
-      scene.current = mount(canvas, config.current);
+      scene.current = mount(
+        canvas,
+        config.current,
+        blendWithPage,
+        interactionRef?.current ?? null,
+        rotation
+      );
       setReady(Boolean(scene.current));
     };
     restore();
@@ -321,7 +406,7 @@ export default function EmberWave({
       scene.current?.dispose();
       scene.current = undefined;
     };
-  }, []);
+  }, [blendWithPage, interactionRef, rotation]);
   return (
     <div
       {...props}
@@ -333,8 +418,9 @@ export default function EmberWave({
         disabled={!enabled}
         className="focus-ring absolute inset-0 -z-10 size-full touch-manipulation overflow-hidden border-0 p-0 text-brand outline-none focus-visible:ring-inset"
         style={{
-          background:
-            "radial-gradient(ellipse 42% 52% at 50% 0%, currentColor, color-mix(in srgb, currentColor 36%, black) 31%, black 90%)",
+          background: blendWithPage
+            ? "radial-gradient(ellipse 48% 58% at 50% 0%, color-mix(in srgb, currentColor 28%, transparent), transparent 86%)"
+            : "radial-gradient(ellipse 42% 52% at 50% 0%, currentColor, color-mix(in srgb, currentColor 36%, black) 31%, black 90%)",
         }}
         type="button"
       >

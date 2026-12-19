@@ -512,6 +512,8 @@ export function fittedBody(
 export function dress(kit: Studio, outfit: Extra, d: number) {
   if (
     outfit === "espresso" ||
+    outfit === "affogato" ||
+    outfit === "iced-latte" ||
     outfit === "frappuccino" ||
     outfit === "cappuccino" ||
     outfit === "caramel"

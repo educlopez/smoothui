@@ -1,6 +1,9 @@
 "use client";
 
 import { IslandTourDemo } from "@docs/examples/dynamic-island";
+import FieldPassportDemo from "@docs/examples/field-passport";
+import InvoicePleatDemo from "@docs/examples/invoice-pleat";
+import PowerOffSlideDemo from "@docs/examples/power-off-slide";
 import {
   METADATA_DESCRIPTION,
   METADATA_DETAILS,
@@ -8,9 +11,11 @@ import {
   PHOTO_TABS,
   sceneSrc,
 } from "@docs/examples/shared/demo-fixtures";
-
-import Checkbox from "@repo/smoothui/components/checkbox";
+import ApricotVeil from "@repo/smoothui/components/apricot-veil";
+import BarcodeScan from "@repo/smoothui/components/barcode-scan";
+import GelType from "@repo/smoothui/components/gel-type";
 import ImageMetadataPreview from "@repo/smoothui/components/image-metadata-preview";
+import MeadowType from "@repo/smoothui/components/meadow-type";
 import NumberFlow from "@repo/smoothui/components/number-flow";
 import PhotoStack, {
   type PhotoStackPhoto,
@@ -21,7 +26,7 @@ import { getImageKitUrl } from "@smoothui/data";
 import { castAnimals, castPeople } from "@smoothui/data/cast";
 import { somePeople } from "@smoothui/data/people";
 import { Mountain, TreePine, Waves } from "lucide-react";
-import { useId, useState } from "react";
+import { useState } from "react";
 
 const [AVATAR_PERSON] = somePeople(1, 7);
 const SCENE = `${METADATA_SCENE.src}?tr=w-800,f-auto`;
@@ -68,11 +73,39 @@ function MetadataDemo() {
 }
 
 export function ShowcaseDemo({ slug }: { slug: string }) {
+  if (slug === "gel-type") {
+    return <GelType className="h-56 w-full" text="GEL" />;
+  }
+
+  if (slug === "barcode-scan") {
+    return (
+      <div className="@container flex w-full justify-center">
+        <BarcodeScan
+          className="font-medium text-[min(13cqi,4rem)] leading-none tracking-[-.065em]"
+          code="42.08.17.26"
+          label="checkout"
+        />
+      </div>
+    );
+  }
+
+  if (slug === "apricot-veil") {
+    return <ApricotVeil className="absolute inset-0 rounded-xl" grain={0.25} />;
+  }
+  if (slug === "meadow-type") {
+    return <MeadowType className="max-w-80" text="Welcome" />;
+  }
   if (slug === "user-account-avatar") {
     return <AvatarDemo />;
   }
-  if (slug === "checkbox") {
-    return <CheckboxDemo />;
+  if (slug === "field-passport") {
+    return <FieldPassportDemo />;
+  }
+  if (slug === "invoice-pleat") {
+    return <InvoicePleatDemo />;
+  }
+  if (slug === "power-off-slide") {
+    return <PowerOffSlideDemo />;
   }
   if (slug === "dynamic-island") {
     return <IslandTourDemo autoplay />;
@@ -133,22 +166,6 @@ function PhotoStackDemo() {
   );
 }
 
-function CheckboxDemo() {
-  const [checked, setChecked] = useState(false);
-  const id = useId();
-  return (
-    <div className="flex min-h-52 items-center justify-center gap-3">
-      <Checkbox checked={checked} id={id} onCheckedChange={setChecked} />
-      <label
-        className="flex min-h-11 cursor-pointer items-center text-sm"
-        htmlFor={id}
-      >
-        Check this out
-      </label>
-    </div>
-  );
-}
-
 function AvatarDemo() {
   const [user, setUser] = useState({
     avatar: getImageKitUrl(AVATAR_PERSON.avatar, {
@@ -161,9 +178,8 @@ function AvatarDemo() {
   });
   const [order, setOrder] = useState("");
   return (
-    <div className="[&_[data-radix-popper-content-wrapper]]:!relative [&_[data-radix-popper-content-wrapper]]:!transform-none [&_[data-radix-popper-content-wrapper]]:!min-w-0 flex w-full flex-col items-center gap-3 [&_[role=dialog]]:max-w-full">
+    <div className="flex w-full items-center justify-center">
       <UserAccountAvatar
-        inline
         user={user}
         onProfileSave={setUser}
         onOrderView={setOrder}
@@ -177,7 +193,7 @@ function AvatarDemo() {
         ]}
       />
       {order ? (
-        <p role="status" className="text-muted-foreground text-xs">
+        <p role="status" className="sr-only">
           Selected order {order}
         </p>
       ) : null}

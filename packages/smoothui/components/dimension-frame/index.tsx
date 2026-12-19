@@ -130,7 +130,7 @@ export default function DimensionFrame({
         {editing === axis ? (
           <input
             aria-label={axis === "width" ? "Frame width" : "Frame height"}
-            className="focus-ring h-8 w-14 rounded-lg border border-info bg-card px-1 text-center text-base text-foreground tabular-nums outline-none"
+            className="focus-ring h-8 w-14 rounded-lg border border-brand bg-card px-1 text-center text-base text-foreground tabular-nums outline-none"
             id={`${id}-${axis}`}
             inputMode="numeric"
             onBlur={() => finishEditing(true, false)}
@@ -149,8 +149,8 @@ export default function DimensionFrame({
           <button
             aria-label={`Edit frame ${axis}: ${box[axis]} pixels`}
             className={cn(
-              "focus-ring state-transition min-h-8 rounded-full bg-info/15 px-2 text-info-ink text-xs tabular-nums outline-none hover:bg-info/25",
-              active && "bg-info/25"
+              "focus-ring state-transition min-h-8 rounded-full bg-brand/15 px-2 text-foreground text-xs tabular-nums outline-none hover:bg-brand/25",
+              active && "bg-brand/25"
             )}
             data-frame-dimension={axis}
             onClick={() => {
@@ -176,7 +176,7 @@ export default function DimensionFrame({
       ref={stage}
     >
       <div
-        className="absolute border border-info/75 border-dashed"
+        className="absolute border border-brand/75 border-dashed"
         data-dimension-frame=""
         data-held={held || undefined}
         style={{
@@ -203,7 +203,7 @@ export default function DimensionFrame({
             <button
               aria-label={`Resize ${name}`}
               className={cn(
-                "focus-ring absolute -translate-x-1/2 -translate-y-1/2 touch-none rounded-sm border border-info bg-card outline-none before:absolute before:inset-[-14px] before:content-['']",
+                "focus-ring absolute -translate-x-1/2 -translate-y-1/2 touch-none rounded-sm border border-brand bg-card outline-none before:absolute before:inset-[-14px] before:content-['']",
                 "group size-2.5 rounded-full hover:border-transparent hover:bg-transparent focus-visible:border-transparent focus-visible:bg-transparent active:bg-transparent",
                 cursor
               )}
@@ -305,7 +305,7 @@ export default function DimensionFrame({
             >
               <Arrows
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 size-4 -translate-x-1/2 -translate-y-1/2 text-info-ink opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100"
+                className="pointer-events-none absolute top-1/2 left-1/2 size-4 -translate-x-1/2 -translate-y-1/2 text-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100"
               />
             </button>
           );

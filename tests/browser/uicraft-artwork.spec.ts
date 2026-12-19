@@ -16,10 +16,21 @@ for (const width of [390, 1440]) {
       });
     });
     await page.goto("/");
-    const section = page.locator('[data-landing-background="uicraft"]');
+    const section = page.locator("#ui-craft [data-uicraft-canvas]");
     const panel = page.locator("[data-uicraft-copy]");
     await section.scrollIntoViewIfNeeded();
     await expect(section).toBeVisible();
+    await expect(section.getByRole("tab")).toHaveCount(0);
+    const compare = section.getByRole("slider", {
+      name: /Compare the landing page/,
+    });
+    await expect(compare).toHaveValue("0.52");
+    await compare.press("ArrowRight");
+    await expect(compare).toHaveValue("0.53");
+    await expect(
+      section.locator('img[src$="landing-with.webp"]')
+    ).toHaveJSProperty("naturalWidth", 640);
+
     await expect(panel).toBeVisible();
     const panelBounds = await panel.boundingBox();
     const copyBounds = await panel

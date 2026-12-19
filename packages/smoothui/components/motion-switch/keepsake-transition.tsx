@@ -176,8 +176,8 @@ function Instant({ active, src, timing, caption }: Model) {
 function Folder({ active, src, timing }: Model) {
   return (
     <span className="perspective-normal relative mt-8 block h-[84px] w-32">
-      <span className="absolute inset-0 rounded-xl bg-info shadow-sm" />
-      <span className="absolute -top-2 left-0 h-5 w-14 rounded-t-lg bg-info" />
+      <span className="absolute inset-0 rounded-xl bg-brand shadow-sm" />
+      <span className="absolute -top-2 left-0 h-5 w-14 rounded-t-lg bg-brand" />
       {[-1, 1].map((side) => (
         <motion.span
           key={side}
@@ -194,7 +194,7 @@ function Folder({ active, src, timing }: Model) {
         </motion.span>
       ))}
       <motion.span
-        className="absolute inset-x-0 bottom-0 h-[90%] origin-bottom rounded-xl bg-info shadow-md ring-1 ring-card/20 ring-inset"
+        className="absolute inset-x-0 bottom-0 h-[90%] origin-bottom rounded-xl bg-brand shadow-md ring-1 ring-card/20 ring-inset"
         initial={false}
         animate={{ rotateX: active ? -48 : -8 }}
         transition={timing(0, true)}

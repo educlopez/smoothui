@@ -1,5 +1,7 @@
 "use client";
 
+import { AccentVeil } from "@docs/components/landing/accent-veil";
+import { FooterWordmark } from "@docs/components/landing/footer-wordmark";
 import { HeroDither } from "@docs/components/landing/hero-dither";
 import { GsapLogo } from "@docs/components/landing/logos/gsap-logo";
 import { MotionLogo } from "@docs/components/landing/logos/motion-logo";
@@ -7,6 +9,8 @@ import { ReactLogo } from "@docs/components/landing/logos/react-logo";
 import { ShadcnLogo } from "@docs/components/landing/logos/shadcn-logo";
 import { TailwindLogo } from "@docs/components/landing/logos/tailwind-logo";
 import { MascotCompanion } from "@docs/components/mascot-companion";
+import { Button } from "@docs/components/smoothbutton";
+import { cn } from "@repo/shadcn-ui/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { IconArrowUpRightFill24 } from "nucleo-core-fill-24";
@@ -47,6 +51,7 @@ const navigateColumn: FooterColumn = {
 
 const developColumn: FooterColumn = {
   links: [
+    { href: "/sounds", label: "Sounds" },
     { href: "/docs/guides/getting-started", label: "Getting Started" },
     { href: "/docs/guides/installation", label: "Installation" },
     { href: "/docs/guides/animation-best-practices", label: "Animations" },
@@ -92,7 +97,7 @@ const BACKGROUND_SRC = "/hero/pink-dunes.jpg";
 
 const columnTitleClass = "mb-4 block font-medium text-foreground text-sm";
 const linkClass =
-  "inline-flex items-center gap-1 text-muted-foreground text-sm transition-colors duration-200 hover:text-brand-ink";
+  "inline-flex items-center gap-1 text-muted-foreground text-sm transition-colors duration-200 hover:text-foreground hover:decoration-brand hover:underline hover:underline-offset-4";
 
 // ---------------------------------------------------------------------------
 // Icons
@@ -236,7 +241,9 @@ function LinkColumn({ column }: { column: FooterColumn }) {
 
 export default function Footer({
   showOssBadge = false,
+  landing = false,
 }: {
+  landing?: boolean;
   showOssBadge?: boolean;
 } = {}) {
   const bandRef = useRef<HTMLDivElement>(null);
@@ -244,6 +251,9 @@ export default function Footer({
   const [showPhoto, setShowPhoto] = useState(false);
 
   useEffect(() => {
+    if (landing) {
+      return;
+    }
     const node = bandRef.current;
     if (!node) {
       return;
@@ -259,22 +269,78 @@ export default function Footer({
     const observer = new ResizeObserver(measure);
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [landing]);
 
   return (
-    <footer className="relative z-30 overflow-hidden bg-background">
-      <PinkAtmosphere
-        band={band}
-        bandRef={bandRef}
-        onFallback={() => setShowPhoto(true)}
-        showPhoto={showPhoto}
-      />
+    <footer
+      className={cn(
+        "relative z-30 overflow-hidden pb-20 md:pb-24",
+        landing ? "border-border border-t bg-card" : "bg-background"
+      )}
+    >
+      {landing ? (
+        <>
+          <div className="relative isolate overflow-hidden border-border border-b">
+            <AccentVeil
+              className="-z-10 opacity-75 dark:opacity-50"
+              grain={0.33}
+              speed={0.45}
+              warmth={0.72}
+            />
+            <div
+              className="mx-auto grid w-(--landing-measure) gap-6 py-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-end lg:py-14"
+              data-landing-rail=""
+            >
+              <h2 className="max-w-3xl text-balance font-allo-display font-medium text-4xl leading-[0.98] tracking-[-0.05em] md:text-[clamp(3.2rem,6.7vw,7.2rem)]">
+                Make the next thing move.
+              </h2>
+              <div className="w-fit rounded-2xl border border-border bg-card p-4 lg:justify-self-end">
+                <p className="mb-3 max-w-xs text-pretty text-muted-foreground text-sm">
+                  Find a component, try the interaction, and take the source
+                  with you.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button asChild size="sm" variant="candy">
+                    <Link href="/docs/components">Browse components</Link>
+                  </Button>
+                  <Button asChild size="sm" variant="outline">
+                    <a
+                      href="https://github.com/educlopez/smoothui"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      GitHub{" "}
+                      <IconArrowUpRightFill24 aria-hidden className="size-4" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="relative z-10 py-8 sm:py-10">
+            <FooterBody
+              compact
+              landing
+              showMark={false}
+              showOssBadge={showOssBadge}
+            />
+          </div>
+        </>
+      ) : (
+        <>
+          <PinkAtmosphere
+            band={band}
+            bandRef={bandRef}
+            onFallback={() => setShowPhoto(true)}
+            showPhoto={showPhoto}
+          />
+          <div className="relative z-10 pt-16 pb-10 sm:pt-20 sm:pb-12">
+            <FooterBody showMark={false} showOssBadge={showOssBadge} />
+          </div>
+        </>
+      )}
 
-      <div className="relative z-10 pt-16 pb-10 sm:pt-20 sm:pb-12">
-        <FooterBody showMark={false} showOssBadge={showOssBadge} />
-      </div>
-
-      <GiantMark />
+      {landing ? null : <FooterWordmark />}
     </footer>
   );
 }
@@ -284,15 +350,25 @@ export default function Footer({
 // ---------------------------------------------------------------------------
 
 export function FooterBody({
+  compact = false,
+  landing = false,
   showMark = true,
   showOssBadge = false,
 }: {
+  compact?: boolean;
+  landing?: boolean;
   showMark?: boolean;
   showOssBadge?: boolean;
 } = {}) {
+  const contentWidth = landing
+    ? "mx-auto w-(--landing-measure)"
+    : "mx-auto w-full max-w-[var(--landing-content-limit,80rem)] px-[var(--landing-gutter,2rem)]";
   return (
     <>
-      <div className="mx-auto w-full max-w-7xl px-8">
+      <div
+        className={contentWidth}
+        data-landing-footer-body={landing || undefined}
+      >
         <div className="grid gap-12 md:grid-cols-5">
           <div className="space-y-6 md:col-span-2 md:space-y-8">
             <MascotCompanion message="You made it. Now make something." />
@@ -319,14 +395,19 @@ export function FooterBody({
             ) : null}
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-3 md:col-span-3">
+          <div
+            className={cn(
+              "grid gap-8 sm:grid-cols-3 md:col-span-3",
+              compact && "grid-cols-2"
+            )}
+          >
             <LinkColumn column={navigateColumn} />
             <LinkColumn column={developColumn} />
             <div>
               <LinkColumn column={connectColumn} />
               <div className="mt-5 flex items-center gap-3">
                 <a
-                  className="text-muted-foreground transition-colors duration-200 hover:text-brand-ink"
+                  className="text-muted-foreground transition-colors duration-200 hover:text-foreground hover:underline hover:decoration-brand hover:underline-offset-4"
                   href="https://x.com/educalvolpz"
                   rel="noopener noreferrer"
                   target="_blank"
@@ -335,7 +416,7 @@ export function FooterBody({
                 </a>
                 <a
                   aria-label="SmoothUI on GitHub"
-                  className="text-muted-foreground transition-colors duration-200 hover:text-brand-ink"
+                  className="text-muted-foreground transition-colors duration-200 hover:text-foreground hover:underline hover:decoration-brand hover:underline-offset-4"
                   href="https://github.com/educlopez/smoothui"
                   rel="noopener noreferrer"
                   target="_blank"
@@ -353,11 +434,16 @@ export function FooterBody({
         className="mt-14 h-px w-full bg-[length:6px_1px] bg-repeat-x opacity-30 [background-image:linear-gradient(90deg,var(--color-foreground)_1px,transparent_1px)]"
       />
 
-      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-8 pt-14">
+      <div
+        className={cn(
+          contentWidth,
+          "flex flex-wrap items-center justify-between gap-4 pt-14"
+        )}
+      >
         <p className="text-muted-foreground text-sm">
           &copy; {new Date().getFullYear()} SmoothUI. Built by{" "}
           <a
-            className="text-foreground underline underline-offset-4 transition-colors hover:text-brand-ink"
+            className="text-foreground underline underline-offset-4 transition-colors hover:decoration-brand"
             href="https://x.com/educalvolpz"
             rel="noopener noreferrer"
             target="_blank"
@@ -371,7 +457,7 @@ export function FooterBody({
           {techStack.map((tech) => (
             <span
               aria-label={tech.name}
-              className="transition-colors duration-200 hover:text-brand-ink"
+              className="transition-colors duration-200 hover:text-foreground hover:underline hover:decoration-brand hover:underline-offset-4"
               key={tech.name}
               role="img"
               title={tech.name}

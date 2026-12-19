@@ -325,7 +325,7 @@ export default function AppDownloadStack({
                       className={cn(
                         "pointer-events-none absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full border border-solid",
                         selected.includes(app.id)
-                          ? "border-info bg-info text-info-foreground"
+                          ? "border-brand bg-brand/25 text-foreground"
                           : "border-border"
                       )}
                     >
@@ -353,9 +353,9 @@ export default function AppDownloadStack({
                     <button
                       aria-pressed={selected.includes(app.id)}
                       className={cn(
-                        "focus-ring group state-transition flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent bg-card p-2 outline-none hover:border-info",
+                        "focus-ring group state-transition flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent bg-card p-2 outline-none hover:border-brand",
                         selected.includes(app.id)
-                          ? "border-info bg-info/10"
+                          ? "border-brand bg-brand/10"
                           : ""
                       )}
                       onClick={() => toggleApp(app.id)}
@@ -378,7 +378,7 @@ export default function AppDownloadStack({
               </motion.ul>
               <SmoothButton
                 className="mt-4 w-full"
-                color="blue"
+                color="accent"
                 disabled={selected.length === 0}
                 onClick={handleDownload}
                 type="button"
@@ -409,7 +409,7 @@ export default function AppDownloadStack({
               <div className="relative flex h-16 w-16 items-center justify-center">
                 <motion.div
                   animate={shineControls}
-                  className="absolute inset-0 rounded-xl bg-info/20"
+                  className="absolute inset-0 rounded-xl bg-brand/20"
                   style={{ x: 0 }}
                 />
                 {apps.map((app, index) => (
@@ -438,7 +438,7 @@ export default function AppDownloadStack({
                   />
                 ))}
               </div>
-              <span className="font-semibold text-info" role="status">
+              <span className="font-semibold text-foreground" role="status">
                 Downloading…
               </span>
             </motion.div>

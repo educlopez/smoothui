@@ -182,6 +182,7 @@ export {
 export { default as DitherImage } from "./dither-image";
 export { default as Dock } from "./dock";
 export { type DockLedgerProps, default as DockLedger } from "./dock-ledger";
+export { type DotCurrentProps, default as DotCurrent } from "./dot-current";
 export { default as DotMorphButton } from "./dot-morph-button";
 export {
   type DownloadFoldProps,
@@ -264,6 +265,11 @@ export {
 export { default as FocusBlurResolve } from "./focus-blur-resolve";
 export { default as FocusCursor, type FocusCursorProps } from "./focus-cursor";
 export { default as FocusImage, type FocusImageProps } from "./focus-image";
+export {
+  default as FoldTunnel,
+  type FoldTunnelItem,
+  type FoldTunnelProps,
+} from "./fold-tunnel";
 export {
   default as FolderCascade,
   type FolderCascadeProps,

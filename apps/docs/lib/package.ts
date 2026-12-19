@@ -49,6 +49,10 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
     "@/components/smoothui/lib/hydration-motion",
   ],
   [/(?:\.\.\/)+lib\/light-stage/g, "@/components/smoothui/lib/light-stage"],
+  [
+    /(?:\.\.\/)+lib\/prism-refraction/g,
+    "@/components/smoothui/lib/prism-refraction",
+  ],
   [/(?:\.\.\/)+lib\/pointer-plane/g, "@/components/smoothui/lib/pointer-plane"],
   // Same for the spring presets and the fluid-hover hook: both ship inside the
   // `lib` item so a component that imports either pulls it in as a dependency.

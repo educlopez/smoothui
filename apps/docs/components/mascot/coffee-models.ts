@@ -12,10 +12,12 @@ type Coffee = (typeof COFFEE_OUTFITS)[number]["id"];
 
 // Each drink has a different exposed band for the eyes, in model coordinates.
 const windows = {
+  affogato: [178, 296],
   cappuccino: [161, 316],
   caramel: [169, 329],
   espresso: [174, 301],
   frappuccino: [200, 350],
+  "iced-latte": [165, 325],
 } satisfies Record<Coffee, [number, number]>;
 
 export function faceWindow(outfit: string) {
@@ -261,7 +263,92 @@ function macchiato({ plate, wrap, rod }: Studio, d: number) {
   ]);
 }
 
-const recipes = { cappuccino, caramel: macchiato, espresso, frappuccino };
+function affogato({ wrap, ball, rod }: Studio, d: number) {
+  // Vanilla scoop, wafer and a flared dessert glass on a short foot.
+  rod(caramel, [66, 149, -18], [158, 16, -24], 18);
+  ball(cream, -16, 116, 0, 108);
+  ball(cream, 73, 137, 6, 54);
+  for (const x of [-65, -12, 41]) {
+    rod(cocoa, [x, 57, 79], [x + 24, 89, 101], 6);
+  }
+  wrap(cocoa, [
+    [146, 184, d],
+    [238, 173, d],
+    [308, 154, d],
+  ]);
+  wrap(milk, [
+    [140, 189, d + 5],
+    [157, 189, d + 5],
+  ]);
+  wrap(
+    porcelain,
+    [
+      [297, 158, d + 4],
+      [330, 139, d],
+      [363, 76, d * 0.65],
+      [375, 35, 32],
+      [409, 35, 32],
+      [420, 110, d],
+      [437, 112, d],
+    ],
+    true
+  );
+}
+
+function icedLatte({ wrap, rod, plate }: Studio, d: number) {
+  const ice = "#d1e9e7";
+  rod(mint, [32, 155, -35], [115, -25, -30], 14);
+  for (const [x, y] of [
+    [-90, 100],
+    [-14, 76],
+    [86, 122],
+  ]) {
+    plate(
+      ice,
+      [
+        [x - 43, y - 22],
+        [x + 20, y - 40],
+        [x + 40, y + 25],
+        [x - 24, y + 42],
+      ],
+      -34,
+      35
+    );
+  }
+  wrap("#885232", [
+    [130, 147, d],
+    [330, 138, d],
+  ]);
+  wrap(ice, [
+    [125, 154, d + 4],
+    [141, 154, d + 4],
+  ]);
+  wrap(caramel, [
+    [319, 139, d + 1],
+    [350, 138, d],
+  ]);
+  wrap(milk, [
+    [349, 138, d],
+    [441, 132, d],
+  ]);
+  wrap(
+    ice,
+    [
+      [433, 134, d + 2],
+      [452, 131, d],
+    ],
+    true
+  );
+}
+
+const recipes = {
+  affogato,
+  cappuccino,
+  caramel: macchiato,
+  espresso,
+  frappuccino,
+  "iced-latte": icedLatte,
+};
 export function coffee(kit: Studio, outfit: Coffee, d: number) {
   recipes[outfit](kit, d);
 }

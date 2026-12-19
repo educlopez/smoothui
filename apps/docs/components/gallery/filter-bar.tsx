@@ -3,12 +3,7 @@
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import { DURATION_INSTANT, SPRING_DEFAULT } from "@repo/smoothui/lib/animation";
 import { motion, useReducedMotion } from "motion/react";
-import Link from "next/link";
-import {
-  IconArrowUpRightFill24,
-  IconMagnifierFill24,
-  IconXmarkFill24,
-} from "nucleo-core-fill-24";
+import { IconMagnifierFill24, IconXmarkFill24 } from "nucleo-core-fill-24";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CategoryPicker } from "./category-picker";
 
@@ -112,16 +107,6 @@ export const FilterBar = ({
             </button>
           ) : null}
         </div>
-
-        {counts !== undefined && (
-          <Link
-            href="/docs/libraries"
-            className="focus-ring state-transition inline-flex min-h-10 items-center gap-1 rounded-lg px-2 font-medium text-sm outline-none hover:bg-muted"
-          >
-            Examples
-            <IconArrowUpRightFill24 size={14} aria-hidden="true" />
-          </Link>
-        )}
       </div>
       {counts ? (
         <CategoryPicker

@@ -78,6 +78,7 @@ import ditherChart from "./covers/components/dither-chart.webp";
 import ditherImage from "./covers/components/dither-image.webp";
 import dock from "./covers/components/dock.webp";
 import dockLedger from "./covers/components/dock-ledger.webp";
+import dotCurrent from "./covers/components/dot-current.webp";
 import dotMorphButton from "./covers/components/dot-morph-button.webp";
 import downloadFold from "./covers/components/download-fold.webp";
 import drawingCursor from "./covers/components/drawing-cursor.webp";
@@ -112,6 +113,7 @@ import fluidHoverHighlight from "./covers/components/fluid-hover-highlight.webp"
 import focusBlurResolve from "./covers/components/focus-blur-resolve.webp";
 import focusCursor from "./covers/components/focus-cursor.webp";
 import focusImage from "./covers/components/focus-image.webp";
+import foldTunnel from "./covers/components/fold-tunnel.webp";
 import folderCascade from "./covers/components/folder-cascade.webp";
 import folderReveal from "./covers/components/folder-reveal.webp";
 import foldingAtlas from "./covers/components/folding-atlas.webp";
@@ -412,6 +414,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "dither-image": ditherImage,
   dock,
   "dock-ledger": dockLedger,
+  "dot-current": dotCurrent,
   "dot-morph-button": dotMorphButton,
   "download-fold": downloadFold,
   "drawing-cursor": drawingCursor,
@@ -446,6 +449,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "focus-blur-resolve": focusBlurResolve,
   "focus-cursor": focusCursor,
   "focus-image": focusImage,
+  "fold-tunnel": foldTunnel,
   "folder-cascade": folderCascade,
   "folder-reveal": folderReveal,
   "folding-atlas": foldingAtlas,

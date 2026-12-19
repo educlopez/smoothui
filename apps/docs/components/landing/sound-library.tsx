@@ -204,7 +204,7 @@ export function SoundLibrary() {
     <div className="mx-auto w-full max-w-7xl px-4 pt-24 pb-28 sm:px-8 sm:pt-28">
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3 border-border border-b pb-4">
         <div>
-          <p className="font-medium text-brand-ink text-xs">SmoothUI</p>
+          <p className="font-medium text-foreground text-xs">SmoothUI</p>
           <h1 className="mt-1 font-allo-display font-semibold text-3xl tracking-tight sm:text-4xl">
             Sound effects
           </h1>
@@ -222,15 +222,13 @@ export function SoundLibrary() {
           {soundBanks.map((key) => (
             <button
               aria-pressed={bank === key}
-              className="focus-ring relative isolate aspect-6/5 w-32 shrink-0 overflow-hidden rounded-xl bg-muted text-left outline-none ring-brand ring-offset-2 ring-offset-background aria-pressed:ring-2 sm:w-37 md:w-auto md:flex-1"
+              className="focus-ring relative isolate aspect-square w-32 shrink-0 overflow-hidden rounded-xl bg-muted text-left outline-none ring-brand ring-offset-2 ring-offset-background aria-pressed:ring-2 sm:w-37 md:w-auto md:flex-1"
               key={key}
               onClick={() => changeBank(key)}
               type="button"
             >
               <Cover bank={key} />
-              <span className="absolute bottom-3 left-3 font-medium text-sm text-white">
-                {bankDetails[key].name}
-              </span>
+              <span className="sr-only">{bankDetails[key].name}</span>
             </button>
           ))}
         </fieldset>
@@ -323,7 +321,7 @@ export function SoundLibrary() {
                     className={cn(
                       action,
                       "bg-muted text-foreground",
-                      isPlaying && "text-brand-ink"
+                      isPlaying && "text-brand"
                     )}
                     onClick={() => play(item)}
                     type="button"
@@ -348,7 +346,7 @@ export function SoundLibrary() {
                   bins={wave.bins}
                   className={cn(
                     "hidden h-6 text-muted-foreground/65 sm:block",
-                    isPlaying && "text-brand-ink"
+                    isPlaying && "text-brand"
                   )}
                 />
                 <span className="hidden font-mono text-muted-foreground text-xs sm:block">
@@ -377,7 +375,7 @@ export function SoundLibrary() {
                   <button
                     aria-label={`Favorite ${item.name}`}
                     aria-pressed={saved}
-                    className={cn(action, saved && "text-brand-ink")}
+                    className={cn(action, saved && "text-brand")}
                     onClick={() => toggleFavorite(id)}
                     type="button"
                   >

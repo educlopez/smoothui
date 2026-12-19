@@ -46,7 +46,28 @@ test("each transition demo starts with its own available artwork", () => {
   expect(new Set(sources).size).toBe(sources.length);
 });
 
-test("every published catalogue entry has a poster and a clip", () => {
+test("every published catalogue entry has a poster and recorded entries have a clip", () => {
+  // New live demos use static posters until light/dark hover capture is decided.
+  const liveOnly = new Set([
+    "dot-current",
+    "fold-tunnel",
+    "block-testimonials-4",
+  ]);
+  for (const slug of liveOnly) {
+    const posters = slug.startsWith("block-")
+      ? ["desktop", "mobile"].map(
+          (size) => new URL(`showcase/${slug.slice(6)}-${size}.webp`, PUBLIC)
+        )
+      : [
+          new URL(
+            `../apps/docs/components/gallery/covers/components/${slug}.webp`,
+            import.meta.url
+          ),
+        ];
+    for (const poster of posters) {
+      expect(statSync(poster).size).toBeGreaterThan(0);
+    }
+  }
   // Breadcrumb and Pagination are documented in both sections, but share a demo.
   const expected = [
     ...new Set([
@@ -72,9 +93,11 @@ test("every published catalogue entry has a poster and a clip", () => {
     ]),
   ].sort();
 
-  expect(clipSlugs).toEqual(expected);
+  expect([...liveOnly].every((slug) => expected.includes(slug))).toBe(true);
+  const recorded = expected.filter((slug) => !liveOnly.has(slug));
+  expect(clipSlugs).toEqual(recorded);
 
-  const files = expected.flatMap((slug) => [`${slug}.mp4`, `${slug}.webp`]);
+  const files = recorded.flatMap((slug) => [`${slug}.mp4`, `${slug}.webp`]);
   expect(readdirSync(MEDIA).sort()).toEqual(files.sort());
   for (const file of files) {
     const asset = statSync(new URL(file, MEDIA));

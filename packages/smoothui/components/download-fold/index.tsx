@@ -204,7 +204,7 @@ export default function DownloadFold({
                   viewBox="0 0 20 20"
                   className="size-5 -rotate-90"
                   style={{
-                    color: "oklch(from var(--color-blue) l c calc(h + 36))",
+                    color: "var(--color-brand)",
                   }}
                   fill="none"
                   stroke="currentColor"

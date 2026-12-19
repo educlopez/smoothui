@@ -94,7 +94,7 @@ export default function SpinBloom({
       {...props}
       type="button"
       className={cn(
-        "focus-ring aspect-square w-72 max-w-full cursor-grab touch-none select-none rounded-full text-blue outline-none active:cursor-grabbing",
+        "focus-ring aspect-square w-72 max-w-full cursor-grab touch-none select-none rounded-full text-brand outline-none active:cursor-grabbing",
         className
       )}
       onPointerDown={(e) => {
