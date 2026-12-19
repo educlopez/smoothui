@@ -48,7 +48,26 @@ test("each transition demo starts with its own available artwork", () => {
 
 test("every published catalogue entry has a poster and recorded entries have a clip", () => {
   // New live demos use static posters until light/dark hover capture is decided.
-  const liveOnly = new Set(["dot-current", "fold-tunnel"]);
+  const liveOnly = new Set([
+    "dot-current",
+    "fold-tunnel",
+    "block-testimonials-4",
+  ]);
+  for (const slug of liveOnly) {
+    const posters = slug.startsWith("block-")
+      ? ["desktop", "mobile"].map(
+          (size) => new URL(`showcase/${slug.slice(6)}-${size}.webp`, PUBLIC)
+        )
+      : [
+          new URL(
+            `../apps/docs/components/gallery/covers/components/${slug}.webp`,
+            import.meta.url
+          ),
+        ];
+    for (const poster of posters) {
+      expect(statSync(poster).size).toBeGreaterThan(0);
+    }
+  }
   // Breadcrumb and Pagination are documented in both sections, but share a demo.
   const expected = [
     ...new Set([

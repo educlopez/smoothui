@@ -72,7 +72,7 @@ const PlainCard = ({
 
 const FeatureCard = ({ data, image }: { data: Testimonial; image: string }) => (
   <a
-    className="relative flex h-full flex-col justify-end overflow-hidden rounded-2xl p-6 text-white transition-[filter] hover:brightness-105"
+    className="relative flex h-full flex-col justify-end overflow-hidden rounded-2xl p-6 text-on-brand transition-[filter] hover:brightness-105"
     href={data.tweetUrl}
     rel="noopener noreferrer"
     target="_blank"
