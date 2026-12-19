@@ -253,7 +253,7 @@ export default function Navbar({ className }: NavbarProps) {
           <Logo />
         </a>
       </div>
-      <NavigationMenuList className="menu-list">
+      <NavigationMenuList className="menu-list overlay-surface portfolio-float-surface rounded-lg border border-border bg-popover text-popover-foreground">
         <li className="nav-slot" inert={scrolled ? undefined : true}>
           <a aria-label="SmoothUI" href="/">
             <Logo mark />
@@ -323,7 +323,7 @@ export default function Navbar({ className }: NavbarProps) {
         </li>
       </NavigationMenuList>
       <div className="viewport-position">
-        <NavigationMenuViewport className="viewport" />
+        <NavigationMenuViewport className="viewport overlay-surface portfolio-float-surface rounded-lg bg-popover text-popover-foreground" />
       </div>
       <div className="nav-side nav-side-end" inert={scrolled || undefined}>
         <GithubStars />
