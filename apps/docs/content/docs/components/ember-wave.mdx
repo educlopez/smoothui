@@ -19,6 +19,8 @@ Click near the light to see a wave bend the beam and push particles aside. Up to
 
 Set `density` between 0 and 2, or `speed` between 0.1 and 3. Both default to 1. Set `interactive={false}` for ambient motion without pointer input.
 
+For a layered background, pass the containing element as `interactionRef`. The effect observes that surface without intercepting clicks. If you rotate the canvas with CSS, pass the same `rotation` so a ripple starts under the pointer.
+
 ## Accessibility
 
 Tab to the background and press Enter or Space to trigger a wave in the center. Use `waveLabel` to translate the button label. Provide a control for `paused` when the animation runs alongside content. Reduced motion keeps the scene still. A static gradient replaces the effect without WebGL2.

@@ -71,7 +71,7 @@ function ScanFeedback({
     >
       <motion.span
         animate={{ opacity: [0.42, 0.24, 0] }}
-        className="absolute -inset-x-3 inset-y-0 bg-[radial-gradient(ellipse_at_center,var(--color-destructive-top),transparent_73%)]"
+        className="absolute -inset-x-3 inset-y-0 bg-[radial-gradient(ellipse_at_center,var(--color-brand),transparent_73%)]"
         initial={{ opacity: 0 }}
         transition={timing}
       />
@@ -84,10 +84,7 @@ function ScanFeedback({
       >
         {CORNERS.map((corner) => (
           <span
-            className={cn(
-              "absolute size-[.37em] border-destructive-edge",
-              corner
-            )}
+            className={cn("absolute size-[.37em] border-brand", corner)}
             key={corner}
           />
         ))}
@@ -235,6 +232,7 @@ export default function BarcodeScan({
         ref={scanArea}
       >
         <ScanBeam
+          className="[--color-scan-core:var(--color-brand)] [--color-scan-glow:var(--color-brand)] [--color-scan-mid:var(--color-brand-light)] [--color-scan-tail:var(--color-brand-lighter)]"
           position={position}
           visible={following || focused || pulse !== null}
         />

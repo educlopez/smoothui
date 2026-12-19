@@ -140,10 +140,10 @@ export default function MeasureLens({ children, className }: MeasureLensProps) {
       {selection ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 text-info"
+          className="pointer-events-none absolute inset-0 text-brand"
         >
           <span
-            className="absolute border border-info/70 bg-info/15"
+            className="absolute border border-brand/70 bg-brand/15"
             data-measure-window=""
             style={{
               height: selection.height,
@@ -160,7 +160,7 @@ export default function MeasureLens({ children, className }: MeasureLensProps) {
           >
             {measured.map((rect) => (
               <span
-                className="absolute border border-info/65 bg-info/10"
+                className="absolute border border-brand/65 bg-brand/10"
                 key={rect.id}
                 style={{
                   height: rect.height,
@@ -171,11 +171,11 @@ export default function MeasureLens({ children, className }: MeasureLensProps) {
               >
                 {rect.padding >= 8 && rect.width >= 90 ? (
                   <span
-                    className="absolute inset-y-0 left-0 border-info/70 border-r border-dashed bg-info/10"
+                    className="absolute inset-y-0 left-0 border-brand/70 border-r border-dashed bg-brand/10"
                     style={{ width: rect.padding }}
                   />
                 ) : null}
-                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-info px-1 text-[0.54rem] text-info-foreground tabular-nums">
+                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-brand/25 px-1 text-[0.54rem] text-foreground tabular-nums">
                   {Math.round(rect.width)} × {Math.round(rect.height)}
                   {rect.radius > 5 ? ` · R${Math.round(rect.radius)}` : ""}
                   {rect.padding >= 8 && rect.width >= 90
@@ -189,7 +189,7 @@ export default function MeasureLens({ children, className }: MeasureLensProps) {
             ))}
           </span>
           <span
-            className="absolute -translate-x-full whitespace-nowrap rounded-sm bg-info px-1 text-[0.58rem] text-info-foreground tabular-nums"
+            className="absolute -translate-x-full whitespace-nowrap rounded-sm bg-brand/25 px-1 text-[0.58rem] text-foreground tabular-nums"
             style={{
               left: selection.x + selection.width,
               top: selection.y + selection.height + 3,

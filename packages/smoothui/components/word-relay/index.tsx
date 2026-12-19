@@ -140,7 +140,7 @@ function TargetWord({
     <span
       className={cn(
         "inline-block whitespace-nowrap motion-safe:transition-colors",
-        active && "text-blue-ink"
+        active && "text-brand"
       )}
       data-relay-destination=""
       data-near={active}

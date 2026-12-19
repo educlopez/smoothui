@@ -66,13 +66,9 @@ export function ComponentBrowser({
   const sectionByUrl = useMemo(() => {
     const sections = new Map(entries.map((e) => [prefix + e.slug, e.category]));
     sections.set("/docs/components", "Guide");
-    sections.set("/docs/libraries", "Guide");
     return sections;
   }, [entries]);
-  const active =
-    path === "/docs/components" ||
-    path.startsWith(prefix) ||
-    path === "/docs/libraries";
+  const active = path === "/docs/components" || path.startsWith(prefix);
   const changes = useMemo(
     () =>
       new Map(

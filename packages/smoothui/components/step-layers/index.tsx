@@ -58,7 +58,7 @@ export default function StepLayers({
                   className={cn(
                     "absolute inset-0 rounded-3xl border [transform:translateZ(-7px)]",
                     current
-                      ? "border-info/45 bg-info/25"
+                      ? "border-brand/45 bg-brand/25"
                       : "border-border bg-muted"
                   )}
                 />
@@ -66,7 +66,7 @@ export default function StepLayers({
                   className={cn(
                     "absolute inset-0 rounded-3xl border [transform:translateZ(-3.5px)]",
                     current
-                      ? "border-info/35 bg-info/20"
+                      ? "border-brand/35 bg-brand/20"
                       : "border-border bg-card"
                   )}
                 />
@@ -74,7 +74,7 @@ export default function StepLayers({
                   className={cn(
                     "state-transition absolute inset-0 overflow-hidden rounded-3xl border bg-card text-left [transform:translateZ(0)]",
                     current
-                      ? "border-info/45 text-foreground"
+                      ? "border-brand/45 text-foreground"
                       : "border-border text-muted-foreground"
                   )}
                 >
@@ -82,7 +82,7 @@ export default function StepLayers({
                     animate={{ opacity: current ? 1 : 0 }}
                     initial={false}
                     transition={transition}
-                    className="pointer-events-none absolute inset-0 bg-linear-to-br from-info/20 via-info/10 to-info/5"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-br from-brand/20 via-brand/10 to-brand/5"
                   />
                   <div className="pointer-events-none absolute inset-px rounded-[inherit] border border-background/45" />
                   <motion.div

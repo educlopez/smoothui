@@ -82,7 +82,7 @@ export default function UserAccountAvatar({
           Name
         </label>
         <input
-          className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+          className="focus-ring rounded-md border border-input bg-muted px-3 py-2 text-base text-foreground outline-none placeholder:text-muted-foreground md:text-sm"
           defaultValue={userData.name}
           id="name"
           name="name"
@@ -98,7 +98,7 @@ export default function UserAccountAvatar({
           Email
         </label>
         <input
-          className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+          className="focus-ring rounded-md border border-input bg-muted px-3 py-2 text-base text-foreground outline-none placeholder:text-muted-foreground md:text-sm"
           defaultValue={userData.email}
           id="email"
           name="email"
@@ -210,8 +210,16 @@ export default function UserAccountAvatar({
       </PopoverTrigger>
       <Portal>
         <PopoverContent
-          className="z-50 w-64 overflow-hidden rounded-xl border bg-background shadow-xl"
-          onOpenAutoFocus={(e) => e.preventDefault()}
+          className={cn(
+            "overlay-surface z-[70] w-64 rounded-xl border border-border bg-popover text-popover-foreground",
+            inline
+              ? "overflow-hidden"
+              : "max-h-(--radix-popover-content-available-height) max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain"
+          )}
+          collisionPadding={12}
+          onOpenAutoFocus={
+            inline ? (event) => event.preventDefault() : undefined
+          }
           sideOffset={8}
           style={{ pointerEvents: "auto" }}
         >
@@ -221,10 +229,11 @@ export default function UserAccountAvatar({
               style={{ pointerEvents: "auto" }}
             >
               <SmoothButton
+                aria-expanded={activeSection === "profile"}
                 className={cn(
                   "h-auto w-full justify-start rounded-lg px-3 py-2.5 font-medium",
                   activeSection === "profile"
-                    ? "bg-primary text-primary-foreground hover:bg-primary"
+                    ? "bg-accent text-accent-foreground hover:bg-accent"
                     : "text-foreground"
                 )}
                 onClick={() => {
@@ -284,10 +293,11 @@ export default function UserAccountAvatar({
                 )}
               </AnimatePresence>
               <SmoothButton
+                aria-expanded={activeSection === "orders"}
                 className={cn(
                   "h-auto w-full justify-start rounded-lg px-3 py-2.5 font-medium",
                   activeSection === "orders"
-                    ? "bg-primary text-primary-foreground hover:bg-primary"
+                    ? "bg-accent text-accent-foreground hover:bg-accent"
                     : "text-foreground"
                 )}
                 onClick={() => {

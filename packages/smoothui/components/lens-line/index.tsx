@@ -79,10 +79,10 @@ export default function LensLine({
             y1={y - 44}
             y2={y + 44}
           >
-            <stop stopColor="var(--color-blue)" stopOpacity="0" />
+            <stop stopColor="var(--color-brand-light)" stopOpacity="0" />
             <stop
               offset=".39"
-              stopColor="var(--color-info)"
+              stopColor="var(--color-brand)"
               stopOpacity=".28"
             />
             <stop offset=".52" stopColor="currentColor" stopOpacity=".98" />

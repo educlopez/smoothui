@@ -348,5 +348,15 @@
       "height": 1560,
       "width": 780
     }
+  },
+  "testimonials-4": {
+    "desktop": {
+      "height": 1324,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
   }
 }

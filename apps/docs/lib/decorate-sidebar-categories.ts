@@ -110,37 +110,8 @@ const decorateNode = (node: Node): Node => {
   return node;
 };
 
-// Keep existing /docs/libraries links but place the examples beside the catalogue.
-const nestExamples = (nodes: Node[]): Node[] => {
-  const examples = nodes.find(
-    (node) => node.type === "folder" && node.$id === "libraries"
-  );
-  const components = nodes.find(
-    (node) => node.type === "folder" && node.$id === "components"
-  );
-  if (examples?.type !== "folder" || components?.type !== "folder") {
-    return nodes;
-  }
-  const index = components.children.findIndex(
-    (node) => node.type === "page" && node.url === "/docs/components"
-  );
-  if (index < 0) {
-    return nodes;
-  }
-  const children = [...components.children];
-  children.splice(index + 1, 0, ...examples.children);
-  return nodes
-    .filter((node) => node !== examples)
-    .map((node) => {
-      if (node !== components) {
-        return node;
-      }
-      return { ...components, children };
-    });
-};
-
 /** Attach category icons to `---Section---` separators in the docs page tree. */
 export const decorateSidebarCategories = (tree: Root): Root => ({
   ...tree,
-  children: nestExamples(tree.children).map(decorateNode),
+  children: tree.children.map(decorateNode),
 });

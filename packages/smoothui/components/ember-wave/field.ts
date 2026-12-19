@@ -3,6 +3,8 @@ const field = `#version 300 es
 precision highp float;
 uniform vec2 size;
 uniform vec3 brand;
+uniform vec3 surface;
+uniform bool blendWithPage;
 uniform vec2 cursor;
 uniform float time;
 uniform float lamp;
@@ -72,7 +74,10 @@ void main(){
   light=min(light,1.35);
   glow=(glow*(1.+.74*light)+light*brand*.054)*(1.-smoothstep(.55,1.,y));
   float grain=hash(gl_FragCoord.xy)-.5;
-  color=vec4(vec3(.032,.032,.042)+glow+grain*(.008+.06*energy),1.);
+  vec3 dark=vec3(.032,.032,.042)+glow+grain*(.008+.06*energy);
+  float veil=(energy*(.46+.33*light)+light*.046)*(1.-smoothstep(.64,1.,y));
+  float opacity=clamp(veil+grain*energy*.065,0.,.74);
+  color=blendWithPage ? vec4(brand*opacity,opacity) : vec4(dark,1.);
 }`;
 
 export const sparks =
@@ -80,6 +85,7 @@ export const sparks =
   `
 out vec2 local;
 out vec3 tint;
+out float particleAlpha;
 void main(){
   float id=float(gl_InstanceID);
   float seed=hash(vec2(id,3.));
@@ -119,7 +125,10 @@ void main(){
   local=vec2((gl_VertexID&1)==0?-1.:1.,gl_VertexID<2?-1.:1.);
   p+=axis*local.x*(radius+stretch)+vec2(-axis.y,axis.x)*local.y*radius;
   float a=(.039+.42*pow(bright,5.))*intensity*twinkle*(1.-smoothstep(.56,.85,p.y));
-  tint=mix(brand,vec3(1.),seed*seed*.87)*a/(1.+stretch*110.);
+  particleAlpha=blendWithPage ? a*1.35/(1.+stretch*110.) : 0.;
+  tint=blendWithPage
+    ? mix(brand, surface, seed*.18)*particleAlpha
+    : mix(brand,vec3(1.),seed*seed*.87)*a/(1.+stretch*110.);
   gl_Position=vec4(p.x*2.*size.y/size.x,1.-2.*p.y,0.,1.);
 }`;
 
@@ -127,8 +136,10 @@ export const dust = `#version 300 es
 precision highp float;
 in vec2 local;
 in vec3 tint;
+in float particleAlpha;
 out vec4 color;
 void main(){
   float r=dot(local,local);
-  color=vec4(tint*(exp(-r*5.)+.16*exp(-r*1.9)),0.);
+  float falloff=exp(-r*5.)+.16*exp(-r*1.9);
+  color=vec4(tint*falloff,particleAlpha*falloff);
 }`;

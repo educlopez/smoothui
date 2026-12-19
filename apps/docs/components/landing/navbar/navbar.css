@@ -69,8 +69,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 1.875rem;
-  height: 1.875rem;
+  min-width: max-content;
+  min-height: 2rem;
+  padding-inline: 0.375rem;
   color: var(--color-foreground);
   border-radius: 9999px;
 }
@@ -265,20 +266,6 @@
   );
 }
 
-.enhanced-list-item-icon {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: var(--color-background);
-  border-radius: 8px;
-  box-shadow:
-    var(--shadow-sm),
-    0 0 0 1px color-mix(in oklch, var(--color-foreground) 10%, transparent);
-}
-
 .enhanced-list-item-content {
   @apply flex-1;
 }
@@ -455,7 +442,7 @@
 }
 
 .mobile-navbar-menu {
-  @apply bg-background border-border absolute top-full right-0 left-0 mt-2 flex flex-col divide-y divide-border/20 rounded-lg border p-2 shadow-lg;
+  @apply bg-background border-border absolute top-full right-0 left-0 mt-2 flex max-h-[calc(100dvh-5rem)] flex-col divide-y divide-border/20 overflow-y-auto overscroll-contain rounded-lg border p-2 shadow-lg;
 }
 
 .mobile-navbar-section {

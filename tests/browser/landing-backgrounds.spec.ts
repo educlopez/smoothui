@@ -7,23 +7,14 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ height: 1000, width });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    for (const [surface, src] of [
-      ["features", "/examples/gallery-art/turquoise-canyon.webp"],
-      ["ai", "/examples/gallery-art/volcanic-coast.webp"],
-    ] as const) {
-      const image = page.locator(`[data-landing-background="${surface}"]`);
-      await image.scrollIntoViewIfNeeded();
-      await expect(image).toHaveAttribute("src", src);
-      await expect(image).toHaveAttribute("alt", "");
-      await expect(image).toHaveAttribute("aria-hidden", "true");
-      await expect
-        .poll(() =>
-          image.evaluate((node) => (node as HTMLImageElement).naturalWidth)
-        )
-        .toBeGreaterThan(0);
-      await image
-        .locator("../..")
-        .screenshot({ path: `/tmp/smoothui-landing-${surface}-${width}.png` });
+    for (const name of ["apricot-veil", "aurora-curtain"]) {
+      const material = page
+        .locator(`[data-landing-material="${name}"]`)
+        .first();
+      await material.scrollIntoViewIfNeeded();
+      await expect(material).toBeVisible();
+      await expect(material).toHaveAttribute("aria-hidden", "true");
+      await expect(material.locator("img")).toHaveCount(0);
     }
     // Copy lives on an opaque neutral caption, separate from undimmed artwork.
     const contrasts = await page
@@ -61,41 +52,22 @@ for (const width of [390, 1440]) {
           );
         })
       );
-    expect(contrasts).toHaveLength(3);
+    expect(contrasts).toHaveLength(2);
     for (const contrast of contrasts) {
       expect(contrast).toBeGreaterThanOrEqual(4.5);
     }
-    const testimonial = page
-      .locator('[data-landing-background="testimonials"]:visible')
-      .first();
-    await testimonial.scrollIntoViewIfNeeded();
-    await expect(testimonial).toHaveAttribute(
-      "src",
-      "/examples/gallery-art/alpine-dawn.webp"
-    );
-    await expect
-      .poll(() =>
-        testimonial.evaluate((node) => (node as HTMLImageElement).naturalWidth)
-      )
-      .toBeGreaterThan(0);
-    await testimonial.locator("..").screenshot({
-      path: `/tmp/smoothui-landing-testimonial-first-${width}.png`,
+    const community = page.getByRole("heading", {
+      name: "SmoothUI out in the wild.",
     });
-    await page
-      .getByRole("button", { exact: true, name: "Next testimonials" })
-      .click();
-    await expect(testimonial).toHaveAttribute(
-      "src",
-      "/examples/gallery-art/tidal-cove.webp"
-    );
-    await expect
-      .poll(() =>
-        testimonial.evaluate((node) => (node as HTMLImageElement).naturalWidth)
-      )
-      .toBeGreaterThan(0);
-    await testimonial.locator("..").screenshot({
-      path: `/tmp/smoothui-landing-testimonial-second-${width}.png`,
-    });
+    await expect(community).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Next testimonials" })
+    ).toHaveCount(0);
+    await page.goto("/blocks/preview/testimonials-4");
+    const carousel = page.getByRole("button", { name: "Next testimonials" });
+    await expect(carousel).toBeVisible();
+    await carousel.click();
+    await expect(page.getByRole("status")).toHaveText("2 / 2");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBeLessThanOrEqual(width);

@@ -1,178 +1,154 @@
-"use client";
-
-import {
-  FaqBlockDrawing,
-  FooterBlockDrawing,
-  HeroBlockDrawing,
-  LogosBlockDrawing,
-  PricingBlockDrawing,
-  StatsBlockDrawing,
-  TeamBlockDrawing,
-  TestimonialBlockDrawing,
-} from "@docs/components/illustrations/block-drawings";
 import { SectionHeader } from "@docs/components/landing/section-header";
-import { Button } from "@docs/components/smoothbutton";
-import { ArrowUpRight } from "lucide-react";
-import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import { FloatingCoffee } from "@docs/components/mascot/floating-coffees";
+import Image from "next/image";
 import Link from "next/link";
-import type { ComponentType } from "react";
-import { useState } from "react";
+import { IconArrowUpRightFill24 } from "nucleo-core-fill-24";
 
-const EASE_OUT_QUAD = [0.25, 0.46, 0.45, 0.94] as const;
+const CHAT_TEMPLATE = {
+  detail:
+    "A complete assistant workspace, from the conversation sidebar to the composer.",
+  href: "/docs/templates/chat",
+  id: "chat-template",
+  title: "Chat Template",
+};
 
-const blockCategories: {
-  href: string;
-  preview: ComponentType<{ active?: boolean }>;
-  title: string;
-}[] = [
+const BLOCKS = [
   {
+    detail:
+      "Give the product a strong opening without starting from a blank page.",
     href: "/docs/blocks/hero",
-    preview: HeroBlockDrawing,
-    title: "Hero",
+    id: "header-3",
+    title: "Hero sections",
   },
   {
+    detail: "Compare plans and give each one a clear next step.",
     href: "/docs/blocks/pricing",
-    preview: PricingBlockDrawing,
-    title: "Pricing",
+    id: "pricing-3",
+    title: "Pricing blocks",
   },
   {
+    detail:
+      "A featured quote surrounded by animated tiles that change as you browse.",
     href: "/docs/blocks/testimonial",
-    preview: TestimonialBlockDrawing,
-    title: "Testimonial",
+    id: "testimonials-4",
+    title: "Testimonial Mosaic",
   },
   {
-    href: "/docs/blocks/faqs",
-    preview: FaqBlockDrawing,
-    title: "FAQs",
-  },
-  {
-    href: "/docs/blocks/footer",
-    preview: FooterBlockDrawing,
-    title: "Footer",
-  },
-  {
-    href: "/docs/blocks/logo-clouds",
-    preview: LogosBlockDrawing,
-    title: "Logo clouds",
-  },
-  {
-    href: "/docs/blocks/stats",
-    preview: StatsBlockDrawing,
-    title: "Stats",
-  },
-  {
-    href: "/docs/blocks/team-sections",
-    preview: TeamBlockDrawing,
-    title: "Team sections",
+    detail: "Make the key features easy to scan in an editorial grid.",
+    href: "/docs/blocks/features",
+    id: "features-3",
+    title: "Feature sections",
   },
 ];
 
-function BlockPreview({
-  category,
-}: {
-  category: (typeof blockCategories)[number];
-}) {
-  const [active, setActive] = useState(false);
-  const Preview = category.preview;
+type ShowcaseItem = (typeof BLOCKS)[number];
 
+function ShowcaseCard({ detail, href, id, title }: ShowcaseItem) {
   return (
-    <motion.div
-      className="relative"
-      onHoverEnd={() => setActive(false)}
-      onHoverStart={() => setActive(true)}
+    <Link
+      className="group focus-ring state-transition block min-w-0 overflow-hidden rounded-3xl border border-border bg-card p-1.5 outline-none hover:border-foreground/30"
+      href={href}
     >
-      <div className="frame-box relative h-[220px] w-full overflow-hidden rounded-2xl p-2">
-        <MotionConfig reducedMotion="user">
-          <div
-            aria-hidden="true"
-            className="motion-reduce:[&_*]:!transform-none flex h-full items-center justify-center"
-          >
-            <Preview active={active} />
-          </div>
-        </MotionConfig>
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-primary">
+        <Image
+          alt=""
+          className="object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]"
+          fill
+          sizes="(min-width: 768px) 48vw, 95vw"
+          src={`/showcase/${id}-desktop.webp`}
+          unoptimized
+        />
       </div>
-      <Link
-        className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-ring"
-        href={category.href}
-        onBlur={() => setActive(false)}
-        onFocus={() => setActive(true)}
-      >
-        <span className="font-medium text-foreground text-sm">
-          {category.title}
-        </span>
-        <span className="inline-flex items-center gap-1 text-muted-foreground text-xs">
-          View blocks
-          <ArrowUpRight aria-hidden className="size-3.5" />
-        </span>
-      </Link>
-    </motion.div>
+      <div className="flex items-start justify-between gap-4 px-3 py-4 sm:px-5 sm:py-5">
+        <div>
+          <h3 className="font-medium text-lg tracking-tight">{title}</h3>
+          <p className="mt-1 text-pretty text-muted-foreground text-sm leading-relaxed">
+            {detail}
+          </p>
+        </div>
+        <IconArrowUpRightFill24
+          aria-hidden
+          className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-brand"
+        />
+      </div>
+    </Link>
+  );
+}
+
+function CatalogueHeading({
+  description,
+  href,
+  label,
+  title,
+}: {
+  description: string;
+  href: string;
+  label: string;
+  title: string;
+}) {
+  return (
+    <div className="grid items-end gap-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <SectionHeader align="left" title={title} />
+      <div className="max-w-md md:justify-self-end">
+        <p className="text-pretty text-muted-foreground leading-relaxed">
+          {description}
+        </p>
+        <Link
+          className="focus-ring mt-2 inline-flex min-h-10 items-center gap-2 rounded-sm font-medium text-sm outline-none hover:underline"
+          href={href}
+        >
+          {label}
+          <IconArrowUpRightFill24 aria-hidden className="size-4" />
+        </Link>
+      </div>
+    </div>
   );
 }
 
 export function BlockCategories() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <section className="relative bg-background px-8 py-24 transition">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          description="Heroes, pricing, FAQs, footers and more. Paste one in and edit the source."
-          title="Page sections, ready to paste"
+    <section className="w-full py-20 md:py-28" id="blocks">
+      <CatalogueHeading
+        description="Build the page one section at a time, with blocks you can install and edit as easily as a component."
+        href="/docs/blocks"
+        label="All blocks"
+        title="Make the page one block at a time."
+      />
+      <div className="relative mt-9 grid gap-4 md:grid-cols-2">
+        <FloatingCoffee
+          outfit="affogato"
+          className="pointer-events-none absolute -top-10 left-1/2 z-10 hidden size-24 -translate-x-1/2 -rotate-12 lg:block"
         />
+        {BLOCKS.map((item) => (
+          <ShowcaseCard key={item.id} {...item} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
-        <div className="relative mt-8 md:mt-16">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6 xl:grid-cols-4">
-            {blockCategories.map((category, index) => (
-              <motion.div
-                animate={
-                  shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
-                }
-                initial={
-                  shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }
-                }
-                key={category.title}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : {
-                        delay: index * 0.05,
-                        duration: 0.3,
-                        ease: EASE_OUT_QUAD,
-                      }
-                }
-              >
-                <BlockPreview category={category} />
-              </motion.div>
-            ))}
-          </div>
-
-          <Button
-            asChild
-            className="mx-auto mt-8 flex w-fit"
-            size="lg"
-            variant="outline"
+export function TemplateShowcase() {
+  return (
+    <section
+      className="w-full border-border border-t py-20 md:py-28"
+      id="templates"
+    >
+      <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div className="max-w-lg">
+          <SectionHeader
+            align="left"
+            description="Start from a full interface, with the layout and interactions already in place."
+            title="Start with the whole experience."
+          />
+          <Link
+            className="focus-ring mt-4 inline-flex min-h-10 items-center gap-2 rounded-sm font-medium text-sm outline-none hover:underline"
+            href="/docs/templates"
           >
-            <Link href="/docs/blocks">
-              <span className="flex items-center gap-1">
-                <span>Browse all blocks</span>
-              </span>
-              <svg
-                aria-hidden="true"
-                className="-mx-1.5 size-5 shrink-0 text-muted-foreground"
-                fill="none"
-                viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M8.333 13.333 11.667 10 8.333 6.667"
-                  stroke="currentColor"
-                  strokeLinecap="square"
-                  strokeWidth="1.25"
-                />
-              </svg>
-            </Link>
-          </Button>
+            All templates
+            <IconArrowUpRightFill24 aria-hidden className="size-4" />
+          </Link>
         </div>
+        <ShowcaseCard {...CHAT_TEMPLATE} />
       </div>
     </section>
   );

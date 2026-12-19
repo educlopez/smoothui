@@ -113,7 +113,7 @@ export default function BackplateComposer({
       >
         <Folder
           aria-hidden="true"
-          className="size-3.5 fill-info/20 text-info"
+          className="size-3.5 fill-brand/20 text-brand"
         />
         <span className="relative grid">
           <AnimatePresence mode="popLayout" initial={false}>

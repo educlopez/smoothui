@@ -1,26 +1,17 @@
 "use client";
 
-import {
-  InstallDrawing,
-  MotionDrawing,
-  ReactDrawing,
-  TokensDrawing,
-} from "@docs/components/illustrations/feature-drawings";
 import { VividLeadCard } from "@docs/components/illustrations/illustration-card";
+import { AccentVeil } from "@docs/components/landing/accent-veil";
 import { ArtworkPattern } from "@docs/components/landing/artwork-pattern";
+import { HomeIllustration } from "@docs/components/landing/home-illustrations";
 import { ReactLogo } from "@docs/components/landing/logos/react-logo";
 import { ShadcnLogo } from "@docs/components/landing/logos/shadcn-logo";
 import { TailwindLogo } from "@docs/components/landing/logos/tailwind-logo";
 import { SectionHeader } from "@docs/components/landing/section-header";
-import { sceneSrc } from "@docs/examples/shared/demo-fixtures";
-import {
-  landingBackgrounds,
-  landingStageImageClass,
-} from "@docs/lib/landing-backgrounds";
+import { FloatingCoffee } from "@docs/components/mascot/floating-coffees";
 import { cn } from "@repo/shadcn-ui/lib/utils";
-import Image from "next/image";
 import Link from "next/link";
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType } from "react";
 import { useState } from "react";
 
 const lead = {
@@ -53,54 +44,37 @@ const CardHeading = ({
   </>
 );
 
-const DrawingStage = ({
-  children,
-  active,
-  onActiveChange,
-}: {
-  children: (active: boolean) => ReactNode;
-  active: boolean;
-  onActiveChange: (active: boolean) => void;
-}) => (
-  <div
-    aria-hidden="true"
-    className="mb-5 flex min-h-40 select-none items-center justify-center"
-    onBlur={() => onActiveChange(false)}
-    onFocus={() => onActiveChange(true)}
-    onMouseEnter={() => onActiveChange(true)}
-    onMouseLeave={() => onActiveChange(false)}
-  >
-    {children(active)}
-  </div>
-);
+function FeatureDetail({ scene }: { scene: "tokens" | "install" }) {
+  const [active, setActive] = useState(false);
+  return (
+    <div
+      className="relative mb-5"
+      onPointerEnter={(e) => setActive(e.pointerType === "mouse")}
+      onPointerLeave={() => setActive(false)}
+    >
+      <HomeIllustration scene={scene} active={active} />
+    </div>
+  );
+}
 
 export function Features() {
   const [motionActive, setMotionActive] = useState(false);
-  const [reactActive, setReactActive] = useState(false);
-  const [tokensActive, setTokensActive] = useState(false);
-  const [installActive, setInstallActive] = useState(false);
 
   return (
     <section className="relative bg-background px-8 py-24 transition">
       <SectionHeader
+        align="left"
         description="React, Motion and Tailwind tokens. The source lands in your project, so nothing is hidden in a package."
         title="Motion you can read in the source"
       />
-      <div className="mt-16 grid w-full gap-4 md:grid-cols-2 lg:grid-cols-4 lg:items-start">
+      <div className="relative mt-16 grid w-full gap-4 md:grid-cols-2 lg:grid-cols-4 lg:items-start">
+        <FloatingCoffee
+          outfit="frappuccino"
+          angle={-16}
+          className="pointer-events-none absolute -top-18 right-7 z-10 hidden size-26 rotate-12 md:block"
+        />
         <VividLeadCard
-          background={
-            <Image
-              alt=""
-              aria-hidden
-              className={landingStageImageClass}
-              data-landing-background="features"
-              draggable={false}
-              fill
-              sizes="(max-width: 768px) 100vw, 420px"
-              src={sceneSrc(landingBackgrounds.features.id, "w-1280")}
-              unoptimized
-            />
-          }
+          background={<AccentVeil grain={0.29} speed={0.55} warmth={0.93} />}
           caption={
             <>
               <h3 className="mb-2 font-semibold text-lg tracking-tight">
@@ -122,13 +96,11 @@ export function Features() {
           pattern={<ArtworkPattern variant="squares" />}
           stage="features"
         >
-          <MotionDrawing active={motionActive} />
+          <HomeIllustration active={motionActive} scene="motion" transparent />
         </VividLeadCard>
 
         <div className={cn(cardBase, "lg:col-span-2")}>
-          <DrawingStage active={reactActive} onActiveChange={setReactActive}>
-            {(active) => <ReactDrawing active={active} />}
-          </DrawingStage>
+          <HomeIllustration className="mb-5" scene="react" />
           <CardHeading
             description="Server Components, TypeScript and hooks throughout — built for React 19."
             icon={ReactLogo}
@@ -137,9 +109,7 @@ export function Features() {
         </div>
 
         <div className={cardBase}>
-          <DrawingStage active={tokensActive} onActiveChange={setTokensActive}>
-            {(active) => <TokensDrawing active={active} />}
-          </DrawingStage>
+          <FeatureDetail scene="tokens" />
           <CardHeading
             description="The latest utility-first engine, with a unified token spine."
             icon={TailwindLogo}
@@ -148,12 +118,7 @@ export function Features() {
         </div>
 
         <div className={cn(cardBase, "self-stretch")}>
-          <DrawingStage
-            active={installActive}
-            onActiveChange={setInstallActive}
-          >
-            {(active) => <InstallDrawing active={active} />}
-          </DrawingStage>
+          <FeatureDetail scene="install" />
           <CardHeading
             description="Drops into any shadcn project — same patterns, one command."
             icon={ShadcnLogo}

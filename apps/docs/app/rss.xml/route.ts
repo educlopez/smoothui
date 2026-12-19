@@ -27,6 +27,7 @@ const blockCategoryMap: Record<string, string> = {
   "testimonials-1": "testimonial",
   "testimonials-2": "testimonial",
   "testimonials-3": "testimonial",
+  "testimonials-4": "testimonial",
 };
 
 // Map block names to their filesystem category folder
@@ -65,6 +66,7 @@ const blockFolderMap: Record<string, string> = {
   "testimonials-1": "testimonials",
   "testimonials-2": "testimonials",
   "testimonials-3": "testimonials",
+  "testimonials-4": "testimonials",
 };
 
 // Blocks that should be excluded from RSS (like shared components)

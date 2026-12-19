@@ -194,6 +194,7 @@ Use the relevant project skills under `.agents/skills/<name>/SKILL.md`. These ar
 | --- | --- |
 | Links, gestures, async states and feedback | `smoothui-microinteractions` |
 | Physical folds, angular input and depth | `smoothui-tactile-geometry` |
+| Animated decorative SVG illustrations, miniature objects and floating coffee marks | `smoothui-motion-illustrations` |
 | SmoothUI mascot, new drinks, seasonal costumes and the live brand mark | `smoothui-mascot-wardrobe` |
 | Photo distortion and Canvas 2D sampling | `smoothui-canvas-warp` |
 | Rendering live DOM into canvas, with fallback | `smoothui-html-in-canvas` |

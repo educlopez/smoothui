@@ -9,7 +9,7 @@ SmoothUI is a registry of animated React components (buttons, inputs, cards, AI 
 
 ## Installing components
 
-For effect libraries see /docs/libraries and the bundled
+For effect libraries see /docs/components and the bundled
 `.agents/skills/smoothui-effect-craft/SKILL.md`. For directional state changes
 and new MotionSwitch poses see /docs/transitions and
 `.agents/skills/smoothui-transition-craft/SKILL.md`.

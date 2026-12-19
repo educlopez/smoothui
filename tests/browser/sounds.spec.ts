@@ -148,6 +148,31 @@ test("demos stay silent until enabled and follow preference changes in an open e
     .toBeGreaterThan(0);
 });
 
+test("the home sampler loads audio only after an explicit play", async ({
+  page,
+}) => {
+  const requested: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/sounds/foley/")) {
+      requested.push(request.url());
+    }
+  });
+  await page.goto("/");
+  const sampler = page.getByRole("region", {
+    name: "Give the gesture a sound.",
+  });
+  await expect(
+    sampler.getByRole("link", { name: "Explore all sounds" })
+  ).toHaveAttribute("href", "/sounds");
+  expect(requested).toHaveLength(0);
+  await sampler
+    .getByRole("button", { name: "Play a press from Foley" })
+    .click();
+  await expect
+    .poll(() => requested.some((url) => url.endsWith("/press.wav")))
+    .toBe(true);
+});
+
 test("the floating Sound panel changes the shared collection without unmuting", async ({
   page,
 }) => {

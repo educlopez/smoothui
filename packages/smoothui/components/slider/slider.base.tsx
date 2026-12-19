@@ -2,9 +2,10 @@
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ComponentProps } from "react";
 import { PRESS_TRANSITION, SPRING_SNAPPY } from "../../lib/animation";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type SliderRootProps = ComponentProps<typeof SliderPrimitive.Root> & {
   className?: string;
@@ -95,7 +96,7 @@ const SliderIndicator = ({ className, ...props }: SliderIndicatorProps) => (
 );
 
 const SliderThumb = ({ className, ...props }: SliderThumbProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   return (
     <SliderPrimitive.Thumb
       className={cn("block outline-none", className)}

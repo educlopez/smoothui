@@ -76,8 +76,8 @@ function SeatTile({
         "border-foreground/30 before:border-foreground/25",
         unavailable && "border-border bg-muted before:border-border",
         selected &&
-          "border-blue bg-blue font-semibold text-blue-fg before:border-blue",
-        candidate && "border-blue bg-blue/18 before:border-blue"
+          "border-brand bg-brand/25 font-semibold text-foreground before:border-brand",
+        candidate && "border-brand bg-brand/18 before:border-brand"
       )}
     >
       {children}
@@ -545,7 +545,7 @@ export default function SeatSightline({
               Taken
             </span>
             <span className="flex items-center gap-1">
-              <i className="size-2 rounded-sm bg-blue" />
+              <i className="size-2 rounded-sm bg-brand" />
               Yours
             </span>
           </div>
@@ -575,7 +575,7 @@ export default function SeatSightline({
                       "grid size-full min-h-3.5 place-items-center rounded-[4px] border border-on-brand/45 text-[0.55rem]",
                       occupied[held.row]?.[column] && "bg-on-brand/25",
                       selected &&
-                        "border-blue bg-blue font-semibold text-blue-fg"
+                        "border-brand bg-brand/25 font-semibold text-foreground"
                     )}
                   >
                     {selected ? column + 1 : null}
@@ -648,7 +648,7 @@ export default function SeatSightline({
             <div className={cn("flex gap-0.5", !ghost.target && "opacity-55")}>
               {[0, 1].map((offset) => (
                 <span
-                  className="grid h-5 w-6 place-items-center rounded-md bg-blue font-semibold text-[0.62rem] text-blue-fg"
+                  className="grid h-5 w-6 place-items-center rounded-md border border-brand bg-card font-semibold text-[0.62rem] text-foreground"
                   key={offset}
                 >
                   {(ghost.target ?? ghost.origin).column + offset + 1}

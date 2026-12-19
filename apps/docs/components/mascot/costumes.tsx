@@ -12,6 +12,8 @@ export const HOLIDAY_OUTFITS = [
 ] as const;
 
 export const COFFEE_OUTFITS = [
+  { id: "affogato", label: "Affogato" },
+  { id: "iced-latte", label: "Iced latte" },
   { id: "cappuccino", label: "Cappuccino" },
   { id: "frappuccino", label: "Frappuccino" },
   { id: "espresso", label: "Espresso macchiato" },
@@ -34,10 +36,12 @@ export function resolveOutfit(value: string | null): Outfit {
 }
 
 export const COFFEE_SHELL = {
+  affogato: { cap: ["#7a4630", "#50311e"], wall: [94, 55, 36] },
   cappuccino: { cap: ["#806247", "#514031"], wall: [83, 58, 42] },
   caramel: { cap: ["#98623f", "#69412c"], wall: [108, 66, 41] },
   espresso: { cap: ["#705448", "#3d2c25"], wall: [69, 46, 37] },
   frappuccino: { cap: ["#754e3c", "#4c2b21"], wall: [69, 41, 28] },
+  "iced-latte": { cap: ["#885232", "#634029"], wall: [123, 75, 43] },
 } as const;
 
 // Outfit panels are projected with the face; the porcelain handle lives on the back plane.
@@ -67,6 +71,20 @@ export function CostumeFront({
   switch (outfit) {
     case "bare":
       return null;
+    case "affogato":
+      return (
+        <g data-outfit-art={outfit}>
+          <circle cx="238" cy="111" r="95" fill="#fff0d4" />
+          <path d="M75 328H405L340 408H140Z" fill="#eee5da" />
+        </g>
+      );
+    case "iced-latte":
+      return (
+        <g data-outfit-art={outfit}>
+          <path d="M280 150L340 15" stroke="#207059" strokeWidth="26" />
+          <path d="M92 336H388L380 440H100Z" fill="#edc796" />
+        </g>
+      );
     case "cappuccino":
       return (
         <g data-outfit-art={outfit}>

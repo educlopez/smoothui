@@ -36,14 +36,14 @@ function FolderStock({ className }: { className?: string }) {
     >
       <defs>
         <linearGradient id={back} x2="0" y2="1">
-          <stop stopColor="color-mix(in oklch, var(--color-info) 72%, var(--color-on-brand))" />
-          <stop offset="1" stopColor="var(--color-info)" />
+          <stop stopColor="color-mix(in oklch, var(--color-brand) 72%, var(--color-on-brand))" />
+          <stop offset="1" stopColor="var(--color-brand)" />
         </linearGradient>
         <linearGradient id={front} x2="0" y2="1">
-          <stop stopColor="color-mix(in oklch, var(--color-info) 48%, var(--color-on-brand))" />
+          <stop stopColor="color-mix(in oklch, var(--color-brand) 48%, var(--color-on-brand))" />
           <stop
             offset="1"
-            stopColor="color-mix(in oklch, var(--color-info) 82%, var(--color-on-brand))"
+            stopColor="color-mix(in oklch, var(--color-brand) 82%, var(--color-on-brand))"
           />
         </linearGradient>
       </defs>

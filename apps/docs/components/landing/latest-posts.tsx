@@ -17,7 +17,7 @@ export async function LatestPosts() {
         new Date(b.data.date as string).getTime() -
         new Date(a.data.date as string).getTime()
     )
-    .slice(0, 3);
+    .slice(0, 4);
 
   if (posts.length === 0) {
     return null;
@@ -33,6 +33,7 @@ export async function LatestPosts() {
   return (
     <section className="relative bg-background px-8 py-24 transition">
       <SectionHeader
+        align="left"
         description={
           <>
             Tutorials and deep dives on animated React components for shadcn/ui.
@@ -49,7 +50,7 @@ export async function LatestPosts() {
         title="From the blog"
       />
 
-      <div className="mx-auto mt-16 grid w-full max-w-7xl gap-4 md:grid-cols-3">
+      <div className="mx-auto mt-9 grid w-full max-w-[var(--landing-content-limit,80rem)] gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {withMeta.map(({ post, readingTime }) => {
           // This post is the canonical URL for "animation library". The card
           // must not repeat its title or meta description, or the home starts
@@ -65,27 +66,27 @@ export async function LatestPosts() {
               >
                 <PostCover
                   alt={isComparison ? "" : post.data.title}
-                  className="aspect-video border-border border-b"
+                  className="aspect-[2/1] border-border border-b"
                   image={post.data.image as string | undefined}
                   seed={post.url}
                 />
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-2 text-muted-foreground text-sm">
+                <div className="flex flex-1 flex-col p-4">
+                  <div className="flex flex-wrap items-center gap-1.5 text-muted-foreground text-xs">
                     <time dateTime={post.data.date as string}>
                       {formatDate(post.data.date as string)}
                     </time>
                     <span aria-hidden="true">·</span>
                     <span>{readingTime} min read</span>
                   </div>
-                  <h3 className="mt-3 font-semibold text-foreground tracking-tight transition-colors group-hover:text-brand-ink">
+                  <h3 className="mt-3 font-semibold text-foreground tracking-tight transition-colors group-hover:text-foreground">
                     {isComparison ? COMPARISON_CARD_HEADING : post.data.title}
                   </h3>
                   {isComparison ? null : (
-                    <p className="mt-2 line-clamp-3 text-muted-foreground text-sm leading-relaxed">
+                    <p className="mt-2 line-clamp-2 text-muted-foreground text-sm leading-relaxed">
                       {post.data.description}
                     </p>
                   )}
-                  <span className="mt-auto flex items-center gap-1 pt-6 font-medium text-brand-ink text-sm">
+                  <span className="mt-auto flex items-center gap-1 pt-4 font-medium text-foreground text-sm">
                     Read
                     <IconChevronRightFill24
                       aria-hidden="true"

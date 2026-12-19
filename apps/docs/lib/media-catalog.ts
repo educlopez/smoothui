@@ -9,7 +9,7 @@ import { productImages } from "@smoothui/data/products";
 import { cards, events, landscapes, type Scene } from "@smoothui/data/scenes";
 import { DEMO_CAST } from "../examples/shared/demo-cast";
 import { blogArtworkIds } from "./blog-artwork";
-import { landingBackgrounds } from "./landing-backgrounds";
+import { testimonialPosterLandscapes } from "./landing-backgrounds";
 
 export interface MediaAsset {
   alt: string;
@@ -128,8 +128,8 @@ for (const [demo, count, offset] of avatarConsumers) {
   }
 }
 
-const landingBackgroundIds = new Set(
-  Object.values(landingBackgrounds).map((asset) => asset.id)
+const testimonialPosterIds = new Set(
+  Object.values(testimonialPosterLandscapes).map((asset) => asset.id)
 );
 
 function fromCatalog(items: Scene[], category: string): MediaAsset[] {
@@ -141,7 +141,7 @@ function fromCatalog(items: Scene[], category: string): MediaAsset[] {
     usage: [
       ...new Set([
         ...(demoUsage[item.id] ?? []),
-        ...(landingBackgroundIds.has(item.id) ? ["landing"] : []),
+        ...(testimonialPosterIds.has(item.id) ? ["testimonials-4"] : []),
       ]),
     ].sort(),
   }));
