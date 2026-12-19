@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 19, 2026",
+    description:
+      "Preview and download interface sounds, save favorites, and choose one opt-in collection for the site and its demos.",
+    href: "/docs/guides/changelog#smoothui-sounds",
+    id: "smoothui-sounds",
+    title: "SmoothUI Sounds",
+    version: "December 2026",
+  },
+  {
     date: "Dec 18, 2026",
     description:
       "Search and the changelog share the floating docs style. Community requests and projects move to GitHub Discussions.",

@@ -71,6 +71,7 @@ export default function LiquidGrip({
         <button
           aria-controls={field}
           aria-label={`Resize ${label}`}
+          data-sui-sound-gesture="slide"
           className="focus-ring absolute right-0 bottom-0 grid size-11 cursor-ns-resize touch-none place-items-center rounded-br-2xl text-muted-foreground outline-none hover:text-foreground active:text-foreground"
           onKeyDown={(event) => {
             if (event.key === "Escape") {

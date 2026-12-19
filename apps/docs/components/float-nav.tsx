@@ -1,6 +1,5 @@
 "use client";
 
-import { useSoundToggle, useUiSound } from "@docs/components/sound-provider";
 import { useOutsidePress } from "@docs/hooks/use-outside-press";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import {
@@ -27,11 +26,13 @@ import {
 import { useColorPickerFloatNav } from "./color-picker-float-nav";
 import { useKitFloatNav } from "./kit-float-nav";
 import { usePmFloatNav } from "./pm-float-nav";
+import { useSoundFloatNav } from "./sound-float-nav";
 
 const PALETTE: Palette = ["#ff4fa3", "#f6a2d1", "#d12a88"];
 const PANEL_LABELS = {
   bundle: "Install bundle",
   package: "Package manager",
+  sound: "Sound settings",
   theme: "Theme settings",
 };
 type Panel = keyof typeof PANEL_LABELS;
@@ -40,74 +41,6 @@ export interface FloatPanelTrigger {
   onToggle: (event: MouseEvent<HTMLButtonElement>) => void;
   open: boolean;
   panelId: string;
-}
-
-function SoundToggle({
-  onPress,
-}: {
-  onPress: (event: MouseEvent<HTMLButtonElement>) => void;
-}) {
-  const { enabled, setEnabled, suppressed } = useSoundToggle();
-  const playOn = useUiSound("/sounds/toggle_on.wav", 0.4);
-
-  // Coarse-pointer devices duck media to play cues — hide the control there.
-  if (suppressed) {
-    return null;
-  }
-
-  const toggle = (event: MouseEvent<HTMLButtonElement>) => {
-    onPress(event);
-    const next = !enabled;
-    setEnabled(next);
-    if (next) {
-      playOn({ forceSoundEnabled: true });
-    }
-  };
-
-  return (
-    <button
-      aria-label={enabled ? "Mute interface sounds" : "Enable interface sounds"}
-      aria-pressed={enabled}
-      className="float-trigger"
-      onClick={toggle}
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        fill="none"
-        height="16"
-        viewBox="0 0 24 24"
-        width="16"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11 5 6 9H3v6h3l5 4V5Z"
-          fill="currentColor"
-          stroke="currentColor"
-          strokeLinejoin="round"
-          strokeWidth="2"
-        />
-        {enabled ? (
-          <path
-            d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="2"
-          />
-        ) : (
-          <path
-            d="m16 9 5 6m0-6-5 6"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="2"
-          />
-        )}
-      </svg>
-      <span aria-hidden="true" className="hidden sm:inline">
-        Sound
-      </span>
-    </button>
-  );
 }
 
 function FloatingPanel({
@@ -186,10 +119,12 @@ export function FloatNav({ hidden = false }: { hidden?: boolean }) {
 
   const theme = useColorPickerFloatNav(triggerProps("theme"));
   const kit = useKitFloatNav(triggerProps("bundle"));
+  const sound = useSoundFloatNav(triggerProps("sound"));
   const pm = usePmFloatNav({ ...triggerProps("package"), onSelect: dismiss });
   const panels = {
     bundle: kit.content,
     package: pm.content,
+    sound: sound.content,
     theme: theme.content,
   };
 
@@ -246,7 +181,7 @@ export function FloatNav({ hidden = false }: { hidden?: boolean }) {
         data-floating-island=""
         footer={
           <div className="mx-auto flex w-max max-w-full items-center justify-center gap-1.5 whitespace-nowrap">
-            <SoundToggle onPress={playPress} />
+            {sound.trigger}
             {theme.trigger}
             <span aria-hidden="true" className="h-5 w-px bg-border" />
             {pm.trigger}
@@ -257,7 +192,7 @@ export function FloatNav({ hidden = false }: { hidden?: boolean }) {
         ref={shell}
       />
       <AnimatePresence initial={false}>
-        {panel ? (
+        {panel && panels[panel] ? (
           <FloatingPanel
             id={`${panelId}-${panel}`}
             key={panel}

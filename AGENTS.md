@@ -204,6 +204,14 @@ Use the relevant project skills under `.agents/skills/<name>/SKILL.md`. These ar
 
 ## Demo craft
 
+The docs use one opt-in sound layer for the UI, previews and demos.
+Classic is the default collection; do not override the user's selection
+in a child provider or bring back per-component audio players. Use
+`useInterfaceSound()` for outcomes a generic click cannot infer, such as a
+valid drop, a rejected file or a finished request. Decorative and autoplay
+effects stay silent. Apply `data-sui-sound="off"` to dedicated audio audition
+buttons or to controls that report their own outcome.
+
 Use SmoothUI’s custom `Select` through `DemoOptionSelect` for dropdowns in Options and Examples, never a native `<select>`. A portalled menu belongs to its panel: selection keeps the panel open, and Escape closes the menu before the panel.
 
 When a demo depicts a person, use a real photograph for the avatar or portrait

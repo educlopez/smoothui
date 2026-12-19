@@ -119,6 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
       url: url("/playground"),
     },
+    { changeFrequency: "monthly", priority: 0.6, url: url("/sounds") },
     ...blogSource.getPages().map(
       (post) =>
         ({
