@@ -1,6 +1,5 @@
 "use client";
 
-import { AddToKitButton } from "@docs/components/add-to-kit-button";
 import { docsHrefForSlug } from "@docs/lib/docs-href";
 import {
   DARK_SCALE,
@@ -955,13 +954,6 @@ function PreviewCanvas({
                     {demoTitle(slug)}
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <AddToKitButton
-                      className="border-transparent bg-transparent text-muted-foreground shadow-none ring-0 hover:bg-muted/70 hover:text-foreground dark:ring-0"
-                      iconOnly
-                      size="xs"
-                      slug={slug}
-                      title={demoTitle(slug)}
-                    />
                     <CopyInstallButton slug={slug} />
                     <a
                       aria-label={`Open ${demoTitle(slug)} docs`}

@@ -1,6 +1,5 @@
 "use client";
 
-import { AddToKitButton } from "@docs/components/add-to-kit-button";
 import { DocsTabButton } from "@docs/components/docs-tab-button";
 import { FloatCopyAction } from "@docs/components/float-copy-action";
 import { Icon as BrandMark } from "@docs/components/icon";
@@ -11,7 +10,6 @@ import {
 import { useInstallCli } from "@docs/hooks/use-install-cli";
 import type { PackageManager } from "@docs/hooks/use-package-manager";
 import { usePackageManager } from "@docs/hooks/use-package-manager";
-import { prettify } from "@docs/lib/kit-context";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { ChevronDown } from "lucide-react";
@@ -19,8 +17,6 @@ import Link from "next/link";
 import { type ComponentPropsWithoutRef, useId, useState } from "react";
 
 interface InstallerProps {
-  /** Show the "Add to bundle" button (default true). */
-  addToKit?: boolean;
   packageName: string;
   /** Require the UI SDK shadcn registry instead of offering a choice. */
   uiSdk?: boolean | "required";
@@ -84,11 +80,7 @@ const COMMAND_HIGHLIGHT_OPTIONS = {
   themes: { dark: "github-dark", light: "github-light" },
 };
 
-export const Installer = ({
-  packageName,
-  addToKit = true,
-  uiSdk = false,
-}: InstallerProps) => {
+export const Installer = ({ packageName, uiSdk = false }: InstallerProps) => {
   // Shared with each block's toolbar rather than local: both are answering
   // "how do I install this", and they should not disagree.
   const [preferredTab, setActiveTab] = useInstallCli();
@@ -137,14 +129,6 @@ export const Installer = ({
           </fieldset>
         )}
 
-        {addToKit ? (
-          <AddToKitButton
-            className={activeTab === "smoothui" ? "ms-auto" : undefined}
-            size="xs"
-            slug={packageName}
-            title={prettify(packageName)}
-          />
-        ) : null}
         {activeTab === "shadcn" ? (
           <div className="relative ms-auto flex shrink-0 items-center">
             <span

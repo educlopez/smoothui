@@ -114,7 +114,7 @@ export default function DocsPage() {
             </TextLink>
             .
           </p>
-          <Installer addToKit={false} packageName="smooth-button" />
+          <Installer packageName="smooth-button" />
           <p className="text-pretty">
             Both commands copy the component and its dependencies into your
             project.

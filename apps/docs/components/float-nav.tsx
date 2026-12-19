@@ -23,15 +23,15 @@ import {
   useRef,
   useState,
 } from "react";
-import { useColorPickerFloatNav } from "./color-picker-float-nav";
-import { useKitFloatNav } from "./kit-float-nav";
-import { usePmFloatNav } from "./pm-float-nav";
+import {
+  useColorPickerFloatNav,
+  useThemeFloatNav,
+} from "./color-picker-float-nav";
 import { useSoundFloatNav } from "./sound-float-nav";
 
 const PALETTE: Palette = ["#ff4fa3", "#f6a2d1", "#d12a88"];
 const PANEL_LABELS = {
-  bundle: "Install bundle",
-  package: "Package manager",
+  color: "Color settings",
   sound: "Sound settings",
   theme: "Theme settings",
 };
@@ -112,18 +112,11 @@ export function FloatNav({ hidden = false }: { hidden?: boolean }) {
     panelId: `${panelId}-${key}`,
   });
 
-  const dismiss = () => {
-    setPanel(null);
-    trigger.current?.focus();
-  };
-
-  const theme = useColorPickerFloatNav(triggerProps("theme"));
-  const kit = useKitFloatNav(triggerProps("bundle"));
+  const color = useColorPickerFloatNav(triggerProps("color"));
+  const theme = useThemeFloatNav(triggerProps("theme"));
   const sound = useSoundFloatNav(triggerProps("sound"));
-  const pm = usePmFloatNav({ ...triggerProps("package"), onSelect: dismiss });
   const panels = {
-    bundle: kit.content,
-    package: pm.content,
+    color: color.content,
     sound: sound.content,
     theme: theme.content,
   };
@@ -182,10 +175,8 @@ export function FloatNav({ hidden = false }: { hidden?: boolean }) {
         footer={
           <div className="mx-auto flex w-max max-w-full items-center justify-center gap-1.5 whitespace-nowrap">
             {sound.trigger}
+            {color.trigger}
             {theme.trigger}
-            <span aria-hidden="true" className="h-5 w-px bg-border" />
-            {pm.trigger}
-            {kit.trigger}
           </div>
         }
         glow={{ palette: PALETTE, press }}

@@ -1,4 +1,3 @@
-import { AddToKitButton } from "@docs/components/add-to-kit-button";
 import { BlurMagic } from "@docs/components/blurmagic/blurmagic";
 import { BodyText } from "@docs/components/body-text";
 import { brandify } from "@docs/components/brand-mark";
@@ -381,14 +380,6 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         markdownUrl={`${page.url}.mdx`}
         registryUrl={registryUrl}
       />
-      {installer ? (
-        <AddToKitButton
-          iconOnly
-          size="sm"
-          slug={installer}
-          title={page.data.title}
-        />
-      ) : null}
       {componentName || lastModified ? (
         <div className="order-last flex w-full items-center gap-2 pt-2 sm:order-0 sm:ml-auto sm:w-auto sm:pt-0">
           {componentName ? <BundleSizeBadge slug={componentName} /> : null}
@@ -445,7 +436,6 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
     <section aria-labelledby="installation" className="docs-install-section">
       <h2 id="installation">Installation</h2>
       <Installer
-        addToKit={false}
         packageName={installer}
         uiSdk={
           requiresUiSdkInstaller(defaultItem?.dependencies)
