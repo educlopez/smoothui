@@ -186,6 +186,7 @@ jobs:
       mode: ${{ steps.plan.outputs.mode }}
       specs: ${{ steps.plan.outputs.specs }}
       repeat: ${{ steps.plan.outputs.repeat }}
+      workers: ${{ steps.plan.outputs.workers }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -251,13 +252,18 @@ jobs:
         env:
           MODE: ${{ needs.browser-plan.outputs.mode }}
           SPECS: ${{ needs.browser-plan.outputs.specs }}
+          WORKERS: ${{ needs.browser-plan.outputs.workers }}
         run: |
+          case "$WORKERS" in
+            1|2) ;;
+            *) exit 1 ;;
+          esac
           if [[ "$MODE" == "full" ]]; then
-            pnpm test:browser
+            pnpm test:browser --workers="$WORKERS"
           else
             read -r -a specs <<< "$SPECS"
             [[ ${#specs[@]} -gt 0 ]] || exit 1
-            pnpm exec playwright test "${specs[@]}"
+            pnpm exec playwright test --workers="$WORKERS" "${specs[@]}"
           fi
 
       - name: Upload browser failure artifacts
