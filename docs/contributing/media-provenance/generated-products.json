@@ -8,10 +8,6 @@
   "assets": [
     {
       "id": "sneaker",
-      "generationId": "mExmSWqhJQ",
-      "generationUrl": "https://magnific.ai/app/creation/mExmSWqhJQ",
-      "model": "Nano Banana 2 Fast",
-      "originalFilename": "magnific_highend-editorial-product_mExmSWqhJQ.png",
       "sourceSha256": "3dc58169ad0cdc02f08c5a8defad41881846c7e12bf5918f1279d8069df3ea52",
       "width": 1024,
       "height": 1024,
@@ -21,10 +17,6 @@
     },
     {
       "id": "headphones",
-      "generationId": "ks9kZ5r16B",
-      "generationUrl": "https://magnific.ai/app/creation/ks9kZ5r16B",
-      "model": "Nano Banana 2 Fast",
-      "originalFilename": "magnific_highend-editorial-product_ks9kZ5r16B.png",
       "sourceSha256": "5b4d0ea489f3a97679cb4e8f8082e451ed024538912b4aba69639d8b50312ba4",
       "width": 1024,
       "height": 1024,
