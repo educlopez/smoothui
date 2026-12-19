@@ -9,6 +9,8 @@ on:
   push:
     branches: [main, develop]
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -48,6 +50,7 @@ jobs:
         run: ruby scripts/validate-lockfile.rb
 
   lint:
+    if: github.event_name != 'schedule'
     name: Lint
     needs: lockfile-audit
     runs-on: ubuntu-latest
@@ -76,6 +79,7 @@ jobs:
         run: pnpm check
 
   typecheck:
+    if: github.event_name != 'schedule'
     name: Typecheck
     needs: lockfile-audit
     runs-on: ubuntu-latest
@@ -107,6 +111,7 @@ jobs:
           pnpm typecheck:blocks-radix
 
   test:
+    if: github.event_name != 'schedule'
     name: Test
     needs: lockfile-audit
     runs-on: ubuntu-latest
@@ -170,37 +175,90 @@ jobs:
         working-directory: apps/docs
         run: pnpm exec tsx scripts/generate-counts.mts --check
 
+  browser-plan:
+    name: Plan Chromium tests
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      specs: ${{ steps.plan.outputs.specs }}
+      repeat: ${{ steps.plan.outputs.repeat }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2 # The first parent is the base of the tested PR merge.
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - name: Verify the test selector and its map
+        run: node --test scripts/select-browser-tests.test.mjs
+
+      - name: Plan browser tests
+        id: plan
+        env:
+          BROWSER_TEST_SELECTION: ${{ vars.BROWSER_TEST_SELECTION }}
+          CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+        run: node scripts/select-browser-tests.mjs
+
   browser-smoke:
     name: Browser Smoke (Chromium)
-    if: github.event_name == 'pull_request'
-    needs: lockfile-audit
+    if: github.event_name != 'push'
+    needs: [lockfile-audit, browser-plan]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read # Required by actions/checkout
     steps:
+      - name: Report no affected specs
+        if: needs.browser-plan.outputs.mode == 'none'
+        run: echo "No affected specs; Chromium was not installed."
+
       - name: Checkout
+        if: needs.browser-plan.outputs.mode != 'none'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Setup pnpm
+        if: needs.browser-plan.outputs.mode != 'none'
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
       - name: Setup Node.js
+        if: needs.browser-plan.outputs.mode != 'none'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install dependencies
+        if: needs.browser-plan.outputs.mode != 'none'
         run: pnpm install --frozen-lockfile
 
       - name: Install Chromium
+        if: needs.browser-plan.outputs.mode != 'none'
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run browser smoke tests
-        run: pnpm test:browser
+        if: needs.browser-plan.outputs.mode != 'none'
+        env:
+          MODE: ${{ needs.browser-plan.outputs.mode }}
+          SPECS: ${{ needs.browser-plan.outputs.specs }}
+        run: |
+          if [[ "$MODE" == "full" ]]; then
+            pnpm test:browser
+          else
+            read -r -a specs <<< "$SPECS"
+            [[ ${#specs[@]} -gt 0 ]] || exit 1
+            pnpm exec playwright test "${specs[@]}"
+          fi
 
       - name: Upload browser failure artifacts
         if: failure()
@@ -216,35 +274,50 @@ jobs:
 
   browser-smoke-repeat:
     name: Browser Smoke Repeat (docs-mobile + dropdown)
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-    needs: lockfile-audit
+    if: github.event_name != 'push'
+    needs: [lockfile-audit, browser-plan]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
       contents: read # Required by actions/checkout
     steps:
+      - name: Report no affected specs
+        if: needs.browser-plan.outputs.repeat == ''
+        run: echo "No affected specs; Chromium was not installed."
+
       - name: Checkout
+        if: needs.browser-plan.outputs.repeat != ''
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Setup pnpm
+        if: needs.browser-plan.outputs.repeat != ''
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
       - name: Setup Node.js
+        if: needs.browser-plan.outputs.repeat != ''
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install dependencies
+        if: needs.browser-plan.outputs.repeat != ''
         run: pnpm install --frozen-lockfile
 
       - name: Install Chromium
+        if: needs.browser-plan.outputs.repeat != ''
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Repeat docs-mobile and dropdown specs
-        run: pnpm exec playwright test tests/browser/docs-mobile.spec.ts tests/browser/interactive-components.spec.ts --repeat-each=10 --retries=0
+        if: needs.browser-plan.outputs.repeat != ''
+        env:
+          SPECS: ${{ needs.browser-plan.outputs.repeat }}
+        run: |
+          read -r -a specs <<< "$SPECS"
+          [[ ${#specs[@]} -gt 0 ]] || exit 1
+          pnpm exec playwright test "${specs[@]}" --repeat-each=10 --retries=0
 
       - name: Upload browser failure artifacts
         if: failure()
@@ -259,6 +332,7 @@ jobs:
           retention-days: 7
 
   build:
+    if: github.event_name != 'schedule'
     name: Build
     needs: lockfile-audit
     runs-on: ubuntu-latest
