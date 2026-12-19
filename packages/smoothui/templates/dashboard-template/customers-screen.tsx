@@ -261,7 +261,10 @@ export const CustomersScreen = () => {
         title="Customers"
       >
         <TabsRoot
-          onValueChange={(value: string) => {
+          onValueChange={(value) => {
+            if (typeof value !== "string") {
+              return;
+            }
             setStatus(value);
             resetPage();
           }}

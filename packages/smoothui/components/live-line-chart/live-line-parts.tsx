@@ -6,6 +6,7 @@ import {
   chartColorVar,
   fitXTicks,
   fitYTicks,
+  type ValueAxisTick,
 } from "@repo/smoothui/components/chart";
 import { curveMonotoneX, area as d3Area, line as d3Line } from "d3-shape";
 import * as React from "react";
@@ -277,7 +278,7 @@ function LiveYAxisImpl({
   className,
 }: LiveYAxisProps) {
   const chart = useLiveLineChart();
-  const ticks = fitYTicks(
+  const ticks = fitYTicks<ValueAxisTick>(
     chart.yScale.ticks(numTicks).map((value) => ({
       pixel: chart.yScale(value),
       text: formatValue ? formatValue(value) : chart.format.tick(value),

@@ -52,6 +52,11 @@ export interface AxisTickInput {
   text: string;
 }
 
+/** A value-axis tick: its pixel, printed label and the data value it stands for. */
+export interface ValueAxisTick extends AxisTickInput {
+  value: number;
+}
+
 export interface FitXTicksOptions<T extends AxisTickInput = AxisTickInput> {
   /** `clamp` (default) anchors labels at the edges so they stay inside `[0, extent]`; `middle` always centres them. */
   anchor?: "clamp" | "middle";

@@ -10,6 +10,7 @@ import {
   type ResponsiveChartLabelCount,
   resolveLabelCount,
   useChart,
+  type ValueAxisTick,
   withChartRole,
 } from "@repo/smoothui/components/chart";
 import { motion, useReducedMotion } from "motion/react";
@@ -89,7 +90,7 @@ function BarXAxisImpl({
     const text =
       formatValue ?? (formatLargeNumbers ? format.tick : format.value);
     // Long locale labels ("250 mil US$") thin at an even stride instead of printing over each other.
-    const ticks = fitXTicks(
+    const ticks = fitXTicks<ValueAxisTick>(
       scale.ticks(numTicks).map((value) => ({
         pixel: scale(value),
         text: text(value),
@@ -224,7 +225,7 @@ function BarYAxisImpl({
   if (orientation === "vertical") {
     const scale = valueScale(yAxisId);
     const text = formatValue ?? format.tick;
-    const ticks = fitYTicks(
+    const ticks = fitYTicks<ValueAxisTick>(
       scale.ticks(numTicks).map((value) => ({
         pixel: scale(value),
         text: text(value),

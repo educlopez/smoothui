@@ -215,6 +215,7 @@ export type {
   AxisTickInput,
   FitXTicksOptions,
   FitYTicksOptions,
+  ValueAxisTick,
 } from "./chart-tick-fit";
 export {
   AXIS_LABEL_FONT_SIZE,

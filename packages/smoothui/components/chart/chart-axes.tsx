@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { CHART_CHROME, type ChartColor, chartColorVar } from "./chart-colors";
 import { useChart, withChartRole } from "./chart-context";
 import { useChartReducedMotion } from "./chart-motion";
-import { fitXTicks, fitYTicks } from "./chart-tick-fit";
+import { fitXTicks, fitYTicks, type ValueAxisTick } from "./chart-tick-fit";
 
 /** A number of labels, or one per chart width breakpoint (640 / 768 / 1024 / 1280 px). */
 export type ResponsiveChartLabelCount =
@@ -203,7 +203,7 @@ function ChartYAxisImpl({
   const scale = valueScale(yAxisId);
   const text = formatValue ?? (formatLargeNumbers ? format.tick : format.value);
   const x = side === "left" ? -8 : innerWidth + 8;
-  const ticks = fitYTicks(
+  const ticks = fitYTicks<ValueAxisTick>(
     scale.ticks(numTicks).map((value) => ({
       pixel: scale(value),
       text: text(value),
