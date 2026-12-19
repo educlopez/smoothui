@@ -1,7 +1,6 @@
 import { DocsSearchDialog } from "@docs/components/docs-search-dialog";
 import { SoundProvider } from "@docs/components/sound-provider";
 import { COMPONENT_COUNT } from "@docs/lib/generated/counts";
-import { KitProvider } from "@docs/lib/kit-context";
 import {
   homeSocialImage,
   homeSocialPoster,
@@ -110,9 +109,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
         {enableVercelAnalytics && <Analytics />}
         {enableVercelAnalytics && <SpeedInsights />}
         <RootProvider search={{ SearchDialog: DocsSearchDialog }}>
-          <SoundProvider>
-            <KitProvider>{children}</KitProvider>
-          </SoundProvider>
+          <SoundProvider>{children}</SoundProvider>
         </RootProvider>
       </body>
     </html>

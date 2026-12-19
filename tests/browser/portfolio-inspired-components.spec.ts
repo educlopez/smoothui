@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const BUNDLE_BUTTON = /Open install bundle/;
+const SOUND_BUTTON = /^Sound settings:/;
 const CIRCLE_CLIP = /^circle\(/;
 const OVERLAY_CLASS = /overlay-surface/;
 const PORTFOLIO_SURFACE = /portfolio-float-surface/;
@@ -15,19 +15,19 @@ test("the floating bar keeps its width and fits each panel independently", async
   const shell = nav.locator("[data-floating-island]");
   await expect(shell).toHaveClass(OVERLAY_CLASS);
   const compact = await shell.boundingBox();
-  const bundle = nav.getByRole("button", { name: BUNDLE_BUTTON });
-  await bundle.click();
-  const panel = nav.getByRole("region", { name: "Install bundle" });
+  const sound = nav.getByRole("button", { name: SOUND_BUTTON });
+  await sound.click();
+  const panel = nav.getByRole("region", { name: "Sound settings" });
   await expect(panel).toBeFocused();
   if (!compact) {
     throw new Error("Floating island did not render");
   }
   expect(await shell.boundingBox()).toEqual(compact);
-  const bundleBox = await panel.boundingBox();
-  expect(bundleBox?.width).toBeGreaterThan(compact.width);
-  expect(bundleBox && bundleBox.y + bundleBox.height).toBeLessThan(compact.y);
+  const soundBox = await panel.boundingBox();
+  expect(soundBox?.width).toBeGreaterThan(0);
+  expect(soundBox && soundBox.y + soundBox.height).toBeLessThan(compact.y);
   await panel.press("Escape");
-  await expect(bundle).toBeFocused();
+  await expect(sound).toBeFocused();
   await expect(panel).toHaveCount(0);
 
   await nav.getByRole("button", { name: "Open theme settings" }).click();
@@ -35,22 +35,7 @@ test("the floating bar keeps its width and fits each panel independently", async
   await expect(theme).toBeVisible();
   expect(await shell.boundingBox()).toEqual(compact);
   const themeBox = await theme.boundingBox();
-  expect(themeBox?.width).toBeLessThan(bundleBox?.width ?? 0);
-
-  const pm = nav.getByRole("button", { name: "Package manager: pnpm" });
-  await pm.focus();
-  await pm.press("Enter");
-  const menu = nav.getByRole("region", { name: "Package manager" });
-  await expect(menu).toBeVisible();
-  expect(await shell.boundingBox()).toEqual(compact);
-  const menuBox = await menu.boundingBox();
-  expect(menuBox?.width).toBeLessThan(compact.width);
-  const current = menu.getByRole("button", { exact: true, name: "pnpm" });
-  await expect(current).toHaveAttribute("aria-pressed", "true");
-  await menu.getByRole("button", { exact: true, name: "npm" }).click();
-  await expect(
-    nav.getByRole("button", { name: "Package manager: npm" })
-  ).toBeFocused();
+  expect(themeBox && themeBox.y + themeBox.height).toBeLessThan(compact.y);
 });
 
 test("the portfolio status island opens with Enter and closes with Escape without a shader in reduced motion", async ({
@@ -404,56 +389,26 @@ test("both floats close on outside presses, including across the live demo ifram
   await expect(options).toHaveAttribute("aria-expanded", "false");
 
   const nav = page.getByRole("navigation", { name: "Floating Navigation" });
-  const bundle = nav.getByRole("button", { name: BUNDLE_BUTTON });
-  const panel = nav.getByRole("region", { name: "Install bundle" });
-  await bundle.click();
+  const sound = nav.getByRole("button", { name: SOUND_BUTTON });
+  const panel = nav.getByRole("region", { name: "Sound settings" });
+  await sound.click();
   await expect(panel).toBeVisible();
   await heading.click();
   await expect(panel).toHaveCount(0);
 
-  await bundle.click();
+  await sound.click();
   await expect(panel).toBeVisible();
   await options.click();
   await expect(panel).toHaveCount(0);
   await expect(options).toHaveAttribute("aria-expanded", "true");
 });
 
-test("float controls show official brand assets, a copy action, and three visible starter kits", async ({
-  page,
-}) => {
+test("mobile color and appearance controls are separate", async ({ page }) => {
   await page.setViewportSize({ height: 760, width: 375 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: {
-        writeText: (value: string) => {
-          document.documentElement.dataset.clipboard = value;
-          return Promise.resolve();
-        },
-      },
-    });
-  });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Floating Navigation" });
-  await nav.getByRole("button", { name: "Package manager: pnpm" }).click();
-  const manager = nav.getByRole("region", { name: "Package manager" });
-  await expect(manager.locator("img:visible")).toHaveCount(4);
-  await expect
-    .poll(() =>
-      manager
-        .locator("img:visible")
-        .evaluateAll((icons) =>
-          icons.every(
-            (icon) =>
-              icon instanceof HTMLImageElement &&
-              icon.naturalWidth > 0 &&
-              icon.getAttribute("src")?.startsWith("/brand/package-managers/")
-          )
-        )
-    )
-    .toBe(true);
-
+  await expect(nav.getByRole("button")).toHaveCount(3);
   await nav.getByRole("button", { name: "Open theme settings" }).click();
   const theme = nav.getByRole("region", { name: "Theme settings" });
   await expect(theme.locator("code")).toHaveCount(0);
@@ -462,7 +417,10 @@ test("float controls show official brand assets, a copy action, and three visibl
   await expect(theme.getByRole("button", { name: "Reset accent" })).toHaveCount(
     0
   );
-  const accents = theme.getByRole("group", { name: "Accent color" });
+  await expect(theme.getByRole("group", { name: "Appearance" })).toBeVisible();
+  await nav.getByRole("button", { name: "Open color settings" }).click();
+  const color = nav.getByRole("region", { name: "Color settings" });
+  const accents = color.getByRole("group", { name: "Accent color" });
   await expect(accents.getByRole("button")).toHaveCount(6);
   await expect(accents.getByRole("button", { name: "Candy" })).toHaveAttribute(
     "aria-pressed",
@@ -471,40 +429,9 @@ test("float controls show official brand assets, a copy action, and three visibl
   const indigo = accents.getByRole("button", { name: "Indigo" });
   await indigo.click();
   await expect(indigo).toHaveAttribute("aria-pressed", "true");
-  await expect(theme.getByText("Indigo", { exact: true })).toHaveCount(0);
-  await theme.getByRole("button", { name: "Copy install command" }).click();
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-clipboard",
-    "npx shadcn@latest add https://smoothui.dev/r/theme.json"
-  );
-  await expect
-    .poll(async () => (await theme.boundingBox())?.height ?? 999)
-    .toBeLessThan(205);
-
-  await nav.getByRole("button", { name: BUNDLE_BUTTON }).click();
-  const bundle = nav.getByRole("region", { name: "Install bundle" });
-  const kits = bundle.getByRole("group", { name: "Starter kits" });
-  const allKits = kits.getByRole("button");
-  await expect(
-    bundle.getByRole("heading", { name: "Install bundle" })
-  ).toHaveCount(0);
-  await expect(bundle.getByText("Your bundle is empty")).toBeVisible();
-  await expect(allKits).toHaveCount(3);
-  expect(
-    new Set(
-      await allKits.evaluateAll((buttons) =>
-        buttons.map((button) => Math.round(button.getBoundingClientRect().top))
-      )
-    ).size
-  ).toBe(1);
-  await expect
-    .poll(async () => (await bundle.boundingBox())?.height ?? 999)
-    .toBeLessThan(180);
-  const ios = kits.getByRole("button", { name: "iOS feel" });
-  await ios.click();
-  await expect(ios).toHaveAttribute("aria-pressed", "true");
-  await expect(bundle.getByText("Selected (5)", { exact: true })).toBeVisible();
-  await expect(bundle.getByText("Your bundle is empty")).toHaveCount(0);
+  await expect(color.getByText("Indigo", { exact: true })).toHaveCount(0);
+  await nav.getByRole("button", { name: "Open theme settings" }).click();
+  await expect(theme.getByRole("button")).toHaveCount(3);
 });
 
 test("component docs use full-width veils and the portfolio viewport toolbar", async ({
@@ -885,7 +812,7 @@ test("component docs footer and sidebar follow the selected accent", async ({
   await footerLink.hover();
   const initial = await footerLink.evaluate((el) => getComputedStyle(el).color);
   const nav = page.getByRole("navigation", { name: "Floating Navigation" });
-  await nav.getByRole("button", { name: "Open theme settings" }).click();
+  await nav.getByRole("button", { name: "Open color settings" }).click();
   await nav.getByRole("button", { exact: true, name: "Orange" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-custom-accent", "");
   const active = page

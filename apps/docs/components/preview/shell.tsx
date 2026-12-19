@@ -1,6 +1,5 @@
 "use client";
 
-import { AddToKitButton } from "@docs/components/add-to-kit-button";
 import { FloatCopyAction } from "@docs/components/float-copy-action";
 import { ShadcnIcon, SmoothUIIcon } from "@docs/components/installer";
 import { OpenInV0Button } from "@docs/components/open-in-v0-button";
@@ -10,7 +9,6 @@ import {
 } from "@docs/components/preview/code-explorer";
 import { type InstallCli, useInstallCli } from "@docs/hooks/use-install-cli";
 import { usePackageManager } from "@docs/hooks/use-package-manager";
-import { prettify } from "@docs/lib/kit-context";
 import { Button } from "@repo/shadcn-ui/components/ui/button";
 import { Separator } from "@repo/shadcn-ui/components/ui/separator";
 import {
@@ -289,12 +287,6 @@ export const PreviewShell = ({
                 label="Copy install command"
                 value={installCommand(cli, packageManager, blockPath)}
                 variant="ghost-icon"
-              />
-              <AddToKitButton
-                iconOnly
-                size="xs"
-                slug={blockPath}
-                title={prettify(blockPath)}
               />
               {/* Per block, not per page: a blocks page documents several
                   packages, so a single "Open in v0" at the top could only ever
