@@ -57,13 +57,13 @@ for (const viewport of [
       });
       await expect(title).toBeInViewport();
       const previews = gallery.locator("[data-showcase-preview]");
-      await expect(previews).toHaveCount(34);
+      await expect(previews).toHaveCount(35);
       await expect(previews.first().getByRole("link").first()).toHaveAttribute(
         "href",
         BLOCK_PREVIEW_LINK
       );
       await expect(gallery.locator("video, iframe")).toHaveCount(0);
-      await expect(previews.locator("picture")).toHaveCount(34);
+      await expect(previews.locator("picture")).toHaveCount(35);
       await expect(
         gallery.getByRole("navigation", { name: "Block categories" })
       ).toBeVisible();

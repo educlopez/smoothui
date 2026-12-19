@@ -13,7 +13,7 @@ const FOOTER_PROJECT = [
 ];
 
 const FOOTER_LINK =
-  "focus-ring state-transition inline-flex min-h-8 items-center gap-1 rounded-sm py-1 text-muted-foreground text-sm outline-none hover:text-foreground hover:decoration-brand hover:underline hover:underline-offset-4 pointer-coarse:min-h-10";
+  "focus-ring state-transition inline-flex min-h-8 items-center gap-1 rounded-sm py-1 text-muted-foreground text-sm outline-none hover:text-foreground hover:decoration-brand hover:underline hover:underline-offset-4 pointer-coarse:min-h-10 [html[data-custom-accent]_&]:hover:text-brand-ink";
 
 export function DocsFooterContent() {
   return (

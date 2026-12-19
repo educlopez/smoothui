@@ -88,33 +88,20 @@ test("photo tabs and passport remain keyboard operable", async ({ page }) => {
   await expect(passport).toHaveAttribute("aria-expanded", "true");
 });
 
-test("community logos continue cycling past five seconds with discreet accessible pause", async ({
+test("community mentions link directly to their sources by keyboard", async ({
   page,
 }) => {
   await page.goto("/");
-  const carousel = page.locator("[data-carousel-running]");
-  await carousel.scrollIntoViewIfNeeded();
-  await page.mouse.move(0, 0);
-  await expect(carousel).toHaveAttribute("data-carousel-running", "true");
-  const names = () =>
-    carousel
-      .locator("a:not([tabindex='-1'])")
-      .evaluateAll((es) =>
-        es.map((e) => e.getAttribute("aria-label")).join(",")
-      );
-  const first = await names();
-  await page.waitForTimeout(5900);
-  expect(await names()).not.toBe(first);
-  await expect(carousel).toHaveAttribute("data-carousel-running", "true");
-  const pause = carousel.getByRole("button", { name: "Pause logo animation" });
-  const bounds = await pause.boundingBox();
-  expect(bounds?.width).toBeLessThanOrEqual(1);
-  await pause.focus();
-  await page.keyboard.press("Enter");
-  await expect(carousel).toHaveAttribute("data-carousel-running", "false");
-  await expect(carousel.locator("a")).toHaveCount(7);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(carousel.locator("a")).toHaveCount(7);
+  const mentions = page.locator("#community-mentions");
+  const sources = mentions.getByRole("link");
+  await expect(sources).toHaveCount(4);
+  for (const source of await sources.all()) {
+    await expect(source).toHaveAttribute("href", /^https:\/\//);
+    await expect(source).toHaveAttribute("target", "_blank");
+    await expect(source).toHaveAttribute("rel", /noopener/);
+    await source.focus();
+    await expect(source).toBeFocused();
+  }
 });
 
 test("intrinsic showcase demos remain horizontally centered", async ({

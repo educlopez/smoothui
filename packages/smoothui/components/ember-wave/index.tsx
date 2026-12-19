@@ -132,7 +132,11 @@ function mount(
   let target = 0;
   let x = -5;
   let y = -5;
-  let aspect = 1;
+  // Pointer events can arrive before ResizeObserver delivers the first size.
+  const bounds = canvas.getBoundingClientRect();
+  const ratioAtMount =
+    bounds.width && bounds.height ? bounds.width / bounds.height : 1;
+  let aspect = Math.abs(rotation) === 90 ? 1 / ratioAtMount : ratioAtMount;
   function pulse(u: number, v: number) {
     if (settings.paused || !settings.interactive) {
       return;
