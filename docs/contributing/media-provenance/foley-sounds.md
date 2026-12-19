@@ -1,7 +1,7 @@
 # SmoothUI Foley sounds
 
 The twelve WAVs in `apps/docs/public/sounds/foley/` were generated for
-SmoothUI with ElevenLabs Sound Effects via Magnific on 2026-12-19, from
+SmoothUI on 2026-12-19, from
 original text prompts. No reference recordings or third-party samples
 were supplied. Bencho informed the catalogue coverage, not the audio.
 
