@@ -9,6 +9,7 @@ import Form, {
   FormMessage,
 } from "@repo/smoothui/components/form";
 import Input from "@repo/smoothui/components/input";
+import { useInterfaceSound } from "@repo/smoothui/components/interface-sounds";
 import Select from "@repo/smoothui/components/select";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import type React from "react";
@@ -52,6 +53,7 @@ function validate(data: FormData): FormErrors {
 }
 
 const FormDemo = () => {
+  const play = useInterfaceSound();
   const [formData, setFormData] = useState<FormData>({
     acceptTerms: false,
     email: "",
@@ -67,6 +69,7 @@ const FormDemo = () => {
     setErrors(validationErrors);
 
     const hasErrors = Object.values(validationErrors).some(Boolean);
+    play(hasErrors ? "error" : "success");
     if (!hasErrors) {
       setSubmitted(true);
     }
@@ -177,7 +180,7 @@ const FormDemo = () => {
             <FormMessage />
           </FormField>
 
-          <SmoothButton type="submit" variant="candy">
+          <SmoothButton data-sui-sound="off" type="submit" variant="candy">
             Submit
           </SmoothButton>
         </Form>

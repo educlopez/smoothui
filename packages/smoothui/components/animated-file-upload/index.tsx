@@ -16,6 +16,7 @@ export interface AnimatedFileUploadProps {
   disabled?: boolean;
   maxSize?: number;
   multiple?: boolean;
+  onFilesRejected?: (messages: readonly string[]) => void;
   onFilesSelected: (files: File[]) => void;
 }
 
@@ -137,6 +138,7 @@ function FileRow({
 
 export default function AnimatedFileUpload({
   onFilesSelected,
+  onFilesRejected,
   accept,
   multiple = true,
   maxSize,
@@ -189,6 +191,9 @@ export default function AnimatedFileUpload({
       );
     }
     setErrors(messages);
+    if (messages.length) {
+      onFilesRejected?.(messages);
+    }
     if (valid.length === 0) {
       return;
     }

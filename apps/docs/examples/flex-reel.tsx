@@ -14,7 +14,11 @@ const photos = [
 export default function FlexReelDemo() {
   return (
     <div className="grid min-h-[var(--demo-stage-height,16rem)] w-full place-items-center">
-      <FlexReel className="max-w-none" images={photos} />
+      <FlexReel
+        className="max-w-none"
+        data-sui-sound-gesture="slide"
+        images={photos}
+      />
     </div>
   );
 }

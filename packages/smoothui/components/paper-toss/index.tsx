@@ -487,6 +487,7 @@ export default function PaperToss({
                 type="button"
                 aria-label={`Toss ${fileName} into the bin`}
                 aria-disabled={phase === "flying" || phase === "sinking"}
+                data-sui-sound-gesture="drag"
                 className={cn(
                   "focus-ring absolute top-[205px] left-[105px] z-10 grid size-[62px] cursor-grab touch-none place-items-center rounded-xl outline-none active:cursor-grabbing",
                   phase === "sinking" && "z-0"

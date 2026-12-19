@@ -12,6 +12,7 @@ import {
   IconGrid2Fill24,
   IconHeartFill24,
   IconLayersFill24,
+  IconMediaPlayFill24,
   IconMenuFill24,
   IconSparkleFill24,
   IconTextFill24,
@@ -250,6 +251,10 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
                 <Link className="mobile-navbar-link" href="/playground">
                   <IconColorPaletteFill24 size={16} />
                   Playground
+                </Link>
+                <Link className="mobile-navbar-link" href="/sounds">
+                  <IconMediaPlayFill24 size={16} />
+                  Sounds
                 </Link>
                 <Link className="mobile-navbar-link" href="/blog">
                   <IconTextFill24 size={16} />

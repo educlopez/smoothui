@@ -18,6 +18,7 @@ import {
   IconGrid2Fill24,
   IconHeartFill24,
   IconLayersFill24,
+  IconMediaPlayFill24,
   IconSparkleFill24,
   IconTextFill24,
   IconUserFill24,
@@ -204,6 +205,7 @@ const resourceGroups = [
 ] as const;
 
 const resourceMore = [
+  { href: "/sounds", icon: <IconMediaPlayFill24 size={16} />, title: "Sounds" },
   {
     href: "/playground",
     icon: <IconColorPaletteFill24 size={16} />,

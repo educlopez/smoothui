@@ -322,6 +322,7 @@ export {
   InputGroupText,
 } from "./input-group";
 export { default as InteractiveImageSelector } from "./interactive-image-selector";
+export * from "./interface-sounds";
 export {
   default as InvoicePleat,
   type InvoicePleatProps,
