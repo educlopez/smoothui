@@ -1,0 +1,89 @@
+---
+title: Chart Shader Reveal
+description: Opt-in WebGL light that rides the reveal of any chart, coloured from chart roles, then wakes around the pointer. Nothing renders without WebGL or under reduced motion.
+icon: Zap
+dependencies:
+  - motion.dev
+installer: chart-shader-reveal
+---
+
+## Usage
+
+Add `ChartShaderReveal` as a child of a `LineChart` or an `AreaChart`. Remove it to turn the effect off; the chart is unchanged either way.
+
+```tsx
+import ChartShaderReveal from "@repo/smoothui/components/chart-shader-reveal";
+
+<AreaChart aria-label="Weekly downloads since launch" data={rows}>
+  <Area dataKey="downloads" />
+  <ChartShaderReveal effect="aurora" />
+</AreaChart>
+```
+
+- `effect`: `aurora`, `strings`, `electric`, `glitch` or `matrix`. Tune each one through `fx`; `SHADER_REVEAL_EFFECT_PARAMS` lists every setting with its range and default.
+- `palette`: `chart` (chart-1 to chart-4), `series` (each mark in its own role) or four roles of your own.
+- `blend`: `plus-lighter` adds light and suits dark surfaces; `normal` suits light ones.
+- `fill={false}` lights only the strokes, for line charts.
+- `still` draws one frozen, lit frame for screenshots and social cards.
+
+Use it on a landing, a demo or a launch report where the reveal is a moment, never on a working dashboard.
+
+### Any chart: `ShaderReveal`
+
+`ShaderReveal` is the same light for every other chart: bar, pie, ring, radial, radar, sunburst, gauge, funnel, sankey, heatmap, gantt and choropleth. Put it among the chart's children. It needs no chart context: it finds the chart's SVG from where it sits, sweeps the light across the marks while they first appear, then wakes around the pointer. `ChartShaderReveal` hands over to it outside a line or area chart, so either name works anywhere.
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<BarChart aria-label="Revenue by month" data={rows} xDataKey="month">
+  <Bar dataKey="revenue" />
+  <ShaderReveal blend="normal" effect="electric" />
+</BarChart>
+```
+
+- `marks`: CSS selector of the marks to light. Defaults to `SHADER_REVEAL_MARKS`, every element a chart marks with `data-mark` (or `data-chart-mark`) minus its chrome: labels, ticks, axes, grids, tracks and legends.
+- `trackChanges`: sweep again when the marks change, such as new data.
+- `seriesColor`: the role for `palette="series"` where a mark's paint cannot be read, such as a pattern or dither fill.
+- `affect`: also light the grid, the `ChartBackground` or the crosshair.
+`ShaderStage` is an optional `position: relative` wrapper; `disabled` on it turns every reveal inside off. Capture mode does not need it.
+
+## Modes
+
+`mode` sets how the effect reaches the screen. Both components take it.
+
+- `overlay` draws the light on a canvas over the chart. The chart's own pixels never move. It works wherever WebGL does.
+- `capture` draws the chart itself through the shader, so the light can bend it: the front ripples the marks it crosses, the pointer's pool magnifies them and `glitch` tears whole rows. `distort` sets how far, from 0 (still) to 2. Where the browser cannot capture, it draws the overlay instead.
+- `auto`, the default, uses capture where the browser supports it and the overlay elsewhere. It skips capture on Android.
+
+Capture uses HTML-in-Canvas: an inert, hidden copy of the chart's SVG sits in a `content="drawable"` canvas, and each paint of it is uploaded as a texture. The real chart is never moved. While the light is on, the copy stands in for it on screen and the real SVG is made transparent, so it still takes the pointer, keeps keyboard focus and stays in the accessibility tree. When the light rests, goes off screen or capture fails, the real SVG is shown again. HTML tooltips are not captured and stay sharp above the effect.
+
+`still` always draws the overlay, so a frozen frame never hides the live chart.
+
+### Browser support
+
+| Browser | Mode used by `auto` |
+| --- | --- |
+| Chrome and Edge with `drawElementImage` (Chrome 159 ships it without a flag) | capture |
+| Chrome on Android | overlay |
+| Safari, Firefox, older Chrome | overlay |
+
+`supportsHtmlInCanvas()` reports whether the API is present. Capture replaces the chart only after a first paint succeeds; until then, and if it never does, you see the overlay over the real chart. The rendered canvas carries `data-mode` (`capture` or `overlay`) and, while the copy is on screen, `data-capture="drawable"`.
+
+## Motion
+
+- The light follows the chart's own reveal, lingers briefly, then rests. After that it wakes only around the pointer and goes out five seconds after the pointer last moved. No loop runs longer than five seconds without input.
+- It stops while the chart is off screen.
+- Under `prefers-reduced-motion` it draws nothing, unless `still` is set.
+- Where WebGL is missing or the shader fails to build, it renders nothing and the chart stays as it is. The WebGL context is released on unmount, so a page with many charts does not run out of contexts.
+
+## Accessibility
+
+The light is a canvas hidden from assistive technology and does not take pointer events. The chart's keyboard group, tooltip and announcements are unchanged. In capture mode the copy of the chart is `inert` and hidden from assistive technology; the real chart stays the only interactive, announced tree. `ShaderReveal` places a hidden, empty anchor in the chart to find it; it is not exposed to assistive technology either.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/chart-shader-reveal/index.tsx" name="ChartShaderRevealProps" />
+
+### ShaderReveal
+
+<AutoTypeTable path="../../packages/smoothui/components/chart-shader-reveal/index.tsx" name="ShaderRevealProps" />

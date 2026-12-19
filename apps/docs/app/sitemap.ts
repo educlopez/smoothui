@@ -66,6 +66,11 @@ const getPriority = (url: string): number => {
     return popularComponents.has(slug) ? 0.7 : 0.6;
   }
 
+  // Chart pages
+  if (url.startsWith("/docs/charts")) {
+    return url === "/docs/charts" ? 0.8 : 0.6;
+  }
+
   // Primitive pages (owned headless layer)
   if (url.startsWith("/docs/primitives")) {
     return url === "/docs/primitives" ? 0.8 : 0.7;

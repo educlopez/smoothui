@@ -1,0 +1,124 @@
+---
+title: Charts
+description: "{{charts}} composable, animated charts on SmoothUI tokens. One root holds the data, parts draw the grid, axes, series, tooltip and legend, and every chart works by keyboard and screen reader."
+full: true
+---
+
+<ChartsGallery />
+
+## How a chart is built
+
+A chart is a **root** plus **parts**. The root owns the data, the scales, the formatting, the motion and the accessibility. Each part is a child that draws one thing: a grid, an axis, a series, a tooltip, a legend or an annotation. Leave a part out and it is not drawn; add one and it reads everything it needs from the root.
+
+```tsx
+<LineChart
+  data={revenue}
+  xDataKey="date"
+  summary="Revenue rose 18% over the quarter, ahead of target from March."
+  valueFormat={{ style: "currency", currency: "USD" }}
+>
+  <ChartGrid />
+  <ChartXAxis />
+  <ChartYAxis />
+  <Line dataKey="revenue" />
+  <Line dataKey="target" color="comparison" />
+  <ChartTooltip />
+  <ChartLegend />
+</LineChart>
+```
+
+The same parts work under every cartesian root (`LineChart`, `AreaChart`, `BarChart`, `ScatterChart`, `ComposedChart`, `WaterfallChart`, `BoxPlotChart`, `CandlestickChart`), so a grid or a tooltip looks and behaves the same in each. Radial and flow charts (`PieChart`, `RingChart`, `RadialChart`, `SunburstChart`, `RadarChart`, `SankeyChart`, `FunnelChart`) keep the same contract for colour, formatting, states, motion and keyboard, with parts that fit their geometry.
+
+## Colour roles
+
+A chart never takes a CSS colour. It takes a **role**, and the theme decides the value in light and dark mode.
+
+| Role | Use it for |
+|---|---|
+| `chart-1` … `chart-6` | Series, in order. Without a `color` prop, a series takes the next position. `chart-1` is the brand pink |
+| `comparison` | A target, last period or benchmark: the line you compare against |
+| `positive` / `negative` | Gains and losses, such as waterfall steps, candlesticks and profit-and-loss lines |
+| `foreground` / `muted` | Chrome: labels, rules, empty tracks |
+
+The six palette positions were picked to stay distinguishable under protan, deutan and tritan simulation. Past six series, group the rest into "Other" or split the chart: a seventh colour does not help anyone read it. Sequential (heatmap, choropleth) and diverging scales are built from the same roles.
+
+## Formatting
+
+Every root takes the same formatting props, and one setting feeds the axis ticks, the tooltip, the legend and the screen reader announcement:
+
+- `locale`: a BCP 47 locale for numbers and dates. Defaults to the browser language.
+- `valueFormat`: number options (`number`, `currency`, `percent`, `duration`, `bytes`). Ticks use the compact form (`12.4K`); tooltips use the full one.
+- `formatValue`: a function that wins over `valueFormat`.
+- `xFormat` / `formatX`: the same pair for dates and categories.
+
+## States
+
+Pass `status` instead of swapping the chart for a placeholder. The chart keeps its frame and its height, so the page does not jump when data arrives.
+
+| `status` | What it draws |
+|---|---|
+| `ready` | The plot (default) |
+| `loading` | A skeleton in the chart's own shape, with `aria-busy` |
+| `empty` | A short message that there is nothing to plot |
+| `error` | A message and, when you pass `onRetry`, a retry button |
+
+## Motion
+
+Charts use the shared SmoothUI durations and easings: marks reveal on first view, new data morphs from the old values instead of redrawing, and the value axis tweens to its new range. The tooltip and hover emphasis follow the pointer within a fast UI duration. Under `prefers-reduced-motion`, every chart renders at rest: no reveal, no morph, no tween. Changing `revealSignature` replays the reveal; keep it stable while data updates so the chart morphs.
+
+## Keyboard and screen readers
+
+- The plot is one focus stop with the SmoothUI focus ring. Arrow keys move between points (left and right, or up and down on horizontal charts), `Home` and `End` jump to the ends, and `Escape` leaves.
+- The active point is announced through a live region, written with the same formatters as the tooltip.
+- `summary` describes the chart in a sentence and is linked with `aria-describedby`. Write what the chart shows, not what it is: "Revenue rose 18% over the quarter", not "A line chart of revenue".
+- `messages` replaces any of the English strings (keyboard hint, announcement, states) for other languages.
+- Set `interactive={false}` for a purely decorative chart; it drops the focus stop and the tooltip.
+
+## Which chart
+
+Start from the question the reader is asking.
+
+- **How does a value change over time?**
+  - One to six measures over an ordered axis: [`LineChart`](/docs/charts/line-chart).
+  - The filled volume or a total made of parts is the point: [`AreaChart`](/docs/charts/area-chart), stacked or expanded to 100%.
+  - Data that arrives while you watch: [`LiveLineChart`](/docs/charts/live-line-chart).
+  - Above or below a baseline, with gains and losses coloured: [`ProfitLossLine`](/docs/charts/profit-loss-line).
+  - Open, high, low and close per period: [`CandlestickChart`](/docs/charts/candlestick-chart).
+  - A trend beside a number, with no axes: a stat with [`LineSparkline`](/docs/charts/sparkline), [`AreaSparkline`](/docs/charts/sparkline) or [`BarSparkline`](/docs/charts/sparkline).
+- **How do categories compare?**
+  - A value across categories or a few periods: [`BarChart`](/docs/charts/bar-chart) (vertical, or horizontal for long labels).
+  - Bars and a line on one plot, such as volume and rate: [`ComposedChart`](/docs/charts/composed-chart).
+  - Several measures per item on one scale: [`RadarChart`](/docs/charts/radar-chart).
+  - How a starting total becomes an ending total: [`WaterfallChart`](/docs/charts/waterfall-chart).
+- **What is the share of a whole?**
+  - A few parts of one total: [`PieChart`](/docs/charts/pie-chart), or [`RingChart`](/docs/charts/ring-chart) with the total in the centre.
+  - Progress of several measures toward their own targets: [`RadialChart`](/docs/charts/radial-chart).
+  - One value against a range or target: [`Gauge`](/docs/charts/gauge).
+  - Parts nested inside parts: [`SunburstChart`](/docs/charts/sunburst-chart).
+- **How does something flow or move through steps?**
+  - Drop-off through ordered stages: [`FunnelChart`](/docs/charts/funnel-chart).
+  - Quantities moving between sources and destinations: [`SankeyChart`](/docs/charts/sankey-chart).
+  - Tasks across time, with their spans and dependencies: [`GanttChart`](/docs/charts/gantt-chart).
+- **How are values spread out?**
+  - Relation between two measures across many items: [`ScatterChart`](/docs/charts/scatter-chart).
+  - The spread of a measure per group (median, quartiles, outliers): [`BoxPlotChart`](/docs/charts/box-plot-chart).
+  - Intensity across two dimensions, such as hour by weekday or a GitHub-style year of activity: [`HeatmapChart`](/docs/charts/heatmap-chart).
+  - A value per region: [`ChoroplethChart`](/docs/charts/choropleth-chart).
+- **Does the chart need to carry a brand moment?**
+  - Reveal a chart through a shader: [`ChartShaderReveal`](/docs/charts/chart-shader-reveal).
+  - A line drawn by moving particles: [`ParticleLine`](/docs/charts/particle-line).
+  - A dithered fill for retro or print-like surfaces: [`ChartDitherPattern`](/docs/charts/chart-dither-pattern), or the `dither` effect on the cartesian charts, such as [`AreaChart`](/docs/charts/area-chart).
+
+Use an effect chart where the chart is the hero of the surface, not in a dense dashboard where people need to read exact values.
+
+## Parts
+
+Parts are shared by every chart that can use them, so you learn them once.
+
+| Part | What it draws |
+|---|---|
+| `ChartGrid` | Horizontal and vertical rules behind the plot |
+| `ChartXAxis` / `ChartYAxis` | Ticks and labels, formatted by the root |
+| `ChartTooltip` | The active point's values, following pointer and keyboard |
+| `ChartLegend` | Series names and colours; can toggle series |
+| Annotations | Reference lines, bands, areas, markers and callouts that mark a target, a period or an event |

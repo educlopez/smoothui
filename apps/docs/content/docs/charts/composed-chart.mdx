@@ -1,0 +1,104 @@
+---
+title: Composed Chart
+description: "Bars, lines and areas on one shared axis, with a second value axis when the units differ."
+icon: BarChart2
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: composed-chart
+---
+
+## Usage
+
+```tsx
+import { ChartGrid, ChartLegend, ChartTooltip, ChartXAxis, ChartYAxis } from "@repo/smoothui/components/chart";
+import ComposedChart, { Line, SeriesBar } from "@repo/smoothui/components/composed-chart";
+
+<ComposedChart aria-label="Orders and conversion" data={rows} summary="Orders and conversion rise together.">
+  <ChartGrid />
+  <SeriesBar dataKey="orders" name="Orders" />
+  <Line color="chart-2" dataKey="conversion" name="Conversion" yAxisId="right" />
+  <ChartXAxis />
+  <ChartYAxis />
+  <ChartYAxis yAxisId="right" />
+  <ChartTooltip />
+  <ChartLegend />
+</ComposedChart>
+```
+
+`SeriesBar` draws columns on the same time or number axis as the lines around it, with a 6px corner away from the baseline. `Line`, `Area` and `Scatter` come re-exported from their own charts, and `Candlestick` and `ProfitLossLine` work here too. Give a series `yAxisId="right"` and add a matching `ChartYAxis` to plot it on a second scale; an id with no axis is a hidden scale, handy for volume bars. With any bars, the x axis is inset by half a row so the first and last columns clear the edges.
+
+Keep a composed chart to two measures; past that, small multiples read better.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the plot as one group |
+| Arrow keys | Move to the previous or next row |
+| `Home` / `End` | Jump to the first or last row |
+| `Escape` | Clears the active row |
+
+### Screen Reader
+
+- The plot is a `role="group"` named by `aria-label` and described by `summary`, so give every chart both.
+- A polite live region (`role="status"`) reads the active row as you move: its row and the value of every series in it.
+- The SVG marks are `aria-hidden`; the tooltip repeats what the live region already says.
+- Loading, empty and error states replace the plot with a labelled state, and the error state has a retry button.
+
+### Reduced Motion
+
+Under `prefers-reduced-motion` the chart renders at rest: no reveal, no morph between data sets and no hover easing.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a mark's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice. `SeriesBar` takes a role or any paint in `fill`; `Area` and `Line` take one too.
+
+**Dither.** A linear `ChartDitherPattern` on the bars, solid at the top of the plot and thinning toward the base:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<ComposedChart data={rows}>
+  <ChartDitherPattern color="chart-1" from={1} id="orders-dither" kind="linear" to={0.15} />
+  <SeriesBar dataKey="orders" fill="url(#orders-dither)" />
+  <Line dataKey="conversion" yAxisId="right" />
+</ComposedChart>;
+```
+
+**Pattern.** A `PatternPreset` on the bars:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<ComposedChart data={rows}>
+  <PatternPreset color="chart-1" id="orders-lines" preset="diagonal-up-dense" />
+  <SeriesBar dataKey="orders" fill="url(#orders-lines)" />
+</ComposedChart>;
+```
+
+**Shader reveal.** `ChartShaderReveal` rides the chart's reveal with a WebGL light, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import ChartShaderReveal from "@repo/smoothui/components/chart-shader-reveal";
+
+<ComposedChart data={rows}>
+  <SeriesBar dataKey="orders" />
+  <Line dataKey="conversion" yAxisId="right" />
+  <ChartShaderReveal blend="normal" effect="aurora" />
+</ComposedChart>;
+```
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/composed-chart/index.tsx"
+  name="ComposedChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/composed-chart/index.tsx"
+  name="SeriesBarProps"
+/>

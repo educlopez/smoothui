@@ -7,6 +7,7 @@ import Link from "next/link";
 import {
   IconBoltFill24,
   IconBoxFill24,
+  IconChartLine2Fill24,
   IconColorPaletteFill24,
   IconCompassFill24,
   IconGrid2Fill24,
@@ -153,6 +154,9 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
                 </Link>
                 <Link className="mobile-navbar-link" href="/docs/transitions">
                   <IconGrid2Fill24 size={16} /> Transitions
+                </Link>
+                <Link className="mobile-navbar-link" href="/docs/charts">
+                  <IconChartLine2Fill24 size={16} /> Charts
                 </Link>
               </div>
             </motion.div>

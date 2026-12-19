@@ -1,0 +1,48 @@
+{
+  "name": "@repo/radial-chart",
+  "description": "Radial charts on a polar plane: bars, stacked rings, dot bars, lines and areas around a circle, with an angular axis, scrubber, markers, legend and centre readout. Built on the SmoothUI polar core.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "d3-scale": "4.0.2",
+    "d3-shape": "3.2.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/polar-chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "radial-chart",
+      "polar",
+      "radial-bar",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Seasonal pattern across the months of a year",
+      "Progress bars bent into a ring",
+      "Hour-of-day activity clock"
+    ],
+    "compositionHints": [
+      "Compose RadialBar, RadialLine, RadialArea or RadialRingBar with RadialAxis and RadialCenter",
+      "One valueFormat feeds the centre, the scrubber and the live announcement",
+      "Parts read the chart through useRadialChart"
+    ],
+    "hasReducedMotion": true
+  }
+}

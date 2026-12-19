@@ -50,11 +50,16 @@ export function useComponentFilter() {
   return use(Filters);
 }
 const prefix = "/docs/components/";
+// Charts are catalogue entries too: same slugs, same New/Updated badges, but
+// their own section, so they stay out of the component sidebar filters.
+const badgePrefixes = [prefix, "/docs/charts/"] as const;
 export function ComponentBrowser({
   entries,
+  chartEntries = [],
   children,
 }: {
   entries: CatalogueEntry[];
+  chartEntries?: CatalogueEntry[];
   children: ReactNode;
 }) {
   const path = usePathname();
@@ -72,9 +77,11 @@ export function ComponentBrowser({
   const changes = useMemo(
     () =>
       new Map(
-        entries.flatMap((e) => (e.change ? [[e.slug, e.change] as const] : []))
+        [...entries, ...chartEntries].flatMap((e) =>
+          e.change ? [[e.slug, e.change] as const] : []
+        )
       ),
-    [entries]
+    [entries, chartEntries]
   );
   const value = useMemo(() => {
     if (!active) {
@@ -371,9 +378,9 @@ export function ChangeBadge({
   card?: boolean;
 }) {
   const changes = useComponentChanges();
-  const change = href?.startsWith(prefix)
-    ? changes.get(href.slice(prefix.length))
-    : undefined;
+  const section = badgePrefixes.find((entry) => href?.startsWith(entry));
+  const change =
+    href && section ? changes.get(href.slice(section.length)) : undefined;
   if (!change) {
     return null;
   }

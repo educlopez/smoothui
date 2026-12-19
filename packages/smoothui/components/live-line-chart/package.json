@@ -1,0 +1,49 @@
+{
+  "name": "@repo/live-line-chart",
+  "description": "A line that streams new points in real time and scrolls a time window, with a live dot, a pause button and a quiet announcement of the latest value. Stops off-screen and under reduced motion.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "d3-scale": "4.0.2",
+    "d3-shape": "3.2.0",
+    "motion": "^12.23.25",
+    "lucide-react": "^0.545.0",
+    "@repo/smoothui-utils": "workspace:*",
+    "@repo/scatter-chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "live",
+      "real-time",
+      "streaming",
+      "line-chart",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Live requests per second",
+      "A price ticker",
+      "Sensor readings"
+    ],
+    "compositionHints": [
+      "Feed points with a time and a value; the window scrolls on its own",
+      "Compose LiveLine, LiveXAxis, LiveYAxis and LiveGrid as children"
+    ],
+    "hasReducedMotion": true
+  }
+}

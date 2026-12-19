@@ -59,6 +59,20 @@ export const recipes = new Map([
     },
   ],
   [
+    "template-dashboard-template",
+    {
+      frameMs: 60,
+      kind: "click",
+      minDelta: 0.001,
+      ms: 4400,
+      name: "Customers",
+      thenClicks: [
+        { delay: 1300, name: "Settings" },
+        { delay: 1300, name: "Overview" },
+      ],
+    },
+  ],
+  [
     "attachment-fill",
     {
       fixture: "glacial-lagoon.webp",
@@ -1224,7 +1238,6 @@ for (const slug of [
   "drawing-cursor",
   "svg-clip-mask",
   "dither-image",
-  "dither-chart",
   "animated-avatar-group",
   "product-card",
   "apple-invites",
@@ -1254,7 +1267,6 @@ for (const slug of [
   "arcade-pixel",
   "animated-tags",
   "github-stars-animation",
-  "contribution-graph",
   "breakpoint-indicator",
   "kinetic-center-build",
   "shader-tint",
@@ -1405,7 +1417,6 @@ for (const [slug, step] of [
   ],
   ["animated-avatar-group", { kind: "hover", selector: '[role="group"]' }],
   ["product-card", { ...click(/Add Ivory runner to wishlist/), zoom: 0.82 }],
-  ["contribution-graph", { kind: "pointer", ms: 2650 }],
   ["ascii-render", { kind: "scroll", ms: 2600 }],
   ["progressive-blur", { kind: "scroll", ms: 2850 }],
 ]) {
@@ -1441,13 +1452,6 @@ recipes.set("gravity-stars", { kind: "pointer", ms: 4200, requireWebgl: true });
 recipes.set(
   "gravity-letters",
   decisive({ kind: "focus", selector: '[tabindex="0"]' })
-);
-recipes.set(
-  "contribution-graph",
-  decisive({
-    kind: "hover",
-    selector: "tbody tr:nth-child(3) td:nth-child(10)",
-  })
 );
 recipes.set("breakpoint-indicator", {
   kind: "reflow",
@@ -1792,3 +1796,39 @@ recipes.set("video-ambient", {
   mode: "example",
   ms: 4300,
 });
+
+// Charts: the pointer sweeps the plot so the crosshair and tooltip move.
+for (const slug of [
+  "area-chart",
+  "bar-chart",
+  "box-plot-chart",
+  "candlestick-chart",
+  "chart",
+  "chart-dither-pattern",
+  "choropleth-chart",
+  "composed-chart",
+  "funnel-chart",
+  "gantt-chart",
+  "gauge",
+  "heatmap-chart",
+  "line-chart",
+  "live-line-chart",
+  "particle-line",
+  "pie-chart",
+  "profit-loss-line",
+  "radar-chart",
+  "radial-chart",
+  "ring-chart",
+  "sankey-chart",
+  "scatter-chart",
+  "sparkline",
+  "sunburst-chart",
+  "waterfall-chart",
+]) {
+  recipes.set(slug, { kind: "pointer", ms: 2800, selector: "svg" });
+}
+// Heavier scenes take longer per screenshot; a longer window keeps enough frames.
+for (const slug of ["area-chart", "chart", "choropleth-chart"]) {
+  recipes.set(slug, { kind: "pointer", ms: 4600, selector: "svg" });
+}
+recipes.set("chart-shader-reveal", { kind: "pointer", ms: 4600 });

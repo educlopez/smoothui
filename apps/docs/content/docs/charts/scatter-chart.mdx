@@ -1,0 +1,100 @@
+---
+title: Scatter Chart
+description: "Points placed by two values, one series per colour, for correlation and clusters. Jitter spreads points that share an x value."
+icon: Grid3x3
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: scatter-chart
+---
+
+## Usage
+
+```tsx
+import { ChartGrid, ChartLegend, ChartTooltip, ChartXAxis, ChartYAxis } from "@repo/smoothui/components/chart";
+import ScatterChart, { Scatter } from "@repo/smoothui/components/scatter-chart";
+
+<ScatterChart aria-label="Deal size against cycle length" data={rows} summary="Bigger deals take longer." xDataKey="cycle">
+  <ChartGrid />
+  <Scatter dataKey="midMarket" name="Mid-market" />
+  <Scatter dataKey="enterprise" name="Enterprise" radius={6} />
+  <ChartXAxis />
+  <ChartYAxis />
+  <ChartTooltip />
+  <ChartLegend />
+</ScatterChart>
+```
+
+Each row is one x value (`xDataKey`, `date` by default) and each `Scatter` child reads its own key; leave a key `null` where a series has no point. While one point is active the others fade (`inactiveMode="blur"` blurs them as well) and the active point grows. `yGradient` colours the dots by height, and `jitter` spreads points that share an x value into a strip, with a seeded pattern that never moves between renders.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the plot as one group |
+| Arrow keys | Move to the previous or next point |
+| `Home` / `End` | Jump to the first or last point |
+| `Escape` | Clears the active point |
+
+### Screen Reader
+
+- The plot is a `role="group"` named by `aria-label` and described by `summary`, so give every chart both.
+- A polite live region (`role="status"`) reads the active point as you move: its x value and the value of every series at it.
+- The SVG marks are `aria-hidden`; the tooltip repeats what the live region already says.
+- Loading, empty and error states replace the plot with a labelled state, and the error state has a retry button.
+
+### Reduced Motion
+
+Under `prefers-reduced-motion` the chart renders at rest: no reveal, no morph between data sets and no hover easing.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a mark's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice. `Scatter` takes a role or any paint in `fill`; a ring (`strokeWidth`) keeps textured points readable.
+
+**Dither.** A flat `ChartDitherPattern`, one pattern per series colour (ids `${id}-0`, `${id}-1`):
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<ScatterChart data={rows} xDataKey="cycle">
+  <ChartDitherPattern cell={2} colors={["chart-1", "chart-2"]} from={0.55} id="deals" kind="flat" />
+  <Scatter dataKey="midMarket" fill="url(#deals-0)" radius={8} strokeWidth={1} />
+  <Scatter dataKey="enterprise" fill="url(#deals-1)" radius={10} strokeWidth={1} />
+</ScatterChart>;
+```
+
+**Pattern.** A `PatternPreset` per series:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<ScatterChart data={rows} xDataKey="cycle">
+  <PatternPreset color="chart-1" id="mid-lines" preset="diagonal-up-dense" />
+  <Scatter dataKey="midMarket" fill="url(#mid-lines)" radius={8} strokeWidth={1} />
+</ScatterChart>;
+```
+
+**Shader reveal.** `ChartShaderReveal` rides the chart's reveal with a WebGL light, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import ChartShaderReveal from "@repo/smoothui/components/chart-shader-reveal";
+
+<ScatterChart data={rows} xDataKey="cycle">
+  <Scatter dataKey="midMarket" />
+  <ChartShaderReveal blend="normal" effect="matrix" />
+</ScatterChart>;
+```
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/scatter-chart/index.tsx"
+  name="ScatterChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/scatter-chart/index.tsx"
+  name="ScatterProps"
+/>

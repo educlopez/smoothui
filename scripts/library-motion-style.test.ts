@@ -21,7 +21,7 @@ const REDUCED_MOTION_ALLOWLIST: Record<string, string> = {
 };
 
 const USE_REDUCED_MOTION_CALL =
-  /\b(?:useReducedMotion|useHydrationSafeReducedMotion)\s*\(/;
+  /\b(?:useReducedMotion|useHydrationSafeReducedMotion|useChartReducedMotion)\s*\(/;
 
 const FORBIDDEN_PATTERNS: readonly [string, RegExp][] = [
   [

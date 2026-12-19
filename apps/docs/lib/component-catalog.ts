@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { docsHrefForSlug } from "@docs/lib/docs-href";
 import type {
   BlockMeta,
   BlockType,
@@ -175,7 +176,7 @@ const buildComponentMeta = async (
     dependencies: filteredDeps,
     description: (pkg.description as string) ?? "",
     displayName: toPascalCase(name),
-    docUrl: `${BASE_URL}/docs/components/${name}`,
+    docUrl: `${BASE_URL}${docsHrefForSlug(name) ?? `/docs/components/${name}`}`,
     hasReducedMotion: meta.hasReducedMotion,
     installCommand: `npx shadcn@latest add ${BASE_URL}/r/${name}.json`,
     name,

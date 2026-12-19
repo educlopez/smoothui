@@ -16,6 +16,7 @@ import {
 import {
   IconArrowRightFill24,
   IconBoltFill24,
+  IconChartLine2Fill24,
   IconColorPaletteFill24,
   IconCompassFill24,
   IconGrid2Fill24,
@@ -81,6 +82,11 @@ const componentMore = [
     href: "/docs/transitions",
     icon: <IconBoltFill24 size={16} />,
     title: "Transitions",
+  },
+  {
+    href: "/docs/charts",
+    icon: <IconChartLine2Fill24 size={16} />,
+    title: "Charts",
   },
   {
     href: "/docs/components/coverflow-carousel",

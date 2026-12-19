@@ -1,0 +1,131 @@
+---
+title: Radar Chart
+description: Several series compared across the same metrics on a spider grid, with axis labels and keyboard exploration of metrics and series.
+icon: Navigation
+dependencies:
+  - motion.dev
+installer: radar-chart
+---
+
+## Usage
+
+Pass the metrics (the spokes) and one datum per series with a value for each metric key. Compose `RadarGrid`, `RadarAxis`, `RadarLabels` and one `RadarArea` per series; later areas draw on top.
+
+```tsx
+import RadarChart, {
+  RadarArea,
+  RadarAxis,
+  RadarGrid,
+  RadarLabels,
+} from "@repo/smoothui/components/radar-chart";
+
+const metrics = [
+  { key: "quality", label: "Quality" },
+  { key: "delivery", label: "On-time delivery" },
+  { key: "cost", label: "Cost" },
+  { key: "service", label: "Service" },
+];
+
+const suppliers = [
+  { label: "Northwind", values: { quality: 88, delivery: 72, cost: 64, service: 81 } },
+  { label: "Contoso", values: { quality: 70, delivery: 90, cost: 85, service: 62 } },
+];
+
+<RadarChart aria-label="Supplier scorecard" data={suppliers} metrics={metrics}>
+  <RadarGrid />
+  <RadarAxis />
+  <RadarLabels />
+  <RadarArea color="comparison" index={1} showPoints={false} />
+  <RadarArea index={0} />
+</RadarChart>;
+```
+
+Five to eight metrics read best. Use the `comparison` colour for a benchmark so the series in focus keeps the palette colour.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities. Dither is a prop on the mark; for a pattern, put the definition among the chart's children and point a polygon's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+`fill` replaces the translucent role of a `RadarArea`; the outline keeps the role.
+
+**Dither.** Set `dither` on each area. The ramp runs from the chart's centre to its outer level, sparse at the centre and dense toward high scores, and follows the chart's radius at any size. Options follow bklit's dither utilities: `cell`, `gap`, `gamma`, `matrix`, `tint`, `from`, `to` and `kind`:
+
+```tsx
+<RadarChart data={suppliers} metrics={metrics}>
+  <RadarGrid />
+  <RadarArea color="comparison" dither index={1} />
+  <RadarArea dither index={0} />
+</RadarChart>;
+```
+
+**Pattern.** A `PatternPreset` in the series role:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<RadarChart data={suppliers} metrics={metrics}>
+  <PatternPreset color="chart-1" id="suppliers-lines" opacity={0.7} preset="diagonal-up" />
+  <RadarArea fill="url(#suppliers-lines)" index={0} />
+</RadarChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the polygons as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<RadarChart data={suppliers} metrics={metrics}>
+  <RadarGrid />
+  <RadarArea index={0} />
+  <ShaderReveal blend="normal" effect="aurora" />
+</RadarChart>;
+```
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radar-chart/index.tsx"
+  name="RadarChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radar-chart/index.tsx"
+  name="RadarAreaProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radar-chart/index.tsx"
+  name="RadarGridProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radar-chart/index.tsx"
+  name="RadarAxisProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radar-chart/index.tsx"
+  name="RadarLabelsProps"
+/>
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the chart as one group |
+| `ArrowRight` / `ArrowLeft` | Next or previous metric |
+| `ArrowDown` / `ArrowUp` | Next or previous series |
+| `Home` / `End` | First or last metric |
+| `Escape` | Clears the active metric and series |
+
+### Screen Reader
+
+- The plot is a `group` labelled by `aria-label` and described by `summary` and the keyboard hint (`radarKeyboardHint` in `messages`).
+- A polite live region reads the active metric with each series value.
+- `loading`, `empty` and `error` states replace the plot with a labelled state.
+
+### Reduced Motion
+
+With `prefers-reduced-motion`, the areas appear at full size and hover emphasis is instant.

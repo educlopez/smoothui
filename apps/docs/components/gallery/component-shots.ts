@@ -31,6 +31,7 @@ import appDownloadStack from "./covers/components/app-download-stack.webp";
 import appleInvites from "./covers/components/apple-invites.webp";
 import apricotVeil from "./covers/components/apricot-veil.webp";
 import arcadePixel from "./covers/components/arcade-pixel.webp";
+import areaChart from "./covers/components/area-chart.webp";
 import asciiRender from "./covers/components/ascii-render.webp";
 import asciiWake from "./covers/components/ascii-wake.webp";
 import assemblyLoader from "./covers/components/assembly-loader.webp";
@@ -38,6 +39,7 @@ import attachmentFill from "./covers/components/attachment-fill.webp";
 import auroraCurtain from "./covers/components/aurora-curtain.webp";
 import authForm from "./covers/components/auth-form.webp";
 import backplateComposer from "./covers/components/backplate-composer.webp";
+import barChart from "./covers/components/bar-chart.webp";
 import barcodeScan from "./covers/components/barcode-scan.webp";
 import blurOutUp from "./covers/components/blur-out-up.webp";
 import bokehFlight from "./covers/components/bokeh-flight.webp";
@@ -45,12 +47,18 @@ import book from "./covers/components/book.webp";
 import borderBeam from "./covers/components/border-beam.webp";
 import bottomUpLetters from "./covers/components/bottom-up-letters.webp";
 import bowSlider from "./covers/components/bow-slider.webp";
+import boxPlotChart from "./covers/components/box-plot-chart.webp";
 import breakableVinyl from "./covers/components/breakable-vinyl.webp";
 import breakpointIndicator from "./covers/components/breakpoint-indicator.webp";
 import buttonCopy from "./covers/components/button-copy.webp";
+import candlestickChart from "./covers/components/candlestick-chart.webp";
 import cardSwipeDeck from "./covers/components/card-swipe-deck.webp";
 import ceramicTide from "./covers/components/ceramic-tide.webp";
 import certificateStack from "./covers/components/certificate-stack.webp";
+import chart from "./covers/components/chart.webp";
+import chartDitherPattern from "./covers/components/chart-dither-pattern.webp";
+import chartShaderReveal from "./covers/components/chart-shader-reveal.webp";
+import choroplethChart from "./covers/components/choropleth-chart.webp";
 import chromaBlurTransition from "./covers/components/chroma-blur-transition.webp";
 import chromaVault from "./covers/components/chroma-vault.webp";
 import cinderCard from "./covers/components/cinder-card.webp";
@@ -58,9 +66,9 @@ import citeDeck from "./covers/components/cite-deck.webp";
 import clipCornersButton from "./covers/components/clip-corners-button.webp";
 import clothDrape from "./covers/components/cloth-drape.webp";
 import colourWindow from "./covers/components/colour-window.webp";
+import composedChart from "./covers/components/composed-chart.webp";
 import contactCursor from "./covers/components/contact-cursor.webp";
 import contentSkeleton from "./covers/components/content-skeleton.webp";
-import contributionGraph from "./covers/components/contribution-graph.webp";
 import cornerTabs from "./covers/components/corner-tabs.webp";
 import countBadge from "./covers/components/count-badge.webp";
 import countryPicker from "./covers/components/country-picker.webp";
@@ -74,7 +82,6 @@ import detentDial from "./covers/components/detent-dial.webp";
 import detentPicker from "./covers/components/detent-picker.webp";
 import digitRoll from "./covers/components/digit-roll.webp";
 import dimensionFrame from "./covers/components/dimension-frame.webp";
-import ditherChart from "./covers/components/dither-chart.webp";
 import ditherImage from "./covers/components/dither-image.webp";
 import dock from "./covers/components/dock.webp";
 import dockLedger from "./covers/components/dock-ledger.webp";
@@ -118,6 +125,9 @@ import folderCascade from "./covers/components/folder-cascade.webp";
 import folderReveal from "./covers/components/folder-reveal.webp";
 import foldingAtlas from "./covers/components/folding-atlas.webp";
 import form from "./covers/components/form.webp";
+import funnelChart from "./covers/components/funnel-chart.webp";
+import ganttChart from "./covers/components/gantt-chart.webp";
+import gauge from "./covers/components/gauge.webp";
 import gelType from "./covers/components/gel-type.webp";
 import githubStarsAnimation from "./covers/components/github-stars-animation.webp";
 import glassCard from "./covers/components/glass-card.webp";
@@ -128,6 +138,7 @@ import gooeyPopover from "./covers/components/gooey-popover.webp";
 import gravityLetters from "./covers/components/gravity-letters.webp";
 import gravityStars from "./covers/components/gravity-stars.webp";
 import gridLoader from "./covers/components/grid-loader.webp";
+import heatmapChart from "./covers/components/heatmap-chart.webp";
 import helpfulPulse from "./covers/components/helpful-pulse.webp";
 import hingedPhoto from "./covers/components/hinged-photo.webp";
 import holdRingButton from "./covers/components/hold-ring-button.webp";
@@ -155,10 +166,12 @@ import lensArchive from "./covers/components/lens-archive.webp";
 import lensLine from "./covers/components/lens-line.webp";
 import lenticularPrint from "./covers/components/lenticular-print.webp";
 import lineByLineSlide from "./covers/components/line-by-line-slide.webp";
+import lineChart from "./covers/components/line-chart.webp";
 import linkedColumns from "./covers/components/linked-columns.webp";
 import liquidCluster from "./covers/components/liquid-cluster.webp";
 import liquidGrip from "./covers/components/liquid-grip.webp";
 import liquidMetal from "./covers/components/liquid-metal.webp";
+import liveLineChart from "./covers/components/live-line-chart.webp";
 import loupeCaption from "./covers/components/loupe-caption.webp";
 import lunarTransit from "./covers/components/lunar-transit.webp";
 import macTerminal from "./covers/components/mac-terminal.webp";
@@ -194,6 +207,7 @@ import paperToss from "./covers/components/paper-toss.webp";
 import parallaxLayers from "./covers/components/parallax-layers.webp";
 import parcelStack from "./covers/components/parcel-stack.webp";
 import particleAtlas from "./covers/components/particle-atlas.webp";
+import particleLine from "./covers/components/particle-line.webp";
 import peakHalo from "./covers/components/peak-halo.webp";
 import pearlPress from "./covers/components/pearl-press.webp";
 import peelableSticker from "./covers/components/peelable-sticker.webp";
@@ -205,6 +219,7 @@ import phaseLedger from "./covers/components/phase-ledger.webp";
 import photoReflow from "./covers/components/photo-reflow.webp";
 import photoStack from "./covers/components/photo-stack.webp";
 import phototab from "./covers/components/phototab.webp";
+import pieChart from "./covers/components/pie-chart.webp";
 import pinGallery from "./covers/components/pin-gallery.webp";
 import pinnedList from "./covers/components/pinned-list.webp";
 import pixelBrushCanvas from "./covers/components/pixel-brush-canvas.webp";
@@ -225,10 +240,13 @@ import prismMosaic from "./covers/components/prism-mosaic.webp";
 import prismReel from "./covers/components/prism-reel.webp";
 import prismSweepTransition from "./covers/components/prism-sweep-transition.webp";
 import productCard from "./covers/components/product-card.webp";
+import profitLossLine from "./covers/components/profit-loss-line.webp";
 import progressiveBlur from "./covers/components/progressive-blur.webp";
 import proofCursor from "./covers/components/proof-cursor.webp";
 import pulseSeed from "./covers/components/pulse-seed.webp";
+import radarChart from "./covers/components/radar-chart.webp";
 import radarTerrain from "./covers/components/radar-terrain.webp";
+import radialChart from "./covers/components/radial-chart.webp";
 import radialCirclesTransition from "./covers/components/radial-circles-transition.webp";
 import railDrawer from "./covers/components/rail-drawer.webp";
 import rainCursor from "./covers/components/rain-cursor.webp";
@@ -243,12 +261,15 @@ import revealText from "./covers/components/reveal-text.webp";
 import reviewsCarousel from "./covers/components/reviews-carousel.webp";
 import richPopover from "./covers/components/rich-popover.webp";
 import rimePane from "./covers/components/rime-pane.webp";
+import ringChart from "./covers/components/ring-chart.webp";
 import rippleMark from "./covers/components/ripple-mark.webp";
 import rippleMesh from "./covers/components/ripple-mesh.webp";
 import rockerSwitch from "./covers/components/rocker-switch.webp";
 import rollingText from "./covers/components/rolling-text.webp";
 import routeMatrix from "./covers/components/route-matrix.webp";
+import sankeyChart from "./covers/components/sankey-chart.webp";
 import scaleDownFade from "./covers/components/scale-down-fade.webp";
+import scatterChart from "./covers/components/scatter-chart.webp";
 import scrambleHover from "./covers/components/scramble-hover.webp";
 import scrollImageReveal from "./covers/components/scroll-image-reveal.webp";
 import scrollProgress from "./covers/components/scroll-progress.webp";
@@ -286,6 +307,7 @@ import socialSelector from "./covers/components/social-selector.webp";
 import softBlurIn from "./covers/components/soft-blur-in.webp";
 import softDock from "./covers/components/soft-dock.webp";
 import solarBlinds from "./covers/components/solar-blinds.webp";
+import sparkline from "./covers/components/sparkline.webp";
 import spectralPass from "./covers/components/spectral-pass.webp";
 import spectrumLink from "./covers/components/spectrum-link.webp";
 import spinBloom from "./covers/components/spin-bloom.webp";
@@ -297,6 +319,7 @@ import stepLayers from "./covers/components/step-layers.webp";
 import streamFunnel from "./covers/components/stream-funnel.webp";
 import stretchStepper from "./covers/components/stretch-stepper.webp";
 import studioDial from "./covers/components/studio-dial.webp";
+import sunburstChart from "./covers/components/sunburst-chart.webp";
 import surveyCursor from "./covers/components/survey-cursor.webp";
 import svgClipMask from "./covers/components/svg-clip-mask.webp";
 import svgDrawOnScroll from "./covers/components/svg-draw-on-scroll.webp";
@@ -324,6 +347,7 @@ import videoAmbient from "./covers/components/video-ambient.webp";
 import videoModal from "./covers/components/video-modal.webp";
 import walletCard from "./covers/components/wallet-card.webp";
 import warpedCircleTransition from "./covers/components/warped-circle-transition.webp";
+import waterfallChart from "./covers/components/waterfall-chart.webp";
 import waveShift from "./covers/components/wave-shift.webp";
 import waveText from "./covers/components/wave-text.webp";
 import weekRail from "./covers/components/week-rail.webp";
@@ -367,6 +391,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "apple-invites": appleInvites,
   "apricot-veil": apricotVeil,
   "arcade-pixel": arcadePixel,
+  "area-chart": areaChart,
   "ascii-render": asciiRender,
   "ascii-wake": asciiWake,
   "assembly-loader": assemblyLoader,
@@ -374,6 +399,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "aurora-curtain": auroraCurtain,
   "auth-form": authForm,
   "backplate-composer": backplateComposer,
+  "bar-chart": barChart,
   "barcode-scan": barcodeScan,
   "blur-out-up": blurOutUp,
   "bokeh-flight": bokehFlight,
@@ -381,12 +407,18 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "border-beam": borderBeam,
   "bottom-up-letters": bottomUpLetters,
   "bow-slider": bowSlider,
+  "box-plot-chart": boxPlotChart,
   "breakable-vinyl": breakableVinyl,
   "breakpoint-indicator": breakpointIndicator,
   "button-copy": buttonCopy,
+  "candlestick-chart": candlestickChart,
   "card-swipe-deck": cardSwipeDeck,
   "ceramic-tide": ceramicTide,
   "certificate-stack": certificateStack,
+  chart,
+  "chart-dither-pattern": chartDitherPattern,
+  "chart-shader-reveal": chartShaderReveal,
+  "choropleth-chart": choroplethChart,
   "chroma-blur-transition": chromaBlurTransition,
   "chroma-vault": chromaVault,
   "cinder-card": cinderCard,
@@ -394,9 +426,9 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "clip-corners-button": clipCornersButton,
   "cloth-drape": clothDrape,
   "colour-window": colourWindow,
+  "composed-chart": composedChart,
   "contact-cursor": contactCursor,
   "content-skeleton": contentSkeleton,
-  "contribution-graph": contributionGraph,
   "corner-tabs": cornerTabs,
   "count-badge": countBadge,
   "country-picker": countryPicker,
@@ -410,7 +442,6 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "detent-picker": detentPicker,
   "digit-roll": digitRoll,
   "dimension-frame": dimensionFrame,
-  "dither-chart": ditherChart,
   "dither-image": ditherImage,
   dock,
   "dock-ledger": dockLedger,
@@ -454,6 +485,9 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "folder-reveal": folderReveal,
   "folding-atlas": foldingAtlas,
   form,
+  "funnel-chart": funnelChart,
+  "gantt-chart": ganttChart,
+  gauge,
   "gel-type": gelType,
   "github-stars-animation": githubStarsAnimation,
   "glass-card": glassCard,
@@ -464,6 +498,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "gravity-letters": gravityLetters,
   "gravity-stars": gravityStars,
   "grid-loader": gridLoader,
+  "heatmap-chart": heatmapChart,
   "helpful-pulse": helpfulPulse,
   "hinged-photo": hingedPhoto,
   "hold-ring-button": holdRingButton,
@@ -491,10 +526,12 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "lens-line": lensLine,
   "lenticular-print": lenticularPrint,
   "line-by-line-slide": lineByLineSlide,
+  "line-chart": lineChart,
   "linked-columns": linkedColumns,
   "liquid-cluster": liquidCluster,
   "liquid-grip": liquidGrip,
   "liquid-metal": liquidMetal,
+  "live-line-chart": liveLineChart,
   "loupe-caption": loupeCaption,
   "lunar-transit": lunarTransit,
   "mac-terminal": macTerminal,
@@ -530,6 +567,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "parallax-layers": parallaxLayers,
   "parcel-stack": parcelStack,
   "particle-atlas": particleAtlas,
+  "particle-line": particleLine,
   "peak-halo": peakHalo,
   "pearl-press": pearlPress,
   "peelable-sticker": peelableSticker,
@@ -541,6 +579,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "photo-reflow": photoReflow,
   "photo-stack": photoStack,
   phototab,
+  "pie-chart": pieChart,
   "pin-gallery": pinGallery,
   "pinned-list": pinnedList,
   "pixel-brush-canvas": pixelBrushCanvas,
@@ -561,10 +600,13 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "prism-reel": prismReel,
   "prism-sweep-transition": prismSweepTransition,
   "product-card": productCard,
+  "profit-loss-line": profitLossLine,
   "progressive-blur": progressiveBlur,
   "proof-cursor": proofCursor,
   "pulse-seed": pulseSeed,
+  "radar-chart": radarChart,
   "radar-terrain": radarTerrain,
+  "radial-chart": radialChart,
   "radial-circles-transition": radialCirclesTransition,
   "rail-drawer": railDrawer,
   "rain-cursor": rainCursor,
@@ -579,12 +621,15 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "reviews-carousel": reviewsCarousel,
   "rich-popover": richPopover,
   "rime-pane": rimePane,
+  "ring-chart": ringChart,
   "ripple-mark": rippleMark,
   "ripple-mesh": rippleMesh,
   "rocker-switch": rockerSwitch,
   "rolling-text": rollingText,
   "route-matrix": routeMatrix,
+  "sankey-chart": sankeyChart,
   "scale-down-fade": scaleDownFade,
+  "scatter-chart": scatterChart,
   "scramble-hover": scrambleHover,
   "scroll-image-reveal": scrollImageReveal,
   "scroll-progress": scrollProgress,
@@ -622,6 +667,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "soft-blur-in": softBlurIn,
   "soft-dock": softDock,
   "solar-blinds": solarBlinds,
+  sparkline,
   "spectral-pass": spectralPass,
   "spectrum-link": spectrumLink,
   "spin-bloom": spinBloom,
@@ -633,6 +679,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "stream-funnel": streamFunnel,
   "stretch-stepper": stretchStepper,
   "studio-dial": studioDial,
+  "sunburst-chart": sunburstChart,
   "survey-cursor": surveyCursor,
   "svg-clip-mask": svgClipMask,
   "svg-draw-on-scroll": svgDrawOnScroll,
@@ -660,6 +707,7 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "video-modal": videoModal,
   "wallet-card": walletCard,
   "warped-circle-transition": warpedCircleTransition,
+  "waterfall-chart": waterfallChart,
   "wave-shift": waveShift,
   "wave-text": waveText,
   "week-rail": weekRail,

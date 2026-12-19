@@ -2,7 +2,12 @@ import {
   type Technology,
   usesTechnology,
 } from "@docs/lib/component-technologies";
-import { getCategories, getGalleryComponents } from "@docs/lib/gallery";
+import {
+  getCategories,
+  getChartCategories,
+  getGalleryCharts,
+  getGalleryComponents,
+} from "@docs/lib/gallery";
 import { Suspense } from "react";
 
 import { ComponentGallery } from "./component-gallery";
@@ -88,14 +93,16 @@ export const GalleryPage = ({
   collection?: keyof typeof collections;
   technology?: Technology;
 }) => {
-  const all = getGalleryComponents().filter(
-    (item) => !technology || usesTechnology(item.slug, technology)
-  );
+  // Technology pages list charts too: a chart is a component in its own section.
+  const all = [
+    ...getGalleryComponents(),
+    ...(technology ? getGalleryCharts() : []),
+  ].filter((item) => !technology || usesTechnology(item.slug, technology));
   const groups = collection && collections[collection];
   const categories = groups
     ? Object.keys(groups)
-    : getCategories().filter((name) =>
-        all.some((item) => item.category === name)
+    : [...getCategories(), ...(technology ? getChartCategories() : [])].filter(
+        (name) => all.some((item) => item.category === name)
       );
   const components = groups
     ? Object.entries(groups).flatMap(([category, slugs]) =>

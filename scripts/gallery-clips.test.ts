@@ -71,7 +71,7 @@ test("every published catalogue entry has a poster and recorded entries have a c
   // Breadcrumb and Pagination are documented in both sections, but share a demo.
   const expected = [
     ...new Set([
-      ...["components", "primitives"].flatMap((section) =>
+      ...["components", "charts", "primitives"].flatMap((section) =>
         sectionFiles(section).map((file) => file.slice(0, -4))
       ),
       ...sectionFiles("blocks").flatMap((file) =>

@@ -1,0 +1,186 @@
+---
+title: Chart
+description: The chart core every SmoothUI chart family builds on, with scales, formatting, motion, states and accessibility, plus the composable parts for grid, axes, tooltip, legend, brush, markers and annotations.
+icon: Blocks
+dependencies:
+  - motion.dev
+installer: chart
+---
+
+## Usage
+
+A chart is a root that holds the data, such as `LineChart` or `AreaChart`, with its parts composed as children. The root owns the scales, the format, the reveal, the hover state and the keyboard group; every part reads them from context. Order matters only for painting: earlier children sit behind later ones.
+
+```tsx
+import {
+  ChartCallout,
+  ChartDeadline,
+  ChartGrid,
+  ChartLegend,
+  ChartMarkers,
+  ChartReferenceArea,
+  ChartTooltip,
+  ChartTrendLine,
+  ChartXAxis,
+  ChartYAxis,
+} from "@repo/smoothui/components/chart";
+import LineChart, { Line } from "@repo/smoothui/components/line-chart";
+
+<LineChart aria-label="Daily active users" data={rows} summary="...">
+  <ChartGrid />
+  <ChartReferenceArea fill="negative" x1={incidentStart} x2={incidentEnd} />
+  <ChartDeadline date={freeze} label="Code freeze" />
+  <Line dataKey="users" name="Active users" />
+  <ChartTrendLine dataKey="users" strokeStyle="dashed" />
+  <ChartCallout dataKey="users" label="Record day" x={recordDay} />
+  <ChartMarkers items={markers} />
+  <ChartXAxis />
+  <ChartYAxis />
+  <ChartTooltip />
+  <ChartLegend />
+</LineChart>
+```
+
+## Parts
+
+| Part | What it draws |
+|------|---------------|
+| `ChartGrid` | Grid lines behind the series, hairline and dashed by default, on the border role. |
+| `ChartXAxis` | Category labels under the plot, in the chart locale, thinned to fit the width. |
+| `ChartYAxis` | Value labels on the left or right, in compact form. Pair `yAxisId` with a series for a second axis. |
+| `ChartTooltip` | The crosshair, a dot on each series and a panel with one row per series, for the pointer and the keyboard. |
+| `ChartLegend` | The series with their markers, composable from `ChartLegendItem`, `ChartLegendMarker`, `ChartLegendLabel`, `ChartLegendValue` and `ChartLegendProgress`. |
+| `ChartBand` | A shaded range between two keys per category, such as a forecast or a normal range. `withBollingerBands` computes a moving average and its bands as new keys. |
+| `ChartBrush` | A strip under the chart that selects the visible range by dragging or with the keyboard. Wrap both charts in `ChartBrushLayout`. |
+| `ChartCallout` | A label pinned to one point by a leader line. It reads the value from `dataKey` (or the first series) at `x`, or takes `y`. |
+| `ChartDeadline` | A vertical marker at a date with a label, optionally shading up to `endDate`. |
+| `ChartReferenceArea` | A shaded region between two categories (`x1`, `x2`) or two values (`y1`, `y2`). |
+| `ChartTrendLine` | A least-squares line through a series. |
+| `ChartMarkers` | Event badges along the category axis with a tooltip each, grouped by day. |
+| `ChartProjectionLine` | A dashed continuation of a series from its last value, towards a target or a fit. |
+| `ChartWeekends` | Shaded weekends behind a daily series, following the locale's first day of the week. |
+| `ChartBackground` | A pattern texture over the plot instead of grid lines. |
+| `LineBackdrop` | A wash clipped between a line and the top or bottom of the plot. Render it before the `Line`. |
+| `SegmentBackground` | The range selected with a drag or Shift and the arrow keys; `SegmentLineFrom` and `SegmentLineTo` mark its edges. |
+| `PatternPreset` | An SVG pattern from the shared catalogue (lines, grids, dots, circles, tiles) in a chart role. Point any fill at its id: `fill="url(#id)"`. `renderPatternPreset` returns the same `<pattern>` for a `renderPattern` callback, and `PatternTile` draws a swatch of a preset for legends and pickers. |
+
+### Brush
+
+`ChartBrushLayout` is a wrapper, not a child. It holds the brush window and hands the main chart its `xDomain`:
+
+```tsx
+<ChartBrushLayout
+  brushStrip={(layout) => (
+    <LineChart aria-label="Whole quarter" data={rows} height={56} interactive={false}>
+      <Line dataKey="users" />
+      <ChartBrush
+        onSelectionChange={layout.onBrushSelectionChange}
+        selection={layout.brushSelection ?? undefined}
+      />
+    </LineChart>
+  )}
+  data={rows}
+  enabled
+  height={56}
+>
+  {(layout) => (
+    <LineChart
+      aria-label="Daily active users"
+      data={rows}
+      xDomain={layout.xDomain}
+      xDomainSlotCount={layout.xDomainSlotCount}
+    >
+      <Line dataKey="users" />
+    </LineChart>
+  )}
+</ChartBrushLayout>
+```
+
+### Patterns
+
+Every chart takes the same catalogue: `vertical`, `horizontal`, `diagonal-up` and `diagonal-down` (each also `-dense` and `-sparse`), `grid`, `dashed`, `dotted`, `dots`, `diagonal-dots`, `circles`, `blocks` and `checkerboard-xs`, `-sm`, `checkerboard`, `-lg`, `checkerboard-inset`. Colours default to `chart-1`. Each tile carries a 20% wash of the pattern's own role (`tint`), so a patterned fill reads as its series' hue in light and dark mode; `tint={0}` leaves it transparent and `tileBackground` paints another role instead. Pattern ids are global to the page, so build them with `useId()` (or `useChartId()`) when a chart can appear twice.
+
+```tsx
+import { PatternPreset, PatternTile } from "@repo/smoothui/components/chart";
+
+<BarChart data={rows} xDataKey="month">
+  <PatternPreset color="chart-2" id="forecast" preset="diagonal-up-dense" />
+  <Bar dataKey="actual" />
+  <Bar dataKey="forecast" fill="url(#forecast)" />
+</BarChart>;
+
+<PatternTile label="Forecast" color="chart-2" preset="diagonal-up-dense" size={16} />;
+```
+
+| Prop | Default | What it does |
+| --- | --- | --- |
+| `id` | required | The id a fill points to. |
+| `preset` | `diagonal-up` | Which pattern of the catalogue (`PATTERN_PRESETS`). |
+| `color` | `chart-1` | Role of the lines, dots and tiles. |
+| `scale` | `1` | Tile size multiplier; line width scales with it. |
+| `strokeWidth` | `1` | Line width of line presets and ring width of `circles`. |
+| `opacity` | `1` | Opacity of the pattern, not of the tile background. |
+| `tileBackground` | none | Role painted under the pattern in each tile. Wins over `tint`. |
+| `tint` | `0.2` | Opacity of a wash of the pattern's own role under each tile. `0` leaves it transparent. |
+
+Patterns are decorative: keep labels, a legend or a tooltip for the values. For dither fills, see [Chart Dither Pattern](/docs/charts/chart-dither-pattern); for the WebGL reveal, see [Chart Shader Reveal](/docs/charts/chart-shader-reveal).
+
+## Custom parts
+
+`useChart()` returns everything the root knows: `data`, `series`, `innerWidth` and `innerHeight`, `margin`, `toPixel`, `valueScale`, `categoryAt`, `activeIndex`, `format`, `motion` and the clip ids. A part is a component rendered as a child; it draws in SVG, already translated to the plot origin.
+
+```tsx
+import {
+  areaPath,
+  resolveCurve,
+  useChart,
+  useSeriesPoints,
+} from "@repo/smoothui/components/chart";
+
+function SoftFill({ dataKey, fill }: { dataKey: string; fill: string }) {
+  const chart = useChart();
+  const points = useSeriesPoints(dataKey);
+  return (
+    <path
+      clipPath={`url(#${chart.revealClipId})`}
+      d={areaPath(points, resolveCurve("monotone"), true)}
+      fill={fill}
+    />
+  );
+}
+```
+
+Mark a part with `withChartRole` when the root needs to know about it: `{ series: "line" }` registers a series for the value domain, the tooltip and the legend; `{ layer: "html-before" }` or `"html-after"` renders it as HTML above or below the plot instead of inside the SVG.
+
+## Colour roles
+
+A chart prop never takes a CSS colour. It takes a role, and the SmoothUI tokens decide the value in light and dark:
+
+| Role | Token | Use |
+|------|-------|-----|
+| `chart-1` … `chart-6` | `--color-chart-1` … `--color-chart-6` | Series, by position. `chart-1` is the SmoothUI pink. |
+| `comparison` | `--color-muted-foreground` | A target, a previous period, a trend. |
+| `positive` / `negative` | `--color-success` / `--color-destructive` | Gains and losses, incidents. |
+| `foreground` / `muted` | `--color-foreground` / `--color-muted` | Annotations and quiet fills. |
+
+`chartColorVar(role)` returns the CSS value for custom parts; `chartColorAlpha(role, 0.2)` mixes it with transparency so it keeps following the theme.
+
+## Format and states
+
+Every root takes the same contract, and every part follows it:
+
+- **Format.** `valueFormat` (`formatNumber` options: `style`, `currency`, `compact`, `maximumFractionDigits`, `unit`…) or `formatValue` for values; `xFormat` (`Intl.DateTimeFormat` options) or `formatX` for categories; `locale` for both. Ticks, tooltip, legend and announcements all use them, so a chart never shows two formats.
+- **States.** `status` is `ready`, `loading` (a skeleton in the shape of the chart), `empty` or `error`. Pass `onRetry` to show a retry button on the error state.
+- **Accessibility.** `aria-label` names the chart and `summary` describes it in a sentence. `messages` replaces any English string: the keyboard hint, the announcement, the state texts.
+- **Motion.** `animationDuration` sets the reveal. Data changes morph. Everything is at rest under `prefers-reduced-motion`.
+
+## Accessibility
+
+- The plot is one focusable group, named by `aria-label`, described by `summary` and a keyboard hint. Arrows move the active point, Home and End jump to the ends, and Escape clears it.
+- The active point is announced in a polite live region; the tooltip shows the same readout on screen.
+- Loading, empty and error states are announced with `role="status"` (or `alert` for errors).
+- The SVG plot is hidden from assistive technology; the summary, the live region and the tooltip carry the data. Marker badges are buttons and the brush handles are sliders, so both are reachable with the keyboard.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/chart/cartesian-chart.tsx" name="CartesianChartProps" />

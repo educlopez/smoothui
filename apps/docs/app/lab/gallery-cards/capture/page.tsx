@@ -1,4 +1,5 @@
 import { sceneFor } from "@docs/components/gallery/preview-scenes";
+import charts from "@docs/content/docs/charts/meta.json";
 import catalogue from "@docs/content/docs/components/meta.json";
 import primitives from "@docs/content/docs/primitives/meta.json";
 import { getBlockCategories } from "@docs/lib/blocks-gallery";
@@ -126,6 +127,7 @@ export default async function Capture({
     !(
       isStandaloneVariant ||
       catalogue.pages.includes(scene) ||
+      charts.pages.includes(scene) ||
       primitives.pages.includes(scene)
     )
   ) {

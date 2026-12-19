@@ -28,6 +28,25 @@ export const PRIMITIVES_MOVED = [
   "smooth-button",
 ] as const;
 
+/**
+ * Data graphs that moved from /docs/components to the Charts section. The
+ * registry name (`@smoothui/<slug>`) is unchanged; only the docs URL moved.
+ */
+export const CHARTS_MOVED = [
+  "phase-ledger",
+  "sector-scan",
+  "stream-funnel",
+] as const;
+
+/**
+ * Retired chart components superseded by the chart library. Docs URLs only:
+ * the old registry names are deleted, with no install alias.
+ */
+export const CHARTS_SUPERSEDED = [
+  ["contribution-graph", "heatmap-chart"],
+  ["dither-chart", "area-chart"],
+] as const;
+
 /** Pattern components that kept a docs page under a new slug. */
 export const COMPONENT_RENAMES = [
   ["acrylic-arc", "prism-reel"],
@@ -90,6 +109,13 @@ export const docsComponentRedirects = (): PermanentRedirect[] => [
   ...PRIMITIVES_MOVED.map((slug) =>
     redirect(`/docs/components/${slug}`, `/docs/primitives/${slug}`)
   ),
+  ...CHARTS_MOVED.map((slug) =>
+    redirect(`/docs/components/${slug}`, `/docs/charts/${slug}`)
+  ),
+  ...CHARTS_SUPERSEDED.flatMap(([from, to]) => [
+    redirect(`/docs/components/${from}`, `/docs/charts/${to}`),
+    redirect(`/docs/charts/${from}`, `/docs/charts/${to}`),
+  ]),
   redirect("/docs/guides/primitives", "/docs/primitives"),
   redirect("/docs/components/matrix-card", "/docs/components"),
   redirect("/docs/components/ai-input", "/docs/components/morph-surface"),

@@ -1,0 +1,48 @@
+---
+title: Particle Line
+description: A LineChart series revealed by particles that condense onto the line, then shatter and re-form when the data changes. A plain line under reduced motion.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: particle-line
+---
+
+## Usage
+
+Use `ParticleLine` inside a `LineChart` in place of `Line`. It registers as a line series, so the value axis, tooltip, legend and announcements treat it like any other line.
+
+```tsx
+import LineChart from "@repo/smoothui/components/line-chart";
+import ParticleLine from "@repo/smoothui/components/particle-line";
+
+<LineChart aria-label="Annual recurring revenue, 2026" data={rows}>
+  <ChartGrid />
+  <ParticleLine colors={["chart-1", "chart-2"]} dataKey="arr" effect="assemble" />
+  <ChartXAxis />
+  <ChartYAxis />
+  <ChartTooltip />
+</LineChart>
+```
+
+- `effect` picks the reveal: `assemble` (particles fly in and settle), `comet` (a bright head trails sparks) or `stardust` (sparks rise off the line).
+- `transition` runs when `data` changes: `shatter`, `dissolve`, `flow` or `vortex`. Any field of `ParticleLineTransition` overrides the preset; `transition={false}` morphs like `Line`.
+- `colors` spreads several roles from left to right across the line, the glow and the particles.
+
+Reserve it for a hero metric or a launch chart where the reveal is the point. On a working dashboard, use `Line`.
+
+## Motion
+
+- One canvas and one animation loop per line. The loop ends on its own when the reveal or the transition lands, and never runs longer than five seconds.
+- It stops when the chart scrolls off screen, and the line is drawn in full.
+- Under `prefers-reduced-motion`, or where canvas is missing, it is a plain SVG line from the first frame.
+- Particle colours are read from the chart roles where the chart sits, and read again when the theme changes.
+
+## Accessibility
+
+The particles are drawn on a canvas hidden from assistive technology. The line itself, the tooltip and the keyboard group of the chart work exactly as with `Line`.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/particle-line/index.tsx" name="ParticleLineProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/particle-line/index.tsx" name="ParticleLineTransition" />

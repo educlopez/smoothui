@@ -56,6 +56,15 @@ export {
   default as ArcadePixel,
   PIXEL_FONT_5X7,
 } from "./arcade-pixel";
+export {
+  Area,
+  type AreaChartProps,
+  type AreaDitherOptions,
+  type AreaProps,
+  default as AreaChart,
+  PatternArea,
+  type PatternAreaProps,
+} from "./area-chart";
 export { default as AsciiRender } from "./ascii-render";
 export { type AsciiWakeProps, default as AsciiWake } from "./ascii-wake";
 export {
@@ -83,6 +92,25 @@ export {
 } from "./backplate-composer";
 export { default as Badge, StatusDot } from "./badge";
 export {
+  Bar,
+  type BarChartProps,
+  BarColumnTrack,
+  BarDepthBack,
+  BarDepthFront,
+  BarDepthProvider,
+  type BarDitherOptions,
+  BarLollipop,
+  type BarLollipopProps,
+  type BarProps,
+  BarPulse,
+  BarSquares,
+  BarTick,
+  BarWhisker,
+  BarXAxis,
+  BarYAxis,
+  default as BarChart,
+} from "./bar-chart";
+export {
   type BarcodeScanProps,
   default as BarcodeScan,
   ScanBeam,
@@ -95,19 +123,109 @@ export { default as Book } from "./book";
 export { default as BorderBeam } from "./border-beam";
 export { default as BottomUpLetters } from "./bottom-up-letters";
 export { type BowSliderProps, default as BowSlider } from "./bow-slider";
+export {
+  type BoxPlotChartProps,
+  default as BoxPlotChart,
+  useBoxPlotTooltipRows,
+} from "./box-plot-chart";
 export { default as Breadcrumb } from "./breadcrumb";
 export { default as BreakableVinyl } from "./breakable-vinyl";
 export { default as BreakpointIndicator } from "./breakpoint-indicator";
 export { default as ButtonCopy } from "./button-copy";
 export { default as Calendar } from "./calendar";
+export {
+  Candlestick,
+  type CandlestickChartProps,
+  type CandlestickProps,
+  default as CandlestickChart,
+  useCandlestickTooltipRows,
+} from "./candlestick-chart";
 export { default as CardSwipeDeck } from "./card-swipe-deck";
 export { type CeramicTideProps, default as CeramicTide } from "./ceramic-tide";
 export {
   type CertificateStackProps,
   default as CertificateStack,
 } from "./certificate-stack";
+export {
+  CartesianChart,
+  type CartesianChartProps,
+  ChartBackground,
+  ChartBand,
+  ChartBrush,
+  ChartCallout,
+  type ChartColor,
+  ChartDeadline,
+  ChartGrid,
+  ChartLegend,
+  ChartLegendItem,
+  ChartLegendLabel,
+  ChartLegendMarker,
+  ChartLegendProgress,
+  ChartLegendValue,
+  ChartMarkers,
+  ChartPattern,
+  ChartProjectionLine,
+  ChartReferenceArea,
+  ChartTooltip,
+  ChartTrendLine,
+  ChartWeekends,
+  ChartXAxis,
+  ChartYAxis,
+  LineBackdrop,
+  PATTERN_PRESET_GROUPS,
+  PATTERN_PRESET_TINT,
+  PATTERN_PRESETS,
+  PatternPreset,
+  type PatternPresetName,
+  type PatternPresetOptions,
+  type PatternPresetProps,
+  PatternTile,
+  type PatternTileProps,
+  patternPresetTile,
+  renderPatternPreset,
+  SegmentBackground,
+  SegmentLineFrom,
+  SegmentLineTo,
+  useChart,
+  useChartSelection,
+} from "./chart";
+export {
+  type ChartDitherPatternProps,
+  default as ChartDitherPattern,
+} from "./chart-dither-pattern";
+export {
+  type ChartShaderRevealProps,
+  default as ChartShaderReveal,
+  SHADER_REVEAL_EFFECTS,
+  SHADER_REVEAL_MARKS,
+  ShaderReveal,
+  type ShaderRevealEffect,
+  type ShaderRevealProps,
+  type ShaderRevealSharedProps,
+  ShaderStage,
+  type ShaderStageProps,
+  supportsHtmlInCanvas,
+  useShaderStage,
+} from "./chart-shader-reveal";
 export { default as Checkbox } from "./checkbox";
 export { CheckboxGroup, CheckboxGroupItem } from "./checkbox-group";
+export {
+  ChoroplethBackground,
+  type ChoroplethBackgroundProps,
+  type ChoroplethChartProps,
+  ChoroplethDotGrid,
+  type ChoroplethDotGridProps,
+  ChoroplethFeature,
+  type ChoroplethFeatureCollection,
+  type ChoroplethFeatureProps,
+  ChoroplethGraticule,
+  type ChoroplethGraticuleProps,
+  ChoroplethMarker,
+  type ChoroplethMarkerProps,
+  ChoroplethTooltip,
+  type ChoroplethTooltipProps,
+  default as ChoroplethChart,
+} from "./choropleth-chart";
 export { default as ChromaBlurTransition } from "./chroma-blur-transition";
 export { type ChromaVaultProps, default as ChromaVault } from "./chroma-vault";
 export { type CinderCardProps, default as CinderCard } from "./cinder-card";
@@ -138,12 +256,17 @@ export {
   default as Command,
 } from "./command";
 export {
+  type ComposedChartProps,
+  default as ComposedChart,
+  SeriesBar,
+  type SeriesBarProps,
+} from "./composed-chart";
+export {
   type ContactCursorProps,
   default as ContactCursor,
 } from "./contact-cursor";
 export { default as ContentSkeleton } from "./content-skeleton";
 export { default as ContextMenu } from "./context-menu";
-export { default as ContributionGraph } from "./contribution-graph";
 export {
   type CornerTab,
   type CornerTabsProps,
@@ -175,10 +298,6 @@ export {
   type DimensionFrameProps,
   default as DimensionFrame,
 } from "./dimension-frame";
-export {
-  DITHER_CHART_VARIANTS,
-  default as DitherChart,
-} from "./dither-chart";
 export { default as DitherImage } from "./dither-image";
 export { default as Dock } from "./dock";
 export { type DockLedgerProps, default as DockLedger } from "./dock-ledger";
@@ -287,6 +406,41 @@ export {
   FormLabel,
   FormMessage,
 } from "./form";
+export {
+  default as FunnelChart,
+  type FunnelChartProps,
+  type FunnelStage,
+} from "./funnel-chart";
+export {
+  default as GanttChart,
+  GanttAxis,
+  type GanttAxisProps,
+  GanttBars,
+  type GanttBarsProps,
+  type GanttChartProps,
+  GanttDeadline,
+  type GanttDeadlineProps,
+  GanttDependencies,
+  type GanttDependenciesProps,
+  GanttGrid,
+  type GanttGridProps,
+  GanttHeader,
+  GanttLabel,
+  GanttLabelDescription,
+  GanttLabels,
+  type GanttLabelsProps,
+  GanttScaleToggle,
+  type GanttScaleToggleProps,
+  GanttSwatch,
+  type GanttSwatchProps,
+  GanttToday,
+  type GanttTodayProps,
+  GanttTooltip,
+  type GanttTooltipProps,
+  GanttWeekends,
+  type GanttWeekendsProps,
+} from "./gantt-chart";
+export { default as Gauge, type GaugeProps, type GaugeZone } from "./gauge";
 export { default as GelType, type GelTypeProps } from "./gel-type";
 export { default as GitHubStarsAnimation } from "./github-stars-animation";
 export { default as GlassCard } from "./glass-card";
@@ -300,6 +454,23 @@ export { default as GooeyPopover } from "./gooey-popover";
 export { default as GravityLetters } from "./gravity-letters";
 export { default as GravityStars } from "./gravity-stars";
 export { default as GridLoader } from "./grid-loader";
+export {
+  buildHeatmapCalendar,
+  default as HeatmapChart,
+  HeatmapCells,
+  type HeatmapCellsProps,
+  type HeatmapChartProps,
+  HeatmapLegend,
+  type HeatmapLegendProps,
+  HeatmapSeparator,
+  type HeatmapSeparatorProps,
+  HeatmapTooltip,
+  type HeatmapTooltipProps,
+  HeatmapXAxis,
+  type HeatmapXAxisProps,
+  HeatmapYAxis,
+  type HeatmapYAxisProps,
+} from "./heatmap-chart";
 export {
   default as HelpfulPulse,
   type HelpfulPulseProps,
@@ -354,6 +525,12 @@ export {
 } from "./lenticular-print";
 export { default as LineByLineSlide } from "./line-by-line-slide";
 export {
+  default as LineChart,
+  Line,
+  type LineChartProps,
+  type LineProps,
+} from "./line-chart";
+export {
   default as LinkedColumns,
   type LinkedColumnsProps,
 } from "./linked-columns";
@@ -363,6 +540,14 @@ export {
 } from "./liquid-cluster";
 export { default as LiquidGrip, type LiquidGripProps } from "./liquid-grip";
 export { default as LiquidMetal } from "./liquid-metal";
+export {
+  default as LiveLineChart,
+  LiveGrid,
+  LiveLine,
+  type LiveLineChartProps,
+  LiveXAxis,
+  LiveYAxis,
+} from "./live-line-chart";
 export {
   default as LoupeCaption,
   type LoupeCaptionProps,
@@ -485,6 +670,10 @@ export {
   default as ParticleAtlas,
   type ParticleAtlasProps,
 } from "./particle-atlas";
+export {
+  default as ParticleLine,
+  type ParticleLineProps,
+} from "./particle-line";
 export { default as PeakHalo, type PeakHaloProps } from "./peak-halo";
 export { default as PearlPress, type PearlPressProps } from "./pearl-press";
 export { default as PeelableSticker } from "./peelable-sticker";
@@ -499,6 +688,16 @@ export { default as PhaseLedger, type PhaseLedgerProps } from "./phase-ledger";
 export { default as PhotoReflow, type PhotoReflowProps } from "./photo-reflow";
 export { default as PhotoStack } from "./photo-stack";
 export { default as Phototab } from "./phototab";
+export {
+  default as PieChart,
+  PieCenter,
+  type PieCenterProps,
+  type PieChartProps,
+  PieSlice,
+  type PieSliceProps,
+  PieTicks,
+  type PieTicksProps,
+} from "./pie-chart";
 export { default as PinGallery, type PinGalleryProps } from "./pin-gallery";
 export { default as PinnedList } from "./pinned-list";
 export { default as PixelBrushCanvas } from "./pixel-brush-canvas";
@@ -510,6 +709,14 @@ export { default as PixelDelta, type PixelDeltaProps } from "./pixel-delta";
 export { default as PixelFlowField } from "./pixel-flow-field";
 export { default as PixelLoupe, type PixelLoupeProps } from "./pixel-loupe";
 export { default as PocketCards, type PocketCardsProps } from "./pocket-cards";
+export {
+  type PolarDitherArc,
+  type PolarDitherOptions,
+  PolarDitherPattern,
+  type PolarDitherPatternProps,
+  type PolarDitherRect,
+  resolvePolarDither,
+} from "./polar-chart";
 export {
   default as Popover,
   PopoverClose,
@@ -550,6 +757,12 @@ export { default as PrismReel, type PrismReelProps } from "./prism-reel";
 export { default as PrismSweepTransition } from "./prism-sweep-transition";
 export { default as ProductCard } from "./product-card";
 export {
+  default as ProfitLossLine,
+  ProfitLossLegend,
+  ProfitLossLegendHoverProvider,
+  type ProfitLossLineProps,
+} from "./profit-loss-line";
+export {
   default as Progress,
   ProgressIndicator,
   ProgressLabel,
@@ -561,9 +774,43 @@ export { default as ProgressiveBlur } from "./progressive-blur";
 export { default as ProofCursor, type ProofCursorProps } from "./proof-cursor";
 export { default as PulseSeed, type PulseSeedProps } from "./pulse-seed";
 export {
+  default as RadarChart,
+  RadarArea,
+  type RadarAreaProps,
+  RadarAxis,
+  type RadarAxisProps,
+  type RadarChartProps,
+  RadarGrid,
+  type RadarGridProps,
+  RadarLabels,
+  type RadarLabelsProps,
+} from "./radar-chart";
+export {
   default as RadarTerrain,
   type RadarTerrainProps,
 } from "./radar-terrain";
+export {
+  default as RadialChart,
+  RadialArea,
+  type RadialAreaProps,
+  RadialAxis,
+  type RadialAxisProps,
+  RadialBar,
+  type RadialBarProps,
+  RadialCenter,
+  type RadialCenterProps,
+  type RadialChartProps,
+  RadialDotBar,
+  type RadialDotBarProps,
+  RadialLegend,
+  type RadialLegendProps,
+  RadialLine,
+  type RadialLineProps,
+  RadialRingBar,
+  type RadialRingBarProps,
+  RadialScrubber,
+  type RadialScrubberProps,
+} from "./radial-chart";
 export { default as RadialCirclesTransition } from "./radial-circles-transition";
 export { default as RadioGroup, Radio } from "./radio-group";
 export { default as RailDrawer, type RailDrawerProps } from "./rail-drawer";
@@ -593,6 +840,18 @@ export { default as ReviewsCarousel } from "./reviews-carousel";
 export { default as RichPopover } from "./rich-popover";
 export { default as RimePane, type RimePaneProps } from "./rime-pane";
 export {
+  default as RingChart,
+  Ring,
+  RingCenter,
+  type RingCenterProps,
+  type RingChartProps,
+  RingGrid,
+  type RingGridProps,
+  RingLabels,
+  type RingLabelsProps,
+  type RingProps,
+} from "./ring-chart";
+export {
   default as RippleMark,
   type RippleMarkProps,
 } from "./ripple-mark";
@@ -603,7 +862,23 @@ export {
 } from "./rocker-switch";
 export { default as RollingText } from "./rolling-text";
 export { default as RouteMatrix, type RouteMatrixProps } from "./route-matrix";
+export {
+  default as SankeyChart,
+  type SankeyChartProps,
+  SankeyLink,
+  type SankeyLinkProps,
+  SankeyNode,
+  type SankeyNodeProps,
+  SankeyTooltip,
+  type SankeyTooltipProps,
+} from "./sankey-chart";
 export { default as ScaleDownFade } from "./scale-down-fade";
+export {
+  default as ScatterChart,
+  Scatter,
+  type ScatterChartProps,
+  type ScatterProps,
+} from "./scatter-chart";
 export { default as ScrambleHover } from "./scramble-hover";
 export {
   default as ScrollArea,
@@ -686,6 +961,15 @@ export { default as SoftBlurIn } from "./soft-blur-in";
 export { default as SoftDock, type SoftDockProps } from "./soft-dock";
 export { default as SolarBlinds, type SolarBlindsProps } from "./solar-blinds";
 export {
+  AreaSparkline,
+  type AreaSparklineProps,
+  BarSparkline,
+  type BarSparklineProps,
+  default as LineSparkline,
+  type LineSparklineProps,
+  useSparklineHover,
+} from "./sparkline";
+export {
   default as SpectralPass,
   type SpectralPassProps,
 } from "./spectral-pass";
@@ -716,6 +1000,22 @@ export {
   type StretchStepperProps,
 } from "./stretch-stepper";
 export { default as StudioDial, type StudioDialProps } from "./studio-dial";
+export {
+  buildArcs,
+  default as SunburstChart,
+  SunburstBreadcrumb,
+  type SunburstBreadcrumbProps,
+  SunburstCenter,
+  type SunburstCenterProps,
+  type SunburstChartProps,
+  SunburstHint,
+  type SunburstHintProps,
+  SunburstLabels,
+  type SunburstLabelsProps,
+  type SunburstNode,
+  SunburstSegment,
+  type SunburstSegmentProps,
+} from "./sunburst-chart";
 export {
   default as SurveyCursor,
   type SurveyCursorProps,
@@ -812,6 +1112,11 @@ export { default as VideoAmbient } from "./video-ambient";
 export { default as VideoModal } from "./video-modal";
 export { default as WalletCard } from "./wallet-card";
 export { default as WarpedCircleTransition } from "./warped-circle-transition";
+export {
+  default as WaterfallChart,
+  useWaterfallTooltipRows,
+  type WaterfallChartProps,
+} from "./waterfall-chart";
 export { default as WaveShift, type WaveShiftProps } from "./wave-shift";
 export { default as WaveText } from "./wave-text";
 export {

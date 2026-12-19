@@ -1,3 +1,4 @@
+import chartsMeta from "@docs/content/docs/charts/meta.json";
 import componentsMeta from "@docs/content/docs/components/meta.json";
 import primitivesMeta from "@docs/content/docs/primitives/meta.json";
 import { getBundleSize } from "@docs/lib/bundle-size";
@@ -72,13 +73,17 @@ const getCategoriesFromPages = (pages: readonly string[]): string[] => {
 export const getCategories = (): string[] =>
   getCategoriesFromPages(componentsMeta.pages);
 
+/** Chart groups in sidebar order (Cartesian, Comparison, …). */
+export const getChartCategories = (): string[] =>
+  getCategoriesFromPages(chartsMeta.pages);
+
 /** Full primitive categories including planned Base UI coverage. */
 export const getPrimitiveCategories = (): string[] => [
   ...PRIMITIVE_CATEGORY_ORDER,
 ];
 
 const getGalleryForSection = (
-  sectionPrefix: "components/" | "primitives/",
+  sectionPrefix: "charts/" | "components/" | "primitives/",
   pages: readonly string[],
   fallbackDescription: string
 ): GalleryComponentMeta[] => {
@@ -126,6 +131,13 @@ export const getGalleryComponents = (): GalleryComponentMeta[] =>
     componentsMeta.pages,
     "A SmoothUI component"
   );
+
+/**
+ * Charts under /docs/charts. Same card shape as components: posters and clips
+ * are keyed by slug, so a chart reuses the component poster pipeline.
+ */
+export const getGalleryCharts = (): GalleryComponentMeta[] =>
+  getGalleryForSection("charts/", chartsMeta.pages, "A SmoothUI chart");
 
 /**
  * Owned primitives under /docs/primitives, plus planned Base UI entries

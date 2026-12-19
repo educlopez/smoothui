@@ -12,7 +12,7 @@ import { NavSponsorCard } from "@docs/components/nav-sponsor-card";
 import { componentChange } from "@docs/lib/catalogue-badges";
 import { decorateNewPages } from "@docs/lib/decorate-new";
 import { decorateSidebarCategories } from "@docs/lib/decorate-sidebar-categories";
-import { getGalleryComponents } from "@docs/lib/gallery";
+import { getGalleryCharts, getGalleryComponents } from "@docs/lib/gallery";
 import { injectPlannedPrimitives } from "@docs/lib/inject-planned-primitives";
 import { baseOptions } from "@docs/lib/layout.shared";
 import { source } from "@docs/lib/source";
@@ -23,15 +23,25 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
     injectPlannedPrimitives(decorateNewPages(source.pageTree, source))
   );
   const options = baseOptions();
-  const entries = getGalleryComponents().map(({ slug, title, category }) => ({
+  const toEntry = ({
+    slug,
+    title,
+    category,
+  }: {
+    slug: string;
+    title: string;
+    category: string;
+  }) => ({
     category,
     change: componentChange(slug),
     slug,
     title,
-  }));
+  });
+  const entries = getGalleryComponents().map(toEntry);
+  const chartEntries = getGalleryCharts().map(toEntry);
 
   return (
-    <ComponentBrowser entries={entries}>
+    <ComponentBrowser chartEntries={chartEntries} entries={entries}>
       {/* First tab stop: jumps past the header and the long sidebar. */}
       <a
         className="focus-ring sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:font-medium focus:text-foreground focus:text-sm focus:shadow-md"

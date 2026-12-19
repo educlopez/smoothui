@@ -1,0 +1,148 @@
+---
+title: Sunburst Chart
+description: A hierarchy as nested rings that zoom into a branch, with a breadcrumb, a centre button, labels and keyboard navigation.
+icon: SunMedium
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: sunburst-chart
+---
+
+## Usage
+
+`data` is a tree of `name`, `value` and `children`. `buildArcs` lays it out once so the children can render one `SunburstSegment` per arc; add `SunburstLabels`, `SunburstCenter` (the zoom-out button), `SunburstBreadcrumb` and `SunburstHint` around it.
+
+```tsx
+import SunburstChart, {
+  buildArcs,
+  SunburstBreadcrumb,
+  SunburstCenter,
+  SunburstHint,
+  SunburstLabels,
+  SunburstSegment,
+} from "@repo/smoothui/components/sunburst-chart";
+
+const revenue = {
+  name: "Revenue",
+  children: [
+    { name: "Product", children: [{ name: "Enterprise", value: 198000 }, { name: "Pro", value: 145000 }] },
+    { name: "Services", children: [{ name: "Consulting", value: 160000 }, { name: "Support", value: 90000 }] },
+  ],
+};
+
+const { arcs } = buildArcs(revenue);
+
+<SunburstChart aria-label="Revenue by line" data={revenue}>
+  <SunburstBreadcrumb />
+  {arcs.map((arc) => (
+    <SunburstSegment index={arc.arcIndex} key={arc.id} />
+  ))}
+  <SunburstLabels />
+  <SunburstCenter />
+  <SunburstHint />
+</SunburstChart>;
+```
+
+Select a segment with children to zoom into it; the centre and the breadcrumb zoom back out. Control the zoom with `focusId` and `onFocusChange`. Top-level branches take colours by position and their children inherit them. `SunburstLabels` picks the ink for each segment from its fill, near white on dark fills and near black on light ones, so the names read without an outline.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities. Dither is a prop on the mark; for a pattern, put the definition among the chart's children and point a segment's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** Set `dither` on each segment. The ramp spans the whole chart, from the hub to the outer ring, so the rings read as one gradient: solid on the inner ring and thinning toward the leaves. It follows the chart's radius and the zoom. Options follow bklit's dither utilities: `cell`, `gap`, `gamma`, `matrix`, `tint`, `from`, `to` and `kind`:
+
+```tsx
+<SunburstChart data={revenue}>
+  {arcs.map((arc) => (
+    <SunburstSegment dither index={arc.arcIndex} key={arc.id} />
+  ))}
+</SunburstChart>;
+```
+
+**Pattern.** A `PatternPreset` per branch, in the branch's role:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<SunburstChart data={revenue}>
+  <PatternPreset color="chart-1" id="revenue-lines" preset="diagonal-up" />
+  {arcs.map((arc) => (
+    <SunburstSegment
+      fill={arc.branchIndex === 0 ? "url(#revenue-lines)" : undefined}
+      index={arc.arcIndex}
+      key={arc.id}
+    />
+  ))}
+</SunburstChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the segments as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<SunburstChart data={revenue}>
+  {arcs.map((arc) => (
+    <SunburstSegment index={arc.arcIndex} key={arc.id} />
+  ))}
+  <ShaderReveal blend="normal" effect="aurora" />
+</SunburstChart>;
+```
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/sunburst-chart/index.tsx"
+  name="SunburstChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/sunburst-chart/index.tsx"
+  name="SunburstSegmentProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/sunburst-chart/index.tsx"
+  name="SunburstLabelsProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/sunburst-chart/index.tsx"
+  name="SunburstCenterProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/sunburst-chart/index.tsx"
+  name="SunburstBreadcrumbProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/sunburst-chart/index.tsx"
+  name="SunburstHintProps"
+/>
+
+## Accessibility
+
+The centre value of `SunburstCenter` always stays inside the hub: it shrinks to as little as 10px, then switches to compact notation (48.3K), then truncates with an ellipsis, and the full value stays in the accessible text and the tooltip (`fit={false}` turns this off).
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the chart as one group |
+| `ArrowRight` / `ArrowLeft` | Next or previous segment on the same ring |
+| `ArrowDown` | First child of the active segment |
+| `ArrowUp` | Parent of the active segment |
+| `Home` / `End` | First or last segment on the ring |
+| `Enter` / `Space` | Zooms into the active segment |
+| `Escape` | Zooms out one level |
+
+### Screen Reader
+
+- The plot is a `group` labelled by `aria-label` and described by `summary` and the keyboard hint.
+- A polite live region reads the active segment: its path, value and share of the zoomed node.
+- The centre is a real `<button>` named "Zoom out to …"; the breadcrumb is a `nav` with buttons for each level.
+
+### Reduced Motion
+
+With `prefers-reduced-motion`, zooming and the reveal are instant and hover emphasis does not animate.

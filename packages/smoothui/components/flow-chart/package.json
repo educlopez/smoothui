@@ -1,0 +1,35 @@
+{
+  "name": "@repo/flow-chart",
+  "description": "Internal helpers of the SmoothUI funnel, sankey and heatmap charts: the frame with its states, focusable plot and live region, the tooltip surface and the flow chart strings.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "data-visualization",
+      "internal"
+    ],
+    "complexity": "advanced",
+    "animationType": "none",
+    "useCases": [
+      "Shared frame of the funnel, sankey and heatmap charts"
+    ],
+    "compositionHints": [
+      "Not a chart on its own: install FunnelChart, SankeyChart or HeatmapChart"
+    ],
+    "hasReducedMotion": true
+  }
+}

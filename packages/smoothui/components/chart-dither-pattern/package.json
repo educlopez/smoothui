@@ -1,0 +1,41 @@
+{
+  "name": "@repo/chart-dither-pattern",
+  "description": "An ordered (Bayer) dither as an SVG pattern in a chart role: flat, linear, radial or angular density. Point any fill at it to texture an area, bar or slice without relying on colour alone.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "dither",
+      "pattern",
+      "texture",
+      "data-visualization"
+    ],
+    "complexity": "simple",
+    "animationType": "none",
+    "useCases": [
+      "Texture an area fill that survives print and greyscale",
+      "Tell two series apart without colour",
+      "A retro 1-bit look on a hero chart"
+    ],
+    "compositionHints": [
+      "Place it among a chart's children and set fill=\"url(#id)\" on a mark",
+      "Build the id with useId when a chart can appear twice on a page",
+      "Static: no motion, nothing to pause"
+    ],
+    "hasReducedMotion": true
+  }
+}

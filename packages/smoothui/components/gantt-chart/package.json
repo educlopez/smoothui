@@ -1,0 +1,42 @@
+{
+  "name": "@repo/gantt-chart",
+  "description": "A project timeline: tasks as bars on a day, week, month or quarter scale, with progress fill, milestones, dependency arrows, today line, weekends and a scale toggle.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "lucide-react": "^0.545.0",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "gantt-chart",
+      "timeline",
+      "roadmap",
+      "project-management"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Product roadmap by quarter",
+      "Sprint plan with task dependencies",
+      "Release schedule with milestones and a deadline"
+    ],
+    "compositionHints": [
+      "Compose GanttHeader, GanttGrid, GanttBars, GanttDependencies and GanttToday as children",
+      "Dates accept Date, ISO strings or timestamps"
+    ],
+    "hasReducedMotion": true
+  }
+}

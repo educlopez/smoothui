@@ -1,0 +1,39 @@
+{
+  "name": "@repo/waterfall-chart",
+  "description": "A running total that builds up step by step: rises and falls float from the previous total, and total bars reset to zero. Built on BarChart; announces each step as its change.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/bar-chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "waterfall",
+      "bridge-chart",
+      "variance",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Revenue bridge from last year to this year",
+      "Cash flow from opening to closing balance"
+    ],
+    "compositionHints": [
+      "Rows carry a signed change; mark totals with the total key",
+      "Pair with BarXAxis, BarYAxis and ChartTooltip from the bar and chart packages"
+    ],
+    "hasReducedMotion": true
+  }
+}

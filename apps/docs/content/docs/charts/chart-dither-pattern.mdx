@@ -1,0 +1,48 @@
+---
+title: Chart Dither Pattern
+description: An ordered (Bayer) dither as an SVG pattern in a chart role, with flat, linear, radial or angular density, for texture that encodes a value without relying on colour.
+icon: Grid2x2
+dependencies:
+  - motion.dev
+installer: chart-dither-pattern
+---
+
+## Usage
+
+`ChartDitherPattern` defines SVG `<pattern>` elements. Put it among a chart's children, give it an `id`, and point any fill at it with `fill="url(#id)"`. Inside a chart the linear ramp spans the plot; outside one, pass `width` and `height`.
+
+```tsx
+import ChartDitherPattern from "@repo/smoothui/components/chart-dither-pattern";
+
+const id = useId().replaceAll(":", "");
+
+<AreaChart aria-label="API requests per day" data={rows}>
+  <ChartDitherPattern color="chart-1" id={`${id}-dither`} />
+  <DitherFill dataKey="requests" fill={`url(#${id}-dither)`} />
+  <Area dataKey="requests" fillOpacity={0} />
+</AreaChart>
+```
+
+`DitherFill` in the example above is a custom part: it reads the series with `useChart` and `useSeriesPoints` and draws `areaPath` with the pattern as its fill. See [Chart](/docs/charts/chart#custom-parts).
+
+### Kinds
+
+| Kind | Density follows |
+|------|-----------------|
+| `linear` | the vertical or horizontal position (`direction`), from `from` to `to` |
+| `flat` | one tone, `from` |
+| `radial` | the distance from `center`, between `innerRadius` and `radius` |
+| `angular` | the angle around `center`, from `startAngle` over `span` |
+
+Pass `colors` to get one pattern per role with the same dither; the ids become `${id}-0`, `${id}-1` and so on. Pattern ids are global to the document, so build them with `useId()` when a chart can appear twice on a page.
+
+The helpers `ditherPath`, `ditherFill`, `ditherPatternGeometry` and `bayerThresholds` are exported for marks that draw their own dither.
+
+## Accessibility
+
+- The pattern is decorative and static: it has no motion, so there is nothing to pause or reduce.
+- Dither survives print and greyscale, so it can tell series apart where colour alone would not. Keep a legend, labels or a tooltip for the values themselves.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/chart-dither-pattern/index.tsx" name="ChartDitherPatternProps" />

@@ -1,0 +1,38 @@
+{
+  "name": "@repo/scatter-chart",
+  "description": "Points on two numeric axes, sized and coloured per series, on the SmoothUI chart grid, axes, tooltip and legend. Pointer and keyboard move from point to point.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "scatter-plot",
+      "correlation",
+      "bubble",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Price against rating per product",
+      "Deal size against cycle length"
+    ],
+    "compositionHints": [
+      "Compose Scatter children with ChartGrid, ChartXAxis, ChartYAxis and ChartTooltip",
+      "Pair with ChartTrendLine for a fitted line"
+    ],
+    "hasReducedMotion": true
+  }
+}

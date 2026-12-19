@@ -1,0 +1,108 @@
+---
+title: Sankey Chart
+description: Flows between stages as links whose width is the volume, laid out with d3-sankey. Nodes, links and the tooltip are separate parts; links highlight on hover, and the whole graph is walkable from the keyboard.
+icon: Merge
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: sankey-chart
+---
+
+## Usage
+
+`SankeyChart` lays out the graph; `SankeyLink`, `SankeyNode` and `SankeyTooltip` draw it. Links take node names or indices as `source` and `target`.
+
+```tsx
+import SankeyChart, {
+  SankeyLink,
+  SankeyNode,
+  SankeyTooltip,
+} from "@repo/smoothui/components/sankey-chart";
+
+<SankeyChart
+  aria-label="Visitors from source to landing page to outcome"
+  data={{
+    nodes: [
+      { category: "source", name: "Organic search" },
+      { category: "page", name: "Pricing" },
+      { color: "positive", name: "Signed up" },
+      { color: "comparison", name: "Left" },
+    ],
+    links: [
+      { source: "Organic search", target: "Pricing", value: 900 },
+      { source: "Pricing", target: "Signed up", value: 450 },
+      { source: "Pricing", target: "Left", value: 450 },
+    ],
+  }}
+  summary="Half of the visitors who reach pricing sign up."
+>
+  <SankeyLink />
+  <SankeyNode />
+  <SankeyTooltip />
+</SankeyChart>
+```
+
+- Nodes of one `category` share a colour. A node's own `color` wins over its category.
+- `nodeAlign`, `nodeWidth` and `nodePadding` tune the layout. `SankeyNode labelOrientation="vertical"` turns the labels for narrow columns.
+- `SankeyLink useGradient` blends each link from its source colour to its target colour. `getLinkColor` and `getLinkPattern` style links one by one.
+- `activeItem` and `onActiveItemChange` control the highlighted node or link from outside.
+- `useSankey()` gives custom parts the laid-out nodes and links in plot pixels.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a paint (`SankeyLink stroke` or `SankeyNode fill`, which take a role or any paint) at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** A linear `ChartDitherPattern` as the link paint, dense at the sources and thinning toward the outcomes:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<SankeyChart data={traffic}>
+  <ChartDitherPattern color="chart-2" direction="right" from={1} id="flow-dither" kind="linear" to={0.25} width={672} />
+  <SankeyLink stroke="url(#flow-dither)" strokeOpacity={0.85} />
+  <SankeyNode />
+</SankeyChart>;
+```
+
+**Pattern.** A `PatternPreset` on the links, or on the nodes through `fill`:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<SankeyChart data={traffic}>
+  <PatternPreset color="chart-2" id="flow-lines" preset="diagonal-up" />
+  <SankeyLink stroke="url(#flow-lines)" strokeOpacity={0.85} />
+  <SankeyNode />
+</SankeyChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the links and nodes as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<SankeyChart data={traffic}>
+  <SankeyLink />
+  <SankeyNode />
+  <ShaderReveal blend="normal" effect="aurora" />
+</SankeyChart>;
+```
+
+## Accessibility
+
+- The plot is a focusable group named by `aria-label` and described by `summary` and a keyboard hint.
+- Up and down move between the nodes of a column; left and right change column. Shift with right enters a node's outgoing flows, Shift with left its incoming flows. On a flow, up and down move between its siblings, left goes to its source and right to its target. Escape clears the selection.
+- Each move is announced: a node with its total and its number of incoming and outgoing flows, a link with its source, target and value.
+- `status="loading"`, `"empty"` and `"error"` replace the plot with a skeleton, a message or a retry button.
+- Every string is English by default and can be replaced through `messages`.
+- Under `prefers-reduced-motion` the links and nodes appear at once.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/sankey-chart/index.tsx" name="SankeyChartProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/sankey-chart/index.tsx" name="SankeyNodeProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/sankey-chart/index.tsx" name="SankeyLinkProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/sankey-chart/index.tsx" name="SankeyTooltipProps" />
