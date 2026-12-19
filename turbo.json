@@ -6,6 +6,14 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "env": [
+        "GITHUB_ACTIONS",
+        "GITHUB_BASE_REF",
+        "GITHUB_EVENT_NAME",
+        "SMOOTHUI_CI_PRERENDER",
+        "SMOOTHUI_CI_SLUGS",
+        "VERCEL"
+      ],
       "outputs": [
         ".next/**",
         "!.next/cache/**",

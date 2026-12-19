@@ -1,4 +1,5 @@
 import { blogSource } from "@docs/lib/blog-source";
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { socialPrint } from "@docs/lib/social-print";
 import { notFound } from "next/navigation";
 
@@ -20,7 +21,8 @@ export async function GET(_req: Request, { params }: RouteParams) {
 }
 
 export function generateStaticParams() {
-  return blogSource.getPages().map((page) => ({
-    slug: page.slugs[0],
-  }));
+  return sampleStaticParams(
+    blogSource.getPages().map((page) => ({ slug: page.slugs[0] })),
+    ({ slug }) => slug
+  );
 }

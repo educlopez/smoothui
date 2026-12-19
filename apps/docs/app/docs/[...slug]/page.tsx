@@ -44,6 +44,7 @@ import { SplitDocsChrome } from "@docs/components/preview/split-docs-chrome";
 import { SplitPreviewShell } from "@docs/components/preview/split-shell";
 import { Reference } from "@docs/components/reference";
 import { SponsorsPageContent } from "@docs/components/sponsors-page-content";
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { domain } from "@docs/lib/domain";
 import {
   type ContributorInfo,
@@ -677,5 +678,5 @@ export async function generateMetadata(
 }
 
 export function generateStaticParams() {
-  return source.generateParams();
+  return sampleStaticParams(source.generateParams(), ({ slug }) => slug);
 }

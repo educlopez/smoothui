@@ -1,3 +1,4 @@
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { getLLMText, source } from "@docs/lib/source";
 import { notFound } from "next/navigation";
 
@@ -21,5 +22,5 @@ export async function GET(
 }
 
 export function generateStaticParams() {
-  return source.generateParams();
+  return sampleStaticParams(source.generateParams(), ({ slug }) => slug);
 }

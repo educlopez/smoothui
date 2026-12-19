@@ -1,3 +1,4 @@
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { getBlockCatalog } from "@docs/lib/component-catalog";
 import { getAllPackageNameMapping, getPackage } from "@docs/lib/package";
 import type { BlockDetailResponse } from "@smoothui/data";
@@ -54,5 +55,8 @@ export const GET = async (
 
 export const generateStaticParams = async (): Promise<{ name: string }[]> => {
   const catalog = await getBlockCatalog();
-  return catalog.map((b) => ({ name: b.name }));
+  return sampleStaticParams(
+    catalog.map((b) => ({ name: b.name })),
+    ({ name }) => name
+  );
 };

@@ -111,9 +111,8 @@ jobs:
           pnpm typecheck:blocks-radix
 
   test:
-    if: github.event_name != 'schedule'
     name: Test
-    needs: lockfile-audit
+    needs: [lockfile-audit, ci-plan]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -143,8 +142,15 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: pnpm catalogue:badges verify HEAD^1 "$BASE_REF"
 
-      - name: Test
-        run: pnpm test
+      - name: Run risk suite
+        run: pnpm test:risk
+
+      - name: Run Vitest workspace
+        if: needs.ci-plan.outputs.unit != 'skip'
+        env:
+          CI_UNIT_MODE: ${{ needs.ci-plan.outputs.unit }}
+          CI_SLUGS: ${{ needs.ci-plan.outputs.slugs }}
+        run: node scripts/run-ci-unit.mjs
 
       - name: Verify registry output (no workspace import leaks)
         working-directory: apps/docs
@@ -175,9 +181,8 @@ jobs:
         working-directory: apps/docs
         run: pnpm exec tsx scripts/generate-counts.mts --check
 
-  browser-plan:
-    name: Plan Chromium tests
-    if: github.event_name != 'push'
+  ci-plan:
+    name: Plan CI
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -187,6 +192,10 @@ jobs:
       specs: ${{ steps.plan.outputs.specs }}
       repeat: ${{ steps.plan.outputs.repeat }}
       workers: ${{ steps.plan.outputs.workers }}
+      docs: ${{ steps.work.outputs.docs }}
+      cli: ${{ steps.work.outputs.cli }}
+      unit: ${{ steps.work.outputs.unit }}
+      slugs: ${{ steps.work.outputs.slugs }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -199,10 +208,19 @@ jobs:
         with:
           node-version: 24
 
-      - name: Verify the test selector and its map
-        run: node --test scripts/select-browser-tests.test.mjs
+      - name: Verify CI selection contracts
+        run: node --test scripts/select-browser-tests.test.mjs scripts/plan-ci-work.test.mjs
+
+      - name: Plan build and unit tests
+        id: work
+        env:
+          PR_DOCS_BUILD: ${{ vars.PR_DOCS_BUILD }}
+          PR_UNIT_TESTS: ${{ vars.PR_UNIT_TESTS }}
+          CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+        run: node scripts/plan-ci-work.mjs
 
       - name: Plan browser tests
+        if: github.event_name != 'push'
         id: plan
         env:
           BROWSER_TEST_SELECTION: ${{ vars.BROWSER_TEST_SELECTION }}
@@ -212,47 +230,47 @@ jobs:
   browser-smoke:
     name: Browser Smoke (Chromium)
     if: github.event_name != 'push'
-    needs: [lockfile-audit, browser-plan]
+    needs: [lockfile-audit, ci-plan]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read # Required by actions/checkout
     steps:
       - name: Report no affected specs
-        if: needs.browser-plan.outputs.mode == 'none'
+        if: needs.ci-plan.outputs.mode == 'none'
         run: echo "No affected specs; Chromium was not installed."
 
       - name: Checkout
-        if: needs.browser-plan.outputs.mode != 'none'
+        if: needs.ci-plan.outputs.mode != 'none'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Setup pnpm
-        if: needs.browser-plan.outputs.mode != 'none'
+        if: needs.ci-plan.outputs.mode != 'none'
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
       - name: Setup Node.js
-        if: needs.browser-plan.outputs.mode != 'none'
+        if: needs.ci-plan.outputs.mode != 'none'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install dependencies
-        if: needs.browser-plan.outputs.mode != 'none'
+        if: needs.ci-plan.outputs.mode != 'none'
         run: pnpm install --frozen-lockfile
 
       - name: Install Chromium
-        if: needs.browser-plan.outputs.mode != 'none'
+        if: needs.ci-plan.outputs.mode != 'none'
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run browser smoke tests
-        if: needs.browser-plan.outputs.mode != 'none'
+        if: needs.ci-plan.outputs.mode != 'none'
         env:
-          MODE: ${{ needs.browser-plan.outputs.mode }}
-          SPECS: ${{ needs.browser-plan.outputs.specs }}
-          WORKERS: ${{ needs.browser-plan.outputs.workers }}
+          MODE: ${{ needs.ci-plan.outputs.mode }}
+          SPECS: ${{ needs.ci-plan.outputs.specs }}
+          WORKERS: ${{ needs.ci-plan.outputs.workers }}
         run: |
           case "$WORKERS" in
             1|2) ;;
@@ -281,45 +299,45 @@ jobs:
   browser-smoke-repeat:
     name: Browser Smoke Repeat (docs-mobile + dropdown)
     if: github.event_name != 'push'
-    needs: [lockfile-audit, browser-plan]
+    needs: [lockfile-audit, ci-plan]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
       contents: read # Required by actions/checkout
     steps:
       - name: Report no affected specs
-        if: needs.browser-plan.outputs.repeat == ''
+        if: needs.ci-plan.outputs.repeat == ''
         run: echo "No affected specs; Chromium was not installed."
 
       - name: Checkout
-        if: needs.browser-plan.outputs.repeat != ''
+        if: needs.ci-plan.outputs.repeat != ''
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Setup pnpm
-        if: needs.browser-plan.outputs.repeat != ''
+        if: needs.ci-plan.outputs.repeat != ''
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
       - name: Setup Node.js
-        if: needs.browser-plan.outputs.repeat != ''
+        if: needs.ci-plan.outputs.repeat != ''
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install dependencies
-        if: needs.browser-plan.outputs.repeat != ''
+        if: needs.ci-plan.outputs.repeat != ''
         run: pnpm install --frozen-lockfile
 
       - name: Install Chromium
-        if: needs.browser-plan.outputs.repeat != ''
+        if: needs.ci-plan.outputs.repeat != ''
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Repeat docs-mobile and dropdown specs
-        if: needs.browser-plan.outputs.repeat != ''
+        if: needs.ci-plan.outputs.repeat != ''
         env:
-          SPECS: ${{ needs.browser-plan.outputs.repeat }}
+          SPECS: ${{ needs.ci-plan.outputs.repeat }}
         run: |
           read -r -a specs <<< "$SPECS"
           [[ ${#specs[@]} -gt 0 ]] || exit 1
@@ -337,10 +355,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  build:
-    if: github.event_name != 'schedule'
-    name: Build
-    needs: lockfile-audit
+  docs-build:
+    name: Build docs
+    if: needs.ci-plan.outputs.docs != 'skip'
+    needs: [lockfile-audit, ci-plan]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -363,14 +381,47 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm build
+      - name: Build documentation and its dependencies
+        env:
+          SMOOTHUI_CI_PRERENDER: ${{ needs.ci-plan.outputs.docs }}
+          SMOOTHUI_CI_SLUGS: ${{ needs.ci-plan.outputs.slugs }}
+        run: pnpm exec turbo build --filter=docs
 
-      - name: Build, verify, and smoke-test the packed CLI
+  cli-build:
+    name: Build and verify CLI
+    if: needs.ci-plan.outputs.cli != 'skip'
+    needs: [lockfile-audit, ci-plan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build CLI
+        run: pnpm build:cli
+
+      - name: Verify and smoke-test the packed CLI
         # This is the locally built, integrity-verified tarball from the prior
         # commands, not an ad-hoc registry dependency.
         # zizmor: ignore[adhoc-packages]
         run: |
+          set -euo pipefail
           CLI_VERSION=$(node -p "require('./packages/cli/package.json').version")
           TARBALL=$(pnpm --dir packages/cli exec tsx scripts/pack-cli.mts)
           test -f "$TARBALL"
@@ -380,3 +431,33 @@ jobs:
           npm install --prefix "$SMOKE_DIRECTORY" --ignore-scripts --no-audit --no-fund "$TARBALL"
           "$SMOKE_DIRECTORY/node_modules/.bin/smoothui" --help | grep -F "Usage: npx smoothui <command> [options]"
           test "$("$SMOKE_DIRECTORY/node_modules/.bin/smoothui" --version)" = "$CLI_VERSION"
+
+  build:
+    name: Build
+    if: always()
+    needs: [lockfile-audit, ci-plan, docs-build, cli-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check that the selected build lanes passed
+        env:
+          AUDIT: ${{ needs.lockfile-audit.result }}
+          PLAN: ${{ needs.ci-plan.result }}
+          DOCS_MODE: ${{ needs.ci-plan.outputs.docs }}
+          DOCS_RESULT: ${{ needs.docs-build.result }}
+          CLI_MODE: ${{ needs.ci-plan.outputs.cli }}
+          CLI_RESULT: ${{ needs.cli-build.result }}
+        run: |
+          set -euo pipefail
+          if [[ "$AUDIT" != "success" || "$PLAN" != "success" ]]; then
+            echo "::error::Lockfile validation or CI planning did not succeed"
+            exit 1
+          fi
+          case "$DOCS_MODE:$DOCS_RESULT" in
+            skip:skipped|full:success|sample:success) ;;
+            *) echo "::error::Unexpected docs build result ($DOCS_MODE:$DOCS_RESULT)"; exit 1 ;;
+          esac
+          case "$CLI_MODE:$CLI_RESULT" in
+            skip:skipped|run:success) ;;
+            *) echo "::error::Unexpected CLI build result ($CLI_MODE:$CLI_RESULT)"; exit 1 ;;
+          esac

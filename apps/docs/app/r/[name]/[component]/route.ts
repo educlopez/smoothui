@@ -1,3 +1,4 @@
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { LEGACY_REGISTRY_NAMES } from "@docs/lib/legacy-registry";
 import { getAllPackageNames } from "@docs/lib/package";
 import { getRegistryPackageResponse } from "@docs/lib/registry-response";
@@ -80,9 +81,9 @@ export const generateStaticParams = async () => {
   ];
 
   return styles.flatMap((style) =>
-    names.map((component) => ({
-      component,
-      name: style,
-    }))
+    sampleStaticParams(
+      names.map((component) => ({ component, name: style })),
+      ({ component }) => component
+    )
   );
 };
