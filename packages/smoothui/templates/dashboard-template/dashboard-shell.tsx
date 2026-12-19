@@ -481,7 +481,7 @@ const NavPane = ({
               </SmoothButton>
             </div>
             <img
-              alt={`${ANNOUNCEMENT.author} walking through the forecast view`}
+              alt={ANNOUNCEMENT.alt}
               className="mt-3 aspect-[12/7] w-full rounded-lg object-cover"
               height={140}
               src={ANNOUNCEMENT.photo}

@@ -1,4 +1,5 @@
 import { type Person, somePeople } from "@smoothui/data/people";
+import { landscapes } from "@smoothui/data/scenes";
 
 /**
  * Everything the dashboard shows, in one file.
@@ -45,12 +46,16 @@ const avatar = (person: Person, size = 64) =>
 // One viewer, fifteen customers, two teammates: no face appears twice.
 const [VIEWER_PERSON, ...CAST] = somePeople(18, 2);
 
-/** The teammate who posts the sidebar announcement. */
-const [ANNOUNCER] = somePeople(1, 30);
+/**
+ * The landscape on the sidebar announcement. The photos live on smoothui.dev,
+ * so the URL is absolute and keeps working after you install the template.
+ */
+const ANNOUNCEMENT_SCENE =
+  landscapes.find((scene) => scene.id === "alpine-dawn") ?? landscapes[0];
 
 export const ANNOUNCEMENT = {
-  author: ANNOUNCER.name,
-  photo: `${ANNOUNCER.avatar}?tr=w-480,h-280,fo-face,f-auto`,
+  alt: ANNOUNCEMENT_SCENE.alt,
+  photo: `https://smoothui.dev${ANNOUNCEMENT_SCENE.src}`,
 };
 
 export interface Viewer {
