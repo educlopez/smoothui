@@ -3,6 +3,7 @@ import { appendFileSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import {
   impactRules,
+  internalDocs,
   repeatSpecs,
   unrelatedPaths,
 } from "./browser-test-impact.mjs";
@@ -39,7 +40,10 @@ export const selectSpecs = ({ files, knownSpecs }) => {
       paths.some((path) => matches(file, path))
     );
     if (matchingRules.length === 0) {
-      if (unrelatedPaths.some((path) => matches(file, path))) {
+      if (
+        unrelatedPaths.some((path) => matches(file, path)) ||
+        internalDocs.some((pattern) => pattern.test(file))
+      ) {
         continue;
       }
       return fullPlan("Unmapped or shared path");
@@ -80,15 +84,19 @@ export const changedFiles = (cwd) =>
 
 export const planBrowserRuns = ({
   baseRef,
-  enforce,
   event,
   forceFull,
+  selection = "affected",
   readDiff = changedFiles,
   knownSpecs,
 }) => {
+  const integrationPR = event === "pull_request" && baseRef === "develop";
   let proposed = fullPlan("Not a pull request to develop");
-  if (event === "pull_request" && baseRef === "develop") {
-    if (forceFull) {
+  const allowSelection = selection === "affected" || selection === "observe";
+  if (integrationPR) {
+    if (!allowSelection) {
+      proposed = fullPlan("Repository full-suite override");
+    } else if (forceFull) {
       proposed = fullPlan("ci:full label");
     } else {
       try {
@@ -100,9 +108,9 @@ export const planBrowserRuns = ({
   }
 
   const actual =
-    enforce || proposed.mode === "full"
-      ? proposed
-      : fullPlan("Observation mode");
+    selection === "observe" && proposed.mode === "affected"
+      ? fullPlan("Observation override")
+      : proposed;
   return {
     actual,
     proposed,
@@ -110,6 +118,7 @@ export const planBrowserRuns = ({
       actual.mode === "full"
         ? repeatSpecs
         : repeatSpecs.filter((spec) => actual.specs.includes(spec)),
+    workers: integrationPR && !forceFull && allowSelection ? 2 : 1,
   };
 };
 
@@ -119,17 +128,18 @@ const describe = (plan) =>
     : plan.mode;
 
 const main = () => {
-  const { actual, proposed, repeat } = planBrowserRuns({
+  const { actual, proposed, repeat, workers } = planBrowserRuns({
     baseRef: process.env.GITHUB_BASE_REF,
-    enforce: process.env.BROWSER_TEST_SELECTION === "affected",
     event: process.env.GITHUB_EVENT_NAME,
     forceFull: process.env.CI_FULL === "true",
     knownSpecs: readSpecs(),
+    selection: process.env.BROWSER_TEST_SELECTION || undefined,
   });
   const lines = [
     "### Chromium test selection",
     `- Would run: ${describe(proposed)} (${proposed.reason})`,
     `- Running: ${describe(actual)} (${actual.reason})`,
+    `- Smoke workers: ${actual.mode === "none" ? "none" : workers}`,
     `- Repeat: ${repeat.length ? repeat.map((spec) => `\`${spec}\``).join(", ") : "none"}`,
     "",
   ];
@@ -137,7 +147,7 @@ const main = () => {
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n"));
   appendFileSync(
     process.env.GITHUB_OUTPUT,
-    `mode=${actual.mode}\nspecs=${actual.specs.join(" ")}\nrepeat=${repeat.join(" ")}\n`
+    `mode=${actual.mode}\nspecs=${actual.specs.join(" ")}\nrepeat=${repeat.join(" ")}\nworkers=${workers}\n`
   );
 };
 

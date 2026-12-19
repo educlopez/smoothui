@@ -16,7 +16,6 @@ const knownSpecs = readSpecs();
 const planFor = (files, options = {}) =>
   planBrowserRuns({
     baseRef: "develop",
-    enforce: true,
     event: "pull_request",
     knownSpecs,
     readDiff: () => files,
@@ -47,6 +46,18 @@ test("unions component, demo and changed spec matches without duplicates", () =>
     ...repeatSpecs,
   ]);
   assert.deepEqual(repeat, repeatSpecs);
+});
+
+test("an isolated component runs only its related specs by default", () => {
+  const plan = planFor([
+    "packages/smoothui/components/pocket-cards/index.tsx",
+    "apps/docs/examples/pocket-cards.tsx",
+  ]);
+  assert.equal(plan.actual.mode, "affected");
+  assert.deepEqual(plan.actual.specs, [
+    "tests/browser/bencho-next-ten.spec.ts",
+  ]);
+  assert.deepEqual(plan.repeat, []);
 });
 
 test("repeat job only takes the selected subset of its original specs", () => {
@@ -91,11 +102,44 @@ test("a missing mapped spec and an unreadable diff fall back to full", () => {
   assert.equal(unavailable.actual.mode, "full");
 });
 
-test("shadow mode reports selection but runs both jobs in full", () => {
-  const plan = planFor(["README.md"], { enforce: false });
-  assert.equal(plan.proposed.mode, "none");
+test("observation still runs all specs for a partial selection", () => {
+  const plan = planFor(["apps/docs/examples/dock.tsx"], {
+    selection: "observe",
+  });
+  assert.equal(plan.proposed.mode, "affected");
   assert.equal(plan.actual.mode, "full");
   assert.deepEqual(plan.repeat, repeatSpecs);
+  assert.equal(plan.workers, 2);
+});
+
+test("internal prose and media provenance can skip both browser jobs without opt-in", () => {
+  const plan = planFor(
+    [
+      "README.md",
+      "docs/contributing/media-collection.md",
+      "docs/contributing/media-provenance/classic-sounds.md",
+      "docs/contributing/media-provenance/scenes-before-expansion.txt",
+      "docs/contributing/media-provenance/troupe-import.json",
+    ],
+    { selection: "observe" }
+  );
+  assert.equal(plan.proposed.mode, "none");
+  assert.equal(plan.actual.mode, "none");
+  assert.deepEqual(plan.repeat, []);
+});
+
+test("published content and unrecognized contributor paths cannot skip Chromium", () => {
+  for (const file of [
+    "apps/docs/content/docs/guides/getting-started.mdx",
+    "apps/docs/content/blog/new-post.mdx",
+    "docs/contributing/build.ts",
+    "docs/contributing/media-provenance/tool.mjs",
+    "docs/contributing/media-outside-provenance.json",
+    "docs/contributing-assets/README.md",
+  ]) {
+    const plan = planFor(["README.md", file], { selection: "observe" });
+    assert.equal(plan.actual.mode, "full", file);
+  }
 });
 
 test("main, scheduled and manual runs and ci:full bypass selection", () => {
@@ -104,10 +148,13 @@ test("main, scheduled and manual runs and ci:full bypass selection", () => {
     { event: "schedule" },
     { event: "workflow_dispatch" },
     { forceFull: true },
+    { selection: "full" },
+    { selection: "unknown-policy" },
   ]) {
     const plan = planFor(["README.md"], { ...options, readDiff: assert.fail });
     assert.equal(plan.actual.mode, "full");
     assert.deepEqual(plan.repeat, repeatSpecs);
+    assert.equal(plan.workers, 1);
   }
 });
 
