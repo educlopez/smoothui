@@ -1,3 +1,4 @@
+import chartsMeta from "@docs/content/docs/charts/meta.json";
 import componentsMeta from "@docs/content/docs/components/meta.json";
 import primitivesMeta from "@docs/content/docs/primitives/meta.json";
 import {
@@ -10,6 +11,7 @@ const isDocSlug = (entry: string): boolean =>
 
 const PRIMITIVE_SLUGS = new Set(primitivesMeta.pages.filter(isDocSlug));
 const COMPONENT_SLUGS = new Set(componentsMeta.pages.filter(isDocSlug));
+const CHART_SLUGS = new Set(chartsMeta.pages.filter(isDocSlug));
 const DOC_REDIRECTS = new Map(
   docsComponentRedirects().map(({ source, destination }) => [
     source,
@@ -29,6 +31,9 @@ export const docsHrefForSlug = (slug: string): string | null => {
   }
   if (COMPONENT_SLUGS.has(canonical)) {
     return `/docs/components/${canonical}`;
+  }
+  if (CHART_SLUGS.has(canonical)) {
+    return `/docs/charts/${canonical}`;
   }
   return null;
 };

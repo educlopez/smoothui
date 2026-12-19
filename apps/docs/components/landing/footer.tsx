@@ -39,6 +39,7 @@ const navigateColumn: FooterColumn = {
   links: [
     { href: "/docs/primitives", label: "Primitives" },
     { href: "/docs/components", label: "Components" },
+    { href: "/docs/charts", label: "Charts" },
     { href: "/docs/blocks", label: "Blocks" },
     { href: "/docs/templates", label: "Templates" },
     { href: "/docs/components/dynamic-island", label: "Dynamic Island" },

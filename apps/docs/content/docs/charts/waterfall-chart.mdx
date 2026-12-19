@@ -1,0 +1,97 @@
+---
+title: Waterfall Chart
+description: "How a starting value becomes an end value one change at a time: rises and falls float from the running total, and total bars stand on zero."
+icon: BarChart2
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: waterfall-chart
+---
+
+## Usage
+
+```tsx
+import { BarXAxis, BarYAxis } from "@repo/smoothui/components/bar-chart";
+import { ChartGrid, ChartTooltip } from "@repo/smoothui/components/chart";
+import WaterfallChart, { useWaterfallTooltipRows } from "@repo/smoothui/components/waterfall-chart";
+
+const rows = [
+  { name: "2025 revenue", total: true, value: 4_200_000 },
+  { name: "New customers", value: 1_150_000 },
+  { name: "Churn", value: -820_000 },
+  { name: "2026 revenue", total: true },
+];
+
+function RevenueBridge() {
+  const tooltipRows = useWaterfallTooltipRows();
+  return (
+    <WaterfallChart aria-label="Revenue bridge" data={rows} summary="Revenue grows from 2025 to 2026.">
+      <ChartGrid />
+      <BarXAxis />
+      <BarYAxis />
+      <ChartTooltip rows={tooltipRows} />
+    </WaterfallChart>
+  );
+}
+```
+
+Each row carries a signed change under `valueKey` (`value` by default). A row with `total` set stands on zero: with a value it resets the running total (an opening balance), without one it shows the total so far. Increases take the `positive` role and decreases the `negative` role; change them with `colors`. To style the bars, pass your own `Bar dataKey="waterfallEnd" baseKey="waterfallStart" colorKey="waterfallColor"`.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a fill at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** `dither` on the root fills the default range bars with ordered-dither cells in each bar's gain, loss or total role:
+
+```tsx
+<WaterfallChart data={steps} dither={{ cell: 2, gap: 1 }} />;
+```
+
+**Pattern.** `pattern` draws a preset over the bars; `fill` takes any paint, such as a `PatternPreset`:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<WaterfallChart data={steps} fill="url(#bridge-dots)">
+  <PatternPreset color="chart-1" id="bridge-dots" preset="dots" />
+</WaterfallChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the steps, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<WaterfallChart data={steps}>
+  <ShaderReveal blend="normal" effect="electric" />
+</WaterfallChart>;
+```
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the plot as one group |
+| Arrow keys | Move to the previous or next step |
+| `Home` / `End` | Jump to the first or last step |
+| `Escape` | Clears the active step |
+
+### Screen Reader
+
+- The plot is a `role="group"` named by `aria-label` and described by `summary`, so give every chart both.
+- A polite live region (`role="status"`) reads the active step as you move: a step as its change ("Change: −$820K"), a total as the running total.
+- The SVG marks are `aria-hidden`; the tooltip repeats what the live region already says.
+- Loading, empty and error states replace the plot with a labelled state, and the error state has a retry button.
+
+### Reduced Motion
+
+Under `prefers-reduced-motion` the chart renders at rest: no reveal, no morph between data sets and no hover easing.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/waterfall-chart/index.tsx"
+  name="WaterfallChartProps"
+/>

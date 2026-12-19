@@ -1,0 +1,103 @@
+---
+title: Candlestick Chart
+description: "Open, high, low and close per period as candles: a body between open and close, a wick from low to high, rising and falling in two roles."
+icon: BarChart2
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: candlestick-chart
+---
+
+## Usage
+
+```tsx
+import CandlestickChart, { Candlestick, useCandlestickTooltipRows } from "@repo/smoothui/components/candlestick-chart";
+import { ChartGrid, ChartTooltip, ChartXAxis, ChartYAxis } from "@repo/smoothui/components/chart";
+
+function SharePrice({ rows }) {
+  const tooltipRows = useCandlestickTooltipRows();
+  return (
+    <CandlestickChart aria-label="Daily share price" data={rows} summary="The price trends upward.">
+      <ChartGrid />
+      <Candlestick />
+      <ChartXAxis />
+      <ChartYAxis />
+      <ChartTooltip rows={tooltipRows} />
+    </CandlestickChart>
+  );
+}
+```
+
+Rows carry `open`, `high`, `low` and `close` (rename them with the `Candlestick` key props) and a `date`. Candles that close at or above their open take the `positive` role, the rest the `negative` role. The value axis floats around the wicks instead of starting at zero, and half a row of space keeps the first and last candles inside the plot. For a single closing value, use a line chart instead.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a fill at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** A flat `ChartDitherPattern`, one pattern per direction (ids `${id}-0`, `${id}-1`), on `bodyFillPositive` and `bodyFillNegative`. A custom body keeps a hairline in its role, so the direction still reads:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<CandlestickChart data={prices}>
+  <ChartDitherPattern cell={2} colors={["positive", "negative"]} from={0.55} id="price-dither" kind="flat" />
+  <Candlestick bodyFillNegative="url(#price-dither-1)" bodyFillPositive="url(#price-dither-0)" />
+</CandlestickChart>;
+```
+
+**Pattern.** A `PatternPreset` per direction on the same props; `bodyPatternPositive` and `bodyPatternNegative` draw a preset over the solid body instead:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<CandlestickChart data={prices}>
+  <PatternPreset color="positive" id="price-up" preset="diagonal-up-dense" />
+  <PatternPreset color="negative" id="price-down" preset="diagonal-down-dense" />
+  <Candlestick bodyFillNegative="url(#price-down)" bodyFillPositive="url(#price-up)" />
+</CandlestickChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the candles, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<CandlestickChart data={prices}>
+  <Candlestick />
+  <ShaderReveal blend="normal" effect="glitch" />
+</CandlestickChart>;
+```
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the plot as one group |
+| Arrow keys | Move to the previous or next candle |
+| `Home` / `End` | Jump to the first or last candle |
+| `Escape` | Clears the active candle |
+
+### Screen Reader
+
+- The plot is a `role="group"` named by `aria-label` and described by `summary`, so give every chart both.
+- A polite live region (`role="status"`) reads the active candle as you move: its date and its closing price; the tooltip rows list all four prices.
+- The SVG marks are `aria-hidden`; the tooltip repeats what the live region already says.
+- Loading, empty and error states replace the plot with a labelled state, and the error state has a retry button.
+
+### Reduced Motion
+
+Under `prefers-reduced-motion` the chart renders at rest: no reveal, no morph between data sets and no hover easing.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/candlestick-chart/index.tsx"
+  name="CandlestickChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/candlestick-chart/index.tsx"
+  name="CandlestickProps"
+/>

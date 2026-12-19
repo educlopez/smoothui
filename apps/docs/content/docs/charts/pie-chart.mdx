@@ -1,0 +1,125 @@
+---
+title: Pie Chart
+description: Parts of one whole as slices or a donut, with a centre total, leader-line ticks, hover emphasis and keyboard exploration.
+icon: ChartPie
+dependencies:
+  - motion.dev
+installer: pie-chart
+---
+
+## Usage
+
+Pass the slices as `data` and compose the parts as children: one `PieSlice` per slice, or `PieTicks` for a ring of ticks, plus `PieCenter` for a donut. Set `innerRadius` above 0 to turn the pie into a donut.
+
+```tsx
+import PieChart, { PieCenter, PieSlice } from "@repo/smoothui/components/pie-chart";
+
+const spend = [
+  { label: "Logistics", value: 42800 },
+  { label: "Software", value: 31200 },
+  { label: "Facilities", value: 18400 },
+];
+
+<PieChart
+  aria-label="Spend by category"
+  data={spend}
+  innerRadius={72}
+  valueFormat={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+>
+  {spend.map((slice, index) => (
+    <PieSlice index={index} key={slice.label} />
+  ))}
+  <PieCenter defaultLabel="Total spend" />
+</PieChart>;
+```
+
+Slices take colours by position from the chart palette. With more than five slices, the smallest ones are grouped into one "Other" slice; set `groupOther={false}` when every slice must stay visible, or `maxSlices` to change the limit. `groupPieData` returns the same grouping, so the children can map over it.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities. Dither is a prop on the mark; for a pattern, put the definition among the chart's children and point a slice's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** Set `dither` on each slice. The ramp comes from the chart's own centre, hole and radius, so it stays right at any size: dense at the hole and thinning outward by default. Pass options to change it, after bklit's dither utilities: `cell`, `gap`, `gamma`, `matrix`, `tint`, `from`, `to`, and `kind` (`radial` or `angular`, along the slice):
+
+```tsx
+<PieChart data={spend} innerRadius={72}>
+  {spend.map((slice, index) => (
+    <PieSlice dither index={index} key={slice.label} />
+  ))}
+</PieChart>;
+
+<PieSlice dither={{ cell: 4, from: 1, to: 0.3 }} index={0} />;
+```
+
+**Pattern.** A `PatternPreset` per slice, in the slice's role:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<PieChart data={spend}>
+  <PatternPreset color="chart-1" id="spend-lines" preset="diagonal-up" />
+  <PieSlice fill="url(#spend-lines)" index={0} />
+  <PieSlice index={1} />
+  <PieSlice index={2} />
+</PieChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the slices as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<PieChart data={spend} innerRadius={72}>
+  {spend.map((slice, index) => (
+    <PieSlice index={index} key={slice.label} />
+  ))}
+  <ShaderReveal blend="normal" effect="aurora" />
+</PieChart>;
+```
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/pie-chart/index.tsx"
+  name="PieChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/pie-chart/index.tsx"
+  name="PieSliceProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/pie-chart/index.tsx"
+  name="PieCenterProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/pie-chart/index.tsx"
+  name="PieTicksProps"
+/>
+
+## Accessibility
+
+The centre value of `PieCenter` always stays inside the hole: it shrinks to as little as 10px, then switches to compact notation (48.3K), then truncates with an ellipsis, and the full value stays in the accessible text and the tooltip (`fit={false}` turns this off).
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the chart as one group |
+| `ArrowRight` / `ArrowDown` | Next slice |
+| `ArrowLeft` / `ArrowUp` | Previous slice |
+| `Home` / `End` | First or last slice |
+| `Escape` | Clears the active slice |
+
+### Screen Reader
+
+- The plot is a `group` labelled by `aria-label`, described by `summary` and the keyboard hint.
+- A polite live region reads the active slice: its label, value and share of the total.
+- `loading`, `empty` and `error` states replace the plot with a labelled state; `onRetry` adds a retry button.
+- Every string can be replaced through `messages`, such as `sliceKeyboardHint`, `total` and `other`.
+
+### Reduced Motion
+
+With `prefers-reduced-motion`, the reveal, data morphs and hover emphasis are instant. `animate={false}` gives the same static result for everyone.

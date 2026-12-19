@@ -2,20 +2,24 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { posterClip } from "./capture-component-posters";
-import { galleryComponentSlugs } from "./component-poster-slugs";
+import {
+  galleryComponentSlugs,
+  POSTER_SECTIONS,
+} from "./component-poster-slugs";
 
 const ROOT = join(import.meta.dirname, "..");
 const COVERS = join(ROOT, "apps/docs/components/gallery/covers/components");
 
-const readPages = (): string[] => {
-  const meta = JSON.parse(
-    readFileSync(
-      join(ROOT, "apps/docs/content/docs/components/meta.json"),
-      "utf8"
-    )
-  ) as { pages: string[] };
-  return meta.pages;
-};
+const readPages = (): string[] =>
+  POSTER_SECTIONS.flatMap((section) => {
+    const meta = JSON.parse(
+      readFileSync(
+        join(ROOT, "apps/docs/content/docs", section, "meta.json"),
+        "utf8"
+      )
+    ) as { pages: string[] };
+    return meta.pages;
+  });
 
 describe("component index posters", () => {
   it("lists every component and skips the guide", () => {

@@ -5,7 +5,10 @@
 export const PRIMITIVE_COUNT = 47;
 
 /** Documented components, one per page under /docs/components. */
-export const COMPONENT_COUNT = 330;
+export const COMPONENT_COUNT = 325;
+
+/** Charts, one per page under /docs/charts. */
+export const CHART_COUNT = 29;
 
 /** Individual blocks — every <Preview> across the block category pages. */
 export const BLOCK_COUNT = 35;
@@ -14,7 +17,7 @@ export const BLOCK_COUNT = 35;
 export const BLOCK_CATEGORY_COUNT = 10;
 
 /** Full templates, one per page under /docs/templates. */
-export const TEMPLATE_COUNT = 1;
+export const TEMPLATE_COUNT = 2;
 
-/** Primitives + components — marketing total for “pieces you can install”. */
-export const UI_COUNT = PRIMITIVE_COUNT + COMPONENT_COUNT;
+/** Primitives + components + charts — marketing total for “pieces you can install”. */
+export const UI_COUNT = PRIMITIVE_COUNT + COMPONENT_COUNT + CHART_COUNT;

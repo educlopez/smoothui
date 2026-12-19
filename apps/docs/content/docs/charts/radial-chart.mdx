@@ -1,0 +1,157 @@
+---
+title: Radial Chart
+description: Values around a circle, such as the hours of a day or the months of a year, as dots, bars, rings, lines or areas, with a scrubber and a centre total.
+icon: Clock
+dependencies:
+  - motion.dev
+installer: radial-chart
+---
+
+## Usage
+
+`RadialChart` owns the geometry, the value scale and the hovered bin. Its children are layers: `RadialAxis`, a mark layer (`RadialDotBar`, `RadialBar`, `RadialRingBar`, `RadialLine` or `RadialArea`), `RadialScrubber`, plus `RadialCenter` in the hole and `RadialLegend` below.
+
+```tsx
+import RadialChart, {
+  RadialAxis,
+  RadialCenter,
+  RadialDotBar,
+  RadialLegend,
+  RadialScrubber,
+} from "@repo/smoothui/components/radial-chart";
+
+const series = [
+  { dataKey: "resolved", label: "Resolved" },
+  { dataKey: "escalated", label: "Escalated", emphasize: true },
+];
+
+<RadialChart aria-label="Tickets by hour" data={hours} series={series} xDataKey="time">
+  <RadialAxis />
+  <RadialDotBar ghostDataKey="yesterday" />
+  <RadialScrubber />
+  <RadialCenter />
+  <RadialLegend />
+</RadialChart>;
+```
+
+- `angleType`: `clock` (slots of one day, tracks now), `band` (categories) or `time` (evenly spaced dates).
+- `orientation="angular"` draws one ring per bin with the value along the arc, for `RadialRingBar`.
+- `maxValue` shares one scale across layers: a number, `auto` (largest value) or `stacked` (largest per-bin sum).
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities. Dither is a prop on the mark; for a pattern, put the definition among the chart's children and point a layer's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+`RadialBar`, `RadialRingBar` and `RadialDotBar` take `fill` as one paint for every series or a record keyed by series `dataKey`; `RadialArea` takes a string `fill` in place of its gradient.
+
+**Dither.** Set `dither` on a layer (`RadialBar`, `RadialDotBar`, `RadialRingBar`, `RadialArea` or `RadialLine`, whose area under the line it fills). Each series gets one pattern, sized from the chart's band and arc, that every bar or dot shares, so the cost does not grow with the number of marks and the ramp stays right at any size. By default it is solid at the tips and thins toward the centre (along the arc on `RadialRingBar`). Options follow bklit's dither utilities: `cell`, `gap`, `gamma`, `matrix`, `tint`, `from`, `to` and `kind`:
+
+```tsx
+<RadialChart data={hours} series={series}>
+  <RadialAxis />
+  <RadialDotBar dither ghostDataKey="yesterday" />
+</RadialChart>;
+
+<RadialLine dataKey="resolved" dither={{ cell: 4, to: 0.8 }} />;
+```
+
+`RadialLine` also takes `fill`: `true` for a gradient under the line, or a paint such as `url(#id)`.
+
+**Pattern.** A `PatternPreset` for every series:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<RadialChart data={hours} series={series} xDataKey="time">
+  <PatternPreset color="chart-1" id="hours-lines" preset="diagonal-up-dense" />
+  <RadialBar fill="url(#hours-lines)" />
+</RadialChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the bars or dots as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<RadialChart data={hours} series={series} xDataKey="time">
+  <RadialAxis />
+  <RadialBar />
+  <ShaderReveal blend="normal" effect="aurora" />
+</RadialChart>;
+```
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialAxisProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialDotBarProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialBarProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialRingBarProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialLineProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialAreaProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialScrubberProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialCenterProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/radial-chart/index.tsx"
+  name="RadialLegendProps"
+/>
+
+## Accessibility
+
+The centre value of `RadialCenter` always stays inside the hole: it shrinks to as little as 10px, then switches to compact notation (48.3K), then truncates with an ellipsis, and the full value stays in the accessible text and the tooltip (`fit={false}` turns this off).
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the chart as one group |
+| `ArrowRight` / `ArrowDown` | Next bin, clockwise |
+| `ArrowLeft` / `ArrowUp` | Previous bin |
+| `Home` / `End` | First or last bin |
+| `Escape` | Clears the active bin |
+
+### Screen Reader
+
+- The plot is a `group` labelled by `aria-label` and described by `summary` and the keyboard hint.
+- A polite live region reads the active bin: its label, then every series value.
+- `loading`, `empty` and `error` states replace the plot with a labelled state.
+
+### Reduced Motion
+
+With `prefers-reduced-motion`, the clockwise reveal is skipped, the scrubber snaps to the hovered bin instead of springing, and the optional now-marker pulse never plays. The pulse also stops off screen and after five seconds.

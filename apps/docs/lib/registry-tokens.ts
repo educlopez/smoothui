@@ -62,6 +62,16 @@ const MODE_TOKENS: Record<string, { dark: string; light: string }> = {
     dark: "oklch(0.72 0.2 352.53)",
     light: "oklch(0.54 0.2 352.53)",
   },
+  // Chart series palette (chart-1 is the brand pink). Mirrors smoothui.css.
+  "chart-1": {
+    dark: "var(--color-brand)",
+    light: "var(--color-brand-secondary)",
+  },
+  "chart-2": { dark: "oklch(0.7 0.15 250)", light: "oklch(0.52 0.19 258)" },
+  "chart-3": { dark: "oklch(0.8 0.15 72)", light: "oklch(0.68 0.16 58)" },
+  "chart-4": { dark: "oklch(0.82 0.1 190)", light: "oklch(0.6 0.1 195)" },
+  "chart-5": { dark: "oklch(0.58 0.17 298)", light: "oklch(0.42 0.15 300)" },
+  "chart-6": { dark: "oklch(0.9 0.12 125)", light: "oklch(0.5 0.09 140)" },
   // Dark mode lifts the destructive fill for `text-destructive`, so its
   // foreground flips to dark ink (6.3:1 instead of white at 2.9:1).
   "destructive-fg": { dark: "oklch(0.2 0 0)", light: "#fff" },

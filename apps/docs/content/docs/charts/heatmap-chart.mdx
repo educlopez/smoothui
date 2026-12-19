@@ -1,0 +1,110 @@
+---
+title: Heatmap Chart
+description: Values as a grid of shaded cells, either a calendar of days by week or a grid of categories. Cells step through colour levels, with axes, a legend, a tooltip and keyboard navigation cell by cell.
+icon: Grid3x3
+dependencies:
+  - motion.dev
+installer: heatmap-chart
+---
+
+## Usage
+
+`HeatmapChart` takes columns of cells. For a calendar, `buildHeatmapCalendar` turns a list of days into week columns. Compose the axes, cells, tooltip and legend as children.
+
+```tsx
+import HeatmapChart, {
+  buildHeatmapCalendar,
+  HeatmapCells,
+  HeatmapLegend,
+  HeatmapTooltip,
+  HeatmapXAxis,
+  HeatmapYAxis,
+} from "@repo/smoothui/components/heatmap-chart";
+
+const data = buildHeatmapCalendar(days, { weekStartDay: 1 });
+
+<HeatmapChart
+  aria-label="Deploys per day, 2026"
+  data={data}
+  summary="Deploys peak in spring and drop in August."
+  weekStartDay={1}
+>
+  <HeatmapXAxis />
+  <HeatmapYAxis labelFormat="initial" />
+  <HeatmapCells />
+  <HeatmapTooltip />
+  <HeatmapLegend />
+</HeatmapChart>
+```
+
+- `mode="grid"` with `rowLabels` draws categories instead of days; each column's `label` names it. The mode defaults to `calendar` when the cells carry dates.
+- `layout="fill"` fits the cells in `height` or `aspectRatio`; the default `fluid` sizes the chart from its cells.
+- `levels` sets how many colour steps the scale has. `levelStyles` restyles any level, and `color` picks the role the levels are drawn from.
+- `HeatmapSeparator` and `columnSeparators` split the calendar by quarter or every N columns.
+- `hoveredCell` and `onHoverChange` control the active cell from outside.
+- `getHeatmapLevel`, `evenHeatmapThresholds` and `heatmapCalendarRow` are exported for tables or legends next to the chart.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a level's `fill` in `levelStyles` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** One flat `ChartDitherPattern` per level, denser as activity grows. The legend keeps the level colours:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<HeatmapChart
+  data={data}
+  levelStyles={[{}, ...[1, 2, 3, 4].map((level) => ({ fill: `url(#deploys-${level})` }))]}
+>
+  {[1, 2, 3, 4].map((level) => (
+    <ChartDitherPattern cell={2} from={level / 4} id={`deploys-${level}`} key={level} kind="flat" matrix={4} />
+  ))}
+  <HeatmapCells />
+</HeatmapChart>;
+```
+
+**Pattern.** A `PatternPreset` per level:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<HeatmapChart data={data} levelStyles={[{}, {}, {}, {}, { fill: "url(#deploys-busy)" }]}>
+  <PatternPreset id="deploys-busy" preset="checkerboard-xs" />
+  <HeatmapCells />
+</HeatmapChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the cells as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<HeatmapChart data={data}>
+  <HeatmapCells />
+  <ShaderReveal blend="normal" effect="aurora" />
+</HeatmapChart>;
+```
+
+## Accessibility
+
+- The plot is a focusable group named by `aria-label` and described by `summary` and a keyboard hint. Arrow keys move between cells; Home and End jump to the first and last cell of the row; Escape clears the active cell.
+- Each move is announced with the cell's date or label, its value and its level ("level 3 of 5", or "no activity").
+- Empty cells read as "No data", not as zero.
+- `status="loading"`, `"empty"` and `"error"` replace the plot with a skeleton, a message or a retry button.
+- Every string is English by default and can be replaced through `messages`.
+- Under `prefers-reduced-motion` the cells appear at once.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/heatmap-chart/index.tsx" name="HeatmapChartProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/heatmap-chart/index.tsx" name="HeatmapCellsProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/heatmap-chart/index.tsx" name="HeatmapXAxisProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/heatmap-chart/index.tsx" name="HeatmapYAxisProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/heatmap-chart/index.tsx" name="HeatmapLegendProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/heatmap-chart/index.tsx" name="HeatmapTooltipProps" />

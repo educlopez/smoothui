@@ -82,6 +82,13 @@
   --color-warning-foreground: var(--color-warning-foreground);
   --color-info: var(--color-info);
   --color-info-foreground: var(--color-info-foreground);
+  /* Chart palette: six series colours, in order. chart-1 is the brand pink. */
+  --color-chart-1: var(--color-chart-1);
+  --color-chart-2: var(--color-chart-2);
+  --color-chart-3: var(--color-chart-3);
+  --color-chart-4: var(--color-chart-4);
+  --color-chart-5: var(--color-chart-5);
+  --color-chart-6: var(--color-chart-6);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -150,6 +157,16 @@
   --color-warning-foreground: var(--color-smooth-1000);
   --color-info: oklch(0.56 0.2 256);
   --color-info-foreground: #fff;
+  /* Chart series palette. Each step clears 3:1 on `card` and stays apart under
+     protan, deutan and tritan simulation. chart-1 takes the deeper brand pink
+     here because the brand fill itself is 2.7:1 on white. Mirrored in
+     apps/docs/lib/registry-tokens.ts. */
+  --color-chart-1: var(--color-brand-secondary);
+  --color-chart-2: oklch(0.52 0.19 258);
+  --color-chart-3: oklch(0.68 0.16 58);
+  --color-chart-4: oklch(0.6 0.1 195);
+  --color-chart-5: oklch(0.42 0.15 300);
+  --color-chart-6: oklch(0.5 0.09 140);
   /* Perceptually uniform neutral ramp. Even oklch-L spacing so mid-tones
      exist for legible borders and secondary text. Mirrored in
      apps/docs/lib/registry-themes.ts (a test keeps the two in sync). */
@@ -241,6 +258,13 @@
   --color-warning-foreground: oklch(0.2 0 0);
   --color-info: oklch(0.56 0.2 256);
   --color-info-foreground: #fff;
+  /* Chart series palette on dark cards: lifted so each clears 3:1. */
+  --color-chart-1: var(--color-brand);
+  --color-chart-2: oklch(0.7 0.15 250);
+  --color-chart-3: oklch(0.8 0.15 72);
+  --color-chart-4: oklch(0.82 0.1 190);
+  --color-chart-5: oklch(0.58 0.17 298);
+  --color-chart-6: oklch(0.9 0.12 125);
   /* Perceptually uniform dark ramp (50 darkest → 1000 lightest). */
   --color-smooth-50: oklch(0.16 0 0);
   --color-smooth-100: oklch(0.21 0 0);

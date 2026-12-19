@@ -1,0 +1,102 @@
+---
+title: Choropleth Chart
+description: A map whose regions are shaded by value, projected with d3-geo. Graticule, regions, markers and the tooltip are separate parts; regions zoom on click, and the map is walkable from the keyboard.
+icon: Globe
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: choropleth-chart
+---
+
+## Usage
+
+`ChoroplethChart` takes a GeoJSON `FeatureCollection` and a function that reads each region's value. The component ships no geography: bring the regions you need.
+
+```tsx
+import ChoroplethChart, {
+  ChoroplethFeature,
+  ChoroplethGraticule,
+  ChoroplethTooltip,
+} from "@repo/smoothui/components/choropleth-chart";
+
+<ChoroplethChart
+  aria-label="Active accounts by country"
+  data={countries}
+  getFeatureValue={(feature) => accounts[feature.properties?.name] ?? null}
+  summary="The United States, India and Brazil have the most active accounts."
+>
+  <ChoroplethGraticule />
+  <ChoroplethFeature />
+  <ChoroplethTooltip valueLabel="Active accounts" />
+</ChoroplethChart>
+```
+
+- Country outlines are free to use: the [Natural Earth](https://www.naturalearthdata.com/) boundaries are public domain, and [world-atlas](https://github.com/topojson/world-atlas) packages them as TopoJSON. Convert them with `feature()` from `topojson-client`. The demo uses the 1:110m countries, simplified to 0.1 degree.
+- Values run through the sequential scale. `ChoroplethFeature getFeatureColor` returns a role per region, for bins or a diverging scale. Regions without a value take the muted surface.
+- `ChoroplethMarker` pins a point by `[longitude, latitude]`, with an optional pulse. `ChoroplethDotGrid` draws the land as dots, and `ChoroplethBackground` paints the sea.
+- `clickToZoom` zooms to the clicked region; `zoomEnabled` adds wheel zoom between `zoomMin` and `zoomMax`, and drag to pan. `perspective` tilts the map.
+- `getFeatureName` names the regions in the tooltip and the announcements when the data has no `name` property.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definitions among the chart's children and point the regions at them with `ChoroplethFeature fill` (one paint for every region) or `getFeatureFill` (one per region, so the texture can still encode the value). Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** Flat `ChartDitherPattern`s at a few densities, one per value step; the busiest regions read as solid colour:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+const levels = [0.22, 0.4, 0.58, 0.78, 1];
+
+<ChoroplethChart data={countries} getFeatureValue={accountsOf}>
+  {levels.map((density, level) => (
+    <ChartDitherPattern cell={2} from={density} id={`accounts-${level}`} key={density} kind="flat" />
+  ))}
+  <ChoroplethFeature
+    getFeatureFill={(feature) => {
+      const value = accountsOf(feature);
+      return value === null ? undefined : `url(#accounts-${stepOf(value, levels.length)})`;
+    }}
+  />
+</ChoroplethChart>;
+```
+
+**Pattern.** A `PatternPreset` as the paint of every region, or one preset per value step through `getFeatureFill`:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<ChoroplethChart data={countries} getFeatureValue={accountsOf}>
+  <PatternPreset id="accounts-lines" preset="diagonal-up" />
+  <ChoroplethFeature fill="url(#accounts-lines)" />
+</ChoroplethChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the regions as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<ChoroplethChart data={countries} getFeatureValue={accountsOf}>
+  <ChoroplethFeature />
+  <ShaderReveal blend="normal" effect="aurora" />
+</ChoroplethChart>;
+```
+
+## Accessibility
+
+- The map is a focusable group named by `aria-label` and described by `summary` and a keyboard hint. Arrow keys move between regions; Home and End jump to the first and last; Enter zooms to the active region; plus and minus zoom; Escape zooms out.
+- Each move is announced with the region's name and value, or "No data".
+- `status="loading"`, `"empty"` and `"error"` replace the map with a skeleton, a message or a retry button.
+- Every string is English by default and can be replaced through `messages`.
+- Under `prefers-reduced-motion` zoom changes are instant and marker pulses stop.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/choropleth-chart/index.tsx" name="ChoroplethChartProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/choropleth-chart/index.tsx" name="ChoroplethFeatureProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/choropleth-chart/index.tsx" name="ChoroplethMarkerProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/choropleth-chart/index.tsx" name="ChoroplethTooltipProps" />

@@ -79,7 +79,8 @@ export function decorateNewPages(tree: Root, src: typeof source): Root {
   const newUrls = new Set<string>();
 
   for (const page of src.getPages()) {
-    if (page.slugs[0] === "components") {
+    // Catalogue pages get release-scoped New/Updated badges instead.
+    if (page.slugs[0] === "components" || page.slugs[0] === "charts") {
       continue;
     }
     const data = page.data as { new?: Date };

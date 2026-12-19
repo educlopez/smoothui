@@ -14,6 +14,23 @@ describe("docsHrefForSlug", () => {
     );
   });
 
+  it("points chart slugs at /docs/charts and skips the moved redirect", () => {
+    expect(docsHrefForSlug("heatmap-chart")).toBe("/docs/charts/heatmap-chart");
+    expect(canonicalDocHref("/docs/components/phase-ledger#usage")).toBe(
+      "/docs/charts/phase-ledger#usage"
+    );
+  });
+
+  it("sends retired chart pages to the chart that replaced them", () => {
+    expect(docsHrefForSlug("dither-chart")).toBeNull();
+    expect(canonicalDocHref("/docs/components/dither-chart")).toBe(
+      "/docs/charts/area-chart"
+    );
+    expect(canonicalDocHref("/docs/charts/contribution-graph#usage")).toBe(
+      "/docs/charts/heatmap-chart#usage"
+    );
+  });
+
   it("returns null for shared internals with no docs page", () => {
     expect(docsHrefForSlug("ai-core")).toBeNull();
   });

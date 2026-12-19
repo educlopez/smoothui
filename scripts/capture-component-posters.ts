@@ -11,14 +11,18 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Page } from "@playwright/test";
-import { galleryComponentSlugs } from "./component-poster-slugs";
+import {
+  galleryComponentSlugs,
+  POSTER_SECTIONS,
+} from "./component-poster-slugs";
 import { trimPosterPng } from "./poster-trim";
 
 const ROOT = join(import.meta.dirname, "..");
 const COVERS = join(ROOT, "apps/docs/components/gallery/covers/components");
 const STAGING = join(tmpdir(), "smoothui-posters");
 const MANIFEST = join(ROOT, "apps/docs/components/gallery/component-shots.ts");
-const META = join(ROOT, "apps/docs/content/docs/components/meta.json");
+const metaPath = (section: string) =>
+  join(ROOT, "apps/docs/content/docs", section, "meta.json");
 const BASE_URL = process.env.DOCS_URL ?? "http://localhost:3000";
 
 /**
@@ -160,10 +164,13 @@ const writeManifest = (slugs: readonly string[]) => {
   writeFileSync(MANIFEST, lines.join("\n"), "utf8");
 };
 
-const readSlugs = (): string[] => {
-  const meta = JSON.parse(readFileSync(META, "utf8")) as { pages: string[] };
-  return galleryComponentSlugs(meta.pages);
-};
+const readSlugs = (): string[] =>
+  POSTER_SECTIONS.flatMap((section) => {
+    const meta = JSON.parse(readFileSync(metaPath(section), "utf8")) as {
+      pages: string[];
+    };
+    return galleryComponentSlugs(meta.pages);
+  });
 
 const serverIsUp = async (): Promise<boolean> => {
   try {

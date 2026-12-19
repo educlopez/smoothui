@@ -1,0 +1,46 @@
+{
+  "name": "@repo/polar-chart",
+  "description": "The polar core of SmoothUI charts: the frame every pie, ring, radar, sunburst, radial chart and gauge draws in, with shared polar geometry, keyboard navigation, hover state and English strings. Built on @repo/chart.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "d3-scale": "4.0.2",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/chart-dither-pattern": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-scale": "^4.0.9",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "polar",
+      "radial",
+      "data-visualization",
+      "d3",
+      "accessible"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Shared frame for pie, ring, radar, sunburst and radial charts",
+      "Polar geometry helpers for a custom radial part",
+      "Keyboard navigation around a circle"
+    ],
+    "compositionHints": [
+      "Family roots call usePolarFrame and render PolarFrame; parts mark their layer with withPolarLayer",
+      "Wrap a root with withPolarMessages so its messages prop reaches every part",
+      "Angles are 0 at 12 o'clock and grow clockwise"
+    ],
+    "hasReducedMotion": true
+  }
+}

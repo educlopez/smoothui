@@ -1,0 +1,125 @@
+---
+title: Bar Chart
+description: "Bars for categories, vertical or horizontal, grouped or stacked. Bars end in a soft 6px corner, grow in on reveal and dim the other categories while you explore one."
+icon: ChartColumn
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: bar-chart
+---
+
+## Usage
+
+```tsx
+import BarChart, { Bar, BarXAxis, BarYAxis } from "@repo/smoothui/components/bar-chart";
+import { ChartGrid, ChartLegend, ChartTooltip } from "@repo/smoothui/components/chart";
+
+<BarChart aria-label="Bookings by region" data={rows} summary="North America books the most.">
+  <ChartGrid />
+  <Bar dataKey="renewals" name="Renewals" />
+  <Bar dataKey="newBusiness" name="New business" />
+  <BarXAxis />
+  <BarYAxis />
+  <ChartTooltip />
+  <ChartLegend />
+</BarChart>
+```
+
+Each `Bar` child is one measure. Bars sit side by side; add `stacked` to stack them, `stackOffset="expand"` for 100%, and `orientation="horizontal"` to put the categories down the left (the margin grows to fit the longest label).
+
+### Parts
+
+- `Bar`: the bar itself. `lineCap` sets the value-end corner (`6` by default, `round`, `butt` or any radius). `baseKey` floats a bar between two values, `colorKey` colours bars one by one, and `pattern`, `dither` or `showValue` change the fill and labels.
+- `BarLollipop`: a stem and a dot instead of a bar.
+- `BarSquares` and `BarColumnTrack`: a column of squares, with an optional empty track behind it.
+- `BarWhisker` and `BarTick`: ranges and markers drawn over bars, such as error bars or a target.
+- `BarDepthBack`, `BarDepthFront` and `BarPulse`: a 3D depth treatment, and a sweep that marks one live bar. The pulse stops after five seconds, off screen and under reduced motion.
+- `BarXAxis` and `BarYAxis`: axes that know which side holds the categories.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a fill at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** `dither` fills each bar with ordered-dither cells over a faint tint of the bar's role (`tint`, 0.1 by default). The density ramps from `from` at the base to `to` at the tip (1 and 0 by default), along the value axis, so horizontal and negative bars ramp the right way. `relative` (0.35 by default) blends a ramp along the whole plot with one along each bar's own length; stacked bars use 1, so every segment runs its full ramp. `cell`, `gap`, `gamma`, `matrix` (8 or 4) and `color` tune the cells. `dither` replaces `fill` and `pattern` when both are set:
+
+```tsx
+<BarChart data={rows}>
+  <Bar dataKey="renewals" dither />
+  <Bar dataKey="newBusiness" dither={{ cell: 3, from: 1, to: 0.15, matrix: 4, tint: 0.15 }} />
+</BarChart>;
+```
+
+`WaterfallChart` and `BoxPlotChart` take the same `dither` for their default bars.
+
+**Pattern.** A `PatternPreset` and the bar's `fill`. The `pattern` prop draws a preset over the solid fill instead:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<BarChart data={rows}>
+  <PatternPreset color="chart-1" id="renewals-lines" preset="diagonal-up" />
+  <Bar dataKey="renewals" fill="url(#renewals-lines)" />
+</BarChart>;
+```
+
+`BarSquares`, `BarColumnTrack` and `BarLollipop` take the same `fill`.
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the bars as they grow, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<BarChart data={rows}>
+  <Bar dataKey="renewals" />
+  <ShaderReveal blend="normal" effect="aurora" />
+</BarChart>;
+```
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the plot as one group |
+| Arrow keys | Move to the previous or next category |
+| `Home` / `End` | Jump to the first or last category |
+| `Escape` | Clears the active category |
+
+### Screen Reader
+
+- The plot is a `role="group"` named by `aria-label` and described by `summary`, so give every chart both.
+- A polite live region (`role="status"`) reads the active category as you move: its category and the value of every bar in it.
+- The SVG marks are `aria-hidden`; the tooltip repeats what the live region already says.
+- Loading, empty and error states replace the plot with a labelled state, and the error state has a retry button.
+
+### Reduced Motion
+
+Under `prefers-reduced-motion` the chart renders at rest: no reveal, no morph between data sets and no hover easing. `BarPulse` does not run.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/bar-chart/index.tsx"
+  name="BarChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/bar-chart/index.tsx"
+  name="BarProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/bar-chart/index.tsx"
+  name="BarLollipopProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/bar-chart/index.tsx"
+  name="BarXAxisProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/bar-chart/index.tsx"
+  name="BarYAxisProps"
+/>

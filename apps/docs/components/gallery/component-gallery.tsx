@@ -30,7 +30,7 @@ export interface ComponentGalleryProps {
   browseCategories?: boolean;
   categories: string[];
   components: GalleryComponentMeta[];
-  inventoryLabel?: "primitive" | "component";
+  inventoryLabel?: "primitive" | "component" | "chart";
   technology?: Technology;
 }
 

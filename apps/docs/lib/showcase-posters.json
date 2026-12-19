@@ -39,6 +39,16 @@
       "width": 780
     }
   },
+  "dashboard-template": {
+    "desktop": {
+      "height": 1800,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
   "faq-1": {
     "desktop": {
       "height": 1218,

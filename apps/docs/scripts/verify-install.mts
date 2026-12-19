@@ -260,6 +260,7 @@ const main = async () => {
   const skipped: string[] = [];
   const typecheckGroups: TypecheckGroup[] = [];
   const sdkMappings = new Map<string, PathMapping>();
+  const typeMappings = new Map<string, PathMapping>();
 
   try {
     for (const [path, contents] of Object.entries(STUBS)) {
@@ -307,7 +308,15 @@ const main = async () => {
         .map((entry) => entry.replace(VERSION_RANGE_REGEX, ""))
         .sort();
       for (const dep of dependencies) {
-        const local = resolveFrom(dep, [itemDir]);
+        // Packages that ship no types (d3-*) resolve their declarations from
+        // the item's `@types/*` dev dependency, as a real install would. The
+        // mapping is shared by every group: items that pull this one in as a
+        // registry dependency typecheck its files too.
+        const types = resolveFrom(`@types/${dep}`, [itemDir]);
+        if (types) {
+          addPathMapping(typeMappings, dep, types, name);
+        }
+        const local = types ?? resolveFrom(dep, [itemDir]);
         if (local) {
           addPathMapping(itemMappings, dep, local, name);
           addPathMapping(itemMappings, `${dep}/*`, join(local, "*"), name);
@@ -394,9 +403,13 @@ const main = async () => {
               paths: {
                 ...TSCONFIG.compilerOptions.paths,
                 ...Object.fromEntries(
-                  [...new Map([...sdkMappings, ...group.mappings])].map(
-                    ([pattern, mapping]) => [pattern, [mapping.target]]
-                  )
+                  [
+                    ...new Map([
+                      ...typeMappings,
+                      ...sdkMappings,
+                      ...group.mappings,
+                    ]),
+                  ].map(([pattern, mapping]) => [pattern, [mapping.target]])
                 ),
               },
             },

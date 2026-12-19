@@ -1,0 +1,44 @@
+{
+  "name": "@repo/choropleth-chart",
+  "description": "A map whose regions are coloured by value with d3-geo, with zoom to a region, markers, graticule, dot-grid fill and a tooltip. Takes any GeoJSON FeatureCollection.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "d3-geo": "3.1.1",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-geo": "^3.1.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "choropleth",
+      "map",
+      "geo",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Revenue by country",
+      "Users by region with a focus zoom",
+      "Office locations as markers on a world map"
+    ],
+    "compositionHints": [
+      "Pass a GeoJSON FeatureCollection as data; convert TopoJSON with topojson-client",
+      "Compose ChoroplethFeature, ChoroplethTooltip and ChoroplethMarker as children"
+    ],
+    "hasReducedMotion": true
+  }
+}

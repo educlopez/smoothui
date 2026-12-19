@@ -1,0 +1,41 @@
+{
+  "name": "@repo/funnel-chart",
+  "description": "Conversion stages as tapering bands that grow in on mount, with the share of the first stage on each step, a keyboard group and a live region.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/flow-chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "funnel-chart",
+      "conversion",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Signup or checkout conversion by step",
+      "Sales pipeline from lead to closed deal",
+      "Drop-off between onboarding stages"
+    ],
+    "compositionHints": [
+      "Pass stages in order; the first stage is 100%",
+      "One valueFormat feeds labels, tooltip and the live announcement"
+    ],
+    "hasReducedMotion": true
+  }
+}

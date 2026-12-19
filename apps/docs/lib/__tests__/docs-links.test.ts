@@ -142,6 +142,17 @@ describe("docs route integrity", () => {
     ).toEqual([]);
   });
 
+  it("keeps chart and component doc slugs disjoint", () => {
+    const charts = new Set(listSectionSlugs("charts"));
+    const duplicates = listSectionSlugs("components").filter((slug) =>
+      charts.has(slug)
+    );
+    expect(
+      duplicates,
+      "A chart must only be documented under content/docs/charts, not duplicated under content/docs/components"
+    ).toEqual([]);
+  });
+
   it("points every configured docs redirect at an existing canonical page", () => {
     const broken = docsComponentRedirects()
       .filter(({ destination }) => !validRoutes.has(destination))

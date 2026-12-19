@@ -5,9 +5,16 @@ import ts from "typescript";
 
 const docs = fileURLToPath(new URL("../", import.meta.url));
 const root = resolve(docs, "../../packages/smoothui");
-const { pages } = JSON.parse(
-  readFileSync(join(docs, "content/docs/components/meta.json"), "utf8")
-) as { pages: string[] };
+// Charts are catalogue components in their own section; index them too so the
+// technology pages and filters keep listing them.
+const pages = ["components", "charts"].flatMap(
+  (section) =>
+    (
+      JSON.parse(
+        readFileSync(join(docs, `content/docs/${section}/meta.json`), "utf8")
+      ) as { pages: string[] }
+    ).pages
+);
 const shader =
   /\b(?:useLightStage|createShader|ShaderMaterial|RawShaderMaterial|gl_FragColor|shaderMaterial|WebGLRenderer)\b/;
 const drawable =

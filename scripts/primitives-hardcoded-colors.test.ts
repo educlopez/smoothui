@@ -57,8 +57,6 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "Physical 3D book cover spine sheen and paper page drop shadows",
   "components/breakable-vinyl/index.tsx":
     "Physical black vinyl record grooves, specular sheen, and drop shadows",
-  "components/dither-chart/index.tsx":
-    "2D canvas fallback ink colour when computed CSS colour is unavailable",
   "components/dust-away/dust.ts":
     "Canvas particles preserve the RGB channels sampled from the source image",
 

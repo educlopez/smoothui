@@ -1,0 +1,50 @@
+{
+  "name": "@repo/chart",
+  "description": "The chart engine of SmoothUI: a cartesian root, scales, formatting, motion, states and accessibility, plus the composable parts (grid, axes, tooltip, legend, bands, brush, markers and annotations) that every chart family builds on.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "d3-array": "3.2.4",
+    "d3-scale": "4.0.2",
+    "d3-shape": "3.2.0",
+    "lucide-react": "^0.545.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "data-visualization",
+      "d3",
+      "tooltip",
+      "legend",
+      "axis",
+      "accessible"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Shared engine for line, area and other cartesian charts",
+      "Building a custom chart part with useChart",
+      "Annotating a metric with bands, markers, deadlines and reference areas"
+    ],
+    "compositionHints": [
+      "Compose parts as children of a chart root such as LineChart or AreaChart",
+      "Colours are roles (chart-1 to chart-6, comparison, positive, negative), never CSS values",
+      "One format prop feeds ticks, tooltip, legend and the live announcement"
+    ],
+    "hasReducedMotion": true
+  }
+}

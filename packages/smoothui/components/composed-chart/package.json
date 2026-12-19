@@ -1,0 +1,41 @@
+{
+  "name": "@repo/composed-chart",
+  "description": "Lines, bars and areas on one shared axis: compose Line, Area and SeriesBar children in one root, with the SmoothUI chart grid, axes, tooltip and legend.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/scatter-chart": "workspace:*",
+    "@repo/line-chart": "workspace:*",
+    "@repo/area-chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "composed-chart",
+      "combo-chart",
+      "line-and-bar",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Monthly revenue bars with a margin line",
+      "Actual bars against a target area"
+    ],
+    "compositionHints": [
+      "Use SeriesBar for bars inside a ComposedChart",
+      "Line and Area come from @repo/line-chart and @repo/area-chart"
+    ],
+    "hasReducedMotion": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@repo/ring-chart",
+  "description": "Concentric progress rings, one per value against its maximum, with a grid, labels and a centre readout. Built on the SmoothUI polar core.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "d3-shape": "3.2.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/polar-chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-shape": "^3.2.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "ring-chart",
+      "progress",
+      "radial",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Activity goals such as move, exercise and stand",
+      "Quota progress for several teams",
+      "Completion of parallel tasks"
+    ],
+    "compositionHints": [
+      "Compose RingSeries, RingGrid, RingLabels and RingCenter as children of RingChart",
+      "Each datum has a value and a maxValue",
+      "Rings take colours by position from the chart palette"
+    ],
+    "hasReducedMotion": true
+  }
+}

@@ -62,6 +62,24 @@ describe("docs redirects", () => {
     ).toEqual({ hops: 1, url: "/docs/components" });
   });
 
+  it.each([
+    ["contribution-graph", "heatmap-chart"],
+    ["dither-chart", "area-chart"],
+  ])("redirects every retired %s docs URL to %s in one hop", (slug, to) => {
+    const destination = `/docs/charts/${to}`;
+    for (const source of [
+      `/docs/components/${slug}`,
+      `/docs/charts/${slug}`,
+      `/doc/basic/${slug}`,
+    ]) {
+      expect(resolveRedirectChain(source, redirects)).toEqual({
+        hops: 1,
+        url: destination,
+      });
+    }
+    expect(resolveRegistryName(slug)).toBe(slug);
+  });
+
   it.each(["breadcrumb", "pagination"])(
     "redirects both legacy %s docs URLs directly to the primitive",
     (slug) => {

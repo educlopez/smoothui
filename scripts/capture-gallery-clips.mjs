@@ -631,13 +631,21 @@ async function main() {
 }
 
 if (status) {
-  const meta = new URL(
-    "../apps/docs/content/docs/components/meta.json",
-    import.meta.url
-  );
-  const catalogue = JSON.parse(readFileSync(meta, "utf8")).pages.filter(
-    (slug) => slug !== "index" && !slug.startsWith("---")
-  );
+  // Charts are catalogue components with their own docs section.
+  const catalogue = ["components", "charts"]
+    .flatMap(
+      (section) =>
+        JSON.parse(
+          readFileSync(
+            new URL(
+              `../apps/docs/content/docs/${section}/meta.json`,
+              import.meta.url
+            ),
+            "utf8"
+          )
+        ).pages
+    )
+    .filter((slug) => slug !== "index" && !slug.startsWith("---"));
   const pending = catalogue.filter(
     (slug) =>
       !(

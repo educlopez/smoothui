@@ -11,8 +11,12 @@ const root = resolve(import.meta.dirname, "..");
 const directory = "apps/docs/lib/catalogue-badges";
 const updatesFile = `${directory}/updates.json`;
 const baselineFile = `${directory}/baseline.json`;
-const cataloguePath = "apps/docs/content/docs/components";
-const metaPath = `${cataloguePath}/meta.json`;
+// Charts are catalogue components documented in their own section; their
+// slugs carry New/Updated badges exactly like the rest of the catalogue.
+const metaPaths = [
+  "apps/docs/content/docs/components/meta.json",
+  "apps/docs/content/docs/charts/meta.json",
+];
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const alphabetical = (a: string, b: string) => a.localeCompare(b, "en");
 const git = (...args: string[]) =>
@@ -22,8 +26,11 @@ function write(path: string, value: unknown) {
   writeFileSync(resolve(root, path), `${JSON.stringify(value, null, 2)}\n`);
 }
 
-function slugsFromMeta(meta: string) {
-  return (JSON.parse(meta) as { pages: string[] }).pages
+function slugsFromMeta(metas: (string | undefined)[]) {
+  return metas
+    .flatMap((meta) =>
+      meta ? (JSON.parse(meta) as { pages: string[] }).pages : []
+    )
     .filter((slug) => slug !== "index" && slugPattern.test(slug))
     .sort(alphabetical);
 }
@@ -39,7 +46,9 @@ function ledger(value: string | undefined): Record<string, string[]> {
 }
 
 function snapshot(previousMain: string): CatalogueBaseline {
-  const slugs = slugsFromMeta(git("show", `${previousMain}:${metaPath}`));
+  const slugs = slugsFromMeta(
+    metaPaths.map((path) => atRevision(previousMain, path))
+  );
   if (!slugs.length) {
     throw new Error("The published catalogue is empty; refusing to rotate.");
   }
@@ -135,7 +144,9 @@ function main() {
     rotate();
     return;
   }
-  const current = slugsFromMeta(readFileSync(resolve(root, metaPath), "utf8"));
+  const current = slugsFromMeta(
+    metaPaths.map((path) => readFileSync(resolve(root, path), "utf8"))
+  );
   const updates = ledger(readFileSync(resolve(root, updatesFile), "utf8"));
   if (command === "verify" && id && slugs.length === 1) {
     verify(id, slugs[0], current, updates);

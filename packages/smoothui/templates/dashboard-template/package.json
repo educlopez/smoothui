@@ -1,0 +1,74 @@
+{
+  "name": "@repo/dashboard-template",
+  "description": "A SaaS admin dashboard \u2014 overview, customers table, profile and settings behind a collapsible sidebar, with sign in, sign up and password reset in front.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/area-chart": "workspace:*",
+    "@repo/aurora-curtain": "workspace:*",
+    "@repo/auth-form": "workspace:*",
+    "@repo/avatar": "workspace:*",
+    "@repo/badge": "workspace:*",
+    "@repo/chart": "workspace:*",
+    "@repo/checkbox": "workspace:*",
+    "@repo/command": "workspace:*",
+    "@repo/dialog": "workspace:*",
+    "@repo/dropdown-menu": "workspace:*",
+    "@repo/empty": "workspace:*",
+    "@repo/field": "workspace:*",
+    "@repo/heatmap-chart": "workspace:*",
+    "@repo/input": "workspace:*",
+    "@repo/kbd": "workspace:*",
+    "@repo/liquid-metal": "workspace:*",
+    "@repo/meter": "workspace:*",
+    "@repo/otp-slots": "workspace:*",
+    "@repo/pagination": "workspace:*",
+    "@repo/pie-chart": "workspace:*",
+    "@repo/radio-group": "workspace:*",
+    "@repo/select": "workspace:*",
+    "@repo/sidebar": "workspace:*",
+    "@repo/smooth-button": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "@repo/switch": "workspace:*",
+    "@repo/tabs": "workspace:*",
+    "@repo/textarea": "workspace:*",
+    "@repo/toast": "workspace:*",
+    "@repo/toggle-group": "workspace:*",
+    "@smoothui/data": "workspace:*",
+    "lucide-react": "^0.545.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "layout",
+    "tags": [
+      "template",
+      "dashboard",
+      "admin",
+      "auth",
+      "table",
+      "settings",
+      "sidebar"
+    ],
+    "complexity": "complex",
+    "animationType": "spring",
+    "useCases": [
+      "Starting point for a SaaS admin or back office",
+      "Sign in, sign up and password reset wired to one navigation state",
+      "Sortable, filterable customers table with bulk selection"
+    ],
+    "compositionHints": [
+      "Replace dashboard-data.ts with calls to your API; every screen reads from it",
+      "Map the screen prop onto your router with screen and onScreenChange",
+      "Give the wrapper a fixed height: the template fills its container"
+    ],
+    "hasReducedMotion": true
+  }
+}

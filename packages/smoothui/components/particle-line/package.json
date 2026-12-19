@@ -1,0 +1,42 @@
+{
+  "name": "@repo/particle-line",
+  "description": "A LineChart series revealed by particles that condense onto the line, then shatter and re-form when the data changes. One canvas, one loop that ends on its own; a plain line under reduced motion or off screen.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "line-chart",
+      "particles",
+      "reveal",
+      "canvas",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Hero metric on a landing page",
+      "Launch report where the reveal is the moment"
+    ],
+    "compositionHints": [
+      "Use inside LineChart in place of Line; it registers as a line series for tooltip, legend and domain",
+      "Pass colors to spread several roles across the plot",
+      "Use Line on working dashboards"
+    ],
+    "hasReducedMotion": true
+  }
+}

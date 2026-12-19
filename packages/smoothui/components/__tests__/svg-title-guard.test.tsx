@@ -15,6 +15,8 @@ const ALLOWED_TITLE_FILES: Record<string, string> = {
     "the SVG is a standalone character illustration named by its aria-label",
   "app-download-stack/index.tsx":
     "checkmark inside a showcase illustration, not an interactive control",
+  "chart/chart-pattern-presets.tsx":
+    "PatternTile renders a title only when the consumer passes a label",
   "emboss-surface/index.tsx":
     "title of an SVG filter definition, not rendered content",
   "folder-reveal/index.tsx": "folder illustration named for assistive tech",

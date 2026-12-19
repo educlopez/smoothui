@@ -18,6 +18,7 @@ import { FeatureCard } from "@docs/components/feature-card";
 import { FeatureCardHover } from "@docs/components/feature-card-hover";
 import {
   BlocksGalleryPage,
+  ChartsGalleryPage,
   GalleryPage,
   PrimitivesGalleryPage,
   TemplateShowcase,
@@ -142,6 +143,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   const isComponentOrBlock =
     page.slugs[0] === "libraries" ||
     page.slugs[0] === "transitions" ||
+    page.data.info.path.startsWith("charts") ||
     page.data.info.path.startsWith("components") ||
     page.data.info.path.startsWith("blocks");
 
@@ -335,6 +337,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         BlocksGallery: BlocksGalleryPage,
         BodyText: BodyTextAsDiv,
         ChangelogEntry,
+        ChartsGallery: ChartsGalleryPage,
         Contributor,
         Diagram: DocsDiagram,
         Divider,

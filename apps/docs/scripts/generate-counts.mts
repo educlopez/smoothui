@@ -61,10 +61,11 @@ const countBlocks = async (): Promise<{
   return { blockCategories, blocks };
 };
 
-const [primitives, components, templates, { blockCategories, blocks }] =
+const [primitives, components, charts, templates, { blockCategories, blocks }] =
   await Promise.all([
     countPages("primitives"),
     countPages("components"),
+    countPages("charts"),
     countPages("templates"),
     countBlocks(),
   ]);
@@ -85,6 +86,9 @@ export const PRIMITIVE_COUNT = ${primitives};
 /** Documented components, one per page under /docs/components. */
 export const COMPONENT_COUNT = ${components};
 
+/** Charts, one per page under /docs/charts. */
+export const CHART_COUNT = ${charts};
+
 /** Individual blocks — every <Preview> across the block category pages. */
 export const BLOCK_COUNT = ${blocks};
 
@@ -94,11 +98,11 @@ export const BLOCK_CATEGORY_COUNT = ${blockCategories};
 /** Full templates, one per page under /docs/templates. */
 export const TEMPLATE_COUNT = ${templates};
 
-/** Primitives + components — marketing total for “pieces you can install”. */
-export const UI_COUNT = PRIMITIVE_COUNT + COMPONENT_COUNT;
+/** Primitives + components + charts — marketing total for “pieces you can install”. */
+export const UI_COUNT = PRIMITIVE_COUNT + COMPONENT_COUNT + CHART_COUNT;
 `;
 
-const summary = `${primitives} primitives, ${components} components, ${blocks} blocks in ${blockCategories} categories, ${templates} templates`;
+const summary = `${primitives} primitives, ${components} components, ${charts} charts, ${blocks} blocks in ${blockCategories} categories, ${templates} templates`;
 
 if (process.argv.includes("--check")) {
   const existing = await readFile(OUTPUT_PATH, "utf-8").catch(() => "");

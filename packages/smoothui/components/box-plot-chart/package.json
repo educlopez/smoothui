@@ -1,0 +1,42 @@
+{
+  "name": "@repo/box-plot-chart",
+  "description": "The spread of values per category as a box from the first to the third quartile, a median line and whiskers to the extremes. Built on BarChart; announces the five-number summary.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "d3-array": "3.2.4",
+    "@repo/bar-chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-array": "^3.2.2",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "box-plot",
+      "distribution",
+      "statistics",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Response times per service",
+      "Deal size spread per sales region"
+    ],
+    "compositionHints": [
+      "Give raw samples per row and let the chart compute the quartiles",
+      "Pair with BarXAxis, BarYAxis and ChartTooltip"
+    ],
+    "hasReducedMotion": true
+  }
+}

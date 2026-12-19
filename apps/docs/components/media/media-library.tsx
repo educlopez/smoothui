@@ -1,5 +1,6 @@
 "use client";
 
+import { docsHrefForSlug } from "@docs/lib/docs-href";
 import type { MediaAsset } from "@docs/lib/media-catalog";
 import {
   Dialog,
@@ -23,7 +24,10 @@ function usageLink(demo: string) {
   if (demo.startsWith("/blog/")) {
     return { href: demo, label: `Blog: ${demo.slice(6)}` };
   }
-  return { href: `/docs/components/${demo}`, label: demo };
+  return {
+    href: docsHrefForSlug(demo) ?? `/docs/components/${demo}`,
+    label: demo,
+  };
 }
 
 function AssetCard({ asset }: { asset: MediaAsset }) {

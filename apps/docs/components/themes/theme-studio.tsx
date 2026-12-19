@@ -553,10 +553,6 @@ const DEMO_CARDS: { slug: string; Demo: ComponentType }[] = [
     slug: "context-menu",
   },
   {
-    Demo: dynamic(() => import("@docs/examples/contribution-graph")),
-    slug: "contribution-graph",
-  },
-  {
     Demo: dynamic(() => import("@docs/examples/cursor-follow")),
     slug: "cursor-follow",
   },
@@ -611,6 +607,10 @@ const DEMO_CARDS: { slug: string; Demo: ComponentType }[] = [
   {
     Demo: dynamic(() => import("@docs/examples/grid-loader")),
     slug: "grid-loader",
+  },
+  {
+    Demo: dynamic(() => import("@docs/examples/heatmap-chart")),
+    slug: "heatmap-chart",
   },
   {
     Demo: dynamic(() => import("@docs/examples/image-metadata-preview")),

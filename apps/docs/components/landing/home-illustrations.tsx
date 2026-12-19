@@ -9,8 +9,8 @@ import AITaskList from "@repo/smoothui/components/ai-task-list";
 import AIToolCall from "@repo/smoothui/components/ai-tool-call";
 import Avatar, { AvatarGroup } from "@repo/smoothui/components/avatar";
 import Badge from "@repo/smoothui/components/badge";
+import BarChart, { Bar } from "@repo/smoothui/components/bar-chart";
 import CodeBlock from "@repo/smoothui/components/code-block";
-import DitherChart from "@repo/smoothui/components/dither-chart";
 import Input from "@repo/smoothui/components/input";
 import Kbd from "@repo/smoothui/components/kbd";
 import {
@@ -29,9 +29,9 @@ import {
 import type { ReactNode } from "react";
 
 const PEOPLE = somePeople(4, 12);
-const CHART = [
-  { points: [31, 44, 37, 58, 49, 74, 81].map((value) => ({ value })) },
-];
+const CHART = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
+  (day, index) => ({ day, value: [31, 44, 37, 58, 49, 74, 81][index] ?? 0 })
+);
 const STUDIO_TASKS = [
   { id: "find", label: "Find the component", status: "done" },
   { id: "read", label: "Read its props", status: "done" },
@@ -111,15 +111,17 @@ function ActivityGraph({ active = false }: { active?: boolean }) {
       <div className="mt-1 font-semibold text-2xl tabular-nums tracking-tight">
         8,429
       </div>
-      <DitherChart
-        animate={false}
-        className="block"
+      <BarChart
+        animationDuration={0}
+        aria-label="Weekly activity"
+        className="mt-1"
         data={CHART}
         height={57}
-        pixelSize={2}
-        variant="bar"
-        width={174}
-      />
+        margin={{ bottom: 0, left: 0, right: 0, top: 2 }}
+        xDataKey="day"
+      >
+        <Bar dataKey="value" dither={{ cell: 2 }} name="Activity" />
+      </BarChart>
     </Panel>
   );
 }
