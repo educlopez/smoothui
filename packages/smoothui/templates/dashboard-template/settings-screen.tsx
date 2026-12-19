@@ -91,7 +91,7 @@ export const SettingsScreen = ({
   const tabs = [
     { label: "My details", value: "details" },
     { label: "Password", value: "password" },
-    { count: TEAM.length + 1, label: "Team", value: "team" },
+    { count: TEAM.length, label: "Team", value: "team" },
     { label: "Plan", value: "plan" },
     { label: "Notifications", value: "notifications" },
     { label: "Workspace", value: "workspace" },
@@ -503,17 +503,8 @@ const PasswordSettings = ({ onSignOut }: { onSignOut: () => void }) => {
 };
 
 const TeamSettings = () => {
+  // TEAM already lists the viewer as its owner.
   const [members, setMembers] = useState<TeamMember[]>(TEAM);
-  const everyone = [
-    {
-      avatar: VIEWER.avatar,
-      email: VIEWER.email,
-      id: "viewer",
-      name: VIEWER.name,
-      role: "owner" as TeamRole,
-    },
-    ...members,
-  ];
 
   const invite = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -554,7 +545,7 @@ const TeamSettings = () => {
         </FormRow>
       </form>
       <ul className="divide-y divide-border">
-        {everyone.map((member) => (
+        {members.map((member) => (
           <li className="flex items-center gap-3 py-4" key={member.id}>
             <Avatar
               alt=""

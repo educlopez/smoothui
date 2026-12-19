@@ -164,6 +164,10 @@ function readValue<T>(
     typeof accessor === "function"
       ? accessor(datum, index)
       : (datum as Record<string, unknown>)?.[accessor];
+  // A missing value is a gap, as in the chart core; `Number(null)` would draw it at zero.
+  if (raw === null || raw === undefined || raw === "") {
+    return Number.NaN;
+  }
   const n = typeof raw === "number" ? raw : Number(raw);
   return Number.isFinite(n) ? n : Number.NaN;
 }

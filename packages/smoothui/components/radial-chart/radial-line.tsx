@@ -201,10 +201,11 @@ function RadialLineImpl({
   const pulseExpired = usePulseExpired(pulseWanted);
   const pulsing = pulseWanted && !pulseExpired;
 
-  // Optional delayed draw: remap the chart's reveal progress.
+  // Optional delayed draw: remap the chart's reveal progress. A finished reveal stays at 1: the remap can land a hair
+  // below it in floating point (0.06 - 0.02 = 0.0399…), which would hide the now marker for good.
   const total = chart.motion.reveal.duration;
   const local =
-    enterDelay > 0 && total > 0
+    enterDelay > 0 && total > 0 && chart.revealProgress < 1
       ? Math.min(
           1,
           Math.max(

@@ -35,9 +35,11 @@ export function boxPlotStats(
   samples: readonly unknown[],
   whisker: BoxPlotWhisker = 1.5
 ): BoxPlotFields {
+  // Blank cells are skipped before the conversion: `Number(null)` and `Number("")` are 0, not missing.
   const sorted = samples
+    .filter((v) => v !== null && v !== undefined && v !== "")
     .map((v) => (typeof v === "number" ? v : Number(v)))
-    .filter((v) => Number.isFinite(v) && v !== null)
+    .filter((v) => Number.isFinite(v))
     .sort((a, b) => a - b);
   if (!sorted.length) {
     return {
