@@ -263,13 +263,13 @@ test("Allo is loaded for docs reading while code stays monospace", async ({
 });
 
 for (const width of [390, 1440]) {
-  test(`expanded previews keep the frame stable and portalled menus visible at ${width}px`, async ({
-    page,
-  }) => {
+  test(`metadata expands within its frame at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ height: 900, width });
     await page.goto("/");
     const metadata = page.locator('[data-showcase="image-metadata-preview"]');
-    await metadata.scrollIntoViewIfNeeded();
+    await expect(async () => {
+      await metadata.scrollIntoViewIfNeeded();
+    }).toPass({ timeout: 5000 });
     await metadata
       .getByRole("button", { exact: true, name: "Open Metadata Preview" })
       .click();
@@ -292,8 +292,20 @@ for (const width of [390, 1440]) {
         name: "Open Metadata Preview",
       })
     ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(width);
+  });
+
+  test(`portalled profile editing leaves the frame stable at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ height: 900, width });
+    await page.goto("/");
     const avatar = page.locator('[data-showcase="user-account-avatar"]');
-    await avatar.scrollIntoViewIfNeeded();
+    await expect(async () => {
+      await avatar.scrollIntoViewIfNeeded();
+    }).toPass({ timeout: 5000 });
     const trigger = avatar.getByRole("button", { name: "User Avatar" });
     await trigger.scrollIntoViewIfNeeded();
     const geometry = () =>
@@ -340,8 +352,18 @@ for (const width of [390, 1440]) {
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(width);
+  });
+
+  test(`the island stays inert at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ height: 900, width });
+    await page.goto("/");
     const island = page.locator('[data-showcase="dynamic-island"]');
-    await island.scrollIntoViewIfNeeded();
+    await expect(async () => {
+      await island.scrollIntoViewIfNeeded();
+    }).toPass({ timeout: 5000 });
     await expect(island.locator("[data-island-scene]")).toHaveAttribute(
       "inert",
       ""

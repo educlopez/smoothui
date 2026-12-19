@@ -51,7 +51,9 @@ for (const width of [390, 1440]) {
     });
     await page.goto("/");
     const metadata = page.locator('[data-showcase="image-metadata-preview"]');
-    await metadata.scrollIntoViewIfNeeded();
+    await expect(async () => {
+      await metadata.scrollIntoViewIfNeeded();
+    }).toPass({ timeout: 5000 });
     await expect(
       metadata.locator('img[src*="turquoise-canyon.webp"]')
     ).toBeVisible();
