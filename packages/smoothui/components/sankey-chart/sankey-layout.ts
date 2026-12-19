@@ -165,7 +165,7 @@ export function computeSankeyLayout(
     // The drawn column is d3's `layer` (aligned), not `depth` (steps from a
     // source): with `justify` a short-path sink sits in the last column, so
     // keyboard columns and per-column colour must follow `layer`.
-    depth: node.layer ?? node.depth ?? 0,
+    depth: (node as { layer?: number }).layer ?? node.depth ?? 0,
     incoming: links.filter((l) => l.target === node.i).map((l) => l.index),
     index: node.i,
     name: data.nodes[node.i].name,

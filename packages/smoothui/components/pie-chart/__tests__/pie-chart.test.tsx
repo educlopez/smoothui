@@ -225,7 +225,7 @@ describe("PieChart", () => {
       <PieChart data={DATA} hoveredIndex={0} innerRadius={60} size={300}>
         <PieCenter
           defaultLabel="All"
-          valueFormat={{ maximumFractionDigits: 1, style: "decimal" }}
+          valueFormat={{ maximumFractionDigits: 1, style: "number" }}
         />
       </PieChart>
     );

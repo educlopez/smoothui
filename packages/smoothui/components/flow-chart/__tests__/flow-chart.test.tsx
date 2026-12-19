@@ -1,4 +1,5 @@
 import {
+  type ChartMessagesInput,
   ChartMessagesProvider,
   withChartRole,
 } from "@repo/smoothui/components/chart";
@@ -234,12 +235,15 @@ describe("flow chart messages", () => {
   it("lets a root override any string through its messages", () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <ChartMessagesProvider
-        messages={{
-          heatmapLess: "Menos",
-          // Wrong type: ignored, the default stays.
-          heatmapMore: 3 as unknown as string,
-          sankeyLink: (s: string, t: string) => `${s} -> ${t}`,
-        }}
+        // Family strings ride the root provider untyped; the family hook picks them up.
+        messages={
+          {
+            heatmapLess: "Menos",
+            // Wrong type: ignored, the default stays.
+            heatmapMore: 3,
+            sankeyLink: (s: string, t: string) => `${s} -> ${t}`,
+          } as unknown as ChartMessagesInput
+        }
       >
         {children}
       </ChartMessagesProvider>

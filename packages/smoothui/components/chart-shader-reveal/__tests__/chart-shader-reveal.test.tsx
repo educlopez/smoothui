@@ -236,7 +236,7 @@ function VisitorsChart({
   fill,
 }: {
   children?: ReactNode;
-  fill?: boolean;
+  fill?: string;
 }) {
   return (
     <AreaChart aria-label="Visitors" data={rows}>
@@ -315,7 +315,7 @@ describe("ChartShaderReveal in an area chart", () => {
   it("lights only the strokes with fill off and reads the live SVG with shape dom", () => {
     setup();
     render(
-      <VisitorsChart fill={false}>
+      <VisitorsChart fill="none">
         <ChartShaderReveal
           affect={{ background: true, crosshair: true, grid: true }}
           blend="normal"
