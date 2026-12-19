@@ -60,6 +60,12 @@ test("an isolated component runs only its related specs by default", () => {
   assert.deepEqual(plan.repeat, []);
 });
 
+test("only affected runs that do not exercise landing use two workers", () => {
+  assert.equal(planFor(["apps/docs/examples/dock.tsx"]).workers, 2);
+  assert.equal(planFor(["apps/docs/examples/barcode-scan.tsx"]).workers, 1);
+  assert.equal(planFor(["apps/docs/app/global.css"]).workers, 1);
+});
+
 test("repeat job only takes the selected subset of its original specs", () => {
   assert.deepEqual(planFor(["apps/docs/examples/dock.tsx"]).repeat, [
     repeatSpecs[0],
@@ -109,7 +115,7 @@ test("observation still runs all specs for a partial selection", () => {
   assert.equal(plan.proposed.mode, "affected");
   assert.equal(plan.actual.mode, "full");
   assert.deepEqual(plan.repeat, repeatSpecs);
-  assert.equal(plan.workers, 2);
+  assert.equal(plan.workers, 1);
 });
 
 test("internal prose and media provenance can skip both browser jobs without opt-in", () => {

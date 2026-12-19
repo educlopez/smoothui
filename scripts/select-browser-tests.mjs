@@ -118,7 +118,11 @@ export const planBrowserRuns = ({
       actual.mode === "full"
         ? repeatSpecs
         : repeatSpecs.filter((spec) => actual.specs.includes(spec)),
-    workers: integrationPR && !forceFull && allowSelection ? 2 : 1,
+    workers:
+      actual.mode === "affected" &&
+      !actual.specs.includes("tests/browser/landing-playground.spec.ts")
+        ? 2
+        : 1,
   };
 };
 

@@ -13,9 +13,10 @@ actually runs. Both existing Chromium check names stay unchanged.
   still run neighboring cases in that file. Public docs under
   `apps/docs/content/`, unknown paths, shared inputs, and unavailable diffs
   keep full coverage unless a path is explicitly mapped.
-- Chromium smoke on PRs to `develop` uses two workers; the repeat job stays
-  serial. PRs to `main` and manual and nightly runs keep both full sets and one
-  worker. GitHub schedules the nightly run from the default branch.
+- Chromium smoke uses two workers only when running an affected subset that
+  does not include the landing playground spec. Full runs, the landing spec,
+  and the repeat job stay serial. GitHub schedules the nightly full run from
+  the default branch.
 - Add `ci:full` before the next PR update to force full, serial Chromium.
   Adding the label alone does not start a new run.
 
