@@ -1,6 +1,6 @@
 {
   "source": "troupe/assets/{people,animals}/*.png",
-  "licenseEvidence": "troupe/SOURCES.md: Magnific generated owned output",
+  "licenseEvidence": "troupe/SOURCES.md: generated owned output",
   "genderSource": "troupe/src/catalog/people.ts, not appearance inference",
   "assets": [
     {

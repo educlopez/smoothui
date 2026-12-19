@@ -65,7 +65,7 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
 
   return (
     <div className={cn("mobile-navbar", className)}>
-      <div className="mobile-navbar-header">
+      <div className="mobile-navbar-header overlay-surface portfolio-float-surface rounded-lg border border-border bg-popover text-popover-foreground">
         <a className="flex gap-2" href="/">
           <Logo />
         </a>
@@ -93,7 +93,7 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
                 ? { opacity: 1 }
                 : { opacity: 1, scale: 1, y: 0 }
             }
-            className="mobile-navbar-menu"
+            className="mobile-navbar-menu overlay-surface portfolio-float-surface bg-popover text-popover-foreground"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }

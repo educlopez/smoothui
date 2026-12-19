@@ -634,6 +634,7 @@ export function LibraryPreview({
         aria-hidden="true"
         className={cn("motion-study overflow-visible", size)}
         data-finish="Paper"
+        data-scene={scene}
         viewBox="0 0 96 96"
         strokeLinecap="round"
         strokeLinejoin="round"
