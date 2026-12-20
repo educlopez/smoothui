@@ -121,6 +121,16 @@ test("manual timed trial only changes a full workflow dispatch", () => {
   );
 });
 
+test("the fixture cohort trial is manual and retains full browser mode", () => {
+  const options = { cohortTrial: true, event: "workflow_dispatch" };
+  assert.equal(planFor([], options).actual.mode, "full");
+  assert.equal(planFor([], options).shards.length, 2);
+  assert.equal(
+    planFor(["apps/docs/app/global.css"], { cohortTrial: true }).shards.length,
+    1,
+  );
+});
+
 test("timed shards assign every actual Playwright file once, including new files", () => {
   const files = new Map([
     ["landing.spec.ts", ["landing-1:chromium", "landing-2:chromium"]],

@@ -55,6 +55,13 @@ startup but excluding dependency setup, use
 This manual benchmark alternates Next and Vite three times each, with no
 retries, and does not replace the required PR workflow.
 
+To compare complete CI runs from the same commit, trigger an ordinary
+dispatch and a second one with `-f browser_cohort_trial=true`. The latter
+puts the four named interaction specs on one Vite runner and leaves every
+other browser test in Next. Both jobs verify the split against the complete
+Playwright inventory before execution. These dispatches are isolated by
+concurrency group; the split does not change standard PR coverage.
+
 `BROWSER_COMPARE_ONLY_CHANGED=1` adds a diagnostic step to affected Chromium
 runs. It lists specs found by Playwright's `--only-changed=HEAD^1` and compares
 them with the explicit rules. Neither its output nor its failures change the

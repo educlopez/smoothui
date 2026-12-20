@@ -89,6 +89,7 @@ export const planBrowserRuns = ({
   selection = "affected",
   shardFull = false,
   timedTrial = false,
+  cohortTrial = false,
   readDiff = changedFiles,
   knownSpecs,
 }) => {
@@ -115,7 +116,7 @@ export const planBrowserRuns = ({
       : proposed;
   const shardCount =
     actual.mode === "full" &&
-    ((timedTrial && event === "workflow_dispatch") ||
+    (((timedTrial || cohortTrial) && event === "workflow_dispatch") ||
       (shardFull && integrationPR && !forceFull && allowSelection))
       ? 2
       : 1;
@@ -152,6 +153,7 @@ const main = () => {
     selection: process.env.BROWSER_TEST_SELECTION || undefined,
     shardFull: process.env.BROWSER_FULL_SHARDS === "2",
     timedTrial: process.env.BROWSER_TIMED_TRIAL === "true",
+    cohortTrial: process.env.BROWSER_COHORT_TRIAL === "true",
   });
   const lines = [
     "### Chromium test selection",
