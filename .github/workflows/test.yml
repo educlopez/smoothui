@@ -14,11 +14,15 @@ on:
         description: Run the full Chromium suite on two runners balanced by measured spec time
         type: boolean
         default: false
+      browser_fixture_trial:
+        description: Run only the standalone Next.js versus Vite Chromium benchmark
+        type: boolean
+        default: false
   schedule:
     - cron: "17 4 * * *"
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ inputs.browser_fixture_trial && '-browser-fixture-trial' || '' }}
   cancel-in-progress: true
 
 # Deny by default and let each job ask for what it needs, the way astro, tailwind
@@ -55,7 +59,7 @@ jobs:
         run: ruby scripts/validate-lockfile.rb
 
   lint:
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'schedule' && !inputs.browser_fixture_trial
     name: Lint
     needs: lockfile-audit
     runs-on: ubuntu-latest
@@ -93,7 +97,7 @@ jobs:
         run: bun fmt --no-script --check --changed=HEAD^1
 
   typecheck:
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'schedule' && !inputs.browser_fixture_trial
     name: Typecheck
     needs: lockfile-audit
     runs-on: ubuntu-latest
@@ -206,6 +210,7 @@ jobs:
 
   ci-plan:
     name: Plan CI
+    if: ${{ !inputs.browser_fixture_trial }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -268,6 +273,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: ${{ vars.BROWSER_COMPARE_ONLY_CHANGED == '1' && needs.ci-plan.outputs.mode == 'affected' && 2 || 1 }}
           persist-credentials: false
 
       - name: Setup pnpm
@@ -284,6 +290,15 @@ jobs:
 
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
+
+      - name: Observe Playwright affected selection
+        if: vars.BROWSER_COMPARE_ONLY_CHANGED == '1' && needs.ci-plan.outputs.mode == 'affected'
+        continue-on-error: true
+        env:
+          SPECS: ${{ needs.ci-plan.outputs.specs }}
+        run: |
+          read -r -a specs <<< "$SPECS"
+          node scripts/ci/compare-affected-chromium.mjs "${specs[@]}"
 
       - name: Run browser smoke tests
         env:
@@ -334,7 +349,7 @@ jobs:
 
   browser-smoke:
     name: Browser Smoke (Chromium)
-    if: always() && github.event_name != 'push'
+    if: always() && github.event_name != 'push' && !inputs.browser_fixture_trial
     needs: [lockfile-audit, ci-plan, chromium-shard]
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -495,7 +510,7 @@ jobs:
 
   build:
     name: Build
-    if: always()
+    if: always() && !inputs.browser_fixture_trial
     needs: [lockfile-audit, ci-plan, docs-build, cli-build, typecheck]
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -527,3 +542,31 @@ jobs:
             skip:skipped|run:success) ;;
             *) echo "::error::Unexpected CLI build result ($CLI_MODE:$CLI_RESULT)"; exit 1 ;;
           esac
+
+  browser-fixture-benchmark:
+    name: Browser fixture benchmark
+    if: github.event_name == 'workflow_dispatch' && inputs.browser_fixture_trial
+    needs: lockfile-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Compare servers with identical cases
+        run: python3 scripts/ci/benchmark-browser-fixtures.py
+      - name: Repeat the mobile showcase test without retries
+        run: |
+          timeout --kill-after=5s 180s pnpm test:browser --workers=1 --retries=0 --repeat-each=5 \
+            tests/browser/landing-playground.spec.ts --grep 'all fourteen cards fit'

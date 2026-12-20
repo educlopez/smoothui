@@ -79,7 +79,7 @@ export const verifyShardCases = (allCases, shardFiles, selected) => {
 
 const playwright = ["exec", "playwright", "test"];
 
-const inventory = (...args) =>
+export const readPlaywrightCases = (...args) =>
   collectCases(
     JSON.parse(
       execFileSync(
@@ -105,7 +105,7 @@ const main = () => {
       "utf8",
     ),
   );
-  const allCases = inventory();
+  const allCases = readPlaywrightCases();
   const shards = balanceFiles(allCases, timings.specMilliseconds);
   const index = shard === "1/2" ? 0 : 1;
   const current = shards[index];
@@ -117,7 +117,7 @@ const main = () => {
     const count = verifyShardCases(
       allCases,
       current.files,
-      inventory(...selection),
+      readPlaywrightCases(...selection),
     );
     const total = [...allCases.values()].reduce(
       (sum, items) => sum + items.length,

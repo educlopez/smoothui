@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import {
+  assertAgentFace,
+  assertAgentTurn,
+} from "../browser-contracts/ai-orb-face";
 
 const SOUND_BUTTON = /^Sound settings:/;
 const CIRCLE_CLIP = /^circle\(/;
@@ -63,7 +67,7 @@ test("Shader Tint has two canvas layers and supports arrow keys", async ({
   await dock.getByRole("button", { name: "SmoothUI" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(
-    dock.getByRole("button", { name: "Sparkbites" })
+    dock.getByRole("button", { name: "Sparkbites" }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(dock.locator("canvas")).toHaveCount(2);
 });
@@ -76,7 +80,7 @@ test("Rich Popover reveals a supplied image from the keyboard", async ({
   await link.focus();
   await link.press("Enter");
   await expect(
-    page.getByRole("img", { name: "SmoothUI homepage preview" })
+    page.getByRole("img", { name: "SmoothUI homepage preview" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(link).toBeFocused();
@@ -94,7 +98,7 @@ test("Siri Orb clips the animated mesh independently of the halo", async ({
     return {
       backdrop: mesh ? getComputedStyle(mesh, "::after").backdropFilter : "",
       center: disc.contains(
-        document.elementFromPoint(x + width / 2, y + height / 2)
+        document.elementFromPoint(x + width / 2, y + height / 2),
       ),
       corner: disc.contains(document.elementFromPoint(x + 2, y + 2)),
       haloOutside: Boolean(disc.previousElementSibling),
@@ -113,12 +117,7 @@ test("AI Orb Face renders eyes on the shared CSS material without WebGL", async 
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/preview/ai-orb-face");
-  await expect(page.locator("[data-siri-orb-clip]").first()).toHaveCSS(
-    "clip-path",
-    CIRCLE_CLIP
-  );
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(page.locator(".sui-agent-orb-face-eyes rect")).toHaveCount(2);
+  await assertAgentFace(page);
   await expect(page.getByRole("button", { name: "Options" })).toHaveCount(0);
 });
 
@@ -161,18 +160,7 @@ test("an agent turn advances through its first three poses and stops", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/preview/ai-orb-face");
-  await page.clock.install();
-  const scene = page.locator(".sui-agent-orb-face");
-  await page.getByRole("button", { name: "Play agent turn" }).press("Enter");
-  await page.clock.runFor(50);
-  await expect(scene).toHaveAttribute("data-pose", "listening");
-  await page.clock.runFor(1400);
-  await expect(scene).toHaveAttribute("data-pose", "thinking");
-  await page.clock.runFor(1400);
-  await expect(scene).toHaveAttribute("data-pose", "speaking");
-  await expect(page.locator(".sui-agent-orb-cue-wave")).toBeVisible();
-  await page.getByRole("button", { name: "Stop agent turn" }).press("Enter");
-  await expect(scene).toHaveAttribute("data-pose", "idle");
+  await assertAgentTurn(page);
 });
 
 test("vinyl and sticker have keyboard interactions, reset, and opt-in sound", async ({
@@ -224,7 +212,7 @@ test("the vinyl can be moved past its old inner card in the docs canvas", async 
           Math.abs(rect.width - window.innerWidth) +
           Math.abs(rect.height - window.innerHeight)
         );
-      })
+      }),
     )
     .toBeLessThanOrEqual(2);
 
@@ -232,7 +220,7 @@ test("the vinyl can be moved past its old inner card in the docs canvas", async 
   await pull.press("Enter");
   await expect(frame.locator("[data-vinyl-state]")).toHaveAttribute(
     "data-vinyl-state",
-    "free"
+    "free",
   );
   const start = await disc.boundingBox();
   const area = await canvas.boundingBox();
@@ -252,10 +240,10 @@ test("the vinyl can be moved past its old inner card in the docs canvas", async 
         const box = element.getBoundingClientRect();
         const hit = document.elementFromPoint(
           box.x + box.width / 2,
-          box.y + box.height / 2
+          box.y + box.height / 2,
         );
         return Boolean(hit && element.contains(hit) && box.y < 150);
-      })
+      }),
     )
     .toBe(true);
   await page.mouse.move(x, area.y - 20, { steps: 16 });
@@ -266,7 +254,7 @@ test("the vinyl can be moved past its old inner card in the docs canvas", async 
         const rect = element.getBoundingClientRect();
         const centre = rect.y + rect.height / 2;
         return centre > 0 && centre < window.innerHeight;
-      })
+      }),
     )
     .toBe(true);
 });
@@ -326,12 +314,12 @@ test("the options button grows from the bottom-right without moving its anchor",
         max = Math.max(
           max,
           Math.abs(rect.right - expected.right),
-          Math.abs(rect.bottom - expected.bottom)
+          Math.abs(rect.bottom - expected.bottom),
         );
       }
       return max;
     },
-    { bottom: button.y + button.height, right: button.x + button.width }
+    { bottom: button.y + button.height, right: button.x + button.width },
   );
   expect(movement).toBeLessThan(1);
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -349,7 +337,7 @@ test("compact floats share a single height and padding at every width", async ({
   await expect(nav).toHaveCSS("border-top-left-radius", "10px");
   await expect(nav.locator(".float-trigger").first()).toHaveCSS(
     "border-top-left-radius",
-    "4px"
+    "4px",
   );
 
   await page.goto("/preview/dynamic-island");
@@ -415,7 +403,7 @@ test("mobile color and appearance controls are separate", async ({ page }) => {
   await expect(theme.getByText("Custom", { exact: true })).toHaveCount(0);
   await expect(theme.getByRole("heading", { name: "Accent" })).toHaveCount(0);
   await expect(theme.getByRole("button", { name: "Reset accent" })).toHaveCount(
-    0
+    0,
   );
   await expect(theme.getByRole("group", { name: "Appearance" })).toBeVisible();
   await nav.getByRole("button", { name: "Open color settings" }).click();
@@ -424,7 +412,7 @@ test("mobile color and appearance controls are separate", async ({ page }) => {
   await expect(accents.getByRole("button")).toHaveCount(6);
   await expect(accents.getByRole("button", { name: "Candy" })).toHaveAttribute(
     "aria-pressed",
-    "true"
+    "true",
   );
   const indigo = accents.getByRole("button", { name: "Indigo" });
   await indigo.click();
@@ -444,16 +432,16 @@ test("component docs use full-width veils and the portfolio viewport toolbar", a
   await expect(desktop).toBeChecked();
   await expect(page.locator(".preview-measure-stage")).toHaveCSS(
     "box-shadow",
-    "none"
+    "none",
   );
   const readingSurface = await page
     .locator(".split-reading-info")
     .evaluate(
-      (element) => getComputedStyle(element, "::before").backgroundColor
+      (element) => getComputedStyle(element, "::before").backgroundColor,
     );
   await expect(page.locator("#nd-sidebar")).toHaveCSS(
     "background-color",
-    readingSurface
+    readingSurface,
   );
   await expect(viewport.locator("..")).toHaveClass(PORTFOLIO_SURFACE);
   const previewDock = await viewport.locator("..").boundingBox();
@@ -493,7 +481,7 @@ test("component docs use full-width veils and the portfolio viewport toolbar", a
   expect(bounds.topLeft).toBe(bounds.bottomLeft);
   expect(bounds.topRight).toBe(bounds.bottomRight);
   await expect(
-    page.locator('.split-reading-content span[class*="-left-4"]')
+    page.locator('.split-reading-content span[class*="-left-4"]'),
   ).toHaveCount(0);
 
   const mobile = viewport.getByRole("radio", { name: "Mobile width" });
@@ -525,7 +513,7 @@ test("component docs show viewport rulers only when the iframe narrows", async (
   expect(rulerWidth?.width).toBe(mobileWidth?.width);
   expect(rulerWidth?.x).toBe(mobileWidth?.x);
   expect(
-    await ruler.evaluate((element) => getComputedStyle(element).pointerEvents)
+    await ruler.evaluate((element) => getComputedStyle(element).pointerEvents),
   ).toBe("none");
 
   await viewport.getByRole("radio", { name: "Tablet width" }).click();
@@ -557,22 +545,22 @@ test("component docs keep install commands and props usable on mobile", async ({
     .getByRole("group", { name: "Install CLI" })
     .locator("../..");
   await expect(installer.locator("code")).toHaveText(
-    "npx smoothui-cli add breakable-vinyl"
+    "npx smoothui-cli add breakable-vinyl",
   );
   const highlighted = installer.locator('code span[style*="--shiki"]');
   await expect(highlighted.first()).toBeVisible();
   const colors = await highlighted.evaluateAll((tokens) =>
-    tokens.map((token) => getComputedStyle(token).color)
+    tokens.map((token) => getComputedStyle(token).color),
   );
   expect(new Set(colors).size).toBeGreaterThan(1);
   const tabSurface = installer
     .getByRole("group", { name: "Install CLI" })
     .locator("..");
   const tabColor = await tabSurface.evaluate(
-    (el) => getComputedStyle(el).backgroundColor
+    (el) => getComputedStyle(el).backgroundColor,
   );
   expect(tabColor).toBe(
-    await installer.evaluate((el) => getComputedStyle(el).backgroundColor)
+    await installer.evaluate((el) => getComputedStyle(el).backgroundColor),
   );
   expect((await installer.boundingBox())?.height).toBeLessThan(90);
   const shadcn = installer.getByRole("button", { name: "shadcn CLI" });
@@ -586,7 +574,7 @@ test("component docs keep install commands and props usable on mobile", async ({
   await expect(installer).toHaveCSS("box-shadow", "none");
   await expect(managers.locator("option")).toHaveCount(4);
   expect((await managers.boundingBox())?.x).toBeGreaterThan(
-    (await shadcn.boundingBox())?.x ?? 999
+    (await shadcn.boundingBox())?.x ?? 999,
   );
   await managers.selectOption("bun");
   expect((await installer.boundingBox())?.height).toBeLessThan(90);
@@ -595,12 +583,12 @@ test("component docs keep install commands and props usable on mobile", async ({
     await copy.evaluate((el) => {
       const style = getComputedStyle(el);
       return [style.backgroundColor, style.borderTopWidth, style.boxShadow];
-    })
+    }),
   ).toEqual(["rgba(0, 0, 0, 0)", "0px", "none"]);
   await copy.click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-clipboard",
-    "bunx shadcn add @smoothui/breakable-vinyl"
+    "bunx shadcn add @smoothui/breakable-vinyl",
   );
   const editions = installer.getByRole("combobox", {
     name: "Registry edition",
@@ -608,14 +596,14 @@ test("component docs keep install commands and props usable on mobile", async ({
   await expect(editions).toHaveValue("standard");
   await editions.selectOption("ui-sdk");
   await expect(installer.locator("code")).toHaveText(
-    "bunx shadcn add @smoothui-sdk/breakable-vinyl"
+    "bunx shadcn add @smoothui-sdk/breakable-vinyl",
   );
   await expect(
-    installer.getByRole("link", { name: "Set up the UI SDK registry" })
+    installer.getByRole("link", { name: "Set up the UI SDK registry" }),
   ).toHaveAttribute("href", "/docs/guides/ui-sdk");
   await editions.selectOption("standard");
   await expect(installer.locator("code")).toHaveText(
-    "bunx shadcn add @smoothui/breakable-vinyl"
+    "bunx shadcn add @smoothui/breakable-vinyl",
   );
   expect((await installer.boundingBox())?.height).toBeLessThan(90);
   const props = page.locator("[data-docs-props]");
@@ -629,14 +617,14 @@ test("component docs keep install commands and props usable on mobile", async ({
   await expect(props).toHaveCSS("box-shadow", "none");
   await expect(page.locator("#props a")).toHaveCSS(
     "background-color",
-    "rgba(0, 0, 0, 0)"
+    "rgba(0, 0, 0, 0)",
   );
   await expect(props.getByText("Type", { exact: true }).first()).toBeVisible();
   const className = props.getByRole("button", { name: CLASS_NAME_PROP });
   await className.click();
   await expect(className).toHaveAttribute("aria-expanded", "true");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    390
+    390,
   );
   await trigger.click();
   await expect(props).toBeHidden();
@@ -655,7 +643,7 @@ test("component docs keep Markdown above installation and render a responsive Pe
   await expect(copy).toBeVisible();
   await expect(install).toBeVisible();
   expect((await copy.boundingBox())?.y).toBeLessThan(
-    (await install.boundingBox())?.y ?? 0
+    (await install.boundingBox())?.y ?? 0,
   );
 
   const diagram = page.getByRole("img", {
@@ -665,10 +653,10 @@ test("component docs keep Markdown above installation and render a responsive Pe
   await expect(diagram.locator("svg")).toContainText("Blocked");
   expect((await diagram.locator("svg").boundingBox())?.width).toBeLessThan(390);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    390
+    390,
   );
   await expect(
-    page.getByText("companion.tsx", { exact: true }).first()
+    page.getByText("companion.tsx", { exact: true }).first(),
   ).toBeVisible();
 });
 
@@ -689,7 +677,7 @@ test("component docs Examples use the Options island and switch the real iframe 
   await expect(control).toHaveCount(0);
   await expect(mesh).toBeVisible();
   const initialFilter = await mesh.evaluate(
-    (orb) => getComputedStyle(orb).filter
+    (orb) => getComputedStyle(orb).filter,
   );
   await trigger.press("Enter");
   await expect(control).toBeFocused();
@@ -750,10 +738,10 @@ for (const slug of [
     await expect(figure.locator("svg")).toBeVisible();
     await expect(figure.locator("figcaption")).toBeVisible();
     expect((await figure.locator("svg").boundingBox())?.width).toBeLessThan(
-      390
+      390,
     );
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(390);
   });
 }
@@ -770,7 +758,7 @@ test("component docs share Allo roles and use a single fluid sidebar highlight",
   const style = await title.evaluate((element) => {
     const titleStyle = getComputedStyle(element);
     const bodyStyle = getComputedStyle(
-      document.querySelector(".docs-type") ?? document.body
+      document.querySelector(".docs-type") ?? document.body,
     );
     return {
       body: bodyStyle.fontOpticalSizing,

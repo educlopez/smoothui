@@ -10,6 +10,7 @@
     "fix": "bun fmt --no-script --changed=HEAD",
     "test": "pnpm test:risk && turbo test",
     "test:browser": "playwright test",
+    "test:browser:fixtures": "playwright test --config playwright.fixtures.config.ts",
     "test:risk": "node scripts/run-ci-unit.mjs risk",
     "typecheck": "turbo typecheck",
     "typecheck:cli": "pnpm --filter smoothui-cli typecheck",

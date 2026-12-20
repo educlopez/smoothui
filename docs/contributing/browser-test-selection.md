@@ -39,3 +39,25 @@ into the two-runner experiment; leave it unset until hosted validation passes.
 Run a single trial without changing repository variables with
 `gh workflow run test.yml --ref <branch> -f balanced_chromium=true`.
 The nightly full run happens from the default branch and stays serial.
+
+## Component fixture pilot and selector observation
+
+Run `pnpm test:browser:fixtures` to exercise the real AI Orb Face example in
+Chromium on Vite, without starting the Next docs server. The fixture and
+the docs E2E tests share the same visual and keyboard assertions; only the
+docs E2E test checks route chrome and hydration. Both cases are still in
+the normal E2E suite: the fixture is an opt-in comparison, not a coverage
+replacement or a new required job.
+
+To measure the same two cases on one hosted runner, including each server's
+startup but excluding dependency setup, use
+`gh workflow run test.yml --ref <branch> -f browser_fixture_trial=true`.
+This manual benchmark alternates Next and Vite three times each, with no
+retries, and does not replace the required PR workflow.
+
+`BROWSER_COMPARE_ONLY_CHANGED=1` adds a diagnostic step to affected Chromium
+runs. It lists specs found by Playwright's `--only-changed=HEAD^1` and compares
+them with the explicit rules. Neither its output nor its failures change the
+required suite. Native discovery found no specs for the one-file Dock probe
+that our rules mapped to `docs-mobile.spec.ts`: browser tests can depend on
+components through a served URL without importing their source files.

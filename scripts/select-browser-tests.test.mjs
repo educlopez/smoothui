@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { impactRules, repeatSpecs } from "./browser-test-impact.mjs";
+import { compareSpecs } from "./ci/compare-affected-chromium.mjs";
 import {
   balanceFiles,
   collectCases,
@@ -17,6 +18,17 @@ import {
 } from "./select-browser-tests.mjs";
 
 const knownSpecs = readSpecs();
+
+test("shadow selection reports disagreements without changing the configured plan", () => {
+  const planned = ["docs-mobile", "landing-playground"];
+  const native = ["docs-mobile", "comparison-fixture"];
+  assert.deepEqual(compareSpecs(planned, native), {
+    both: ["docs-mobile"],
+    playwrightOnly: ["comparison-fixture"],
+    selectorOnly: ["landing-playground"],
+  });
+  assert.deepEqual(planned, ["docs-mobile", "landing-playground"]);
+});
 
 const planFor = (files, options = {}) =>
   planBrowserRuns({
