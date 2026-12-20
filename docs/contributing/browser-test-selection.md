@@ -39,3 +39,5 @@ into the two-runner experiment; leave it unset until hosted validation passes.
 Run a single trial without changing repository variables with
 `gh workflow run test.yml --ref <branch> -f balanced_chromium=true`.
 The nightly full run happens from the default branch and stays serial.
+
+<!-- CI benchmark fixture: internal Markdown only. Do not merge. -->
