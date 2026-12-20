@@ -20,15 +20,15 @@ smoothui/
 └── packages/cli/           smoothui CLI
 ```
 
-Stack: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Motion 12 (`motion/react`), Fumadocs, Turborepo 2, pnpm 11, TypeScript 5, Ultracite (Biome).
+Stack: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Motion 12 (`motion/react`), Fumadocs, Turborepo 2, pnpm 11, TypeScript 5, Bun and Biome.
 
 ## Commands
 
 ```bash
 pnpm install
 pnpm dev                    # all dev servers (docs on :3000)
-pnpm build                  # runs tests first (see turbo.json)
-pnpm check / pnpm fix       # Ultracite lint / autofix
+pnpm build                  # production builds; CI runs tests separately
+pnpm check / pnpm fix       # Bun lint and format checks / format changed files
 pnpm test                   # risk suite + turbo test
 pnpm test:risk              # registry, tokens and docs tests (fast)
 pnpm capture:posters --force --only <slug>
@@ -134,9 +134,9 @@ Each component in `packages/smoothui/components/<name>/`:
 - `pnpm --filter docs exec tsx scripts/verify-registry.mts` checks leaks, schema, sibling imports and token coverage.
 - Assets referenced by blocks must ship with the item. A `/brand/...` path only exists on smoothui.dev.
 
-## Code style (Ultracite / Biome)
+## Code style (Bun / Biome)
 
-Run `pnpm fix` before committing. Beyond what Biome catches:
+Install the Bun version from `.bun-version`. Run `pnpm fix` before committing; the formatter only touches changed files by default. Biome retains its additional lint rules. Beyond what the tooling catches:
 
 - TypeScript without `any`; prefer `unknown` and narrowing over assertions. `export type` for types.
 - Arrow functions, `const`, `for…of`, optional chaining, template literals, destructuring.
@@ -147,7 +147,7 @@ Run `pnpm fix` before committing. Beyond what Biome catches:
 
 ## Testing
 
-- Library tests: `packages/smoothui/**/__tests__/` (Vitest + Testing Library + vitest-axe).
+- Library tests: `packages/smoothui/**/__tests__/` (Bun test with the Vitest compatibility API, Testing Library and vitest-axe).
 - Docs and registry tests: `apps/docs/lib/__tests__/`, `scripts/*.test.ts` (risk suite).
 - Browser smoke: `tests/browser/`. `docs-mobile.spec.ts` is flaky in CI; rerun the failed job before investigating.
 - No `.only` / `.skip` in committed code; assertions inside `it()`.

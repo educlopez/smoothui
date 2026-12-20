@@ -1,102 +1,98 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import {
+  libraryInventory,
+  runBunWorkspaceTests,
+  runRiskTests,
+} from "./ci/bun-workspace.mjs";
 
-const workspace = resolve("packages/smoothui");
-const vitest = ["--filter", "smoothui", "exec", "vitest"];
-const testPath = /^(?:[\w-]+\/)*[\w.-]+\.test\.tsx?$/;
 const slug = /^[a-z0-9-]+$/;
+const isGuard = (file) =>
+  file.startsWith("__tests__/") || file.startsWith("components/__tests__/");
 
-const discover = (flags) => {
-  const output = execFileSync(
-    "pnpm",
-    [...vitest, "list", "--filesOnly", "--json", ...flags],
-    {
-      encoding: "utf8",
-      timeout: 60_000,
-    }
+export const planUnitRun = ({ mode, slugs: rawSlugs = "", files }) => {
+  const slugs = rawSlugs.split(",").filter(Boolean);
+  const canScope =
+    ["observe", "affected"].includes(mode) &&
+    slugs.length > 0 &&
+    slugs.every((value) => slug.test(value));
+  if (!canScope) {
+    return { full: true, required: [] };
+  }
+  const required = files.filter(
+    (file) =>
+      isGuard(file) ||
+      slugs.some(
+        (value) =>
+          file.startsWith(`components/${value}/__tests__/`) ||
+          file.startsWith(`templates/${value}/__tests__/`),
+      ),
   );
-  const result = JSON.parse(output);
-  if (!Array.isArray(result)) {
-    throw new Error("Unrecognized Vitest inventory");
-  }
-  return result.map(({ file }) => {
-    const path = relative(workspace, file);
-    if (!testPath.test(path)) {
-      throw new Error("Unrecognized Vitest path");
-    }
-    return path;
-  });
+  return {
+    full: mode !== "affected" || required.every(isGuard),
+    required,
+  };
 };
 
-const plan = () => {
-  const mode = process.env.CI_UNIT_MODE;
-  const slugs = (process.env.CI_SLUGS ?? "").split(",").filter(Boolean);
-  if (
-    !(mode === "affected" || mode === "observe") ||
-    slugs.length === 0 ||
-    !slugs.every((value) => slug.test(value))
-  ) {
-    return { full: true, reason: "Full workspace requested", selection: [] };
-  }
-
+const hasBase = () => {
   try {
-    const inventory = discover([]);
-    const related = discover(["--changed", "HEAD^1"]);
-    const selection = inventory.filter(
-      (path) =>
-        related.includes(path) ||
-        path.startsWith("__tests__/") ||
-        path.startsWith("components/__tests__/") ||
-        slugs.some((value) => path.startsWith(`components/${value}/__tests__/`))
-    );
-    if (
-      !selection.some(
-        (path) =>
-          !(
-            path.startsWith("__tests__/") ||
-            path.startsWith("components/__tests__/")
-          )
-      )
-    ) {
-      return { full: true, reason: "No non-guard Vitest match", selection };
-    }
-    return {
-      full: mode === "observe",
-      reason:
-        mode === "observe"
-          ? "Observation mode"
-          : "Related Vitest cases and guards",
-      selection,
-    };
+    execFileSync("git", ["rev-parse", "--verify", "HEAD^1^{commit}"], {
+      stdio: "ignore",
+    });
+    return true;
   } catch {
-    return {
-      full: true,
-      reason: "Could not verify the related Vitest inventory",
-      selection: [],
-    };
+    return false;
   }
 };
 
-const { full, reason, selection } = plan();
-const report = [
-  "### Vitest workspace selection",
-  `- Running: ${full ? "full coverage suite" : `${selection.length} test files`} (${reason})`,
-  `- Selected or proposed files: ${selection.length}`,
-  ...selection.map((path) => `  - \`${path}\``),
-  "",
-].join("\n");
+const main = () => {
+  const [, , target] = process.argv;
+  if (target === "risk" || target === "cli") {
+    runRiskTests(target === "cli");
+    return;
+  }
+  const files = libraryInventory();
+  const { full, required } = planUnitRun({
+    files,
+    mode: target === "workspace" ? "full" : process.env.CI_UNIT_MODE,
+    slugs: process.env.CI_SLUGS,
+  });
+  const coverage = full || !hasBase();
+  const report = [
+    "### Bun workspace tests",
+    `- Running: ${coverage ? `full suite with coverage (${files.length} files)` : `required files (${required.length}) and Bun dependency matches`}`,
+    ...required.map((path) => `  - \`${path}\``),
+    "",
+  ].join("\n");
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
+  }
+  process.stdout.write(report);
+  if (coverage) {
+    runBunWorkspaceTests({ files });
+    return;
+  }
+  runBunWorkspaceTests({ coverage: false, files: required });
+  const requiredSet = new Set(required);
+  const otherFiles = files.filter((file) => !requiredSet.has(file));
+  if (otherFiles.length > 0) {
+    runBunWorkspaceTests({
+      coverage: false,
+      files: otherFiles,
+      flags: ["--changed=HEAD^1", "--pass-with-no-tests"],
+    });
+  }
+};
 
-if (process.env.GITHUB_STEP_SUMMARY) {
-  appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
-}
-process.stdout.write(`${report}\n`);
-
-const args = full
-  ? ["exec", "turbo", "test"]
-  : [...vitest, "run", "--coverage=false", ...selection];
-try {
-  execFileSync("pnpm", args, { stdio: "inherit" });
-} catch (error) {
-  process.exitCode = error.status || 1;
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  try {
+    main();
+  } catch (error) {
+    process.stderr.write(`${error.message}\n`);
+    process.exitCode = error.status || 1;
+  }
 }

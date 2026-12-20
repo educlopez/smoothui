@@ -1,0 +1,20 @@
+{
+  "embeddedLanguageFormatting": "off",
+  "ignorePatterns": [
+    "**/*.md",
+    "**/*.mdx",
+    "**/.next/**",
+    "**/.source/**",
+    "**/.turbo/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/node_modules/**",
+    "apps/docs/public/**",
+    "packages/shadcn-ui/components/ui/**",
+    "packages/shadcn-ui/hooks/**",
+    "packages/shadcn-ui/lib/**"
+  ],
+  "printWidth": 80,
+  "sortImports": false,
+  "sortPackageJson": false
+}

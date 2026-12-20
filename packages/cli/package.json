@@ -37,7 +37,7 @@
     "build": "tsup --config tsup.config.ts",
     "pack:release": "tsx scripts/pack-cli.mts",
     "prepublishOnly": "node -e \"throw new Error('Publish the verified tarball from pnpm pack:release instead of the package workspace')\"",
-    "typecheck": "tsc --project tsconfig.json",
+    "typecheck": "bun check --no-script --project tsconfig.json",
     "verify:package": "tsx scripts/verify-cli-package.ts"
   },
   "dependencies": {

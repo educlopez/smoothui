@@ -37,7 +37,7 @@ export const selectSpecs = ({ files, knownSpecs }) => {
     }
 
     const matchingRules = impactRules.filter(({ paths }) =>
-      paths.some((path) => matches(file, path))
+      paths.some((path) => matches(file, path)),
     );
     if (matchingRules.length === 0) {
       if (
@@ -77,7 +77,7 @@ export const changedFiles = (cwd) =>
       cwd,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
-    }
+    },
   )
     .split("\0")
     .filter(Boolean);
@@ -87,6 +87,7 @@ export const planBrowserRuns = ({
   event,
   forceFull,
   selection = "affected",
+  shardFull = false,
   readDiff = changedFiles,
   knownSpecs,
 }) => {
@@ -111,6 +112,14 @@ export const planBrowserRuns = ({
     selection === "observe" && proposed.mode === "affected"
       ? fullPlan("Observation override")
       : proposed;
+  const shardCount =
+    shardFull &&
+    integrationPR &&
+    !forceFull &&
+    allowSelection &&
+    actual.mode === "full"
+      ? 2
+      : 1;
   return {
     actual,
     proposed,
@@ -118,6 +127,10 @@ export const planBrowserRuns = ({
       actual.mode === "full"
         ? repeatSpecs
         : repeatSpecs.filter((spec) => actual.specs.includes(spec)),
+    shards: Array.from({ length: shardCount }, (_, index) => ({
+      index: index + 1,
+      total: shardCount,
+    })),
     workers:
       actual.mode === "affected" &&
       !actual.specs.includes("tests/browser/landing-playground.spec.ts")
@@ -132,18 +145,19 @@ const describe = (plan) =>
     : plan.mode;
 
 const main = () => {
-  const { actual, proposed, repeat, workers } = planBrowserRuns({
+  const { actual, proposed, repeat, shards, workers } = planBrowserRuns({
     baseRef: process.env.GITHUB_BASE_REF,
     event: process.env.GITHUB_EVENT_NAME,
     forceFull: process.env.CI_FULL === "true",
     knownSpecs: readSpecs(),
     selection: process.env.BROWSER_TEST_SELECTION || undefined,
+    shardFull: process.env.BROWSER_FULL_SHARDS === "2",
   });
   const lines = [
     "### Chromium test selection",
     `- Would run: ${describe(proposed)} (${proposed.reason})`,
     `- Running: ${describe(actual)} (${actual.reason})`,
-    `- Smoke workers: ${actual.mode === "none" ? "none" : workers}`,
+    `- Smoke: ${actual.mode === "none" ? "none" : `${shards.length} runner(s), ${workers} worker(s) per runner`}`,
     `- Repeat: ${repeat.length ? repeat.map((spec) => `\`${spec}\``).join(", ") : "none"}`,
     "",
   ];
@@ -151,7 +165,7 @@ const main = () => {
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n"));
   appendFileSync(
     process.env.GITHUB_OUTPUT,
-    `mode=${actual.mode}\nspecs=${actual.specs.join(" ")}\nrepeat=${repeat.join(" ")}\nworkers=${workers}\n`
+    `mode=${actual.mode}\nspecs=${actual.specs.join(" ")}\nrepeat=${repeat.join(" ")}\nworkers=${workers}\nshards=${JSON.stringify({ include: shards })}\n`,
   );
 };
 

@@ -66,6 +66,32 @@ test("only affected runs that do not exercise landing use two workers", () => {
   assert.equal(planFor(["apps/docs/app/global.css"]).workers, 1);
 });
 
+test("dashboard code and artwork run only the dashboard and catalogue specs", () => {
+  const plan = planFor([
+    "packages/smoothui/templates/dashboard-template/dashboard-shell.tsx",
+    "apps/docs/public/showcase/dashboard-template-mobile.webp",
+    "apps/docs/public/catalogue/template-dashboard-template.mp4",
+  ]);
+  assert.equal(plan.actual.mode, "affected");
+  assert.deepEqual(plan.actual.specs, [
+    "tests/browser/dashboard-template.spec.ts",
+    "tests/browser/docs-index-layout.spec.ts",
+  ]);
+  assert.equal(plan.shards.length, 1);
+});
+
+test("full develop smoke is serial unless two runners are requested", () => {
+  const plan = planFor(["apps/docs/app/global.css"], { shardFull: true });
+  assert.deepEqual(plan.shards, [
+    { index: 1, total: 2 },
+    { index: 2, total: 2 },
+  ]);
+  assert.equal(plan.workers, 1);
+  assert.deepEqual(planFor(["apps/docs/app/global.css"]).shards, [
+    { index: 1, total: 1 },
+  ]);
+});
+
 test("repeat job only takes the selected subset of its original specs", () => {
   assert.deepEqual(planFor(["apps/docs/examples/dock.tsx"]).repeat, [
     repeatSpecs[0],
@@ -127,7 +153,7 @@ test("internal prose and media provenance can skip both browser jobs without opt
       "docs/contributing/media-provenance/scenes-before-expansion.txt",
       "docs/contributing/media-provenance/troupe-import.json",
     ],
-    { selection: "observe" }
+    { selection: "observe" },
   );
   assert.equal(plan.proposed.mode, "none");
   assert.equal(plan.actual.mode, "none");
@@ -161,6 +187,7 @@ test("main, scheduled and manual runs and ci:full bypass selection", () => {
     assert.equal(plan.actual.mode, "full");
     assert.deepEqual(plan.repeat, repeatSpecs);
     assert.equal(plan.workers, 1);
+    assert.deepEqual(plan.shards, [{ index: 1, total: 1 }]);
   }
 });
 

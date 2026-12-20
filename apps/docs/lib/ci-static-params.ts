@@ -9,18 +9,22 @@ const sentinels = new Set([
   "tokens",
 ]);
 
+const isSampledPrBuild = (env: NodeJS.ProcessEnv) =>
+  env.GITHUB_ACTIONS === "true" &&
+  env.GITHUB_EVENT_NAME === "pull_request" &&
+  env.GITHUB_BASE_REF === "develop" &&
+  env.SMOOTHUI_CI_PRERENDER === "sample" &&
+  !env.VERCEL;
+
+export const usesSeparateCiTypecheck = (env: NodeJS.ProcessEnv = process.env) =>
+  env.SMOOTHUI_CI_SEPARATE_TYPECHECK === "1" && isSampledPrBuild(env);
+
 export const sampleStaticParams = <T>(
   params: T[],
   key: (entry: T) => string | string[],
-  env: NodeJS.ProcessEnv = process.env
+  env: NodeJS.ProcessEnv = process.env,
 ): T[] => {
-  if (
-    env.GITHUB_ACTIONS !== "true" ||
-    env.GITHUB_EVENT_NAME !== "pull_request" ||
-    env.GITHUB_BASE_REF !== "develop" ||
-    env.SMOOTHUI_CI_PRERENDER !== "sample" ||
-    env.VERCEL
-  ) {
+  if (!isSampledPrBuild(env)) {
     return params;
   }
 

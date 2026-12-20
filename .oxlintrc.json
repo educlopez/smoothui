@@ -1,0 +1,20 @@
+{
+  "categories": { "correctness": "error" },
+  "ignorePatterns": [
+    "**/.next/**",
+    "**/.source/**",
+    "**/.turbo/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/node_modules/**",
+    "apps/docs/public/**",
+    "packages/shadcn-ui/components/ui/**",
+    "packages/shadcn-ui/hooks/**",
+    "packages/shadcn-ui/lib/**"
+  ],
+  "rules": {
+    "no-unused-vars": "off",
+    "unicorn/no-new-array": "off",
+    "unicorn/no-useless-spread": "off"
+  }
+}

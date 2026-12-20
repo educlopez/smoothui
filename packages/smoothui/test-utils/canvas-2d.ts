@@ -174,10 +174,10 @@ const patternAt = (x: number, y: number, channel: number): number => {
 const createPatternBuffer = (
   width: number,
   height: number,
-  fill: PixelFill
+  fill: PixelFill,
 ): Uint8ClampedArray => {
   const data = new Uint8ClampedArray(
-    Math.max(0, width) * Math.max(0, height) * CHANNELS
+    Math.max(0, width) * Math.max(0, height) * CHANNELS,
   );
   if (fill === "zero") {
     return data;
@@ -329,7 +329,7 @@ const createGradient = (): FakeCanvasGradient => ({
 
 const createFakeContext = (
   canvas: HTMLCanvasElement,
-  pixels: PixelFill
+  pixels: PixelFill,
 ): FakeCanvas2DContext => {
   const reads: Uint8ClampedArray[] = [];
   const writes: Uint8ClampedArray[] = [];
@@ -351,11 +351,11 @@ const createFakeContext = (
     x: number,
     y: number,
     width: number,
-    height: number
+    height: number,
   ): FakeImageData => {
     const source = ensureBacking();
     const data = new Uint8ClampedArray(
-      Math.max(0, width) * Math.max(0, height) * CHANNELS
+      Math.max(0, width) * Math.max(0, height) * CHANNELS,
     );
     for (let row = 0; row < height; row++) {
       const sourceY = y + row;
@@ -412,7 +412,7 @@ const createFakeContext = (
     y: number,
     width: number,
     height: number,
-    shade: (x: number, y: number) => Rgba
+    shade: (x: number, y: number) => Rgba,
   ) => {
     const target = ensureBacking();
     const left = Math.max(0, Math.floor(Math.min(x, x + width)));
@@ -450,7 +450,7 @@ const createFakeContext = (
 
   /** `drawImage` accepts three overloads; only the destination rect matters. */
   const destinationRect = (
-    args: number[]
+    args: number[],
   ): [number, number, number, number] => {
     if (args.length >= DRAW_IMAGE_FULL_ARGS) {
       return [args[4], args[5], args[6], args[7]];
@@ -472,16 +472,14 @@ const createFakeContext = (
     }),
     clip: vi.fn(),
     closePath: vi.fn(),
-    createImageData: vi.fn(
-      (width: number, height: number): FakeImageData => ({
-        colorSpace: "srgb",
-        data: new Uint8ClampedArray(
-          Math.max(0, width) * Math.max(0, height) * CHANNELS
-        ),
-        height,
-        width,
-      })
-    ),
+    createImageData: vi.fn((width: number, height: number): FakeImageData => ({
+      colorSpace: "srgb",
+      data: new Uint8ClampedArray(
+        Math.max(0, width) * Math.max(0, height) * CHANNELS,
+      ),
+      height,
+      width,
+    })),
     createLinearGradient: vi.fn(createGradient),
     createPattern: vi.fn(() => null),
     createRadialGradient: vi.fn(createGradient),
@@ -654,7 +652,7 @@ const mediaQueryList = (query: string, matches: boolean) => ({
  * `uninstallCanvas2DMock` in `afterEach`.
  */
 export const installCanvas2DMock = (
-  options: InstallCanvas2DMockOptions = {}
+  options: InstallCanvas2DMockOptions = {},
 ): Canvas2DMock => {
   const supported = options.supported ?? true;
   const width = options.width ?? DEFAULT_WIDTH;
@@ -668,7 +666,7 @@ export const installCanvas2DMock = (
   originalGetContext = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = vi.fn(function getContextStub(
     this: HTMLCanvasElement,
-    contextId: string
+    contextId: string,
   ) {
     if (!supported || contextId !== "2d") {
       return null;
@@ -685,7 +683,7 @@ export const installCanvas2DMock = (
 
   originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
   HTMLCanvasElement.prototype.toDataURL = vi.fn(
-    () => DATA_URL
+    () => DATA_URL,
   ) as unknown as typeof HTMLCanvasElement.prototype.toDataURL;
 
   // jsdom lays every element out at 0x0, which collapses grids to a single cell
@@ -703,16 +701,16 @@ export const installCanvas2DMock = (
         width,
         x: 0,
         y: 0,
-      }) as DOMRect
+      }) as DOMRect,
   );
 
   originalClientWidth = Object.getOwnPropertyDescriptor(
     HTMLElement.prototype,
-    "clientWidth"
+    "clientWidth",
   );
   originalClientHeight = Object.getOwnPropertyDescriptor(
     HTMLElement.prototype,
-    "clientHeight"
+    "clientHeight",
   );
   Object.defineProperty(HTMLElement.prototype, "clientWidth", {
     configurable: true,
@@ -725,7 +723,7 @@ export const installCanvas2DMock = (
 
   originalMatchMedia = window.matchMedia;
   window.matchMedia = vi.fn((query: string) =>
-    mediaQueryList(query, matcher(query))
+    mediaQueryList(query, matcher(query)),
   ) as unknown as typeof window.matchMedia;
 
   rafQueue = new Map();
@@ -772,7 +770,7 @@ export const uninstallCanvas2DMock = () => {
     Object.defineProperty(
       HTMLElement.prototype,
       "clientWidth",
-      originalClientWidth
+      originalClientWidth,
     );
     originalClientWidth = undefined;
   }
@@ -780,7 +778,7 @@ export const uninstallCanvas2DMock = () => {
     Object.defineProperty(
       HTMLElement.prototype,
       "clientHeight",
-      originalClientHeight
+      originalClientHeight,
     );
     originalClientHeight = undefined;
   }
@@ -842,7 +840,10 @@ export const flushFrames = (count: number, stepMs = 16) => {
  */
 export const runFramesFor = (
   durationMs: number,
-  { stepMs = 16, maxFrames = 500 }: { maxFrames?: number; stepMs?: number } = {}
+  {
+    stepMs = 16,
+    maxFrames = 500,
+  }: { maxFrames?: number; stepMs?: number } = {},
 ) => {
   act(() => {
     let framesRun = 0;
@@ -888,7 +889,7 @@ let stubbedMediaProperties: StubbedProperty[] = [];
 const stubProperty = (
   target: object,
   name: string,
-  descriptor: PropertyDescriptor
+  descriptor: PropertyDescriptor,
 ) => {
   stubbedMediaProperties.push({
     descriptor: Object.getOwnPropertyDescriptor(target, name),
@@ -908,7 +909,7 @@ const stubProperty = (
  * the components that build an `Image` in JS and wait on `onload`.
  */
 export const installMediaElementMock = (
-  options: InstallMediaElementMockOptions = {}
+  options: InstallMediaElementMockOptions = {},
 ) => {
   const naturalWidth = options.naturalWidth ?? DEFAULT_MEDIA_WIDTH;
   const naturalHeight = options.naturalHeight ?? DEFAULT_MEDIA_HEIGHT;
@@ -919,7 +920,7 @@ export const installMediaElementMock = (
   const srcValues = new WeakMap<object, string>();
   const originalSrc = Object.getOwnPropertyDescriptor(
     HTMLImageElement.prototype,
-    "src"
+    "src",
   );
 
   stubProperty(HTMLImageElement.prototype, "src", {
@@ -1019,7 +1020,7 @@ export const installIntersectionObserverMock = ({
   const report = (
     record: ObserverRecord,
     targets: Element[],
-    isIntersecting: boolean
+    isIntersecting: boolean,
   ) => {
     if (targets.length === 0) {
       return;
@@ -1035,15 +1036,16 @@ export const installIntersectionObserverMock = ({
             rootBounds: null,
             target,
             time: currentTime,
-          }) as IntersectionObserverEntry
+          }) as IntersectionObserverEntry,
       ),
-      record.observer
+      record.observer,
     );
   };
 
   class IntersectionObserverStub implements IntersectionObserver {
     readonly root = null;
     readonly rootMargin = "0px";
+    readonly scrollMargin = "0px";
     readonly thresholds: readonly number[] = [0];
     readonly #record: ObserverRecord;
 
@@ -1059,14 +1061,14 @@ export const installIntersectionObserverMock = ({
 
     unobserve(target: Element) {
       this.#record.targets = this.#record.targets.filter(
-        (entry) => entry !== target
+        (entry) => entry !== target,
       );
     }
 
     disconnect() {
       this.#record.targets = [];
       observerRecords = observerRecords.filter(
-        (entry) => entry !== this.#record
+        (entry) => entry !== this.#record,
       );
     }
 

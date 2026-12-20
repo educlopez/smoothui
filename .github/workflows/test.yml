@@ -61,6 +61,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: 2 # Format against the base parent of the tested merge.
           persist-credentials: false
 
       - name: Setup pnpm
@@ -75,8 +76,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version-file: .bun-version
+
       - name: Lint
-        run: pnpm check
+        run: pnpm lint
+
+      - name: Check changed formatting
+        run: bun fmt --no-script --check --changed=HEAD^1
 
   typecheck:
     if: github.event_name != 'schedule'
@@ -104,10 +113,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version-file: .bun-version
+
       - name: Typecheck
         run: |
           pnpm typecheck
-          pnpm typecheck:cli
           pnpm typecheck:blocks-radix
 
   test:
@@ -142,10 +155,15 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: pnpm catalogue:badges verify HEAD^1 "$BASE_REF"
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version-file: .bun-version
+
       - name: Run risk suite
         run: pnpm test:risk
 
-      - name: Run Vitest workspace
+      - name: Run workspace unit tests
         if: needs.ci-plan.outputs.unit != 'skip'
         env:
           CI_UNIT_MODE: ${{ needs.ci-plan.outputs.unit }}
@@ -192,6 +210,7 @@ jobs:
       specs: ${{ steps.plan.outputs.specs }}
       repeat: ${{ steps.plan.outputs.repeat }}
       workers: ${{ steps.plan.outputs.workers }}
+      shards: ${{ steps.plan.outputs.shards }}
       docs: ${{ steps.work.outputs.docs }}
       cli: ${{ steps.work.outputs.cli }}
       unit: ${{ steps.work.outputs.unit }}
@@ -209,7 +228,7 @@ jobs:
           node-version: 24
 
       - name: Verify CI selection contracts
-        run: node --test scripts/select-browser-tests.test.mjs scripts/plan-ci-work.test.mjs
+        run: node --test scripts/select-browser-tests.test.mjs scripts/plan-ci-work.test.mjs scripts/run-ci-unit.test.mjs
 
       - name: Plan build and unit tests
         id: work
@@ -224,60 +243,57 @@ jobs:
         id: plan
         env:
           BROWSER_TEST_SELECTION: ${{ vars.BROWSER_TEST_SELECTION }}
+          BROWSER_FULL_SHARDS: ${{ vars.BROWSER_FULL_SHARDS }}
           CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
         run: node scripts/select-browser-tests.mjs
 
-  browser-smoke:
-    name: Browser Smoke (Chromium)
-    if: github.event_name != 'push'
+  chromium-shard:
+    name: Chromium shard ${{ matrix.index }}/${{ matrix.total }}
+    if: github.event_name != 'push' && needs.ci-plan.outputs.mode != 'none'
     needs: [lockfile-audit, ci-plan]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.ci-plan.outputs.shards || '{"include":[{"index":1,"total":1}]}') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read # Required by actions/checkout
     steps:
-      - name: Report no affected specs
-        if: needs.ci-plan.outputs.mode == 'none'
-        run: echo "No affected specs; Chromium was not installed."
-
       - name: Checkout
-        if: needs.ci-plan.outputs.mode != 'none'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Setup pnpm
-        if: needs.ci-plan.outputs.mode != 'none'
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
       - name: Setup Node.js
-        if: needs.ci-plan.outputs.mode != 'none'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install dependencies
-        if: needs.ci-plan.outputs.mode != 'none'
         run: pnpm install --frozen-lockfile
 
       - name: Install Chromium
-        if: needs.ci-plan.outputs.mode != 'none'
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run browser smoke tests
-        if: needs.ci-plan.outputs.mode != 'none'
         env:
           MODE: ${{ needs.ci-plan.outputs.mode }}
           SPECS: ${{ needs.ci-plan.outputs.specs }}
           WORKERS: ${{ needs.ci-plan.outputs.workers }}
+          SHARD: ${{ matrix.index }}/${{ matrix.total }}
+          PLAYWRIGHT_PR_TIMINGS: "1"
         run: |
+          set -euo pipefail
           case "$WORKERS" in
             1|2) ;;
             *) exit 1 ;;
           esac
           if [[ "$MODE" == "full" ]]; then
-            pnpm test:browser --workers="$WORKERS"
+            pnpm test:browser --workers="$WORKERS" --shard="$SHARD"
           else
             read -r -a specs <<< "$SPECS"
             [[ ${#specs[@]} -gt 0 ]] || exit 1
@@ -289,12 +305,46 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: playwright-browser-failure
+          name: playwright-browser-failure-${{ matrix.index }}-of-${{ matrix.total }}
           path: |
             playwright-report/
             test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Upload Chromium file timings
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: chromium-timings-${{ matrix.index }}-of-${{ matrix.total }}
+          path: chromium-timings.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  browser-smoke:
+    name: Browser Smoke (Chromium)
+    if: always() && github.event_name != 'push'
+    needs: [lockfile-audit, ci-plan, chromium-shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify the Chromium plan and shard results
+        env:
+          AUDIT: ${{ needs.lockfile-audit.result }}
+          PLAN: ${{ needs.ci-plan.result }}
+          MODE: ${{ needs.ci-plan.outputs.mode }}
+          RESULT: ${{ needs.chromium-shard.result }}
+        run: |
+          if [[ "$AUDIT" != "success" || "$PLAN" != "success" ]]; then
+            echo "::error::Lockfile validation or CI planning did not succeed"
+            exit 1
+          fi
+          case "$MODE:$RESULT" in
+            none:skipped) echo "No affected specs; Chromium was not installed." ;;
+            affected:success|full:success) echo "All planned Chromium shards passed." ;;
+            *) echo "::error::Unexpected Chromium result ($MODE:$RESULT)"; exit 1 ;;
+          esac
 
   browser-smoke-repeat:
     name: Browser Smoke Repeat (docs-mobile + dropdown)
@@ -384,6 +434,7 @@ jobs:
       - name: Build documentation and its dependencies
         env:
           SMOOTHUI_CI_PRERENDER: ${{ needs.ci-plan.outputs.docs }}
+          SMOOTHUI_CI_SEPARATE_TYPECHECK: "1"
           SMOOTHUI_CI_SLUGS: ${{ needs.ci-plan.outputs.slugs }}
         run: pnpm exec turbo build --filter=docs
 
@@ -435,7 +486,7 @@ jobs:
   build:
     name: Build
     if: always()
-    needs: [lockfile-audit, ci-plan, docs-build, cli-build]
+    needs: [lockfile-audit, ci-plan, docs-build, cli-build, typecheck]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -445,12 +496,17 @@ jobs:
           PLAN: ${{ needs.ci-plan.result }}
           DOCS_MODE: ${{ needs.ci-plan.outputs.docs }}
           DOCS_RESULT: ${{ needs.docs-build.result }}
+          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           CLI_MODE: ${{ needs.ci-plan.outputs.cli }}
           CLI_RESULT: ${{ needs.cli-build.result }}
         run: |
           set -euo pipefail
           if [[ "$AUDIT" != "success" || "$PLAN" != "success" ]]; then
             echo "::error::Lockfile validation or CI planning did not succeed"
+            exit 1
+          fi
+          if [[ "$DOCS_MODE" == "sample" && "$TYPECHECK_RESULT" != "success" ]]; then
+            echo "::error::A sampled docs build requires a passing Typecheck job"
             exit 1
           fi
           case "$DOCS_MODE:$DOCS_RESULT" in

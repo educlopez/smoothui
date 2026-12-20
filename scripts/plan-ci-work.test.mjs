@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { sampleStaticParams } from "../apps/docs/lib/ci-static-params.ts";
+import {
+  sampleStaticParams,
+  usesSeparateCiTypecheck,
+} from "../apps/docs/lib/ci-static-params.ts";
 import { planCiWork } from "./plan-ci-work.mjs";
 
 const plan = (files, options = {}) =>
@@ -28,10 +31,11 @@ test("CLI internals only build and pack CLI", () => {
   assert.equal(result.unit, "skip");
 });
 
-test("an isolated component proposes related tests and can opt into both pilots", () => {
+test("mapped components sample docs by default but only propose affected units", () => {
   const file = "packages/smoothui/components/dropdown-menu/index.tsx";
   const result = plan([file]);
-  assert.equal(result.docs, "full");
+  assert.equal(result.docs, "sample");
+  assert.equal(plan([file], { sampleBuild: false }).docs, "full");
   assert.equal(result.cli, "skip");
   assert.equal(result.unit, "observe");
   const optIn = plan([file], { affectedUnits: true, sampleBuild: true });
@@ -47,6 +51,17 @@ test("changed public content is kept in sampled builds, but does not narrow test
   assert.equal(result.docs, "sample");
   assert.equal(result.unit, "full");
   assert.deepEqual(result.slugs, ["getting-started"]);
+});
+
+test("dashboard artwork and implementation keep both docs route aliases", () => {
+  const result = plan([
+    "packages/smoothui/templates/dashboard-template/dashboard-data.ts",
+    "apps/docs/components/gallery/shots/dashboard-template-mobile.webp",
+    "apps/docs/public/catalogue/template-dashboard-template.mp4",
+  ]);
+  assert.equal(result.docs, "sample");
+  assert.deepEqual(result.slugs, ["dashboard", "dashboard-template"]);
+  assert.equal(result.unit, "observe");
 });
 
 test("cross-cutting inputs keep full coverage", () => {
@@ -108,7 +123,7 @@ test("sample contains baseline, sentinels and changed params for each route", ()
   ];
   assert.deepEqual(
     sampleStaticParams(slugs, (slug) => slug, sampleEnv),
-    [...slugs.slice(0, 3), ...slugs.slice(4)]
+    [...slugs.slice(0, 3), ...slugs.slice(4)],
   );
 });
 
@@ -122,7 +137,22 @@ test("production and non-integration builds return the original complete params"
   ]) {
     assert.equal(
       sampleStaticParams(slugs, (slug) => slug, env),
-      slugs
+      slugs,
     );
+  }
+});
+
+test("only sampled Actions PR builds can delegate type checking", () => {
+  assert.equal(usesSeparateCiTypecheck(sampleEnv), false);
+  const optedIn = { ...sampleEnv, SMOOTHUI_CI_SEPARATE_TYPECHECK: "1" };
+  assert.equal(usesSeparateCiTypecheck(optedIn), true);
+  for (const env of [
+    { ...optedIn, VERCEL: "1" },
+    { ...optedIn, GITHUB_ACTIONS: "false" },
+    { ...optedIn, GITHUB_BASE_REF: "main" },
+    { ...optedIn, GITHUB_EVENT_NAME: "workflow_dispatch" },
+    { ...optedIn, SMOOTHUI_CI_PRERENDER: "full" },
+  ]) {
+    assert.equal(usesSeparateCiTypecheck(env), false);
   }
 });

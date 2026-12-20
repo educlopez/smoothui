@@ -1,6 +1,7 @@
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
+import { usesSeparateCiTypecheck } from "./lib/ci-static-params";
 import {
   docBasicDirectRedirects,
   docsComponentRedirects,
@@ -181,6 +182,7 @@ const config: NextConfig = {
     "shiki",
     "@takumi-rs/core",
   ],
+  typescript: { ignoreBuildErrors: usesSeparateCiTypecheck() },
 };
 
 let nextConfig = withMDX({ ...config });
