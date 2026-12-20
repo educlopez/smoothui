@@ -5,7 +5,7 @@ name: CI
 # finds out at release time.
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, codex/ci-probe-base]
   push:
     branches: [main, develop]
   workflow_dispatch:
@@ -239,9 +239,11 @@ jobs:
         id: work
         env:
           PR_DOCS_BUILD: ${{ vars.PR_DOCS_BUILD }}
-          PR_UNIT_TESTS: ${{ vars.PR_UNIT_TESTS }}
+          PR_UNIT_TESTS: ${{ github.base_ref == 'codex/ci-probe-base' && 'affected' || vars.PR_UNIT_TESTS }}
           CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
-        run: node scripts/plan-ci-work.mjs
+        run: |
+          if [[ "$GITHUB_BASE_REF" == "codex/ci-probe-base" ]]; then export GITHUB_BASE_REF=develop; fi
+          node scripts/plan-ci-work.mjs
 
       - name: Plan browser tests
         if: github.event_name != 'push'
@@ -251,7 +253,9 @@ jobs:
           BROWSER_FULL_SHARDS: ${{ vars.BROWSER_FULL_SHARDS }}
           BROWSER_TIMED_TRIAL: ${{ inputs.balanced_chromium }}
           CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
-        run: node scripts/select-browser-tests.mjs
+        run: |
+          if [[ "$GITHUB_BASE_REF" == "codex/ci-probe-base" ]]; then export GITHUB_BASE_REF=develop; fi
+          node scripts/select-browser-tests.mjs
 
   chromium-shard:
     name: Chromium shard ${{ matrix.index }}/${{ matrix.total }}
@@ -446,7 +450,9 @@ jobs:
           SMOOTHUI_CI_PRERENDER: ${{ needs.ci-plan.outputs.docs }}
           SMOOTHUI_CI_SEPARATE_TYPECHECK: "1"
           SMOOTHUI_CI_SLUGS: ${{ needs.ci-plan.outputs.slugs }}
-        run: pnpm exec turbo build --filter=docs
+        run: |
+          if [[ "$GITHUB_BASE_REF" == "codex/ci-probe-base" ]]; then export GITHUB_BASE_REF=develop; fi
+          pnpm exec turbo build --filter=docs
 
   cli-build:
     name: Build and verify CLI
