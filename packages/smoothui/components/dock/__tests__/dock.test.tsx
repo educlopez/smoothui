@@ -12,23 +12,25 @@ describe("Dock", () => {
           { active: true, icon: <span>B</span>, id: "two", label: "Two" },
           { icon: <span>C</span>, id: "three", label: "Three" },
         ]}
-      />
+      />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it("renders without throwing", () => {
-    const { container } = render(
+  it("renders the dock as a named navigation landmark", () => {
+    const { getByRole } = render(
       <Dock
         items={[
           { icon: <span>A</span>, id: "one", label: "One" },
           { active: true, icon: <span>B</span>, id: "two", label: "Two" },
           { icon: <span>C</span>, id: "three", label: "Three" },
         ]}
-      />
+      />,
     );
-    expect(container).toBeInTheDocument();
+    expect(
+      getByRole("navigation", { name: "Application dock" }),
+    ).toBeInTheDocument();
   });
 
   it("renders vertically with labels shown", () => {
@@ -40,7 +42,7 @@ describe("Dock", () => {
         ]}
         orientation="vertical"
         showLabels
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });
