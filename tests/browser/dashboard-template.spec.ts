@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const ANNOUNCEMENT_PHOTO = /walking through the forecast view/i;
+const ANNOUNCEMENT_PHOTO = "Rocky alpine slopes under a mauve sky";
 
 test("dashboard preview renders the overview and its sidebar announcement", async ({
   page,
@@ -16,7 +16,7 @@ test("dashboard preview renders the overview and its sidebar announcement", asyn
     preview.getByText("Revenue forecasts", { exact: true }),
   ).toBeVisible();
   await expect(
-    preview.getByRole("img", { name: ANNOUNCEMENT_PHOTO }),
+    preview.getByRole("img", { exact: true, name: ANNOUNCEMENT_PHOTO }),
   ).toBeVisible();
 });
 
