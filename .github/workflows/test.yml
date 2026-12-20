@@ -9,6 +9,11 @@ on:
   push:
     branches: [main, develop]
   workflow_dispatch:
+    inputs:
+      balanced_chromium:
+        description: Run the full Chromium suite on two runners balanced by measured spec time
+        type: boolean
+        default: false
   schedule:
     - cron: "17 4 * * *"
 
@@ -244,6 +249,7 @@ jobs:
         env:
           BROWSER_TEST_SELECTION: ${{ vars.BROWSER_TEST_SELECTION }}
           BROWSER_FULL_SHARDS: ${{ vars.BROWSER_FULL_SHARDS }}
+          BROWSER_TIMED_TRIAL: ${{ inputs.balanced_chromium }}
           CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
         run: node scripts/select-browser-tests.mjs
 
@@ -293,7 +299,11 @@ jobs:
             *) exit 1 ;;
           esac
           if [[ "$MODE" == "full" ]]; then
-            pnpm test:browser --workers="$WORKERS" --shard="$SHARD"
+            case "$SHARD" in
+              1/1) pnpm test:browser --workers="$WORKERS" ;;
+              1/2|2/2) node scripts/ci/run-timed-chromium-shard.mjs "$SHARD" ;;
+              *) exit 1 ;;
+            esac
           else
             read -r -a specs <<< "$SPECS"
             [[ ${#specs[@]} -gt 0 ]] || exit 1

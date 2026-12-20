@@ -19,10 +19,11 @@ actually runs. Both existing Chromium check names stay unchanged.
   Affected subsets can use two workers on one runner, except the landing
   spec. The repeat job and full runs outside PRs to `develop` stay serial.
 - Each smoke shard uploads aggregate test durations per file, including
-  retries. These are diagnostic results, not a merge gate. Use them to
-  measure shard imbalance before switching from test-count to time-based
-  assignment. Compare the slowest shard and total runner minutes, not the
-  duration of the final gate.
+  retries. In the two-runner trial, whole specs are assigned longest-first
+  to the currently lighter runner using the checked-in timing baseline.
+  New specs get the median observed duration. Each shard checks its
+  exact case inventory against Playwright before running. Compare the
+  slowest shard and total runner minutes, not the duration of the final gate.
 - Add `ci:full` before the next PR update to force full, serial Chromium.
   Adding the label alone does not start a new run.
 
@@ -35,4 +36,6 @@ The optional repository Actions variable `BROWSER_TEST_SELECTION` can set
 `observe` to report partial selections without applying them, or `full` to
 disable selection and parallelism. `BROWSER_FULL_SHARDS=2` opts eligible PRs
 into the two-runner experiment; leave it unset until hosted validation passes.
-The nightly full run happens from the default branch.
+Run a single trial without changing repository variables with
+`gh workflow run test.yml --ref <branch> -f balanced_chromium=true`.
+The nightly full run happens from the default branch and stays serial.

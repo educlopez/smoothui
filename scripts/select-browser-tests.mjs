@@ -88,6 +88,7 @@ export const planBrowserRuns = ({
   forceFull,
   selection = "affected",
   shardFull = false,
+  timedTrial = false,
   readDiff = changedFiles,
   knownSpecs,
 }) => {
@@ -113,11 +114,9 @@ export const planBrowserRuns = ({
       ? fullPlan("Observation override")
       : proposed;
   const shardCount =
-    shardFull &&
-    integrationPR &&
-    !forceFull &&
-    allowSelection &&
-    actual.mode === "full"
+    actual.mode === "full" &&
+    ((timedTrial && event === "workflow_dispatch") ||
+      (shardFull && integrationPR && !forceFull && allowSelection))
       ? 2
       : 1;
   return {
@@ -152,6 +151,7 @@ const main = () => {
     knownSpecs: readSpecs(),
     selection: process.env.BROWSER_TEST_SELECTION || undefined,
     shardFull: process.env.BROWSER_FULL_SHARDS === "2",
+    timedTrial: process.env.BROWSER_TIMED_TRIAL === "true",
   });
   const lines = [
     "### Chromium test selection",

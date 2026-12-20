@@ -6,6 +6,11 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { impactRules, repeatSpecs } from "./browser-test-impact.mjs";
 import {
+  balanceFiles,
+  collectCases,
+  verifyShardCases,
+} from "./ci/run-timed-chromium-shard.mjs";
+import {
   changedFiles,
   planBrowserRuns,
   readSpecs,
@@ -90,6 +95,76 @@ test("full develop smoke is serial unless two runners are requested", () => {
   assert.deepEqual(planFor(["apps/docs/app/global.css"]).shards, [
     { index: 1, total: 1 },
   ]);
+});
+
+test("manual timed trial only changes a full workflow dispatch", () => {
+  const options = { event: "workflow_dispatch", timedTrial: true };
+  assert.equal(planFor([], options).actual.mode, "full");
+  assert.equal(planFor([], options).shards.length, 2);
+  assert.equal(planFor([], { ...options, timedTrial: false }).shards.length, 1);
+  assert.equal(planFor([], { ...options, event: "schedule" }).shards.length, 1);
+  assert.equal(
+    planFor(["apps/docs/app/global.css"], { timedTrial: true }).shards.length,
+    1,
+  );
+});
+
+test("timed shards assign every actual Playwright file once, including new files", () => {
+  const files = new Map([
+    ["landing.spec.ts", ["landing-1:chromium", "landing-2:chromium"]],
+    ["portfolio.spec.ts", ["portfolio:chromium"]],
+    ["new.spec.ts", ["new:chromium"]],
+    ["docs.spec.ts", ["docs:chromium"]],
+  ]);
+  const shards = balanceFiles(files, {
+    "docs.spec.ts": 20,
+    "landing.spec.ts": 100,
+    "portfolio.spec.ts": 80,
+    "removed.spec.ts": 2000,
+  });
+  assert.deepEqual(
+    shards.flatMap((shard) => shard.files).sort(),
+    [...files.keys()].sort(),
+  );
+  assert.deepEqual(
+    shards.map((shard) => shard.milliseconds),
+    [120, 160],
+  );
+  assert.equal(
+    verifyShardCases(
+      files,
+      shards[0].files,
+      new Map(shards[0].files.map((file) => [file, files.get(file)])),
+    ),
+    3,
+  );
+  assert.throws(() => verifyShardCases(files, shards[0].files, new Map()), {
+    message: "Playwright test-list mismatch: expected 3 cases, found 0",
+  });
+});
+
+test("Playwright collection follows nested suites, using exact case and project identifiers", () => {
+  const report = {
+    suites: [
+      {
+        suites: [
+          {
+            specs: [
+              {
+                file: "nested/example.spec.ts",
+                id: "case",
+                tests: [{ projectId: "chromium" }],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  assert.deepEqual(
+    [...collectCases(report)],
+    [["nested/example.spec.ts", ["case:chromium"]]],
+  );
 });
 
 test("repeat job only takes the selected subset of its original specs", () => {
