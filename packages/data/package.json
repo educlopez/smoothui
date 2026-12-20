@@ -41,7 +41,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "bun check --no-script --noEmit --declaration=false --declarationMap=false --types node"
   },
   "devDependencies": {
     "typescript": "^5.0.0",

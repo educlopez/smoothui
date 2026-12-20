@@ -5,12 +5,12 @@
     "build": "turbo build",
     "build:cli": "pnpm --filter smoothui-cli build",
     "dev": "turbo dev",
-    "lint": "ultracite check",
-    "check": "ultracite check",
-    "fix": "ultracite fix",
+    "lint": "bun lint --no-script --flavor=oxlint . && biome lint .",
+    "check": "pnpm lint && bun fmt --no-script --check --changed=HEAD",
+    "fix": "bun fmt --no-script --changed=HEAD",
     "test": "pnpm test:risk && turbo test",
     "test:browser": "playwright test",
-    "test:risk": "vitest run --config vitest.risk.config.ts",
+    "test:risk": "node scripts/run-ci-unit.mjs risk",
     "typecheck": "turbo typecheck",
     "typecheck:cli": "pnpm --filter smoothui-cli typecheck",
     "typecheck:blocks-radix": "tsx scripts/typecheck-blocks-radix.mts",
@@ -40,6 +40,10 @@
     "@types/node": "^25.6.0",
     "esbuild": "^0.28.1",
     "husky": "^9.1.7",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-instrument": "6.0.3",
+    "istanbul-lib-report": "3.0.1",
+    "istanbul-reports": "3.2.0",
     "lint-staged": "^16.4.0",
     "tsup": "^8.5.1",
     "tsx": "4.23.1",
@@ -56,11 +60,13 @@
   "packageManager": "pnpm@11.1.2",
   "type": "module",
   "lint-staged": {
-    "*.{ts,tsx,js,jsx}": [
-      "biome check --write"
+    "*.{ts,tsx,js,jsx,mts,cts,mjs,cjs}": [
+      "bun lint --no-script --flavor=oxlint",
+      "biome lint",
+      "bun fmt --no-script --ignore-unknown"
     ],
-    "*.{json,css,md,mdx}": [
-      "biome format --write --no-errors-on-unmatched"
+    "*.{json,jsonc,css,yaml,yml}": [
+      "bun fmt --no-script --ignore-unknown"
     ]
   }
 }

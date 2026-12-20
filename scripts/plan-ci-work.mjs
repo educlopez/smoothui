@@ -1,6 +1,7 @@
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import {
+  dashboardPaths,
   impactRules,
   internalDocs,
   unrelatedPaths,
@@ -8,10 +9,10 @@ import {
 import { changedFiles } from "./select-browser-tests.mjs";
 
 const cliPrefixes = unrelatedPaths.filter((path) =>
-  path.startsWith("packages/cli/")
+  path.startsWith("packages/cli/"),
 );
 const prose = unrelatedPaths.filter(
-  (path) => !path.startsWith("packages/cli/")
+  (path) => !path.startsWith("packages/cli/"),
 );
 const webPrefixes = [
   "apps/docs/",
@@ -30,11 +31,21 @@ const isProse = (file) =>
   prose.includes(file) || internalDocs.some((rule) => rule.test(file));
 const isCli = (file) => cliPrefixes.some((prefix) => file.startsWith(prefix));
 const isWeb = (file) => webPrefixes.some((prefix) => file.startsWith(prefix));
+const isDashboard = (file) =>
+  dashboardPaths.some((path) =>
+    path.endsWith("/") ? file.startsWith(path) : file === path,
+  );
 const mappedComponent = (file) => {
   const slug = componentInput.exec(file)?.[1];
   return slug && mappedComponents.has(`packages/smoothui/components/${slug}/`)
     ? slug
     : null;
+};
+const previewSlugs = (file) => {
+  if (isDashboard(file)) {
+    return ["dashboard", "dashboard-template"];
+  }
+  return [mappedComponent(file) || sampleInput.exec(file)?.[1]];
 };
 
 const fullPlan = (reason) => ({
@@ -50,7 +61,7 @@ export const planCiWork = ({
   event,
   forceFull,
   readDiff = changedFiles,
-  sampleBuild = false,
+  sampleBuild = true,
   affectedUnits = false,
 }) => {
   if (event !== "pull_request" || baseRef !== "develop" || forceFull) {
@@ -71,13 +82,11 @@ export const planCiWork = ({
   }
 
   const webFiles = files.filter(isWeb);
-  const slugs = webFiles.map(
-    (file) => mappedComponent(file) || sampleInput.exec(file)?.[1]
-  );
+  const slugs = webFiles.flatMap(previewSlugs);
   const unitCandidate =
     webFiles.length > 0 &&
     !files.some(isCli) &&
-    webFiles.every(mappedComponent);
+    webFiles.every((file) => mappedComponent(file) || isDashboard(file));
   const docsMode = sampleBuild && slugs.every(Boolean) ? "sample" : "full";
   const unitMode = affectedUnits ? "affected" : "observe";
   const workspaceMode = unitCandidate ? unitMode : "full";
@@ -99,14 +108,14 @@ const main = () => {
     baseRef: process.env.GITHUB_BASE_REF,
     event: process.env.GITHUB_EVENT_NAME,
     forceFull: process.env.CI_FULL === "true",
-    sampleBuild: process.env.PR_DOCS_BUILD === "sample",
+    sampleBuild: (process.env.PR_DOCS_BUILD || "sample") === "sample",
   });
   const receipt = [
     "### Build and unit-test plan",
     `- Decision: ${plan.reason}`,
     `- Docs build: ${plan.docs}`,
     `- CLI package smoke: ${plan.cli}`,
-    `- Vitest workspace: ${plan.unit} (risk suite always runs)`,
+    `- Bun workspace: ${plan.unit} (risk suite always runs)`,
     `- Candidate slugs: ${plan.slugs.join(", ") || "none"}`,
     "",
   ];
@@ -119,7 +128,7 @@ const main = () => {
       `unit=${plan.unit}`,
       `slugs=${plan.slugs.join(",")}`,
       "",
-    ].join("\n")
+    ].join("\n"),
   );
 };
 

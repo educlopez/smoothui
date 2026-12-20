@@ -30,7 +30,26 @@ const component = (slug, specs, extraPaths = []) => ({
 const componentGroup = (spec, slugs) =>
   slugs.map((slug) => component(slug, [spec]));
 
+export const dashboardPaths = [
+  "packages/smoothui/templates/dashboard-template/",
+  "apps/docs/examples/dashboard-template.tsx",
+  "apps/docs/content/docs/templates/dashboard.mdx",
+  "apps/docs/components/gallery/shots/dashboard-template-desktop.webp",
+  "apps/docs/components/gallery/shots/dashboard-template-mobile.webp",
+  "apps/docs/public/catalogue/template-dashboard-template.mp4",
+  "apps/docs/public/catalogue/template-dashboard-template.webp",
+  "apps/docs/public/showcase/dashboard-template-desktop.webp",
+  "apps/docs/public/showcase/dashboard-template-mobile.webp",
+];
+
 export const impactRules = [
+  {
+    paths: dashboardPaths,
+    specs: [
+      "tests/browser/dashboard-template.spec.ts",
+      "tests/browser/docs-index-layout.spec.ts",
+    ],
+  },
   ...componentGroup("bencho-next-ten", [
     "cite-deck",
     "flow-hint",
@@ -85,7 +104,7 @@ export const impactRules = [
   component(
     "dropdown-menu",
     ["interactive-components"],
-    ["apps/docs/examples/genie-popover.tsx"]
+    ["apps/docs/examples/genie-popover.tsx"],
   ),
   component("field-passport", ["field-passport"]),
   component("number-flow", [

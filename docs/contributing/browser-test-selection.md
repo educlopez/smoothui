@@ -1,6 +1,6 @@
 # Chromium test selection
 
-The `Plan Chromium tests` job compares the tested PR merge commit against its
+The `Plan CI` job compares the tested PR merge commit against its
 first parent. Its summary shows what the selector would run and what CI
 actually runs. Both existing Chromium check names stay unchanged.
 
@@ -13,10 +13,17 @@ actually runs. Both existing Chromium check names stay unchanged.
   still run neighboring cases in that file. Public docs under
   `apps/docs/content/`, unknown paths, shared inputs, and unavailable diffs
   keep full coverage unless a path is explicitly mapped.
-- Chromium smoke uses two workers only when running an affected subset that
-  does not include the landing playground spec. Full runs, the landing spec,
-  and the repeat job stay serial. GitHub schedules the nightly full run from
-  the default branch.
+- Full Chromium defaults to one serial runner. An experiment can split full
+  Chromium on ordinary PRs to `develop` across two runners with one worker
+  each. They must both pass the existing Chromium gate.
+  Affected subsets can use two workers on one runner, except the landing
+  spec. The repeat job and full runs outside PRs to `develop` stay serial.
+- Each smoke shard uploads aggregate test durations per file, including
+  retries. In the two-runner trial, whole specs are assigned longest-first
+  to the currently lighter runner using the checked-in timing baseline.
+  New specs get the median observed duration. Each shard checks its
+  exact case inventory against Playwright before running. Compare the
+  slowest shard and total runner minutes, not the duration of the final gate.
 - Add `ci:full` before the next PR update to force full, serial Chromium.
   Adding the label alone does not start a new run.
 
@@ -27,6 +34,8 @@ just the spec named after it. Leave cross-cutting paths unmapped. Verify with
 
 The optional repository Actions variable `BROWSER_TEST_SELECTION` can set
 `observe` to report partial selections without applying them, or `full` to
-disable both selection and the two-worker trial. Unset the variable to restore
-the default affected mode. Compare full Chromium job wall times, retries, and
-failures with the one-worker baseline before expanding parallelism.
+disable selection and parallelism. `BROWSER_FULL_SHARDS=2` opts eligible PRs
+into the two-runner experiment; leave it unset until hosted validation passes.
+Run a single trial without changing repository variables with
+`gh workflow run test.yml --ref <branch> -f balanced_chromium=true`.
+The nightly full run happens from the default branch and stays serial.

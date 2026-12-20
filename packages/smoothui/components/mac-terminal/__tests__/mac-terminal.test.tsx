@@ -16,6 +16,7 @@ const lines: TerminalLine[] = [
 class ImmediateIntersectionObserver implements IntersectionObserver {
   readonly root: Element | Document | null = null;
   readonly rootMargin = "0px";
+  readonly scrollMargin = "0px";
   readonly thresholds: readonly number[] = [0];
   private readonly callback: IntersectionObserverCallback;
 
@@ -26,7 +27,7 @@ class ImmediateIntersectionObserver implements IntersectionObserver {
   observe(target: Element) {
     this.callback(
       [{ isIntersecting: true, target } as IntersectionObserverEntry],
-      this
+      this,
     );
   }
   unobserve() {
@@ -61,7 +62,7 @@ describe("MacTerminal", () => {
 
   it("renders a light theme without autoplay without throwing", () => {
     const { container } = render(
-      <MacTerminal autoPlay={false} lines={lines} theme="light" />
+      <MacTerminal autoPlay={false} lines={lines} theme="light" />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -103,7 +104,7 @@ describe("MacTerminal", () => {
 
     const container = screen.getByRole("button", { name: "Terminal terminal" });
     expect(
-      screen.getByText("Click or press Enter to run this session")
+      screen.getByText("Click or press Enter to run this session"),
     ).toBeInTheDocument();
 
     act(() => {
@@ -118,23 +119,23 @@ describe("MacTerminal", () => {
 
     expect(screen.getByText("pnpm install")).toBeInTheDocument();
     expect(
-      screen.queryByText("Click or press Enter to run this session")
+      screen.queryByText("Click or press Enter to run this session"),
     ).not.toBeInTheDocument();
   });
 
   it("renders real, labelled traffic-light buttons only when handlers are supplied", () => {
     const { rerender } = render(<MacTerminal lines={lines} />);
     expect(
-      screen.queryByRole("button", { name: "Close terminal" })
+      screen.queryByRole("button", { name: "Close terminal" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Minimize terminal" })
+      screen.queryByRole("button", { name: "Minimize terminal" }),
     ).not.toBeInTheDocument();
 
     const onClose = vi.fn();
     const onMinimize = vi.fn();
     rerender(
-      <MacTerminal lines={lines} onClose={onClose} onMinimize={onMinimize} />
+      <MacTerminal lines={lines} onClose={onClose} onMinimize={onMinimize} />,
     );
 
     const closeButton = screen.getByRole("button", { name: "Close terminal" });
@@ -159,7 +160,7 @@ describe("MacTerminal", () => {
     // The click must not have bubbled up to the container and started the
     // scripted session.
     expect(
-      screen.getByText("Click or press Enter to run this session")
+      screen.getByText("Click or press Enter to run this session"),
     ).toBeInTheDocument();
   });
 });
@@ -167,7 +168,7 @@ describe("MacTerminal", () => {
 describe("MacTerminal accessibility", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <MacTerminal autoPlay={false} lines={lines} />
+      <MacTerminal autoPlay={false} lines={lines} />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

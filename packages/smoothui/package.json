@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "vitest run --coverage",
-    "typecheck": "tsc --noEmit"
+    "test": "node ../../scripts/run-ci-unit.mjs workspace",
+    "typecheck": "bun check --no-script --noEmit --declaration=false --declarationMap=false"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
@@ -14,7 +14,6 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.1",
-    "@vitest/coverage-v8": "4.1.12",
     "clsx": "^2.1.1",
     "jsdom": "^29.0.2",
     "react": "^19.2.0",

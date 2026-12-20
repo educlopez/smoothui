@@ -10,7 +10,15 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
+  reporter: process.env.CI
+    ? [
+        ["github"],
+        ["html", { open: "never" }],
+        ...(process.env.PLAYWRIGHT_PR_TIMINGS === "1"
+          ? [["./scripts/ci/playwright-timings.ts"] as const]
+          : []),
+      ]
+    : "list",
   retries: process.env.CI ? 1 : 0,
   testDir: "tests/browser",
   use: {

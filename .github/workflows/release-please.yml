@@ -119,11 +119,18 @@ jobs:
       - name: Install CLI dependencies
         run: pnpm install --frozen-lockfile --filter smoothui-cli...
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version-file: .bun-version
+          no-cache: true
+
       - name: Validate CLI package logic
         run: |
-          pnpm --filter smoothui-cli exec vitest run --root ../.. --config vitest.risk.config.ts packages/cli
+          node scripts/run-ci-unit.mjs cli
           pnpm typecheck:cli
-          pnpm --filter smoothui-cli exec ultracite check .
+          bun lint --no-script --flavor=oxlint packages/cli
+          pnpm --filter smoothui-cli exec biome lint .
 
       - name: Build CLI once
         run: pnpm build:cli
