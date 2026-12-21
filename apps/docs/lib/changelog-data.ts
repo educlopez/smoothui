@@ -16,10 +16,28 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 19, 2026",
     description:
+      "A dashboard template and a composable Charts section with cartesian, comparison, flow, and map families.",
+    href: "/docs/guides/changelog#dashboard-template-and-charts",
+    id: "dashboard-template-and-charts",
+    title: "Dashboard template and Charts",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 19, 2026",
+    description:
       "Preview and download interface sounds, save favorites, and choose one opt-in collection for the site and its demos.",
     href: "/docs/guides/changelog#smoothui-sounds",
     id: "smoothui-sounds",
     title: "SmoothUI Sounds",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 18, 2026",
+    description:
+      "Ember Wave, Dot Current, and Fold Tunnel add a particle beam, a cursor-lit dot field, and a hinged WebGL gallery.",
+    href: "/docs/guides/changelog#ember-wave-and-new-catalogue-previews",
+    id: "ember-wave-and-new-catalogue-previews",
+    title: "Ember Wave and new catalogue previews",
     version: "December 2026",
   },
   {
@@ -209,6 +227,15 @@ export const CHANGELOG: ChangelogEntry[] = [
     href: "/docs/guides/changelog#tactile-effects-and-controls",
     id: "tactile-effects-and-controls",
     title: "Tactile effects and controls",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 14, 2026",
+    description:
+      "Gel Type lettering and the interaction studies from the December catalogue batches.",
+    href: "/docs/guides/changelog#interaction-studies-and-gel-type",
+    id: "interaction-studies-and-gel-type",
+    title: "Interaction studies and Gel Type",
     version: "December 2026",
   },
   {
