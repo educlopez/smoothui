@@ -1,0 +1,19 @@
+{
+  "name": "@repo/perforated-pass",
+  "description": "A ticket stub that bends against its perforation, tears free, and stamps the remaining pass.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "lucide-react": "^0.545.0",
+    "@repo/smoothui-utils": "workspace:*",
+    "motion": "^12.23.25",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

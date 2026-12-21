@@ -42,7 +42,6 @@ import { loadPreview, Preview } from "@docs/components/preview";
 import { DocsBreadcrumb } from "@docs/components/preview/docs-breadcrumb";
 import { SplitDocsChrome } from "@docs/components/preview/split-docs-chrome";
 import { SplitPreviewShell } from "@docs/components/preview/split-shell";
-import { Reference } from "@docs/components/reference";
 import { SponsorsPageContent } from "@docs/components/sponsors-page-content";
 import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { domain } from "@docs/lib/domain";
@@ -162,7 +161,6 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
     : null;
 
   const { dependencies } = page.data;
-  const { references } = page.data;
   const contributorFromFrontmatter = page.data.contributor;
 
   // Get all contributors from GitHub API (automatic, similar to lastModified)
@@ -288,17 +286,15 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 
   const hasDependencies =
     Array.isArray(dependencies) && dependencies.length > 0;
-  const hasReferences = Array.isArray(references) && references.length > 0;
   const hasContributor = creator !== null;
 
   const footerContent =
-    hasDependencies || hasReferences || hasContributor ? (
+    hasDependencies || hasContributor ? (
       <>
         {hasContributor && creator ? (
           <Contributor contributors={allContributors} creator={creator} />
         ) : null}
         {hasDependencies ? <PoweredBy packages={dependencies} /> : null}
-        {hasReferences ? <Reference sources={references} /> : null}
       </>
     ) : undefined;
 
@@ -365,7 +361,6 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
             </CodeBlock>
           );
         },
-        Reference,
         SponsorsPageContent,
         Tab,
         Tabs,
@@ -521,7 +516,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
                 </div>
               </ReadingMarker>
               {/* On a split page there is no TOC column, and this content used to
-                  live in its footer — contributors, dependencies and references
+                  live in its footer — contributors and dependencies
                   would have vanished. It ends the reading column instead. */}
               {footerContent ? (
                 <div className="not-prose mt-6 flex flex-col gap-3 border-t pt-4">

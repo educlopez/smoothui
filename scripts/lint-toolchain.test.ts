@@ -103,7 +103,7 @@ export const findEslintResidue = ({
   for (const file of files) {
     if (hasDirective(file.source)) {
       issues.push(
-        `${file.path} still has an ${DISABLE_TOKEN} comment. Replace it with biome-ignore or oxlint-disable and name the reason.`,
+        `${file.path} still has an ${DISABLE_TOKEN} comment. Use a supported lint directive and explain the reason.`,
       );
     }
   }
@@ -154,7 +154,7 @@ describe("lint toolchain", () => {
         "Missing .oxlintrc.json. Restore the oxlint config.",
         'package.json "lint" must run oxlint (`bun lint --flavor=oxlint`). Do not restore ESLint or Ultracite as the lint command.',
         'package.json "lint" still calls ESLint or Ultracite. Use `bun lint --no-script --flavor=oxlint . && biome lint .`.',
-        `packages/smoothui/components/gantt-chart/gantt-chart.tsx still has an ${DISABLE_TOKEN} comment. Replace it with biome-ignore or oxlint-disable and name the reason.`,
+        `packages/smoothui/components/gantt-chart/gantt-chart.tsx still has an ${DISABLE_TOKEN} comment. Use a supported lint directive and explain the reason.`,
       ]),
     );
   });

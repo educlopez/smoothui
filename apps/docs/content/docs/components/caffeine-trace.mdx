@@ -1,0 +1,24 @@
+---
+title: Caffeine Trace
+description: Explore individual contributions to an illustrative daily decay curve.
+icon: Activity
+dependencies:
+  - motion.dev
+installer: caffeine-trace
+---
+
+## Usage
+
+```tsx
+import CaffeineTrace from "@/components/smoothui/caffeine-trace"
+
+<CaffeineTrace doses={doses} />
+```
+
+## Accessibility
+
+Hover or focus a dose marker to highlight its rise. Drag the marker along the timeline, or use its arrow keys, to move the dose and update the curve. Scrub the plot or focus it and use the arrow keys to inspect a time. This is an illustrative chart, not a medical model.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/caffeine-trace/index.tsx" name="CaffeineTraceProps" />

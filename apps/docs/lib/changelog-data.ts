@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 21, 2026",
+    description:
+      "Try 20 additional interactive components, including liquid navigation, draggable controls and animated data visualizations.",
+    href: "/docs/guides/changelog#recovered-interaction-collection",
+    id: "recovered-interaction-collection",
+    title: "Recovered interaction collection",
+    version: "December 2026",
+  },
+  {
     date: "Dec 19, 2026",
     description:
       "A dashboard template and a composable Charts section with cartesian, comparison, flow, and map families.",
