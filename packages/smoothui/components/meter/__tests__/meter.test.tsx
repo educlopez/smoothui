@@ -7,7 +7,7 @@ import RadixMeter from "../meter.radix";
 describe("Meter", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <Meter label="Storage used" showValue value={42} />
+      <Meter label="Storage used" showValue value={42} />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -29,7 +29,7 @@ describe("Meter", () => {
 describe("Meter (Radix-parity twin)", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <RadixMeter label="Storage used" showValue value={42} />
+      <RadixMeter label="Storage used" showValue value={42} />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -38,5 +38,10 @@ describe("Meter (Radix-parity twin)", () => {
   it("exposes meter semantics", () => {
     render(<RadixMeter aria-label="Quota" value={25} />);
     expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", "25");
+  });
+
+  it("formats the Radix twin value with a stable en-US percent", () => {
+    render(<RadixMeter label="Storage used" showValue value={42} />);
+    expect(screen.getByRole("meter")).toHaveAttribute("aria-valuetext", "42%");
   });
 });

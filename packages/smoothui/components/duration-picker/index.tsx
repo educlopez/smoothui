@@ -64,10 +64,7 @@ const PX_PER_DRAG_STEP = 6;
 const DIGIT_ROLL_DISTANCE = 10;
 const DIGIT_KEY_PATTERN = /^[0-9]$/;
 
-const PAD_FORMATTER = new Intl.NumberFormat(undefined, {
-  minimumIntegerDigits: 2,
-  useGrouping: false,
-});
+const padDurationUnit = (value: number) => String(value).padStart(2, "0");
 
 const clamp = (val: number, min: number, max: number) =>
   Math.min(Math.max(val, min), max);
@@ -79,7 +76,7 @@ const sortUnits = (units: DurationUnit[]): DurationUnit[] => {
 
 const decomposeDuration = (
   totalSeconds: number,
-  units: DurationUnit[]
+  units: DurationUnit[],
 ): number[] => {
   let remaining = Math.max(0, Math.trunc(totalSeconds));
   const values: number[] = [];
@@ -95,7 +92,7 @@ const decomposeDuration = (
 const getSegmentMax = (
   index: number,
   units: DurationUnit[],
-  overallMax: number
+  overallMax: number,
 ): number => {
   if (index === 0) {
     return Math.floor(overallMax / UNIT_DIVISOR[units[0]]);
@@ -111,11 +108,11 @@ const pluralize = (count: number, unit: DurationUnit) =>
 /** Formats a duration in seconds into a padded, colon-separated string for the given units. */
 export const formatDuration = (
   totalSeconds: number,
-  units: DurationUnit[] = DEFAULT_UNITS
+  units: DurationUnit[] = DEFAULT_UNITS,
 ): string => {
   const sortedUnits = sortUnits(units);
   const values = decomposeDuration(totalSeconds, sortedUnits);
-  return values.map((value) => PAD_FORMATTER.format(value)).join(":");
+  return values.map((value) => padDurationUnit(value)).join(":");
 };
 
 interface AnimatedDigitProps {
@@ -184,7 +181,7 @@ const DurationPicker = ({
   const labelId = useId();
   const isControlled = controlledValue !== undefined;
   const [internalValue, setInternalValue] = useState(
-    clamp(defaultValue, min, max)
+    clamp(defaultValue, min, max),
   );
   const value = isControlled ? controlledValue : internalValue;
   const [roll, setRoll] = useState({ direction: 0, value });
@@ -195,7 +192,7 @@ const DurationPicker = ({
   const sortedUnits = useMemo(() => sortUnits(units), [units]);
   const values = useMemo(
     () => decomposeDuration(value, sortedUnits),
-    [value, sortedUnits]
+    [value, sortedUnits],
   );
 
   const segmentRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -206,7 +203,7 @@ const DurationPicker = ({
   } | null>(null);
   const typingRef = useRef<TypingState | null>(null);
   const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined
+    undefined,
   );
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
 
@@ -218,7 +215,7 @@ const DurationPicker = ({
       }
       onValueChange?.(clamped);
     },
-    [isControlled, min, max, onValueChange]
+    [isControlled, min, max, onValueChange],
   );
 
   const commitSegmentValue = useCallback(
@@ -228,7 +225,7 @@ const DurationPicker = ({
       const delta = (rawValue - currentValues[index]) * divisor;
       setTotal(value + delta);
     },
-    [sortedUnits, value, setTotal]
+    [sortedUnits, value, setTotal],
   );
 
   const clearTypingTimeout = useCallback(() => {
@@ -253,7 +250,7 @@ const DurationPicker = ({
         focusSegment(index + 1);
       }
     },
-    [commitSegmentValue, clearTypingTimeout, focusSegment]
+    [commitSegmentValue, clearTypingTimeout, focusSegment],
   );
 
   const handleDigit = useCallback(
@@ -273,7 +270,7 @@ const DurationPicker = ({
         commitTyped(index, digit, !isLast);
       }, TYPE_BUFFER_TIMEOUT_MS);
     },
-    [sortedUnits, clearTypingTimeout, commitTyped, commitSegmentValue]
+    [sortedUnits, clearTypingTimeout, commitTyped, commitSegmentValue],
   );
 
   const handleSegmentKeyDown = useCallback(
@@ -338,7 +335,7 @@ const DurationPicker = ({
       commitSegmentValue,
       focusSegment,
       handleDigit,
-    ]
+    ],
   );
 
   const handleSegmentBlur = useCallback(
@@ -348,7 +345,7 @@ const DurationPicker = ({
         typingRef.current = null;
       }
     },
-    [clearTypingTimeout]
+    [clearTypingTimeout],
   );
 
   const handlePointerDown = useCallback(
@@ -364,7 +361,7 @@ const DurationPicker = ({
       };
       setDraggingIndex(index);
     },
-    [scrub, disabled, value]
+    [scrub, disabled, value],
   );
 
   const handlePointerMove = useCallback(
@@ -375,11 +372,11 @@ const DurationPicker = ({
       }
       const divisor = UNIT_DIVISOR[sortedUnits[drag.index]];
       const deltaSteps = Math.round(
-        (event.clientX - drag.startX) / PX_PER_DRAG_STEP
+        (event.clientX - drag.startX) / PX_PER_DRAG_STEP,
       );
       setTotal(drag.startValue + deltaSteps * step * divisor);
     },
-    [sortedUnits, step, setTotal]
+    [sortedUnits, step, setTotal],
   );
 
   const handlePointerUp = useCallback(() => {
@@ -402,12 +399,12 @@ const DurationPicker = ({
         aria-labelledby={label ? labelId : undefined}
         className={cn(
           "inline-flex items-center gap-0.5 rounded-lg border border-input bg-card p-1",
-          disabled && "opacity-50"
+          disabled && "opacity-50",
         )}
         role="group"
       >
         {sortedUnits.map((unit, index) => {
-          const text = PAD_FORMATTER.format(values[index]);
+          const text = padDurationUnit(values[index]);
           const isDragging = draggingIndex === index;
           return (
             <span className="flex items-center" key={unit}>
@@ -429,7 +426,7 @@ const DurationPicker = ({
                     !disabled &&
                     "cursor-ew-resize touch-pan-y hover:bg-muted",
                   disabled && "pointer-events-none",
-                  isDragging && "bg-muted"
+                  isDragging && "bg-muted",
                 )}
                 onBlur={() => handleSegmentBlur(index)}
                 onKeyDown={(event) => handleSegmentKeyDown(event, index)}

@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 21, 2026",
+    description:
+      "Meter, GitHub Stars Animation, Social Hover Card, and Duration Picker keep the same formatted text on the server and in the browser.",
+    href: "/docs/guides/changelog#stable-locale-formatting",
+    id: "stable-locale-formatting",
+    title: "Stable locale formatting",
+    version: "December 2026",
+  },
+  {
     date: "Dec 19, 2026",
     description:
       "Preview and download interface sounds, save favorites, and choose one opt-in collection for the site and its demos.",

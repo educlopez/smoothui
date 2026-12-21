@@ -81,7 +81,7 @@ const CountUpValue = ({
     return () => cancelAnimationFrame(frameId);
   }, [value, shouldAnimate]);
 
-  return <span>{display.toLocaleString()}</span>;
+  return <span>{display.toLocaleString("en-US")}</span>;
 };
 
 const StatValue = ({
@@ -128,10 +128,10 @@ const SocialHoverCard = ({
   const [openedVia, setOpenedVia] = useState<"focus" | "hover">("hover");
   const [isHoverDevice, setIsHoverDevice] = useState(false);
   const [resolvedPlacement, setResolvedPlacement] = useState<"bottom" | "top">(
-    placement === "top" ? "top" : "bottom"
+    placement === "top" ? "top" : "bottom",
   );
   const [internalFollowing, setInternalFollowing] = useState(
-    following ?? false
+    following ?? false,
   );
 
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -166,7 +166,7 @@ const SocialHoverCard = ({
     setResolvedPlacement(
       spaceBelow < CARD_MIN_SPACE_PX && spaceAbove > spaceBelow
         ? "top"
-        : "bottom"
+        : "bottom",
     );
   }, [isOpen, placement]);
 
@@ -175,7 +175,7 @@ const SocialHoverCard = ({
       window.clearTimeout(openTimeoutRef.current);
       window.clearTimeout(closeTimeoutRef.current);
     },
-    []
+    [],
   );
 
   const clearTimers = () => {
@@ -256,7 +256,7 @@ const SocialHoverCard = ({
         aria-haspopup="dialog"
         className={cn(
           "h-auto rounded p-0 font-medium text-brand text-sm",
-          className
+          className,
         )}
         color="accent"
         onClick={handleTriggerClick}
@@ -280,7 +280,9 @@ const SocialHoverCard = ({
             }
             className={cn(
               "absolute left-1/2 z-30 w-80 -translate-x-1/2 overflow-hidden rounded-2xl border border-foreground/10 bg-background shadow-xl",
-              resolvedPlacement === "top" ? "bottom-full mb-2" : "top-full mt-2"
+              resolvedPlacement === "top"
+                ? "bottom-full mb-2"
+                : "top-full mt-2",
             )}
             exit={
               shouldReduceMotion
