@@ -1,0 +1,19 @@
+{
+  "name": "@repo/relay-code",
+  "description": "An invite-code badge with a staged refresh and inline clipboard feedback.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/smoothui-utils": "workspace:*",
+    "lucide-react": "^0.545.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

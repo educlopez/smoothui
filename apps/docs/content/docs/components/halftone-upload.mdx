@@ -1,0 +1,24 @@
+---
+title: Halftone Upload
+description: A file drop area that resolves an ordered halftone into the original image as upload progress advances.
+icon: ImageUp
+dependencies:
+  - motion.dev
+installer: halftone-upload
+---
+
+## Usage
+
+```tsx
+import HalftoneUpload from "@/components/smoothui/halftone-upload"
+
+<HalftoneUpload onFile={chooseFile} preview={transfer?.preview} progress={transfer?.progress} onClear={removeImage} />
+```
+
+## Accessibility
+
+Connect the preview and progress to your own upload task. Progress runs from 0 to 1. This component does not transfer files. The drop area is also a keyboard-operable file picker. Progress and the completed image's remove control are available without the preview effect. The docs demo only previews files locally.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/halftone-upload/index.tsx" name="HalftoneUploadProps" />

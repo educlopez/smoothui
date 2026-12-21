@@ -797,16 +797,38 @@ test("mentions disclose more sourced links without exposing hidden rows", async 
 }) => {
   await page.goto("/");
   const section = page.locator("#community-mentions");
-  const button = section.getByRole("button", { name: "Show all 6 posts" });
+  const button = section.getByRole("button", { name: "Show all 22 posts" });
   await expect(button).toHaveAttribute("aria-expanded", "false");
   await expect(section.getByRole("link")).toHaveCount(4);
   await button.press("Enter");
   await expect(button).toHaveCount(0);
-  await expect(section.getByRole("link")).toHaveCount(6);
+  await expect(section.getByRole("link")).toHaveCount(22);
   await section
     .getByRole("button", { name: "Show fewer posts" })
     .press("Enter");
   await expect(section.getByRole("link")).toHaveCount(4);
+});
+
+test("home includes both templates, unruled FAQs and compact footer controls", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const slug of ["chat", "dashboard"]) {
+    await expect(
+      page.locator(`#templates a[href="/docs/templates/${slug}"]`),
+    ).toBeVisible();
+  }
+  const faq = page
+    .getByRole("heading", { name: "Frequently asked questions" })
+    .locator("xpath=ancestor::section[1]")
+    .locator(":scope > div")
+    .first();
+  await expect(faq).toHaveCSS("border-top-width", "0px");
+  await expect(faq).toHaveCSS("border-bottom-width", "0px");
+  await expect(page.getByText("Make the next", { exact: false })).toHaveCount(
+    0,
+  );
+  await expect(page.locator('footer a[href="/home.md"]')).toBeVisible();
 });
 
 test("desktop workspace shares a row and keeps the component filter beside its title", async ({

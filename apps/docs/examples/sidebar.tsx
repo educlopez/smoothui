@@ -1,5 +1,7 @@
 "use client";
 
+export const fullCanvas = true;
+
 import Sidebar, {
   SidebarContent,
   SidebarFooter,
@@ -23,7 +25,7 @@ const DemoChrome = () => {
   const { collapsed } = useSidebar();
 
   return (
-    <div className="flex h-72 w-full max-w-xl overflow-hidden rounded-lg border">
+    <div className="flex h-[var(--demo-stage-height,18rem)] w-full overflow-hidden">
       <Sidebar>
         <SidebarHeader>
           <SidebarLabel className="font-medium text-sm">SmoothUI</SidebarLabel>

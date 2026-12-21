@@ -1,0 +1,35 @@
+---
+title: Action Lift
+description: A local action tray that softens the dashboard while action cards rise into focus.
+icon: Layers
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: action-lift
+---
+
+## Usage
+
+```tsx
+import ActionLift from "@/components/smoothui/action-lift"
+
+<ActionLift
+  actions={[
+    { label: "New invoice", value: "invoice" },
+    { label: "Offer a plan", value: "plan" },
+  ]}
+  onAction={handleBillingAction}
+>
+  <BillingOverview />
+</ActionLift>
+```
+
+Use it on its own, as in the preview, or pass a surface as children to blur it when the tray opens. The tray stays inside that surface rather than covering the whole page. Reserve room at the top centre for the trigger. Supply icons and labels per action, and use `onAction` to route the selection to your own flow.
+
+## Accessibility
+
+Opening focuses the first enabled action and temporarily makes the underlying content unavailable to keyboard and assistive technology. Escape, the trigger and clicking the backdrop all dismiss the tray. Dismissal restores focus to the trigger. Reduced motion removes the rise, stagger and rotation.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/action-lift/index.tsx" name="ActionLiftProps" />

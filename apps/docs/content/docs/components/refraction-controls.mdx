@@ -1,0 +1,24 @@
+---
+title: Refraction Controls
+description: A native slider and switch rendered as refractive glass over a photograph.
+icon: SlidersHorizontal
+dependencies:
+  - motion.dev
+installer: refraction-controls
+---
+
+## Usage
+
+```tsx
+import RefractionControls from "@/components/smoothui/refraction-controls"
+
+<RefractionControls background={coverUrl} level={level} onLevelChange={setLevel} enabled={enabled} onEnabledChange={setEnabled} />
+```
+
+## Accessibility
+
+The slider and switch keep their native keyboard behavior. Supply a same-origin or CORS-enabled image for the optical pass. Without WebGL, the controls use a CSS glass surface. Reduced motion removes the switch interpolation.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/refraction-controls/index.tsx" name="RefractionControlsProps" />

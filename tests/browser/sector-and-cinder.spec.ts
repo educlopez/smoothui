@@ -86,9 +86,7 @@ test("Cinder Card reveals a photo then paints source-coloured dust", async ({
       return colors.size;
     });
   expect(count).toBeGreaterThan(10);
-  await expect(
-    page.getByRole("button", { name: "Reveal another image" }),
-  ).toBeFocused();
+  await expect(page.getByRole("button", { name: "Options" })).toBeFocused();
 });
 
 test("the extracted Dust Away effect dissolves and restores the image", async ({
@@ -105,6 +103,7 @@ test("the extracted Dust Away effect dissolves and restores the image", async ({
   await page.getByRole("button", { name: "Dissolve image" }).press("Enter");
   await expect(effect).toHaveAttribute("data-dust-state", "dust");
   await expect(effect).toHaveAttribute("data-dust-state", "gone");
+  await page.getByRole("button", { name: "Options" }).press("Enter");
   await page.getByRole("button", { name: "Restore image" }).press("Enter");
   await expect(effect).toHaveAttribute("data-dust-state", "photo");
   await expect(image).toBeVisible();
@@ -125,9 +124,7 @@ test("the 375px reduced-motion demos skip both animations", async ({
   await page.goto("/preview/cinder-card?embed=1");
   await page.getByRole("button", { name: "Delete image" }).press("Enter");
   await expect(page.locator('[data-cinder-state="dust"]')).toHaveCount(0);
-  await expect(
-    page.getByRole("button", { name: "Reveal another image" }),
-  ).toBeFocused();
+  await expect(page.getByRole("button", { name: "Options" })).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     375,
   );

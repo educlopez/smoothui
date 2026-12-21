@@ -1,0 +1,25 @@
+---
+title: Receipt Lift
+description: Sweep light across a receipt and reveal the resulting expense.
+icon: Receipt
+dependencies:
+  - glimm.dev
+  - motion.dev
+installer: receipt-lift
+---
+
+## Usage
+
+```tsx
+import ReceiptLift from "@/components/smoothui/receipt-lift"
+
+<ReceiptLift receipt={receipt} />
+```
+
+## Accessibility
+
+Use the shutter to start. Supply an optional abortable onScan handler to return real expense details. The demo uses a supplied receipt; it does not access a camera or claim to perform OCR. Reduced motion skips the animated sweep and reveal.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/receipt-lift/index.tsx" name="ReceiptLiftProps" />

@@ -691,7 +691,10 @@ export const recipes = new Map([
       minFrames: 10,
       ms: 3100,
       poster: 0,
-      thenClicks: [{ delay: 1710, name: "Restore image" }],
+      thenClicks: [
+        { delay: 1710, name: "Options" },
+        { delay: 240, name: "Restore image" },
+      ],
     },
   ],
   [

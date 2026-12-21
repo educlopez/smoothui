@@ -1,0 +1,24 @@
+---
+title: Contact Proof
+description: Reveal an uploaded photograph first in monochrome and then in its source colours.
+icon: Image
+dependencies:
+  - motion.dev
+installer: contact-proof
+---
+
+## Usage
+
+```tsx
+import ContactProof from "@/components/smoothui/contact-proof"
+
+<ContactProof samples={photos} />
+```
+
+## Accessibility
+
+Drop a file or choose an image from the picker. Supplied samples can be dragged or activated from the sheet. The import is local: it does not send the image to a server. After the colour reveal, Save sets the article cover; Cancel keeps the previous cover. Reduced motion shows the supplied colours immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/contact-proof/index.tsx" name="ContactProofProps" />

@@ -14,7 +14,7 @@ import { IconChevronDownFill24 } from "nucleo-core-fill-24";
 export function FAQ() {
   return (
     <section className="relative w-full bg-background px-8 py-24">
-      <div className="grid gap-8 border-border border-y py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="grid gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div>
           <SectionHeader align="left" title="Frequently asked questions" />
           <FloatingCoffee

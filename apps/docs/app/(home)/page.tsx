@@ -19,6 +19,7 @@ import { type ReactNode, Suspense } from "react";
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
+    types: { "text/markdown": "/home.md" },
   },
 };
 

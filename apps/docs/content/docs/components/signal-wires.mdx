@@ -1,0 +1,24 @@
+---
+title: Signal Wires
+description: A draggable diagram with curved signal cables and animated pulses.
+icon: Workflow
+dependencies:
+  - motion.dev
+installer: signal-wires
+---
+
+## Usage
+
+```tsx
+import SignalWires from "@/components/smoothui/signal-wires"
+
+<SignalWires nodes={nodes} edges={edges} />
+```
+
+## Accessibility
+
+Drag an output port to the corresponding input to connect it. An input glows when a plug can snap onto it. With `allowDisconnect`, drag a connected input away to unplug it; Enter and Space toggle the focused connection without dragging. Node cards can also be dragged. Arrow keys move a focused card when node movement is enabled, and Shift takes smaller steps. The demo begins connected. Send power to watch both cables light up; disconnect and reconnect a cable to see what changes downstream. Reduced motion skips the travelling pulse but preserves the final meter and output.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/signal-wires/index.tsx" name="SignalWiresProps" />

@@ -1,8 +1,8 @@
 "use client";
 
 import CinderCard from "@repo/smoothui/components/cinder-card";
-import { Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 import { GALLERY_ART } from "./shared/gallery-art";
 
 export const fullCanvas = true;
@@ -19,7 +19,6 @@ export default function CinderCardDemo() {
   const [progress, setProgress] = useState(0);
   const [removed, setRemoved] = useState(false);
   const [liked, setLiked] = useState(false);
-  const replay = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const artwork = images[version % images.length] ?? images[0];
 
@@ -51,30 +50,20 @@ export default function CinderCardDemo() {
 
   useEffect(() => {
     if (removed) {
-      replay.current?.focus();
+      stage.current
+        ?.querySelector<HTMLButtonElement>(
+          "[data-demo-options] button[aria-expanded]",
+        )
+        ?.focus({ preventScroll: true });
     }
   }, [removed]);
 
   return (
     <div
-      className="grid h-dvh in-[#poster-root:not([data-gallery-capture])]:h-96 w-full place-items-center overflow-clip bg-smooth-1000 px-4 dark:bg-smooth-50"
+      className="grid h-dvh in-[#poster-root:not([data-gallery-capture])]:h-96 w-full place-items-center overflow-clip px-4"
       ref={stage}
     >
-      {removed ? (
-        <button
-          className="focus-ring state-transition flex min-h-11 items-center gap-2 rounded-full bg-smooth-950 px-4 text-sm text-smooth-50 outline-none hover:bg-smooth-900 dark:bg-smooth-200 dark:text-smooth-1000 dark:hover:bg-smooth-300"
-          onClick={() => {
-            setProgress(0);
-            setLiked(false);
-            setVersion((previous) => previous + 1);
-            setRemoved(false);
-          }}
-          ref={replay}
-          type="button"
-        >
-          <Plus aria-hidden="true" size={16} /> Reveal another image
-        </button>
-      ) : (
+      {!removed && (
         <CinderCard
           alt={artwork.alt}
           liked={liked}
@@ -90,6 +79,18 @@ export default function CinderCardDemo() {
           src={artwork.src}
         />
       )}
+      <DemoOptionsPanel>
+        <DemoOptionButton
+          onClick={() => {
+            setProgress(0);
+            setLiked(false);
+            setVersion((previous) => previous + 1);
+            setRemoved(false);
+          }}
+        >
+          Reveal another image
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

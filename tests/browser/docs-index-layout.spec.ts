@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 const BLOCKS_CARD = /^Blocks/;
 const BLOCK_PREVIEW_LINK = /^\/docs\/blocks\/.+#.+$/;
-const TEMPLATE_LINK = /^\/docs\/templates\/.+$/;
 const LIVE_PREVIEW_LINK = /^\/blocks\/preview\/[a-z0-9-]+$/;
 const LIVE_PREVIEW = /^Open live preview of /;
 const comparison = 'a[href="/blog/best-react-animation-libraries"]';
@@ -95,29 +94,36 @@ for (const viewport of [
         .toBeGreaterThan(0);
     });
 
-    test("the template preview takes the full catalogue width with visible controls", async ({
+    test("templates share a row on desktop and stack on mobile", async ({
       page,
     }) => {
       await page.goto("/docs/templates");
       const gallery = page.locator("[data-template-showcase]");
-      const card = gallery.locator("[data-showcase-preview]").first();
-      await expect(card.getByRole("link").first()).toHaveAttribute(
-        "href",
-        TEMPLATE_LINK,
-      );
-      await expect(card.locator("video, iframe")).toHaveCount(0);
-      expect((await card.boundingBox())?.width).toBeCloseTo(
-        (await gallery.boundingBox())?.width ?? 0,
-        0,
-      );
-      const image = card.locator("picture img");
-      await expect(image).toBeVisible();
-      await expect
-        .poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth))
-        .toBe(viewport.width === 390 ? 780 : 2400);
-      await expect(
-        card.getByRole("link", { name: LIVE_PREVIEW }),
-      ).toHaveAttribute("href", "/blocks/preview/chat-template");
+      const width = (await gallery.boundingBox())?.width ?? 0;
+      const mobile = viewport.width === 390;
+      for (const slug of ["chat", "dashboard"]) {
+        const card = gallery.locator(
+          `[data-showcase-preview="${slug}-template"]`,
+        );
+        await expect(card.getByRole("link").first()).toHaveAttribute(
+          "href",
+          `/docs/templates/${slug}`,
+        );
+        await expect(card.locator("video, iframe")).toHaveCount(0);
+        expect((await card.boundingBox())?.width).toBeCloseTo(
+          mobile ? width : (width - 16) / 2,
+          0,
+        );
+        const image = card.locator("picture img");
+        await image.scrollIntoViewIfNeeded();
+        await expect(image).toBeVisible();
+        await expect
+          .poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth))
+          .toBe(viewport.width === 390 ? 780 : 2400);
+        await expect(
+          card.getByRole("link", { name: LIVE_PREVIEW }),
+        ).toHaveAttribute("href", `/blocks/preview/${slug}-template`);
+      }
     });
   });
 }

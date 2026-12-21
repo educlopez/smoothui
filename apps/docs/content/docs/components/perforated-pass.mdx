@@ -1,0 +1,24 @@
+---
+title: Perforated Pass
+description: A ticket stub that bends against its perforation, tears free, and stamps the remaining pass.
+icon: Ticket
+dependencies:
+  - motion.dev
+installer: perforated-pass
+---
+
+## Usage
+
+```tsx
+import PerforatedPass from "@/components/smoothui/perforated-pass"
+
+<PerforatedPass title="Afterlight" date="21 JUL · 7 PM" venue="Studio North" seat="07" code="SG-019274" onRedeem={redeem} />
+```
+
+## Accessibility
+
+Drag the stub away and release past the tear threshold. Clicking the stub without moving it does not redeem it. Enter and Space provide an equivalent keyboard action. Releasing below the threshold restores the intact seam; on redemption, the remaining pass announces its status. Use a new React key for another ticket. Capture redemption on the server if the pass represents real access.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/perforated-pass/index.tsx" name="PerforatedPassProps" />
