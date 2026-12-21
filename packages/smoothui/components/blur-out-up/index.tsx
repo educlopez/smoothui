@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 /**
  * BlurOutUp — words arrive clean from a gentle blur and upward drift,
@@ -31,7 +32,7 @@ export default function BlurOutUp({
 }: BlurOutUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
   const words = children.split(" ");
 
@@ -41,6 +42,7 @@ export default function BlurOutUp({
         // biome-ignore lint/suspicious/noArrayIndexKey: words have no stable id
         <span key={index}>
           <motion.span
+            key={shouldReduceMotion ? "static" : "motion"}
             animate={
               play ? { filter: "blur(0px)", opacity: 1, y: 0 } : undefined
             }

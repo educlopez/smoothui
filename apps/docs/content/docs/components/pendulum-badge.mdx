@@ -1,0 +1,22 @@
+---
+title: Pendulum Badge
+description: A draggable 3D badge with a hinged metal clip and an elastic woven lanyard.
+icon: IdCard
+dependencies:
+  - threejs.org
+  - rapier.rs
+installer: pendulum-badge
+---
+
+## Usage
+
+Provide the display name and optional pass details. Grab any point on the pass. Pull down to tension the webbing, lift to make it slack, or sweep across the stage to twist the clip and turn the card. Releasing returns the stored tension to the card rather than starting a canned animation.
+
+## Accessibility
+
+With the badge focused, the arrow keys nudge it, and Enter or Space sets it swinging. Escape releases an active drag without pointer momentum. A static, readable badge is used when WebGL is unavailable or reduced motion is enabled.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/pendulum-badge/index.tsx"
+  name="PendulumBadgeProps"
+/>

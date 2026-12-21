@@ -9,10 +9,10 @@ installer: wave-text
 
 ## Features
 
-- Smooth continuous wave animation across text
+- Staggered wave across graphemes, with natural wrapping between words
+- Stops animating when the text leaves the viewport
 - Customizable amplitude, duration, and stagger delay
 - Natural bounce effect with custom easing
-- GPU-accelerated for optimal performance
 - Lightweight and easy to use
 - Built with Motion
 
@@ -20,7 +20,7 @@ installer: wave-text
 
 ### Reduced Motion
 
-Uses `useReducedMotion` from `motion/react`. When enabled, the wave animation is fully disabled — characters render statically with no vertical movement and `duration: 0` transitions.
+Uses `useReducedMotion` from `motion/react`. With reduced motion, only the intact static text is shown. Without it, the animated layer is decorative and assistive technology reads the intact phrase once.
 
 ## Props
 

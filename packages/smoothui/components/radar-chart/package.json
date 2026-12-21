@@ -1,0 +1,42 @@
+{
+  "name": "@repo/radar-chart",
+  "description": "Radar charts: several series compared across the same metrics on a spider grid, with axis labels and keyboard exploration. Built on the SmoothUI polar core.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/polar-chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "radar-chart",
+      "spider",
+      "comparison",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Compare products across feature scores",
+      "Skill profile of a candidate against a target",
+      "Team health across several dimensions"
+    ],
+    "compositionHints": [
+      "Compose RadarGrid, RadarAxis, RadarLabels and one RadarArea per series",
+      "Every row is one metric; series are keys of the rows",
+      "Series take colours by position from the chart palette"
+    ],
+    "hasReducedMotion": true
+  }
+}

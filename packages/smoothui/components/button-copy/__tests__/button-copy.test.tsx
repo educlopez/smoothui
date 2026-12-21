@@ -4,6 +4,27 @@ import { act, fireEvent, render, screen } from "../../../test-utils/render";
 import ButtonCopy from "../index";
 
 describe("ButtonCopy", () => {
+  it("guards in-flight activations without dropping focus", async () => {
+    let finish: (() => void) | undefined;
+    const onCopy = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    render(<ButtonCopy onCopy={onCopy} loadingDuration={0} />);
+    const button = screen.getByRole("button", { name: "Copy" });
+    button.focus();
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(onCopy).toHaveBeenCalledTimes(1);
+    await act(async () => finish?.());
+    expect(button).toHaveAccessibleName("Copied");
+    expect(button).toHaveFocus();
+  });
+
   it("allows retry after rejection without reporting success", async () => {
     const onCopy = vi
       .fn()
@@ -11,18 +32,18 @@ describe("ButtonCopy", () => {
       .mockResolvedValue(undefined);
     render(<ButtonCopy onCopy={onCopy} loadingDuration={0} />);
     await act(async () =>
-      fireEvent.click(screen.getByRole("button", { name: "Copy" }))
+      fireEvent.click(screen.getByRole("button", { name: "Copy" })),
     );
     const retry = screen.getByRole("button", {
       name: "Copy failed. Try again",
     });
     expect(retry).toBeEnabled();
     expect(
-      screen.queryByRole("button", { name: "Copied" })
+      screen.queryByRole("button", { name: "Copied" }),
     ).not.toBeInTheDocument();
     await act(async () => fireEvent.click(retry));
     expect(
-      await screen.findByRole("button", { name: "Copied" })
+      await screen.findByRole("button", { name: "Copied" }),
     ).toBeInTheDocument();
     expect(onCopy).toHaveBeenCalledTimes(2);
   });
@@ -34,7 +55,7 @@ describe("ButtonCopy", () => {
     });
     const { unmount } = render(<ButtonCopy onCopy={() => pending} />);
     await act(async () =>
-      fireEvent.click(screen.getByRole("button", { name: "Copy" }))
+      fireEvent.click(screen.getByRole("button", { name: "Copy" })),
     );
     unmount();
     const timerSpy = vi.spyOn(globalThis, "setTimeout");

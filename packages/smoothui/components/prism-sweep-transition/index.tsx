@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { attachDrawableSource } from "../../lib/drawable-stage";
 
 export type PrismSweepDirection = "left" | "right" | "up" | "down";
 export type PrismSweepTone = "prism" | "chroma" | "aperture" | "beam";
@@ -56,6 +57,8 @@ varying vec2 vUv;
 uniform vec2 uResolution;
 uniform float uClock;
 uniform float uTravel;
+uniform sampler2D uSurface;
+uniform float uCaptured;
 uniform float uOpacity;
 uniform float uAxis;
 uniform float uForward;
@@ -117,16 +120,34 @@ void main() {
 
   vec3 base = mix(uCool, uWarm, saturate(crossAxis * 0.82 + drift * 4.5));
   vec3 prism = mix(base, uPearl, inner * 0.36 + frontRidge * 0.5);
-  prism = mix(prism, uInk, smoothstep(0.55, 0.0, ad) * 0.1);
+  prism = mix(prism, uInk, (1.0-smoothstep(0.0, 0.55, ad)) * 0.1);
   prism += caustic * uBloom * mix(uWarm, uPearl, 0.38);
   prism += frontRidge * uBloom * mix(uWarm, uCool, 0.22) * 0.72;
   prism += backRidge * uBloom * uCool * 0.7;
 
-  float vignette = smoothstep(0.0, 0.025, crossAxis) * smoothstep(1.0, 0.975, crossAxis);
+  float vignette = smoothstep(0.0, 0.025, crossAxis) * (1.0-smoothstep(.975,1.0,crossAxis));
   float alpha = saturate(glass * 0.64 + frontRidge * 0.24 + backRidge * 0.14);
   alpha *= uOpacity * envelope * vignette;
 
-  gl_FragColor = vec4(prism * alpha, alpha);
+  prism = prism / (1.0 + .62 * prism);
+  vec4 light = vec4(prism * alpha, alpha);
+  if(uCaptured > .5){
+    // Sample the layout, not just the tint. The shoulders of the band pull
+    // opposite ways, leaving the page geometrically unchanged outside it.
+    vec2 axis=mix(vec2(1.,0.),vec2(0.,1.),uAxis)*uForward;
+    float ridge=exp(-abs(d)*10.)*envelope*uOpacity;
+    vec2 q=uv-axis*(d*1.65+drift*.64)*ridge;
+    vec2 split=axis*pixel*ridge*6.;
+    vec4 page=texture2D(uSurface,q);
+    page.r=texture2D(uSurface,q+split).r;
+    page.b=texture2D(uSurface,q-split).b;
+    // Keep the outgoing surface ahead of the travelling edge. The live
+    // incoming view is already mounted underneath the transparent pixels.
+    float cover=smoothstep(-.018,.018,d)*gateOut;
+    float tint=alpha*(.36+.44*inner);
+    light=vec4(prism*tint,tint)+page*cover*(1.-tint);
+  }
+  gl_FragColor = light;
 }
 `;
 
@@ -213,6 +234,10 @@ interface UniformMap {
 }
 
 interface ShaderController {
+  capture: (
+    node: HTMLDivElement,
+    reveal: () => void,
+  ) => (() => void) | undefined;
   destroy: () => void;
   getTravel: () => number;
   setDirection: (direction: PrismSweepDirection) => void;
@@ -266,7 +291,7 @@ const easeOpacityOut = (progress: number) => {
 const compileShader = (
   gl: WebGLRenderingContext,
   type: number,
-  source: string
+  source: string,
 ) => {
   const shader = gl.createShader(type);
   if (!shader) {
@@ -346,14 +371,14 @@ const getUniforms = (gl: WebGLRenderingContext, program: WebGLProgram) => ({
 const setRgbUniform = (
   gl: WebGLRenderingContext,
   location: WebGLUniformLocation | null,
-  value: readonly [number, number, number]
+  value: readonly [number, number, number],
 ) => {
   gl.uniform3f(location, value[0], value[1], value[2]);
 };
 
 const drawShader = (
   canvas: HTMLCanvasElement,
-  state: ShaderControllerState
+  state: ShaderControllerState,
 ) => {
   const { gl, uniforms } = state;
   const directionUniforms = directionToShader(state.direction);
@@ -384,7 +409,7 @@ const drawShader = (
 const createShaderController = (
   canvas: HTMLCanvasElement,
   direction: PrismSweepDirection,
-  tone: PrismSweepTone
+  tone: PrismSweepTone,
 ) => {
   const gl = canvas.getContext("webgl", {
     alpha: true,
@@ -429,21 +454,95 @@ const createShaderController = (
     uniforms: getUniforms(gl, program),
   };
 
+  const texture = gl.createTexture?.();
+  const captured = gl.getUniformLocation(program, "uCaptured");
+  if (texture) {
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      1,
+      1,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      null,
+    );
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  }
   let destroyed = false;
   const tick = () => {
-    if (destroyed) {
+    state.animationFrame = 0;
+    if (destroyed || state.opacity === 0) {
       return;
     }
 
     drawShader(canvas, state);
-    state.animationFrame = requestAnimationFrame(tick);
   };
 
-  state.animationFrame = requestAnimationFrame(tick);
+  const schedule = () => {
+    if (!(state.animationFrame || destroyed)) {
+      state.animationFrame = requestAnimationFrame(tick);
+    }
+  };
 
   return {
+    capture: (node: HTMLDivElement, reveal: () => void) => {
+      if (
+        !texture ||
+        typeof CanvasRenderingContext2D === "undefined" ||
+        !("drawElementImage" in CanvasRenderingContext2D.prototype)
+      ) {
+        return;
+      }
+      let frozen = false;
+      const clear = () => {
+        if (frozen) {
+          return;
+        }
+        gl.uniform1f(captured, 0);
+        delete canvas.dataset.capture;
+      };
+      const release = attachDrawableSource(
+        node,
+        canvas,
+        (input) => {
+          if (frozen || state.travel >= CONTENT_SWAP_RATIO) {
+            return;
+          }
+          gl.texImage2D(
+            gl.TEXTURE_2D,
+            0,
+            gl.RGBA,
+            gl.RGBA,
+            gl.UNSIGNED_BYTE,
+            input,
+          );
+          gl.uniform1f(captured, 1);
+          frozen = true;
+          drawShader(canvas, state);
+          reveal();
+        },
+        clear,
+      );
+      return () => {
+        release?.();
+        frozen = false;
+        if (!destroyed) {
+          clear();
+        }
+      };
+    },
     destroy: () => {
       destroyed = true;
+      if (texture) {
+        gl.deleteTexture(texture);
+      }
       cancelAnimationFrame(state.animationFrame);
       state.gl.clear(state.gl.COLOR_BUFFER_BIT);
       if (state.buffer) {
@@ -457,12 +556,14 @@ const createShaderController = (
     },
     setOpacity: (opacity: number) => {
       state.opacity = clamp01(opacity);
+      schedule();
     },
     setTone: (nextTone: PrismSweepTone) => {
       state.tone = nextTone;
     },
     setTravel: (travel: number) => {
       state.travel = clamp01(travel);
+      schedule();
     },
   } satisfies ShaderController;
 };
@@ -517,7 +618,7 @@ const playFrameSweep = (
     onComplete: () => void;
     onMidpoint: () => void;
     outroMs: number;
-  }
+  },
 ): SweepPlayback => {
   let animationFrame = 0;
   let midpointReached = false;
@@ -604,6 +705,7 @@ const PrismSweepTransition = ({
 }: PrismSweepTransitionProps) => {
   const shouldReduceMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
   const playbackRef = useRef<SweepPlayback | null>(null);
   const [renderedChildren, setRenderedChildren] = useState(children);
   const [isSweeping, setIsSweeping] = useState(false);
@@ -613,6 +715,7 @@ const PrismSweepTransition = ({
   useEffect(() => {
     if (previousKey.current === transitionKey) {
       setRenderedChildren(children);
+      setIsSweeping(false);
       return;
     }
 
@@ -635,11 +738,15 @@ const PrismSweepTransition = ({
     }
 
     setIsSweeping(true);
+    const release = surface.current
+      ? controller.capture(surface.current, () => setRenderedChildren(children))
+      : undefined;
     playbackRef.current = playFrameSweep(controller, {
       direction,
       duration: Math.max(MIN_PHASE_MS, duration),
       midpoint: CONTENT_SWAP_RATIO,
       onComplete: () => {
+        release?.();
         setIsSweeping(false);
         playbackRef.current = null;
         onRest?.();
@@ -649,6 +756,7 @@ const PrismSweepTransition = ({
     });
 
     return () => {
+      release?.();
       playbackRef.current?.cancel();
     };
   }, [
@@ -665,15 +773,17 @@ const PrismSweepTransition = ({
     <div
       className={cn(
         "relative isolate overflow-hidden rounded-2xl bg-background text-foreground",
-        className
+        className,
       )}
       data-sweeping={isSweeping ? "true" : "false"}
     >
-      <div className="relative z-0">{renderedChildren}</div>
+      <div ref={surface} className="relative z-0">
+        {renderedChildren}
+      </div>
       <canvas
         className={cn(
-          "pointer-events-none absolute inset-0 z-10 h-full w-full transition-opacity duration-75",
-          isSweeping && !shouldReduceMotion ? "opacity-100" : "opacity-0"
+          "pointer-events-none absolute inset-0 z-10 h-full w-full",
+          isSweeping && !shouldReduceMotion ? "opacity-100" : "opacity-0",
         )}
         ref={canvasRef}
       />

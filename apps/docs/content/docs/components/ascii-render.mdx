@@ -9,6 +9,8 @@ installer: ascii-render
 
 ## Features
 
+- For still images, combine `phosphor` and `revealed` to scan between a cover crop and a WebGL2 phosphor display. The scan uses the first 128 glyphs of your charset, a green halo or source colours, and reverses mid-sweep. Without WebGL2 the photo remains visible. The following text renderer is used for video and plain ASCII.
+
 - Works with both `image` and `video` sources through the same luminance pipeline
 - The frame is sampled into an offscreen canvas exactly `columns` wide, so the cost scales with the character grid, not the source resolution
 - Each frame is assembled as **one string** and written to a single `<pre>` — never one DOM node per character
@@ -19,6 +21,8 @@ installer: ascii-render
 - Graceful degradation: a tainted canvas, a decode error or a blocked autoplay leaves the original media visible
 
 ## Usage notes
+
+Pass `revealed={active}` to sweep between the original and the glyphs. A second press reverses the scan from its current position. For the text renderer, use a container matching the media aspect ratio. In controlled mode the column count determines the type size; reduced motion swaps instantly. Omit `revealed` to render plain ASCII.
 
 - The source must allow cross-origin reads. The media element requests it with `crossOrigin="anonymous"`; if the canvas ends up tainted the `getImageData` call throws and the component falls back to showing the media directly.
 - `columns` is clamped to `8`–`240`. Rows are derived from the source aspect ratio and a `0.5` character aspect correction, so glyph cells stay roughly square.

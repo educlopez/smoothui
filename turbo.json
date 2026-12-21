@@ -1,11 +1,25 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["**/.env.*local"],
+  "globalDependencies": [
+    "**/.env.*local",
+    ".bun-version",
+    "scripts/ci/bun-*.mjs",
+    "scripts/run-ci-unit.mjs"
+  ],
   "ui": "tui",
   "envMode": "loose",
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "env": [
+        "GITHUB_ACTIONS",
+        "GITHUB_BASE_REF",
+        "GITHUB_EVENT_NAME",
+        "SMOOTHUI_CI_PRERENDER",
+        "SMOOTHUI_CI_SEPARATE_TYPECHECK",
+        "SMOOTHUI_CI_SLUGS",
+        "VERCEL"
+      ],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
@@ -15,7 +29,8 @@
       ]
     },
     "test": {
-      "dependsOn": ["^test"]
+      "dependsOn": ["^test"],
+      "outputs": ["coverage/**"]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]

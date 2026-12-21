@@ -81,10 +81,6 @@
       "minified": 31545,
       "gzipped": 10195
     },
-    "contribution-graph": {
-      "minified": 4041,
-      "gzipped": 1835
-    },
     "cursor-follow": {
       "minified": 2623,
       "gzipped": 1254

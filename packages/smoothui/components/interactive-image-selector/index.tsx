@@ -1,35 +1,22 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { Share2, Trash2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useState } from "react";
-
-const RESET_DELAY = 200;
-const RESET_SCALE_START = 1;
-const RESET_SCALE_PEAK = 1.1;
-const RESET_SCALE_END = 1;
-const RESET_ROTATE_START = 0;
-const RESET_ROTATE_POSITIVE = 5;
-const RESET_ROTATE_NEGATIVE = -5;
-const SELECT_SCALE_START = 1;
-const SELECT_SCALE_PEAK = 1.1;
-const SELECT_SCALE_END = 1;
-const SELECT_ROTATE_START = 0;
-const SELECT_ROTATE_NEGATIVE = -5;
-const SELECT_ROTATE_POSITIVE = 5;
-const CONTAINER_SCALE_START = 1;
-const CONTAINER_SCALE_MIN = 0.95;
-const CONTAINER_SCALE_END = 1;
-const ITEM_SCALE_START = 1;
-const ITEM_SCALE_MIN = 0.9;
-const ITEM_SCALE_END = 1;
-const ITEM_ROTATE_START = 0;
-const ITEM_ROTATE_POSITIVE = 2;
-const ITEM_ROTATE_NEGATIVE = -2;
-const RESET_ANIMATION_DURATION = 0.3;
+import { Check, Share2, Trash2 } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useIsPresent,
+  useReducedMotion,
+} from "motion/react";
+import { type Ref, useRef, useState } from "react";
+import {
+  DURATION_INSTANT,
+  EASE_OUT,
+  SPRING_DEFAULT,
+} from "../../lib/animation";
 
 export interface ImageData {
+  alt?: string;
   id: number;
   src: string;
 }
@@ -44,257 +31,216 @@ export interface InteractiveImageSelectorProps {
   selectedImages?: number[];
 }
 
+function Tile({
+  image,
+  onSelect,
+  ref,
+  selected,
+  selecting,
+}: {
+  image: ImageData;
+  onSelect: () => void;
+  ref?: Ref<HTMLLIElement>;
+  selected: boolean;
+  selecting: boolean;
+}) {
+  const present = useIsPresent();
+  const reduce = useReducedMotion();
+  const name = image.alt ?? `Gallery item ${image.id}`;
+  const content = (
+    <img
+      alt={selecting ? "" : name}
+      className="size-full object-cover"
+      draggable={false}
+      height={200}
+      loading="lazy"
+      src={image.src}
+      width={200}
+    />
+  );
+  return (
+    <motion.li
+      animate={{ opacity: 1, scale: 1 }}
+      className="relative aspect-square min-w-0"
+      exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+      inert={!present}
+      initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+      layout={reduce ? false : "position"}
+      ref={ref}
+      transition={reduce ? DURATION_INSTANT : SPRING_DEFAULT}
+    >
+      {selecting ? (
+        <button
+          aria-label={name}
+          aria-pressed={selected}
+          className="focus-ring relative block size-full cursor-pointer overflow-hidden rounded-xl outline-none focus-visible:ring-inset"
+          onClick={onSelect}
+          type="button"
+        >
+          {content}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "state-transition absolute inset-0 rounded-[inherit] border-2 border-transparent",
+              selected && "border-brand",
+            )}
+          />
+          <span
+            aria-hidden="true"
+            className={cn(
+              "state-transition absolute right-2 bottom-2 grid size-6 place-items-center rounded-full border border-card opacity-75",
+              selected
+                ? "bg-brand text-on-brand opacity-100"
+                : "bg-foreground/30",
+            )}
+          >
+            {selected ? <Check size={14} strokeWidth={2.5} /> : null}
+          </span>
+        </button>
+      ) : (
+        <div className="size-full overflow-hidden rounded-xl">{content}</div>
+      )}
+    </motion.li>
+  );
+}
+
 export default function InteractiveImageSelector({
   images,
-  selectedImages: controlledSelected,
+  selectedImages: controlled,
   onChange,
   onDelete,
   onShare,
-  className = "",
+  className,
   selectable = false,
 }: InteractiveImageSelectorProps) {
-  const [originalImages] = useState<ImageData[]>(images);
-  const [internalImages, setInternalImages] = useState<ImageData[]>(images);
+  const [removed, setRemoved] = useState<Set<number>>(() => new Set());
   const [internalSelected, setInternalSelected] = useState<number[]>([]);
-  const [isSelecting, setIsSelecting] = useState(selectable);
-  const [isResetting, setIsResetting] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-
-  const selected = controlledSelected ?? internalSelected;
-
-  const handleImageClick = useCallback(
-    (id: number) => {
-      if (!isSelecting) {
-        return;
-      }
-      const newSelected = selected.includes(id)
-        ? selected.filter((imgId) => imgId !== id)
-        : [...selected, id];
-      setInternalSelected(newSelected);
-      onChange?.(newSelected);
-    },
-    [isSelecting, selected, onChange]
+  const [selecting, setSelecting] = useState(selectable);
+  const control = useRef<HTMLButtonElement>(null);
+  const reduce = useReducedMotion();
+  const visible = images.filter((image) => !removed.has(image.id));
+  const selected = (controlled ?? internalSelected).filter((id) =>
+    visible.some((image) => image.id === id),
   );
-
-  const handleDelete = useCallback(() => {
-    const newImages = internalImages.filter(
-      (img) => !selected.includes(img.id)
-    );
-    if (onDelete) {
-      onDelete(selected);
+  const update = (next: number[]) => {
+    setInternalSelected(next);
+    onChange?.(next);
+  };
+  const cancel = () => {
+    setSelecting(false);
+    update([]);
+    control.current?.focus();
+  };
+  const remove = () => {
+    if (selected.length === 0) {
+      return;
     }
-    setInternalImages(newImages);
-    setInternalSelected([]);
-    onChange?.([]);
-  }, [selected, internalImages, onDelete, onChange]);
-
-  const handleReset = useCallback(() => {
-    setIsResetting(true);
-
-    // Add a small delay to show the reset animation
-    setTimeout(() => {
-      setInternalImages(originalImages);
-      setInternalSelected([]);
-      onChange?.([]);
-      setIsSelecting(false);
-      setIsResetting(false);
-    }, RESET_DELAY);
-  }, [originalImages, onChange]);
-
-  const toggleSelecting = useCallback(() => {
-    setIsSelecting((prev) => !prev);
-    if (isSelecting) {
-      setInternalSelected([]);
-      onChange?.([]);
-    }
-  }, [isSelecting, onChange]);
-
-  const handleShare = useCallback(() => {
-    if (onShare) {
-      onShare(selected);
-    }
-  }, [onShare, selected]);
+    setRemoved((previous) => new Set([...previous, ...selected]));
+    onDelete?.(selected);
+    update([]);
+    control.current?.focus();
+  };
 
   return (
-    <div
-      className={cn(
-        "relative flex h-full w-full max-w-[500px] flex-col justify-between p-4",
-        className
-      )}
-    >
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-linear-to-b from-primary/80 to-transparent dark:from-background/50" />
-      <div className="absolute top-5 right-5 left-5 z-20 flex justify-between p-4">
-        <motion.button
-          animate={
-            shouldReduceMotion || !isResetting
-              ? {}
-              : {
-                  rotate: [
-                    RESET_ROTATE_START,
-                    RESET_ROTATE_POSITIVE,
-                    RESET_ROTATE_NEGATIVE,
-                    RESET_ROTATE_START,
-                  ],
-                  scale: [RESET_SCALE_START, RESET_SCALE_PEAK, RESET_SCALE_END],
-                }
-          }
-          aria-label="Reset selection"
-          className={cn(
-            "cursor-pointer rounded-full px-3 py-1 font-semibold text-sm bg-blend-luminosity backdrop-blur-xl transition-colors",
-            isResetting
-              ? "bg-brand text-on-brand"
-              : "bg-background/20 text-foreground"
-          )}
-          disabled={isResetting}
-          exit={shouldReduceMotion ? {} : { rotate: 0 }}
-          initial={shouldReduceMotion ? {} : { rotate: 0 }}
-          onClick={handleReset}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }}
-          whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
-          whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-        >
-          {isResetting ? "Resetting..." : "Reset"}
-        </motion.button>
-        <motion.button
-          animate={
-            isSelecting
-              ? {
-                  rotate: [
-                    SELECT_ROTATE_START,
-                    SELECT_ROTATE_NEGATIVE,
-                    SELECT_ROTATE_POSITIVE,
-                    SELECT_ROTATE_START,
-                  ],
-                  scale: [
-                    SELECT_SCALE_START,
-                    SELECT_SCALE_PEAK,
-                    SELECT_SCALE_END,
-                  ],
-                }
-              : {}
-          }
-          aria-label={isSelecting ? "Cancel selection" : "Select images"}
-          className={cn(
-            "cursor-pointer rounded-full px-3 py-1 font-semibold text-sm bg-blend-luminosity backdrop-blur-xl",
-            isSelecting
-              ? "bg-brand text-on-brand"
-              : "bg-background/20 text-foreground"
-          )}
-          exit={{ rotate: 0 }}
-          initial={{ rotate: 0 }}
-          onClick={toggleSelecting}
-          transition={{ duration: 0.3 }}
-          type="button"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.97 }}
-        >
-          {isSelecting ? "Cancel" : "Select"}
-        </motion.button>
-      </div>
-
-      <motion.div
-        animate={
-          shouldReduceMotion || !isResetting
-            ? {}
-            : {
-                scale: [
-                  CONTAINER_SCALE_START,
-                  CONTAINER_SCALE_MIN,
-                  CONTAINER_SCALE_END,
-                ],
-              }
+    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: Escape cancels selection from any control in the gallery.
+    <section
+      aria-label="Image gallery"
+      className={cn("mx-auto grid w-full max-w-[500px] gap-3", className)}
+      onKeyDown={(event) => {
+        if (selecting && event.key === "Escape") {
+          event.stopPropagation();
+          cancel();
         }
-        className="grid grid-cols-3 gap-1 overflow-scroll"
-        layout={!shouldReduceMotion}
-        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}
-      >
-        <AnimatePresence>
-          {internalImages.map((img) => (
-            <motion.div
-              animate={{
-                opacity: 1,
-                rotate: isResetting
-                  ? [
-                      ITEM_ROTATE_START,
-                      ITEM_ROTATE_POSITIVE,
-                      ITEM_ROTATE_NEGATIVE,
-                      ITEM_ROTATE_START,
-                    ]
-                  : 0,
-                scale: isResetting
-                  ? [ITEM_SCALE_START, ITEM_SCALE_MIN, ITEM_SCALE_END]
-                  : 1,
+      }}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <p className="font-medium text-foreground text-sm" role="status">
+          {selecting
+            ? `${selected.length} selected`
+            : `${visible.length} photos`}
+        </p>
+        <div className="flex items-center gap-1">
+          {removed.size > 0 ? (
+            <button
+              className="focus-ring state-transition min-h-10 rounded-full px-3 text-muted-foreground text-xs outline-none hover:bg-muted"
+              onClick={() => {
+                setRemoved(new Set());
+                cancel();
               }}
-              className="relative aspect-square cursor-pointer"
-              exit={{ opacity: 0, scale: 0.8 }}
-              initial={{ opacity: 0, scale: 0.8 }}
-              key={img.id}
-              layout
-              onClick={() => handleImageClick(img.id)}
-              transition={{
-                damping: 25,
-                duration: isResetting ? RESET_ANIMATION_DURATION : undefined,
-                stiffness: 300,
-                type: "spring" as const,
-              }}
+              type="button"
             >
-              <img
-                alt={`Gallery item ${img.id}`}
-                className={cn(
-                  "h-full w-full rounded-lg object-cover",
-                  selected.includes(img.id) && isSelecting ? "opacity-75" : ""
-                )}
-                draggable={false}
-                height={200}
-                loading="lazy"
-                src={img.src}
-                width={200}
-              />
-              {isSelecting && selected.includes(img.id) && (
-                <div className="absolute right-2 bottom-2 flex h-6 w-6 items-center justify-center rounded-full border border-on-brand bg-brand text-on-brand">
-                  ✓
-                </div>
-              )}
-            </motion.div>
+              Restore
+            </button>
+          ) : null}
+          <button
+            aria-label={selecting ? "Cancel selection" : "Select images"}
+            aria-pressed={selecting}
+            className="focus-ring state-transition min-h-10 rounded-full bg-primary px-4 font-medium text-primary-foreground text-sm outline-none hover:bg-muted"
+            onClick={() => (selecting ? cancel() : setSelecting(true))}
+            ref={control}
+            type="button"
+          >
+            {selecting ? "Cancel" : "Select"}
+          </button>
+        </div>
+      </div>
+      <ul className="relative grid grid-cols-3 gap-1.5">
+        <AnimatePresence initial={false} mode="popLayout">
+          {visible.map((image) => (
+            <Tile
+              image={image}
+              key={image.id}
+              onSelect={() =>
+                update(
+                  selected.includes(image.id)
+                    ? selected.filter((id) => id !== image.id)
+                    : [...selected, image.id],
+                )
+              }
+              selected={selected.includes(image.id)}
+              selecting={selecting}
+            />
           ))}
         </AnimatePresence>
-      </motion.div>
-      <AnimatePresence>
-        {isSelecting ? (
-          <motion.div
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            className="absolute right-2 bottom-0 left-1/2 z-10 flex w-2/3 -translate-x-1/2 items-center justify-between rounded-full bg-background/20 p-4 bg-blend-luminosity backdrop-blur-md"
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0, transition: { duration: 0 } }
-                : { opacity: 0, y: 20 }
-            }
-            initial={
-              shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }
-            }
-            transition={
-              shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }
-            }
-          >
+      </ul>
+      {visible.length === 0 ? (
+        <p className="rounded-xl border border-border p-4 text-center text-muted-foreground text-sm">
+          No photos
+        </p>
+      ) : null}
+      {selecting ? (
+        <motion.div
+          animate={{ opacity: 1, y: 0 }}
+          className="overlay-surface mx-auto flex items-center gap-2 rounded-full bg-popover p-1 text-popover-foreground"
+          initial={reduce ? false : { opacity: 0, y: 6 }}
+          transition={
+            reduce ? DURATION_INSTANT : { duration: 0.2, ease: EASE_OUT }
+          }
+        >
+          {onShare ? (
             <button
-              className="cursor-pointer text-brand"
-              onClick={handleShare}
-              type="button"
-            >
-              <Share2 size={24} />
-            </button>
-            <span className="text-foreground">{selected.length} selected</span>
-            <button
-              className="cursor-pointer text-brand"
+              aria-label="Share selected images"
+              className="focus-ring state-transition grid size-10 cursor-pointer place-items-center rounded-full outline-none hover:bg-muted disabled:opacity-40"
               disabled={selected.length === 0}
-              onClick={handleDelete}
+              onClick={() => onShare(selected)}
               type="button"
             >
-              <Trash2 size={24} />
+              <Share2 aria-hidden="true" size={16} />
             </button>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </div>
+          ) : null}
+          <button
+            aria-label="Remove selected images"
+            className="focus-ring state-transition grid size-10 cursor-pointer place-items-center rounded-full outline-none hover:bg-muted disabled:opacity-40"
+            disabled={selected.length === 0}
+            onClick={remove}
+            type="button"
+          >
+            <Trash2 aria-hidden="true" size={16} />
+          </button>
+        </motion.div>
+      ) : (
+        <div aria-hidden="true" className="h-12" />
+      )}
+    </section>
   );
 }

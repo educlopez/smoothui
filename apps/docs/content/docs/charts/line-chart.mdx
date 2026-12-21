@@ -1,0 +1,95 @@
+---
+title: Line Chart
+description: Lines over a time or category axis, composed from Line parts with the SmoothUI grid, axes, tooltip and legend. Reveals on mount, morphs on new data, and reads as a keyboard group with a live region.
+icon: ChartLine
+dependencies:
+  - motion.dev
+installer: line-chart
+---
+
+## Usage
+
+`LineChart` holds the rows; each `Line` child plots one key of them. Compose the rest of the chart from the parts of the [chart core](/docs/charts/chart).
+
+```tsx
+import {
+  ChartGrid,
+  ChartLegend,
+  ChartTooltip,
+  ChartXAxis,
+  ChartYAxis,
+} from "@repo/smoothui/components/chart";
+import LineChart, { Line } from "@repo/smoothui/components/line-chart";
+
+<LineChart
+  aria-label="Monthly revenue against target, 2026"
+  data={rows}
+  summary="Revenue stays under target until May, then pulls ahead."
+  valueFormat={{ currency: "USD", style: "currency" }}
+  xFormat={{ month: "short" }}
+>
+  <ChartGrid />
+  <Line dataKey="revenue" name="Revenue" />
+  <Line color="comparison" dataKey="target" name="Target" strokeDasharray="2 4" />
+  <ChartXAxis />
+  <ChartYAxis />
+  <ChartTooltip />
+  <ChartLegend />
+</LineChart>
+```
+
+- Lines take colours by position from the chart palette; the first is the SmoothUI pink. Set `color` to a role (`comparison`, `positive`, `negative`, `chart-1` to `chart-6`) to override it.
+- `dashFromIndex` turns the tail dashed from that row, for a forecast. `strokeGradient` runs two roles along the line.
+- `yAxisId="right"` with a `ChartYAxis yAxisId="right"` plots a second measure on its own scale.
+- `connectNulls={false}` leaves a gap where a value is missing.
+- One `valueFormat` feeds the ticks, the tooltip, the legend and the announcement.
+
+## Accessibility
+
+- The plot is a focusable group named by `aria-label`, described by `summary` and by a keyboard hint. Left and right arrows move the active point, Home and End jump to the ends, and Escape clears it.
+- Each move is announced in a polite live region with the category and every series value. The tooltip shows the same readout on screen.
+- `status="loading"`, `"empty"` and `"error"` replace the plot with a skeleton, a message or a retry button, each announced.
+- Under `prefers-reduced-motion` the reveal and the data morph are instant.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a mark's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice. A line has no fill of its own: `fill` on `Line` draws an area under it, down to the baseline, in that paint.
+
+**Dither.** A linear `ChartDitherPattern`, dense at the top of the plot and thinning toward the base:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<LineChart data={rows}>
+  <ChartDitherPattern color="chart-1" from={0.9} id="revenue-dither" kind="linear" to={0} />
+  <Line dataKey="revenue" fill="url(#revenue-dither)" />
+</LineChart>;
+```
+
+**Pattern.** A `PatternPreset` under the line:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<LineChart data={rows}>
+  <PatternPreset color="chart-1" id="revenue-lines" opacity={0.5} preset="diagonal-up" />
+  <Line dataKey="revenue" fill="url(#revenue-lines)" />
+</LineChart>;
+```
+
+**Shader reveal.** `ChartShaderReveal` rides the chart's reveal with a WebGL light, then wakes around the pointer. It renders nothing without WebGL or under reduced motion: Set `fill={false}` so only the strokes are lit:
+
+```tsx
+import ChartShaderReveal from "@repo/smoothui/components/chart-shader-reveal";
+
+<LineChart data={rows}>
+  <Line dataKey="revenue" />
+  <ChartShaderReveal blend="normal" effect="electric" fill={false} />
+</LineChart>;
+```
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/line-chart/index.tsx" name="LineChartProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/line-chart/index.tsx" name="LineProps" />

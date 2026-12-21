@@ -1,12 +1,13 @@
 "use client";
 
-import { useSoundToggle, useUiSound } from "@docs/components/sound-provider";
+import { useSoundToggle } from "@docs/components/sound-provider";
 import {
   PALETTES,
   type Press,
   PressGlow,
   pressFrom,
 } from "@repo/smoothui/components/dynamic-island/press-glow";
+import { useInterfaceSound } from "@repo/smoothui/components/interface-sounds";
 import {
   AnimatePresence,
   motion,
@@ -292,11 +293,11 @@ function Speaker({ on }: { on: boolean }) {
 export function SoundView() {
   const t = label;
   const { enabled, setEnabled, suppressed } = useSoundToggle();
-  const playOn = useUiSound("/sounds/toggle_on.wav", 0.4);
+  const play = useInterfaceSound();
   const toggle = () => {
     setEnabled(!enabled);
     if (!(enabled || suppressed)) {
-      playOn({ forceSoundEnabled: true });
+      play("toggle-on", { preview: true });
     }
   };
   const flips = useFlips(enabled);
@@ -307,7 +308,7 @@ export function SoundView() {
       aria-label={enabled ? t("disableSound") : t("enableSound")}
       aria-pressed={enabled}
       className={TOGGLE}
-      data-sound="off"
+      data-sui-sound="off"
       onClick={(event) => {
         // Only turning sound on lights up; turning it off stays quiet.
         if (!enabled) {
@@ -322,7 +323,7 @@ export function SoundView() {
       <Tile
         className={cn(
           "size-9 transition-opacity duration-300",
-          !enabled && "opacity-60"
+          !enabled && "opacity-60",
         )}
       >
         <motion.span

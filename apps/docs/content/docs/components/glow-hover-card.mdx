@@ -13,7 +13,7 @@ installer: glow-hover-card
 - Customizable color themes per card (HSL)
 - Smooth animations and transitions
 - Accessible with reduced motion support
-- Performant GPU-accelerated effects
+- Geometry-only overlay; card content and interactive controls render only once
 
 ## Accessibility
 
@@ -30,7 +30,7 @@ installer: glow-hover-card
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the entire glow overlay is not rendered, pointer tracking is disabled, and no `will-change` hints are applied.
+This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the glow overlay is hidden in CSS and pointer tracking is disabled.
 
 ## Props
 

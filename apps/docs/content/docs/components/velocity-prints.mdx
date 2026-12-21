@@ -1,0 +1,26 @@
+---
+title: Velocity Prints
+description: A scrollable gallery that bows the photographs in proportion to scroll velocity.
+icon: Images
+dependencies:
+  - motion.dev
+installer: velocity-prints
+---
+
+## Usage
+
+```tsx
+import VelocityPrints from "@/components/smoothui/velocity-prints"
+
+<VelocityPrints photos={photos} />
+```
+
+Photos are automatically scattered. Override each photo’s percentage `x` / `y` / `width` and `aspectRatio` to lay out your own field.
+
+## Accessibility
+
+Scroll the panel with a wheel, touch, or keyboard. Each print keeps its original image colors. With reduced motion or unavailable Canvas 2D, the photos remain flat.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/velocity-prints/index.tsx" name="VelocityPrintsProps" />

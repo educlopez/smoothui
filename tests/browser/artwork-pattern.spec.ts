@@ -5,23 +5,17 @@ for (const width of [390, 1440]) {
     page,
   }) => {
     await page.setViewportSize({ height: 1000, width });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     const stage = page.locator('[data-vivid-stage="features"]');
     const pattern = stage.locator('[data-artwork-pattern="squares"]');
     await stage.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() =>
-        stage
-          .locator("img")
-          .evaluate((image) => (image as HTMLImageElement).naturalWidth)
-      )
-      .toBeGreaterThan(0);
+    const veil = stage.locator('[data-landing-material="apricot-veil"]');
+    await expect(veil).toBeVisible();
+    await expect(veil).toHaveCSS("pointer-events", "none");
     await expect(pattern).toBeVisible();
     await expect(pattern).toHaveCSS("pointer-events", "none");
     await expect(pattern).toHaveAttribute("aria-hidden", "true");
-    await expect(
-      page.locator('[data-vivid-stage="ai"] [data-artwork-pattern]')
-    ).toHaveCount(1);
     const link = stage
       .locator("..")
       .getByRole("link", { name: "Smooth animations" });
@@ -30,22 +24,14 @@ for (const width of [390, 1440]) {
     await stage
       .locator("..")
       .screenshot({ path: `/tmp/smoothui-pattern-features-${width}.png` });
-    const ai = page.locator('[data-vivid-stage="ai"]');
+    const ai = page.locator("[data-mcp-live-preview]");
     await ai.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() =>
-        ai
-          .locator("img")
-          .evaluate((image) => (image as HTMLImageElement).naturalWidth)
-      )
-      .toBeGreaterThan(0);
-    await expect(ai.locator('[data-artwork-pattern="contours"]')).toHaveCSS(
-      "pointer-events",
-      "none"
-    );
-    await expect(ai.getByText("AI agents, meet your components")).toBeVisible();
+    const aurora = ai.locator('[data-landing-material="aurora-curtain"]');
+    await expect(aurora).toHaveCSS("pointer-events", "none");
+    await expect(aurora).toHaveCSS("opacity", "1");
+    await expect(ai.getByRole("slider").first()).toBeVisible();
     await ai
       .locator("..")
-      .screenshot({ path: `/tmp/smoothui-pattern-ai-contours-${width}.png` });
+      .screenshot({ path: `/tmp/smoothui-pattern-ai-aurora-${width}.png` });
   });
 }

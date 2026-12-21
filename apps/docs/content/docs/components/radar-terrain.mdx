@@ -1,0 +1,26 @@
+---
+title: Radar Terrain
+description: Topographic contours traced by a moving survey line.
+icon: Image
+dependencies:
+  - motion.dev
+installer: radar-terrain
+---
+
+## Usage
+
+```tsx
+import RadarTerrain from "@/components/smoothui/radar-terrain"
+
+<RadarTerrain className="min-h-96 rounded-2xl" density={1} />
+```
+
+Set a height or pass children. Adjust `density` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/radar-terrain/index.tsx" name="RadarTerrainProps" />

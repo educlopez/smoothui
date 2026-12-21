@@ -3,8 +3,9 @@
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const FRAME_OFFSET = -30;
 const FRAMES_VISIBLE_LENGTH = 3;
@@ -33,7 +34,7 @@ function ReviewCard({
   activeIndex,
   totalCards,
 }: ReviewCardProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const offsetIndex = index - activeIndex;
 
   // Same logic as time-machine
@@ -65,7 +66,7 @@ function ReviewCard({
         y,
       }}
       className={cn(
-        "absolute left-1/2 w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-foreground/10 bg-background/80 p-4 shadow-lg backdrop-blur-md sm:p-6"
+        "absolute left-1/2 w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-foreground/10 bg-background/80 p-4 shadow-lg backdrop-blur-md sm:p-6",
       )}
       initial={false}
       style={{
@@ -270,7 +271,7 @@ export default function ReviewsCarousel({
                     "h-2 rounded-full transition-[width,background-color] duration-200",
                     index === activeIndex
                       ? "w-8 bg-brand"
-                      : "w-2 bg-brand/30 hover:bg-brand/50"
+                      : "w-2 bg-brand/30 hover:bg-brand/50",
                   )}
                   key={review.id}
                   onClick={() => {

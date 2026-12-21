@@ -50,14 +50,15 @@ const clamp = (value: number, min: number, max: number) =>
 
 const getPointerCoordinates = (
   event: PointerEvent,
-  rect: DOMRect
-): { x: number; y: number }[] => {
+  rect: DOMRect,
+): { time: number; x: number; y: number }[] => {
   const coalesced =
     typeof event.getCoalescedEvents === "function"
       ? event.getCoalescedEvents()
       : null;
   const events = coalesced && coalesced.length > 0 ? coalesced : [event];
   return events.map((coalescedEvent) => ({
+    time: coalescedEvent.timeStamp,
     x: coalescedEvent.clientX - rect.left,
     y: coalescedEvent.clientY - rect.top,
   }));
@@ -103,6 +104,10 @@ const DrawingCursor = ({
       clear: () => {
         strokesRef.current = [];
         activeStrokeRef.current = null;
+        if (rafRef.current !== null) {
+          cancelAnimationFrame(rafRef.current);
+          rafRef.current = null;
+        }
         const canvas = canvasRef.current;
         const ctx = canvas?.getContext("2d");
         if (canvas && ctx) {
@@ -112,7 +117,7 @@ const DrawingCursor = ({
       toDataURL: (type?: string, quality?: number) =>
         canvasRef.current?.toDataURL(type, quality) ?? "",
     }),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -129,11 +134,12 @@ const DrawingCursor = ({
       return;
     }
 
+    let ink = "";
     const resize = () => {
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(
         window.devicePixelRatio || 1,
-        MAX_DEVICE_PIXEL_RATIO
+        MAX_DEVICE_PIXEL_RATIO,
       );
       canvas.width = Math.max(1, Math.round(rect.width * dpr));
       canvas.height = Math.max(1, Math.round(rect.height * dpr));
@@ -141,11 +147,10 @@ const DrawingCursor = ({
       canvas.style.height = `${rect.height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sizeRef.current = { height: rect.height, width: rect.width };
+      if (strokesRef.current.length > 0) {
+        wake();
+      }
     };
-
-    resize();
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(container);
 
     let lastPointTime = 0;
 
@@ -173,7 +178,7 @@ const DrawingCursor = ({
         const factor = clamp(
           1 - speed * SPEED_TO_WIDTH_SCALE,
           MIN_WIDTH_FACTOR,
-          1
+          1,
         );
         width = lineWidth * factor;
       }
@@ -185,11 +190,17 @@ const DrawingCursor = ({
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (paused || event.pointerType === "touch") {
+        return;
+      }
       const rect = container.getBoundingClientRect();
       const coordinates = getPointerCoordinates(event, rect);
+      const now = performance.now();
       for (const point of coordinates) {
-        pushPoint(point.x, point.y, performance.now());
+        const time = point.time > 0 && point.time <= now ? point.time : now;
+        pushPoint(point.x, point.y, time);
       }
+      wake();
     };
 
     const handlePointerLeave = () => {
@@ -199,13 +210,6 @@ const DrawingCursor = ({
         ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
     };
-
-    container.addEventListener("pointermove", handlePointerMove, {
-      passive: true,
-    });
-    container.addEventListener("pointerleave", handlePointerLeave, {
-      passive: true,
-    });
 
     const drawStroke = (stroke: Stroke, now: number) => {
       const { points } = stroke;
@@ -222,7 +226,7 @@ const DrawingCursor = ({
         ctx.moveTo(start.x, start.y);
         ctx.lineTo(end.x, end.y);
         ctx.globalAlpha = age;
-        ctx.strokeStyle = color;
+        ctx.strokeStyle = ink;
         ctx.lineWidth = end.width;
         ctx.stroke();
         return;
@@ -247,13 +251,14 @@ const DrawingCursor = ({
         ctx.moveTo(startX, startY);
         ctx.quadraticCurveTo(curr.x, curr.y, endX, endY);
         ctx.globalAlpha = age;
-        ctx.strokeStyle = color;
+        ctx.strokeStyle = ink;
         ctx.lineWidth = curr.width;
         ctx.stroke();
       }
     };
 
     const draw = () => {
+      rafRef.current = null;
       const now = performance.now();
       const { width, height } = sizeRef.current;
       ctx.clearRect(0, 0, width, height);
@@ -274,25 +279,43 @@ const DrawingCursor = ({
       }
 
       strokesRef.current = strokesRef.current.filter(
-        (stroke) => stroke.points.length > 0
+        (stroke) => stroke.points.length > 0,
       );
 
-      if (!paused) {
+      if (!paused && decay > 0 && strokesRef.current.length > 0) {
         rafRef.current = requestAnimationFrame(draw);
+      } else if (strokesRef.current.length === 0) {
+        activeStrokeRef.current = null;
       }
     };
 
-    if (!paused) {
-      rafRef.current = requestAnimationFrame(draw);
-    }
-
+    const wake = () => {
+      if (rafRef.current === null) {
+        ink = getComputedStyle(canvas).color || color;
+        rafRef.current = requestAnimationFrame(draw);
+      }
+    };
+    resize();
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container);
+    container.addEventListener("pointermove", handlePointerMove, {
+      passive: true,
+    });
+    container.addEventListener("pointerleave", handlePointerLeave, {
+      passive: true,
+    });
+    container.addEventListener("pointercancel", handlePointerLeave, {
+      passive: true,
+    });
     return () => {
-      if (rafRef.current) {
+      if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
       }
       resizeObserver.disconnect();
       container.removeEventListener("pointermove", handlePointerMove);
       container.removeEventListener("pointerleave", handlePointerLeave);
+      container.removeEventListener("pointercancel", handlePointerLeave);
     };
   }, [
     blend,
@@ -314,7 +337,7 @@ const DrawingCursor = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          <canvas className="h-full w-full" ref={canvasRef} />
+          <canvas className="h-full w-full" ref={canvasRef} style={{ color }} />
         </div>
       ) : null}
     </div>

@@ -15,6 +15,7 @@ interface AddedManifest {
   /** Docs slug (`components/ai-tool-call`) → ISO date the page first appeared. */
   added: Record<string, string>;
   generatedAt: string;
+  updated: Record<string, string>;
 }
 
 const REPO_ROOT = join(import.meta.dirname, "..");
@@ -24,7 +25,7 @@ const DOCS_CONTENT_DIR = join(
   "docs",
   "content",
   "docs",
-  "components"
+  "components",
 );
 const OUTPUT_PATH = join(
   REPO_ROOT,
@@ -32,7 +33,7 @@ const OUTPUT_PATH = join(
   "docs",
   "lib",
   "generated",
-  "component-added.json"
+  "component-added.json",
 );
 
 /**
@@ -93,7 +94,7 @@ const gitAddedDate = (repoPath: string): string | null => {
 
 const getAddedDate = (
   absolutePath: string,
-  stagedRenames: Map<string, string>
+  stagedRenames: Map<string, string>,
 ): string | null => {
   const repoPath = relative(REPO_ROOT, absolutePath);
   const direct = gitAddedDate(repoPath);
@@ -149,7 +150,7 @@ const readPreviousManifest = (): Record<string, string> => {
   }
   try {
     const parsed = JSON.parse(
-      readFileSync(OUTPUT_PATH, "utf-8")
+      readFileSync(OUTPUT_PATH, "utf-8"),
     ) as Partial<AddedManifest>;
     return parsed.added ?? {};
   } catch {
@@ -165,10 +166,45 @@ const isSettled = (isoDate: string, nowMs: number): boolean => {
   return nowMs - parsed > RESOLVED_ENTRY_TTL_DAYS * MS_PER_DAY;
 };
 
+// Read the recent history once, including edits in a working checkout.
+const implementationPath =
+  /^(?:packages\/smoothui\/components\/([^/]+)\/(?!__tests__\/).*\.tsx?|apps\/docs\/examples\/([^/]+)\.tsx)$/;
+function recentUpdates(now: string) {
+  const updated: Record<string, string> = {};
+  const paths = ["--", "packages/smoothui/components", "apps/docs/examples"];
+  const history = git([
+    "log",
+    "--since=8 days ago",
+    "--diff-filter=AM",
+    "--format=@%aI",
+    "--name-only",
+    ...paths,
+  ]);
+  const working = git([
+    "diff",
+    "HEAD",
+    "--name-only",
+    "--diff-filter=AM",
+    ...paths,
+  ]);
+  let stamp = now;
+  for (const path of [...working.split("\n"), ...history.split("\n")]) {
+    if (path.startsWith("@")) {
+      stamp = path.slice(1);
+      continue;
+    }
+    const match = implementationPath.exec(path);
+    if (match) {
+      updated[`components/${match[1] ?? match[2]}`] ??= stamp;
+    }
+  }
+  return updated;
+}
+
 const main = (): void => {
   if (isShallow()) {
     process.stderr.write(
-      "Refusing to run in a shallow clone: git cannot see when files were added.\nRun `git fetch --unshallow` first.\n"
+      "Refusing to run in a shallow clone: git cannot see when files were added.\nRun `git fetch --unshallow` first.\n",
     );
     process.exit(1);
   }
@@ -215,20 +251,24 @@ const main = (): void => {
   const missingRatio = docPaths.length ? untracked.length / docPaths.length : 0;
   if (missingRatio > MISSING_DATE_RATIO_LIMIT) {
     process.stderr.write(
-      `Refusing to write: ${untracked.length} of ${docPaths.length} docs have no add commit.\nThat usually means truncated git history rather than a very productive afternoon.\n`
+      `Refusing to write: ${untracked.length} of ${docPaths.length} docs have no add commit.\nThat usually means truncated git history rather than a very productive afternoon.\n`,
     );
     process.exit(1);
   }
 
-  const manifest: AddedManifest = { added, generatedAt: now };
+  const manifest: AddedManifest = {
+    added,
+    generatedAt: now,
+    updated: recentUpdates(now),
+  };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
 
   process.stdout.write(
-    `Wrote ${Object.keys(added).length} entries to ${relative(REPO_ROOT, OUTPUT_PATH)}\n`
+    `Wrote ${Object.keys(added).length} entries to ${relative(REPO_ROOT, OUTPUT_PATH)}\n`,
   );
   if (untracked.length > 0) {
     process.stdout.write(
-      `Stamped as added today (no commit yet): ${untracked.join(", ")}\n`
+      `Stamped as added today (no commit yet): ${untracked.join(", ")}\n`,
     );
   }
 };

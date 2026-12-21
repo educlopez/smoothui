@@ -32,7 +32,7 @@ describe("KineticCenterBuild", () => {
 
   it("cycles to the next phrase after the build completes and interval elapses", () => {
     const { container } = render(
-      <KineticCenterBuild interval={100} phrases={["Hi", "Bye"]} />
+      <KineticCenterBuild interval={100} phrases={["Hi", "Bye"]} />,
     );
 
     expect(container.textContent).toContain("Hi");
@@ -46,7 +46,7 @@ describe("KineticCenterBuild", () => {
 
   it("wraps back to the first phrase after the last one", () => {
     const { container } = render(
-      <KineticCenterBuild interval={100} phrases={["Hi", "Bye"]} />
+      <KineticCenterBuild interval={100} phrases={["Hi", "Bye"]} />,
     );
 
     act(() => {
@@ -61,7 +61,7 @@ describe("KineticCenterBuild", () => {
 
   it("applies a custom className to the wrapper", () => {
     const { container } = render(
-      <KineticCenterBuild className="custom-class" phrases={["Hi"]} />
+      <KineticCenterBuild className="custom-class" phrases={["Hi"]} />,
     );
 
     expect(container.querySelector("span.custom-class")).toBeInTheDocument();
@@ -71,7 +71,7 @@ describe("KineticCenterBuild", () => {
     const { container } = render(<KineticCenterBuild phrases={["Hi"]} />);
 
     expect(
-      container.querySelector("span[aria-live='polite']")
+      container.querySelector("span[aria-live='polite']"),
     ).toBeInTheDocument();
   });
 });
@@ -84,21 +84,22 @@ describe("KineticCenterBuild with reduced motion", () => {
 
   afterEach(() => {
     vi.useRealTimers();
-    vi.doUnmock("motion/react");
+    vi.restoreAllMocks();
   });
 
   it("shows the full phrase immediately and advances only via the interval", async () => {
-    vi.doMock("motion/react", async (importOriginal) => {
-      const actual = await importOriginal<typeof import("motion/react")>();
-      return { ...actual, useReducedMotion: () => true };
-    });
+    const matchMedia = window.matchMedia.bind(window);
+    vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
+      ...matchMedia(query),
+      matches: query === "(prefers-reduced-motion: reduce)",
+    }));
     const { default: KineticCenterBuildReduced } = await import("../index");
 
     render(
       <KineticCenterBuildReduced
         interval={200}
         phrases={["Hello there", "Goodbye now"]}
-      />
+      />,
     );
 
     expect(screen.getByText("Hello")).toBeInTheDocument();
@@ -116,7 +117,7 @@ describe("KineticCenterBuild with reduced motion", () => {
 describe("KineticCenterBuild accessibility", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <KineticCenterBuild phrases={["Hello World"]} />
+      <KineticCenterBuild phrases={["Hello World"]} />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

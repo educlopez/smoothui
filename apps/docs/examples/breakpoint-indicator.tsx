@@ -2,16 +2,12 @@
 
 import BreakpointIndicator from "@repo/smoothui/components/breakpoint-indicator";
 
+export const fullCanvas = true;
+
 export default function BreakpointIndicatorDemo() {
   return (
-    <div className="relative mx-auto h-52 w-full max-w-2xl">
-      <BreakpointIndicator
-        className="origin-top-left scale-[1.35]"
-        enabled
-        fixed={false}
-        position="top-left"
-        showRuler
-      />
+    <div className="relative grid h-[var(--demo-stage-height,100dvh)] w-full place-items-center">
+      <BreakpointIndicator className="static" enabled fixed={false} showRuler />
     </div>
   );
 }

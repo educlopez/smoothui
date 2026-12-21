@@ -10,7 +10,7 @@ installer: coverflow-carousel
 ## Features
 
 - Pure transform math (`rotateY`, `translateZ`, `scale`, `zIndex`) — no carousel library
-- Draggable/swipeable with a velocity-based commit threshold
+- Side covers turn and move in depth while you drag. Release past the position or velocity threshold to commit, or press Escape to return to the current slide.
 - Optional `inverted` mode that flips the rotation direction of side slides
 - Autoplay that pauses on hover, focus, and when the tab is hidden
 - Controlled `index`/`onIndexChange` support and optional looping
@@ -23,13 +23,13 @@ installer: coverflow-carousel
 |-----------|---------|---------|
 | `role="region"` | Carousel container | Identifies the carousel as a distinct region |
 | `aria-roledescription="carousel"` | Carousel container | Describes the widget type to assistive tech |
-| `aria-hidden` | Off-screen slides | Hides non-active slides from assistive technology |
+| `inert` | Non-active slides | Keeps other slides out of the tab order and accessibility tree |
 | `aria-label` | Previous/Next buttons | Names each navigation control |
 
 ### Screen Reader
 
-- A visually hidden live region (`aria-live="polite"`) announces "Slide N of M" whenever the active slide changes.
-- Only the active slide is exposed to assistive technology; the rest are `aria-hidden`.
+- The position indicator announces the current slide for manual navigation without announcing every autoplay step.
+- Only the active slide is exposed to assistive technology.
 
 ### Keyboard
 
@@ -38,10 +38,11 @@ installer: coverflow-carousel
 | `Tab` | Moves focus into the carousel region |
 | `ArrowLeft` | Goes to the previous slide |
 | `ArrowRight` | Goes to the next slide |
+| `Escape` | Cancels a held drag |
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the 3D rotation and depth are removed in favor of a simple cross-fade between flat slides, dragging is disabled, and autoplay is turned off.
+With reduced motion, the carousel shows one flat slide and updates instantly. Dragging, buttons and arrow keys still change slides; autoplay is off.
 
 ## Props
 

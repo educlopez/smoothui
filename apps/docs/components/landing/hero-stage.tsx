@@ -1,9 +1,10 @@
 "use client";
 
+import { Icon as BrandMark } from "@docs/components/icon";
 import { Button } from "@docs/components/smoothbutton";
-import { useUiSound } from "@docs/components/sound-provider";
 import { sceneSrc } from "@docs/examples/shared/demo-fixtures";
 import { cn } from "@repo/shadcn-ui/lib/utils";
+import { useInterfaceSound } from "@repo/smoothui/components/interface-sounds";
 import PhotoStack from "@repo/smoothui/components/photo-stack";
 import { castAnimals, castPeople } from "@smoothui/data/cast";
 import { landscapes } from "@smoothui/data/scenes";
@@ -187,7 +188,7 @@ const PROJECTS = [
 ] as const;
 
 const PROJECT_BY_DOMAIN = Object.fromEntries(
-  PROJECTS.map((project) => [project.domain, project])
+  PROJECTS.map((project) => [project.domain, project]),
 ) as Record<(typeof PROJECTS)[number]["domain"], (typeof PROJECTS)[number]>;
 
 const DEPLOYS = [
@@ -431,7 +432,7 @@ function EdgeRequestsChart({
                 }
                 className={cn(
                   "block w-full origin-bottom rounded-t-md bg-brand transition-[filter] duration-150",
-                  isActive && "brightness-110"
+                  isActive && "brightness-110",
                 )}
                 initial={
                   shouldReduceMotion
@@ -481,7 +482,7 @@ function ProjectLogo({
     <span
       className={cn(
         "grid size-9 shrink-0 place-items-center rounded-lg bg-foreground font-medium text-background text-xs",
-        className
+        className,
       )}
     >
       {name.slice(0, 1).toUpperCase()}
@@ -496,19 +497,23 @@ function ProjectLogo({
     <span
       className={cn(
         "grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-muted ring-1 ring-foreground/10",
-        className
+        className,
       )}
     >
-      <img
-        alt=""
-        className="size-6 object-contain"
-        height={36}
-        onError={() => {
-          setSourceIndex((current) => current + 1);
-        }}
-        src={src}
-        width={36}
-      />
+      {src === "/logomark-smoothui.svg" ? (
+        <BrandMark className="size-6" />
+      ) : (
+        <img
+          alt=""
+          className="size-6 object-contain"
+          height={36}
+          onError={() => {
+            setSourceIndex((current) => current + 1);
+          }}
+          src={src}
+          width={36}
+        />
+      )}
     </span>
   );
 }
@@ -580,17 +585,17 @@ export function HeroStage() {
   const ready = useSyncExternalStore(
     subscribeToHydration,
     clientReady,
-    serverReady
+    serverReady,
   );
-  const playClick = useUiSound("/sounds/button.wav", 0.4);
+  const play = useInterfaceSound();
   const [view, setView] = useState<ViewId>("landing");
 
   // Tablist keyboard model: only the selected tab is in the Tab order, and the
   // arrow keys (plus Home/End) move selection and focus between tabs.
   const selectView = (id: ViewId, focus = false) => {
     setView(id);
-    playClick();
     if (focus) {
+      play("select");
       document.getElementById(`hero-tab-${id}`)?.focus();
     }
   };
@@ -643,7 +648,7 @@ export function HeroStage() {
                       "flex h-10 items-center gap-2 rounded-full px-4 text-sm ring-1 transition-[transform,background-color,color,box-shadow] duration-150 group-active:scale-[0.97] [&>svg]:size-4",
                       selected
                         ? "bg-card text-foreground shadow-md shadow-primary/10 ring-border-illustration"
-                        : "bg-background/70 text-foreground/75 ring-foreground/15 group-hover:bg-foreground/5 group-hover:text-foreground group-hover:ring-foreground/25"
+                        : "bg-background/70 text-foreground/75 ring-foreground/15 group-hover:bg-foreground/5 group-hover:text-foreground group-hover:ring-foreground/25",
                     )}
                   >
                     <Icon className="size-4" />
@@ -687,7 +692,6 @@ export function HeroStage() {
 }
 
 function LandingView() {
-  const playClick = useUiSound("/sounds/button.wav", 0.35);
   const heroUrl = LANDING_HERO_SCENE
     ? sceneSrc(LANDING_HERO_SCENE.id, "w-1600")
     : sceneSrc("terracotta-dunes", "w-1600");
@@ -696,12 +700,7 @@ function LandingView() {
     <div className="relative flex h-full min-h-[33rem] flex-col overflow-hidden bg-background sm:min-h-0">
       <header className="relative z-20 flex shrink-0 items-center justify-between gap-3 bg-background px-4 py-3 md:px-5">
         <StudioLogo className="h-6" />
-        <Button
-          onClick={() => playClick()}
-          size="sm"
-          type="button"
-          variant="outline"
-        >
+        <Button size="sm" type="button" variant="outline">
           Start free
         </Button>
       </header>
@@ -713,7 +712,6 @@ function LandingView() {
           </span>
           <button
             className="group flex items-center gap-1.5 text-foreground/80 text-xs hover:text-foreground"
-            onClick={() => playClick()}
             type="button"
           >
             Meet Studio 2 — motion that ships
@@ -741,12 +739,7 @@ function LandingView() {
           Give your team insights that drive conversions, tighten pipelines, and
           keep the fold calm.
         </p>
-        <Button
-          onClick={() => playClick()}
-          size="sm"
-          type="button"
-          variant="candy"
-        >
+        <Button size="sm" type="button" variant="candy">
           Book a demo
         </Button>
       </div>
@@ -819,7 +812,6 @@ function LandingView() {
 
 function DashboardView() {
   const shouldReduceMotion = useReducedMotion();
-  const playClick = useUiSound("/sounds/button.wav", 0.35);
   const [section, setSection] = useState<DashSection>("overview");
   const [activeKpi, setActiveKpi] = useState<
     (typeof KPIS)[number]["id"] | null
@@ -831,9 +823,9 @@ function DashboardView() {
   const activity = useMemo(
     () =>
       ACTIVITY.filter((item) => !dismissed.includes(item.id)).filter((item) =>
-        activeKpi ? item.kpi === activeKpi : true
+        activeKpi ? item.kpi === activeKpi : true,
       ),
-    [activeKpi, dismissed]
+    [activeKpi, dismissed],
   );
 
   useEffect(() => {
@@ -875,12 +867,11 @@ function DashboardView() {
                   "mx-1 flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs transition-colors duration-150 md:px-3",
                   active
                     ? "bg-foreground text-background"
-                    : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+                    : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground",
                 )}
                 key={item.id}
                 onClick={() => {
                   setSection(item.id);
-                  playClick();
                 }}
                 type="button"
               >
@@ -920,7 +911,6 @@ function DashboardView() {
             <button
               aria-label="Notifications"
               className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-foreground transition-colors duration-150 hover:bg-foreground/10"
-              onClick={() => playClick()}
               type="button"
             >
               <IconBellFill24 className="size-3.5" />
@@ -936,7 +926,6 @@ function DashboardView() {
                 className="inline-flex size-8 items-center justify-center overflow-hidden rounded-full outline-none ring-1 ring-foreground/10 ring-offset-background transition-transform duration-150 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97]"
                 onClick={() => {
                   setMenuOpen((value) => !value);
-                  playClick();
                 }}
                 type="button"
               >
@@ -991,7 +980,7 @@ function DashboardView() {
                             "flex w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors duration-150",
                             "danger" in item && item.danger
                               ? "text-destructive hover:bg-destructive/10"
-                              : "text-foreground hover:bg-muted"
+                              : "text-foreground hover:bg-muted",
                           )}
                           onClick={() => {
                             if (item.id === "settings") {
@@ -1001,7 +990,6 @@ function DashboardView() {
                               setSection("team");
                             }
                             setMenuOpen(false);
-                            playClick();
                           }}
                           role="menuitem"
                           style={
@@ -1035,14 +1023,13 @@ function DashboardView() {
                         "rounded-xl p-3 text-left ring-1 transition-colors duration-150",
                         selected
                           ? "bg-foreground text-background ring-foreground"
-                          : "bg-card ring-foreground/8 hover:bg-muted"
+                          : "bg-card ring-foreground/8 hover:bg-muted",
                       )}
                       key={kpi.id}
                       onClick={() => {
                         setActiveKpi((current) =>
-                          current === kpi.id ? null : kpi.id
+                          current === kpi.id ? null : kpi.id,
                         );
-                        playClick();
                       }}
                       type="button"
                     >
@@ -1051,7 +1038,7 @@ function DashboardView() {
                           "text-xs",
                           selected
                             ? "text-background/70"
-                            : "text-muted-foreground"
+                            : "text-muted-foreground",
                         )}
                       >
                         {kpi.label}
@@ -1064,13 +1051,13 @@ function DashboardView() {
                           "mt-2 inline-flex items-center gap-1 text-[11px]",
                           selected && "text-background/80",
                           !(selected || kpi.up) && "text-muted-foreground",
-                          !(selected || !kpi.up) && "text-foreground"
+                          !(selected || !kpi.up) && "text-foreground",
                         )}
                       >
                         <IconArrowTrendUpFill24
                           className={cn(
                             "size-3",
-                            !kpi.up && "rotate-180 opacity-70"
+                            !kpi.up && "rotate-180 opacity-70",
                           )}
                         />
                         {kpi.change}
@@ -1097,7 +1084,6 @@ function DashboardView() {
                         onClick={() => {
                           setActiveKpi(null);
                           setDismissed([]);
-                          playClick();
                         }}
                         type="button"
                       >
@@ -1130,7 +1116,6 @@ function DashboardView() {
                                   ...current,
                                   item.id,
                                 ]);
-                                playClick();
                               }}
                               type="button"
                             >
@@ -1151,7 +1136,7 @@ function DashboardView() {
                                     <span
                                       className={cn(
                                         "grid size-7 shrink-0 place-items-center rounded-full font-medium text-[11px]",
-                                        item.markClass
+                                        item.markClass,
                                       )}
                                     >
                                       {item.mark}
@@ -1205,7 +1190,6 @@ function DashboardView() {
                   key={project.id}
                   onClick={() => {
                     setSection("deployments");
-                    playClick();
                   }}
                   type="button"
                 >
@@ -1223,7 +1207,7 @@ function DashboardView() {
                           project.tone === "pending" &&
                             "bg-amber-500/15 text-amber-700 dark:text-amber-400",
                           project.tone === "error" &&
-                            "bg-destructive/15 text-destructive"
+                            "bg-destructive/15 text-destructive",
                         )}
                       >
                         {project.status}
@@ -1278,7 +1262,7 @@ function DashboardView() {
                         deploy.tone === "pending" &&
                           "bg-amber-500/15 text-amber-700 dark:text-amber-400",
                         deploy.tone === "error" &&
-                          "bg-destructive/15 text-destructive"
+                          "bg-destructive/15 text-destructive",
                       )}
                     >
                       {deploy.status}
@@ -1315,7 +1299,6 @@ function DashboardView() {
                 className="mt-4"
                 onClick={() => {
                   setSection("overview");
-                  playClick();
                 }}
                 size="sm"
                 type="button"

@@ -1,0 +1,29 @@
+---
+title: Seat Sightline
+description: Drag a pair of seats on a cinema map and preview their sightline in a 3D auditorium.
+icon: Armchair
+dependencies:
+  - motion.dev
+  - threejs.org
+installer: seat-sightline
+---
+
+## Usage
+
+```tsx
+import SeatSightline from "@/components/smoothui/seat-sightline"
+
+<SeatSightline title="Afterlight" occupied={occupancy} onBook={reserve} />
+```
+
+Drag the highlighted pair onto two adjacent free seats. The label over the drag shows the proposed location; the ticket summary stays committed until release. **Preview** flies into that sightline, where dragging horizontally turns the view. **Seats** brings you back without clearing the selection. The demo has no purchase flow; connect your own via `onBook`.
+
+The auditorium loads its Three.js renderer on the first preview. If WebGL 2 is unavailable, the Canvas 2D preview preserves the same camera and controls.
+
+## Accessibility
+
+Focus the selection and use arrow keys to visit available pairs, then press Enter or Space to commit. In the auditorium, focus the view and use Left and Right to look around. The preview and return are instant with reduced motion.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/seat-sightline/index.tsx" name="SeatSightlineProps" />

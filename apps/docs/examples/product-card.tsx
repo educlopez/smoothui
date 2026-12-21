@@ -8,7 +8,7 @@ const [sneaker, headphones] = productImages;
 const products = [
   {
     badge: "Sale",
-    image: `${sneaker.src}?tr=w-600,h-600,f-auto`,
+    image: sneaker.src,
     originalPrice: 179,
     price: 129,
     rating: 4.5,
@@ -16,7 +16,7 @@ const products = [
   },
   {
     badge: "New",
-    image: `${headphones.src}?tr=w-600,h-600,f-auto`,
+    image: headphones.src,
     price: 89,
     rating: 5,
     title: headphones.title,

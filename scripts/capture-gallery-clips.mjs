@@ -10,13 +10,14 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { recipes } from "./gallery-clip-recipes.mjs";
 
 const OUTPUT = new URL("../apps/docs/public/catalogue/", import.meta.url);
 const MANIFEST = new URL(
   "../apps/docs/lib/gallery-clips.json",
-  import.meta.url
+  import.meta.url,
 );
 const BASE = process.env.DOCS_URL || "http://127.0.0.1:3079";
 const SIZE = { height: 360, width: 480 };
@@ -26,10 +27,10 @@ const ASSET_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const INTERACTIVE_BLOCK = /^block-(faq|testimonials)-/;
 const primitiveMeta = new URL(
   "../apps/docs/content/docs/primitives/meta.json",
-  import.meta.url
+  import.meta.url,
 );
 const primitives = new Set(
-  JSON.parse(readFileSync(primitiveMeta, "utf8")).pages
+  JSON.parse(readFileSync(primitiveMeta, "utf8")).pages,
 );
 const args = process.argv.slice(2);
 const status = args.includes("--status");
@@ -47,11 +48,72 @@ function run(command, values) {
   }
 }
 
+async function clickFollowups(page, recipe) {
+  for (const step of recipe.thenClicks ??
+    (recipe.thenClick ? [recipe.thenClick] : [])) {
+    await sleep(step.delay);
+    if (step.key) {
+      await page.keyboard.press(step.key);
+      continue;
+    }
+    const target = step.selector
+      ? page.locator(step.selector).first()
+      : page
+          .getByRole(step.role ?? "button", { exact: true, name: step.name })
+          .first();
+    if (step.dragPath) {
+      await dragGesture(page, step, target);
+    } else if (step.fill !== undefined) {
+      await target.fill(step.fill, { timeout: 1100 });
+    } else if (step.hover) {
+      await target.hover({ position: step.position, timeout: 1100 });
+    } else {
+      await target.click({ timeout: 1100 });
+    }
+  }
+}
+
+async function dragGesture(page, recipe, target) {
+  const box = await target.boundingBox({ timeout: 1100 });
+  if (!box) {
+    throw new Error("No object to drag");
+  }
+  const x = box.x + box.width * (recipe.startX ?? 0.62);
+  const y = box.y + box.height * (recipe.startY ?? 0.55);
+  const path = recipe.dragPath ?? [
+    { dx: recipe.dx ?? 72, dy: recipe.dy ?? -52 },
+  ];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  try {
+    for (const point of path) {
+      // Resolve each waypoint only after the previous hover opens its pane.
+      const waypoint = point.selector
+        ? await page
+            .locator(point.selector)
+            .first()
+            .boundingBox({ timeout: 1250 })
+        : undefined;
+      if (point.selector && !waypoint) {
+        throw new Error(`Missing waypoint: ${point.selector}`);
+      }
+      const toX = waypoint ? waypoint.x + waypoint.width / 2 : x + point.dx;
+      const toY = waypoint ? waypoint.y + waypoint.height / 2 : y + point.dy;
+      await page.mouse.move(toX, toY, { steps: 14 });
+      if (point.hold) {
+        await sleep(point.hold);
+      }
+    }
+  } finally {
+    await page.mouse.up();
+  }
+}
+
 async function act(page, recipe) {
   const target = recipe.selector
     ? page.locator(recipe.selector).first()
     : page
-        .getByRole(recipe.role, { name: recipe.name })
+        .getByRole(recipe.role ?? "button", { name: recipe.name })
         .filter({ visible: true })
         .first();
 
@@ -60,7 +122,7 @@ async function act(page, recipe) {
       const stage = page.locator("[data-gallery-capture]");
       const triggers = stage
         .locator(
-          'button[aria-expanded="false"], button[aria-label="Next slide"]'
+          'button[aria-expanded="false"], button[aria-label="Next slide"]',
         )
         .filter({ visible: true });
       if (recipe.useTrigger && (await triggers.count()) > 0) {
@@ -68,7 +130,7 @@ async function act(page, recipe) {
         break;
       }
       const top = await page.evaluate(
-        () => document.documentElement.scrollHeight - innerHeight
+        () => document.documentElement.scrollHeight - innerHeight,
       );
       if (top > 60) {
         await page.mouse.move(480, 450);
@@ -76,8 +138,48 @@ async function act(page, recipe) {
       }
       break;
     }
+    case "attachFiles": {
+      const fixture = new URL(
+        `../apps/docs/public/examples/gallery-art/${recipe.fixture}`,
+        import.meta.url,
+      );
+      await target.setInputFiles(fileURLToPath(fixture), { timeout: 1300 });
+      await clickFollowups(page, recipe);
+      break;
+    }
+    case "curvedTabs": {
+      for (const label of recipe.labels) {
+        const path = page
+          .getByRole("tab", { exact: true, name: label })
+          .locator("[data-corner-hit]");
+        const { x, y } = await path.evaluate((element) => {
+          const point = element.getPointAtLength(
+            element.getTotalLength() * Number(element.dataset.cornerHit),
+          );
+          const screen = point.matrixTransform(element.getScreenCTM());
+          return { x: screen.x, y: screen.y };
+        });
+        await page.mouse.move(x, y, { steps: 12 });
+        await sleep(190);
+        await page.mouse.click(x, y);
+        await sleep(420);
+      }
+      break;
+    }
+    case "paperToss":
+      await dragGesture(page, { dragPath: recipe.missPath }, target);
+      await page.locator('[data-paper-phase="ready"]').waitFor({
+        timeout: 1750,
+      });
+      await sleep(180);
+      await dragGesture(page, recipe, target);
+      break;
     case "click":
+      if (recipe.beforeHovers) {
+        await clickFollowups(page, { thenClicks: recipe.beforeHovers });
+      }
       await target.click({ timeout: 1100 });
+      await clickFollowups(page, recipe);
       break;
     case "focus":
       await target.focus({ timeout: 1400 });
@@ -108,19 +210,20 @@ async function act(page, recipe) {
       }
       await page.mouse.move(
         box.x + box.width * 0.25,
-        box.y + box.height * 0.32
+        box.y + box.height * 0.32,
       );
       await page.mouse.down();
       await page.mouse.move(
         box.x + box.width * 0.62,
         box.y + box.height * 0.64,
-        { steps: 14 }
+        { steps: 14 },
       );
       await page.mouse.up();
       break;
     }
     case "hover":
-      await target.hover({ timeout: 1100 });
+      await target.hover({ position: recipe.hoverAt, timeout: 1100 });
+      await clickFollowups(page, recipe);
       break;
     case "hoverText":
       await page
@@ -145,7 +248,7 @@ async function act(page, recipe) {
         await page.mouse.move(
           box.x + box.width * horizontal,
           box.y + box.height * vertical,
-          { steps: 5 }
+          { steps: 5 },
         );
         await sleep(145);
       }
@@ -156,7 +259,7 @@ async function act(page, recipe) {
       await page
         .locator(
           recipe.selector ??
-            'textarea, input[type="text"], input[type="email"], input:not([type]), [contenteditable="true"]'
+            'textarea, input[type="text"], input[type="email"], input:not([type]), [contenteditable="true"]',
         )
         .filter({ visible: true })
         .first()
@@ -172,7 +275,7 @@ async function act(page, recipe) {
             mimeType: "application/pdf",
             name: "notes.pdf",
           },
-          { timeout: 1100 }
+          { timeout: 1100 },
         );
       break;
     case "key": {
@@ -195,7 +298,7 @@ async function act(page, recipe) {
         await page.mouse.move(
           box ? box.x + (x / 480) * box.width : x,
           box ? box.y + (y / 360) * box.height : y,
-          { steps: 8 }
+          { steps: 8 },
         );
         await sleep(125);
       }
@@ -219,21 +322,10 @@ async function act(page, recipe) {
       await page.locator("input").first().focus({ timeout: 1100 });
       await page.keyboard.type(recipe.name, { delay: 92 });
       break;
-    case "drag": {
-      const box = await target.boundingBox({ timeout: 1100 });
-      if (!box) {
-        throw new Error("No object to drag");
-      }
-      const x = box.x + box.width * 0.62;
-      const y = box.y + box.height * 0.55;
-      await page.mouse.move(x, y);
-      await page.mouse.down();
-      await page.mouse.move(x + (recipe.dx ?? 72), y + (recipe.dy ?? -52), {
-        steps: 14,
-      });
-      await page.mouse.up();
+    case "drag":
+      await dragGesture(page, recipe, target);
+      await clickFollowups(page, recipe);
       break;
-    }
     default:
       throw new Error("No reviewed action");
   }
@@ -245,7 +337,7 @@ async function capture(page, slug, recipe, folder) {
     {
       timeout: 8500,
       waitUntil: "domcontentloaded",
-    }
+    },
   );
   if (!response?.ok()) {
     throw new Error(`HTTP ${response?.status()}`);
@@ -254,7 +346,7 @@ async function capture(page, slug, recipe, folder) {
     .locator("[data-capture-ready]")
     .waitFor({ state: "attached", timeout: 3300 });
   if (recipe.requireWebgl) {
-    await page.locator("[data-gallery-capture] canvas").waitFor({
+    await page.locator("[data-gallery-capture] canvas").first().waitFor({
       timeout: 2400,
     });
   }
@@ -268,20 +360,31 @@ async function capture(page, slug, recipe, folder) {
             (image) =>
               image instanceof HTMLImageElement &&
               image.complete &&
-              image.naturalWidth > 0
+              image.naturalWidth > 0,
           )
         );
       },
       recipe.waitForImages,
-      { timeout: 4500 }
+      { timeout: 4500 },
     );
   }
   if (recipe.kind === "reflow") {
-    await page
-      .locator("[data-responsive-block]")
+    const responsive = page.locator("[data-responsive-block]");
+    await responsive
       .contentFrame()
       .locator("#poster-root, [data-live-demo-preview]")
       .waitFor({ timeout: 3300 });
+    if (recipe.reflowFrom) {
+      await responsive.evaluate((node, width) => {
+        Object.assign(node.style, {
+          left: "50%",
+          maxWidth: "none",
+          position: "absolute",
+          transform: "translateX(-50%)",
+          width: `${width}px`,
+        });
+      }, recipe.reflowFrom);
+    }
     await sleep(450);
   }
   if (recipe.zoom) {
@@ -301,7 +404,11 @@ async function capture(page, slug, recipe, folder) {
   let interactionError;
   while (performance.now() - start < ms) {
     const elapsed = performance.now() - start;
-    if (!interaction && recipe.kind !== "auto" && elapsed >= 420) {
+    if (
+      !interaction &&
+      recipe.kind !== "auto" &&
+      elapsed >= (recipe.actionAt ?? 420)
+    ) {
       interaction = act(page, recipe).catch((error) => {
         interactionError = error;
       });
@@ -313,7 +420,12 @@ async function capture(page, slug, recipe, folder) {
     });
     frames.push(frame);
     await sleep(
-      Math.max(0, start + frames.length * FRAME_MS - performance.now())
+      Math.max(
+        0,
+        start +
+          frames.length * (recipe.frameMs ?? FRAME_MS) -
+          performance.now(),
+      ),
     );
   }
   await interaction;
@@ -350,15 +462,23 @@ async function capture(page, slug, recipe, folder) {
   ]);
   const differences = [
     ...readFileSync(details, "utf8").matchAll(
-      /lavfi\.signalstats\.YAVG=([.\d]+)/g
+      /lavfi\.signalstats\.YAVG=([.\d]+)/g,
     ),
   ].map((match) => Number(match[1]));
   const visibleFrames = differences.filter(
-    (delta) => delta > (recipe.minDelta ?? 0.028)
+    (delta) => delta > (recipe.minDelta ?? 0.028),
   ).length;
   const mp4 = join(folder, "clip.mp4");
   const webp = join(folder, "poster.webp");
-  const poster = recipe.poster === 0 ? 0 : Math.max(0, frames.length - 3);
+  const defaultPoster =
+    recipe.poster === 0 ? 0 : Math.max(0, frames.length - 3);
+  const poster =
+    recipe.posterAtMs === undefined
+      ? defaultPoster
+      : Math.min(
+          frames.length - 1,
+          Math.max(0, Math.round((recipe.posterAtMs * frames.length) / ms)),
+        );
   const hasMotion =
     !interactionError && visibleFrames >= (recipe.minFrames ?? 3);
   if (!(hasMotion || recipe.allowStill)) {
@@ -400,13 +520,13 @@ async function capture(page, slug, recipe, folder) {
   const files = new Set(readdirSync(OUTPUT));
   const clips = [...files]
     .filter(
-      (file) => file.endsWith(".mp4") && files.has(`${file.slice(0, -4)}.webp`)
+      (file) => file.endsWith(".mp4") && files.has(`${file.slice(0, -4)}.webp`),
     )
     .map((file) => file.slice(0, -4))
     .sort((a, b) => a.localeCompare(b, "en"));
   writeFileSync(MANIFEST, `${JSON.stringify(clips, null, 2)}\n`);
   process.stdout.write(
-    `PASS ${slug} ${frames.length} frames, ${visibleFrames} moving, ${readFileSync(mp4).length} bytes\n`
+    `PASS ${slug} ${frames.length} frames, ${visibleFrames} moving, ${readFileSync(mp4).length} bytes\n`,
   );
 }
 
@@ -434,7 +554,8 @@ async function main() {
       (slug) =>
         slug.startsWith("block-") ||
         slug.startsWith("template-") ||
-        recipes.get(slug)?.kind === "reflow"
+        recipes.get(slug)?.kind === "reflow" ||
+        recipes.get(slug)?.wide === true,
     );
     const page = await browser.newPage({
       colorScheme: "light",
@@ -492,7 +613,7 @@ async function main() {
         await capture(page, slug, recipe, folder);
       } catch (error) {
         process.stderr.write(
-          `SKIP ${slug}: ${String(error.message).split("\n")[0]}\n`
+          `SKIP ${slug}: ${String(error.message).split("\n")[0]}\n`,
         );
       } finally {
         rmSync(folder, { recursive: true });
@@ -512,23 +633,31 @@ async function main() {
 }
 
 if (status) {
-  const meta = new URL(
-    "../apps/docs/content/docs/components/meta.json",
-    import.meta.url
-  );
-  const catalogue = JSON.parse(readFileSync(meta, "utf8")).pages.filter(
-    (slug) => slug !== "index" && !slug.startsWith("---")
-  );
+  // Charts are catalogue components with their own docs section.
+  const catalogue = ["components", "charts"]
+    .flatMap(
+      (section) =>
+        JSON.parse(
+          readFileSync(
+            new URL(
+              `../apps/docs/content/docs/${section}/meta.json`,
+              import.meta.url,
+            ),
+            "utf8",
+          ),
+        ).pages,
+    )
+    .filter((slug) => slug !== "index" && !slug.startsWith("---"));
   const pending = catalogue.filter(
     (slug) =>
       !(
         existsSync(new URL(`${slug}.mp4`, OUTPUT)) &&
         existsSync(new URL(`${slug}.webp`, OUTPUT))
-      )
+      ),
   );
   const queued = pending.filter((slug) => recipes.has(slug));
   process.stdout.write(
-    `${catalogue.length - pending.length}/${catalogue.length} recorded\n\nRecipes awaiting a valid clip (${queued.length}):\n${queued.join(" ")}\n\nNeeds a capture recipe (${pending.length - queued.length}):\n${pending.filter((slug) => !recipes.has(slug)).join(" ")}\n`
+    `${catalogue.length - pending.length}/${catalogue.length} recorded\n\nRecipes awaiting a valid clip (${queued.length}):\n${queued.join(" ")}\n\nNeeds a capture recipe (${pending.length - queued.length}):\n${pending.filter((slug) => !recipes.has(slug)).join(" ")}\n`,
   );
 } else if (
   slugs.length > 10 ||

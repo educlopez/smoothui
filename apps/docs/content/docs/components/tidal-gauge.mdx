@@ -1,0 +1,28 @@
+---
+title: Tidal Gauge
+description: A glass gauge with moving water, refracted highlights and a graduated rim.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: tidal-gauge
+---
+
+## Usage
+
+```tsx
+import TidalGauge from "@/components/smoothui/tidal-gauge"
+
+<TidalGauge value={68} label="Storage used" />
+```
+
+Value is a percentage. Set active to false for a still reading. Animation pauses offscreen. For the same water inside your own control or between views, use [Element Flow](/docs/components/element-flow).
+
+Without WebGL, the gauge uses a still of the water material and keeps the fill tied to the current level.
+
+## Accessibility
+
+The root is a named progress bar with a bounded numeric value. Reduced motion stops the waves and updates the level instantly.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/tidal-gauge/index.tsx" name="TidalGaugeProps" />

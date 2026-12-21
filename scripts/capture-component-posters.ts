@@ -11,14 +11,18 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Page } from "@playwright/test";
-import { galleryComponentSlugs } from "./component-poster-slugs";
+import {
+  galleryComponentSlugs,
+  POSTER_SECTIONS,
+} from "./component-poster-slugs";
 import { trimPosterPng } from "./poster-trim";
 
 const ROOT = join(import.meta.dirname, "..");
 const COVERS = join(ROOT, "apps/docs/components/gallery/covers/components");
 const STAGING = join(tmpdir(), "smoothui-posters");
 const MANIFEST = join(ROOT, "apps/docs/components/gallery/component-shots.ts");
-const META = join(ROOT, "apps/docs/content/docs/components/meta.json");
+const metaPath = (section: string) =>
+  join(ROOT, "apps/docs/content/docs", section, "meta.json");
 const BASE_URL = process.env.DOCS_URL ?? "http://localhost:3000";
 
 /**
@@ -114,7 +118,7 @@ const wait = (ms: number) =>
 
 const importName = (slug: string, used: Set<string>): string => {
   const camel = slug.replace(/-([a-z0-9])/g, (_, char: string) =>
-    char.toUpperCase()
+    char.toUpperCase(),
   );
   const base = IDENTIFIER_START.test(camel) ? camel : `shot${camel}`;
   let name = base;
@@ -142,7 +146,7 @@ const writeManifest = (slugs: readonly string[]) => {
     "",
     ...imports.map(
       ({ name, slug }) =>
-        `import ${name} from "./covers/components/${slug}.webp";`
+        `import ${name} from "./covers/components/${slug}.webp";`,
     ),
     "",
     "/**",
@@ -151,7 +155,7 @@ const writeManifest = (slugs: readonly string[]) => {
     " */",
     "export const COMPONENT_SHOTS: Record<string, StaticImageData> = {",
     ...imports.map(({ name, slug }) =>
-      name === slug ? `  ${name},` : `  "${slug}": ${name},`
+      name === slug ? `  ${name},` : `  "${slug}": ${name},`,
     ),
     "};",
     "",
@@ -160,10 +164,13 @@ const writeManifest = (slugs: readonly string[]) => {
   writeFileSync(MANIFEST, lines.join("\n"), "utf8");
 };
 
-const readSlugs = (): string[] => {
-  const meta = JSON.parse(readFileSync(META, "utf8")) as { pages: string[] };
-  return galleryComponentSlugs(meta.pages);
-};
+const readSlugs = (): string[] =>
+  POSTER_SECTIONS.flatMap((section) => {
+    const meta = JSON.parse(readFileSync(metaPath(section), "utf8")) as {
+      pages: string[];
+    };
+    return galleryComponentSlugs(meta.pages);
+  });
 
 const serverIsUp = async (): Promise<boolean> => {
   try {
@@ -224,6 +231,7 @@ const MEASURE_BOUNDS = `(() => {
   let bottom = Number.NEGATIVE_INFINITY;
   let left = Number.POSITIVE_INFINITY;
   let right = Number.NEGATIVE_INFINITY;
+  let canvasBounds;
 
   if (root) {
     const nodes = [root, ...root.querySelectorAll("*")];
@@ -236,6 +244,9 @@ const MEASURE_BOUNDS = `(() => {
         continue;
       }
       if (rect.width > window.innerWidth * 0.92) {
+        if (node instanceof HTMLCanvasElement && !canvasBounds) {
+          canvasBounds = rect;
+        }
         continue;
       }
       top = Math.min(top, rect.top);
@@ -243,6 +254,10 @@ const MEASURE_BOUNDS = `(() => {
       left = Math.min(left, rect.left);
       right = Math.max(right, rect.right);
     }
+  }
+
+  if (!Number.isFinite(top) && canvasBounds) {
+    ({ top, bottom, left, right } = canvasBounds);
   }
 
   return {
@@ -264,7 +279,7 @@ const captureSlug = async (page: Page, slug: string) => {
     {
       timeout: 90_000,
       waitUntil: "domcontentloaded",
-    }
+    },
   );
 
   for (
@@ -293,8 +308,36 @@ const captureSlug = async (page: Page, slug: string) => {
     await wait(SETTLE_MS);
   }
 
+  let interactiveBounds: PosterBounds | undefined;
+  if (rooted && slug === "invoice-pleat") {
+    await page.getByRole("button", { name: "Get invoice" }).click();
+    await page.waitForFunction(
+      () => {
+        const sheet = document.querySelector("[data-invoice-flat]");
+        return sheet && getComputedStyle(sheet).opacity === "1";
+      },
+      undefined,
+      { timeout: 4500 },
+    );
+    interactiveBounds = await page
+      .locator("[data-invoice-flat]")
+      .evaluate((sheet) => {
+        const rect = sheet.getBoundingClientRect();
+        return {
+          bottom: rect.bottom,
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          viewportHeight: innerHeight,
+          viewportWidth: innerWidth,
+        };
+      });
+  }
+  if (rooted && slug === "certificate-stack") {
+    await page.locator('[data-certificate-state="settled"]').waitFor();
+  }
   let bounds: PosterBounds = rooted
-    ? await measure(page)
+    ? (interactiveBounds ?? (await measure(page)))
     : {
         bottom: 0,
         left: 0,
@@ -331,7 +374,7 @@ const captureSlug = async (page: Page, slug: string) => {
         ["-q", "86", "-alpha_q", "100", "-m", "6", png, "-o", webp],
         {
           stdio: "ignore",
-        }
+        },
       );
       encoder.on("error", reject);
       encoder.on("exit", (code) => {
@@ -381,7 +424,7 @@ const main = async () => {
     : targets.filter((slug) => !existsSync(join(COVERS, `${slug}.webp`)));
 
   console.log(
-    `${slugs.length} components, ${pending.length} to capture${force ? " (--force)" : ""}.`
+    `${slugs.length} components, ${pending.length} to capture${force ? " (--force)" : ""}.`,
   );
 
   let server: ChildProcess | undefined;
@@ -401,46 +444,64 @@ const main = async () => {
   try {
     if (pending.length > 0) {
       server = await startServer();
-      const browser = await chromium.launch({
-        args: ["--enable-webgl", "--ignore-gpu-blocklist", "--use-gl=angle"],
+      const serverProcess = await chromium.launchServer({
+        args: [
+          "--enable-webgl",
+          "--ignore-gpu-blocklist",
+          "--use-gl=angle",
+          "--enable-unsafe-swiftshader",
+        ],
+        channel: process.env.POSTER_CHANNEL || undefined,
+        timeout: 10_000,
       });
-      const context = await browser.newContext({
-        colorScheme: "light",
-        deviceScaleFactor: 2,
-        reducedMotion: "no-preference",
-        viewport: POSTER_VIEWPORT,
-      });
-
-      let cursor = 0;
-      const worker = async () => {
-        const page = await context.newPage();
-        while (cursor < pending.length) {
-          const index = cursor;
-          cursor += 1;
-          const slug = pending[index];
-          if (!slug) {
-            continue;
-          }
-          try {
-            await captureSlug(page, slug);
-            console.log(`  ${index + 1}/${pending.length} ${slug}`);
-          } catch (error) {
-            const message =
-              error instanceof Error ? error.message : String(error);
-            console.error(`  failed ${slug}: ${message}`);
-            failed.push(slug);
-          }
-        }
-        await page.close();
-      };
-
-      await Promise.all(
-        Array.from({ length: Math.min(CONCURRENCY, pending.length) }, () =>
-          worker()
-        )
+      const timer = setTimeout(
+        () => serverProcess.process().kill("SIGKILL"),
+        Math.max(60_000, pending.length * 15_000),
       );
+      try {
+        const browser = await chromium.connect(serverProcess.wsEndpoint(), {
+          timeout: 8000,
+        });
+        const context = await browser.newContext({
+          colorScheme: "light",
+          deviceScaleFactor: 2,
+          reducedMotion: "no-preference",
+          viewport: POSTER_VIEWPORT,
+        });
 
-      await browser.close();
+        let cursor = 0;
+        const worker = async () => {
+          const page = await context.newPage();
+          while (cursor < pending.length) {
+            const index = cursor;
+            cursor += 1;
+            const slug = pending[index];
+            if (!slug) {
+              continue;
+            }
+            try {
+              await captureSlug(page, slug);
+              console.log(`  ${index + 1}/${pending.length} ${slug}`);
+            } catch (error) {
+              const message =
+                error instanceof Error ? error.message : String(error);
+              console.error(`  failed ${slug}: ${message}`);
+              failed.push(slug);
+            }
+          }
+          await page.close();
+        };
+
+        await Promise.all(
+          Array.from({ length: Math.min(CONCURRENCY, pending.length) }, () =>
+            worker(),
+          ),
+        );
+
+        await browser.close();
+      } finally {
+        await serverProcess.close().finally(() => clearTimeout(timer));
+      }
       for (const file of readdirSync(STAGING)) {
         if (!file.endsWith(".webp")) {
           continue;
@@ -454,14 +515,14 @@ const main = async () => {
   }
 
   const missing = slugs.filter(
-    (slug) => !existsSync(join(COVERS, `${slug}.webp`))
+    (slug) => !existsSync(join(COVERS, `${slug}.webp`)),
   );
 
   console.log(`Manifest written to ${MANIFEST}`);
 
   if (failed.length > 0 || (only === undefined && missing.length > 0)) {
     console.error(
-      `Missing posters: ${(failed.length > 0 ? failed : missing).join(", ")}`
+      `Missing posters: ${(failed.length > 0 ? failed : missing).join(", ")}`,
     );
     process.exit(1);
   }

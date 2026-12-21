@@ -1,71 +1,54 @@
-const LOCAL_ART = "/examples/gallery-art";
+import { natureScene, sceneById } from "@smoothui/data/scenes";
+
+const natureArt = (id: string) => {
+  const { alt, src } = natureScene(id);
+  return { alt, src };
+};
+
+const eventArt = (id: string) => {
+  const item = sceneById(id);
+  if (!item) {
+    throw new Error(`Missing event collection image: ${id}`);
+  }
+  return { alt: item.alt, src: item.src };
+};
 
 export const GALLERY_ART = {
-  alpine: {
-    alt: "Alpine peaks above a sunlit valley",
-    src: `${LOCAL_ART}/alpine-dawn.webp`,
-  },
-  canyon: {
-    alt: "Orange light falling into a canyon",
-    src: "/images/figma/bg-9.webp",
-  },
-  cinema: {
-    alt: "Open-air cinema under garden lights",
-    src: `${LOCAL_ART}/open-air-cinema.webp`,
-  },
-  coast: {
-    alt: "Foaming surf on a black-sand coast",
-    src: `${LOCAL_ART}/volcanic-coast.webp`,
-  },
-  cove: {
-    alt: "Warm sandstone cliffs above a calm cove",
-    src: `${LOCAL_ART}/tidal-cove.webp`,
-  },
-  dawn: {
-    alt: "Surfers walking towards the ocean at sunrise",
-    src: `${LOCAL_ART}/dawn-patrol.webp`,
-  },
-  dunes: { alt: "Pink dunes at dusk", src: "/hero/pink-dunes.jpg" },
-  estuary: {
-    alt: "Birds above a green estuary",
-    src: "/scenes/why-choose.webp",
-  },
-  forest: {
-    alt: "Warm sunbeams between evergreen trees",
-    src: `${LOCAL_ART}/emerald-forest.webp`,
-  },
-  glacier: {
-    alt: "Pale icebergs in a calm lagoon",
-    src: `${LOCAL_ART}/glacial-lagoon.webp`,
-  },
-  meadow: {
-    alt: "A meadow under an open sky",
-    src: "/scenes/skill-meadow.webp",
-  },
-  river: {
-    alt: "A turquoise river winding through sandstone",
-    src: `${LOCAL_ART}/turquoise-canyon.webp`,
-  },
-  supper: {
-    alt: "Candlelit tables in an open courtyard",
-    src: `${LOCAL_ART}/supper-club.webp`,
-  },
-  terraces: {
-    alt: "Olive and gold rice terraces",
-    src: `${LOCAL_ART}/emerald-terraces.webp`,
-  },
-  terracotta: {
-    alt: "Wind-shaped terracotta dunes",
-    src: `${LOCAL_ART}/terracotta-dunes.webp`,
-  },
-  wind: {
-    alt: "Wind turbine beneath a blue sky",
-    src: "/images/figma/bg-5.webp",
-  },
-  yoga: {
-    alt: "Sunrise yoga on a terrace above the sea",
-    src: `${LOCAL_ART}/sunrise-yoga.webp`,
-  },
+  alpine: natureArt("alpine-dawn"),
+  autumnPath: natureArt("autumn-path"),
+  cinema: eventArt("open-air-cinema"),
+  cloudForest: natureArt("cloud-forest"),
+  coast: natureArt("volcanic-coast"),
+  coastalCurve: natureArt("coastal-curve"),
+  cove: natureArt("tidal-cove"),
+  dawn: eventArt("dawn-patrol"),
+  forest: natureArt("emerald-forest"),
+  glacier: natureArt("glacial-lagoon"),
+  glacierFace: natureArt("glacier-face"),
+  goldenHeadland: natureArt("golden-headland"),
+  goldenMeadow: natureArt("golden-meadow"),
+  inkTide: natureArt("ink-tide"),
+  mirroredPeak: natureArt("mirrored-peak"),
+  mossWaterfall: natureArt("moss-waterfall"),
+  poppyField: natureArt("poppy-field"),
+  redEscarpment: natureArt("red-escarpment"),
+  river: natureArt("turquoise-canyon"),
+  roseIce: natureArt("rose-ice"),
+  roseSlot: natureArt("rose-slot"),
+  sandstoneWindow: natureArt("sandstone-window"),
+  sapphireLake: natureArt("sapphire-lake"),
+  shoreFoam: natureArt("shore-foam"),
+  striatedDunes: natureArt("striated-dunes"),
+  summit: natureArt("summit-clouds"),
+  sunlitGrove: natureArt("sunlit-grove"),
+  supper: eventArt("supper-club"),
+  terraces: natureArt("emerald-terraces"),
+  terracotta: natureArt("terracotta-dunes"),
+  turquoiseFalls: natureArt("turquoise-falls"),
+  waterfall: natureArt("mist-waterfall"),
+  winter: natureArt("winter-river"),
+  winterCascade: natureArt("winter-cascade"),
+  yoga: eventArt("sunrise-yoga"),
 } as const;
 
 export type GalleryArtwork = keyof typeof GALLERY_ART;

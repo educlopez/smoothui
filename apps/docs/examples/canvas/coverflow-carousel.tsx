@@ -2,6 +2,7 @@
 
 import type { CoverflowCarouselItem } from "@repo/smoothui/components/coverflow-carousel";
 import CoverflowCarousel from "@repo/smoothui/components/coverflow-carousel";
+import { SATURATED_ACRYLIC as art } from "../shared/demo-art";
 
 /** Autoplay pace. The component owns the timer; this only sets the tempo. */
 const AUTOPLAY_MS = 2600;
@@ -13,26 +14,9 @@ const AUTOPLAY_MS = 2600;
 const STAGE_WIDTH = 560;
 const STAGE_SCALE = 0.6;
 
-const items: CoverflowCarouselItem[] = [
-  {
-    alt: "Amber and violet abstract color fields",
-    id: "amber-violet",
-    image:
-      "https://ik.imagekit.io/16u211libb/smoothui/scenes/amber-violet.webp?tr=w-600,h-500,f-auto",
-  },
-  {
-    alt: "Cobalt blue and pink abstract color fields",
-    id: "cobalt-pink",
-    image:
-      "https://ik.imagekit.io/16u211libb/smoothui/scenes/cobalt-pink.webp?tr=w-600,h-500,f-auto",
-  },
-  {
-    alt: "Coral and lavender abstract color fields",
-    id: "coral-lavender",
-    image:
-      "https://ik.imagekit.io/16u211libb/smoothui/scenes/coral-lavender.webp?tr=w-600,h-500,f-auto",
-  },
-];
+const items: CoverflowCarouselItem[] = [art[0], art[8], art[4]].map(
+  ({ alt, src }) => ({ alt, id: src, image: src }),
+);
 
 /**
  * Three covers, not five: at tile size a longer deck collapses into a smear of

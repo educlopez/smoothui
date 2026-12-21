@@ -1,0 +1,106 @@
+---
+title: Profit Loss Line
+description: "A line that takes the positive role above a baseline and the negative role below it, split exactly where it crosses."
+icon: ChartSpline
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: profit-loss-line
+---
+
+## Usage
+
+```tsx
+import { ChartGrid, ChartTooltip, ChartXAxis, ChartYAxis } from "@repo/smoothui/components/chart";
+import LineChart from "@repo/smoothui/components/line-chart";
+import ProfitLossLine, {
+  ProfitLossLegend,
+  ProfitLossLegendHoverProvider,
+} from "@repo/smoothui/components/profit-loss-line";
+
+<ProfitLossLegendHoverProvider>
+  <LineChart aria-label="Weekly net result" data={rows} summary="A loss in winter, a profit from spring.">
+    <ChartGrid />
+    <ProfitLossLine dataKey="balance" name="Net result" />
+    <ChartXAxis />
+    <ChartYAxis />
+    <ChartTooltip />
+    <ProfitLossLegend />
+  </LineChart>
+</ProfitLossLegendHoverProvider>
+```
+
+`ProfitLossLine` is a series part: put it in a `LineChart` or `ComposedChart`. It registers its own series, so no hidden `Line` is needed. `baseline` moves the split from zero to any value, such as a budget. `ProfitLossLegend` names both sides; inside `ProfitLossLegendHoverProvider`, hovering one side of the legend dims the other side of the line.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the plot as one group |
+| Arrow keys | Move to the previous or next point |
+| `Home` / `End` | Jump to the first or last point |
+| `Escape` | Clears the active point |
+
+### Screen Reader
+
+- The plot is a `role="group"` named by `aria-label` and described by `summary`, so give every chart both.
+- A polite live region (`role="status"`) reads the active point as you move: its x value and the line's value there.
+- The SVG marks are `aria-hidden`; the tooltip repeats what the live region already says.
+- Loading, empty and error states replace the plot with a labelled state, and the error state has a retry button.
+
+### Reduced Motion
+
+Under `prefers-reduced-motion` the chart renders at rest: no reveal, no morph between data sets and no hover easing. The legend's hover dimming is instant.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a mark's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice. `positiveFill` and `negativeFill` paint the area between the line and the baseline on each side.
+
+**Dither.** Two linear `ChartDitherPattern`s, dense away from the baseline on each side:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<LineChart data={rows}>
+  <ChartDitherPattern color="positive" direction="down" from={0.85} id="profit" kind="linear" to={0} />
+  <ChartDitherPattern color="negative" direction="up" from={0.85} id="loss" kind="linear" to={0} />
+  <ProfitLossLine dataKey="balance" negativeFill="url(#loss)" positiveFill="url(#profit)" />
+</LineChart>;
+```
+
+**Pattern.** A `PatternPreset` per side:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<LineChart data={rows}>
+  <PatternPreset color="positive" id="profit" opacity={0.6} preset="diagonal-up" />
+  <PatternPreset color="negative" id="loss" opacity={0.6} preset="diagonal-down" />
+  <ProfitLossLine dataKey="balance" negativeFill="url(#loss)" positiveFill="url(#profit)" />
+</LineChart>;
+```
+
+**Shader reveal.** `ChartShaderReveal` rides the chart's reveal with a WebGL light, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import ChartShaderReveal from "@repo/smoothui/components/chart-shader-reveal";
+
+<LineChart data={rows}>
+  <ProfitLossLine dataKey="balance" />
+  <ChartShaderReveal blend="normal" effect="aurora" />
+</LineChart>;
+```
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/profit-loss-line/index.tsx"
+  name="ProfitLossLineProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/profit-loss-line/index.tsx"
+  name="ProfitLossLegendProps"
+/>

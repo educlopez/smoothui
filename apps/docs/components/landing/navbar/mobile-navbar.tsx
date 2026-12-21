@@ -7,11 +7,13 @@ import Link from "next/link";
 import {
   IconBoltFill24,
   IconBoxFill24,
+  IconChartLine2Fill24,
   IconColorPaletteFill24,
   IconCompassFill24,
   IconGrid2Fill24,
   IconHeartFill24,
   IconLayersFill24,
+  IconMediaPlayFill24,
   IconMenuFill24,
   IconSparkleFill24,
   IconTextFill24,
@@ -63,7 +65,7 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
 
   return (
     <div className={cn("mobile-navbar", className)}>
-      <div className="mobile-navbar-header">
+      <div className="mobile-navbar-header overlay-surface portfolio-float-surface rounded-lg border border-border bg-popover text-popover-foreground">
         <a className="flex gap-2" href="/">
           <Logo />
         </a>
@@ -91,7 +93,7 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
                 ? { opacity: 1 }
                 : { opacity: 1, scale: 1, y: 0 }
             }
-            className="mobile-navbar-menu"
+            className="mobile-navbar-menu overlay-surface portfolio-float-surface bg-popover text-popover-foreground"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
@@ -149,6 +151,12 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
                 >
                   <IconGrid2Fill24 size={16} />
                   UI Components
+                </Link>
+                <Link className="mobile-navbar-link" href="/docs/transitions">
+                  <IconGrid2Fill24 size={16} /> Transitions
+                </Link>
+                <Link className="mobile-navbar-link" href="/docs/charts">
+                  <IconChartLine2Fill24 size={16} /> Charts
                 </Link>
               </div>
             </motion.div>
@@ -220,6 +228,16 @@ export function MobileNavbar({ className }: MobileNavbarProps) {
                 </Link>
               </div>
             </motion.div>
+
+            <div className="mobile-navbar-section" data-nav-section="sounds">
+              <Link
+                className="mobile-navbar-link focus-ring min-h-10 outline-none"
+                href="/sounds"
+              >
+                <IconMediaPlayFill24 aria-hidden size={16} />
+                Sounds
+              </Link>
+            </div>
 
             <motion.div
               animate={

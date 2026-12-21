@@ -180,8 +180,7 @@ div.reading-veil {
   --docs-panel-inset: 0.25rem;
   --docs-panel-radius: var(--radius);
   --docs-control-radius: calc(
-    var(--docs-panel-radius) -
-    var(--docs-panel-inset)
+    var(--docs-panel-radius) - var(--docs-panel-inset)
   );
   --docs-hairline: var(--color-border);
   font-family: var(--font-allo), system-ui, sans-serif;
@@ -423,28 +422,6 @@ div.reading-veil {
   letter-spacing: 0.025em;
 }
 
-/* The search is portaled beside the notebook, so it needs the document scope. */
-:root:has(.docs-type) [role="dialog"]:has(input[placeholder="Search"]) {
-  border: 0;
-  border-radius: var(--radius);
-  box-shadow: 0 16px 40px -12px
-    color-mix(in oklab, var(--color-foreground) 23%, transparent);
-}
-
-:root:has(.docs-type) [role="dialog"]:has(input[placeholder="Search"]) input {
-  font-size: 1rem;
-}
-
-:root:has(.docs-type) .docs-changelog-popover {
-  box-shadow: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root:has(.docs-type) [role="dialog"]:has(input[placeholder="Search"]) {
-    animation: none;
-  }
-}
-
 .docs-type figure.shiki {
   border-radius: var(--docs-panel-radius);
   box-shadow: none;
@@ -499,6 +476,59 @@ div.reading-veil {
   :where(.docs-layout-search, #nd-toc a, .docs-sidebar a):focus-visible {
   outline: 2px solid var(--color-ring);
   outline-offset: -2px;
+}
+
+.docs-change-badge {
+  --tint: var(--color-brand);
+  --wash: color-mix(in oklch, var(--tint) 14%, var(--color-card));
+  --edge: color-mix(in oklch, var(--tint) 52%, var(--color-card));
+  --glint: color-mix(in oklch, var(--tint) 15%, var(--color-card));
+  color: color-mix(in oklch, var(--tint) 52%, var(--color-smooth-1000));
+  background:
+    linear-gradient(var(--wash), var(--wash)) padding-box,
+    linear-gradient(
+        125deg,
+        var(--edge) 8%,
+        var(--glint) 32%,
+        var(--edge) 62%,
+        var(--glint) 92%
+      )
+      border-box;
+}
+
+.docs-change-badge[data-change="Updated"] {
+  --tint: color-mix(in oklch, var(--color-warning) 74%, var(--color-brand));
+}
+
+.docs-change-badge > span {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Keep the notebook section switcher available below the list on small screens. */
+.docs-sidebar > div:has(> [data-component-filters]) {
+  display: contents;
+}
+.docs-sidebar > div > [data-component-filters] {
+  width: 100%;
+}
+.docs-sidebar
+  > div:has(> [data-component-filters])
+  > button[aria-haspopup="dialog"] {
+  order: 10;
+  width: calc(100% - 2rem);
+  margin: 0.75rem 1rem;
+}
+.docs-sidebar
+  > div:has(> [data-component-filters])
+  > button[aria-haspopup="dialog"]
+  p
+  + p {
+  display: none;
+}
+.docs-sidebar
+  > div:has(> [data-component-filters])
+  > button:not([aria-haspopup]) {
+  margin: 0.5rem 1rem 0 auto;
 }
 
 .docs-sidebar [data-radix-scroll-area-viewport] > div {

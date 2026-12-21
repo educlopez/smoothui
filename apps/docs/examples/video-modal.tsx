@@ -1,6 +1,7 @@
 "use client";
 
 import VideoModal from "@repo/smoothui/components/video-modal";
+import { natureScene } from "@smoothui/data/scenes";
 
 const SAMPLE_VIDEO_SRC =
   "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
@@ -16,7 +17,7 @@ export default function VideoModalDemo() {
             srcLang: "en",
           },
         ]}
-        poster="https://ik.imagekit.io/16u211libb/smoothui/scenes/amber-violet.webp?tr=w-1280,h-720,f-auto"
+        poster={natureScene("summit-clouds").src}
         src={SAMPLE_VIDEO_SRC}
         thumbnailAspect="16/9"
         title="Bigger Blazes — product trailer"

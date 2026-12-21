@@ -1,6 +1,5 @@
 "use client";
 
-import { AddToKitButton } from "@docs/components/add-to-kit-button";
 import { MotionLogo } from "@docs/components/landing/logos/motion-logo";
 import { ReactLogo } from "@docs/components/landing/logos/react-logo";
 import { TailwindLogo } from "@docs/components/landing/logos/tailwind-logo";
@@ -102,7 +101,6 @@ export const TemplateShowcase = ({
                 <SquareArrowOutUpRight aria-hidden="true" size={14} />
               </Link>
             </Button>
-            <AddToKitButton slug={installer} title={title} />
           </div>
           {updatedAt ? (
             <p className="mt-3 text-muted-foreground text-xs">
@@ -122,7 +120,7 @@ export const TemplateShowcase = ({
             <figure
               className={cn(
                 "flex min-w-0 flex-col gap-3",
-                shot.narrow ? "md:shrink-0" : "md:min-w-0 md:flex-1"
+                shot.narrow ? "md:shrink-0" : "md:min-w-0 md:flex-1",
               )}
               key={shot.alt}
             >
@@ -152,7 +150,7 @@ export const TemplateShowcase = ({
           <div
             className={cn(
               "px-0 text-center sm:px-6",
-              index > 0 && "sm:border-l"
+              index > 0 && "sm:border-l",
             )}
             key={fact.title}
           >

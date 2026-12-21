@@ -66,6 +66,11 @@ const getPriority = (url: string): number => {
     return popularComponents.has(slug) ? 0.7 : 0.6;
   }
 
+  // Chart pages
+  if (url.startsWith("/docs/charts")) {
+    return url === "/docs/charts" ? 0.8 : 0.6;
+  }
+
   // Primitive pages (owned headless layer)
   if (url.startsWith("/docs/primitives")) {
     return url === "/docs/primitives" ? 0.8 : 0.7;
@@ -107,7 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           lastModified: lastModified ? new Date(lastModified) : undefined,
           priority: getPriority(page.url),
           url: url(page.url),
-        }) as MetadataRoute.Sitemap[number]
+        }) as MetadataRoute.Sitemap[number],
     ),
     {
       changeFrequency: "weekly",
@@ -119,6 +124,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
       url: url("/playground"),
     },
+    { changeFrequency: "monthly", priority: 0.6, url: url("/sounds") },
     ...blogSource.getPages().map(
       (post) =>
         ({
@@ -128,7 +134,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             : undefined,
           priority: 0.6,
           url: url(post.url),
-        }) as MetadataRoute.Sitemap[number]
+        }) as MetadataRoute.Sitemap[number],
     ),
   ];
 }

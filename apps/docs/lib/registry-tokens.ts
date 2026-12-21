@@ -36,6 +36,10 @@ const CONSTANT_TOKENS: Record<string, string> = {
   // Foreground on brand and destructive fills. White on the brand pink is about
   // 3:1 and is a deliberate brand decision, so the value is pinned.
   "on-brand": "#fff",
+  "scan-core": "oklch(0.625565 0.193340 23.02607)",
+  "scan-glow": "oklch(0.712800 0.164615 20.81758)",
+  "scan-mid": "oklch(0.843381 0.073251 18.71675)",
+  "scan-tail": "oklch(0.913253 0.041373 17.93498)",
 };
 
 const SMOOTH_STEPS = [
@@ -58,6 +62,16 @@ const MODE_TOKENS: Record<string, { dark: string; light: string }> = {
     dark: "oklch(0.72 0.2 352.53)",
     light: "oklch(0.54 0.2 352.53)",
   },
+  // Chart series palette (chart-1 is the brand pink). Mirrors smoothui.css.
+  "chart-1": {
+    dark: "var(--color-brand)",
+    light: "var(--color-brand-secondary)",
+  },
+  "chart-2": { dark: "oklch(0.7 0.15 250)", light: "oklch(0.52 0.19 258)" },
+  "chart-3": { dark: "oklch(0.8 0.15 72)", light: "oklch(0.68 0.16 58)" },
+  "chart-4": { dark: "oklch(0.82 0.1 190)", light: "oklch(0.6 0.1 195)" },
+  "chart-5": { dark: "oklch(0.58 0.17 298)", light: "oklch(0.42 0.15 300)" },
+  "chart-6": { dark: "oklch(0.9 0.12 125)", light: "oklch(0.5 0.09 140)" },
   // Dark mode lifts the destructive fill for `text-destructive`, so its
   // foreground flips to dark ink (6.3:1 instead of white at 2.9:1).
   "destructive-fg": { dark: "oklch(0.2 0 0)", light: "#fff" },
@@ -85,7 +99,7 @@ const MODE_TOKENS: Record<string, { dark: string; light: string }> = {
     SMOOTH_STEPS.map((step) => [
       `smooth-${step}`,
       { dark: DARK_SCALE[step], light: LIGHT_SCALE[step] },
-    ])
+    ]),
   ),
 };
 
@@ -202,12 +216,12 @@ const UTILITY_PREFIXES = [
 
 const tokenUsageRegex = (token: string): RegExp =>
   new RegExp(
-    `var\\(\\s*--color-${token}\\s*[,)]|(?<![\\w-])(?:${UTILITY_PREFIXES.join("|")})-${token}(?![\\w-])`
+    `var\\(\\s*--color-${token}\\s*[,)]|(?<![\\w-])(?:${UTILITY_PREFIXES.join("|")})-${token}(?![\\w-])`,
   );
 
 // Longest first so `brand-secondary` is not reported as `brand`.
 const TOKENS_BY_SPECIFICITY = [...DECLARED_TOKENS].sort(
-  (a, b) => b.length - a.length
+  (a, b) => b.length - a.length,
 );
 
 const utilityUsageRegex = (name: string): RegExp =>
@@ -220,10 +234,10 @@ const utilityUsageRegex = (name: string): RegExp =>
  */
 export const collectUsedTokens = (content: string): string[] => [
   ...TOKENS_BY_SPECIFICITY.filter((token) =>
-    tokenUsageRegex(token).test(content)
+    tokenUsageRegex(token).test(content),
   ),
   ...Object.keys(SHARED_UTILITIES).filter((name) =>
-    utilityUsageRegex(name).test(content)
+    utilityUsageRegex(name).test(content),
   ),
 ];
 
@@ -255,7 +269,7 @@ export const getTokensItem = (): RegistryItem => {
       Object.entries(SHARED_UTILITIES).map(([name, rules]) => [
         `@utility ${name}`,
         rules,
-      ])
+      ]),
     ) as RegistryItem["css"],
     cssVars: { dark, light, theme },
     description:

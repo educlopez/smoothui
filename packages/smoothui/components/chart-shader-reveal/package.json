@@ -1,0 +1,42 @@
+{
+  "name": "@repo/chart-shader-reveal",
+  "description": "Opt-in WebGL light that rides the reveal of any chart (aurora, strings, electric, glitch, matrix), coloured from chart roles, then wakes around the pointer. ChartShaderReveal for line and area, ShaderReveal for every other chart. Renders nothing without WebGL or under reduced motion.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "shader",
+      "webgl",
+      "reveal",
+      "glow",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Landing or demo chart where the reveal is a moment",
+      "Launch report hero chart"
+    ],
+    "compositionHints": [
+      "Add ChartShaderReveal as a child of LineChart or AreaChart, or ShaderReveal as a child of any other chart; remove it to turn the effect off",
+      "Set fill={false} on line charts so only the strokes are lit",
+      "Never on a working dashboard"
+    ],
+    "hasReducedMotion": true
+  }
+}

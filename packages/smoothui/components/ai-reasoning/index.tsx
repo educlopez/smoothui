@@ -2,8 +2,9 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { ChevronRight } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -49,7 +50,7 @@ const AIReasoning = ({
   duration,
   isStreaming = false,
 }: AIReasoningProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [isOpen, setIsOpen] = useState(defaultOpen ?? isStreaming);
   // Once someone opens or closes it by hand, stop deciding for them.
   const [isUserControlled, setIsUserControlled] = useState(false);

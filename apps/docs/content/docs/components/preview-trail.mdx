@@ -1,0 +1,28 @@
+---
+title: Preview Trail
+description: A link that reveals a trailing stack of miniature image windows.
+icon: Image
+dependencies:
+  - motion.dev
+installer: preview-trail
+---
+
+## Usage
+
+```tsx
+import PreviewTrail from "@/components/smoothui/preview-trail"
+
+<PreviewTrail href="/work" previews={["/coast.webp", "/mountain.webp"]}>
+  Selected work
+</PreviewTrail>
+```
+
+Leave room for the preview to the left of the link. In containers narrower than 510px the windows appear above it. For the colour-only effect, use [Spectrum Link](/docs/components/spectrum-link).
+
+## Accessibility
+
+Keyboard focus shows the same preview. Images are decorative, so give the link a descriptive label. Touch opens the link directly. Reduced motion shows one still window.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/preview-trail/index.tsx" name="PreviewTrailProps" />

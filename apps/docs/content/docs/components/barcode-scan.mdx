@@ -1,0 +1,32 @@
+---
+title: Barcode Scan
+description: Sweep a red laser across text and printed bars, then flash four registration corners on activation.
+icon: ScanLine
+dependencies:
+  - motion.dev
+installer: barcode-scan
+---
+
+## Usage
+
+```tsx
+import BarcodeScan from "@/components/smoothui/barcode-scan"
+
+<BarcodeScan label="checkout" code="42.08.17.26" onClick={handleCheckout} />
+```
+
+Hover moves the beam vertically. Clicking or tapping flashes the four corners without starting a second sweep. The printed bars are decorative, not a barcode encoder.
+
+## Reuse the beam
+
+Import `ScanBeam` from the same registry item. Its `position` accepts a number or a Motion value between zero and one. Set `trail="above"` for a downward image sweep, as in [Image Generation Panel](/docs/components/image-generation-panel).
+
+## Accessibility
+
+This is a native button: Enter and Space trigger the same confirmation as a click or tap. With reduced motion, the corners fade without scaling and the beam has no tracking transition.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/barcode-scan/index.tsx" name="BarcodeScanProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/barcode-scan/beam.tsx" name="ScanBeamProps" />

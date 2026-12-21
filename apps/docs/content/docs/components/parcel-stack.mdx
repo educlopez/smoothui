@@ -1,0 +1,44 @@
+---
+title: Parcel Stack
+description: Sweep a stack of cardboard parcels with animated ink, shipping labels and iridescent stickers.
+icon: Box
+dependencies:
+  - threejs.org
+  - rapier.rs
+  - motion.dev
+installer: parcel-stack
+---
+
+## Usage
+
+Sweep the pointer across the boxes without clicking. A faster sweep applies a stronger push where it meets the cardboard. On touch, start on a parcel and move your finger to push it. The boxes keep their momentum when you let go.
+
+```tsx
+import ParcelStack from "@/components/smoothui/parcel-stack";
+
+<ParcelStack
+  cartonColor="#d2a37d"
+  rows={[
+    [
+      { front: "label", code: "MAD", label: "STUDIO NORTH", sticker: "foil" },
+      { front: "mascot", sticker: { text: "FRAGILE" } },
+      { front: "plain", sticker: "none" },
+    ],
+    [{ front: "mascot" }, { front: "label", code: "CPH" }],
+    [{ front: "mascot", sticker: "foil" }],
+  ]}
+/>;
+```
+
+Rows run from bottom to top. Upper rows are centered and cannot be wider than the row below. Omit `rows` for the four-tier stack. Each parcel can show a shipping label, the mascot, or plain cardboard; stickers can be foil, paper with custom text, or hidden.
+
+The default mascot is the SmoothUI logomark. Its eyes follow the pointer across its face, blink at rest and react to impacts. Pass `mark={false}` to remove it or supply `silhouette`, `mouth` and two `eyes` SVG paths in a 512 × 512 coordinate system. Center the eyes around y=256 and the mouth around (248, 371) for the default expression pivots.
+
+## Accessibility
+
+The live stack has a scene label and two native controls: **Nudge parcel** and **Rebuild stack**. If you supply custom `controls`, keep both actions reachable by keyboard. An inline, static illustration shows the configured stack when WebGL is unavailable or reduced motion is enabled; it does not fetch logo assets.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/parcel-stack/index.tsx"
+  name="ParcelStackProps"
+/>

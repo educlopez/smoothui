@@ -1,16 +1,17 @@
 import { AISection } from "@docs/components/landing/ai-section";
-import { BlockCategories } from "@docs/components/landing/block-categories";
+import {
+  BlockCategories,
+  TemplateShowcase,
+} from "@docs/components/landing/block-categories";
 import { ComponentsSlideshow } from "@docs/components/landing/components-slideshow";
-import { Coverage } from "@docs/components/landing/coverage";
 import { ExploreSections } from "@docs/components/landing/explore-sections";
 import { FaqSchema } from "@docs/components/landing/faq-schema";
 import { FAQ } from "@docs/components/landing/faqs";
 import { Features } from "@docs/components/landing/features";
 import Footer from "@docs/components/landing/footer";
 import { Hero } from "@docs/components/landing/hero";
-import { LatestPosts } from "@docs/components/landing/latest-posts";
 import { SkillsSection } from "@docs/components/landing/skills-section";
-import { SocialProof } from "@docs/components/landing/social-proof";
+import { SoundPreview } from "@docs/components/landing/sound-preview";
 import { WhatTheySay } from "@docs/components/landing/what-they-say";
 import type { Metadata } from "next";
 import { type ReactNode, Suspense } from "react";
@@ -30,7 +31,10 @@ function LandingBand({
 }) {
   return (
     <div className={muted ? "w-full bg-primary" : "w-full bg-background"}>
-      <div className="mx-auto w-full max-w-7xl [&>section]:bg-transparent">
+      <div
+        className="mx-auto w-(--landing-measure) [&>section]:bg-transparent [&>section]:px-0 [&>section]:py-16 md:[&>section]:py-24"
+        data-landing-rail=""
+      >
         {children}
       </div>
     </div>
@@ -53,9 +57,11 @@ export default function Home() {
     <>
       <FaqSchema />
       <div className="w-full bg-background">
-        <Hero />
-        <div className="mx-auto w-full max-w-7xl [&>section]:bg-transparent">
-          <SocialProof />
+        <Hero background="ember" />
+        <div
+          className="mx-auto w-(--landing-measure) [&>section]:bg-transparent [&>section]:px-0 [&>section]:py-16 md:[&>section]:py-24"
+          data-landing-rail=""
+        >
           <Suspense fallback={<SectionSkeleton minHeight="600px" />}>
             <ComponentsSlideshow />
           </Suspense>
@@ -68,25 +74,27 @@ export default function Home() {
       <LandingBand>
         <BlockCategories />
       </LandingBand>
+      <LandingBand>
+        <TemplateShowcase />
+      </LandingBand>
       <LandingBand muted>
         <AISection />
       </LandingBand>
-      <SkillsSection />
+      <LandingBand>
+        <SkillsSection />
+      </LandingBand>
+      <LandingBand>
+        <SoundPreview />
+      </LandingBand>
       <LandingBand muted>
         <Suspense fallback={<SectionSkeleton minHeight="700px" />}>
           <WhatTheySay />
         </Suspense>
       </LandingBand>
       <LandingBand>
-        <Coverage />
         <FAQ />
       </LandingBand>
-      <LandingBand>
-        <Suspense fallback={<SectionSkeleton minHeight="500px" />}>
-          <LatestPosts />
-        </Suspense>
-      </LandingBand>
-      <Footer showOssBadge />
+      <Footer landing showOssBadge />
     </>
   );
 }

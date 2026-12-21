@@ -34,7 +34,7 @@ describe("registry aliases", () => {
       expect(resolveRegistryName(from)).toBe(to);
     }
     expect(LEGACY_REGISTRY_NAMES).toEqual(
-      expect.arrayContaining(Object.keys(REQUIRED_ALIASES))
+      expect.arrayContaining(Object.keys(REQUIRED_ALIASES)),
     );
   });
 
@@ -58,8 +58,26 @@ describe("docs redirects", () => {
 
   it("sends matrix-card to the components index", () => {
     expect(
-      resolveRedirectChain("/docs/components/matrix-card", redirects)
+      resolveRedirectChain("/docs/components/matrix-card", redirects),
     ).toEqual({ hops: 1, url: "/docs/components" });
+  });
+
+  it.each([
+    ["contribution-graph", "heatmap-chart"],
+    ["dither-chart", "area-chart"],
+  ])("redirects every retired %s docs URL to %s in one hop", (slug, to) => {
+    const destination = `/docs/charts/${to}`;
+    for (const source of [
+      `/docs/components/${slug}`,
+      `/docs/charts/${slug}`,
+      `/doc/basic/${slug}`,
+    ]) {
+      expect(resolveRedirectChain(source, redirects)).toEqual({
+        hops: 1,
+        url: destination,
+      });
+    }
+    expect(resolveRegistryName(slug)).toBe(slug);
   });
 
   it.each(["breadcrumb", "pagination"])(
@@ -77,7 +95,7 @@ describe("docs redirects", () => {
           url: destination,
         });
       }
-    }
+    },
   );
 
   it("sends /doc/basic/{old} to the final page in one hop", () => {
@@ -86,7 +104,7 @@ describe("docs redirects", () => {
       url: "/docs/primitives/dialog",
     });
     expect(
-      resolveRedirectChain("/doc/basic/skeleton-loader", redirects)
+      resolveRedirectChain("/doc/basic/skeleton-loader", redirects),
     ).toEqual({ hops: 1, url: "/docs/components/content-skeleton" });
     expect(resolveRedirectChain("/doc/basic/accordion", redirects)).toEqual({
       hops: 1,

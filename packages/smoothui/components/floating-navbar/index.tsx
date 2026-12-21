@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react";
-import { type ReactNode, type RefObject, useId, useState } from "react";
+import { type ReactNode, type RefObject, useId, useRef, useState } from "react";
 
 export interface FloatingNavbarItem {
   href?: string;
@@ -61,6 +61,10 @@ export default function FloatingNavbar({
   const [internalActiveId, setInternalActiveId] = useState(items[0]?.id ?? "");
   const [isHidden, setIsHidden] = useState(false);
   const [isShrunk, setIsShrunk] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const scrollAnchor = useRef(0);
+  const hidden =
+    hideOnScroll && !shouldReduceMotion && !focusWithin && isHidden;
 
   const isControlled = controlledActiveId !== undefined;
   const activeId = isControlled ? controlledActiveId : internalActiveId;
@@ -68,24 +72,27 @@ export default function FloatingNavbar({
   const { scrollY } = useScroll(
     containerRef
       ? { container: containerRef as RefObject<HTMLElement> }
-      : undefined
+      : undefined,
   );
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? latest;
-    const delta = latest - previous;
-
     setIsShrunk(latest > SHRINK_SCROLL_DISTANCE);
 
-    if (!hideOnScroll || shouldReduceMotion || latest < scrollThreshold) {
+    if (
+      !hideOnScroll ||
+      shouldReduceMotion ||
+      focusWithin ||
+      latest <= scrollThreshold
+    ) {
+      scrollAnchor.current = latest;
       setIsHidden(false);
       return;
     }
 
-    if (delta > 0) {
-      setIsHidden(true);
-    } else if (delta < 0) {
-      setIsHidden(false);
+    const distance = latest - scrollAnchor.current;
+    if (Math.abs(distance) >= HIDE_DISTANCE) {
+      scrollAnchor.current = latest;
+      setIsHidden(distance > 0);
     }
   });
 
@@ -101,21 +108,27 @@ export default function FloatingNavbar({
 
   return (
     <motion.nav
-      animate={
-        shouldReduceMotion
-          ? { opacity: isHidden ? 0 : 1, y: 0 }
-          : { opacity: isHidden ? 0 : 1, y: isHidden ? hiddenOffset : 0 }
-      }
+      animate={{ opacity: hidden ? 0 : 1, y: hidden ? hiddenOffset : 0 }}
       aria-label="Primary"
       className={cn(
-        "absolute inset-x-0 z-50 mx-auto flex w-fit items-center gap-1 rounded-full border border-foreground/10 bg-background/90 shadow-lg",
+        "overlay-surface absolute inset-x-2 z-50 mx-auto flex w-fit max-w-[calc(100%-1rem)] items-center gap-1 overflow-x-auto rounded-full border border-border bg-popover text-popover-foreground",
         blur && "backdrop-blur-md",
         position === "top" ? "top-4" : "bottom-4",
         isShrunk ? "px-2 py-1.5" : "px-3 py-2",
-        className
+        className,
       )}
       initial={false}
-      style={isHidden ? { pointerEvents: "none" } : undefined}
+      inert={hidden}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocusWithin(false);
+        }
+      }}
+      onFocus={() => {
+        setIsHidden(false);
+        setFocusWithin(true);
+      }}
+      style={hidden ? { pointerEvents: "none" } : undefined}
       transition={shouldReduceMotion ? { duration: 0 } : HIDE_TRANSITION}
     >
       {logo ? (
@@ -125,10 +138,10 @@ export default function FloatingNavbar({
         {items.map((item) => {
           const isActive = item.id === activeId;
           const linkClassName = cn(
-            "relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand",
+            "focus-ring state-transition relative z-10 flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 font-medium text-xs outline-none focus-visible:ring-inset sm:px-3 sm:text-sm",
             isActive
               ? "text-foreground"
-              : "text-muted-foreground hover:text-foreground"
+              : "text-muted-foreground hover:text-foreground",
           );
 
           return (
@@ -138,7 +151,19 @@ export default function FloatingNavbar({
                   aria-current={isActive ? "page" : undefined}
                   className={linkClassName}
                   href={item.href}
-                  onClick={() => handleSelect(item)}
+                  onClick={(event) => {
+                    if (
+                      !(
+                        event.defaultPrevented ||
+                        event.metaKey ||
+                        event.ctrlKey ||
+                        event.shiftKey ||
+                        event.altKey
+                      )
+                    ) {
+                      handleSelect(item);
+                    }
+                  }}
                 >
                   {item.icon ? (
                     <span aria-hidden="true">{item.icon}</span>

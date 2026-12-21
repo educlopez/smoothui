@@ -13,23 +13,14 @@ installer: rolling-text
 - Ramp alphabet defaults to the unique characters found in the target text, or a custom `glyphs` string
 - Four trigger modes: `mount`, `inView`, `hover`, and `manual`
 - Configurable roll `direction`, `duration`, `stagger`, and ramp length
-- Grapheme-aware splitting so emoji never break mid-character
+- Grapheme-aware splitting preserves composed characters
 - Respects `prefers-reduced-motion` by showing the final glyph only
 
 ## Accessibility
 
-### ARIA Attributes
-
-| Attribute | Element | Purpose |
-|-----------|---------|---------|
-| `aria-label` | Wrapper element | Exposes the full, intact string once to assistive technology |
-| `aria-hidden="true"` | Per-character clip boxes | Hides the rolling glyph columns from screen readers |
-
 ### Screen Reader
 
-- The wrapper carries `aria-label={text}`, announcing the target string as a single phrase.
-- Each rolling character column is `aria-hidden`, so intermediate ramp glyphs are never announced.
-- The text remains selectable in the DOM at all times.
+The intact target string is available once to assistive technology. The visible rolling glyphs are decorative and are not announced. Each column keeps the width of its final glyph throughout the transition.
 
 ### Reduced Motion
 

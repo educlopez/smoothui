@@ -1,0 +1,23 @@
+---
+title: Bow Slider
+description: A range control whose rail follows the pull while a dotted arc shows where the value will land.
+icon: SlidersHorizontal
+dependencies:
+  - motion.dev
+installer: bow-slider
+---
+
+## Usage
+
+Drag horizontally to set the value, or away from the rail to see its preview and recovery. Arrow keys update the native range; Escape cancels a held drag.
+
+## Accessibility
+
+The native range exposes the value and label while the SVG is decorative. Reduced motion keeps the adjustment and removes the elastic departure.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/bow-slider/index.tsx"
+  name="BowSliderProps"
+/>

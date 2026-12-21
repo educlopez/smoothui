@@ -2,6 +2,7 @@
 
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import {
   Component,
   type ComponentType,
@@ -22,6 +23,8 @@ export interface GalleryPreviewProps {
   eager?: boolean;
   /** Landing demos are live, unscaled and uncropped; gallery defaults stay inert. */
   interactive?: boolean;
+  /** Still shown until the live example is ready. */
+  poster?: string;
   slug: string;
   title: string;
 }
@@ -32,8 +35,9 @@ export interface GalleryPreviewProps {
  */
 const componentCache = new Map<string, ComponentType>();
 
-const getExampleComponent = (slug: string): ComponentType => {
-  const cached = componentCache.get(slug);
+const getExampleComponent = (slug: string, poster?: string): ComponentType => {
+  const key = `${slug}:${poster ?? ""}`;
+  const cached = componentCache.get(key);
   if (cached) {
     return cached;
   }
@@ -44,20 +48,32 @@ const getExampleComponent = (slug: string): ComponentType => {
         default: () => null,
       })),
     {
-      loading: () => <PreviewSkeleton />,
+      loading: () => <PreviewLoading poster={poster} />,
       ssr: false,
-    }
+    },
   );
 
-  componentCache.set(slug, LazyComponent);
+  componentCache.set(key, LazyComponent);
   return LazyComponent;
 };
 
-const PreviewSkeleton = () => (
-  <div className="flex h-full items-center justify-center">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-muted-foreground/20 border-t-primary" />
-  </div>
-);
+const PreviewLoading = ({ poster }: { poster?: string }) =>
+  poster ? (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+      <Image
+        alt=""
+        className="select-none object-cover"
+        fill
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        src={poster}
+        unoptimized
+      />
+    </div>
+  ) : (
+    <div className="flex h-full items-center justify-center">
+      <div className="size-8 animate-spin rounded-full border-2 border-muted-foreground/20 border-t-primary motion-reduce:animate-none" />
+    </div>
+  );
 
 const PreviewFallback = ({ title }: { title: string }) => (
   <div className="flex h-full w-full items-center justify-center text-muted-foreground">
@@ -103,6 +119,7 @@ export const GalleryPreview = ({
   interactive = false,
   children,
   eager = false,
+  poster,
   slug,
   title,
 }: GalleryPreviewProps) => {
@@ -128,7 +145,7 @@ export const GalleryPreview = ({
           observer.disconnect();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "200px" },
     );
 
     observer.observe(element);
@@ -138,7 +155,7 @@ export const GalleryPreview = ({
     };
   }, [interactive, isVisible]);
 
-  const ExampleComponent = children ? null : getExampleComponent(slug);
+  const ExampleComponent = children ? null : getExampleComponent(slug, poster);
 
   const demo = (
     <ErrorBoundaryWrapper onError={() => setHasError(true)}>
@@ -158,7 +175,7 @@ export const GalleryPreview = ({
         ref={containerRef}
       >
         <div className="flex min-h-60 w-full items-center justify-center">
-          {isVisible ? demo : <PreviewSkeleton />}
+          {isVisible ? demo : <PreviewLoading poster={poster} />}
         </div>
       </figure>
     );
@@ -171,7 +188,7 @@ export const GalleryPreview = ({
         "relative m-0 w-full overflow-hidden bg-primary",
         "isolate [contain:layout_paint]",
         "before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(var(--dots-color)_1px,transparent_1px)] before:[--dots-color:--alpha(var(--color-foreground)/5%)] before:[background-size:16px_16px]",
-        "pointer-events-none select-none"
+        "pointer-events-none select-none",
       )}
     >
       <PreviewStage eager={eager}>{demo}</PreviewStage>

@@ -1,0 +1,26 @@
+---
+title: Width Switch
+description: Switch between three content measures while the layout settles into place.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: width-switch
+---
+
+## Usage
+
+```tsx
+import WidthSwitch from "@/components/smoothui/width-switch"
+
+<WidthSwitch><article>Preview</article></WidthSwitch>
+```
+
+Pass pixel sizes in increasing order. The preview establishes a CSS container so children can use container queries.
+
+## Accessibility
+
+Each button exposes its selection. Reduced motion applies the new layout without interpolation.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/width-switch/index.tsx" name="WidthSwitchProps" />

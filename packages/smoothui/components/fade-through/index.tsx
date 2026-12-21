@@ -1,7 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface FadeThroughProps {
   className?: string;
@@ -25,7 +26,7 @@ export default function FadeThrough({
   className = "",
   interval = 2500,
 }: FadeThroughProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -46,7 +47,10 @@ export default function FadeThrough({
       className={className}
       style={{ display: "inline-block", position: "relative" }}
     >
-      <AnimatePresence mode="wait">
+      <AnimatePresence
+        key={shouldReduceMotion ? "static" : "motion"}
+        mode="wait"
+      >
         <motion.span
           animate={{ filter: "blur(0px)", opacity: 1, scale: 1, y: 0 }}
           exit={{

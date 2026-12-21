@@ -1,0 +1,39 @@
+{
+  "name": "@repo/candlestick-chart",
+  "description": "Open, high, low and close per period as candles: a body between open and close and a wick from low to high, rising and falling in two roles.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/scatter-chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "candlestick",
+      "ohlc",
+      "finance",
+      "trading",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Daily price of a stock or token",
+      "Hourly range of a metric"
+    ],
+    "compositionHints": [
+      "Compose Candlestick with ChartGrid, ChartXAxis, ChartYAxis and ChartTooltip"
+    ],
+    "hasReducedMotion": true
+  }
+}

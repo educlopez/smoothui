@@ -1,0 +1,29 @@
+---
+title: Wave Shift
+description: Reveal the incoming scene along a curved edge without adding a background.
+icon: Sparkles
+dependencies:
+  - gsap.com
+  - motion.dev
+installer: wave-shift
+---
+
+## Usage
+
+```tsx
+import WaveShift from "@/components/smoothui/wave-shift"
+
+<WaveShift scene={step} direction="right">{title}</WaveShift>
+```
+
+Change scene with the content. Pick right, up or center for the direction and set origin to a percentage across the wave front.
+
+The incoming scene refracts briefly as the edge travels over the previous scene. The front and the refraction reverse together if the user switches back before the transition completes. No fill or opaque canvas sits between the two scenes.
+
+## Accessibility
+
+With reduced motion the scene changes immediately. Keep focus outside the replaced content.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/wave-shift/index.tsx" name="WaveShiftProps" />

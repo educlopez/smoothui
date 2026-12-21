@@ -1,0 +1,26 @@
+---
+title: Week Rail
+description: A swipeable week track with daily rings and a rolling month badge.
+icon: Calendar
+dependencies:
+  - motion.dev
+installer: week-rail
+---
+
+## Usage
+
+```tsx
+import WeekRail from "@/components/smoothui/week-rail"
+
+<WeekRail label="Strain" weeks={weeks} />
+```
+
+Pass seven ordered ISO dates per week and a ring progress from 0 to 1 for each day. The month badge represents the first day of the settled week, even when the last visible days cross into a new month.
+
+## Accessibility
+
+Drag or swipe the row to browse weeks. When the strip is focused, use Left and Right. Dates and progress are read in the active week, and reduced motion changes weeks without sliding or flipping.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/week-rail/index.tsx" name="WeekRailProps" />

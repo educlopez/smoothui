@@ -21,7 +21,7 @@ for (const width of [390, 1440]) {
               .nth(index)
               .getAttribute("aria-selected");
           },
-          { intervals: [350], timeout: 5000 }
+          { intervals: [350], timeout: 5000 },
         )
         .toBe("true");
       const image = page.locator(`img[src*="${id}.webp"]`);
@@ -34,7 +34,7 @@ for (const width of [390, 1440]) {
           await page.getByRole("tab").first().click();
           return page.getByRole("tab").first().getAttribute("aria-selected");
         },
-        { intervals: [350], timeout: 5000 }
+        { intervals: [350], timeout: 5000 },
       )
       .toBe("true");
     // Let the existing200mscard transform settle before capturing.
@@ -51,9 +51,11 @@ for (const width of [390, 1440]) {
     });
     await page.goto("/");
     const metadata = page.locator('[data-showcase="image-metadata-preview"]');
-    await metadata.scrollIntoViewIfNeeded();
+    await expect(async () => {
+      await metadata.scrollIntoViewIfNeeded();
+    }).toPass({ timeout: 5000 });
     await expect(
-      metadata.locator('img[src*="turquoise-canyon.webp"]')
+      metadata.locator('img[src*="turquoise-canyon.webp"]'),
     ).toBeVisible();
     await metadata.screenshot({
       path: `/tmp/smoothui-landing-metadata-landscape-${width}.png`,

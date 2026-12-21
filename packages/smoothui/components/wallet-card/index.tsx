@@ -8,11 +8,11 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const STACK_OFFSET_DEFAULT = 13;
 const STACK_SCALE_STEP = 0.05;
@@ -83,6 +83,8 @@ export interface WalletCardProps {
   activeId?: string;
   className?: string;
   hidden?: boolean;
+  /** Currency formatting locale shared with the server. Defaults to en-US. */
+  locale?: string;
   members?: WalletMember[];
   onActiveChange?: (id: string) => void;
   onHiddenChange?: (hidden: boolean) => void;
@@ -215,19 +217,22 @@ const NetworkMark = ({ network }: { network: WalletCardNetwork }) => {
 const BalanceDisplay = ({
   currency,
   hidden,
+  locale,
   shouldReduceMotion,
   value,
 }: {
   currency: string;
   hidden: boolean;
+  locale: string;
   shouldReduceMotion: boolean;
   value: number;
 }) => {
-  const formatter = new Intl.NumberFormat(undefined, {
+  const formatter = new Intl.NumberFormat(locale, {
     currency,
     style: "currency",
   });
   const formatted = formatter.format(value);
+  const accessibleBalance = hidden ? "Balance hidden" : formatted;
   // Keeping the currency symbol while masking the digits makes the hidden
   // state read as a deliberate choice rather than missing data.
   const symbol =
@@ -239,12 +244,12 @@ const BalanceDisplay = ({
 
   return (
     <span
-      aria-label={hidden ? "Balance hidden" : formatted}
       className={cn(
         "flex font-semibold text-[26px] text-white tabular-nums leading-none",
-        hidden && "text-white/75 tracking-[0.06em]"
+        hidden && "text-white/75 tracking-[0.06em]",
       )}
     >
+      <span className="sr-only">{accessibleBalance}</span>
       <AnimatePresence initial={false} mode="popLayout">
         {characters
           .map((char, pos) => ({
@@ -286,6 +291,7 @@ interface AccountCardProps {
   buttonRef: (node: HTMLButtonElement | null) => void;
   hidden: boolean;
   isActive: boolean;
+  locale: string;
   onSelect: () => void;
   rank: number;
   shouldReduceMotion: boolean;
@@ -298,6 +304,7 @@ const AccountCard = ({
   buttonRef,
   hidden,
   isActive,
+  locale,
   onSelect,
   rank,
   shouldReduceMotion,
@@ -366,7 +373,7 @@ const AccountCard = ({
           account.gradient ?? DEFAULT_CARD_SURFACE,
           isActive
             ? "shadow-[0_2px_4px_rgba(0,0,0,0.10),0_14px_28px_-10px_rgba(0,0,0,0.34),0_34px_60px_-24px_rgba(0,0,0,0.40)]"
-            : "shadow-[0_1px_2px_rgba(0,0,0,0.10),0_10px_20px_-10px_rgba(0,0,0,0.28)]"
+            : "shadow-[0_1px_2px_rgba(0,0,0,0.10),0_10px_20px_-10px_rgba(0,0,0,0.28)]",
         )}
         onClick={onSelect}
         onPointerLeave={handlePointerLeave}
@@ -409,6 +416,7 @@ const AccountCard = ({
             <BalanceDisplay
               currency={account.currency}
               hidden={hidden}
+              locale={locale}
               shouldReduceMotion={shouldReduceMotion}
               value={account.balance}
             />
@@ -452,12 +460,13 @@ export default function WalletCard({
   activeId: controlledActiveId,
   className,
   hidden: controlledHidden,
+  locale = "en-US",
   members = [],
   onActiveChange,
   onHiddenChange,
   stackOffset = STACK_OFFSET_DEFAULT,
 }: WalletCardProps) {
-  const shouldReduceMotion = Boolean(useReducedMotion());
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [internalActiveId, setInternalActiveId] = useState(accounts[0]?.id);
   const [internalHidden, setInternalHidden] = useState(false);
   const [overflowOpen, setOverflowOpen] = useState(false);
@@ -532,6 +541,7 @@ export default function WalletCard({
               hidden={hidden}
               isActive={isActive}
               key={account.id}
+              locale={locale}
               onSelect={() => setActiveId(account.id)}
               rank={cappedRank}
               shouldReduceMotion={shouldReduceMotion}

@@ -1,0 +1,26 @@
+---
+title: Mixing Rail
+description: A horizontal mixing console fader with a knurled thumb and level track.
+icon: Box
+dependencies:
+  - motion.dev
+installer: mixing-rail
+---
+
+## Usage
+
+```tsx
+import MixingRail from "@/components/smoothui/mixing-rail"
+
+<MixingRail aria-label="Level" defaultValue={68}/>
+```
+
+Drag horizontally or use the arrow keys. Pass `value` and `onValueChange` to control it, or use `defaultValue` for local state.
+
+## Accessibility
+
+Give the native range an accessible name. The display follows the input directly without inertia.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/mixing-rail/index.tsx" name="MixingRailProps" />

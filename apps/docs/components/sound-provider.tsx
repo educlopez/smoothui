@@ -1,6 +1,16 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
+import { CLASSIC_SAMPLES } from "@docs/lib/classic-sounds";
+import {
+  type DocsSoundCollection,
+  FOLEY_SAMPLES,
+} from "@docs/lib/foley-sounds";
+import {
+  InterfaceSoundProvider,
+  SOUND_COLLECTIONS,
+  type SoundCollection,
+  SoundScope,
+} from "@repo/smoothui/components/interface-sounds";
 import {
   createContext,
   type ReactNode,
@@ -8,20 +18,22 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
-import useSound from "use-sound";
 
 interface SoundContextValue {
+  collection: DocsSoundCollection;
   enabled: boolean;
+  setCollection: (collection: DocsSoundCollection) => void;
   setEnabled: (value: boolean) => void;
   /** True on touch / coarse-pointer devices, where UI sound is suppressed. */
   suppressed: boolean;
 }
 
 const SoundContext = createContext<SoundContextValue>({
+  collection: "classic",
   enabled: false,
+  setCollection: () => undefined,
   setEnabled: () => {
     // no-op default
   },
@@ -29,31 +41,59 @@ const SoundContext = createContext<SoundContextValue>({
 });
 
 const STORAGE_KEY = "sui-sound";
+const COLLECTION_KEY = "sui-sound-collection";
+const samplesByCollection = { classic: CLASSIC_SAMPLES, foley: FOLEY_SAMPLES };
+
+function readCollection(input: string | null): DocsSoundCollection {
+  if (input === "foley" || input === "classic") {
+    return input;
+  }
+  return input && Object.hasOwn(SOUND_COLLECTIONS, input)
+    ? (input as SoundCollection)
+    : "classic";
+}
 
 export function SoundProvider({ children }: { children: ReactNode }) {
-  const shouldReduceMotion = useReducedMotion();
   const [enabled, setEnabledState] = useState(false);
   const [suppressed, setSuppressed] = useState(false);
 
+  const [collection, setCollectionState] =
+    useState<DocsSoundCollection>("classic");
   useEffect(() => {
-    // Suppress on coarse pointers (mobile/tablet): the OS ducks media to play
-    // the cue, which is jarring. Reduced-motion is the default-off proxy.
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (coarse) {
-      setSuppressed(true);
-      return;
-    }
-    if (shouldReduceMotion) {
-      return; // stays off by default, but the user can still opt in
-    }
-    try {
-      if (localStorage.getItem(STORAGE_KEY) === "on") {
-        setEnabledState(true);
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const sync = () => {
+      setSuppressed(coarse.matches);
+      try {
+        setCollectionState(
+          readCollection(localStorage.getItem(COLLECTION_KEY)),
+        );
+        setEnabledState(localStorage.getItem(STORAGE_KEY) === "on");
+      } catch {
+        // Storage can be blocked in embedded demos.
       }
+    };
+    sync();
+    const onStorage = ({ key }: StorageEvent) => {
+      if (!key || key === STORAGE_KEY || key === COLLECTION_KEY) {
+        sync();
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    coarse.addEventListener("change", sync);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      coarse.removeEventListener("change", sync);
+    };
+  }, []);
+
+  const setCollection = useCallback((next: DocsSoundCollection) => {
+    setCollectionState(next);
+    try {
+      localStorage.setItem(COLLECTION_KEY, next);
     } catch {
-      // ignore
+      // The current tab still has the preference.
     }
-  }, [shouldReduceMotion]);
+  }, []);
 
   const updateEnabled = useCallback((next: boolean) => {
     setEnabledState(next);
@@ -66,40 +106,29 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({
+      collection,
       enabled: enabled && !suppressed,
+      setCollection,
       setEnabled: updateEnabled,
       suppressed,
     }),
-    [enabled, suppressed, updateEnabled]
+    [collection, enabled, setCollection, suppressed, updateEnabled],
   );
-
+  const sampled = collection === "classic" || collection === "foley";
   return (
-    <SoundContext.Provider value={value}>{children}</SoundContext.Provider>
+    <SoundContext.Provider value={value}>
+      <InterfaceSoundProvider
+        collection={sampled ? "studio" : collection}
+        enabled={value.enabled}
+        samples={sampled ? samplesByCollection[collection] : undefined}
+        volume={0.45}
+      >
+        <SoundScope>{children}</SoundScope>
+      </InterfaceSoundProvider>
+    </SoundContext.Provider>
   );
 }
 
 export function useSoundToggle() {
   return useContext(SoundContext);
-}
-
-type PlayFn = (options?: { forceSoundEnabled?: boolean }) => void;
-
-/** Returns a play() bound to the global sound preference, throttled so a single
- * interaction can't double-fire (e.g. a label + its input both emitting click). */
-export function useUiSound(src: string, volume = 0.5): PlayFn {
-  const { enabled } = useContext(SoundContext);
-  const [rawPlay] = useSound(src, { soundEnabled: enabled, volume });
-  const lastPlayedRef = useRef(0);
-
-  return useCallback<PlayFn>(
-    (options) => {
-      const now = performance.now();
-      if (now - lastPlayedRef.current < 70) {
-        return;
-      }
-      lastPlayedRef.current = now;
-      (rawPlay as PlayFn)(options);
-    },
-    [rawPlay]
-  );
 }

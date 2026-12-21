@@ -40,6 +40,20 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
   // Components import shared animation constants via "../../lib/animation";
   // the registry installs that file at components/smoothui/lib/animation.ts.
   [/(?:\.\.\/)+lib\/animation/g, "@/components/smoothui/lib/animation"],
+  [
+    /(?:\.\.\/)+lib\/drawable-stage/g,
+    "@/components/smoothui/lib/drawable-stage",
+  ],
+  [
+    /(?:\.\.\/)+lib\/hydration-motion/g,
+    "@/components/smoothui/lib/hydration-motion",
+  ],
+  [/(?:\.\.\/)+lib\/light-stage/g, "@/components/smoothui/lib/light-stage"],
+  [
+    /(?:\.\.\/)+lib\/prism-refraction/g,
+    "@/components/smoothui/lib/prism-refraction",
+  ],
+  [/(?:\.\.\/)+lib\/pointer-plane/g, "@/components/smoothui/lib/pointer-plane"],
   // Same for the spring presets and the fluid-hover hook: both ship inside the
   // `lib` item so a component that imports either pulls it in as a dependency.
   [/(?:\.\.\/)+lib\/springs/g, "@/components/smoothui/lib/springs"],
@@ -95,6 +109,11 @@ const RADIX_ONLY_DEPS = new Set(["radix-ui", "@radix-ui/react-slot"]);
 const LEGACY_ONLY_ADAPTERS = new Set(["cmdk", "react-day-picker"]);
 // The UI SDK adapter and its core must ship at the same tested beta.
 const PINNED_NPM_DEPS = new Set(["@ui-sdk/core", "@ui-sdk/react"]);
+// Physics behavior is tuned against the workspace Rapier build.
+const REGISTRY_VERSIONED_DEPS = new Set([
+  ...PINNED_NPM_DEPS,
+  "@dimforge/rapier3d-compat",
+]);
 const FILTERED_DEV_DEPS = new Set([
   "@repo/typescript-config",
   "@types/react",
@@ -112,7 +131,7 @@ const getAllPackagePaths = async (currentPath = ""): Promise<string[]> => {
     "..",
     "packages",
     "smoothui",
-    currentPath
+    currentPath,
   );
   const entries = await readdir(fullPath, { withFileTypes: true });
   const directories = entries.filter((entry) => entry.isDirectory());
@@ -130,7 +149,7 @@ const getAllPackagePaths = async (currentPath = ""): Promise<string[]> => {
           "packages",
           "smoothui",
           entryPath,
-          "package.json"
+          "package.json",
         );
         await stat(packageJsonPath);
         return [entryPath];
@@ -138,7 +157,7 @@ const getAllPackagePaths = async (currentPath = ""): Promise<string[]> => {
         // No package.json, recurse into subdirectories
         return getAllPackagePaths(entryPath);
       }
-    })
+    }),
   );
 
   return nested.flat();
@@ -199,7 +218,7 @@ export const getDualPrimitivePackageNames = async (): Promise<string[]> => {
         // Not a package directory, or unreadable — skip.
         return null;
       }
-    })
+    }),
   );
 
   return discovered
@@ -219,7 +238,7 @@ export const getAllPackageNameMapping = cache(
     }
 
     return mapping;
-  }
+  },
 );
 
 // Use React.cache() for per-request deduplication.
@@ -236,7 +255,7 @@ export const getPackage = cache(
     const actualPackageName = packageNameParts.at(-1) || packageName;
     const wantsUiSdk = isUiSdkStyle(style);
     const primitiveStyle: RegistryPrimitiveStyle = resolvePrimitiveStyle(
-      wantsUiSdk ? null : style
+      wantsUiSdk ? null : style,
     );
     const dependencyStyle = wantsUiSdk ? UI_SDK_REGISTRY_STYLE : style;
 
@@ -246,12 +265,12 @@ export const getPackage = cache(
         file.isFile() &&
         !file.name.includes(".config.") &&
         (file.name.endsWith(".tsx") ||
-          (file.name.endsWith(".ts") && !file.name.endsWith(".d.ts")))
+          (file.name.endsWith(".ts") && !file.name.endsWith(".d.ts"))),
     );
     // Only dual (Base + Radix twin) items list both headless libs; every other
     // item needs the deps it declares, whichever style the installer picked.
     const isDualPackage = isDualPrimitivePackage(
-      sourceFiles.map((file) => file.name)
+      sourceFiles.map((file) => file.name),
     );
     const uiSdkEntry = `${actualPackageName}.ui-sdk.tsx`;
     const hasUiSdkEntry = sourceFiles.some((file) => file.name === uiSdkEntry);
@@ -263,7 +282,7 @@ export const getPackage = cache(
       (dep) =>
         dep.startsWith("@repo") &&
         dep !== "@repo/shadcn-ui" &&
-        dep !== "@repo/smoothui-utils"
+        dep !== "@repo/smoothui-utils",
     );
     const smoothuiDepsSet = new Set(smoothuiDependencies);
 
@@ -309,12 +328,12 @@ export const getPackage = cache(
       return true;
     });
     const dependencies = dependencyNames.map((dep) =>
-      PINNED_NPM_DEPS.has(dep) ? `${dep}@${deps[dep]}` : dep
+      REGISTRY_VERSIONED_DEPS.has(dep) ? `${dep}@${deps[dep]}` : dep,
     );
 
     const devDeps = packageJson.devDependencies || {};
     const devDependencies = Object.keys(devDeps).filter(
-      (dep) => !FILTERED_DEV_DEPS.has(dep)
+      (dep) => !FILTERED_DEV_DEPS.has(dep),
     );
 
     const isData = packageName === "data";
@@ -331,14 +350,14 @@ export const getPackage = cache(
     // every rule and leave the installed component importing a file that is not
     // there.
     const cssModuleFiles = packageFiles.filter(
-      (file) => file.isFile() && file.name.endsWith(".module.css")
+      (file) => file.isFile() && file.name.endsWith(".module.css"),
     );
 
     const cssFiles = packageFiles.filter(
       (file) =>
         file.isFile() &&
         file.name.endsWith(".css") &&
-        !file.name.endsWith(".module.css")
+        !file.name.endsWith(".module.css"),
     );
 
     let fileType: RegistryItem["type"] = "registry:ui";
@@ -371,13 +390,13 @@ export const getPackage = cache(
           file.name !== "index.tsx" &&
           !file.name.endsWith(".ui-sdk.tsx") &&
           !file.name.endsWith(".base.tsx") &&
-          !file.name.endsWith(".radix.tsx")
+          !file.name.endsWith(".radix.tsx"),
       );
       const extraContents = await Promise.all(
         extraSourceFiles.map(async (file) => ({
           content: await readFile(join(packageDir, file.name), "utf-8"),
           file,
-        }))
+        })),
       );
       for (const { content, file } of extraContents) {
         files.push({
@@ -394,7 +413,7 @@ export const getPackage = cache(
           .map(async (file) => ({
             content: await readFile(join(packageDir, file.name), "utf-8"),
             file,
-          }))
+          })),
       );
       for (const { content, file } of sourceContents) {
         files.push({
@@ -417,14 +436,14 @@ export const getPackage = cache(
             async (hookFile) => ({
               content: await readFile(
                 join(packageDir, "..", "hooks", hookFile),
-                "utf-8"
+                "utf-8",
               ),
               path: hookFile,
               target: `components/smoothui/lib/${hookFile}`,
               type: fileType,
-            })
-          )
-        ))
+            }),
+          ),
+        )),
       );
     }
 
@@ -437,8 +456,8 @@ export const getPackage = cache(
           path: file.name,
           target: `components/smoothui/${actualPackageName}/${file.name}`,
           type: fileType,
-        }))
-      ))
+        })),
+      )),
     );
 
     // Detect shadcn-ui dependencies from @/components/ui imports
@@ -453,7 +472,7 @@ export const getPackage = cache(
     // Detect relative imports to other smoothui components/blocks
     const allContent = files.map((f) => f.content).join("\n");
     const relativeMatches = Array.from(
-      allContent.matchAll(RELATIVE_IMPORT_REGEX)
+      allContent.matchAll(RELATIVE_IMPORT_REGEX),
     );
     const relativeImports = relativeMatches
       .map((match) => match[1])
@@ -474,7 +493,7 @@ export const getPackage = cache(
     // Add relative imports as registry dependencies
     for (const relativeImport of relativeImports) {
       registryDependencies.add(
-        registryDependencyUrl(relativeImport, dependencyStyle)
+        registryDependencyUrl(relativeImport, dependencyStyle),
       );
     }
 
@@ -508,7 +527,7 @@ export const getPackage = cache(
         return postcss([postcssNested]).process(contents, {
           from: undefined,
         });
-      })
+      }),
     );
 
     for (const processed of processedCssFiles) {
@@ -594,5 +613,5 @@ export const getPackage = cache(
     };
 
     return response;
-  }
+  },
 );

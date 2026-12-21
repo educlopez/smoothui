@@ -1,0 +1,24 @@
+---
+title: Invoice Pleat
+description: Open a folded invoice from its row into a readable sheet.
+icon: Receipt
+dependencies:
+  - motion.dev
+installer: invoice-pleat
+---
+
+## Usage
+
+```tsx
+import InvoicePleat from "@/components/smoothui/invoice-pleat"
+
+<InvoicePleat invoiceNumber="ST-0126" items={items} total="€25.00" />
+```
+
+## Accessibility
+
+Activate Get invoice and use Escape or the backdrop to close the sheet. Use an owned URL to enable download.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/invoice-pleat/index.tsx" name="InvoicePleatProps" />

@@ -1,0 +1,26 @@
+---
+title: Paper Fan
+description: Spread a stack of photo prints around a shared hinge.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: paper-fan
+---
+
+## Usage
+
+```tsx
+import PaperFan from "@/components/smoothui/paper-fan"
+
+<PaperFan images={["/lake.webp", "/rock.webp", "/sea.webp"]} spread={90} />
+```
+
+Supply one to seven image URLs in stacking order. Resize with className. Spread is the full angle of the fan, between 0 and 140 degrees. Set it to 0 for a closed stack.
+
+## Accessibility
+
+The fan is a single illustration rather than a list of interactive images. Use label for a collection description or put it inside a named control.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/paper-fan/index.tsx" name="PaperFanProps" />

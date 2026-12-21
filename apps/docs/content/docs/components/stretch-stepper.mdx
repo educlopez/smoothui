@@ -1,0 +1,24 @@
+---
+title: Stretch Stepper
+description: Pull a stepper capsule in the direction of a held step.
+icon: MoveHorizontal
+dependencies:
+  - motion.dev
+installer: stretch-stepper
+---
+
+## Usage
+
+```tsx
+import StretchStepper from "@/components/smoothui/stretch-stepper"
+
+<StretchStepper defaultValue={0} />
+```
+
+## Accessibility
+
+Press minus or plus for a single step or hold for repeat. Releasing returns the readout to its center. Drag the readout right or left and release to add or subtract one. Arrow keys offer the same stepping action. Drag down to reveal reset, or use Delete or Backspace on the focused number. Escape returns it to its original position.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/stretch-stepper/index.tsx" name="StretchStepperProps" />

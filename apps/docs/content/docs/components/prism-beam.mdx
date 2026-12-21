@@ -1,0 +1,28 @@
+---
+title: Prism Beam
+description: A rotating two-tone rim for cards and controls.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: prism-beam
+---
+
+## Usage
+
+```tsx
+import PrismBeam from "@/components/smoothui/prism-beam"
+
+<PrismBeam className="rounded-xl"><button type="button">Connect</button></PrismBeam>
+```
+
+The rim inherits the frame radius. Set thickness from 1 to 8 pixels. Pause with active or reverse the orbit with reverse.
+
+Use `glow` to diffuse light outside the edge. Leave room around the frame and set `spectrum="var(--color-info), var(--color-brand)"` to match a product palette.
+
+## Accessibility
+
+The decorative rim stops rotating with reduced motion. Give interactive children their own visible focus ring.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/prism-beam/index.tsx" name="PrismBeamProps" />

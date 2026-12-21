@@ -4,8 +4,9 @@ import ImageGenerationPanel, {
   type ImageGenerationImage,
   type ImageGenerationStatus,
 } from "@repo/smoothui/components/image-generation-panel";
+import { useInterfaceSound } from "@repo/smoothui/components/interface-sounds";
 import { useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { GALLERY_ART } from "./shared/gallery-art";
 
 const SCRIPTED_PROMPT = "An isolated coast in warm evening light";
@@ -47,6 +48,16 @@ const makeImage = (batch: number): ImageGenerationImage[] => {
 
 export default function ImageGenerationPanelDemo() {
   const reduced = useReducedMotion();
+  const play = useInterfaceSound();
+  const requested = useRef(false);
+  const feedback = useEffectEvent((cue: "progress" | "success") => {
+    if (requested.current) {
+      play(cue);
+      if (cue === "success") {
+        requested.current = false;
+      }
+    }
+  });
   const [prompt, setPrompt] = useState("");
   const [typing, setTyping] = useState(true);
   const [status, setStatus] = useState<ImageGenerationStatus>("idle");
@@ -82,6 +93,7 @@ export default function ImageGenerationPanelDemo() {
       setProgress(1);
       setStatus("done");
       setTyping(false);
+      feedback("success");
       return;
     }
     if (!isPlaying) {
@@ -166,6 +178,7 @@ export default function ImageGenerationPanelDemo() {
 
         setImages(makeImage(batch));
         setStatus("generating");
+        feedback("progress");
         await rampProgress();
         if (cancelled) {
           return;
@@ -173,6 +186,7 @@ export default function ImageGenerationPanelDemo() {
 
         setProgress(1);
         setStatus("done");
+        feedback("success");
         await sleep(HOLD_MS);
       }
     };
@@ -198,7 +212,10 @@ export default function ImageGenerationPanelDemo() {
         composerPlacement="bottom"
         count={1}
         images={images}
-        onGenerate={() => setRun((value) => value + 1)}
+        onGenerate={() => {
+          requested.current = true;
+          setRun((value) => value + 1);
+        }}
         presets={[]}
         progress={progress}
         prompt={prompt}

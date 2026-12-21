@@ -2,6 +2,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { ColorSync } from "@docs/components/color-sync";
 import { ExampleStage } from "@docs/components/preview/example-stage";
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -78,9 +79,13 @@ export async function generateStaticParams() {
   try {
     const files = await readdir(join(process.cwd(), "examples"));
 
-    return files
-      .filter((file) => file.endsWith(".tsx"))
-      .map((file) => ({ exampleId: file.replace(TSX_EXTENSION_REGEX, "") }));
+    return sampleStaticParams(
+      files
+        .filter((file) => file.endsWith(".tsx"))
+        .sort()
+        .map((file) => ({ exampleId: file.replace(TSX_EXTENSION_REGEX, "") })),
+      ({ exampleId }) => exampleId,
+    );
   } catch {
     return [];
   }

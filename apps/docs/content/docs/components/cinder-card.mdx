@@ -1,0 +1,34 @@
+---
+title: Cinder Card
+description: An image card that reveals through an aurora and dissolves into its own coloured dust.
+icon: Image
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: cinder-card
+---
+
+## Usage
+
+```tsx
+import CinderCard from "@/components/smoothui/cinder-card"
+
+<CinderCard
+  alt={asset.alt}
+  onDelete={() => removeAsset(asset.id)}
+  progress={asset.progress}
+  src={asset.url}
+/>
+```
+
+Pass a value between zero and one to show the preparation state. At one the photo is shown; the demo reveals local examples rather than generating new images. Supply your own delete callback and optional favorite and download actions. The dust samples the displayed crop's actual colours. For images that cannot be sampled because of cross-origin restrictions, the card fades instead.
+
+Use [Dust Away](/docs/components/dust-away) if you only need the destruction effect, without the aurora or card actions.
+
+## Accessibility
+
+The card provides an accessible progress indicator and labelled actions. Focus exposes the action buttons even without hover. Reduced motion skips the dissolve and calls your delete handler immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/cinder-card/index.tsx" name="CinderCardProps" />

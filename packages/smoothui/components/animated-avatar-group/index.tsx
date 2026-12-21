@@ -29,6 +29,7 @@ const AnimatedAvatarGroup = ({
 }: AnimatedAvatarGroupProps) => {
   const shouldReduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
   const [isHoverDevice, setIsHoverDevice] = useState(false);
 
   useEffect(() => {
@@ -50,7 +51,7 @@ const AnimatedAvatarGroup = ({
   const hasHiddenAvatars = hiddenCount > 0;
 
   const overlapPx = size * overlap;
-  const expanded = expandOnHover && isHoverDevice && isHovered;
+  const expanded = expandOnHover && (hasFocus || (isHoverDevice && isHovered));
 
   const springTransition = shouldReduceMotion
     ? { duration: 0 }
@@ -60,6 +61,12 @@ const AnimatedAvatarGroup = ({
     <motion.div
       aria-label="Avatar group"
       className={cn("flex items-center", className)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setHasFocus(false);
+        }
+      }}
+      onFocus={() => setHasFocus(true)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       role="group"
@@ -125,7 +132,12 @@ const AnimatedAvatarGroup = ({
               }}
             >
               {avatar.href ? (
-                <a aria-label={avatar.alt} href={avatar.href} rel="noopener">
+                <a
+                  aria-label={avatar.alt}
+                  className="focus-ring block rounded-full outline-none"
+                  href={avatar.href}
+                  rel="noopener"
+                >
                   {content}
                 </a>
               ) : (

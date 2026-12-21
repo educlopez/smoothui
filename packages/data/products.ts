@@ -1,15 +1,20 @@
-/** Generated, unbranded product imagery shared by the gallery and demos. */
 export const productImages = [
   {
-    alt: "Ivory sneaker with coral details on a lavender surface against a blurred cobalt and apricot background",
+    alt: "An ivory running shoe with a coral sole against a neutral studio backdrop",
+    author: "Luis Felipe Lins",
     id: "sneaker",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/products/ivory-sneaker.webp",
+    source:
+      "https://unsplash.com/es/fotos/white-and-red-nike-athletic-shoe-J2-wAQDckus",
+    src: "/examples/products/sneaker.webp",
     title: "Ivory runner",
   },
   {
-    alt: "Ivory over-ear headphones on a lavender surface against a blurred coral, apricot and violet background",
+    alt: "Cream over-ear headphones resting on a pale surface",
+    author: "Alexunder Hess",
     id: "headphones",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/products/ivory-headphones.webp",
+    source:
+      "https://unsplash.com/es/fotos/auriculares-inalambricos-beats-dorados-bWZAPKm0zZE",
+    src: "/examples/products/headphones.webp",
     title: "Ivory headphones",
   },
 ] as const;

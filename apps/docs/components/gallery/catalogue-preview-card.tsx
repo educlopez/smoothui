@@ -1,3 +1,4 @@
+import { ChangeBadge } from "@docs/components/component-browser";
 import type { GalleryComponentMeta } from "@docs/lib/gallery";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
@@ -13,8 +14,7 @@ export const CATALOGUE_PREVIEW_FRAME = {
 export const CATALOGUE_PREVIEW_SIZES =
   "(min-width: 1280px) 420px, (min-width: 768px) 50vw, 100vw";
 
-interface CataloguePreviewSurfaceProps
-  extends ComponentPropsWithRef<"article"> {
+interface CataloguePreviewSurfaceProps extends ComponentPropsWithRef<"article"> {
   action?: ReactNode;
   hasPoster?: boolean;
   href?: string;
@@ -42,6 +42,7 @@ export function CataloguePreviewSurface({
       data-catalogue-preview=""
     >
       {children}
+      <ChangeBadge href={href} card />
       {href ? (
         <Link
           aria-label={`View ${title}`}

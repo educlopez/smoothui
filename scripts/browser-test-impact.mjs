@@ -1,0 +1,118 @@
+export const repeatSpecs = [
+  "tests/browser/docs-mobile.spec.ts",
+  "tests/browser/interactive-components.spec.ts",
+];
+
+export const internalDocs = [
+  /^docs\/contributing\/[^/]+\.md$/,
+  /^docs\/contributing\/media-provenance\/[^/]+\.(?:json|md|txt)$/,
+];
+
+export const unrelatedPaths = [
+  "AGENTS.md",
+  "CONTRIBUTING.md",
+  "README.md",
+  "packages/cli/scripts/commands/",
+  "packages/cli/scripts/prompts/",
+  "packages/cli/scripts/utils/",
+];
+
+const component = (slug, specs, extraPaths = []) => ({
+  paths: [
+    `packages/smoothui/components/${slug}/`,
+    `apps/docs/examples/${slug}.tsx`,
+    `apps/docs/examples/canvas/${slug}.tsx`,
+    ...extraPaths,
+  ],
+  specs: specs.map((spec) => `tests/browser/${spec}.spec.ts`),
+});
+
+const componentGroup = (spec, slugs) =>
+  slugs.map((slug) => component(slug, [spec]));
+
+export const dashboardPaths = [
+  "packages/smoothui/templates/dashboard-template/",
+  "apps/docs/examples/dashboard-template.tsx",
+  "apps/docs/content/docs/templates/dashboard.mdx",
+  "apps/docs/components/gallery/shots/dashboard-template-desktop.webp",
+  "apps/docs/components/gallery/shots/dashboard-template-mobile.webp",
+  "apps/docs/public/catalogue/template-dashboard-template.mp4",
+  "apps/docs/public/catalogue/template-dashboard-template.webp",
+  "apps/docs/public/showcase/dashboard-template-desktop.webp",
+  "apps/docs/public/showcase/dashboard-template-mobile.webp",
+];
+
+export const impactRules = [
+  {
+    paths: dashboardPaths,
+    specs: [
+      "tests/browser/dashboard-template.spec.ts",
+      "tests/browser/docs-index-layout.spec.ts",
+    ],
+  },
+  ...componentGroup("bencho-next-ten", [
+    "cite-deck",
+    "flow-hint",
+    "phase-ledger",
+    "pocket-cards",
+    "ratio-frame",
+    "soft-dock",
+    "spectral-pass",
+    "transfer-dial",
+    "undo-row",
+  ]),
+  ...componentGroup("bencho-seventh", [
+    "assembly-loader",
+    "bow-slider",
+    "folder-cascade",
+    "hinged-photo",
+    "liquid-grip",
+    "notched-option",
+    "ripple-mesh",
+    "route-matrix",
+  ]),
+  ...componentGroup("bencho-sixth", [
+    "certificate-stack",
+    "field-trace",
+    "invoice-pleat",
+    "measure-lens",
+    "photo-reflow",
+    "pixel-cascade",
+    "stretch-stepper",
+  ]),
+  ...componentGroup("bencho-week-and-seats", ["seat-sightline", "week-rail"]),
+  ...componentGroup("generated-demo-media", [
+    "animated-avatar-group",
+    "animated-list",
+    "social-hover-card",
+  ]),
+  ...componentGroup("legacy-priority", [
+    "orbital-image-wheel",
+    "perspective-text-3d",
+    "wallet-card",
+  ]),
+  ...componentGroup("sector-and-cinder", [
+    "cinder-card",
+    "dust-away",
+    "sector-scan",
+  ]),
+  component("backplate-composer", ["backplate-composer"]),
+  component("barcode-scan", ["barcode-scan", "landing-playground"]),
+  component("detent-dial", ["bencho-next-ten", "detent-dial-orbit"]),
+  component("dialog", ["interactive-components", "landing-playground"]),
+  component("dock", ["docs-mobile"]),
+  component(
+    "dropdown-menu",
+    ["interactive-components"],
+    ["apps/docs/examples/genie-popover.tsx"],
+  ),
+  component("field-passport", ["field-passport"]),
+  component("number-flow", [
+    "installer-copy",
+    "landing-playground",
+    "number-flow-proportions",
+    "sounds",
+  ]),
+  component("scrollable-card-stack", ["stack-landscapes", "stack-pagination"]),
+  component("word-relay", ["word-relay"]),
+];

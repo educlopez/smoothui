@@ -1,0 +1,26 @@
+---
+title: Chroma Vault
+description: Fluted glass bends a spectral arc into shifting caustics.
+icon: Layers
+dependencies:
+  - motion.dev
+installer: chroma-vault
+---
+
+## Usage
+
+```tsx
+import ChromaVault from "@/components/smoothui/chroma-vault"
+
+<ChromaVault className="min-h-96 rounded-2xl" flutes={36} />
+```
+
+Set a height on the host or pass children. Adjust `flutes` from 10 to 72. The pointer shifts the scene without intercepting clicks. The renderer sleeps off screen and falls back to a gradient without WebGL2.
+
+## Accessibility
+
+The artwork is decorative. Reduced motion holds a still frame. Provide a pause control for ongoing motion and a solid surface behind text.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/chroma-vault/index.tsx" name="ChromaVaultProps" />

@@ -23,7 +23,7 @@ const ShaderRevealTransitionDemo = () => {
 
   return (
     <TransitionDemoFrame
-      artwork={["dunes", "meadow"]}
+      artwork={["goldenMeadow", "mossWaterfall"]}
       renderTransition={({ children, className, transitionKey }) => (
         <ShaderRevealTransition
           className={className}
@@ -36,10 +36,8 @@ const ShaderRevealTransitionDemo = () => {
       toolbar={
         <DemoOptionSelect
           label="Effect"
-          onChange={(event) => {
-            const next = VARIANTS.find(
-              ({ value }) => value === event.currentTarget.value
-            );
+          onValueChange={(selectedValue) => {
+            const next = VARIANTS.find(({ value }) => value === selectedValue);
             if (next) {
               setVariant(next.value);
             }

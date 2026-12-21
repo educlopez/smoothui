@@ -2,6 +2,7 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import Toaster, { toast } from "@repo/smoothui/components/toast";
+import ReferenceScene from "./toast-fold-stack";
 
 const SAVE_DELAY_MS = 1400;
 
@@ -39,7 +40,7 @@ const FeaturesDemo = () => (
               error: "Could not save",
               loading: "Saving…",
               success: "Saved",
-            }
+            },
           )
         }
         type="button"
@@ -52,6 +53,7 @@ const FeaturesDemo = () => (
 );
 
 export const demoScenes = {
+  "Collapsing queue": ReferenceScene,
   Features: FeaturesDemo,
 };
 

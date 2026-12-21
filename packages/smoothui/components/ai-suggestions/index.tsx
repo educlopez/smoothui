@@ -2,8 +2,9 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useMemo } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -50,10 +51,10 @@ const AISuggestions = ({
   onSelect,
   suggestions,
 }: AISuggestionsProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const delays = useMemo(
     () => centreOutOrder(suggestions.length),
-    [suggestions.length]
+    [suggestions.length],
   );
 
   return (

@@ -1,0 +1,26 @@
+---
+title: Contact Cursor
+description: A movable film frame with optical zoom and perforated rails.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: contact-cursor
+---
+
+## Usage
+
+```tsx
+import ContactCursor from "@/components/smoothui/contact-cursor"
+
+<ContactCursor className="aspect-video w-full" src="/photo.webp" alt="Shoreline" />
+```
+
+Use a same-origin or CORS-enabled photo. The radius is a fraction of the shorter edge. Set `paused` to freeze the lens. Child controls stay above the artwork.
+
+## Accessibility
+
+The original image carries the alternative text. The effect stays centred on touch and under reduced motion. Do not rely on hover for essential information.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/contact-cursor/index.tsx" name="ContactCursorProps" />

@@ -1,0 +1,117 @@
+---
+title: Gantt Chart
+description: Tasks as bars on a time axis, with phases, progress, dependencies, weekends, a today line and deadlines. Pans and switches between day, week, month and quarter scales, and reads as a keyboard grid.
+icon: ChartNoAxesGantt
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: gantt-chart
+---
+
+## Usage
+
+`GanttChart` takes rows with a `start` and an `end` (or a list of `segments`), and optional `dependencies` by id. Compose the header, labels, axes, grid, bars and tooltip as children; their order is the paint order.
+
+```tsx
+import GanttChart, {
+  GanttAxis,
+  GanttBars,
+  GanttDependencies,
+  GanttGrid,
+  GanttHeader,
+  GanttLabel,
+  GanttLabels,
+  GanttScaleToggle,
+  GanttToday,
+  GanttTooltip,
+} from "@repo/smoothui/components/gantt-chart";
+
+<GanttChart aria-label="Release plan" data={tasks} summary="Six tasks over four weeks.">
+  <GanttHeader>
+    <GanttScaleToggle />
+  </GanttHeader>
+  <GanttLabels title="Task" width={200}>
+    {(row) => <GanttLabel>{row.name}</GanttLabel>}
+  </GanttLabels>
+  <GanttAxis position="top" />
+  <GanttToday />
+  <GanttGrid />
+  <GanttDependencies />
+  <GanttBars />
+  <GanttAxis position="bottom" />
+  <GanttTooltip />
+</GanttChart>
+```
+
+- `config` maps a row's `kind` to its paint: a role, a gradient, a pattern or a stroke. `ganttLegendItems` and `GanttSwatch` build a legend from the same config.
+- `progress` (0 to 1) fills part of a bar. `GanttBars segmentLabel`, `startLabel` and `endLabel` put content inside or beside it.
+- `scale`, `defaultScale` and `onScaleChange` control the time scale; `scales` limits the choices in `GanttScaleToggle`.
+- `GanttDeadline` marks a date or a range; `GanttWeekends` shades weekends. `weekStartsOn` and `locale` set the calendar.
+- `selectable` with `selected` and `onSelectedChange` lets people pick a task. `pannable` drags the view through time.
+- `today` pins the date the chart treats as today, for stable screenshots and tests.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities. The bars live in one SVG per row, so put the definitions in `defs` (rendered once in the chart's background SVG) and point `GanttBars fill` at them; a function picks a fill per segment. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** A linear `ChartDitherPattern` that runs down one row (`rowHeight`, 44 by default), dense at the top of each bar:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<GanttChart
+  data={plan}
+  defs={<ChartDitherPattern cell={2} from={1} height={44} id="plan-dither" kind="linear" to={0.2} />}
+>
+  <GanttBars fill="url(#plan-dither)" />
+</GanttChart>;
+```
+
+**Pattern.** A `PatternPreset` for every bar, or only for some kinds with a function:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<GanttChart
+  data={plan}
+  defs={<PatternPreset id="plan-lines" preset="diagonal-up" />}
+>
+  <GanttBars fill={(segment) => (segment.kind === "risk" ? "url(#plan-lines)" : undefined)} />
+</GanttChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the bars as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<GanttChart data={plan}>
+  <GanttBars />
+  <ShaderReveal blend="normal" effect="aurora" />
+</GanttChart>;
+```
+
+## Accessibility
+
+- The plot is a grid named by `aria-label` and described by `summary` and a keyboard hint. Up and down move between tasks; left and right move between the phases of a task; Enter selects. Shift with left or right moves through time; Page Up and Page Down move a whole view.
+- Each move is announced with the task, its dates, its progress and what it depends on or blocks.
+- `GanttScaleToggle` is a radio group: arrow keys change the scale.
+- `status="loading"`, `"empty"` and `"error"` replace the plot with a skeleton, a message or a retry button.
+- Every string is English by default and can be replaced through `messages`.
+- Under `prefers-reduced-motion` the bars appear at once and dependency arrows stop animating.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/gantt-chart/index.tsx" name="GanttChartProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/gantt-chart/index.tsx" name="GanttBarsProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/gantt-chart/index.tsx" name="GanttAxisProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/gantt-chart/index.tsx" name="GanttLabelsProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/gantt-chart/index.tsx" name="GanttDependenciesProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/gantt-chart/index.tsx" name="GanttDeadlineProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/gantt-chart/index.tsx" name="GanttTooltipProps" />

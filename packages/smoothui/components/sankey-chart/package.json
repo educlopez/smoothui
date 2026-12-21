@@ -1,0 +1,44 @@
+{
+  "name": "@repo/sankey-chart",
+  "description": "Flows between nodes drawn as weighted ribbons with d3-sankey, with node and link tooltips, hover emphasis and keyboard navigation along the flows.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/flow-chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "d3-sankey": "0.12.3",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-sankey": "^0.12.5",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "sankey-chart",
+      "flow",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Traffic sources to landing pages to outcomes",
+      "Budget allocation across teams",
+      "Energy or money flows between accounts"
+    ],
+    "compositionHints": [
+      "Compose SankeyLink, SankeyNode and SankeyTooltip as children",
+      "Nodes take colours by position from the chart palette"
+    ],
+    "hasReducedMotion": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@repo/field-passport",
+  "description": "A hinged passport with paper stamps, inset boarding pass and an iridescent edge.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/smoothui-utils": "workspace:*",
+    "@repo/tooltip": "workspace:*",
+    "lucide-react": "^0.545.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

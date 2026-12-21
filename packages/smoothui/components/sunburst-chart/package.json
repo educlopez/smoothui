@@ -1,0 +1,49 @@
+{
+  "name": "@repo/sunburst-chart",
+  "description": "Sunburst charts: a hierarchy as nested rings that zoom into a branch on click, with a breadcrumb, a centre button and labels. Built on the SmoothUI polar core.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "d3-hierarchy": "3.1.2",
+    "d3-shape": "3.2.0",
+    "lucide-react": "^0.545.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/polar-chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-hierarchy": "^3.1.7",
+    "@types/d3-shape": "^3.2.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "sunburst",
+      "hierarchy",
+      "part-to-whole",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Disk usage by folder",
+      "Budget by department and team",
+      "Traffic by source and campaign"
+    ],
+    "compositionHints": [
+      "Compose SunburstSegment, SunburstLabels, SunburstCenter, SunburstBreadcrumb and SunburstHint",
+      "Data is a tree of name, value and children",
+      "Top-level branches take colours by position; children inherit them"
+    ],
+    "hasReducedMotion": true
+  }
+}

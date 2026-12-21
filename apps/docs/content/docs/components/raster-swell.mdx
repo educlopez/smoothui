@@ -1,0 +1,26 @@
+---
+title: Raster Swell
+description: Pixel dunes traced in ordered dithering with a rolling parallax horizon.
+icon: Image
+dependencies:
+  - motion.dev
+installer: raster-swell
+---
+
+## Usage
+
+```tsx
+import RasterSwell from "@/components/smoothui/raster-swell"
+
+<RasterSwell className="min-h-96 rounded-2xl" pixelSize={1} />
+```
+
+Set a height or pass children. Adjust `pixelSize` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/raster-swell/index.tsx" name="RasterSwellProps" />

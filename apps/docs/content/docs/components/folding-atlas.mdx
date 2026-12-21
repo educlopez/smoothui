@@ -1,0 +1,28 @@
+---
+title: Folding Atlas
+description: A continuous map that concertinas along three connected hinges.
+icon: Box
+dependencies:
+  - motion.dev
+installer: folding-atlas
+---
+
+## Usage
+
+```tsx
+import FoldingAtlas from "@/components/smoothui/folding-atlas"
+
+<FoldingAtlas aria-label="Unfold map" defaultPressed src="/front.webp"/>
+```
+
+Use `defaultPressed` for local state or drive `pressed` through `onPressedChange`. The control forwards native button attributes.
+
+The four image panels are positioned in 3D from shared hinge coordinates. They stay connected through intermediate poses and reversals; the map opens without WebGL or a texture upload.
+
+## Accessibility
+
+Provide an accessible name that stays stable across states. Space and Enter toggle the button. Reduced motion applies the final pose immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/folding-atlas/index.tsx" name="FoldingAtlasProps" />

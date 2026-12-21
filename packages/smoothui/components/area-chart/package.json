@@ -1,0 +1,42 @@
+{
+  "name": "@repo/area-chart",
+  "description": "Filled areas over a time or category axis, composed from Area parts. Stacks, expands to 100%, fades and patterns, on the same grid, axes, tooltip and legend as LineChart.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/chart-dither-pattern": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "area-chart",
+      "stacked",
+      "time-series",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Cumulative volume over time",
+      "A total split into stacked channels",
+      "Share of a whole across time with stackOffset expand"
+    ],
+    "compositionHints": [
+      "Compose ChartGrid, ChartXAxis, ChartYAxis, ChartTooltip and ChartLegend from @repo/chart as children",
+      "Series take colours by position: the first is the SmoothUI pink",
+      "One valueFormat feeds ticks, tooltip, legend and the live announcement"
+    ],
+    "hasReducedMotion": true
+  }
+}

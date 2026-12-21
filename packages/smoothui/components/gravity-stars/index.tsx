@@ -26,6 +26,8 @@ export interface GravityStarsProps {
   glow?: number;
   /** Strength of the pointer gravity well. */
   gravity?: number;
+  /** Paint a gravitationally bent disk behind the moving particles. */
+  nebula?: boolean;
   /** Freezes the animation on the current frame. */
   paused?: boolean;
   /** Ambient drift speed multiplier. 1 is the calibrated default. */
@@ -252,7 +254,7 @@ const paintSprite = (sprite: HTMLCanvasElement, color: Rgb) => {
     0,
     center,
     center,
-    center
+    center,
   );
   gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
   gradient.addColorStop(0.06, `rgba(${r}, ${g}, ${b}, 0.95)`);
@@ -272,20 +274,20 @@ const paintSprite = (sprite: HTMLCanvasElement, color: Rgb) => {
 const paintSprites = (
   sprites: HTMLCanvasElement[],
   palette: Palette,
-  tint: number
+  tint: number,
 ) => {
   const last = Math.max(sprites.length - 1, 1);
   for (let level = 0; level < sprites.length; level++) {
     const ramp = level / last;
     const color: Rgb = [
       Math.round(
-        mix(palette.base[0], mix(palette.cool[0], palette.warm[0], ramp), tint)
+        mix(palette.base[0], mix(palette.cool[0], palette.warm[0], ramp), tint),
       ),
       Math.round(
-        mix(palette.base[1], mix(palette.cool[1], palette.warm[1], ramp), tint)
+        mix(palette.base[1], mix(palette.cool[1], palette.warm[1], ramp), tint),
       ),
       Math.round(
-        mix(palette.base[2], mix(palette.cool[2], palette.warm[2], ramp), tint)
+        mix(palette.base[2], mix(palette.cool[2], palette.warm[2], ramp), tint),
       ),
     ];
     paintSprite(sprites[level], color);
@@ -300,7 +302,7 @@ const samePalette = (a: Palette, b: Palette) =>
   a.warm[0] === b.warm[0];
 
 const createStarController = (
-  canvas: HTMLCanvasElement
+  canvas: HTMLCanvasElement,
 ): StarController | null => {
   const context = canvas.getContext("2d");
   if (!context) {
@@ -492,7 +494,7 @@ const createStarController = (
     const strength =
       Math.min(
         (settings.gravity * POINTER_ACCEL * pull) / (softened * softened),
-        MAX_ACCEL
+        MAX_ACCEL,
       ) *
       fade *
       fade;
@@ -566,7 +568,7 @@ const createStarController = (
         LINE_DEPTH_FLOOR + ((depth[a] + depth[b]) / 2) * LINE_DEPTH_GAIN;
       const level = Math.min(
         LINE_LEVELS - 1,
-        Math.floor(closeness * depthWeight * LINE_LEVELS)
+        Math.floor(closeness * depthWeight * LINE_LEVELS),
       );
       const offset = segmentTotal * 4;
       segments[offset] = posX[a];
@@ -661,7 +663,7 @@ const createStarController = (
         posX[i] - halo,
         posY[i] - halo,
         halo * 2,
-        halo * 2
+        halo * 2,
       );
     }
     context.globalAlpha = 1;
@@ -759,7 +761,56 @@ const createStarController = (
   };
 };
 
+import { useLightStage } from "../../lib/light-stage";
+import { FALLBACK } from "./fallback";
+
+const orbit = `
+vec3 paint(vec2 uv){
+ vec2 p=(uv-.5)*size/min(size.x,size.y);
+ p=mat2(.95,-.31,.31,.95)*p;
+ float r=length(p);
+ float a=atan(p.y,p.x);
+ float t=time*.12;
+ float cloud=terrain(p*4.+vec2(3.+pointer.x,t*.11));
+ vec3 sky=vec3(.018,.021,.063)+vec3(.12,.12,.33)*pow(cloud,3.);
+ // The back half of the disk bends over the dark core.
+ float bend=.255*(1.+pointer.y*.23)*exp(-p.x*p.x*16.);
+ float y=p.y-bend*(smoothstep(-.09,.1,p.y)*1.31-.31);
+ float dust=terrain(vec2(p.x*3.+t,y*75.));
+ float width=.021+.075*abs(p.x);
+ float glow=exp(-abs(y)/width)*(.31+dust*dust*2.7);
+ glow*=exp(-abs(p.x)*2.65);
+ float rim=abs(r-.185);
+ glow+=.39*exp(-rim*24.)+.93*exp(-rim*320.);
+ glow+=.4*smoothstep(.12,.28,r)*exp(-abs(y)*8.)*cloud;
+ glow*=smoothstep(.179,.186,r);
+ glow*=1.+.26*sin(a-t);
+ vec3 hot=mix(vec3(.31,.36,1.),vec3(1.,.51,.24),smoothstep(-.45,.13,p.x));
+ return sky*smoothstep(.179,.186,r)+hot*glow*1.55+vec3(1.,.87,.71)*pow(glow,3.);
+}`;
+function DustLane({ paused, speed }: { paused: boolean; speed: number }) {
+  const reduced = useReducedMotion();
+  const canvas = useLightStage(orbit, {
+    amount: 1,
+    grain: 0.11,
+    interactive: true,
+    paused,
+    reduced: Boolean(reduced),
+    speed,
+  });
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 bg-center bg-cover"
+      style={{ backgroundImage: `url(${FALLBACK})` }}
+    >
+      <canvas ref={canvas} className="size-full opacity-0" />
+    </div>
+  );
+}
+
 const GravityStars = ({
+  nebula = false,
   children,
   className,
   color = DEFAULT_COLOR,
@@ -790,7 +841,7 @@ const GravityStars = ({
     }
     const [base, cool, warm] = resolveCssColors(
       [color, TINT_COOL, TINT_WARM],
-      host
+      host,
     );
     setPalette({
       base: base ?? FALLBACK_BASE,
@@ -907,7 +958,7 @@ const GravityStars = ({
       controllerRef.current?.setPointer(
         event.clientX - rect.left,
         event.clientY - rect.top,
-        true
+        true,
       );
     };
     const handleLeave = () => {
@@ -932,12 +983,24 @@ const GravityStars = ({
       className={cn("relative isolate overflow-hidden", className)}
       ref={hostRef}
     >
+      {nebula ? <DustLane paused={paused} speed={speed} /> : null}
       {isSupported ? (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          <canvas className="h-full w-full" ref={canvasRef} />
+          <canvas
+            className="h-full w-full"
+            style={
+              nebula
+                ? {
+                    maskImage:
+                      "radial-gradient(circle closest-side,transparent 34%,black 39%)",
+                  }
+                : undefined
+            }
+            ref={canvasRef}
+          />
         </div>
       ) : (
         <div

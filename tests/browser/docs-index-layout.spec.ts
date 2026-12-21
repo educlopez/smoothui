@@ -25,22 +25,22 @@ for (const viewport of [
         .evaluate((element) => getComputedStyle(element).backgroundColor);
       await expect(page.locator(".home-page-shell")).toHaveCSS(
         "background-color",
-        installerFill
+        installerFill,
       );
       const portal = main.getByRole("region", {
         name: "SmoothUI documentation",
       });
       await expect(portal.getByRole("link")).toHaveCount(3);
       await expect(
-        portal.getByRole("link", { name: BLOCKS_CARD })
+        portal.getByRole("link", { name: BLOCKS_CARD }),
       ).toBeInViewport();
       await expect(
-        main.getByRole("region", { name: "How to install" })
+        main.getByRole("region", { name: "How to install" }),
       ).toBeVisible();
       await expect(
         main
           .getByRole("region", { exact: true, name: "Install command" })
-          .locator("code")
+          .locator("code"),
       ).toContainText("smooth-button");
       await expect(main.locator(comparison)).toHaveCount(1);
     });
@@ -57,22 +57,22 @@ for (const viewport of [
       });
       await expect(title).toBeInViewport();
       const previews = gallery.locator("[data-showcase-preview]");
-      await expect(previews).toHaveCount(34);
+      await expect(previews).toHaveCount(35);
       await expect(previews.first().getByRole("link").first()).toHaveAttribute(
         "href",
-        BLOCK_PREVIEW_LINK
+        BLOCK_PREVIEW_LINK,
       );
       await expect(gallery.locator("video, iframe")).toHaveCount(0);
-      await expect(previews.locator("picture")).toHaveCount(34);
+      await expect(previews.locator("picture")).toHaveCount(35);
       await expect(
-        gallery.getByRole("navigation", { name: "Block categories" })
+        gallery.getByRole("navigation", { name: "Block categories" }),
       ).toBeVisible();
       await expect(
-        previews.first().getByRole("link", { name: LIVE_PREVIEW })
+        previews.first().getByRole("link", { name: LIVE_PREVIEW }),
       ).toHaveAttribute("href", LIVE_PREVIEW_LINK);
       await expect(gallery.getByRole("link").first()).toBeInViewport();
       await expect(
-        page.locator("[data-toc-popover], #nd-toc-popover")
+        page.locator("[data-toc-popover], #nd-toc-popover"),
       ).toHaveCount(0);
 
       const description = article.getByRole("region", {
@@ -84,7 +84,7 @@ for (const viewport of [
       expect(galleryBox?.width).toBeCloseTo(titleBox?.width ?? 0, 0);
       const firstPreview = await previews.first().boundingBox();
       expect(firstPreview?.width ?? 0).toBeGreaterThan(
-        (galleryBox?.width ?? 0) * (viewport.width === 390 ? 0.95 : 0.45)
+        (galleryBox?.width ?? 0) * (viewport.width === 390 ? 0.95 : 0.45),
       );
       await expect
         .poll(async () => {
@@ -103,12 +103,12 @@ for (const viewport of [
       const card = gallery.locator("[data-showcase-preview]").first();
       await expect(card.getByRole("link").first()).toHaveAttribute(
         "href",
-        TEMPLATE_LINK
+        TEMPLATE_LINK,
       );
       await expect(card.locator("video, iframe")).toHaveCount(0);
       expect((await card.boundingBox())?.width).toBeCloseTo(
         (await gallery.boundingBox())?.width ?? 0,
-        0
+        0,
       );
       const image = card.locator("picture img");
       await expect(image).toBeVisible();
@@ -116,7 +116,7 @@ for (const viewport of [
         .poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth))
         .toBe(viewport.width === 390 ? 780 : 2400);
       await expect(
-        card.getByRole("link", { name: LIVE_PREVIEW })
+        card.getByRole("link", { name: LIVE_PREVIEW }),
       ).toHaveAttribute("href", "/blocks/preview/chat-template");
     });
   });
@@ -132,17 +132,17 @@ test("the refreshed guide keeps search and package manager controls usable", asy
     .evaluate((element) => getComputedStyle(element).backgroundColor);
   await expect(page.locator("#nd-notebook-layout")).toHaveCSS(
     "background-color",
-    sidebarFill
+    sidebarFill,
   );
   await expect(
-    page.getByRole("heading", { exact: true, level: 1, name: "Installation" })
+    page.getByRole("heading", { exact: true, level: 1, name: "Installation" }),
   ).toBeInViewport();
   const managers = page
     .getByRole("group", { exact: true, name: "Package manager" })
     .first();
   await managers.getByRole("button", { exact: true, name: "bun" }).click();
   await expect(
-    managers.getByRole("button", { exact: true, name: "bun" })
+    managers.getByRole("button", { exact: true, name: "bun" }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.locator(".docs-layout-search").click();
   const dialog = page.getByRole("dialog", { name: "Search" });
@@ -159,7 +159,7 @@ test("guide prose fills the code column without a sidebar separator", async ({
   await page.goto("/docs/guides/migration-from-shadcn");
   const paragraph = page.getByText(
     "If you need to disable animations for specific instances",
-    { exact: false }
+    { exact: false },
   );
   const code = paragraph.locator("xpath=following-sibling::figure[1]");
   await expect(paragraph).toBeVisible();
@@ -170,7 +170,7 @@ test("guide prose fills the code column without a sidebar separator", async ({
   expect(paragraphBox?.width).toBeCloseTo(codeBox?.width ?? -1, 0);
   await expect(page.locator("#nd-sidebar")).toHaveCSS(
     "border-inline-end-width",
-    "0px"
+    "0px",
   );
 });
 
@@ -187,15 +187,15 @@ test("guides keep primary links visible and fold technical reference", async ({
   await expect(reference).toHaveAttribute("aria-expanded", "false");
   await Promise.all(
     ["Installation", "Themes", "MCP Server"].map((name) =>
-      expect(sidebar.getByRole("link", { exact: true, name })).toBeVisible()
-    )
+      expect(sidebar.getByRole("link", { exact: true, name })).toBeVisible(),
+    ),
   );
   await reference.click();
   await expect(reference).toHaveAttribute("aria-expanded", "true");
   await Promise.all(
     ["nextjs", "api", "hooks", "utilities", "design-principles"].map((slug) =>
-      expect(sidebar.locator(`a[href="/docs/guides/${slug}"]`)).toBeVisible()
-    )
+      expect(sidebar.locator(`a[href="/docs/guides/${slug}"]`)).toBeVisible(),
+    ),
   );
   await page.goto("/docs/guides/nextjs");
   await expect(reference).toHaveAttribute("aria-expanded", "true");
@@ -211,18 +211,18 @@ test("shortened onboarding keeps install anchors and links to MCP setup", async 
   await expect(
     page.locator("#nd-page pre code").filter({
       hasText: 'from "@/components/smoothui/siri-orb"',
-    })
+    }),
   ).toBeVisible();
 
   await page.goto("/docs/guides/installation#add-multiple-components");
   await expect(
-    page.getByRole("heading", { name: "Add Multiple Components" })
+    page.getByRole("heading", { name: "Add Multiple Components" }),
   ).toHaveAttribute("id", "add-multiple-components");
 
   await page.goto("/docs/guides/ai-integration");
   const content = page.locator("#nd-page");
   await expect(
-    content.getByRole("link", { name: "MCP guide" })
+    content.getByRole("link", { name: "MCP guide" }),
   ).toHaveAttribute("href", "/docs/guides/mcp");
   await expect(content.getByText("mcp init", { exact: false })).toHaveCount(0);
 });

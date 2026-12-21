@@ -1,13 +1,18 @@
 "use client";
 
 import ClipCornersButton from "@repo/smoothui/components/clip-corners-button";
+import { Frame } from "lucide-react";
+import { useState } from "react";
 
-const Example = () => (
-  <div className="flex min-h-[200px] items-center justify-center">
-    <ClipCornersButton onClick={() => console.log("Button clicked!")}>
-      Click Me
+export default function ClipCornersButtonDemo() {
+  const [selected, setSelected] = useState(false);
+  return (
+    <ClipCornersButton
+      aria-pressed={selected}
+      onClick={() => setSelected((value) => !value)}
+    >
+      <Frame aria-hidden="true" size={16} />
+      Select frame
     </ClipCornersButton>
-  </div>
-);
-
-export default Example;
+  );
+}

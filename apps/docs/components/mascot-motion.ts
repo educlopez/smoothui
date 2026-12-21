@@ -136,7 +136,7 @@ const mascotHost = (svg: SVGSVGElement) =>
 
 export function useMascotMotion(
   expression: MascotExpression | undefined,
-  reactionKey: number
+  reactionKey: number,
 ) {
   const ref = useRef<SVGSVGElement>(null);
   const observedMouseHover = useRef(false);
@@ -145,13 +145,14 @@ export function useMascotMotion(
   const liveReduced = useSyncExternalStore<boolean | null>(
     subscribeReducedMotion,
     readReducedMotion,
-    readServerReducedMotion
+    readServerReducedMotion,
   );
   const reduced = liveReduced ?? initialReduced;
   const controls = useAnimationControls();
   const [localExpression, setLocalExpression] =
     useState<MascotExpression>("neutral");
   const face = expression ?? (visible ? localExpression : "neutral");
+  const [dressed, setDressed] = useState(false);
   const eyeX = useSpring(0, GAZE_SPRING);
   const eyeY = useSpring(0, GAZE_SPRING);
   const blink = useMotionValue(1);
@@ -198,9 +199,14 @@ export function useMascotMotion(
     let pressedPointer: number | undefined;
     let settle: ReturnType<typeof setTimeout> | undefined;
 
+    const syncCostume = () =>
+      setDressed(
+        !reduced && (hovered || (focused && host.matches(":focus-visible"))),
+      );
     const rest = () => {
+      syncCostume();
       setLocalExpression(
-        !reduced && (hovered || focused) ? "curious" : "neutral"
+        !reduced && (hovered || focused) ? "curious" : "neutral",
       );
     };
     const enter = (event: Event) => {
@@ -218,6 +224,7 @@ export function useMascotMotion(
     };
     const leave = () => {
       hovered = false;
+      syncCostume();
       if (pressedPointer === undefined && !settle) {
         rest();
       }
@@ -333,7 +340,7 @@ export function useMascotMotion(
             });
             schedule();
           },
-          MIN_IDLE_BLINK + Math.random() * IDLE_BLINK_RANGE
+          MIN_IDLE_BLINK + Math.random() * IDLE_BLINK_RANGE,
         );
       }
     };
@@ -368,12 +375,15 @@ export function useMascotMotion(
   return {
     blink,
     controls,
+    dressed: visible && !reduced && dressed,
     eyeX,
     eyeY,
     face,
+    reduced,
     ref,
     transition: reduced
       ? DURATION_INSTANT
       : { duration: DURATION.fast, ease: EASE_OUT },
+    visible,
   };
 }

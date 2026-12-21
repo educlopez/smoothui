@@ -1,0 +1,46 @@
+{
+  "name": "@repo/pie-chart",
+  "description": "Pie and donut charts: slices of a whole with a centre total, leader-line ticks, hover emphasis and keyboard exploration. Built on the SmoothUI polar core.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "d3-shape": "3.2.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/polar-chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-shape": "^3.2.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "pie-chart",
+      "donut",
+      "part-to-whole",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Share of revenue by channel",
+      "Budget split with a total in the hole",
+      "Small composition breakdown on a dashboard card"
+    ],
+    "compositionHints": [
+      "Compose PieSlice, PieCenter and PieTicks as children of PieChart",
+      "Set innerRadius for a donut; PieCenter shows the total or the active slice",
+      "Slices take colours by position from the chart palette"
+    ],
+    "hasReducedMotion": true
+  }
+}

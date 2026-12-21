@@ -4,11 +4,11 @@ import { cn } from "@repo/smoothui-utils";
 import {
   type MotionValue,
   motion,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
-import { useRef } from "react";
+import { type RefObject, useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const KEY_PREFIX_LENGTH = 3;
 
@@ -22,9 +22,27 @@ export default function ScrollRevealParagraph({
   className = "",
 }: ScrollRevealParagraphProps) {
   const container = useRef<HTMLParagraphElement>(null);
+  const reduced = useHydrationSafeReducedMotion();
+  return (
+    <p className={cn("text-lg leading-relaxed", className)} ref={container}>
+      <span className={reduced ? undefined : "sr-only"}>{paragraph}</span>
+      {reduced ? null : (
+        <ScrollWords paragraph={paragraph} target={container} />
+      )}
+    </p>
+  );
+}
+
+const ScrollWords = ({
+  paragraph,
+  target,
+}: {
+  paragraph: string;
+  target: RefObject<HTMLParagraphElement | null>;
+}) => {
   const { scrollYProgress } = useScroll({
     offset: ["start 0.9", "start 0.25"],
-    target: container,
+    target,
   });
 
   const wordEntries = paragraph.split(" ").map((word, pos, all) => {
@@ -38,15 +56,15 @@ export default function ScrollRevealParagraph({
   });
 
   return (
-    <p className={cn("text-lg leading-relaxed", className)} ref={container}>
+    <span aria-hidden="true">
       {wordEntries.map(({ id, range, word }) => (
         <Word key={id} progress={scrollYProgress} range={range}>
           {word}
         </Word>
       ))}
-    </p>
+    </span>
   );
-}
+};
 
 interface WordProps {
   children: string;
@@ -55,18 +73,11 @@ interface WordProps {
 }
 
 const Word = ({ children, progress, range }: WordProps) => {
-  const shouldReduceMotion = useReducedMotion();
-  const opacity = useTransform(
-    progress,
-    range,
-    shouldReduceMotion ? [1, 1] : [0, 1]
-  );
+  const opacity = useTransform(progress, range, [0, 1]);
 
   return (
     <span className="relative mr-2 inline-block">
-      {shouldReduceMotion ? null : (
-        <span className="text-foreground/10">{children}</span>
-      )}
+      <span className="text-foreground/10">{children}</span>
       <motion.span
         className="absolute inset-0 text-foreground"
         style={{ opacity }}

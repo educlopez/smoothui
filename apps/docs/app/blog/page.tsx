@@ -12,9 +12,11 @@ export const metadata: Metadata = createMetadata({
   description:
     "Tutorials, tips, and case studies on building beautiful animated React components with SmoothUI and Tailwind CSS.",
   openGraph: {
+    images: ["/og/edition/blog"],
     url: "/blog",
   },
   title: "React Animation Tutorials & Guides",
+  twitter: { images: ["/og/edition/blog"] },
 });
 
 const AUTHOR_AVATAR =

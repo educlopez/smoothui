@@ -10,6 +10,7 @@ import {
   DemoOptionSelect,
   DemoOptionsPanel,
 } from "./demo-options";
+import ReferenceScene from "./island-ruler";
 import { homeTime, type StatusId } from "./portfolio-island/island-status";
 import { ReadingPill } from "./portfolio-island/reading";
 import {
@@ -18,6 +19,7 @@ import {
   StatusView,
 } from "./portfolio-island/status";
 import { SongView, SoundView, ThemeView } from "./portfolio-island/views";
+import SplitScene from "./split-activity";
 
 const SCENES = {
   dog: "Dog walk",
@@ -69,7 +71,7 @@ export function IslandTourDemo({ autoplay = false }: { autoplay?: boolean }) {
     const next = window.setInterval(() => {
       if (!document.hidden) {
         setTour((current) =>
-          current === null ? null : (current + 1) % TOUR.length
+          current === null ? null : (current + 1) % TOUR.length,
         );
       }
     }, 2600);
@@ -151,9 +153,9 @@ export function IslandTourDemo({ autoplay = false }: { autoplay?: boolean }) {
               value,
             }))}
             disabled={time === "--:--"}
-            onChange={(event) => {
+            onValueChange={(selectedValue) => {
               setTour(null);
-              setScene(event.target.value as Scene);
+              setScene(selectedValue as Scene);
             }}
             value={scene}
           />
@@ -203,7 +205,7 @@ function ViewsDemo() {
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Island view"
-          onChange={(event) => setView(event.currentTarget.value)}
+          onValueChange={(selectedValue) => setView(selectedValue)}
           options={options}
           value={view}
         />
@@ -215,4 +217,6 @@ function ViewsDemo() {
 export const demoScenes = {
   "Built-in views": ViewsDemo,
   Features: PortfolioIslandDemo,
+  "Ruler timer": ReferenceScene,
+  "Split activity": SplitScene,
 };

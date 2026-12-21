@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       {
         alt: "SmoothUI components",
         height: 630,
-        url: "/social/og-animated-poster.png",
+        url: "/og/edition/docs",
         width: 1200,
       },
     ],
@@ -32,7 +32,9 @@ export const metadata: Metadata = {
   },
   title: "Documentation",
   twitter: {
+    card: "summary_large_image",
     description: DOCS_DESCRIPTION,
+    images: ["/og/edition/docs"],
     title: "Documentation",
   },
 };
@@ -112,7 +114,7 @@ export default function DocsPage() {
             </TextLink>
             .
           </p>
-          <Installer addToKit={false} packageName="smooth-button" />
+          <Installer packageName="smooth-button" />
           <p className="text-pretty">
             Both commands copy the component and its dependencies into your
             project.
@@ -178,14 +180,14 @@ function Icon({ children }: { children: React.ReactNode }) {
 }
 
 function Item(
-  props: LinkProps & { children: React.ReactNode; className?: string }
+  props: LinkProps & { children: React.ReactNode; className?: string },
 ) {
   return (
     <Link
       {...props}
       className={cn(
         "docs-panel focus-ring state-transition p-3 outline-none hover:bg-muted",
-        props.className
+        props.className,
       )}
     >
       {props.children}

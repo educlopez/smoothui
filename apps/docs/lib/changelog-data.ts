@@ -14,6 +14,231 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 19, 2026",
+    description:
+      "Preview and download interface sounds, save favorites, and choose one opt-in collection for the site and its demos.",
+    href: "/docs/guides/changelog#smoothui-sounds",
+    id: "smoothui-sounds",
+    title: "SmoothUI Sounds",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 18, 2026",
+    description:
+      "Search and the changelog share the floating docs style. Community requests and projects move to GitHub Discussions.",
+    href: "/docs/guides/changelog#documentation-search-and-updates",
+    id: "documentation-search-and-updates",
+    title: "Documentation search and updates",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
+      "Open a hinged passport with a prismatic edge, boarding pass, and interactive stamps.",
+    href: "/docs/guides/changelog#field-passport",
+    id: "field-passport",
+    title: "Field Passport",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
+      "Click or drag a word across a headline and send a ripple through its destination.",
+    href: "/docs/guides/changelog#word-relay",
+    id: "word-relay",
+    title: "Word Relay",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
+      "Sweep a laser across a barcode and flash the registration corners on click or tap.",
+    href: "/docs/guides/changelog#barcode-scan",
+    id: "barcode-scan",
+    title: "Barcode Scan",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
+      "Turn a headline with the new Detent Dial Orbit variant. The needle follows your drag one-to-one.",
+    href: "/docs/guides/changelog#detent-dial-orbit",
+    id: "detent-dial-orbit",
+    title: "Detent Dial Orbit",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 16, 2026",
+    description:
+      "Peel a paper tracking stub along its perforation to reveal a message.",
+    href: "/docs/guides/changelog#tracking-stub",
+    id: "tracking-stub",
+    title: "Tracking Stub",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Keep water, fire, earth, and air visible without WebGL and open token details on the first tap.",
+    href: "/docs/guides/changelog#element-materials-and-token-details",
+    id: "element-materials-and-token-details",
+    title: "Element materials and token details",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Explore contribution dates by keyboard or touch, use the vector editor on mobile, and preview four materials without WebGL.",
+    href: "/docs/guides/changelog#preview-controls-and-webgl-fallbacks",
+    id: "preview-controls-and-webgl-fallbacks",
+    title: "Preview controls and WebGL fallbacks",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Open 43 previews with a stable first render and their original animations when motion is enabled.",
+    href: "/docs/guides/changelog#stable-first-renders-with-reduced-motion",
+    id: "stable-first-renders-with-reduced-motion",
+    title: "Stable first renders with reduced motion",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Use the image wheel and arcade scoreboard on mobile, and preview ten components with steadier first renders.",
+    href: "/docs/guides/changelog#responsive-previews-and-reduced-motion",
+    id: "responsive-previews-and-reduced-motion",
+    title: "Responsive previews and reduced motion",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Try a more visible liquid popover, a brighter slide-to-power-off sweep, and steadier keyboard focus.",
+    href: "/docs/guides/changelog#interface-motion-and-focus",
+    id: "interface-motion-and-focus",
+    title: "Interface motion and focus",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Push a 3D stack of parcels with customizable stickers and an animated SmoothUI stamp.",
+    href: "/docs/guides/changelog#parcel-stack",
+    id: "parcel-stack",
+    title: "Parcel Stack",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Keep focus through validation, choose countries with SVG flags, and try a tighter touch combobox.",
+    href: "/docs/guides/changelog#sign-in-and-form-interactions",
+    id: "sign-in-and-form-interactions",
+    title: "Sign-in and form interactions",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Try a native floating input, flexible one-time codes, and clearer file selection feedback.",
+    href: "/docs/guides/changelog#form-input-and-file-selection",
+    id: "form-input-and-file-selection",
+    title: "Form input and file selection",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Try keyboard-friendly navigation panels, steadier dock labels, and a refreshed file browser.",
+    href: "/docs/guides/changelog#navigation-and-file-browsing",
+    id: "navigation-and-file-browsing",
+    title: "Navigation and file browsing",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Try a keyboard-friendly stepper, clearer feedback, and refreshed loading and responsive indicators.",
+    href: "/docs/guides/changelog#progress-and-feedback",
+    id: "progress-and-feedback",
+    title: "Progress and feedback",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Explore steadier photo previews, keyboard-friendly galleries, and a way to restore removed photos.",
+    href: "/docs/guides/changelog#image-galleries-and-previews",
+    id: "image-galleries-and-previews",
+    title: "Image galleries and previews",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Try keyboard-friendly controls, clearer copy feedback, and four refreshed text effects.",
+    href: "/docs/guides/changelog#refined-controls-and-kinetic-type",
+    id: "refined-controls-and-kinetic-type",
+    title: "Refined controls and kinetic type",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Explore smoother pointer effects, clearer reading progress, and refreshed feed and loader demos.",
+    href: "/docs/guides/changelog#pointer-effects-and-live-previews",
+    id: "pointer-effects-and-live-previews",
+    title: "Pointer effects and live previews",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Explore three photographic parallax planes, scroll-aware blur, and smoother image and motion effects.",
+    href: "/docs/guides/changelog#refined-motion-and-image-effects",
+    id: "refined-motion-and-image-effects",
+    title: "Refined motion and image effects",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 15, 2026",
+    description:
+      "Tension a 3D lanyard, resize a frame, flip hanging prints, and explore new effects and control variants.",
+    href: "/docs/guides/changelog#tactile-effects-and-controls",
+    id: "tactile-effects-and-controls",
+    title: "Tactile effects and controls",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 14, 2026",
+    description:
+      "Swipe through weeks of activity or preview a pair of seats in a 3D cinema.",
+    href: "/docs/guides/changelog#week-rail-and-seat-sightline",
+    id: "week-rail-and-seat-sightline",
+    title: "Week Rail and Seat Sightline",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 13, 2026",
+    description:
+      "Scan and clear simulated storage, reveal images through an aurora, or use the standalone Dust Away dissolve.",
+    href: "/docs/guides/changelog#sector-scan-and-image-dissolves",
+    id: "sector-scan-cinder-card-and-dust-away",
+    title: "Sector Scan, Cinder Card, and Dust Away",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 13, 2026",
+    description:
+      "Grow interactive grass lettering, follow catalogue changes across releases, and open the props reference only when needed.",
+    href: "/docs/guides/changelog#meadow-type-and-a-quieter-catalogue",
+    id: "meadow-type-and-catalogue",
+    title: "Meadow Type and a quieter catalogue",
+    version: "December 2026",
+  },
+  {
     date: "Dec 12, 2026",
     description:
       "Choose animated shadcn components by task and learn how to connect microphone input and playback to Siri Orb.",

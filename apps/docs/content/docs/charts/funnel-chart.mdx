@@ -1,0 +1,80 @@
+---
+title: Funnel Chart
+description: Stages of a conversion funnel as tapering bands, with each stage's count and its share of the first. Horizontal or vertical, revealed stage by stage, and read as a keyboard group with a live region.
+icon: Funnel
+dependencies:
+  - motion.dev
+installer: funnel-chart
+---
+
+## Usage
+
+`FunnelChart` takes the stages in order, from the widest to the narrowest. It draws the bands, the labels and the shares on its own; there are no child parts to compose.
+
+```tsx
+import FunnelChart from "@repo/smoothui/components/funnel-chart";
+
+<FunnelChart
+  aria-label="Signup funnel, last 30 days"
+  data={[
+    { label: "Visits", value: 48_200 },
+    { label: "Signed up", value: 12_640 },
+    { label: "Activated", value: 7910 },
+    { label: "Paid", value: 1850 },
+  ]}
+  summary="Of 48,200 visits, 26% signed up and 3.8% became paying customers."
+/>
+```
+
+- `orientation="vertical"` stacks the stages top to bottom; the default runs left to right.
+- `showValues`, `showPercentage` and `showLabels` turn each line of the stage label on or off. `formatPercentage` changes how the share reads.
+- `color` sets one role for every band. `layers` sets how many concentric halo rings each stage has, the innermost solid. `pattern` draws a texture over the innermost ring, for print or colour-blind readers; a stage's own `pattern` overrides it.
+- `edges` switches between curved and straight joins; `gap` adds space between stages.
+- `hoveredIndex` and `onHoverChange` control the active stage from outside, to link the funnel with a table.
+- `funnelShares(data)` returns each stage's share of the first, for a caption or a table next to the chart.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a `fill` (the chart's, or a stage's own `fill`) at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** A linear `ChartDitherPattern` along the flow, solid at the first stage and thinning toward the last; `width` is the plot width:
+
+```tsx
+import { ChartDitherPattern } from "@repo/smoothui/components/chart-dither-pattern";
+
+<FunnelChart data={stages} fill="url(#signup-dither)">
+  <ChartDitherPattern direction="right" from={1} id="signup-dither" kind="linear" to={0.2} width={672} />
+</FunnelChart>;
+```
+
+**Pattern.** A `PatternPreset` for every stage, or one stage through `data`:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<FunnelChart data={stages} fill="url(#signup-lines)">
+  <PatternPreset id="signup-lines" preset="diagonal-up" />
+</FunnelChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the stages as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<FunnelChart data={stages}>
+  <ShaderReveal blend="normal" effect="aurora" />
+</FunnelChart>;
+```
+
+## Accessibility
+
+- The plot is a focusable group named by `aria-label` and described by `summary` and a keyboard hint. Arrow keys move between stages; Home and End jump to the first and last.
+- Each move is announced in a polite live region: the stage, its count and its share of the first stage.
+- `status="loading"`, `"empty"` and `"error"` replace the plot with a skeleton, a message or a retry button, each announced.
+- Every string is English by default and can be replaced through `messages`.
+- Under `prefers-reduced-motion` the stages appear at once.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/funnel-chart/index.tsx" name="FunnelChartProps" />

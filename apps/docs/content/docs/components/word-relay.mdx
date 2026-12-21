@@ -1,0 +1,26 @@
+---
+title: Word Relay
+description: Pull a word out of a headline, send it across the phrase, and watch the destination letters react on impact.
+icon: Route
+dependencies:
+  - motion.dev
+installer: word-relay
+---
+
+## Usage
+
+```tsx
+import WordRelay from "@/components/smoothui/word-relay"
+
+<WordRelay before="Ship" word="faster" bridge="with" destination="confidence" />
+```
+
+Click the word to send it directly, or drag it to the destination. While you hold it, the word bends with the direction and speed of the drag. The connector stays still until release. A drop away from the destination springs back to the original slot, and the connector and destination respond as it returns.
+
+## Accessibility
+
+Enter and Space send the word. Escape cancels a held drag. A successful delivery is announced once. Reduced motion keeps the same outcomes but skips the spring, moving dots, trails, and letter ripple.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/word-relay/index.tsx" name="WordRelayProps" />

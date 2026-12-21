@@ -5,6 +5,7 @@ interface BreadcrumbSchemaProps {
 
 const sectionLabels: Record<string, string> = {
   blocks: "Blocks",
+  charts: "Charts",
   components: "Components",
   guides: "Guides",
 };

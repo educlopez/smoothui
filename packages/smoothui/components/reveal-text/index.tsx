@@ -1,5 +1,8 @@
-import { motion, useInView, useReducedMotion } from "motion/react";
+"use client";
+
+import { motion, useInView } from "motion/react";
 import React from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface RevealTextProps {
   children: string;
@@ -28,33 +31,34 @@ const RevealText: React.FC<RevealTextProps> = ({
 }) => {
   const ref = React.useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const animate = (!triggerOnView || inView) && !shouldReduceMotion;
 
   return (
-    <motion.span
-      animate={
-        shouldReduceMotion || !animate
-          ? { opacity: 1 }
-          : { opacity: 1, x: 0, y: 0 }
-      }
-      className={className}
-      initial={
-        shouldReduceMotion ? { opacity: 1 } : directionVariants[direction]
-      }
-      ref={ref}
-      style={{ display: "inline-block" }}
-      transition={
-        shouldReduceMotion
-          ? { duration: 0 }
-          : {
-              delay: delay / MILLISECONDS_TO_SECONDS,
-              duration: REVEAL_ANIMATION_DURATION_S,
-            }
-      }
-    >
-      {children}
-    </motion.span>
+    <span className={className} ref={ref} style={{ display: "inline-block" }}>
+      <motion.span
+        key={shouldReduceMotion ? "static" : "motion"}
+        animate={
+          shouldReduceMotion || !animate
+            ? { opacity: 1 }
+            : { opacity: 1, x: 0, y: 0 }
+        }
+        initial={
+          shouldReduceMotion ? { opacity: 1 } : directionVariants[direction]
+        }
+        style={{ display: "inline-block" }}
+        transition={
+          shouldReduceMotion
+            ? { duration: 0 }
+            : {
+                delay: delay / MILLISECONDS_TO_SECONDS,
+                duration: REVEAL_ANIMATION_DURATION_S,
+              }
+        }
+      >
+        {children}
+      </motion.span>
+    </span>
   );
 };
 

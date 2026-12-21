@@ -1,0 +1,29 @@
+---
+title: Dust Away
+description: A standalone image transition that disperses the visible crop into drifting particles.
+icon: Wind
+dependencies:
+  - motion.dev
+installer: dust-away
+---
+
+## Usage
+
+```tsx
+import DustAway from "@/components/smoothui/dust-away"
+
+<DustAway
+  active={removing}
+  alt={photo.alt}
+  onComplete={removeFromCollection}
+  src={photo.src}
+/>
+```
+
+Set `active` to dissolve the photo. The particles use the colours of the displayed crop. Reset `active` to restore the image, or remove the instance once `onComplete` fires. The component does not delete a file or change application data.
+
+If the browser cannot sample a cross-origin image, the component fades it instead. Reduced motion skips the transition.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/dust-away/index.tsx" name="DustAwayProps" />

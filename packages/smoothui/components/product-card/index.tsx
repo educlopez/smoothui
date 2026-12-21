@@ -76,7 +76,7 @@ function StarIcon({ filled, half }: { filled: boolean; half?: boolean }) {
       aria-hidden="true"
       className={cn(
         "h-3.5 w-3.5",
-        filled ? "text-warning" : "text-muted-foreground/30"
+        filled ? "text-warning" : "text-muted-foreground/30",
       )}
       fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
@@ -217,7 +217,7 @@ export default function ProductCard({
         "group relative flex w-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm",
         "transition-shadow duration-300",
         isHoverDevice && "hover:shadow-black/5 hover:shadow-xl",
-        className
+        className,
       )}
       initial={
         shouldReduceMotion
@@ -243,7 +243,7 @@ export default function ProductCard({
               "transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]",
             isHoverDevice &&
               !shouldReduceMotion &&
-              "motion-safe:group-active:scale-[0.98]"
+              "motion-safe:group-active:scale-[0.98]",
           )}
           draggable={false}
           src={image}
@@ -253,7 +253,7 @@ export default function ProductCard({
         <div
           className={cn(
             "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-0 transition-opacity duration-300",
-            isHoverDevice && "group-hover:opacity-100"
+            isHoverDevice && "group-hover:opacity-100",
           )}
         />
 
@@ -276,7 +276,7 @@ export default function ProductCard({
                   return "bg-success text-success-foreground";
                 }
                 return "bg-primary text-primary-foreground";
-              })()
+              })(),
             )}
             initial={
               shouldReduceMotion
@@ -297,11 +297,11 @@ export default function ProductCard({
               ? `Remove ${title} from wishlist`
               : `Add ${title} to wishlist`
           }
+          aria-pressed={isWishlisted}
           className={cn(
-            "absolute top-3 right-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background/80 backdrop-blur-sm",
-            "transition-colors duration-150",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            isHoverDevice ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+            "state-transition focus-ring absolute top-3 right-3 flex size-10 cursor-pointer items-center justify-center rounded-full bg-background/80 outline-none backdrop-blur-sm",
+            isHoverDevice &&
+              "opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
           )}
           onClick={handleWishlist}
           type="button"
@@ -346,7 +346,7 @@ export default function ProductCard({
             aria-label={`Add ${title} to cart`}
             className={cn(
               "w-full gap-2",
-              isAdded && "bg-success text-success-foreground hover:bg-success"
+              isAdded && "bg-success text-success-foreground hover:bg-success",
             )}
             disabled={isAdded}
             onClick={handleAddToCart}

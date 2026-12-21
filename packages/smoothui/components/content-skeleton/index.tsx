@@ -4,53 +4,39 @@ import { cn } from "@repo/smoothui-utils";
 import type { ReactNode } from "react";
 
 export interface ContentSkeletonProps {
-  /** Content to wrap - skeleton will match its dimensions */
+  /** Content to wrap - skeleton will match its dimensions. */
   children?: ReactNode;
-  /** Additional classes */
+  /** Classes applied to the stable content wrapper. */
   className?: string;
-  /** When true, shows skeleton effect. When false, shows children */
+  /** When true, hide and make the content inert without remounting it. */
   loading?: boolean;
 }
 
-const ContentSkeleton = ({
+export default function ContentSkeleton({
   loading = true,
   children,
   className,
-}: ContentSkeletonProps) => {
-  // If not loading and has children, just render children
-  if (!loading && children) {
-    return <>{children}</>;
-  }
-
-  // If loading with children, wrap them and apply skeleton effect
-  if (loading && children) {
-    return (
-      <div
-        aria-busy="true"
-        aria-live="polite"
-        className={cn("relative", className)}
-      >
-        {/* Children are invisible but maintain layout */}
-        <div className="invisible">{children}</div>
-        {/* Skeleton overlay that matches children's dimensions */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 animate-pulse rounded-[inherit] bg-muted-foreground/20"
-        />
-      </div>
-    );
-  }
-
-  // Basic skeleton block (no children)
+}: ContentSkeletonProps) {
   return (
-    <div
-      aria-busy="true"
-      className={cn(
-        "animate-pulse rounded-md bg-muted-foreground/20",
-        className
+    <div aria-busy={loading} className={cn("relative rounded-md", className)}>
+      {children === undefined ? null : (
+        <div
+          className={cn(
+            "transition-opacity motion-reduce:transition-none",
+            loading && "opacity-0",
+          )}
+          inert={loading}
+        >
+          {children}
+        </div>
       )}
-    />
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 rounded-[inherit] bg-muted-foreground/15 transition-opacity motion-reduce:transition-none",
+          loading ? "motion-safe:animate-pulse" : "opacity-0",
+        )}
+      />
+    </div>
   );
-};
-
-export default ContentSkeleton;
+}

@@ -1,0 +1,38 @@
+---
+title: Gel Type
+description: Stretchable lettering that wobbles, catches light and refracts the letters underneath.
+icon: Type
+dependencies:
+  - motion.dev
+installer: gel-type
+---
+
+## Usage
+
+```tsx
+import GelType from "@/components/smoothui/gel-type"
+
+<GelType text="Gel" />
+```
+
+Grab the stroke of a letter and pull. A quick release carries momentum into the rebound. The default palette uses SmoothUI’s brand colours; use `palette` to pass opaque CSS colours or custom properties. Colours repeat across the lettering.
+
+```tsx
+<GelType
+  text="Bounce"
+  palette={["var(--color-brand)", "var(--color-info)"]}
+  elasticity={0.75}
+  thickness={1.1}
+  transparency={0.45}
+/>
+```
+
+The display supports up to eight characters, including spaces, using Latin A–Z. Lowercase displays in uppercase and supported accents fold into the base letter.
+
+## Accessibility
+
+Drag with a mouse or touch. Focus **Bounce** and press Enter or Space to wobble the lettering without dragging. Press Escape to cancel an active drag. With reduced motion or without WebGL 2, the lettering remains static and keeps its accessible name.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/gel-type/index.tsx" name="GelTypeProps" />

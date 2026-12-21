@@ -8,6 +8,7 @@ import {
   SidebarItem,
   useFolderDepth,
 } from "fumadocs-ui/components/sidebar/base";
+import { ChangeBadge, useComponentFilter } from "./component-browser";
 
 /**
  * Mirror fumadocs-ui notebook `itemVariants` — custom `sidebar.components.Item`
@@ -38,6 +39,14 @@ const isActivePath = (href: string, pathname: string): boolean =>
 export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
   const pathname = usePathname();
   const depth = useFolderDepth();
+  const filter = useComponentFilter();
+  const section = filter?.sectionByUrl.get(item.url);
+  if (section && !filter?.filtered && filter?.collapsed.has(section)) {
+    return null;
+  }
+  if (filter?.filtered && !filter.visible.has(item.url)) {
+    return null;
+  }
   const active = isActivePath(item.url, pathname);
   const style = { paddingInlineStart: getItemOffset(depth) };
   // Matches separator `[&_svg]:size-4` + `gap-2` so text lines up under
@@ -50,7 +59,7 @@ export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
         aria-disabled="true"
         className={cn(
           itemClassName,
-          "w-full cursor-not-allowed opacity-55 hover:bg-transparent hover:text-fd-muted-foreground"
+          "w-full cursor-not-allowed opacity-55 hover:bg-transparent hover:text-fd-muted-foreground",
         )}
         style={style}
       >
@@ -71,6 +80,7 @@ export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
     >
       {iconGutter}
       {item.name}
+      <ChangeBadge href={item.url} />
     </SidebarItem>
   );
 };

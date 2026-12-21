@@ -6,22 +6,20 @@ import {
 import { castAnimals, castPeople } from "@smoothui/data/cast";
 import { somePeople } from "@smoothui/data/people";
 import { productImages } from "@smoothui/data/products";
-import {
-  approvedAbstracts,
-  cards,
-  events,
-  landscapes,
-  type Scene,
-} from "@smoothui/data/scenes";
-import { landingBackgrounds } from "./landing-backgrounds";
+import { cards, events, landscapes, type Scene } from "@smoothui/data/scenes";
+import { DEMO_CAST } from "../examples/shared/demo-cast";
+import { blogArtworkIds } from "./blog-artwork";
+import { testimonialPosterLandscapes } from "./landing-backgrounds";
 
 export interface MediaAsset {
   alt: string;
   approved: boolean;
+  author?: string;
   category: string;
   code: string;
   gender?: "female" | "male" | "nonbinary" | "unspecified";
   id: string;
+  source?: string;
   species?: string;
   src: string;
   title?: string;
@@ -30,49 +28,7 @@ export interface MediaAsset {
 
 // Direct component-demo references (canvas and docs share one destination).
 const demoUsage: Record<string, string[]> = {
-  "amber-violet": [
-    "coverflow-carousel",
-    "cursor-image-trail",
-    "dither-image",
-    "dock",
-    "image-generation-panel",
-    "orbital-image-wheel",
-    "parallax-layers",
-    "svg-clip-mask",
-    "time-machine-stack",
-    "video-modal",
-  ],
-  "azure-apricot": [],
   "bay-star": ["hover-expand"],
-  "cobalt-pink": [
-    "coverflow-carousel",
-    "cursor-image-trail",
-    "dither-image",
-    "glass-card",
-    "image-generation-panel",
-    "orbital-image-wheel",
-    "parallax-layers",
-    "svg-clip-mask",
-    "time-machine-stack",
-  ],
-  "coral-cyan": ["orbital-image-wheel"],
-  "coral-lavender": [
-    "coverflow-carousel",
-    "cursor-image-trail",
-    "image-generation-panel",
-    "orbital-image-wheel",
-    "scroll-progress",
-    "content-skeleton",
-  ],
-  "cyan-tangerine": [
-    "coverflow-carousel",
-    "cursor-image-trail",
-    "glass-card",
-    "image-generation-panel",
-    "orbital-image-wheel",
-  ],
-  "fuchsia-cobalt": ["scroll-image-reveal"],
-  "golden-coral": ["scroll-image-reveal"],
   "hana-park": [
     "card-swipe-deck",
     "hover-image-list",
@@ -92,6 +48,7 @@ const demoUsage: Record<string, string[]> = {
     "photo-stack",
     "time-machine-stack",
   ],
+  "lugia-v": ["holographic-foil"],
   "mango-tabby": ["hover-expand", "time-machine-stack"],
   "maple-golden": [
     "ascii-render",
@@ -108,36 +65,52 @@ const demoUsage: Record<string, string[]> = {
     "photo-stack",
     "time-machine-stack",
   ],
-  nymara: ["holographic-foil"],
-  "plum-coral": ["orbital-image-wheel"],
+  "pokemon-card-back": ["holographic-foil"],
   "rio-macaw": ["hover-expand"],
   "sasha-kim": ["card-swipe-deck", "photo-stack", "time-machine-stack"],
-  "sky-peach": ["scroll-image-reveal"],
   sneaker: ["product-card"],
-  "teal-apricot": ["orbital-image-wheel"],
-  "violet-tangerine": [
-    "orbital-image-wheel",
-    "scroll-image-reveal",
-    "tilt-card",
-  ],
   "zara-ndiaye": ["hover-image-list", "interactive-image-selector"],
 };
 
 // Consumers of the shared fictional identity pool retain source names and faces.
+function addUsage(id: string, ...locations: string[]) {
+  demoUsage[id] = [...(demoUsage[id] ?? []), ...locations];
+}
+for (const [slug, id] of Object.entries(blogArtworkIds)) {
+  addUsage(id, `/blog/${slug}`);
+}
+for (const id of [
+  "summit-clouds",
+  "mist-waterfall",
+  "glacial-lagoon",
+  "terracotta-dunes",
+  "winter-river",
+]) {
+  addUsage(id, "pin-gallery");
+}
+addUsage("tidal-cove", "glass-card", "landing");
+addUsage("glacial-lagoon", "glass-card", "landing");
+addUsage("summit-clouds", "video-modal", "prism-mosaic");
+addUsage("winter-river", "prism-mosaic");
+addUsage("mist-waterfall", "prism-mosaic", "prism-reel");
+addUsage(DEMO_CAST.zara.id, "animated-list", "spectral-pass");
+addUsage(DEMO_CAST.jun.id, "animated-list", "spectral-pass");
+addUsage(DEMO_CAST.diego.id, "animated-list", "flow-hint");
+addUsage(DEMO_CAST.maple.id, "dynamic-island", "peelable-sticker");
+addUsage(DEMO_CAST.maya.id, "dynamic-island");
 for (const tab of PHOTO_TABS) {
-  demoUsage[tab.scene] = ["phototab"];
+  addUsage(tab.scene, "phototab");
 }
 for (const id of STACK_SCENES) {
-  demoUsage[id] = ["scrollable-card-stack"];
+  addUsage(id, "scrollable-card-stack");
 }
-demoUsage[METADATA_SCENE.id] = ["image-metadata-preview", "landing"];
+addUsage(METADATA_SCENE.id, "image-metadata-preview", "landing");
 for (const item of events) {
   demoUsage[item.id] = ["apple-invites", "expandable-cards"];
 }
 
 const avatarConsumers: [string, number, number][] = [
   ["animated-avatar-group", 8, 0],
-  ["animated-list", 6, 60],
   ["apple-invites", 4, 30],
   ["expandable-cards", 4, 30],
   ["figma-comment", 1, 11],
@@ -155,20 +128,20 @@ for (const [demo, count, offset] of avatarConsumers) {
   }
 }
 
-const landingBackgroundIds = new Set(
-  Object.values(landingBackgrounds).map((asset) => asset.id)
+const testimonialPosterIds = new Set(
+  Object.values(testimonialPosterLandscapes).map((asset) => asset.id),
 );
 
 function fromCatalog(items: Scene[], category: string): MediaAsset[] {
   return items.map((item) => ({
     ...item,
-    approved: approvedAbstracts.some((asset) => asset.id === item.id),
+    approved: category === "Landscapes",
     category,
     code: `sceneById("${item.id}")`,
     usage: [
       ...new Set([
         ...(demoUsage[item.id] ?? []),
-        ...(landingBackgroundIds.has(item.id) ? ["landing"] : []),
+        ...(testimonialPosterIds.has(item.id) ? ["testimonials-4"] : []),
       ]),
     ].sort(),
   }));
@@ -183,7 +156,6 @@ const products: MediaAsset[] = productImages.map((item) => ({
 }));
 
 export const mediaCatalog: MediaAsset[] = [
-  ...fromCatalog(approvedAbstracts, "Backgrounds"),
   ...fromCatalog(landscapes, "Landscapes"),
   ...fromCatalog(events, "Events"),
   ...fromCatalog(castPeople, "People"),

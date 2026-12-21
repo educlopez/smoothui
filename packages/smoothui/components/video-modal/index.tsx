@@ -237,7 +237,7 @@ const VideoModal = ({
       }
       onOpenChange?.(next);
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange],
   );
 
   const close = useCallback(() => setOpen(false), [setOpen]);
@@ -277,7 +277,7 @@ const VideoModal = ({
         return;
       }
       const focusable = Array.from(
-        panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
       );
       const [first] = focusable;
       const last = focusable.at(-1);
@@ -400,7 +400,7 @@ const VideoModal = ({
       const rect = track.getBoundingClientRect();
       const ratio = Math.min(
         Math.max((clientX - rect.left) / rect.width, 0),
-        1
+        1,
       );
       seekTo(ratio * duration);
     };
@@ -446,7 +446,7 @@ const VideoModal = ({
         aria-label={`Play ${title}`}
         className={cn(
           "group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-border bg-muted text-left",
-          className
+          className,
         )}
         onClick={() => setOpen(true)}
         ref={triggerRef}
@@ -506,7 +506,7 @@ const VideoModal = ({
                     animate={{ opacity: 1 }}
                     aria-label={title}
                     aria-modal="true"
-                    className="relative z-10 w-full max-w-3xl overflow-hidden rounded-xl bg-black outline-none"
+                    className="relative z-10 w-full max-w-3xl overflow-hidden rounded-xl bg-black outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                     exit={
                       shouldReduceMotion
                         ? { opacity: 0, transition: { duration: 0 } }
@@ -577,7 +577,7 @@ const VideoModal = ({
                 </div>
               ) : null}
             </AnimatePresence>,
-            document.body
+            document.body,
           )
         : null}
     </>

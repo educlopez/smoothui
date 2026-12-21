@@ -2,9 +2,10 @@
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ComponentProps } from "react";
 import { PRESS_TRANSITION, SPRING_SNAPPY } from "../../lib/animation";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type SliderRootProps = ComponentProps<typeof SliderPrimitive.Root> & {
   className?: string;
@@ -55,7 +56,7 @@ const SliderRoot = ({ className, ...props }: SliderRootProps) => (
       // Group dims fill/thumb when disabled — avoid root opacity on a faint track
       "group/slider relative flex w-full touch-none select-none items-center",
       "data-disabled:cursor-not-allowed",
-      className
+      className,
     )}
     data-slot="slider"
     {...props}
@@ -76,7 +77,7 @@ const SliderTrack = ({ className, ...props }: SliderTrackProps) => (
       // Track must read on transparent dark stages — `input` (15% fg) vanishes;
       // Prefer a stronger fg tint so empty track stays visible on frame-box.
       "relative h-1.5 w-full grow rounded-full bg-foreground/40 group-data-disabled/slider:bg-muted-foreground/55",
-      className
+      className,
     )}
     data-slot="slider-track"
     {...props}
@@ -87,7 +88,7 @@ const SliderIndicator = ({ className, ...props }: SliderIndicatorProps) => (
   <SliderPrimitive.Indicator
     className={cn(
       "h-full rounded-full bg-brand group-data-disabled/slider:bg-muted-foreground",
-      className
+      className,
     )}
     data-slot="slider-indicator"
     {...props}
@@ -95,7 +96,7 @@ const SliderIndicator = ({ className, ...props }: SliderIndicatorProps) => (
 );
 
 const SliderThumb = ({ className, ...props }: SliderThumbProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   return (
     <SliderPrimitive.Thumb
       className={cn("block outline-none", className)}
@@ -109,7 +110,7 @@ const SliderThumb = ({ className, ...props }: SliderThumbProps) => {
             "focus-ring-within",
             "data-disabled:pointer-events-none",
             // Never `bg-background` when disabled — matches dark frame-box and vanishes
-            "group-data-disabled/slider:border-muted-foreground group-data-disabled/slider:bg-muted-foreground"
+            "group-data-disabled/slider:border-muted-foreground group-data-disabled/slider:bg-muted-foreground",
           )}
           transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
           whileTap={

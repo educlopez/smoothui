@@ -1,0 +1,21 @@
+{
+  "name": "@repo/seat-sightline",
+  "description": "Drag a pair of seats on a cinema map and preview their sightline in a 3D auditorium.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/smoothui-utils": "workspace:*",
+    "motion": "^12.23.25",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "lucide-react": "^0.545.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3"
+  }
+}

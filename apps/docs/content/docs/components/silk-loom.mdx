@@ -1,0 +1,26 @@
+---
+title: Silk Loom
+description: Iridescent fabric folds with a fine woven surface.
+icon: Image
+dependencies:
+  - motion.dev
+installer: silk-loom
+---
+
+## Usage
+
+```tsx
+import SilkLoom from "@/components/smoothui/silk-loom"
+
+<SilkLoom className="min-h-96 rounded-2xl" pleats={1} />
+```
+
+Set a height or pass children. Adjust `pleats` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/silk-loom/index.tsx" name="SilkLoomProps" />

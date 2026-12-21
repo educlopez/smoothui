@@ -1,0 +1,49 @@
+.flock {
+  position: relative;
+  width: min(100%, 17rem);
+  aspect-ratio: 2 / 1;
+  pointer-events: none;
+  user-select: none;
+}
+.flock > div {
+  --delay: -2s;
+  position: absolute;
+  top: 24%;
+  left: 0;
+  width: 34%;
+  rotate: -15deg;
+}
+.flock > div:nth-child(2) {
+  --delay: -0.5s;
+  top: 0;
+  left: 28%;
+  width: 43%;
+  rotate: 8deg;
+}
+.flock > div:last-child {
+  --delay: -3.2s;
+  top: 30%;
+  left: 68%;
+  width: 32%;
+  rotate: 18deg;
+}
+.single canvas,
+.flock canvas {
+  width: 100%;
+  filter: drop-shadow(
+    0 6px 6px color-mix(in oklch, var(--color-black) 13%, transparent)
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .single {
+    animation: drift 5s ease-in-out infinite;
+  }
+  .flock > div {
+    animation: drift 4.8s ease-in-out var(--delay) infinite;
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}

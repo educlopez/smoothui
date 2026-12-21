@@ -1,0 +1,26 @@
+---
+title: Mercury Knot
+description: A twisted chrome loop with a pointer-controlled studio reflection.
+icon: Box
+dependencies:
+  - motion.dev
+installer: mercury-knot
+---
+
+## Usage
+
+```tsx
+import MercuryKnot from "@/components/smoothui/mercury-knot"
+
+<MercuryKnot className="min-h-96 rounded-2xl" twist={1} />
+```
+
+Set a height or pass children. Adjust `twist` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/mercury-knot/index.tsx" name="MercuryKnotProps" />

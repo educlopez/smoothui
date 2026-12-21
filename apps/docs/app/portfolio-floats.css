@@ -37,3 +37,30 @@
   color: var(--color-popover-foreground);
   background-color: var(--portfolio-float-selected);
 }
+
+.docs-float-panel {
+  --color-fd-accent: var(--portfolio-float-selected);
+  --color-fd-accent-foreground: var(--overlay-fg);
+  --color-fd-border: var(--border);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-popover: var(--overlay);
+  --color-fd-popover-foreground: var(--overlay-fg);
+  color: var(--overlay-fg);
+  background-color: var(--overlay);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.docs-float-search input {
+  min-height: 2rem;
+  font-size: 1rem;
+}
+
+.docs-float-search [data-empty="false"] > div {
+  max-height: min(28rem, 65dvh);
+  overscroll-behavior: contain;
+}
+
+.docs-float-search [aria-selected] {
+  border-radius: var(--radius-sm);
+}

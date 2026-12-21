@@ -7,6 +7,7 @@ export interface SectionHeaderProps {
   align?: "center" | "left";
   className?: string;
   description?: ReactNode;
+  id?: string;
   title: ReactNode;
 }
 
@@ -14,29 +15,29 @@ export function SectionHeader({
   title,
   description,
   className,
+  id,
   align = "center",
 }: SectionHeaderProps) {
   const isCenter = align === "center";
 
   return (
     <div
-      className={cn("max-w-2xl", isCenter && "mx-auto text-center", className)}
+      className={cn("max-w-3xl", isCenter && "mx-auto text-center", className)}
     >
-      {/* Static on purpose: fading headings in on scroll delays the content
-          people scrolled to read. */}
       <h2
         className={cn(
-          "text-balance font-allo-display font-semibold text-[1.625rem] text-foreground leading-tight md:text-3xl",
-          isCenter && "text-center"
+          "text-balance font-allo-display font-medium text-3xl text-foreground leading-[1.08] tracking-[-0.035em] sm:text-[2.5rem] lg:text-[2.75rem]",
+          isCenter && "text-center",
         )}
+        id={id}
       >
         {title}
       </h2>
       {description ? (
         <p
           className={cn(
-            "mt-3 text-balance text-[0.9375rem] text-muted-foreground leading-relaxed",
-            isCenter && "text-center"
+            "mt-3 max-w-[53ch] text-pretty text-base text-muted-foreground leading-relaxed",
+            isCenter && "mx-auto text-center",
           )}
         >
           {description}

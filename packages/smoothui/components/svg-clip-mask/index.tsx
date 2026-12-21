@@ -1,14 +1,10 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import {
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-} from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { type ReactNode, type RefObject, useId, useRef, useState } from "react";
 import { useHoverCapable } from "../../hooks/use-hover-capable";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 /** Motion scroll offset tuple, typed from `useScroll` itself. */
 export type ScrollOffset = NonNullable<
@@ -67,7 +63,7 @@ export default function SvgClipMask({
   className,
 }: SvgClipMaskProps) {
   const clipId = useId();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const isHoverCapable = useHoverCapable(animate === "hover");
   const [isHovered, setIsHovered] = useState(false);

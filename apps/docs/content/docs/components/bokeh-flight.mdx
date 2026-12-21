@@ -1,0 +1,26 @@
+---
+title: Bokeh Flight
+description: Photographs orbit a central headline and drift through a shifting focal plane.
+icon: Image
+dependencies:
+  - motion.dev
+installer: bokeh-flight
+---
+
+## Usage
+
+```tsx
+import BokehFlight from "@/components/smoothui/bokeh-flight"
+
+<BokehFlight className="min-h-96 rounded-2xl" images={photos} focus={1} />
+```
+
+Pass unique image URLs and set a height or pass children. Adjust `focus` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer.
+
+## Accessibility
+
+The photographs are decorative and remain still for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/bokeh-flight/index.tsx" name="BokehFlightProps" />

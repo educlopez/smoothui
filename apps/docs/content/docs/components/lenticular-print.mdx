@@ -1,0 +1,26 @@
+---
+title: Lenticular Print
+description: Scrub across two interlaced photographs like a lenticular postcard.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: lenticular-print
+---
+
+## Usage
+
+```tsx
+import LenticularPrint from "@/components/smoothui/lenticular-print"
+
+<LenticularPrint first="/summer.webp" second="/winter.webp" label="Summer to winter" />
+```
+
+Drag across the artwork to reveal the second image one strip at a time. Set strips between 4 and 32. Use defaultValue for an initial percentage, or drive value and onValueChange together.
+
+## Accessibility
+
+The entire card is a native range input. Name both views in label. Arrow keys move one percent; Home and End reveal the original images.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/lenticular-print/index.tsx" name="LenticularPrintProps" />

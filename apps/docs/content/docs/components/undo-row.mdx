@@ -1,0 +1,24 @@
+---
+title: Undo Row
+description: Turn a file row into its own undo state before closing the gap.
+icon: Undo2
+dependencies:
+  - motion.dev
+installer: undo-row
+---
+
+## Usage
+
+```tsx
+import UndoRow from "@/components/smoothui/undo-row"
+
+<UndoRow files={files} />
+```
+
+## Accessibility
+
+Delete appears at hover or keyboard focus. The row stays until the undo window expires; the optional onRemove callback fires only after expiry. Undo restores the same slot.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/undo-row/index.tsx" name="UndoRowProps" />

@@ -1,0 +1,26 @@
+---
+title: Crystal Loupe
+description: A polished magnifier for inspecting fine details in a photograph.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: crystal-loupe
+---
+
+## Usage
+
+```tsx
+import CrystalLoupe from "@/components/smoothui/crystal-loupe"
+
+<CrystalLoupe className="aspect-video w-full" src="/photo.webp" alt="Shoreline" />
+```
+
+Use a same-origin photo. The radius is a fraction of the shorter edge. Set `paused` to centre the lens. Pass a decorative layout to `artwork` to magnify HTML with the picture. Keep buttons in `children` above the lens. Without native HTML capture, the plain photo alone can still be magnified.
+
+## Accessibility
+
+The original image carries the alternative text. Reduced motion keeps the original unmodified. Do not rely on magnification for essential information.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/crystal-loupe/index.tsx" name="CrystalLoupeProps" />

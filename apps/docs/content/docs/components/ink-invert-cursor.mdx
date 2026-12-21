@@ -1,0 +1,26 @@
+---
+title: Ink Invert Cursor
+description: A subtractive spotlight that inverts the live content below it.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: ink-invert-cursor
+---
+
+## Usage
+
+```tsx
+import InkInvertCursor from "@/components/smoothui/ink-invert-cursor"
+
+<InkInvertCursor><img src="/photo.webp" alt="Collection" /></InkInvertCursor>
+```
+
+The pointer stays inside its host and ignores clicks. Set `resting` to show a centred preview before a pointer enters.
+
+## Accessibility
+
+The overlay is decorative and does not replace the system cursor. Motion stops for touch and reduced motion. Provide all essential information in the underlying content.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ink-invert-cursor/index.tsx" name="InkInvertCursorProps" />

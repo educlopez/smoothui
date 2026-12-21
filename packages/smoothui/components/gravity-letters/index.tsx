@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { useReducedMotion } from "motion/react";
 import {
   type KeyboardEvent,
   useCallback,
@@ -11,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type GravityLettersTrigger = "click" | "hover" | "inView" | "manual";
 
@@ -73,7 +73,7 @@ const GravityLetters = ({
   text,
   trigger = "hover",
 }: GravityLettersProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const letters = useMemo(() => Array.from(text), [text]);
 
   const isControlled = collapsedProp !== undefined;
@@ -92,7 +92,7 @@ const GravityLetters = ({
       }
       onCollapsedChangeRef.current?.(next);
     },
-    [isControlled]
+    [isControlled],
   );
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -331,16 +331,20 @@ const GravityLetters = ({
     } else {
       startReforming();
     }
-  }, [collapsed, shouldReduceMotion]);
+  }, [collapsed, shouldReduceMotion, startFalling, startReforming]);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    if (shouldReduceMotion && rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    return () => {
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
       }
-    },
-    []
-  );
+    };
+  }, [shouldReduceMotion]);
 
   useEffect(() => {
     if (trigger !== "inView" || shouldReduceMotion) {
@@ -361,7 +365,7 @@ const GravityLetters = ({
           }
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
 
     observer.observe(container);
@@ -415,7 +419,7 @@ const GravityLetters = ({
     <div
       className={cn(
         "relative isolate min-h-24 select-none overflow-hidden",
-        className
+        className,
       )}
       aria-pressed={trigger === "click" ? collapsed : undefined}
       onBlur={isInteractive ? handleBlur : undefined}

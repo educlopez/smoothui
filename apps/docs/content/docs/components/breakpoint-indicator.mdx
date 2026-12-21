@@ -27,20 +27,18 @@ installer: breakpoint-indicator
 
 | Attribute | Element | Purpose |
 |-----------|---------|---------|
-| `role="status"` | Root badge | Identifies the element as a live status indicator |
-| `aria-live="polite"` | Root badge | Announces breakpoint changes without interrupting the user |
-| `aria-label` | Root badge | Describes the active breakpoint name and current viewport size |
+| `role="status"` | Breakpoint announcement | Announces threshold changes without reading aloud every pixel of a resize |
 | `aria-hidden="true"` | Ruler bar | Hides the purely decorative visual ruler from assistive technology |
 
 ### Keyboard
 
 | Key | Action |
 |-----|--------|
-| `⌘ + B` / `Ctrl + B` (configurable via `hotkey`) | Toggles the badge's visibility |
+| `Command + B` / `Ctrl + B` (configurable via `hotkey`) | Toggles the badge without stealing the shortcut from editable fields |
 
 ### Screen Reader
 
-- The badge is a `role="status"` region with `aria-live="polite"`, so its `aria-label` is announced whenever the breakpoint changes, without needing focus.
+- Only the name of the active breakpoint is announced live; the viewport dimensions remain readable separately when `showSize` is enabled.
 - The ruler is decorative and marked `aria-hidden`; the same distance-to-next-breakpoint information is not currently duplicated in the label, since it is a secondary, visual-only affordance.
 
 ### Reduced Motion

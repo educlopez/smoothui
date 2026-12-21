@@ -14,14 +14,15 @@ installer: infinite-slider
 - Customizable speed and gap
 - Pause on hover support
 - Horizontal and vertical directions
-- Reverse direction option
+- Reverse direction without jumping back to the beginning
 - Seamless loop without jumps
+- Stops its frame loop offscreen, while paused, or when the contents receive keyboard focus
 
 ## Accessibility
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the scrolling animation is stopped and the translation is reset to 0, displaying the content statically.
+With reduced motion, keep one static copy with native overflow scrolling. The additional visual copies are always inert, so links inside them are not duplicate tab stops.
 
 ## Props
 

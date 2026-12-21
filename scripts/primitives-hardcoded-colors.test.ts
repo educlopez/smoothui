@@ -57,8 +57,8 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "Physical 3D book cover spine sheen and paper page drop shadows",
   "components/breakable-vinyl/index.tsx":
     "Physical black vinyl record grooves, specular sheen, and drop shadows",
-  "components/dither-chart/index.tsx":
-    "2D canvas fallback ink colour when computed CSS colour is unavailable",
+  "components/dust-away/dust.ts":
+    "Canvas particles preserve the RGB channels sampled from the source image",
 
   // CSS alpha masks and optical specular shaders
   "components/dynamic-island/press-glow.tsx":
@@ -67,10 +67,6 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "White overlay text and play glyph over full-bleed photography cards",
   "components/folder-reveal/index.tsx":
     "Physical manila/paper folder crease inset shadows",
-  "components/glow-hover-card/index.tsx":
-    "CSS radial-gradient alpha mask (#000 -> transparent) controlling visibility, not paint",
-  "components/gooey-popover/index.tsx":
-    "Inverted dark gooey SVG filter surface requiring light ink inside the metaball",
   "components/gravity-stars/index.tsx":
     "2D canvas radial starfield gradients requiring numeric RGBA channels",
   "components/grid-loader/index.tsx":
@@ -83,16 +79,16 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "White media overlay controls over generated photography canvas",
   "components/job-listing-component/index.tsx":
     "Sample employer brand SVG logos (Supabase, etc.) in demo listing data",
-  "components/liquid-metal/index.tsx":
-    "Metallic conic-gradient specular finish presets (chrome, gold, titanium, oil)",
   "components/mac-terminal/index.tsx":
     "Authentic macOS terminal dark chrome and ANSI syntax palette",
   "components/orb/index.tsx":
     "Default shader palette prop passed to WebGL orb shader",
+  "components/parcel-stack/parcel-art.ts":
+    "Physical cardboard fiber, tape and printed shipping label in Canvas 2D textures",
+  "components/parcel-stack/parcel-config.ts":
+    "Physical kraft and print-ink defaults shared by the WebGL scene and its static SVG",
   "components/peelable-sticker/index.tsx":
     "Physical paper sticker curl shadow and adhesive peel lighting",
-  "components/photo-stack/index.tsx":
-    "White Polaroid frame border and white caption over dark photo bottom scrim",
   "components/pixel-brush-canvas/index.tsx":
     "Drawing canvas grid stroke and user-selectable paint swatch palette",
   "components/pixel-flow-field/index.tsx":
@@ -102,13 +98,13 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
   "components/ransom-note/index.tsx":
     "Physical magazine/newsprint paper cutout background swatches",
   "components/rich-popover/index.tsx":
-    "Dark media preview card with brand YouTube badge and light ink",
+    "Official YouTube brand icon; the preview surface uses popover tokens",
   "components/scroll-image-reveal/index.tsx":
     "CSS mask-image blind gradient stops (#000 -> transparent), not visible paint",
   "components/theme-toggle/index.tsx":
     "Celestial sun/moon sky gradient and star highlights representing light/dark modes",
-  "components/tilt-card/index.tsx":
-    "Optical white specular glare highlight over tilted card surface",
+  "components/tracking-stub/stub-art.tsx":
+    "Physical graphite cardboard, black print, white paper, tape and peel lighting in SVG artwork",
   "components/video-modal/index.tsx":
     "White video player scrubber and transport controls over dark video frame",
   "components/wallet-card/index.tsx":
@@ -161,20 +157,20 @@ const codeLines = (source: string): [number, string][] =>
           line.trim().startsWith("//") ||
           line.trim().startsWith("*") ||
           line.trim().startsWith("/*")
-        )
+        ),
     );
 
 export const findHardcodedColors = (source: string): string[] =>
   codeLines(source).flatMap(([line, text]) =>
     FORBIDDEN.filter(([, pattern]) => pattern.test(text)).map(
-      ([label]) => `line ${line}: ${label}`
-    )
+      ([label]) => `line ${line}: ${label}`,
+    ),
   );
 
 describe("hardcoded colours in SmoothUI library", () => {
   const primitives = primitiveSources();
   const librarySources = LIBRARY_DIRS.flatMap((sub) =>
-    collectLibrarySources(path.join(LIBRARY_ROOT, sub))
+    collectLibrarySources(path.join(LIBRARY_ROOT, sub)),
   );
 
   it("scans primitives, non-primitive components, blocks, and templates", () => {
@@ -190,7 +186,7 @@ describe("hardcoded colours in SmoothUI library", () => {
   it("detects each forbidden form", () => {
     expect(findHardcodedColors('const c = "bg-[#fd4b4e]";')).not.toEqual([]);
     expect(findHardcodedColors('const c = "shadow-[0_0_#000]";')).not.toEqual(
-      []
+      [],
     );
     expect(findHardcodedColors('const c = "rgba(0,0,0,0.4)";')).not.toEqual([]);
     expect(findHardcodedColors('const c = "dark:bg-white";')).not.toEqual([]);
@@ -198,10 +194,10 @@ describe("hardcoded colours in SmoothUI library", () => {
     expect(findHardcodedColors('const c = "border-white/25";')).not.toEqual([]);
     expect(findHardcodedColors('const c = "bg-zinc-950";')).not.toEqual([]);
     expect(findHardcodedColors('const c = "text-emerald-500";')).not.toEqual(
-      []
+      [],
     );
     expect(
-      findHardcodedColors('const c = "bg-thumb text-on-brand bg-success/15";')
+      findHardcodedColors('const c = "bg-thumb text-on-brand bg-success/15";'),
     ).toEqual([]);
   });
 
@@ -214,7 +210,7 @@ describe("hardcoded colours in SmoothUI library", () => {
       expect(reason.length).toBeGreaterThan(15);
       expect(librarySources).toContain(file);
       const found = findHardcodedColors(
-        readFileSync(path.join(LIBRARY_ROOT, file), "utf8")
+        readFileSync(path.join(LIBRARY_ROOT, file), "utf8"),
       );
       expect(found.length).toBeGreaterThan(0);
     }
@@ -225,7 +221,7 @@ describe("hardcoded colours in SmoothUI library", () => {
       return;
     }
     const found = findHardcodedColors(
-      readFileSync(path.join(COMPONENTS, file), "utf8")
+      readFileSync(path.join(COMPONENTS, file), "utf8"),
     );
     expect(found).toEqual([]);
   });
@@ -238,7 +234,7 @@ describe("hardcoded colours in SmoothUI library", () => {
         continue;
       }
       const found = findHardcodedColors(
-        readFileSync(path.join(LIBRARY_ROOT, file), "utf8")
+        readFileSync(path.join(LIBRARY_ROOT, file), "utf8"),
       );
       for (const issue of found) {
         violations.push(`${file}:${issue}`);

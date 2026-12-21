@@ -36,6 +36,25 @@ describe("FileTree", () => {
 });
 
 describe("FileTree interactions", () => {
+  it("restores the parent as the tab stop when a controlled branch collapses", () => {
+    const { rerender } = render(
+      <FileTree
+        expanded={["folder"]}
+        items={nestedItems}
+        selected="folder/child"
+      />,
+    );
+    const child = getRow("child.ts");
+    const folder = getRow("folder");
+    expect(child.tabIndex).toBe(0);
+    child.focus();
+    rerender(
+      <FileTree expanded={[]} items={nestedItems} selected="folder/child" />,
+    );
+    expect(folder.tabIndex).toBe(0);
+    expect(child.tabIndex).toBe(-1);
+    expect(folder).toHaveFocus();
+  });
   it("moves focus through visible nodes with Arrow Down and Arrow Up", () => {
     render(<FileTree items={flatItems} />);
     const apple = getRow("apple.ts");
@@ -129,7 +148,7 @@ describe("FileTree interactions", () => {
         onExpandedChange={onExpandedChange}
         onSelectedChange={onSelectedChange}
         selected="other"
-      />
+      />,
     );
 
     const folder = getRow("folder");

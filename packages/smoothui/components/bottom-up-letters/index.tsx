@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface BottomUpLettersProps {
   children: string;
@@ -33,7 +34,7 @@ export default function BottomUpLetters({
 }: BottomUpLettersProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
   const characters = Array.from(children);
 
@@ -45,7 +46,7 @@ export default function BottomUpLetters({
           aria-hidden="true"
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 46 }}
           // biome-ignore lint/suspicious/noArrayIndexKey: characters have no stable id
-          key={index}
+          key={`${shouldReduceMotion ? "static" : "motion"}-${index}`}
           style={{ display: "inline-block", whiteSpace: "pre" }}
           transition={
             shouldReduceMotion

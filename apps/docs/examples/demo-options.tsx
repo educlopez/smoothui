@@ -2,6 +2,10 @@
 
 import { useOutsidePress } from "@docs/hooks/use-outside-press";
 import { cn } from "@repo/shadcn-ui/lib/utils";
+import Select, {
+  type SelectOptionProps,
+  type SelectProps,
+} from "@repo/smoothui/components/select";
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import {
   type ComponentPropsWithoutRef,
@@ -43,7 +47,16 @@ export function DemoOptionsPanel({
   const trigger = useRef<HTMLButtonElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLFieldSetElement>(null);
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback((event: PointerEvent) => {
+    const shell = shellRef.current;
+    const menuId = shell
+      ?.querySelector('[role="combobox"][aria-expanded="true"]')
+      ?.getAttribute("aria-controls");
+    const menu = menuId ? shell?.ownerDocument.getElementById(menuId) : null;
+    if (!(menu && event.composedPath().includes(menu))) {
+      setOpen(false);
+    }
+  }, []);
   useOutsidePress({
     active: open,
     boundary: shellRef,
@@ -84,7 +97,7 @@ export function DemoOptionsPanel({
         current.openHeight === openHeight &&
         current.openWidth === openWidth
           ? current
-          : { closedHeight, closedWidth, openHeight, openWidth }
+          : { closedHeight, closedWidth, openHeight, openWidth },
       );
     };
 
@@ -103,7 +116,7 @@ export function DemoOptionsPanel({
     if (open) {
       content.current
         ?.querySelector<HTMLElement>(
-          "select:not(:disabled), input:not(:disabled), button:not(:disabled)"
+          "select:not(:disabled), input:not(:disabled), button:not(:disabled)",
         )
         ?.focus({ preventScroll: true });
     }
@@ -119,12 +132,18 @@ export function DemoOptionsPanel({
           "overlay-surface portfolio-float-surface relative flex w-fit max-w-full flex-col justify-end overflow-hidden rounded-lg border border-border bg-popover p-[var(--portfolio-float-padding)] text-popover-foreground motion-reduce:transition-none",
           open
             ? "transition-[width,height] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)]"
-            : "transition-[width,height] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]"
+            : "transition-[width,height] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]",
         )}
         data-demo-options-island=""
         ref={shellRef}
         onKeyDown={(event) => {
-          if (open && event.key === "Escape") {
+          if (
+            open &&
+            event.key === "Escape" &&
+            !shellRef.current?.querySelector(
+              '[role="combobox"][aria-expanded="true"]',
+            )
+          ) {
             event.stopPropagation();
             setOpen(false);
             trigger.current?.focus({ preventScroll: true });
@@ -140,7 +159,7 @@ export function DemoOptionsPanel({
             "absolute right-[var(--portfolio-float-padding)] bottom-[calc(var(--portfolio-float-padding)+var(--portfolio-float-control-height))] m-0 w-[min(19rem,calc(100vw-2.75rem))] min-w-0 border-border border-b p-1 transition-opacity motion-reduce:transition-none",
             open
               ? "opacity-100 delay-50 duration-150"
-              : "opacity-0 duration-100"
+              : "opacity-0 duration-100",
           )}
           aria-hidden={!open}
           id={id}
@@ -169,7 +188,7 @@ export function DemoOptionsPanel({
             aria-hidden="true"
             className={cn(
               "size-3.5 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none",
-              open && "rotate-180"
+              open && "rotate-180",
             )}
           />
         </button>
@@ -182,35 +201,31 @@ export function DemoOptionSelect({
   label,
   options,
   value,
+  "aria-label": ariaLabel = label,
   ...props
-}: Omit<ComponentPropsWithoutRef<"select">, "children" | "value"> & {
+}: Omit<SelectProps, "children" | "options" | "value"> & {
   label: string;
-  options: readonly { label: string; value: string }[];
+  options: readonly SelectOptionProps[];
   value: string;
 }) {
   return (
-    <label
+    <div
       className={cn(
         ROW,
-        INPUT_FOCUS,
-        "justify-between has-disabled:opacity-60"
+        "grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] bg-transparent px-1 hover:bg-transparent",
       )}
     >
-      <span className={LABEL}>{label}</span>
-      <span aria-hidden="true" className="flex min-w-0 items-center gap-2">
-        <span className="truncate">
-          {options.find((option) => option.value === value)?.label}
-        </span>
-        <ChevronDown className="size-4 shrink-0 text-foreground/55" />
+      <span aria-hidden="true" className={LABEL}>
+        {label}
       </span>
-      <select className={INPUT_AREA} value={value} {...props}>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
+      <Select
+        {...props}
+        aria-label={ariaLabel}
+        className="min-w-0 bg-foreground/[0.04] text-foreground"
+        options={[...options]}
+        value={value}
+      />
+    </div>
   );
 }
 
@@ -237,7 +252,7 @@ export function DemoOptionRange({
       className={cn(
         ROW,
         INPUT_FOCUS,
-        "isolate justify-between overflow-hidden"
+        "isolate justify-between overflow-hidden",
       )}
     >
       <span
@@ -272,7 +287,7 @@ export function DemoOptionButton({
       className={cn(
         ROW,
         "focus-ring justify-center text-foreground/75 outline-none hover:text-foreground enabled:cursor-pointer disabled:opacity-60 aria-pressed:bg-foreground/12",
-        className
+        className,
       )}
       type={type}
       {...props}

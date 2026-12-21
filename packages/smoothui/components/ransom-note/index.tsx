@@ -1,12 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import {
-  motion,
-  type TargetAndTransition,
-  useReducedMotion,
-} from "motion/react";
+import { motion, type TargetAndTransition } from "motion/react";
 import { useMemo } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type RansomNoteAnimate = "none" | "assemble" | "jitter";
 
@@ -144,7 +141,7 @@ const RansomNote = ({
   stagger = DEFAULT_STAGGER_SECONDS,
   text,
 }: RansomNoteProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const clampedIntensity = clamp(intensity, MIN_INTENSITY, MAX_INTENSITY);
 
   const scraps = useMemo<RansomNoteScrap[]>(() => {
@@ -168,18 +165,18 @@ const RansomNote = ({
       const entranceOffsetX = randomInRange(
         rand,
         -entranceSpread,
-        entranceSpread
+        entranceSpread,
       );
       const entranceOffsetY = randomInRange(
         rand,
         -entranceSpread,
-        entranceSpread
+        entranceSpread,
       );
       const entranceRotation =
         randomInRange(
           rand,
           -ENTRANCE_ROTATION_VARIANCE,
-          ENTRANCE_ROTATION_VARIANCE
+          ENTRANCE_ROTATION_VARIANCE,
         ) * clampedIntensity;
       const skew = randomInRange(rand, -SKEW_MAX, SKEW_MAX) * clampedIntensity;
       const jitterRotation =
@@ -264,7 +261,7 @@ const RansomNote = ({
               className={cn(
                 "inline-block select-none whitespace-pre",
                 !scrap.isWhitespace &&
-                  "rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10"
+                  "rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10",
               )}
               initial={initial}
               // biome-ignore lint/suspicious/noArrayIndexKey: characters have no stable id

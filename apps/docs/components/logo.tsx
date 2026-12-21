@@ -1,22 +1,13 @@
 "use client";
 
-import { cn } from "@repo/shadcn-ui/lib/utils";
 import { useEffect, useRef } from "react";
-import { Icon } from "./icon";
 import {
   LogoContextMenuProvider,
   useLogoContextMenu,
 } from "./logo-context-menu";
+import { NavbarMark } from "./mascot/navbar-mark";
 
-function LogoContent({
-  classNameIcon,
-  className,
-  mark = false,
-}: {
-  classNameIcon?: string;
-  className?: string;
-  mark?: boolean;
-}) {
+function LogoContent({ mark }: { mark: boolean }) {
   const { openMenu } = useLogoContextMenu();
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -61,37 +52,16 @@ function LogoContent({
       className="flex cursor-pointer items-center gap-2 border-none bg-transparent"
       ref={ref}
     >
-      <Icon className={cn("h-6 w-auto", classNameIcon)} />
-      {mark ? null : (
-        <span
-          className={cn(
-            "select-none text-center font-allo-wordmark text-2xl text-foreground leading-none sm:text-3xl",
-            className
-          )}
-        >
-          Smooth<span className="text-brand">UI</span>
-        </span>
-      )}
+      <NavbarMark compact={mark} />
+      <span className="sr-only">SmoothUI</span>
     </span>
   );
 }
 
-export default function Logo({
-  classNameIcon,
-  className,
-  mark = false,
-}: {
-  classNameIcon?: string;
-  className?: string;
-  mark?: boolean;
-}) {
+export default function Logo({ mark = false }: { mark?: boolean }) {
   return (
     <LogoContextMenuProvider>
-      <LogoContent
-        className={className}
-        classNameIcon={classNameIcon}
-        mark={mark}
-      />
+      <LogoContent mark={mark} />
     </LogoContextMenuProvider>
   );
 }

@@ -1,0 +1,95 @@
+---
+title: Box Plot Chart
+description: "The spread of values per category: a box from the first to the third quartile, a median line, whiskers and outlier dots, computed from raw samples."
+icon: ChartColumn
+dependencies:
+  - motion.dev
+  - d3js.org
+installer: box-plot-chart
+---
+
+## Usage
+
+```tsx
+import { BarXAxis, BarYAxis } from "@repo/smoothui/components/bar-chart";
+import BoxPlotChart, { useBoxPlotTooltipRows } from "@repo/smoothui/components/box-plot-chart";
+import { ChartGrid, ChartTooltip } from "@repo/smoothui/components/chart";
+
+const rows = [
+  { name: "Auth", values: [74, 81, 79, 92, 88, 140] },
+  { name: "Search", values: [120, 141, 133, 168, 152, 190] },
+];
+
+function Latency() {
+  const tooltipRows = useBoxPlotTooltipRows();
+  return (
+    <BoxPlotChart aria-label="Response time per service" data={rows} summary="Search is slower and spreads more.">
+      <ChartGrid />
+      <BarXAxis />
+      <BarYAxis />
+      <ChartTooltip rows={tooltipRows} />
+    </BoxPlotChart>
+  );
+}
+```
+
+Give each row its raw samples under `valuesKey` (`values` by default); the chart computes the quartiles, the median and the whiskers. Whiskers reach 1.5 times the interquartile range by default and the samples beyond them become outlier dots; `whisker="minmax"` runs them to the extremes instead. To style or group the layers, pass your own `BarWhisker`, `Bar` and `BarTick` children.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities: put the definition among the chart's children and point a fill at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** `dither` on the root fills the default boxes with ordered-dither cells, solid at the third quartile and thinning toward the first:
+
+```tsx
+<BoxPlotChart data={samples} dither={{ cell: 2, gap: 1 }} valuesKey="values" />;
+```
+
+**Pattern.** `fill` on the root paints the boxes with a `PatternPreset`; `pattern` draws a preset over the solid fill instead:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<BoxPlotChart data={samples} fill="url(#latency-lines)" valuesKey="values">
+  <PatternPreset color="chart-1" id="latency-lines" preset="diagonal-up-dense" />
+</BoxPlotChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the boxes and whiskers, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<BoxPlotChart data={samples} valuesKey="values">
+  <ShaderReveal blend="normal" effect="aurora" />
+</BoxPlotChart>;
+```
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the plot as one group |
+| Arrow keys | Move to the previous or next category |
+| `Home` / `End` | Jump to the first or last category |
+| `Escape` | Clears the active category |
+
+### Screen Reader
+
+- The plot is a `role="group"` named by `aria-label` and described by `summary`, so give every chart both.
+- A polite live region (`role="status"`) reads the active category as you move: the five-number summary of its box: maximum, third quartile, median, first quartile and minimum.
+- The SVG marks are `aria-hidden`; the tooltip repeats what the live region already says.
+- Loading, empty and error states replace the plot with a labelled state, and the error state has a retry button.
+
+### Reduced Motion
+
+Under `prefers-reduced-motion` the chart renders at rest: no reveal, no morph between data sets and no hover easing.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/box-plot-chart/index.tsx"
+  name="BoxPlotChartProps"
+/>

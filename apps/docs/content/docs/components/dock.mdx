@@ -15,7 +15,7 @@ installer: dock
 - **No layout jump.** The magnified height is reserved up front and the row is measured in a fixed resting-coordinate frame, so the component's box never resizes as you sweep across it.
 - **macOS touches.** A label tooltip rides above the magnified tile, a running-app dot sits under active items, and clicking launches a bounce.
 - Horizontal or vertical via `orientation`; items can be buttons (`onSelect`) or links (`href`).
-- Roving-tabindex keyboard navigation, and focusing an item magnifies it just like hovering.
+- Roving-tabindex keyboard navigation. A keyboard-focused label returns when the pointer leaves, and touch taps do not leave a hover tooltip behind.
 
 ## Anatomy
 

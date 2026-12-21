@@ -1,0 +1,30 @@
+---
+title: Ember Wave
+description: A beam of light filled with drifting particles that scatter in waves when you click or tap.
+icon: Image
+dependencies:
+  - motion.dev
+installer: ember-wave
+---
+
+## Usage
+
+```tsx
+import EmberWave from "@/components/smoothui/ember-wave"
+
+<EmberWave className="h-96 rounded-2xl" density={1} speed={1} />
+```
+
+Click near the light to see a wave bend the beam and push particles aside. Up to eight waves can overlap. The light uses the SmoothUI brand token. Set a height or pass children to size the background. Links and buttons placed above it keep their own interactions.
+
+Set `density` between 0 and 2, or `speed` between 0.1 and 3. Both default to 1. Set `interactive={false}` for ambient motion without pointer input.
+
+For a layered background, pass the containing element as `interactionRef`. The effect observes that surface without intercepting clicks. If you rotate the canvas with CSS, pass the same `rotation` so a ripple starts under the pointer.
+
+## Accessibility
+
+Tab to the background and press Enter or Space to trigger a wave in the center. Use `waveLabel` to translate the button label. Provide a control for `paused` when the animation runs alongside content. Reduced motion keeps the scene still. A static gradient replaces the effect without WebGL2.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ember-wave/index.tsx" name="EmberWaveProps" />

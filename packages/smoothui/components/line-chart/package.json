@@ -1,0 +1,41 @@
+{
+  "name": "@repo/line-chart",
+  "description": "Lines over a time or category axis, composed from Line parts with the SmoothUI chart grid, axes, tooltip and legend. Reveals on mount, morphs on new data, and reads as a keyboard group with a live region.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "line-chart",
+      "trend",
+      "time-series",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Revenue or traffic trend over months",
+      "Actual against target with a dashed forecast tail",
+      "Two measures on left and right axes"
+    ],
+    "compositionHints": [
+      "Compose ChartGrid, ChartXAxis, ChartYAxis, ChartTooltip and ChartLegend from @repo/chart as children",
+      "Series take colours by position: the first is the SmoothUI pink",
+      "One valueFormat feeds ticks, tooltip, legend and the live announcement"
+    ],
+    "hasReducedMotion": true
+  }
+}

@@ -1,0 +1,89 @@
+---
+title: Dashboard Template
+description: A SaaS admin with overview, customers table, profile and settings behind a collapsible sidebar, plus sign in, sign up and password reset in front of it.
+icon: LayoutDashboard
+dependencies: []
+installer: dashboard-template
+new: 2026-12-19
+full: true
+---
+
+A complete back office for a subscription business: seven screens, one
+navigation state, no backend. Every number lives in one data file and every
+submit resolves on a timer, so each screen and each of its states can be seen
+the moment it is installed.
+
+## Usage
+
+```tsx
+import DashboardTemplate from "@/components/smoothui/dashboard-template";
+
+export default function Page() {
+  // The template fills whatever box you give it. Its panes scroll internally.
+  return (
+    <main className="h-dvh">
+      <DashboardTemplate />
+    </main>
+  );
+}
+```
+
+Open on a specific screen with `defaultScreen`, or drive it from your router
+with `screen` and `onScreenChange`:
+
+```tsx
+<DashboardTemplate
+  screen={screenFromUrl}
+  onScreenChange={(screen) => router.push(`/app/${screen}`)}
+/>
+```
+
+## Screens
+
+| Screen | What it does | Built from |
+| --- | --- | --- |
+| Sign in | Split screen: the form on one side, a live liquid-metal panel with real figures on the other. Email first, password reveals once the email is valid, magic link and a path to reset | `auth-form`, `liquid-metal` |
+| Sign up | The same form in sign-up mode, with live password requirements | `auth-form` |
+| Forgot password | Email, a six-digit code, a new password, then done | `field`, `input`, `otp-slots` |
+| Overview | MRR on an area chart with 12-month, 30-day, 7-day and 24-hour ranges, supporting figures beside it, quick actions, plan mix, recent activity and a top-customers column | `toggle-group`, `area-chart`, `pie-chart`, `avatar` |
+| Customers | Status tabs, search, a plan filter, sortable columns, bulk selection, row actions, pagination and an add-customer dialog | `tabs`, `checkbox`, `select`, `badge`, `dropdown-menu`, `pagination`, `dialog`, `empty` |
+| Profile | An aurora cover, headline figures, an about column and a year of sign-in activity | `aurora-curtain`, `heatmap-chart` |
+| Settings | The same cover over six tabs (details, password, team, plan, notifications, workspace), laid out as label-and-control rows | `tabs`, `input`, `textarea`, `switch`, `radio-group`, `meter`, `dialog` |
+
+Around them, the shell: a `sidebar` that collapses to an icon rail, a drawer on
+narrow screens, a `command` palette on <kbd>⌘K</kbd>, and `toast` feedback for
+every action.
+
+## Trying the states
+
+- **Sign-in error:** any password shorter than 8 characters is rejected.
+- **Wrong reset code:** `000000` is refused; any other six digits pass.
+- **Empty table:** search for a name that is not there.
+- **Password mismatch:** in Settings → Password, type two different new passwords.
+- **Sign out:** from the account menu, the command palette or Settings → Password.
+
+## Wiring it to a real backend
+
+1. **`dashboard-data.ts`** holds every number, customer and setting. Replace its
+   exports with calls to your API; the screens read nothing else.
+2. **`auth-screens.tsx`** — the `setTimeout` in `submit` and `pretend` is where
+   your auth requests go.
+3. **`index.tsx`** — navigation is one `screen` value. Map it onto your routes,
+   or split the screens into pages and keep `DashboardShell` as the layout.
+
+## Accessibility
+
+The active sidebar item carries `aria-current="page"`. Table headers that sort
+announce their direction with `aria-sort`, and every row checkbox and action
+menu is named after its customer. The revenue and plan-mix charts are
+each one focusable group: arrow keys move between points and a live region
+announces each value. The mobile drawer is a dialog that traps
+focus behind `inert` and closes on Escape. In the reset flow, focus moves to each
+step's heading. Every animation honours `prefers-reduced-motion`.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/templates/dashboard-template/index.tsx"
+  name="DashboardTemplateProps"
+/>

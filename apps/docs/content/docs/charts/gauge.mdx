@@ -1,0 +1,114 @@
+---
+title: Gauge
+description: How far one value is toward a goal, on an arc of notches, a solid arc or a linear track, with zones, a ruler, a needle and a centre readout.
+icon: Gauge
+dependencies:
+  - motion.dev
+installer: gauge
+---
+
+## Usage
+
+`value` is the fill level from 0 to 100. `centerValue` is the statistic written in the middle and read as the meter's value; omit it for a track-only gauge.
+
+```tsx
+import Gauge from "@repo/smoothui/components/gauge";
+
+<Gauge
+  aria-label="Annual run rate, 66% of target"
+  centerValue={428000}
+  defaultLabel="Run rate"
+  formatOptions={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+  value={66}
+/>;
+```
+
+For a reading in other units, map it to the 0 to 100 range (`value={(reading / max) * 100}`) and give the ruler labels the real domain with `ruler={{ labels: { min: 0, max } }}`.
+
+- `arcStyle`: `notches` (default), `solid` or `none`.
+- `zones` colour ranges of the scale with chart roles such as `positive` and `negative`; `zoneDisplay` draws them as a band, as the fill, or both.
+- `ruler`, `needle`, `sector`, `progressRing`, `dots`, `centerDisc` and `glow` each take `true` or an options object.
+- `orientation="linear"` draws a horizontal track of notches.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities. Dither is a prop on the mark; for a pattern, put the definition among the chart's children and point a `fill` (the lit notches or the value arc) at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** Set `dither` on the gauge. The ramp follows the dial's own track and sweep, thin at the start and solid toward the end, and stays right at any size; on a linear gauge it runs left to right. Options follow bklit's dither utilities: `cell`, `gap`, `gamma`, `matrix`, `tint`, `from`, `to` and `kind` (`angular` or `radial`):
+
+```tsx
+<Gauge dither value={72} />;
+
+<Gauge arcStyle="solid" dither={{ cell: 2, from: 0.25 }} value={72} />;
+```
+
+**Pattern.** A `PatternPreset` as the lit fill:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<Gauge fill="url(#load-lines)" value={72}>
+  <PatternPreset id="load-lines" preset="diagonal-up-dense" />
+</Gauge>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the lit notches and the value arc as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<Gauge value={72}>
+  <ShaderReveal
+    blend="normal"
+    effect="aurora"
+    marks='[data-mark="notch"][data-lit="true"], [data-mark="solid-fill"], [data-mark="needle"]'
+  />
+</Gauge>;
+```
+
+The default `marks` leave the notch track out, so pass the lit notches as above.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/gauge/index.tsx"
+  name="GaugeProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/gauge/index.tsx"
+  name="GaugeZone"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/gauge/index.tsx"
+  name="GaugeRulerOptions"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/gauge/index.tsx"
+  name="GaugeNeedleOptions"
+/>
+
+## Accessibility
+
+The centre value of an arc gauge always stays inside the dial: it shrinks to as little as 10px, then switches to compact notation (48.3K), then truncates with an ellipsis, and the full value stays in the accessible text and the tooltip (`centerFit={false}` turns this off).
+
+### ARIA Attributes
+
+| Attribute | Element | Purpose |
+|-----------|---------|---------|
+| `role="meter"` | Root | Exposes the gauge as a meter |
+| `aria-valuenow`, `aria-valuemin`, `aria-valuemax` | Root | The value and its range |
+| `aria-valuetext` | Root | The formatted value, as written in the centre |
+| `aria-label` | Root | The name; defaults to "Gauge" (`messages.gauge`) |
+
+### Screen Reader
+
+- The gauge is a meter: assistive technology reads its value, minimum, maximum and formatted text. It takes no focus.
+- `summary` adds a visually hidden description.
+- `loading`, `empty` and `error` states replace the dial with a labelled state.
+
+### Reduced Motion
+
+With `prefers-reduced-motion`, the fill and needle jump to the value instead of sweeping, and the track appears at once.

@@ -1,7 +1,12 @@
 "use client";
 
-import ScrollProgress from "@repo/smoothui/components/scroll-progress";
-import { useRef } from "react";
+import ScrollProgress, {
+  type ScrollProgressVariant,
+} from "@repo/smoothui/components/scroll-progress";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { DemoOptionSelect, DemoOptionsPanel } from "./demo-options";
+import { GALLERY_ART } from "./shared/gallery-art";
 
 const SECTIONS = [
   {
@@ -31,92 +36,67 @@ const SECTIONS = [
   },
 ] as const;
 
-const VariantTag = ({ children }: { children: string }) => (
-  <span className="shrink-0 rounded-full border border-foreground/12 px-2 py-0.5 font-medium font-mono text-[10px] text-muted-foreground leading-none">
-    {children}
-  </span>
-);
+const variants = [
+  { label: "Reading bar", value: "bar" },
+  { label: "Ring", value: "ring" },
+  { label: "Counter", value: "number" },
+  { label: "Segments", value: "segments" },
+] as const;
+
+export const fullCanvas = true;
 
 export default function ScrollProgressDemo() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [variant, setVariant] = useState<ScrollProgressVariant>("bar");
 
   return (
-    // An explicit height, not `h-full`: the docs preview frame sizes itself to
-    // its content, so a percentage height here resolves to `auto`, the scroller
-    // below grows to fit the whole article, and nothing ever scrolls — which
-    // leaves all four indicators frozen at 0%.
-    <div className="relative flex h-[460px] w-full flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-background">
-      <div className="flex shrink-0 items-center justify-between gap-6 border-foreground/10 border-b px-5 py-3">
+    <div className="relative in-[#poster-root]:mx-auto flex h-[var(--demo-stage-height,100dvh)] in-[#poster-root]:h-80 min-h-80 w-full in-[#poster-root]:max-w-xl flex-col">
+      <header className="flex min-h-16 shrink-0 items-center justify-between gap-4 border-border border-b px-4 sm:px-7">
         <div className="min-w-0">
-          <p className="truncate font-semibold text-foreground text-sm">
+          <h2 className="truncate font-medium text-foreground text-sm">
             The quiet craft of motion
-          </p>
+          </h2>
           <p className="text-muted-foreground text-xs">
             Essay &middot; 6 min read
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-5">
-          <div className="flex flex-col items-center gap-1">
-            <ScrollProgress
-              className="text-3xl"
-              container={scrollRef}
-              position="inline"
-              showLabel
-              variant="number"
-            />
-            <VariantTag>number</VariantTag>
-          </div>
-          <div className="flex flex-col items-center gap-1">
-            <ScrollProgress
-              container={scrollRef}
-              position="inline"
-              showLabel
-              size={52}
-              thickness={5}
-              variant="ring"
-            />
-            <VariantTag>ring</VariantTag>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex shrink-0 items-center gap-3 px-5 pt-2.5 pb-2">
-        <VariantTag>bar</VariantTag>
-        <span className="text-muted-foreground text-xs">
-          Full-bleed reading bar, flush to the panel edge
-        </span>
-      </div>
-      {/* Deliberately outside the padded row: a reading bar is anchored to an
-          edge, so any inset would read as a rendering fault. */}
-      <ScrollProgress
-        className="shrink-0"
-        container={scrollRef}
-        position="inline"
-        thickness={4}
-        variant="bar"
-      />
-
-      {/* Nothing positioned wraps the scroller's content. Motion resolves a
-          `target`'s position by walking `offsetParent` up to the scroll
-          container, so a `relative` wrapper around the content terminates that
-          walk early — harmless here, where the indicators track the container
-          itself, but a trap the moment a demo adds a `target`. The fade below is
-          a sibling, positioned against the panel root. */}
-      <div
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
-        ref={scrollRef}
-      >
-        <article className="flex flex-col gap-6 px-5 pt-2 pb-8">
-          <img
-            alt="Coral and lavender abstract color fields"
-            className="h-44 w-full rounded-xl object-cover"
-            src="https://ik.imagekit.io/16u211libb/smoothui/scenes/coral-lavender.webp?tr=w-1200,h-500,f-auto"
+        {variant !== "bar" && (
+          <ScrollProgress
+            className="shrink-0"
+            container={scrollRef}
+            position="inline"
+            segments={9}
+            showLabel
+            size={40}
+            variant={variant}
           />
-          <p className="text-base text-foreground/80 leading-relaxed">
-            Animation is the part of an interface that most often gets added
-            last and judged first. These are the five rules that survive contact
-            with real products.
-          </p>
+        )}
+      </header>
+      {variant === "bar" && (
+        <ScrollProgress
+          className="shrink-0"
+          container={scrollRef}
+          position="inline"
+          thickness={3}
+          variant="bar"
+        />
+      )}
+      <section
+        aria-label="Essay"
+        className="focus-ring min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none focus-visible:ring-inset"
+        ref={scrollRef}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard visitors must be able to scroll the article without a mouse
+        tabIndex={0}
+      >
+        <article className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-5 sm:px-7">
+          <Image
+            alt={GALLERY_ART.goldenHeadland.alt}
+            className="h-40 w-full rounded-xl object-cover sm:h-48"
+            height={240}
+            loading="eager"
+            src={GALLERY_ART.goldenHeadland.src}
+            width={600}
+          />
           {SECTIONS.map((section) => (
             <section className="flex flex-col gap-2" key={section.id}>
               <h3 className="font-semibold text-foreground text-lg tracking-tight">
@@ -127,32 +107,21 @@ export default function ScrollProgressDemo() {
               </p>
             </section>
           ))}
-          <p className="border-foreground/10 border-t pt-6 text-muted-foreground text-sm leading-relaxed">
-            None of this is about making software feel expensive. It is about
-            making cause and effect legible, then getting out of the way.
-          </p>
         </article>
-      </div>
-
-      {/* At rest the panel has to read as scrollable: text cut by a soft edge
-          says "there is more" without a label doing it. Sat above the footer bar
-          so it fades the article, not the segments row. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[3.4rem] h-14 bg-gradient-to-t from-background to-transparent"
-      />
-
-      <div className="flex shrink-0 items-center justify-between gap-4 border-foreground/10 border-t px-5 py-3">
-        <VariantTag>segments</VariantTag>
-        <ScrollProgress
-          container={scrollRef}
-          position="inline"
-          segments={12}
-          showLabel
-          thickness={6}
-          variant="segments"
+      </section>
+      <DemoOptionsPanel>
+        <DemoOptionSelect
+          label="Indicator"
+          onValueChange={(selectedValue) =>
+            setVariant(
+              variants.find(({ value }) => value === selectedValue)?.value ??
+                "bar",
+            )
+          }
+          options={variants}
+          value={variant}
         />
-      </div>
+      </DemoOptionsPanel>
     </div>
   );
 }

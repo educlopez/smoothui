@@ -26,7 +26,7 @@ const openMenu = () => {
   render(
     <ContextMenu items={items}>
       <div>Right-click me</div>
-    </ContextMenu>
+    </ContextMenu>,
   );
   fireEvent.contextMenu(screen.getByText("Right-click me"));
 };
@@ -35,7 +35,7 @@ describe("ContextMenu motion", () => {
   it("does not rely on utilities that no stylesheet defines", () => {
     const source = readFileSync(
       path.join(import.meta.dirname, "..", "index.tsx"),
-      "utf8"
+      "utf8",
     );
     expect(source).not.toMatch(UNDEFINED_UTILITIES);
   });
@@ -58,12 +58,12 @@ describe("ContextMenu motion", () => {
 
   it("has an exit path: the surface outlives the close, then unmounts", async () => {
     reduced.value = false;
-    const user = userEvent.setup();
     openMenu();
-    await screen.findByRole("menu");
-    await user.keyboard("{Escape}");
-    expect(screen.queryByRole("menu")).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull(), {
+    const surface = await screen.findByRole("menu");
+    await waitFor(() => expect(surface.style.opacity).toBe("1"));
+    fireEvent.keyDown(surface, { code: "Escape", key: "Escape" });
+    expect(surface).toBeInTheDocument();
+    await waitFor(() => expect(surface).not.toBeInTheDocument(), {
       timeout: 2000,
     });
   });

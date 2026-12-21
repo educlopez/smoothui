@@ -3,28 +3,37 @@ import { describe, expect, it } from "vitest";
 import { mediaCatalog } from "../apps/docs/lib/media-catalog";
 import { castAnimals, castPeople } from "../packages/data/cast";
 import { productImages } from "../packages/data/products";
-import {
-  approvedAbstracts,
-  sceneAliases,
-  sceneById,
-  scenes,
-} from "../packages/data/scenes";
+import { landscapes, sceneById } from "../packages/data/scenes";
 
 describe("curated media catalog", () => {
   it("only exposes unique canonical images, never compatibility aliases", () => {
     expect(new Set(mediaCatalog.map((asset) => asset.id)).size).toBe(
-      mediaCatalog.length
+      mediaCatalog.length,
     );
     expect(new Set(mediaCatalog.map((asset) => asset.src)).size).toBe(
-      mediaCatalog.length
+      mediaCatalog.length,
     );
-    expect(mediaCatalog.some((asset) => asset.id in sceneAliases)).toBe(false);
-    expect(scenes).toEqual(approvedAbstracts);
-    expect(approvedAbstracts).toHaveLength(12);
-    expect(mediaCatalog).toHaveLength(95);
-    expect(scenes.every((asset) => asset.kind === "abstract")).toBe(true);
-    for (const id of Object.keys(sceneAliases)) {
-      expect(approvedAbstracts).toContainEqual(sceneById(id));
+    expect(mediaCatalog).toHaveLength(107);
+    expect(landscapes).toHaveLength(31);
+    for (const id of [
+      "amber-violet",
+      "cobalt-pink",
+      "coral-lavender",
+      "cyan-tangerine",
+      "golden-ridge",
+    ]) {
+      expect(sceneById(id)).toBeUndefined();
+      expect(mediaCatalog.some((asset) => asset.id === id)).toBe(false);
+    }
+    for (const asset of landscapes) {
+      expect(asset.source).toMatch(/^https:\/\/unsplash\.com\//);
+      expect(asset.author).toBeTruthy();
+      expect(
+        readFileSync(`apps/docs/public${asset.src}`).subarray(8, 12).toString(),
+      ).toBe("WEBP");
+      expect(
+        mediaCatalog.find((entry) => entry.id === asset.id)?.category,
+      ).toBe("Landscapes");
     }
   });
 
@@ -33,31 +42,31 @@ describe("curated media catalog", () => {
       readFileSync(
         new URL(
           "../docs/contributing/media-provenance/troupe-import.json",
-          import.meta.url
+          import.meta.url,
         ),
-        "utf8"
-      )
+        "utf8",
+      ),
     ) as { assets: { id: string; gender: string }[] };
     expect(castPeople).toHaveLength(50);
     expect(castAnimals).toHaveLength(18);
     expect(
-      castPeople.filter((asset) => asset.gender === "female")
+      castPeople.filter((asset) => asset.gender === "female"),
     ).toHaveLength(26);
     expect(castPeople.filter((asset) => asset.gender === "male")).toHaveLength(
-      20
+      20,
     );
     expect(
-      castPeople.filter((asset) => asset.gender === "nonbinary")
+      castPeople.filter((asset) => asset.gender === "nonbinary"),
     ).toHaveLength(4);
     for (const asset of [...castPeople, ...castAnimals]) {
       expect(asset.gender).toBe(
-        provenance.assets.find((source) => source.id === asset.id)?.gender
+        provenance.assets.find((source) => source.id === asset.id)?.gender,
       );
       expect(sceneById(asset.id)).toEqual(asset);
     }
   });
 
-  it("excludes retired portraits and uses the approved Nymara card", () => {
+  it("excludes retired portraits and lists the active Lugia art", () => {
     const people = mediaCatalog.filter((asset) => asset.category === "People");
     expect(people).toHaveLength(50);
     expect(people.filter((asset) => !asset.gender)).toHaveLength(0);
@@ -72,18 +81,24 @@ describe("curated media catalog", () => {
       expect(mediaCatalog.some((asset) => asset.id === id)).toBe(false);
     }
     expect(
-      mediaCatalog.filter((asset) => asset.category === "Animals")
+      mediaCatalog.filter((asset) => asset.category === "Animals"),
     ).toHaveLength(18);
     expect(sceneById("moon-tarot")).toBeUndefined();
-    expect(sceneById("nymara")?.src).toContain("/cards/nymara.webp");
+    expect(sceneById("nymara")).toBeUndefined();
+    expect(sceneById("lugia-v")?.src).toBe(
+      "/examples/holographic-foil/lugia-v.webp",
+    );
+    expect(sceneById("pokemon-card-back")?.src).toBe(
+      "/examples/holographic-foil/reverse.webp",
+    );
     expect(
-      mediaCatalog.filter((asset) => asset.category === "Card art")
-    ).toHaveLength(1);
+      mediaCatalog.filter((asset) => asset.category === "Card art"),
+    ).toHaveLength(2);
     expect(mediaCatalog.find((asset) => asset.id === "sneaker")?.src).toContain(
-      "/products/ivory-sneaker.webp"
+      "/examples/products/sneaker.webp",
     );
   });
-  it("shares two generated products with stable IDs and new sources", () => {
+  it("shares two attributed products with stable IDs and new sources", () => {
     expect(productImages).toHaveLength(2);
     expect(productImages.map((item) => item.id)).toEqual([
       "sneaker",
@@ -93,7 +108,7 @@ describe("curated media catalog", () => {
       const asset = mediaCatalog.find((entry) => entry.id === item.id);
       expect(asset?.src).toBe(item.src);
       expect(asset?.alt).toBe(item.alt);
-      expect(item.src).toContain(`/products/ivory-${item.id}.webp`);
+      expect(item.src).toContain(`/examples/products/${item.id}.webp`);
       expect(asset?.usage).toContain("product-card");
     }
   });
