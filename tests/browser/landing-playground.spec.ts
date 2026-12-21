@@ -5,6 +5,41 @@ const PLAYGROUND_TITLE = /Playground/;
 const ALLO_FONT = /allo/i;
 const SHOWCASE_CARD_COUNT = 14;
 
+test("the scrolled navbar fits the GitHub count and matches the floating controls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.route("**/api/github", (route) =>
+    route.fulfill({
+      json: { stars: 1151, url: "https://github.com/educlopez/smoothui" },
+    }),
+  );
+  await page.goto("/");
+  const menu = page.locator(".navbar-menu .menu-list");
+  await expect(menu.getByText("1,151")).toBeAttached();
+  await page.mouse.wheel(0, 400);
+  const slot = page.locator(".navbar-menu.is-scrolled .nav-slot").last();
+  await expect(slot).toHaveCSS("opacity", "1");
+  await expect
+    .poll(() =>
+      slot.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        return [...element.querySelectorAll("svg, span")].every((child) => {
+          const rect = child.getBoundingClientRect();
+          return (
+            rect.width > 0 && rect.left >= box.left && rect.right <= box.right
+          );
+        });
+      }),
+    )
+    .toBe(true);
+  const radius = await page
+    .locator("[data-floating-island]")
+    .first()
+    .evaluate((element) => getComputedStyle(element).borderRadius);
+  await expect(menu).toHaveCSS("border-radius", radius);
+});
+
 test.describe("mobile landing", () => {
   test.use({
     hasTouch: true,

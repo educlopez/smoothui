@@ -187,6 +187,15 @@ test("the floating Sound panel changes the shared collection without unmuting", 
   await trigger.press("Enter");
   await expect(panel).toBeVisible();
   await expect(panel).toBeFocused();
+  const covers = panel
+    .getByRole("group", { name: "Collection" })
+    .getByRole("button");
+  await expect(covers).toHaveCount(5);
+  await expect(covers).toHaveText(["", "", "", "", ""]);
+  const rows = await covers.evaluateAll((buttons) =>
+    buttons.map((button) => Math.round(button.getBoundingClientRect().top)),
+  );
+  expect(new Set(rows).size).toBe(1);
   await expect(
     panel.getByRole("button", { exact: true, name: "Classic" }),
   ).toHaveAttribute("aria-pressed", "true");
