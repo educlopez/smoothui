@@ -4,6 +4,7 @@ import type { SocialProfile } from "@repo/smoothui/components/social-hover-card"
 import SocialHoverCard from "@repo/smoothui/components/social-hover-card";
 import { somePeople } from "@smoothui/data/people";
 import { useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
 const [person] = somePeople(1, 47);
 
@@ -26,18 +27,16 @@ export default function SocialHoverCardDemo() {
   const [loading, setLoading] = useState(false);
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 px-4 py-16">
-      <p className="text-center text-foreground/80 text-sm leading-relaxed">
-        Say hi to <SocialHoverCard loading={loading} profile={PROFILE} />, who
-        just shipped a new release.
-      </p>
-      <button
-        className="rounded-full border border-foreground/10 px-3 py-1 text-xs"
-        onClick={() => setLoading((value) => !value)}
-        type="button"
-      >
-        {loading ? "Show loaded card" : "Show loading skeleton"}
-      </button>
+    <div className="flex w-full justify-center px-4">
+      <SocialHoverCard loading={loading} profile={PROFILE} />
+      <DemoOptionsPanel>
+        <DemoOptionButton
+          aria-pressed={loading}
+          onClick={() => setLoading((value) => !value)}
+        >
+          Loading skeleton
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

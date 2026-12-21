@@ -1,0 +1,26 @@
+---
+title: Ember Coast
+description: A vermilion sun, distant headlands and a moving path of light on water.
+icon: SunMedium
+dependencies:
+  - motion.dev
+installer: ember-coast
+---
+
+## Usage
+
+```tsx
+import EmberCoast from "@/components/smoothui/ember-coast"
+
+<EmberCoast className="min-h-96 rounded-2xl" horizon={0.37} />
+```
+
+Set a height on the host or pass children. Adjust `horizon` from 0.19 to 0.57. The pointer shifts the scene without intercepting clicks. The renderer sleeps off screen and falls back to a gradient without WebGL2.
+
+## Accessibility
+
+The artwork is decorative. Reduced motion holds a still frame. Provide a pause control for ongoing motion and a solid surface behind text.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ember-coast/index.tsx" name="EmberCoastProps" />

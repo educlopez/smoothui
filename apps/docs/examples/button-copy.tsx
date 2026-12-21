@@ -2,17 +2,20 @@
 
 import ButtonCopy from "@repo/smoothui/components/button-copy";
 
-const Example = () => {
-  const handleCopy = async () => {
-    // Simulate async copy operation
-    await navigator.clipboard.writeText("Hello from SmoothUI!");
-  };
+const COMMAND = "npx shadcn@latest add @smoothui/button-copy";
 
+export default function ButtonCopyDemo() {
   return (
-    <div className="flex min-h-[200px] items-center justify-center">
-      <ButtonCopy duration={2000} loadingDuration={1000} onCopy={handleCopy} />
+    <div className="flex w-full max-w-md items-center gap-2 rounded-2xl border border-border bg-card p-2 pl-4">
+      <code className="min-w-0 flex-1 font-mono text-foreground text-xs sm:text-sm">
+        <span className="whitespace-nowrap">npx shadcn@latest add</span>{" "}
+        <span className="whitespace-nowrap">@smoothui/button-copy</span>
+      </code>
+      <ButtonCopy
+        aria-label="Copy install command"
+        className="bg-primary"
+        text={COMMAND}
+      />
     </div>
   );
-};
-
-export default Example;
+}

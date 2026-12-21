@@ -1,0 +1,26 @@
+---
+title: Liquid Cluster
+description: Split a single droplet into a row or fan of connected shapes.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: liquid-cluster
+---
+
+## Usage
+
+```tsx
+import LiquidCluster from "@/components/smoothui/liquid-cluster"
+
+<LiquidCluster expanded layout="fan" />
+```
+
+Drive expanded from the same state as your disclosure. The droplets are decoration, not targets. Keep the actual controls outside the filtered layer.
+
+## Accessibility
+
+Reduced motion snaps directly between layouts. Use aria-expanded on the controlling button.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/liquid-cluster/index.tsx" name="LiquidClusterProps" />

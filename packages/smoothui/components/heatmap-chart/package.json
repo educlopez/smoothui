@@ -1,0 +1,42 @@
+{
+  "name": "@repo/heatmap-chart",
+  "description": "A grid of cells shaded by value, as a calendar of days or a matrix of categories, with level legend, quarter separators, tooltip and cell-by-cell keyboard navigation.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/flow-chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "heatmap",
+      "calendar",
+      "contribution-graph",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Daily activity over a year",
+      "Usage by weekday and hour",
+      "Correlation matrix between categories"
+    ],
+    "compositionHints": [
+      "Compose HeatmapCells, HeatmapXAxis, HeatmapYAxis, HeatmapTooltip and HeatmapLegend as children",
+      "Levels are stated in words so colour is never the only signal"
+    ],
+    "hasReducedMotion": true
+  }
+}

@@ -1,0 +1,24 @@
+---
+title: Phase Ledger
+description: Regroup a daily sleep-stage timeline into weekly and monthly stacked bars.
+icon: ChartNoAxesColumnIncreasing
+dependencies:
+  - motion.dev
+installer: phase-ledger
+---
+
+## Usage
+
+```tsx
+import PhaseLedger from "@/components/smoothui/phase-ledger"
+
+<PhaseLedger ranges={ranges} />
+```
+
+## Accessibility
+
+The range controls change the same plot. Focus the timeline and use the arrow keys to inspect a night. Sample quantities are illustrative, not medical measurements.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/phase-ledger/index.tsx" name="PhaseLedgerProps" />

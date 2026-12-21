@@ -1,8 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 /**
  * 5x7 pixel font glyphs expressed as readable row strings ("#" = lit pixel,
@@ -84,7 +85,7 @@ export const PIXEL_FONT_5X7: Record<string, number[][]> = Object.fromEntries(
   Object.entries(FONT_GLYPH_ROWS).map(([character, rows]) => [
     character,
     rowsToGrid(rows),
-  ])
+  ]),
 );
 
 /**
@@ -137,7 +138,7 @@ export const ARCADE_SPRITES: Record<string, number[][]> = {
 };
 
 const BLANK_GLYPH_GRID = rowsToGrid(
-  Array.from({ length: FONT_ROWS }, () => ".".repeat(FONT_COLUMNS))
+  Array.from({ length: FONT_ROWS }, () => ".".repeat(FONT_COLUMNS)),
 );
 
 const getGlyphGrid = (character: string): number[][] =>
@@ -147,7 +148,7 @@ const buildTextGrid = (text: string): number[][] => {
   const characters = text.length > 0 ? Array.from(text) : [" "];
   const rows: number[][] = Array.from(
     { length: FONT_ROWS },
-    () => [] as number[]
+    () => [] as number[],
   );
 
   for (const [index, character] of characters.entries()) {
@@ -270,7 +271,7 @@ const MATRIX_ALPHA = 0.07;
 /** Crisp, opaque pixels: one fillRect per lit cell. */
 const paintLitPixels = (
   ctx: CanvasRenderingContext2D,
-  options: PaintOptions
+  options: PaintOptions,
 ): void => {
   const { frame, period, pixelSize, stride, width } = options;
   const repeats = period > 0 ? [0, period] : [0];
@@ -308,7 +309,7 @@ const paintLitPixels = (
 const paintBloom = (
   ctx: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
-  options: PaintOptions
+  options: PaintOptions,
 ): void => {
   if (options.bloomAlpha <= 0) {
     return;
@@ -328,7 +329,7 @@ const paintBloom = (
  */
 const paintDotMatrix = (
   ctx: CanvasRenderingContext2D,
-  options: PaintOptions
+  options: PaintOptions,
 ): void => {
   const { columnsInView, frame, pixelSize, stride } = options;
   const phase = frame.offsetColumns - Math.floor(frame.offsetColumns);
@@ -348,7 +349,7 @@ const paintDotMatrix = (
 const paintFrame = (
   ctx: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
-  options: PaintOptions
+  options: PaintOptions,
 ): void => {
   ctx.clearRect(0, 0, options.width, options.height);
   if (options.frame.visible) {
@@ -516,7 +517,7 @@ const ArcadePixel = ({
   loop = false,
   className,
 }: ArcadePixelProps) => {
-  const shouldReduceMotion = Boolean(useReducedMotion());
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -524,7 +525,7 @@ const ArcadePixel = ({
   const paletteKey = palette.join(PALETTE_SEPARATOR);
   const stablePalette = useMemo(
     () => paletteKey.split(PALETTE_SEPARATOR),
-    [paletteKey]
+    [paletteKey],
   );
 
   const totalRows = grid.length;
@@ -561,7 +562,7 @@ const ArcadePixel = ({
     const safeSpeed = speed > 0 ? speed : DEFAULT_SPEED;
     const isStatic = shouldReduceMotion || animate === "none";
     const resolvedPalette = stablePalette.map((color) =>
-      color === "transparent" ? color : resolveColor(container, color)
+      color === "transparent" ? color : resolveColor(container, color),
     );
     const matrixColor =
       resolvedPalette.find((color) => color !== "transparent") ??
@@ -597,7 +598,7 @@ const ArcadePixel = ({
       currentCssHeight = rect.height;
       const devicePixelRatio = Math.min(
         window.devicePixelRatio || 1,
-        MAX_DEVICE_PIXEL_RATIO
+        MAX_DEVICE_PIXEL_RATIO,
       );
       const width = Math.max(1, Math.round(rect.width * devicePixelRatio));
       const height = Math.max(1, Math.round(rect.height * devicePixelRatio));

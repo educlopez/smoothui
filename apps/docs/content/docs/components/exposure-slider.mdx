@@ -20,6 +20,8 @@ installer: exposure-slider
 
 ## Accessibility
 
+The ruler is driven by a labelled native range input. Tab to it and use the arrow keys to advance by one step, or Home and End to jump to the bounds. Decimal steps are preserved. Pointer capture keeps a drag continuous beyond the edges of the ruler; a cancelled gesture restores its starting value.
+
 ### Reduced Motion
 
 This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the spring smoothing on the drag offset is bypassed and the raw motion value is used directly for instant visual feedback.

@@ -1,25 +1,23 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { landingBackgrounds } from "../apps/docs/lib/landing-backgrounds";
+import { testimonialPosterLandscapes } from "../apps/docs/lib/landing-backgrounds";
 import { mediaCatalog } from "../apps/docs/lib/media-catalog";
 import { landscapes } from "../packages/data/scenes";
 
 describe("landing background selection", () => {
-  it("uses four distinct catalog landscapes and exposes landing usage", () => {
-    expect(landingBackgrounds.features.id).toBe("turquoise-canyon");
-    expect(landingBackgrounds.ai.id).toBe("volcanic-coast");
-    expect(landingBackgrounds.testimonialFirst.id).toBe("alpine-dawn");
-    expect(landingBackgrounds.testimonialSecond.id).toBe("tidal-cove");
-    expect(mediaCatalog).toHaveLength(95);
-    const backgrounds = Object.values(landingBackgrounds);
-    expect(backgrounds).toHaveLength(4);
-    expect(new Set(backgrounds.map((asset) => asset.id)).size).toBe(4);
+  it("uses the two mosaic landscapes and records their block usage", () => {
+    expect(testimonialPosterLandscapes.first.id).toBe("alpine-dawn");
+    expect(testimonialPosterLandscapes.second.id).toBe("tidal-cove");
+    expect(mediaCatalog).toHaveLength(107);
+    const backgrounds = Object.values(testimonialPosterLandscapes);
+    expect(backgrounds).toHaveLength(2);
+    expect(new Set(backgrounds.map((asset) => asset.id)).size).toBe(2);
     for (const asset of backgrounds) {
       expect(landscapes).toContainEqual(asset);
       expect(asset.kind).toBe("photo");
       expect(
-        mediaCatalog.find((entry) => entry.id === asset.id)?.usage
-      ).toContain("landing");
+        mediaCatalog.find((entry) => entry.id === asset.id)?.usage,
+      ).toContain("testimonials-4");
     }
   });
 
@@ -34,10 +32,10 @@ describe("landing background selection", () => {
         readFileSync(
           new URL(
             `../apps/docs/components/landing/${name}.tsx`,
-            import.meta.url
+            import.meta.url,
           ),
-          "utf8"
-        )
+          "utf8",
+        ),
       )
       .join("\n");
     for (const name of [

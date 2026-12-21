@@ -19,4 +19,23 @@ describe("GlowHoverCard", () => {
     const { container } = render(<GlowHover items={items} />);
     expect(container).toBeInTheDocument();
   });
+
+  it("does not duplicate controls or IDs for the glow", () => {
+    const { container } = render(
+      <GlowHover
+        items={[
+          {
+            element: (
+              <button id="real-card" type="button">
+                Visit
+              </button>
+            ),
+            id: "real-card",
+          },
+        ]}
+      />,
+    );
+    expect(container.querySelectorAll("button")).toHaveLength(1);
+    expect(container.querySelectorAll("#real-card")).toHaveLength(1);
+  });
 });

@@ -33,7 +33,7 @@ const scene = (
   kind: Scene["kind"]
 ): Scene => ({ alt, id, kind, src: `${BASE}/${id}.webp`, tone });
 
-/** Approved Magnific backgrounds; originals stay available for editorial demos. */
+/** Approved generated backgrounds; originals stay available for editorial demos. */
 export const approvedAbstracts: Scene[] = [
   scene(
     "amber-violet",

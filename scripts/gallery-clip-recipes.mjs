@@ -11,19 +11,936 @@ const control = (role, name, key) => ({
 const select = (selector) => ({ kind: "click", selector });
 
 export const recipes = new Map([
+  [
+    "field-passport",
+    {
+      beforeHovers: [
+        { delay: 0, hover: true, name: "Open" },
+        { delay: 490, hover: true, name: "Open" },
+      ],
+      frameMs: 42,
+      kind: "click",
+      minDelta: 0.0007,
+      ms: 4240,
+      name: "Open",
+      thenClicks: [
+        { delay: 650, hover: true, selector: "[data-passport-ticket]" },
+        { delay: 490, hover: true, name: "Lisbon departure" },
+        { delay: 680, name: "Close" },
+      ],
+    },
+  ],
+  [
+    "word-relay",
+    {
+      dragPath: [
+        { dx: -42, dy: -34, hold: 140 },
+        { dx: -94, dy: -57, hold: 270 },
+        { dx: 36, dy: -60, hold: 230 },
+      ],
+      frameMs: 34,
+      kind: "drag",
+      minDelta: 0.0007,
+      ms: 2300,
+      selector: "[data-relay-word]",
+      startX: 0.5,
+      startY: 0.5,
+    },
+  ],
+  [
+    "anatomy-deck",
+    {
+      frameMs: 42,
+      kind: "click",
+      minDelta: 0.001,
+      ms: 2600,
+      name: "Explode",
+      thenClicks: [{ delay: 1150, name: "Assemble" }],
+    },
+  ],
+  [
+    "template-dashboard-template",
+    {
+      frameMs: 60,
+      kind: "click",
+      minDelta: 0.001,
+      ms: 4400,
+      name: "Customers",
+      thenClicks: [
+        { delay: 1300, name: "Settings" },
+        { delay: 1300, name: "Overview" },
+      ],
+    },
+  ],
+  [
+    "attachment-fill",
+    {
+      fixture: "glacial-lagoon.webp",
+      frameMs: 42,
+      kind: "attachFiles",
+      minDelta: 0.001,
+      ms: 3100,
+      selector: 'input[type="file"]',
+      thenClicks: [
+        { delay: 1840, hover: true, name: "Remove glacial-lagoon.webp" },
+      ],
+    },
+  ],
+  [
+    "backplate-composer",
+    {
+      frameMs: 44,
+      kind: "click",
+      minDelta: 0.001,
+      ms: 2700,
+      name: "Connect apps",
+      thenClicks: [{ delay: 690, name: "Request approval" }],
+    },
+  ],
+  [
+    "barcode-scan",
+    {
+      frameMs: 34,
+      hoverAt: { x: 110, y: 29 },
+      kind: "hover",
+      minDelta: 0.0007,
+      ms: 1750,
+      name: "Scan checkout barcode",
+      thenClicks: [{ delay: 650, name: "Scan checkout barcode" }],
+    },
+  ],
+  [
+    "corner-tabs",
+    {
+      frameMs: 43,
+      kind: "curvedTabs",
+      labels: ["First Light · Alpine Journal", "Atlas", "Waterlines"],
+      minDelta: 0.001,
+      ms: 3200,
+    },
+  ],
+  [
+    "dock-ledger",
+    {
+      beforeHovers: [
+        { delay: 0, hover: true, name: "Home" },
+        { delay: 350, hover: true, name: "Discover" },
+        { delay: 350, hover: true, name: "Notebooks" },
+        { delay: 350, hover: true, name: "More" },
+        { delay: 280, hover: true, name: "More" },
+      ],
+      frameMs: 43,
+      kind: "click",
+      minDelta: 0.003,
+      ms: 4600,
+      name: "More",
+      thenClicks: [
+        { delay: 620, name: "Notebooks" },
+        { delay: 540, name: "Back" },
+        { delay: 530, name: "Settings" },
+      ],
+    },
+  ],
+  [
+    "linked-columns",
+    {
+      dragPath: [
+        { dx: 63, dy: 0, hold: 350 },
+        { dx: 104, dy: 0, hold: 290 },
+      ],
+      frameMs: 44,
+      kind: "drag",
+      minDelta: 0.003,
+      ms: 3100,
+      name: "Resize all columns at Workbench",
+    },
+  ],
+  [
+    "paper-toss",
+    {
+      dragPath: [
+        { dx: 21, dy: -74, hold: 290 },
+        { dx: 0, dy: -132, hold: 280 },
+      ],
+      frameMs: 42,
+      kind: "paperToss",
+      minDelta: 0.001,
+      missPath: [{ dx: 89, dy: -68 }],
+      ms: 5600,
+      name: "Toss Alpine study.png into the bin",
+      thenClicks: [{ delay: 700, name: "Undo" }],
+      wide: true,
+    },
+  ],
+  [
+    "prism-mosaic",
+    {
+      dragPath: [
+        { dx: -73, dy: 21, hold: 450 },
+        { dx: 55, dy: -27, hold: 400 },
+      ],
+      frameMs: 44,
+      kind: "drag",
+      minDelta: 0.001,
+      ms: 3850,
+      requireWebgl: true,
+      selector: "[data-prism-mosaic]",
+    },
+  ],
+  ["step-layers", { frameMs: 44, kind: "auto", minDelta: 0.001, ms: 4600 }],
+  [
+    "velocity-prints",
+    {
+      kind: "scroll",
+      ms: 2400,
+      poster: 0,
+      scrollStep: 44,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "assembly-loader",
+    { frameMs: 46, kind: "auto", minDelta: 0.001, ms: 3900, zoom: 1.24 },
+  ],
+  [
+    "bow-slider",
+    {
+      dragPath: [
+        { dx: 76, dy: 38, hold: 190 },
+        { dx: 125, dy: 64, hold: 250 },
+        { dx: 156, dy: 42, hold: 230 },
+      ],
+      frameMs: 44,
+      kind: "drag",
+      minDelta: 0.002,
+      ms: 3250,
+      selector: '[aria-label="Intensity"]',
+      startX: 0.31,
+      startY: 0.5,
+    },
+  ],
+  [
+    "folder-cascade",
+    {
+      dragPath: [
+        { hold: 370, selector: '[data-folder-path="root"]' },
+        { hold: 360, selector: '[data-folder-path="1"]' },
+        { hold: 360, selector: '[data-folder-path="1.1"]' },
+        { hold: 460, selector: '[data-folder-path="1.1.1"]' },
+      ],
+      frameMs: 50,
+      kind: "drag",
+      minDelta: 0.003,
+      ms: 4250,
+      name: "Move December.pdf",
+    },
+  ],
+  [
+    "hinged-photo",
+    {
+      dragPath: [
+        { dx: -58, dy: 0, hold: 300 },
+        { dx: -122, dy: 0, hold: 250 },
+      ],
+      frameMs: 44,
+      kind: "drag",
+      minDelta: 0.004,
+      ms: 3900,
+      selector: '[data-hinged-grab="cover"]',
+      thenClicks: [
+        {
+          delay: 740,
+          dragPath: [
+            { dx: 60, dy: 0, hold: 260 },
+            { dx: 123, dy: 0, hold: 280 },
+          ],
+          selector: '[data-hinged-grab="inner"]',
+        },
+      ],
+    },
+  ],
+  [
+    "hold-ring-button",
+    {
+      dragPath: [{ dx: 0, dy: 0, hold: 480 }],
+      frameMs: 43,
+      kind: "drag",
+      minDelta: 0.002,
+      ms: 3100,
+      name: "Next episode",
+      thenClicks: [
+        {
+          delay: 370,
+          dragPath: [{ dx: 0, dy: 0, hold: 980 }],
+          name: "Skip",
+        },
+      ],
+      zoom: 1.33,
+    },
+  ],
+  [
+    "liquid-grip",
+    {
+      dragPath: [
+        { dx: 0, dy: 76, hold: 300 },
+        { dx: 0, dy: 44, hold: 260 },
+      ],
+      frameMs: 42,
+      kind: "drag",
+      minDelta: 0.002,
+      ms: 3100,
+      name: "Resize Message",
+      startX: 0.52,
+      startY: 0.62,
+    },
+  ],
+  [
+    "notched-option",
+    {
+      frameMs: 43,
+      kind: "click",
+      minDelta: 0.002,
+      ms: 2250,
+      selector: 'label:has(input[type="checkbox"])',
+      thenClicks: [
+        { delay: 710, selector: 'label:has(input[type="checkbox"])' },
+      ],
+    },
+  ],
+  ["ripple-mesh", { frameMs: 45, kind: "auto", minDelta: 0.001, ms: 3900 }],
+  [
+    "route-matrix",
+    {
+      frameMs: 47,
+      kind: "click",
+      minDelta: 0.002,
+      ms: 2800,
+      name: "Balanced",
+      thenClicks: [{ delay: 720, name: "Quality" }],
+    },
+  ],
+  [
+    "gel-type",
+    {
+      dragPath: [
+        { dx: -37, dy: 38, hold: 290 },
+        { dx: -62, dy: 67, hold: 340 },
+        { dx: -37, dy: 39, hold: 160 },
+      ],
+      frameMs: 42,
+      kind: "drag",
+      minDelta: 0.002,
+      ms: 3100,
+      requireWebgl: true,
+      selector: "[data-gel-type] [data-glyph]",
+      startX: 0.77,
+      startY: 0.145,
+    },
+  ],
+  [
+    "certificate-stack",
+    { frameMs: 43, kind: "auto", minDelta: 0.008, ms: 2700, poster: 1 },
+  ],
+  [
+    "detent-picker",
+    {
+      dragPath: [
+        { dx: 0, dy: -19, hold: 120 },
+        { dx: 0, dy: -45, hold: 270 },
+      ],
+      kind: "drag",
+      ms: 2500,
+      selector: 'input[type="range"]',
+      startX: 0.5,
+      startY: 0.5,
+    },
+  ],
+  [
+    "field-trace",
+    {
+      kind: "click",
+      ms: 3100,
+      name: "Explains",
+      thenClicks: [
+        {
+          delay: 600,
+          fill: "studio@example.com",
+          selector: 'input[type="email"]',
+        },
+        { delay: 600, name: "I agree to the terms", role: "checkbox" },
+      ],
+    },
+  ],
+  [
+    "filament-timer",
+    {
+      frameMs: 48,
+      kind: "auto",
+      minDelta: 0.003,
+      ms: 3200,
+    },
+  ],
+  [
+    "invoice-pleat",
+    {
+      kind: "click",
+      ms: 2800,
+      name: "Get invoice",
+      thenClicks: [
+        {
+          delay: 880,
+          key: "Escape",
+        },
+      ],
+    },
+  ],
+  [
+    "measure-lens",
+    {
+      dragPath: [
+        {
+          dx: 100,
+          dy: 60,
+          hold: 110,
+        },
+        {
+          dx: 240,
+          dy: 154,
+          hold: 610,
+        },
+      ],
+      kind: "drag",
+      ms: 2600,
+      selector: 'button[aria-label^="Measure the layout"]',
+      startX: 0.19,
+      startY: 0.19,
+    },
+  ],
+  [
+    "photo-reflow",
+    {
+      kind: "click",
+      ms: 3400,
+      name: "Feature",
+      thenClicks: [
+        {
+          delay: 550,
+          name: "Row",
+        },
+        {
+          delay: 650,
+          name: "Terracotta dunes",
+        },
+        {
+          delay: 610,
+          key: "Escape",
+        },
+      ],
+    },
+  ],
+  [
+    "pixel-cascade",
+    {
+      kind: "click",
+      ms: 3100,
+      name: "Vibe Obsidian Glow",
+      role: "combobox",
+      selector: '[role="combobox"]',
+      thenClicks: [
+        {
+          delay: 560,
+          name: "Cobalt Haze",
+          role: "option",
+        },
+        {
+          delay: 560,
+          selector: '[role="combobox"]',
+        },
+      ],
+    },
+  ],
+  [
+    "rail-drawer",
+    {
+      kind: "hover",
+      ms: 2900,
+      name: "Projects",
+      thenClicks: [
+        {
+          delay: 500,
+          hover: true,
+          name: "Library",
+        },
+        {
+          delay: 530,
+          name: "Collections",
+        },
+      ],
+    },
+  ],
+  [
+    "stretch-stepper",
+    {
+      dragPath: [{ dx: 45, dy: 0, hold: 300 }],
+      kind: "drag",
+      ms: 4100,
+      selector: '[aria-label^="Current value:"]',
+      startX: 0.5,
+      startY: 0.5,
+      thenClicks: [
+        {
+          delay: 450,
+          dragPath: [{ dx: -45, dy: 0, hold: 280 }],
+          selector: '[aria-label^="Current value:"]',
+          startX: 0.5,
+          startY: 0.5,
+        },
+        {
+          delay: 440,
+          dragPath: [{ dx: 0, dy: 37, hold: 235 }],
+          selector: '[aria-label^="Current value:"]',
+          startX: 0.5,
+          startY: 0.5,
+        },
+        { delay: 360, name: "Reset to zero" },
+      ],
+    },
+  ],
+  [
+    "week-rail",
+    {
+      dx: -185,
+      dy: 0,
+      kind: "drag",
+      ms: 1750,
+      poster: 0,
+      selector: "[data-week-rail]",
+    },
+  ],
+  [
+    "seat-sightline",
+    {
+      kind: "click",
+      ms: 4350,
+      name: "Preview",
+      poster: 0,
+      role: "button",
+    },
+  ],
+  [
+    "echo-basin",
+    { kind: "click", minFrames: 2, ms: 2200, poster: 6, selector: "img" },
+  ],
+  ["facet-drift", { kind: "pointer", ms: 2300, requireWebgl: true }],
+  ["rime-pane", { kind: "pointer", ms: 2500, requireWebgl: true }],
+  [
+    "thermal-print",
+    { kind: "click", minFrames: 2, ms: 2400, poster: 0, selector: "button" },
+  ],
+  [
+    "type-scanner",
+    { kind: "click", minFrames: 2, ms: 2200, poster: 12, selector: "button" },
+  ],
+  [
+    "particle-atlas",
+    { kind: "click", minFrames: 1, poster: 0, selector: "button" },
+  ],
+  [
+    "width-switch",
+    { kind: "click", minFrames: 1, name: /260px/, poster: 0, role: "button" },
+  ],
+  ["crystal-lettering", { kind: "pointer", minFrames: 1, ms: 2800 }],
+  ["kinetic-echo", { kind: "pointer", minFrames: 1, ms: 2100 }],
+  ["lens-line", { kind: "pointer", minFrames: 1, ms: 2100 }],
+  [
+    "ripple-mark",
+    { kind: "click", minFrames: 1, ms: 2100, selector: "button" },
+  ],
+  [
+    "marker-swipe",
+    { kind: "hover", minFrames: 1, poster: 0, selector: "mark button" },
+  ],
+  [
+    "ink-studio",
+    {
+      kind: "draw",
+      minFrames: 1,
+      name: "Ink brand",
+      poster: 0,
+      selector: 'svg[aria-label="Drawing area"]',
+    },
+  ],
+  [
+    "helpful-pulse",
+    {
+      kind: "click",
+      minFrames: 1,
+      ms: 3100,
+      name: /^Helpful$/,
+      poster: 0,
+      role: "button",
+      thenClicks: [
+        {
+          delay: 430,
+          fill: "Clear examples",
+          name: "Comment",
+          role: "textbox",
+        },
+        { delay: 420, name: "Send comment" },
+      ],
+    },
+  ],
+  [
+    "reaction-picker",
+    { kind: "click", minFrames: 1, poster: 0, selector: "button" },
+  ],
+  [
+    "pearl-press",
+    { kind: "hover", minFrames: 1, poster: 0, selector: "button" },
+  ],
+  ["download-fold", { kind: "click", minFrames: 1, poster: 0, selector: "a" }],
+  [
+    "ambient-fader",
+    { dx: -105, dy: 0, kind: "drag", poster: 0, selector: "input" },
+  ],
+  [
+    "fanned-prints",
+    {
+      kind: "hover",
+      minFrames: 1,
+      poster: 0,
+      selector: "button[aria-pressed]",
+    },
+  ],
+  [
+    "prism-reel",
+    {
+      dx: -176,
+      dy: 0,
+      kind: "drag",
+      minFrames: 1,
+      poster: 0,
+      selector: "button[aria-pressed=true]",
+    },
+  ],
+  [
+    "flex-reel",
+    {
+      kind: "click",
+      minFrames: 1,
+      poster: 0,
+      selector: "button[aria-pressed=true]",
+    },
+  ],
+  [
+    "print-stack",
+    {
+      kind: "click",
+      minFrames: 1,
+      poster: 0,
+      role: "button",
+      selector: "button[aria-expanded=false]:not([inert])",
+    },
+  ],
+  [
+    "focus-image",
+    { kind: "click", minFrames: 1, poster: 0, selector: "button" },
+  ],
+  [
+    "orbital-prints",
+    { dx: 120, dy: 0, kind: "drag", poster: 0, selector: "button" },
+  ],
+  ["raster-swell", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["apricot-veil", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["iris-folds", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["peak-halo", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["ceramic-tide", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["bokeh-flight", { kind: "pointer", ms: 2800 }],
+  ["drift-pool", { kind: "pointer", minFrames: 1, ms: 2100 }],
+  [
+    "sector-scan",
+    {
+      kind: "hover",
+      minFrames: 13,
+      ms: 4950,
+      posterAtMs: 650,
+      selector: "[data-sector-meter]",
+      thenClicks: [
+        { delay: 440, name: "Scan" },
+        { delay: 2110, name: "Clear caches" },
+      ],
+    },
+  ],
+  [
+    "cinder-card",
+    {
+      actionAt: 1480,
+      hoverAt: { x: 210, y: 100 },
+      kind: "hover",
+      minFrames: 12,
+      ms: 4250,
+      posterAtMs: 1770,
+      selector: "[data-cinder-surface]",
+      thenClicks: [{ delay: 490, name: "Delete image" }],
+    },
+  ],
+  [
+    "dust-away",
+    {
+      ...click("Dissolve image"),
+      minFrames: 10,
+      ms: 3100,
+      poster: 0,
+      thenClicks: [{ delay: 1710, name: "Restore image" }],
+    },
+  ],
+  [
+    "meadow-type",
+    { kind: "pointer", minFrames: 4, ms: 2100, selector: "canvas" },
+  ],
+  ["spin-bloom", { kind: "click", ms: 1800, poster: 0, selector: "button" }],
+  [
+    "cloth-drape",
+    { dx: 68, dy: -40, kind: "drag", poster: 0, selector: "button" },
+  ],
+  [
+    "preview-trail",
+    { kind: "hover", minFrames: 1, ms: 1750, poster: 0, selector: "a" },
+  ],
+  [
+    "spectrum-link",
+    { kind: "hover", minFrames: 1, ms: 1250, poster: 0, selector: "a" },
+  ],
+  ["mercury-knot", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["jade-core", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["pulse-seed", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  [
+    "latch-key",
+    { ...click(/^Studio mute$/), minFrames: 1, ms: 2200, poster: 0 },
+  ],
+  ["rocker-switch", { ...click(/^Power$/), minFrames: 1, ms: 2200, poster: 0 }],
+  [
+    "mail-pocket",
+    {
+      ...click(/^Open letter$/),
+      minFrames: 1,
+      ms: 2200,
+      poster: 0,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "folding-atlas",
+    {
+      ...click(/^Unfold map$/),
+      minFrames: 1,
+      ms: 2200,
+      poster: 0,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "slide-vault",
+    {
+      ...click(/^Change slide$/),
+      minFrames: 1,
+      ms: 2200,
+      poster: 0,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "shutter-print",
+    {
+      ...click(/^Flip print$/),
+      minFrames: 1,
+      ms: 2200,
+      poster: 0,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "studio-dial",
+    { dx: -104, dy: 0, kind: "drag", poster: 0, selector: "input[type=range]" },
+  ],
+  [
+    "mixing-rail",
+    { dx: -104, dy: 0, kind: "drag", poster: 0, selector: "input[type=range]" },
+  ],
+  [
+    "crystal-loupe",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "rain-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "prism-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "focus-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "pixel-loupe",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "colour-window",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "reed-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "contact-cursor",
+    {
+      kind: "pointer",
+      ms: 2750,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "survey-cursor",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "orbit-type-cursor",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "echo-rings",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "ink-invert-cursor",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "proof-cursor",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  [
+    "loupe-caption",
+    { kind: "pointer", ms: 2800, waitForImages: "[data-gallery-capture] img" },
+  ],
+  ["lagoon-floor", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["ion-tunnel", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["lunar-transit", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["silk-loom", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["radar-terrain", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["solar-blinds", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["pixel-delta", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["velvet-orbit", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["paper-fans", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["signal-dunes", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  ["mist-pines", { kind: "pointer", ms: 2800, requireWebgl: true }],
+  [
+    "glyph-bloom",
+    {
+      ...click(/^Glyph print$/),
+      ms: 3100,
+      requireWebgl: true,
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  ["ember-coast", { kind: "pointer", ms: 3100, requireWebgl: true }],
+  [
+    "ember-wave",
+    {
+      dragPath: [{ dx: 60, dy: 38, hold: 300 }],
+      frameMs: 42,
+      kind: "drag",
+      minDelta: 0.001,
+      ms: 3000,
+      name: "Send a wave through the particles",
+      requireWebgl: true,
+      startX: 0.46,
+      startY: 0.17,
+    },
+  ],
+  ["chroma-vault", { kind: "pointer", ms: 3100, requireWebgl: true }],
+  ["porcelain-hills", { kind: "pointer", ms: 3100, requireWebgl: true }],
+  [
+    "refracted-compare",
+    {
+      dx: -195,
+      dy: 0,
+      kind: "drag",
+      poster: 0,
+      requireWebgl: true,
+      selector: 'input[aria-label="Reveal dunes"]',
+      waitForImages: "[data-gallery-capture] img",
+    },
+  ],
+  [
+    "lenticular-print",
+    { ...control("slider", /^Icebergs to sandstone$/, "End"), poster: 0 },
+  ],
+  ["paper-fan", { ...click(/^Fold prints$/), poster: 0 }],
+  ["element-flow", { kind: "auto", minDelta: 0.003, requireWebgl: true }],
+  ["tidal-gauge", { kind: "auto", minDelta: 0.003, requireWebgl: true }],
+  ["alloy-surface", { ...sweep(/^Studio audio$/), minDelta: 0.008 }],
+  ["window-light", { kind: "pointer", ms: 3600, requireWebgl: true }],
+  ["liquid-cluster", { ...click(/^Spread droplets$/), poster: 0 }],
+  ["motion-switch", { ...click(/^Next track$/), minDelta: 0.008 }],
+  ["prism-beam", { kind: "auto", minDelta: 0.005 }],
+  [
+    "wave-shift",
+    { ...click(/^Switch coastline$/), mode: "example", poster: 0 },
+  ],
   ["ai-orb-face", { ...click(/^Play agent turn$/), ms: 3900, poster: 0 }],
   ["pagination", click(/^Go to next page$/)],
-  ["button-copy", click(/^Copy$/i)],
+  ["button-copy", click(/^Copy install command$/i)],
   ["theme-toggle", click(/dark|switch|toggle|theme/i)],
   ["number-flow", click(/^Increase number$/)],
   [
     "morph-toggle",
     { kind: "click", minDelta: 0.01, minFrames: 1, role: "switch" },
   ],
-  ["count-badge", click(/increase|increment|^\+$/i)],
+  ["count-badge", click(/^Mark notifications as read$/i)],
   ["music-toggle", click(/^Play/i)],
   ["folder-reveal", { kind: "hover", name: /Invoices/i, role: "button" }],
-  ["floating-navbar", click(/Features/i)],
+  ["floating-navbar", click(/^Canyon$/i)],
   ["dot-morph-button", { kind: "hover", name: /Dot-Morph/i, role: "button" }],
   ["magnetic-button", sweep(/Get Started/i)],
   ["scramble-hover", hoverText("SmoothUI")],
@@ -38,7 +955,7 @@ export const recipes = new Map([
   ["otp-slots", pressed("123456")],
   [
     "animated-stepper",
-    { kind: "click", minDelta: 0.008, name: /Step 2: Profile/, role: "tab" },
+    { kind: "click", minDelta: 0.008, name: /Step 3: In transit/, role: "tab" },
   ],
   ["ai-suggestions", click(/^Swap the set$/)],
   ["ai-tool-call", { kind: "auto", minDelta: 0.008, ms: 3500 }],
@@ -53,7 +970,19 @@ export const recipes = new Map([
     "country-picker",
     select('button[aria-haspopup="dialog"],button[aria-expanded="false"]'),
   ],
-  ["hover-image-list", { kind: "hover", role: "link" }],
+  [
+    "hover-image-list",
+    {
+      kind: "hover",
+      ms: 1750,
+      selector: "li:first-child button",
+      thenClick: {
+        delay: 400,
+        hover: true,
+        selector: "li:nth-child(2) button",
+      },
+    },
+  ],
   ["rich-popover", { kind: "hover", name: /^smoothui\.dev$/, role: "button" }],
   ["coverflow-carousel", click(/^Next slide$/)],
   ["unlock-face-id", click(/^Scan your face to unlock$/)],
@@ -64,7 +993,7 @@ export const recipes = new Map([
     "hover-expand",
     {
       kind: "hover",
-      selector: '[aria-label="Expandable image panels"] button',
+      selector: '[aria-label="Expandable image panels"] button:nth-child(3)',
     },
   ],
   [
@@ -88,8 +1017,30 @@ export const recipes = new Map([
     { ...click(/^Increase value$/), minDelta: 0.01, minFrames: 1 },
   ],
   ["duration-picker", control("spinbutton", undefined, "ArrowUp")],
-  ["file-tree", control("treeitem", undefined, "ArrowRight")],
-  ["expandable-navbar", { kind: "hover", name: /^Product$/, role: "button" }],
+  [
+    "file-tree",
+    {
+      kind: "click",
+      ms: 2650,
+      selector:
+        '[role="treeitem"][aria-label="components"] > [data-file-tree-row]',
+      thenClick: {
+        delay: 480,
+        selector:
+          '[role="treeitem"][aria-label="button.tsx"] > [data-file-tree-row]',
+      },
+    },
+  ],
+  [
+    "expandable-navbar",
+    {
+      kind: "hover",
+      ms: 2650,
+      name: /^Product$/,
+      role: "button",
+      thenClick: { delay: 590, hover: true, name: "Resources" },
+    },
+  ],
   ["morph-icon", click(/^Toggle .* icon$/)],
   ["price-flow", click(/change|update|^next$/i)],
   ["ai-citation", { kind: "hover", role: "link" }],
@@ -140,7 +1091,7 @@ export const recipes = new Map([
     "favicon-search",
     { kind: "type", selector: 'input[aria-label="Search"]', value: "motion" },
   ],
-  ["form", { kind: "type", value: "Ava" }],
+  ["form", { ...click(/^Submit$/), zoom: 0.8 }],
   ["pinned-list", control("option", undefined, "p")],
   ["image-generation-panel", { kind: "type", value: "A paper-cut landscape" }],
   ["glass-card", click(/^Next track$/)],
@@ -153,7 +1104,15 @@ export const recipes = new Map([
   ],
   ["figma-comment", { kind: "click", role: "button" }],
   ["gooey-popover", { kind: "click", role: "button" }],
-  ["interactive-image-selector", { kind: "click", role: "button" }],
+  [
+    "interactive-image-selector",
+    {
+      kind: "click",
+      ms: 3100,
+      name: /^Select images$/i,
+      thenClicks: [{ delay: 500, selector: "li button:first-child" }],
+    },
+  ],
   ["morph-surface", { kind: "click", role: "button" }],
   ["photo-stack", { kind: "drag", selector: "img" }],
   ["reviews-carousel", click(/next/i)],
@@ -176,7 +1135,7 @@ export const recipes = new Map([
       dx: 182,
       dy: 0,
       kind: "drag",
-      selector: '[aria-disabled="false"][tabindex="0"]',
+      selector: 'button[aria-label="Power off"]',
     },
   ],
 ]);
@@ -279,7 +1238,6 @@ for (const slug of [
   "drawing-cursor",
   "svg-clip-mask",
   "dither-image",
-  "dither-chart",
   "animated-avatar-group",
   "product-card",
   "apple-invites",
@@ -309,7 +1267,6 @@ for (const slug of [
   "arcade-pixel",
   "animated-tags",
   "github-stars-animation",
-  "contribution-graph",
   "breakpoint-indicator",
   "kinetic-center-build",
   "shader-tint",
@@ -357,13 +1314,30 @@ for (const [slug, step] of [
   ["meter", click(/^Add files$/)],
   ["separator", click(/^Switch layout$/)],
   ["pinned-list", click(/^Pin Design tokens/i)],
-  ["dock", { kind: "hover", name: /Photos/, role: "button" }],
+  [
+    "dock",
+    {
+      kind: "hover",
+      ms: 2900,
+      name: /Photos/,
+      role: "button",
+      thenClicks: [
+        { delay: 400, hover: true, name: "Contacts" },
+        {
+          delay: 330,
+          hover: true,
+          position: { x: 8, y: 8 },
+          selector: "[data-gallery-capture]",
+        },
+      ],
+    },
+  ],
   [
     "vector-editor-toolbar",
     { kind: "draw", name: "Pen", selector: '[aria-label="Vector canvas"]' },
   ],
   ["animated-tags", click(/^Add react$/i)],
-  ["gooey-popover", click(/^Open popover$/)],
+  ["gooey-popover", click(/^Share link$/)],
   ["social-selector", click(/^Select Bluesky platform$/)],
   [
     "user-account-avatar",
@@ -437,8 +1411,12 @@ for (const [slug, step] of [
     },
   ],
   ["book", { kind: "hoverText", name: "The art of smooth interfaces" }],
-  ["job-listing-component", { kind: "scroll", ms: 2900, zoom: 0.72 }],
-  ["contribution-graph", { kind: "pointer", ms: 2650 }],
+  [
+    "job-listing-component",
+    { ...click(/Senior Frontend Engineer/), zoom: 0.8 },
+  ],
+  ["animated-avatar-group", { kind: "hover", selector: '[role="group"]' }],
+  ["product-card", { ...click(/Add Ivory runner to wishlist/), zoom: 0.82 }],
   ["ascii-render", { kind: "scroll", ms: 2600 }],
   ["progressive-blur", { kind: "scroll", ms: 2850 }],
 ]) {
@@ -447,57 +1425,67 @@ for (const [slug, step] of [
 
 recipes.set(
   "emboss-surface",
-  decisive({ kind: "pointer", selector: "h2", variant: "Interactive" })
+  decisive({ kind: "pointer", selector: "h2", variant: "Interactive" }),
 );
 recipes.set("animated-file-upload", decisive({ kind: "file", ms: 3100 }));
 recipes.set(
   "tweet-card",
-  decisive({ kind: "auto", ms: 4400, poster: 1, zoom: 0.8 })
+  decisive({ kind: "auto", ms: 4400, poster: 1, zoom: 0.8 }),
 );
 recipes.set(
   "switchboard-card",
-  decisive({ kind: "auto", ms: 3300, zoom: 0.78 })
+  decisive({ kind: "auto", ms: 3300, zoom: 0.78 }),
 );
 
 recipes.set("emboss-surface", decisive(click(/^Reverse relief$/)));
 recipes.set("squircle", decisive(click(/^Smooth corners$/)));
-recipes.set("liquid-metal", decisive(click(/^Gold finish$/)));
+recipes.set("liquid-metal", { kind: "pointer", ms: 2600, requireWebgl: true });
+recipes.set("dither-image", {
+  dx: -185,
+  dy: 0,
+  kind: "drag",
+  poster: 0,
+  requireWebgl: true,
+  selector: 'input[aria-label="Dither coverage"]',
+});
+recipes.set("gravity-stars", { kind: "pointer", ms: 4200, requireWebgl: true });
 recipes.set(
   "gravity-letters",
-  decisive({ kind: "focus", selector: '[tabindex="0"]' })
-);
-recipes.set(
-  "contribution-graph",
-  decisive({
-    kind: "hover",
-    selector: "tbody tr:nth-child(3) td:nth-child(10)",
-  })
+  decisive({ kind: "focus", selector: '[tabindex="0"]' }),
 );
 recipes.set("breakpoint-indicator", {
   kind: "reflow",
   minFrames: 1,
   ms: 2900,
   poster: 0,
+  reflowFrom: 768,
   variant: "responsive",
 });
-recipes.set("ascii-render", decisive(click(/^ASCII$/)));
+recipes.set("ascii-render", {
+  ...click(/^ASCII$/),
+  ms: 3100,
+  poster: 0,
+  requireWebgl: true,
+  waitForImages: 'img[src*="emerald-forest.webp"]',
+});
 recipes.set(
   "context-menu",
   decisive({
     kind: "rightClick",
     selector: 'button:has-text("Release notes.md")',
-  })
+  }),
 );
 recipes.set("rich-popover", decisive({ ...click(/smoothui\.dev/i), ms: 3000 }));
 recipes.set(
   "orbital-image-wheel",
-  decisive({ kind: "auto", ms: 3200, zoom: 0.78 })
+  decisive({ kind: "auto", ms: 3200, zoom: 0.78 }),
 );
 recipes.set("aurora-curtain", {
   kind: "auto",
   ms: 4400,
   requireWebgl: true,
 });
+recipes.set("clip-corners-button", click(/^Select frame$/i));
 recipes.set("content-skeleton", { kind: "auto", ms: 2450, poster: 0 });
 recipes.set("emoji-reaction", decisive(click(/^Love\b/i)));
 recipes.set("dynamic-island", {
@@ -507,35 +1495,340 @@ recipes.set("dynamic-island", {
 });
 recipes.set(
   "tilt-card",
-  decisive({ kind: "pointer", selector: "[data-gallery-tilt] > div" })
+  decisive({
+    kind: "pointer",
+    mode: "example",
+    selector: "[data-tilt-depth]",
+    waitForImages: "[data-gallery-capture] img",
+  }),
 );
+recipes.set("photo-stack", {
+  dragPath: [
+    { dx: 71, dy: 0, hold: 240 },
+    { dx: 122, dy: 0, hold: 180 },
+  ],
+  kind: "drag",
+  mode: "example",
+  ms: 3100,
+  selector: "[data-photo-stack-control]",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("scroll-image-reveal", {
+  kind: "scroll",
+  mode: "example",
+  ms: 3000,
+  scrollStep: 23,
+  waitForImages: "[data-gallery-capture] img",
+});
 recipes.set("toggle", {
   ...decisive(click(/^Italic$/)),
   minDelta: 0.004,
 });
 recipes.set(
   "toolbar",
-  decisive({ key: "ArrowRight", kind: "key", name: /^Bold$/, role: "button" })
+  decisive({ key: "ArrowRight", kind: "key", name: /^Bold$/, role: "button" }),
 );
 recipes.set("text-morph", { kind: "auto", ms: 3300, poster: 0 });
+recipes.set("shine-text", {
+  kind: "auto",
+  minDelta: 0.0015,
+  minFrames: 4,
+  ms: 3000,
+});
 recipes.set("infinite-slider", { kind: "auto", ms: 3000, poster: 0 });
 recipes.set("page-preloader", { kind: "auto", ms: 3300 });
 recipes.set(
   "parallax-layers",
   decisive({
-    kind: "pointer",
+    kind: "scroll",
+    mode: "example",
     ms: 2800,
+    scrollStep: 36,
     selector: '[aria-label="Layered landscape"]',
-  })
+  }),
 );
+recipes.set("progressive-blur", {
+  kind: "scroll",
+  minDelta: 0.001,
+  mode: "example",
+  ms: 2800,
+  scrollStep: 72,
+});
 recipes.set("shader-tint", decisive({ ...click(/^Sparkbites$/), ms: 3000 }));
 recipes.set(
   "time-machine-stack",
-  decisive({ key: "ArrowDown", kind: "key", selector: '[role="listbox"]' })
+  decisive({ key: "ArrowDown", kind: "key", selector: '[role="listbox"]' }),
 );
 recipes.set("image-generation-panel", { kind: "auto", ms: 4450 });
 recipes.set("svg-clip-mask", { kind: "auto", ms: 2900 });
 recipes.set(
   "kinetic-type-scroll",
-  decisive({ kind: "scroll", ms: 3000, scrollStep: 26 })
+  decisive({ kind: "scroll", ms: 3000, scrollStep: 26 }),
 );
+
+recipes.set("flex-reel", {
+  dragPath: [
+    { dx: -85, dy: 0, hold: 220 },
+    { dx: -175, dy: 0, hold: 330 },
+    { dx: -127, dy: 0, hold: 170 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 3100,
+  selector: "[data-flex-reel-card][aria-pressed=true]",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("crystal-loupe", {
+  kind: "pointer",
+  minDelta: 0.001,
+  ms: 3600,
+  pointerPath: [
+    [100, 18],
+    [260, 74],
+    [375, 190],
+    [260, 300],
+    [90, 332],
+    [190, -45],
+  ],
+  requireWebgl: true,
+  selector: "[data-gallery-capture] img",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("sector-scan", {
+  kind: "pointer",
+  minDelta: 0.001,
+  ms: 4600,
+  pointerPath: [
+    [72, 180],
+    [140, 180],
+    [225, 180],
+    [292, 180],
+    [348, 180],
+    [72, 180],
+  ],
+  pointerPause: 240,
+  selector: "[data-liquid-meter]",
+  thenClicks: [{ delay: 280, name: "Clear caches" }],
+});
+recipes.set("toast-fold-stack", {
+  kind: "hover",
+  minDelta: 0.001,
+  ms: 4600,
+  selector: "[data-toast-peek]",
+  thenClicks: [
+    { delay: 750, name: "Bring Review requested to front" },
+    { delay: 500, hover: true, name: "Bring Archive complete to front" },
+    { delay: 650, name: "Bring Archive complete to front" },
+    { delay: 580, name: "Dismiss Archive complete" },
+  ],
+});
+recipes.set("island-ruler", {
+  kind: "click",
+  minDelta: 0.001,
+  ms: 3850,
+  name: "Open timer ruler",
+  thenClicks: [
+    {
+      delay: 600,
+      dragPath: [
+        { dx: -72, dy: 0, hold: 210 },
+        { dx: -152, dy: 0, hold: 260 },
+      ],
+      name: "Timer duration",
+      role: "slider",
+    },
+    { delay: 480, name: "Start timer" },
+  ],
+});
+recipes.set("genie-popover", {
+  kind: "click",
+  minDelta: 0.001,
+  ms: 3600,
+  name: "Folder actions",
+  thenClicks: [
+    { delay: 900, key: "Escape" },
+    { delay: 600, name: "Folder actions" },
+  ],
+});
+recipes.set("dimension-frame", {
+  dragPath: [
+    { dx: 32, dy: 21, hold: 280 },
+    { dx: 65, dy: 35, hold: 260 },
+    { dx: 54, dy: 26, hold: 170 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 4300,
+  name: "Resize bottom right",
+  thenClicks: [
+    { delay: 500, selector: "[data-frame-dimension=width]" },
+    { delay: 180, fill: "198", name: "Frame width", role: "textbox" },
+    { delay: 240, key: "Enter" },
+  ],
+});
+recipes.set("pin-gallery", {
+  kind: "pointer",
+  minDelta: 0.001,
+  ms: 3750,
+  pointerPath: [
+    [62, 158],
+    [154, 158],
+    [240, 158],
+    [319, 158],
+    [408, 158],
+    [420, 16],
+  ],
+  pointerPause: 370,
+  selector: "[data-pin-gallery]",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("ascii-wake", {
+  kind: "pointer",
+  minDelta: 0.001,
+  ms: 3750,
+  pointerPath: [
+    [62, 120],
+    [100, 91],
+    [155, 80],
+    [216, 77],
+    [312, 99],
+    [385, 155],
+    [366, 229],
+    [286, 289],
+    [163, 284],
+    [83, 233],
+    [104, 173],
+    [200, 137],
+    [290, 170],
+    [340, 212],
+  ],
+  pointerPause: 45,
+  selector: "[data-ascii-wake]",
+});
+recipes.set("tracking-stub", {
+  dragPath: [
+    { dx: -36, dy: -35, hold: 245 },
+    { dx: -151, dy: -162, hold: 140 },
+  ],
+  frameMs: 42,
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 3900,
+  selector: '[aria-label="Peel off the tracking stub"]',
+});
+
+recipes.set("parcel-stack", {
+  frameMs: 42,
+  kind: "pointer",
+  minDelta: 0.003,
+  ms: 3100,
+  requireWebgl: true,
+  selector: '[data-parcel-stack="physics"] canvas',
+});
+recipes.set("pendulum-badge", {
+  dragPath: [
+    { dx: -52, dy: -57, hold: 280 },
+    { dx: 98, dy: -31, hold: 210 },
+    { dx: 3, dy: 110, hold: 550 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 5100,
+  requireWebgl: true,
+  selector: "[data-renderer='rapier-webgl'] [data-pendulum-card]",
+});
+
+recipes.set("split-activity", {
+  kind: "click",
+  minDelta: 0.001,
+  ms: 3500,
+  name: "Start review",
+  thenClicks: [
+    { delay: 650, name: "Review handoff" },
+    { delay: 1350, name: "All done" },
+  ],
+});
+recipes.set("print-drum", {
+  dragPath: [
+    { dx: -90, dy: 0, hold: 175 },
+    { dx: 100, dy: 0, hold: 240 },
+    { dx: 134, dy: 0, hold: 90 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  ms: 3900,
+  requireWebgl: true,
+  selector: "[data-drum-renderer='webgl']",
+});
+recipes.set("lens-archive", {
+  kind: "scroll",
+  minDelta: 0.001,
+  ms: 4100,
+  scrollStep: 114,
+  selector: "[aria-label='Scroll the print archive']",
+});
+recipes.set("stream-funnel", {
+  kind: "click",
+  minDelta: 0.001,
+  ms: 4100,
+  name: "Physio",
+  thenClicks: [
+    { delay: 790, name: "Rehab" },
+    { delay: 790, name: "Day ward" },
+  ],
+});
+
+recipes.set("coverflow-carousel", {
+  dragPath: [
+    { dx: -74, dy: 0, hold: 190 },
+    { dx: -126, dy: 0, hold: 120 },
+  ],
+  kind: "drag",
+  minDelta: 0.001,
+  mode: "example",
+  ms: 3100,
+  selector: "[data-coverflow-drag]",
+  waitForImages: "[data-gallery-capture] img",
+});
+recipes.set("video-ambient", {
+  kind: "auto",
+  minDelta: 0.001,
+  mode: "example",
+  ms: 4300,
+});
+
+// Charts: the pointer sweeps the plot so the crosshair and tooltip move.
+for (const slug of [
+  "area-chart",
+  "bar-chart",
+  "box-plot-chart",
+  "candlestick-chart",
+  "chart",
+  "chart-dither-pattern",
+  "choropleth-chart",
+  "composed-chart",
+  "funnel-chart",
+  "gantt-chart",
+  "gauge",
+  "heatmap-chart",
+  "line-chart",
+  "live-line-chart",
+  "particle-line",
+  "pie-chart",
+  "profit-loss-line",
+  "radar-chart",
+  "radial-chart",
+  "ring-chart",
+  "sankey-chart",
+  "scatter-chart",
+  "sparkline",
+  "sunburst-chart",
+  "waterfall-chart",
+]) {
+  recipes.set(slug, { kind: "pointer", ms: 2800, selector: "svg" });
+}
+// Heavier scenes take longer per screenshot; a longer window keeps enough frames.
+for (const slug of ["area-chart", "chart", "choropleth-chart"]) {
+  recipes.set(slug, { kind: "pointer", ms: 4600, selector: "svg" });
+}
+recipes.set("chart-shader-reveal", { kind: "pointer", ms: 4600 });

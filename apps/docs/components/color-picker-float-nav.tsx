@@ -15,13 +15,9 @@ import {
   IconSunFill24,
 } from "nucleo-core-fill-24";
 import { useEffect, useState } from "react";
-import { FloatCopyAction } from "./float-copy-action";
 import type { FloatPanelTrigger } from "./float-nav";
 
 type Appearance = "system" | "dark" | "light";
-
-const THEME_INSTALL_COMMAND =
-  "npx shadcn@latest add https://smoothui.dev/r/theme.json";
 
 const APPEARANCES: {
   id: Appearance;
@@ -33,62 +29,15 @@ const APPEARANCES: {
   { icon: IconSunFill24, id: "light", label: "Light" },
 ];
 
-/**
- * Float-nav glyph: accent rim + appearance fill.
- * Reads as both the brand color and the active theme mode.
- */
-const ThemeFloatIcon = ({
-  accent,
-  appearance,
-}: {
-  accent: string;
-  appearance: Appearance;
-}) => {
-  const isSystem = appearance === "system";
-  const isDark = appearance === "dark";
-
-  return (
-    <span
-      aria-hidden="true"
-      className="relative size-4 overflow-hidden rounded-[5px] border-[1.5px]"
-      style={{ borderColor: accent }}
-    >
-      {isSystem ? (
-        <>
-          <span className="absolute inset-y-0 left-0 w-1/2 bg-zinc-950" />
-          <span className="absolute inset-y-0 right-0 w-1/2 bg-zinc-100" />
-        </>
-      ) : (
-        <span
-          className={cn(
-            "absolute inset-0",
-            isDark ? "bg-zinc-950" : "bg-zinc-100"
-          )}
-        />
-      )}
-    </span>
-  );
-};
-
 export function useColorPickerFloatNav({
   open,
   panelId,
   onToggle,
 }: FloatPanelTrigger) {
-  const { theme, setTheme } = useTheme();
   const [candy, setCandy] = useState(THEME_PALETTES[0].primary);
   const [candySecondary, setCandySecondary] = useState(
-    THEME_PALETTES[0].secondary
+    THEME_PALETTES[0].secondary,
   );
-  const [mounted, setMounted] = useState(false);
-
-  const isKnownAppearance = theme === "light" || theme === "dark";
-  const appearance: Appearance =
-    mounted && isKnownAppearance ? theme : "system";
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const savedColors = localStorage.getItem(COLOR_STORAGE_KEY);
@@ -113,7 +62,7 @@ export function useColorPickerFloatNav({
 
   const activePalette = THEME_PALETTES.find(
     (palette) =>
-      palette.primary === candy && palette.secondary === candySecondary
+      palette.primary === candy && palette.secondary === candySecondary,
   );
 
   return {
@@ -150,7 +99,54 @@ export function useColorPickerFloatNav({
             );
           })}
         </fieldset>
+      </div>
+    ),
+    trigger: (
+      <button
+        aria-controls={open ? panelId : undefined}
+        aria-expanded={open}
+        aria-label="Open color settings"
+        className="float-trigger"
+        onClick={onToggle}
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          className="size-4 rounded-full ring-1 ring-foreground/15 ring-inset"
+          style={{
+            background: `linear-gradient(125deg, ${candy} 58%, ${candySecondary} 58%)`,
+          }}
+        />
+        <span aria-hidden="true" className="hidden sm:inline">
+          Color
+        </span>
+      </button>
+    ),
+  };
+}
 
+export function useThemeFloatNav({
+  open,
+  panelId,
+  onToggle,
+}: FloatPanelTrigger) {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  const isKnownAppearance = theme === "light" || theme === "dark";
+  const appearance: Appearance =
+    mounted && isKnownAppearance ? theme : "system";
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  const ThemeIcon =
+    APPEARANCES.find((option) => option.id === appearance)?.icon ??
+    IconLaptopFill24;
+
+  return {
+    content: (
+      <div className="flex w-[min(17rem,calc(100vw-3rem))] flex-col gap-1.5 p-1">
         <fieldset className="grid grid-cols-3 gap-0.5 rounded-md bg-muted p-0.5">
           <legend className="sr-only">Appearance</legend>
           {APPEARANCES.map((option) => {
@@ -164,7 +160,7 @@ export function useColorPickerFloatNav({
                   "focus-ring state-transition inline-flex min-h-9 cursor-pointer items-center justify-center gap-1 rounded px-1 font-medium text-xs outline-none",
                   selected
                     ? "bg-[var(--portfolio-float-selected,var(--accent))] text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
                 key={option.id}
                 onClick={() => setTheme(option.id)}
@@ -176,29 +172,22 @@ export function useColorPickerFloatNav({
             );
           })}
         </fieldset>
-
-        <FloatCopyAction
-          label="Copy install command"
-          value={THEME_INSTALL_COMMAND}
-        />
       </div>
     ),
     trigger: (
-      <>
-        <button
-          aria-controls={open ? panelId : undefined}
-          aria-expanded={open}
-          aria-label="Open theme settings"
-          className="float-trigger"
-          onClick={onToggle}
-          type="button"
-        >
-          <ThemeFloatIcon accent={candy} appearance={appearance} />
-          <span aria-hidden="true" className="hidden sm:inline">
-            Theme
-          </span>
-        </button>
-      </>
+      <button
+        aria-controls={open ? panelId : undefined}
+        aria-expanded={open}
+        aria-label="Open theme settings"
+        className="float-trigger"
+        onClick={onToggle}
+        type="button"
+      >
+        <ThemeIcon aria-hidden="true" size={16} />
+        <span aria-hidden="true" className="hidden sm:inline">
+          Theme
+        </span>
+      </button>
     ),
   };
 }

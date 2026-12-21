@@ -1,15 +1,10 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
-import type { RefObject } from "react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import type { ReactNode, RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type PerspectiveTextDriver = "scroll" | "pointer" | "static";
 export type PerspectiveTextSplit = "lines" | "words";
@@ -48,7 +43,7 @@ const WHITESPACE_SPLIT_REGEX = /\s+/;
 
 const splitContent = (
   content: string,
-  split: PerspectiveTextSplit
+  split: PerspectiveTextSplit,
 ): string[] => {
   if (split === "words") {
     return content
@@ -57,6 +52,39 @@ const splitContent = (
   }
   const lines = content.split("\n").filter((line) => line.length > 0);
   return lines.length > 0 ? lines : [content];
+};
+
+interface ScrollPlaneProps {
+  children: ReactNode;
+  container?: RefObject<HTMLElement | null>;
+  rotateX: number;
+  rotateY: number;
+  target: RefObject<HTMLDivElement | null>;
+}
+
+const ScrollPlane = ({
+  children,
+  container,
+  rotateX,
+  rotateY,
+  target,
+}: ScrollPlaneProps) => {
+  const { scrollYProgress } = useScroll({ container, target });
+  const pitch = useTransform(scrollYProgress, [0, 1], [rotateX, -rotateX]);
+  const yaw = useTransform(scrollYProgress, [0, 1], [-rotateY, rotateY]);
+  const smoothPitch = useSpring(pitch, SPRING_TRANSITION);
+  const smoothYaw = useSpring(yaw, SPRING_TRANSITION);
+  return (
+    <motion.div
+      style={{
+        rotateX: smoothPitch,
+        rotateY: smoothYaw,
+        transformStyle: "preserve-3d",
+      }}
+    >
+      {children}
+    </motion.div>
+  );
 };
 
 /**
@@ -78,7 +106,7 @@ export default function PerspectiveText3D({
 }: PerspectiveText3DProps) {
   const content = text ?? children ?? "";
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [pointerTilt, setPointerTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -106,74 +134,56 @@ export default function PerspectiveText3D({
     };
   }, [driver, rotateX, rotateY, shouldReduceMotion]);
 
-  const { scrollYProgress } = useScroll({ container, target: wrapperRef });
-  const scrollRotateXRaw = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [rotateX, -rotateX]
-  );
-  const scrollRotateYRaw = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [-rotateY, rotateY]
-  );
-  const scrollRotateX = useSpring(scrollRotateXRaw, SPRING_TRANSITION);
-  const scrollRotateY = useSpring(scrollRotateYRaw, SPRING_TRANSITION);
-
-  if (shouldReduceMotion) {
-    return (
-      <p className={className} style={{ whiteSpace: "pre-line" }}>
-        {content}
-      </p>
-    );
-  }
-
   const segments = splitContent(content, split);
   const midIndex = (segments.length - 1) / 2;
-  let planeAnimate: { rotateX: number; rotateY: number } | undefined;
-  if (driver === "pointer") {
-    planeAnimate = { rotateX: pointerTilt.x, rotateY: pointerTilt.y };
-  } else if (driver === "static") {
-    planeAnimate = { rotateX, rotateY };
-  }
-  const planeInitial =
-    driver === "scroll" ? undefined : { rotateX: 0, rotateY: 0 };
+  const layers = segments.map((segment, index) => (
+    <div
+      aria-hidden="true"
+      // biome-ignore lint/suspicious/noArrayIndexKey: segments have no stable id
+      key={index}
+      style={{
+        display: split === "lines" ? "block" : "inline-block",
+        transform: `translateZ(${(index - midIndex) * depth}px)`,
+      }}
+    >
+      {segment}
+      {split === "words" && index < segments.length - 1 ? " " : null}
+    </div>
+  ));
 
   return (
     <div
       className={cn("inline-block", className)}
       ref={wrapperRef}
-      style={{ perspective }}
+      style={{ perspective: shouldReduceMotion ? undefined : perspective }}
     >
-      {/* Every segment below is aria-hidden, so the readable copy lives here.
-          An aria-label on this plain div would be dropped by assistive tech. */}
-      <span className="sr-only">{content}</span>
-      <motion.div
-        animate={planeAnimate}
-        initial={planeInitial}
-        style={{
-          transformStyle: "preserve-3d",
-          ...(driver === "scroll"
-            ? { rotateX: scrollRotateX, rotateY: scrollRotateY }
-            : {}),
-        }}
-        transition={SPRING_TRANSITION}
-      >
-        {segments.map((segment, index) => (
-          <div
-            aria-hidden="true"
-            // biome-ignore lint/suspicious/noArrayIndexKey: segments have no stable id
-            key={index}
-            style={{
-              display: split === "lines" ? "block" : "inline-block",
-              transform: `translateZ(${(index - midIndex) * depth}px)`,
-            }}
-          >
-            {segment}
-            {split === "words" && index < segments.length - 1 ? " " : null}
-          </div>
-        ))}
-      </motion.div>
+      <span className={shouldReduceMotion ? "whitespace-pre-line" : "sr-only"}>
+        {content}
+      </span>
+      {!shouldReduceMotion && driver === "scroll" && (
+        <ScrollPlane
+          container={container}
+          rotateX={rotateX}
+          rotateY={rotateY}
+          target={wrapperRef}
+        >
+          {layers}
+        </ScrollPlane>
+      )}
+      {!shouldReduceMotion && driver !== "scroll" && (
+        <motion.div
+          animate={
+            driver === "pointer"
+              ? { rotateX: pointerTilt.x, rotateY: pointerTilt.y }
+              : { rotateX, rotateY }
+          }
+          initial={{ rotateX: 0, rotateY: 0 }}
+          style={{ transformStyle: "preserve-3d" }}
+          transition={SPRING_TRANSITION}
+        >
+          {layers}
+        </motion.div>
+      )}
     </div>
   );
 }

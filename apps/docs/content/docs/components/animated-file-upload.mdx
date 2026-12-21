@@ -15,7 +15,7 @@ new: 2026-03-13
 - Animated drag-over state
 - File list with animated add/remove
 - File size validation
-- MIME type filtering
+- The picker and drag-and-drop share the same type, extension and size checks. These are selection hints, not a substitute for server-side validation.
 - Single or multiple file support
 - Accessible with proper ARIA attributes
 - Respects reduced motion preferences
@@ -33,11 +33,13 @@ new: 2026-03-13
 
 | Attribute | Element | Purpose |
 |-----------|---------|---------|
-| `role="button"` | Drop zone | Identifies the clickable upload area |
+| Native `button` | Drop zone | Opens the file picker with click, Enter or Space |
 | `aria-label` | Drop zone | Describes the upload action |
 | `aria-label="Selected files"` | File list | Identifies the file list |
 | `aria-label` | Remove button | Announces which file will be removed |
 | `role="alert"` | Error message | Announces validation errors |
+
+Removing a file restores focus to the picker. This component reports the current selection through `onFilesSelected`; it does not transmit files.
 
 ### Reduced Motion
 

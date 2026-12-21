@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../.source/json-schema/docs.meta.json",
+  "title": "Technologies",
+  "icon": "Layers",
+  "pages": ["motion", "gsap", "shaders", "html-in-canvas"]
+}

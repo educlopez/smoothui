@@ -28,8 +28,43 @@ export const PRIMITIVES_MOVED = [
   "smooth-button",
 ] as const;
 
+/**
+ * Data graphs that moved from /docs/components to the Charts section. The
+ * registry name (`@smoothui/<slug>`) is unchanged; only the docs URL moved.
+ */
+export const CHARTS_MOVED = [
+  "phase-ledger",
+  "sector-scan",
+  "stream-funnel",
+] as const;
+
+/**
+ * Retired chart components superseded by the chart library. Docs URLs only:
+ * the old registry names are deleted, with no install alias.
+ */
+export const CHARTS_SUPERSEDED = [
+  ["contribution-graph", "heatmap-chart"],
+  ["dither-chart", "area-chart"],
+] as const;
+
 /** Pattern components that kept a docs page under a new slug. */
 export const COMPONENT_RENAMES = [
+  ["acrylic-arc", "prism-reel"],
+  ["depth-field", "bokeh-flight"],
+  ["fan-gallery", "fanned-prints"],
+  ["feedback-morph", "helpful-pulse"],
+  ["glass-type", "crystal-lettering"],
+  ["image-sphere", "orbital-prints"],
+  ["light-dimmer", "ambient-fader"],
+  ["liquid-glass-logo", "ripple-mark"],
+  ["model-wheel", "detent-picker"],
+  ["pixel-dither-waves", "raster-swell"],
+  ["point-cloud-morph", "particle-atlas"],
+  ["refracted-text", "lens-line"],
+  ["shape-physics", "drift-pool"],
+  ["soap-bubble", "pearl-press"],
+  ["tile-field", "ceramic-tide"],
+  ["warp-carousel", "flex-reel"],
   ["animated-input", "float-input"],
   ["animated-number-input", "digit-roll"],
   ["animated-o-t-p-input", "otp-slots"],
@@ -72,16 +107,23 @@ const redirect = (source: string, destination: string): PermanentRedirect => ({
 /** `/docs/components/{old}` → the page that replaced it. */
 export const docsComponentRedirects = (): PermanentRedirect[] => [
   ...PRIMITIVES_MOVED.map((slug) =>
-    redirect(`/docs/components/${slug}`, `/docs/primitives/${slug}`)
+    redirect(`/docs/components/${slug}`, `/docs/primitives/${slug}`),
   ),
+  ...CHARTS_MOVED.map((slug) =>
+    redirect(`/docs/components/${slug}`, `/docs/charts/${slug}`),
+  ),
+  ...CHARTS_SUPERSEDED.flatMap(([from, to]) => [
+    redirect(`/docs/components/${from}`, `/docs/charts/${to}`),
+    redirect(`/docs/charts/${from}`, `/docs/charts/${to}`),
+  ]),
   redirect("/docs/guides/primitives", "/docs/primitives"),
   redirect("/docs/components/matrix-card", "/docs/components"),
   redirect("/docs/components/ai-input", "/docs/components/morph-surface"),
   ...COMPONENT_RENAMES.map(([from, to]) =>
-    redirect(`/docs/components/${from}`, `/docs/components/${to}`)
+    redirect(`/docs/components/${from}`, `/docs/components/${to}`),
   ),
   ...DELETED_TO_PRIMITIVES.map(([from, to]) =>
-    redirect(`/docs/components/${from}`, `/docs/primitives/${to}`)
+    redirect(`/docs/components/${from}`, `/docs/primitives/${to}`),
   ),
 ];
 
@@ -96,8 +138,8 @@ export const docBasicDirectRedirects = (): PermanentRedirect[] =>
     .map((entry) =>
       redirect(
         entry.source.replace("/docs/components/", "/doc/basic/"),
-        entry.destination
-      )
+        entry.destination,
+      ),
     );
 
 const PARAM_SEGMENT = /^:[A-Za-z0-9_]+$/;
@@ -117,7 +159,7 @@ const matchesSource = (source: string, pathname: string): boolean => {
 const applyDestination = (
   source: string,
   destination: string,
-  pathname: string
+  pathname: string,
 ) => {
   const sourceParts = source.split("/");
   const pathParts = pathname.split("/");
@@ -145,7 +187,7 @@ const applyDestination = (
 export const resolveRedirectChain = (
   pathname: string,
   redirects: readonly PermanentRedirect[],
-  maxHops = 5
+  maxHops = 5,
 ): { hops: number; url: string } => {
   let current = pathname;
   let hops = 0;
@@ -157,7 +199,7 @@ export const resolveRedirectChain = (
     }
     seen.add(current);
     const match = redirects.find((entry) =>
-      matchesSource(entry.source, current)
+      matchesSource(entry.source, current),
     );
     if (!match) {
       return { hops, url: current };

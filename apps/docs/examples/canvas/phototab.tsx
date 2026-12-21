@@ -20,13 +20,6 @@ const tabs: PhototabTab[] = PHOTO_TABS.map((tab, index) => ({
   name: tab.name,
 }));
 
-/**
- * The glass tab bar normally waits below the frame until the photo is hovered,
- * and the sliding pill behind it follows the cursor. Neither can happen while
- * the pointer is panning the canvas, so the bar is pinned in view and the demo
- * walks the cursor across it: a `mouseover` for the pill, a click for the
- * photograph.
- */
 const PhototabCanvasDemo = () => {
   const shouldReduceMotion = useReducedMotion();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -48,21 +41,14 @@ const PhototabCanvasDemo = () => {
       if (!triggers?.length) {
         return;
       }
-      const previous = triggers[index];
       index = (index + 1) % triggers.length;
       const next = triggers[index];
       if (!next) {
         return;
       }
-      // React synthesises mouseenter/mouseleave from mouseover, so this is the
-      // event the sliding pill is actually listening for.
+      // Radix activates pointer selection on mousedown.
       next.dispatchEvent(
-        new MouseEvent("mouseover", { bubbles: true, relatedTarget: previous })
-      );
-      // And the tab itself switches on mousedown, not on click — a bare
-      // `.click()` moves the pill but leaves the photograph behind.
-      next.dispatchEvent(
-        new MouseEvent("mousedown", { bubbles: true, button: 0 })
+        new MouseEvent("mousedown", { bubbles: true, button: 0 }),
       );
     }, SWITCH_MS);
     return () => clearInterval(timer);
@@ -73,8 +59,7 @@ const PhototabCanvasDemo = () => {
       <Phototab
         defaultTab={PHOTO_TABS[0].name}
         height={FRAME}
-        // The bar hides itself off-frame until hover; there is no hover here.
-        tabListClassName="translate-y-0! md:translate-y-0!"
+        tabListClassName="translate-y-0!"
         tabs={tabs}
       />
     </div>

@@ -1,0 +1,30 @@
+---
+title: Dot Current
+description: A quiet dot field that wakes under the cursor and ripples outward from a click.
+icon: Grid
+dependencies:
+  - motion.dev
+installer: dot-current
+---
+
+## Usage
+
+```tsx
+import DotCurrent from "@/components/smoothui/dot-current"
+
+<DotCurrent className="h-80" spacing={20} influence={145}>
+  <h1 className="pointer-events-none relative">Motion in the margins.</h1>
+</DotCurrent>
+```
+
+The canvas is transparent. The grid stays in place while the cursor reveals a patch of dots, and a click or tap releases a brief outward pulse. Keep interactive children above the canvas with relative positioning.
+
+To use it behind an existing header, pass that header’s ref as `interactionRef`. Dot Current will track its pointer without covering links or adding a button.
+
+## Accessibility
+
+The background is decorative. The surface adds an accessible button for the ripple; press Enter or Space to emit it from the centre. Reduced motion keeps a static field. Set `interactive={false}` to remove the trigger and keep the backdrop purely decorative.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/dot-current/index.tsx" name="DotCurrentProps" />

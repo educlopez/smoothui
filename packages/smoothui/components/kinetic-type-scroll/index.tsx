@@ -4,13 +4,13 @@ import { cn } from "@repo/smoothui-utils";
 import {
   type MotionValue,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
 import type { RefObject } from "react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type KineticTypeScrollAlign = "start" | "center" | "end";
 
@@ -127,7 +127,7 @@ const KineticWord = ({
   });
   const intensity = useTransform(
     localProgress,
-    (value) => INTENSITY_MIDPOINT - Math.abs(value * INTENSITY_SCALE - 1)
+    (value) => INTENSITY_MIDPOINT - Math.abs(value * INTENSITY_SCALE - 1),
   );
   const rawScale = useTransform(intensity, [0, 1], scaleRange);
   const rawTracking = useTransform(intensity, [0, 1], trackingRange);
@@ -142,7 +142,7 @@ const KineticWord = ({
   const letterSpacing = useTransform(trackingValue, (value) => `${value}px`);
   const fontVariationSettings = useTransform(
     weight,
-    (value) => `"wght" ${Math.round(value)}`
+    (value) => `"wght" ${Math.round(value)}`,
   );
 
   if (shouldReduceMotion) {
@@ -188,7 +188,7 @@ export default function KineticTypeScroll({
   weightRange = DEFAULT_WEIGHT_RANGE,
 }: KineticTypeScrollProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const { scrollYProgress } = useScroll({
     container,
     offset,
@@ -203,7 +203,7 @@ export default function KineticTypeScroll({
         // 8px gutter lets the crest collide with its neighbours.
         "flex flex-wrap gap-x-[0.4em] gap-y-[0.18em]",
         ALIGN_ROW_CLASS[align],
-        className
+        className,
       )}
       ref={wrapperRef}
     >

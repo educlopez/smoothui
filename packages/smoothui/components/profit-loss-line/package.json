@@ -1,0 +1,42 @@
+{
+  "name": "@repo/profit-loss-line",
+  "description": "A line that changes colour where it crosses a baseline: profit above, loss below, with a soft fill on each side.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "@repo/scatter-chart": "workspace:*",
+    "@repo/line-chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "profit-loss",
+      "line-chart",
+      "finance",
+      "baseline",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Portfolio return against zero",
+      "Balance against a budget line"
+    ],
+    "compositionHints": [
+      "Use inside a LineChart or ComposedChart root",
+      "Set baseline to compare against a value other than zero"
+    ],
+    "hasReducedMotion": true
+  }
+}

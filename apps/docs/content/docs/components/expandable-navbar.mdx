@@ -12,7 +12,7 @@ installer: expandable-navbar
 - Panel expands downward with an animated, measured height
 - Cross-fades content with a direction-aware slide between sections
 - Controlled or uncontrolled open section
-- Opens on hover (configurable delay) or on click for touch devices
+- Previews on mouse hover. Clicking pins the panel; clicking the same trigger again closes it. On touch, tapping opens or closes the panel without hover.
 - Closes on `Escape`, outside click, or focus leaving the navbar
 - Respects reduced motion preferences
 
@@ -31,14 +31,15 @@ installer: expandable-navbar
 
 | Key | Description |
 |-----|-------------|
-| `Tab` / `Shift+Tab` | Moves focus between triggers; focusing a trigger opens its panel |
+| `Tab` / `Shift+Tab` | Moves between triggers and links in the open panel, without opening new panels just by focusing |
 | `Enter` / `Space` | Toggles the focused trigger's panel |
-| `Escape` | Closes the currently open panel |
+| `Arrow Down` | Opens the focused panel and focuses its first link or control |
+| `Escape` | Closes the open panel and restores focus to its trigger |
 
 ### Screen Reader
 
 - Each trigger is a real `<button>` with `aria-expanded` and `aria-controls`, so assistive technology can tell whether a panel is open and which panel it controls.
-- The expanded panel is marked `role="region"` so it is announced as a distinct content area.
+- The open panel is a named section. Closed sections keep their state without remaining in the tab order.
 
 ### Reduced Motion
 

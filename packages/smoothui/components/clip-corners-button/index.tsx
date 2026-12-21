@@ -1,193 +1,98 @@
 "use client";
 
-import SmoothButton from "@repo/smoothui/components/smooth-button";
+import SmoothButton, {
+  type SmoothButtonProps,
+} from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
-export interface ClipCornersButtonProps {
-  children: React.ReactNode;
-  className?: string;
-  onClick?: () => void;
-}
+export type ClipCornersButtonProps = Omit<
+  SmoothButtonProps,
+  "asChild" | "children" | "shape" | "size" | "variant"
+> & {
+  children: ReactNode;
+};
+
+const CUT =
+  "polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px)";
+
+const corners = [
+  {
+    id: "tl",
+    position: "top-2 left-2",
+    shift:
+      "group-hover:translate-x-1 group-hover:translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:translate-y-1",
+    turn: "",
+  },
+  {
+    id: "tr",
+    position: "top-2 right-2",
+    shift:
+      "group-hover:-translate-x-1 group-hover:translate-y-1 group-focus-visible:-translate-x-1 group-focus-visible:translate-y-1",
+    turn: "rotate-90",
+  },
+  {
+    id: "br",
+    position: "right-2 bottom-2",
+    shift:
+      "group-hover:-translate-x-1 group-hover:-translate-y-1 group-focus-visible:-translate-x-1 group-focus-visible:-translate-y-1",
+    turn: "rotate-180",
+  },
+  {
+    id: "bl",
+    position: "bottom-2 left-2",
+    shift:
+      "group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1",
+    turn: "-rotate-90",
+  },
+] as const;
 
 export function ClipCornersButton({
   children,
-  className = "",
-  onClick,
+  className,
+  type = "button",
+  ...props
 }: ClipCornersButtonProps) {
-  const [isHovered, setIsHovered] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-  const [isHoverDevice, setIsHoverDevice] = useState(false);
-
-  // Distance triangles move on hover
-  const move = -4;
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverDevice(mediaQuery.matches);
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      setIsHoverDevice(e.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
-
   return (
     <SmoothButton
+      {...props}
       className={cn(
-        "relative overflow-hidden rounded-none border-none bg-foreground px-8 py-4 font-mono text-2xl text-background hover:bg-foreground/90",
-        className
+        "focus-ring group isolate min-h-12 rounded-lg border-none bg-transparent px-8 py-3 font-medium font-mono text-background text-sm hover:bg-transparent",
+        className,
       )}
-      onClick={onClick}
-      onMouseEnter={() => {
-        if (isHoverDevice) {
-          setIsHovered(true);
-        }
-      }}
-      onMouseLeave={() => setIsHovered(false)}
-      style={{ borderRadius: 8 }}
-      type="button"
+      type={type}
+      variant="ghost"
     >
-      {/* Top-left triangle */}
-      <motion.div
-        animate={
-          shouldReduceMotion || !isHoverDevice
-            ? {}
-            : {
-                x: isHovered ? -move : 0,
-                y: isHovered ? -move : 0,
-              }
-        }
-        className="absolute top-1.5 left-1.5"
-        initial={false}
-        style={{ height: 8, width: 8 }}
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : {
-                damping: 24,
-                duration: 0.2,
-                stiffness: 400,
-                type: "spring" as const,
-              }
-        }
-      >
-        <svg
-          aria-label="Top-left triangle"
-          className="fill-background"
-          height="8"
-          width="8"
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-foreground group-disabled:bg-muted-foreground"
+        style={{ clipPath: CUT }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-px -z-10 bg-linear-to-b from-background/18 to-transparent opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-pressed:opacity-100 motion-reduce:transition-none"
+        style={{ clipPath: CUT }}
+      />
+      {corners.map(({ id, position, shift, turn }) => (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "motion-reduce:translate-none pointer-events-none absolute size-1.5 opacity-50 transition-[translate,color,opacity] group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-pressed:text-brand group-aria-pressed:opacity-100 motion-reduce:transition-none",
+            position,
+            shift,
+          )}
+          data-corner={id}
+          key={id}
         >
-          <title>Top-left triangle</title>
-          <polygon fill="currentColor" points="0,0 8,0 0,8" />
-        </svg>
-      </motion.div>
-      {/* Top-right triangle */}
-      <motion.div
-        animate={
-          shouldReduceMotion || !isHoverDevice
-            ? {}
-            : {
-                x: isHovered ? move : 0,
-                y: isHovered ? -move : 0,
-              }
-        }
-        className="absolute top-1.5 right-1.5"
-        initial={false}
-        style={{ height: 8, width: 8 }}
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : {
-                damping: 24,
-                duration: 0.2,
-                stiffness: 400,
-                type: "spring" as const,
-              }
-        }
-      >
-        <svg
-          aria-label="Top-right triangle"
-          className="fill-background"
-          height="8"
-          width="8"
-        >
-          <title>Top-right triangle</title>
-          <polygon fill="currentColor" points="8,0 8,8 0,0" />
-        </svg>
-      </motion.div>
-      {/* Bottom-left triangle */}
-      <motion.div
-        animate={
-          shouldReduceMotion || !isHoverDevice
-            ? {}
-            : {
-                x: isHovered ? -move : 0,
-                y: isHovered ? move : 0,
-              }
-        }
-        className="absolute bottom-1.5 left-1.5"
-        initial={false}
-        style={{ height: 8, width: 8 }}
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : {
-                damping: 24,
-                duration: 0.2,
-                stiffness: 400,
-                type: "spring" as const,
-              }
-        }
-      >
-        <svg
-          aria-label="Bottom-left triangle"
-          className="fill-background"
-          height="8"
-          width="8"
-        >
-          <title>Bottom-left triangle</title>
-          <polygon fill="currentColor" points="0,8 8,8 0,0" />
-        </svg>
-      </motion.div>
-      {/* Bottom-right triangle */}
-      <motion.div
-        animate={
-          shouldReduceMotion || !isHoverDevice
-            ? {}
-            : {
-                x: isHovered ? move : 0,
-                y: isHovered ? move : 0,
-              }
-        }
-        className="absolute right-1.5 bottom-1.5"
-        initial={false}
-        style={{ height: 8, width: 8 }}
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : {
-                damping: 24,
-                duration: 0.2,
-                stiffness: 400,
-                type: "spring" as const,
-              }
-        }
-      >
-        <svg
-          aria-label="Bottom-right triangle"
-          className="fill-background"
-          height="8"
-          width="8"
-        >
-          <title>Bottom-right triangle</title>
-          <polygon fill="currentColor" points="8,8 0,8 8,0" />
-        </svg>
-      </motion.div>
-      <span className="relative z-10 flex w-full select-none items-center justify-center">
+          <span
+            className={cn(
+              "block size-full border-current border-t border-l",
+              turn,
+            )}
+          />
+        </span>
+      ))}
+      <span className="inline-flex items-center gap-2 text-background">
         {children}
       </span>
     </SmoothButton>

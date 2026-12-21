@@ -15,18 +15,17 @@ installer: video-ambient
 - `saturation` pushes the bloom past the source's own colour, the way a real Ambilight does
 - No pixel data is ever read back, so the effect keeps working against sources with no CORS headers
 - Falls back to a blurred poster, or a theme-coloured gradient, if `drawImage` itself is blocked
-- Sampling is a throttled `requestAnimationFrame` loop that stops when the video pauses, scrolls off screen, or the tab is hidden
+- Sampling uses the video-frame clock when available, with a deduplicated animation-frame fallback. The loop stops when playback pauses, the video leaves the viewport, or the tab is hidden.
 - `glow` turns the whole effect off, which makes an A/B toggle a one-liner
 
 ## Usage notes
 
 - **Give it a dark surface, and give it room.** The bloom scales to roughly twice the player's box, so a tight wrapper clips the effect and a light background leaves nothing for it to read against — an ambient light needs somewhere dim to spill into. Treat that dark surface as the component's own canvas, bleeding to the edges of whatever region it occupies, rather than as a card floating inside a lighter one.
 - **Playback state is read from the element**, not assumed — a video already playing when the component mounts still drives the loop, and a rejected autoplay leaves the controls to the user.
-- `sampleRate` defaults to 12/s. Four `drawImage` calls into a 24×14 canvas is negligible, but the CSS blur behind them is not free — lower it for a background loop.
+- `sampleRate` defaults to 12/s. Both canvases reuse a single 24×14 sample of the same center crop visible in the player. The CSS blur behind them is not free — lower it for a background loop.
 - **A poster is optional but recommended.** Until the first frame is sampled the glow falls back to a blurred poster, or a theme-coloured radial gradient when there is none. The demo omits it on purpose, so you can see that fallback.
-- **Push `saturation`, not `gain`, for more colour.** `gain` adds luminance, so on bright footage it drives the bloom toward white and the surrounding surface washes out. `saturation` adds chroma without that cost. The demo runs `saturation={2.2}` against `gain={1.15}` for exactly this reason — the gain is lower than it would be on flatter footage, because this source already carries its own light.
-- **Tune `scale` and `blur` to the space you have, not to taste.** Together they decide how far the bloom reaches: the outer pass renders at `scale × 1.55` with `blur × 1.9`. The demo runs `scale={1.45}` and `blur={46}` because it has a full dark surface to spread across; on a smaller or lighter surface, pull both down until the falloff finishes before it reaches whatever sits next to the player.
-- **Colour anything sitting on that surface against the surface, not against the theme.** A dark canvas that stays dark in light mode will turn theme-driven text and controls dark-on-dark. The demo's own controls are painted in white alphas for exactly that reason, and the glow toggle sets `--btn` inline rather than taking `color="neutral"`, which resolves to the theme foreground.
+- **Push `saturation`, not `gain`, for more colour.** `gain` adds luminance, so on bright footage it drives the bloom toward white and the surrounding surface washes out. `saturation` adds chroma without that cost.
+- **Tune `scale` and `blur` to the space you have.** The outer pass renders at `scale × 1.55` with `blur × 1.9`. Bring both down on smaller surfaces until the bloom falls off before the surrounding controls.
 - **It has to be a real `<video>` element.** The glow is sampled with `drawImage(video, …)`, and an `<iframe>` is not a video element — a YouTube or Vimeo embed cannot be sampled at all, so the effect would simply never appear. Point `src` at an MP4 you control, or at a freely licensed file you may hot-link.
 - **Cross-origin is fine.** The component only ever *writes* to the canvas, never `getImageData`, so a source without CORS headers taints the canvas without breaking the effect.
 

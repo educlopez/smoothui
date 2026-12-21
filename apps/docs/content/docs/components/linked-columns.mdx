@@ -1,0 +1,21 @@
+---
+title: Linked Columns
+description: Resize a row of columns as a group, with width detents and gentle resistance at the boundaries.
+icon: Columns3
+dependencies:
+  - motion.dev
+installer: linked-columns
+---
+
+## Usage
+
+Drag any divider to resize all columns together. On release the shared width snaps to the closest available detent. The horizontal viewport keeps the divider under the pointer.
+
+## Accessibility
+
+A keyboard-focusable divider supports the Left and Right arrows. Escape cancels an active drag. Reduced motion keeps the same width changes without animated recovery.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/linked-columns/index.tsx"
+  name="LinkedColumnsProps"
+/>

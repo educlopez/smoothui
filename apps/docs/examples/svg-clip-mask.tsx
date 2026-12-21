@@ -14,7 +14,7 @@ export default function SvgClipMaskDemo() {
     <div className="grid min-h-72 w-full place-items-center">
       <SvgClipMask animate="morph" morphPaths={MORPH_PATHS} shape="blob">
         <Image
-          {...GALLERY_ART.coast}
+          {...GALLERY_ART.sandstoneWindow}
           className="size-56 object-cover sm:size-64"
           height={560}
           unoptimized

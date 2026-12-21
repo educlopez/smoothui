@@ -10,15 +10,18 @@ const MOTION_IMPORT = /from\s+["']motion\/react["']/;
 
 /**
  * Files allowed to import `motion/react` without `useReducedMotion`, each with
- * the reason. Keep it short: every rendered animated component must read
- * `useReducedMotion`.
+ * the reason. Keep it short: every rendered animated component must read the
+ * reduced-motion preference.
  */
 const REDUCED_MOTION_ALLOWLIST: Record<string, string> = {
   "components/ai-core/index.tsx":
     "Exports shared MotionValue amplitude hooks and presets, not rendered motion components.",
+  "components/word-relay/flight.ts":
+    "The controller receives the reactive reduced-motion preference from the rendering component and gates flight and rebound.",
 };
 
-const USE_REDUCED_MOTION_CALL = /\buseReducedMotion\s*\(/;
+const USE_REDUCED_MOTION_CALL =
+  /\b(?:useReducedMotion|useHydrationSafeReducedMotion|useChartReducedMotion)\s*\(/;
 
 const FORBIDDEN_PATTERNS: readonly [string, RegExp][] = [
   [
@@ -51,7 +54,7 @@ const walkLibrarySources = (): string[] => {
         walk(fullPath);
       } else if (SOURCE_FILE.test(entry.name)) {
         results.push(
-          path.relative(LIBRARY_ROOT, fullPath).split(path.sep).join("/")
+          path.relative(LIBRARY_ROOT, fullPath).split(path.sep).join("/"),
         );
       }
     }
@@ -84,7 +87,7 @@ const lineNumberAt = (text: string, index: number): number =>
 
 export const findMotionAndStyleViolations = (
   source: string,
-  file = ""
+  file = "",
 ): string[] => {
   const issues: string[] = [];
   const code = stripCommentLines(source);
@@ -103,7 +106,7 @@ export const findMotionAndStyleViolations = (
     !REDUCED_MOTION_ALLOWLIST[file]
   ) {
     issues.push(
-      'imports "motion/react" without calling useReducedMotion() (respect prefers-reduced-motion per AGENTS.md)'
+      'imports "motion/react" without checking prefers-reduced-motion',
     );
   }
 
@@ -117,7 +120,7 @@ describe("SmoothUI library motion and className guards", () => {
     expect(sources.length).toBeGreaterThan(250);
     expect(sources).toContain("blocks/faqs/faq-1/index.tsx");
     expect(sources).toContain(
-      "components/smooth-button/smooth-button.base.tsx"
+      "components/smooth-button/smooth-button.base.tsx",
     );
     expect(sources).toContain("templates/chat-template/index.tsx");
   });
@@ -131,32 +134,37 @@ describe("SmoothUI library motion and className guards", () => {
 
   it("detects each forbidden form", () => {
     expect(
-      findMotionAndStyleViolations('const t = { ease: "easeInOut" };')
+      findMotionAndStyleViolations('const t = { ease: "easeInOut" };'),
     ).toHaveLength(1);
     expect(
-      findMotionAndStyleViolations('const t = { ease: "linear" };')
+      findMotionAndStyleViolations('const t = { ease: "linear" };'),
     ).toHaveLength(1);
     expect(
-      findMotionAndStyleViolations('const t = {\n  ease:\n    "linear",\n};')
+      findMotionAndStyleViolations('const t = {\n  ease:\n    "linear",\n};'),
     ).toHaveLength(1);
     expect(
-      findMotionAndStyleViolations('<div className="transition-all" />')
+      findMotionAndStyleViolations('<div className="transition-all" />'),
     ).toHaveLength(1);
     expect(
-      findMotionAndStyleViolations("const initial = { opacity: 0, scale: 0 };")
+      findMotionAndStyleViolations("const initial = { opacity: 0, scale: 0 };"),
     ).toHaveLength(1);
     expect(
-      findMotionAndStyleViolations("const el = <div className={`p-2`} />;")
-    ).toHaveLength(1);
-    expect(
-      findMotionAndStyleViolations(
-        'import { motion } from "motion/react";\n// TODO: useReducedMotion'
-      )
+      findMotionAndStyleViolations("const el = <div className={`p-2`} />;"),
     ).toHaveLength(1);
     expect(
       findMotionAndStyleViolations(
-        'import { motion, useReducedMotion } from "motion/react";\nconst reduced = useReducedMotion();\nconst ok = <div className={cn("state-transition")} />;'
-      )
+        'import { motion } from "motion/react";\n// TODO: useReducedMotion',
+      ),
+    ).toHaveLength(1);
+    expect(
+      findMotionAndStyleViolations(
+        'import { motion, useReducedMotion } from "motion/react";\nconst reduced = useReducedMotion();\nconst ok = <div className={cn("state-transition")} />;',
+      ),
+    ).toEqual([]);
+    expect(
+      findMotionAndStyleViolations(
+        'import { motion } from "motion/react";\nimport { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";\nconst reduced = useHydrationSafeReducedMotion();',
+      ),
     ).toEqual([]);
   });
 

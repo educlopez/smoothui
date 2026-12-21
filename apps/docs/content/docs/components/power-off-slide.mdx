@@ -11,7 +11,8 @@ installer: power-off-slide
 ## Features
 
 - Drag to confirm interaction
-- Spring physics and rubber-banding
+- Spring return when the slide falls short of its threshold
+- Sweeping text highlight while idle and a crossfade into the shutdown status
 - Accessible labels and states
 - Theming options
 
@@ -21,13 +22,15 @@ installer: power-off-slide
 
 | Attribute | Element | Purpose |
 |-----------|---------|---------|
-| `aria-disabled` | Drag handle | Indicates when the slider is disabled |
-| `tabIndex={0}` | Drag handle | Makes the handle focusable when not disabled |
-| `tabIndex={-1}` | Drag handle | Removes the handle from tab order when disabled |
+| `disabled` | Handle button | Disables both the pointer and keyboard action |
+| `aria-disabled` | Handle button | Keeps focus on the handle while the action is running |
+| `role="status"` | Message | Announces the action without moving focus |
+
+With the handle focused, press Enter or Space to perform the same action as a completed drag. A pointer click by itself does not activate the control.
 
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the drag interaction is disabled (`drag={false}`), the shimmer text animation stops, and the handle uses instant transitions.
+Reduced motion keeps both input methods, skips the sweeping highlight and transitions instantly.
 
 ## Props
 

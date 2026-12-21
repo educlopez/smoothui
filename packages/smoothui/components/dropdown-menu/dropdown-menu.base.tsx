@@ -35,6 +35,8 @@ export interface DropdownMenuProps {
   onOpenChange?: (open: boolean) => void;
   /** Controlled open state */
   open?: boolean;
+  /** Optional silhouette that unfurls from the trailing trigger. */
+  reveal?: "spring" | "genie";
   /** Side offset for the dropdown content */
   sideOffset?: number;
 }
@@ -95,6 +97,7 @@ export default function DropdownMenu({
   onOpenChange,
   sideOffset = 4,
   align = "start",
+  reveal = "spring",
 }: DropdownMenuProps) {
   const shouldReduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
@@ -143,7 +146,7 @@ export default function DropdownMenu({
             >
               <Menu.Popup className={POPUP_CLASS}>
                 {item.children.map((child, childIndex) =>
-                  renderItem(child, childIndex)
+                  renderItem(child, childIndex),
                 )}
               </Menu.Popup>
             </Menu.Positioner>
@@ -166,7 +169,7 @@ export default function DropdownMenu({
         <Menu.Item
           className={cn(
             ITEM_CLASS,
-            item.variant === "destructive" && DESTRUCTIVE_ITEM_CLASS
+            item.variant === "destructive" && DESTRUCTIVE_ITEM_CLASS,
           )}
           data-variant={item.variant ?? "default"}
           disabled={item.disabled}
@@ -205,23 +208,33 @@ export default function DropdownMenu({
           sideOffset={sideOffset}
         >
           <Menu.Popup
-            className={cn("origin-top", POPUP_CLASS, className)}
+            className={cn(
+              "origin-top",
+              POPUP_CLASS,
+              reveal === "genie" &&
+                "min-w-48 rounded-xl transition-[clip-path,opacity] duration-300 ease-out [clip-path:polygon(0_0,43%_0,86%_0,100%_0,100%_24%,100%_65%,100%_100%,70%_100%,32%_100%,0_100%,0_64%,0_25%)] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none data-ending-style:[clip-path:polygon(84%_0,86%_0,90%_0,94%_0,95%_6%,96%_12%,96%_24%,90%_25%,87%_23%,81%_20%,82%_11%,84%_6%)] data-starting-style:[clip-path:polygon(82%_0,86%_0,89%_0,95%_0,96%_5%,97%_10%,98%_20%,93%_23%,88%_22%,79%_19%,82%_10%,84%_5%)]",
+              className,
+            )}
             render={
-              <motion.div
-                animate={
-                  shouldReduceMotion
-                    ? { opacity: 1 }
-                    : { opacity: 1, scale: 1, y: 0 }
-                }
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1 }
-                    : { opacity: 0, scale: 0.95, y: -4 }
-                }
-                transition={
-                  shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
-                }
-              />
+              reveal === "genie" ? (
+                <div data-genie-popup="" />
+              ) : (
+                <motion.div
+                  animate={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, scale: 1, y: 0 }
+                  }
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, scale: 0.95, y: -4 }
+                  }
+                  transition={
+                    shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                  }
+                />
+              )
             }
           >
             <Menu.Group>

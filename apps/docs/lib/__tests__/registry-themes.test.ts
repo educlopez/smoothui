@@ -7,13 +7,14 @@ import {
   getTheme,
   LIGHT_SCALE,
 } from "../registry-themes";
+import { getTokensItem } from "../registry-tokens";
 
 const DECLARATION_REGEX = /(--[\w-]+):\s*([^;]+);/g;
 const OKLCH_L_REGEX = /oklch\(([\d.]+)/;
 
 const css = readFileSync(
   join(import.meta.dirname, "../../app/smoothui.css"),
-  "utf8"
+  "utf8",
 );
 
 const blockBody = (selector: string): string => {
@@ -81,7 +82,7 @@ describe("semantic roles have one value", () => {
   it("@theme inline points each role at its own variable", () => {
     for (const role of ROLES) {
       expect(themeInline.get(`--color-${role}`), role).toBe(
-        `var(--color-${role})`
+        `var(--color-${role})`,
       );
     }
   });
@@ -101,10 +102,10 @@ describe("installable themes", () => {
     const toRegistry = (value?: string) =>
       value?.replace("var(--color-foreground)", "var(--foreground)");
     expect(theme?.cssVars?.light?.input).toBe(
-      toRegistry(root.get("--color-input"))
+      toRegistry(root.get("--color-input")),
     );
     expect(theme?.cssVars?.dark?.input).toBe(
-      toRegistry(dark.get("--color-input"))
+      toRegistry(dark.get("--color-input")),
     );
   });
 
@@ -113,6 +114,24 @@ describe("installable themes", () => {
       const theme = getTheme(name);
       expect(theme?.cssVars?.light?.primary, name).toBe(LIGHT_SCALE[100]);
       expect(theme?.cssVars?.dark?.primary, name).toBe(DARK_SCALE[100]);
+    }
+  });
+});
+
+describe("chart palette", () => {
+  it("registry chart tokens equal smoothui.css in both modes", () => {
+    const vars = getTokensItem().cssVars;
+    for (let step = 1; step <= 6; step++) {
+      const token = `chart-${step}`;
+      expect(themeInline.get(`--color-${token}`), token).toBe(
+        `var(--color-${token})`,
+      );
+      expect(vars?.light?.[token], `light ${token}`).toBe(
+        root.get(`--color-${token}`),
+      );
+      expect(vars?.dark?.[token], `dark ${token}`).toBe(
+        dark.get(`--color-${token}`),
+      );
     }
   });
 });

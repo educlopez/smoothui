@@ -1,0 +1,63 @@
+---
+title: Sparkline
+description: Line, area and bar sparklines without axes, sized for a table cell or a stat card, with a crosshair and the value announced as the pointer or the arrow keys move.
+icon: ChartSpline
+dependencies:
+  - motion.dev
+installer: sparkline
+---
+
+## Usage
+
+A sparkline is a trend read at a glance next to its number. It has no axes, no legend and no title, so it needs an `aria-label`. Give it a fixed `width` and `height` for a table cell, or leave `width` out and it fills its parent.
+
+```tsx
+import {
+  AreaSparkline,
+  BarSparkline,
+  LineSparkline,
+} from "@repo/smoothui/components/sparkline";
+
+<LineSparkline
+  aria-label="Daily revenue, last 14 days"
+  data={rows}
+  dataKey="revenue"
+  endDot
+  height={28}
+  valueFormat={{ currency: "USD", style: "currency" }}
+  width={96}
+/>
+```
+
+- `LineSparkline` for a rate or a price.
+- `AreaSparkline` when the volume under the line matters.
+- `BarSparkline` for a short count series, such as events per day. Bars always include zero.
+
+### Shared hover
+
+`useSparklineHover` lifts the hovered point out of the sparkline, so several sparklines can share one crosshair and the value can show anywhere on the page.
+
+```tsx
+const hover = useSparklineHover<Row>();
+
+<p className="tabular-nums">{hover.datum?.revenue ?? total}</p>
+<LineSparkline {...hover.sparklineProps} aria-label="Revenue" data={rows} dataKey="revenue" />
+<BarSparkline {...hover.sparklineProps} aria-label="Orders" data={rows} dataKey="orders" />
+```
+
+Choose a [Line Chart](/docs/charts/line-chart) when people need axes, several series or a tooltip.
+
+## Accessibility
+
+- With `interactive` (the default) the sparkline is a focusable `group` named by `aria-label`. Left and right arrows move the hovered point, Home and End jump to the ends, and Escape or leaving focus clears it.
+- Each move is announced in a polite live region: "Point 3 of 14: $4,380". Change the wording with `messages={{ point: (position, total, value) => ... }}`.
+- With `interactive={false}` it is a static `img` with the same name and is not in the tab order.
+- Under `prefers-reduced-motion` the enter wipe, the data morph and the crosshair glide are instant.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/sparkline/index.tsx" name="LineSparklineProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/sparkline/index.tsx" name="AreaSparklineProps" />
+
+<AutoTypeTable path="../../packages/smoothui/components/sparkline/index.tsx" name="BarSparklineProps" />

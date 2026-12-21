@@ -10,7 +10,15 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
+  reporter: process.env.CI
+    ? [
+        ["github"],
+        ["html", { open: "never" }],
+        ...(process.env.PLAYWRIGHT_PR_TIMINGS === "1"
+          ? [["./scripts/ci/playwright-timings.ts"] as const]
+          : []),
+      ]
+    : "list",
   retries: process.env.CI ? 1 : 0,
   testDir: "tests/browser",
   use: {
@@ -21,7 +29,9 @@ export default defineConfig({
     command: "pnpm --filter docs dev",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    url: "http://localhost:3000",
+    // Let Turbopack compile the docs route during server startup rather
+    // than spending the first mobile test's timeout compiling it.
+    url: "http://localhost:3000/docs/components/dock",
   },
   workers: process.env.CI ? 1 : undefined,
 });

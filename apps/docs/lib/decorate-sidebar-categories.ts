@@ -6,21 +6,30 @@ import { resolveIcon } from "./nucleo-icons-plugin";
  * Leaf pages keep no sidebar icons — only these section labels carry a glyph.
  */
 const CATEGORY_ICONS: Record<string, string> = {
+  // Components
+  "3D & Tactile": "Box",
   // Primitives
   Actions: "ToggleLeft",
   "AI & tooling": "Wand2",
   "AI · Agent": "Bot",
   "AI · Chat": "MessageSquare",
   "AI · Orbs": "Orbit",
+  Backgrounds: "Image",
 
-  // Blocks / templates / community
+  // Blocks / templates
   Blocks: "Zap",
   Button: "Square",
-  Community: "Users",
+  Buttons: "Square",
+  // Charts
+  Cartesian: "ChartSpline",
+  Comparison: "ChartColumn",
   Concepts: "Lightbulb",
   Creative: "Paintbrush",
-  "Data Viz": "ChartPie",
+  Cursor: "MousePointer",
   Display: "LayoutGrid",
+  "Distribution & maps": "Map",
+  Feedback: "MessageSquare",
+  "Flow & hierarchy": "Network",
   Forms: "ListChecks",
   Frameworks: "AppWindow",
 
@@ -29,19 +38,25 @@ const CATEGORY_ICONS: Record<string, string> = {
   // Shared
   Guide: "BookOpen",
   Guides: "BookOpen",
+  "HTML Canvas": "Layers",
+  "Image & Gallery": "Images",
+  Interface: "Shapes",
   Loaders: "LoaderCircle",
+  Materials: "Layers",
   "Media & Gallery": "Images",
   More: "RectangleEllipsis",
   Navigation: "Navigation",
+  Numbers: "Hash",
   Others: "RectangleEllipsis",
   Overlays: "Layers",
-
-  // Components
+  "Part to whole": "ChartPie",
+  Parts: "Layers",
   Patterns: "Shapes",
   Pointer: "MousePointer",
   Reference: "FileText",
   Scroll: "PanelBottom",
   "SmoothUI & shadcn": "Box",
+  "Sparklines & effects": "Activity",
   "Surfaces & Shaders": "Sparkles",
   Templates: "PanelsTopLeft",
   Text: "Type",
@@ -55,7 +70,7 @@ const separatorLabel = (node: Separator): string =>
 const groupGuideReference = (children: Node[]): Node[] => {
   const start = children.findIndex(
     (child) =>
-      child.type === "separator" && separatorLabel(child) === "Reference"
+      child.type === "separator" && separatorLabel(child) === "Reference",
   );
   const separator = children[start];
   if (separator?.type !== "separator") {

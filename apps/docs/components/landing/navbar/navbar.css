@@ -2,7 +2,7 @@
 @reference "../../../app/global.css";
 
 .navbar-menu {
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   width: min(100% - 2rem, 80rem);
   pointer-events: none;
   translate: -50% 0;
@@ -69,27 +69,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 1.875rem;
-  height: 1.875rem;
+  min-width: max-content;
+  min-height: 2rem;
+  padding-inline: 0.375rem;
   color: var(--color-foreground);
-  border-radius: 9999px;
+  @apply rounded-sm;
 }
 
 .nav-slot > a:hover {
   color: var(--color-foreground);
-  background-color: color-mix(
-    in oklch,
-    var(--color-foreground) 5%,
-    transparent
-  );
+  background-color: var(--portfolio-float-selected);
 }
 
 .menu-list {
   position: relative;
-  background: color-mix(in oklch, var(--color-background) 80%, transparent);
-  box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(16px);
-  @apply m-0 hidden list-none items-center gap-0.5 rounded-full border p-1 md:flex;
+  padding: var(--portfolio-float-padding);
+  @apply m-0 hidden list-none items-center gap-0.5 md:flex;
 }
 
 .nav-caret {
@@ -108,18 +103,15 @@
 
 .trigger,
 .link {
-  @apply cursor-pointer rounded-full border border-transparent px-3 py-1.5 text-sm leading-none font-medium text-foreground/75 outline-0 transition-colors duration-150;
+  min-height: var(--portfolio-float-control-height);
+  @apply cursor-pointer rounded-sm border border-transparent px-3 py-1.5 text-sm leading-none font-medium text-foreground/90 outline-0 transition-colors duration-150;
 }
 
-.trigger:hover,
-.link:hover,
-.trigger[data-state="open"] {
+.menu-list .trigger:hover,
+.menu-list .link:hover,
+.menu-list .trigger[data-state="open"] {
   color: var(--color-foreground);
-  background-color: color-mix(
-    in oklch,
-    var(--color-foreground) 5%,
-    transparent
-  );
+  background-color: var(--portfolio-float-selected);
 }
 
 .trigger {
@@ -141,9 +133,7 @@
 .viewport {
   width: var(--radix-navigation-menu-viewport-width);
   height: var(--radix-navigation-menu-viewport-height);
-  background: var(--color-card);
-  box-shadow: var(--shadow-md);
-  @apply relative mt-2 overflow-hidden rounded-xl ring-1 ring-border transition-[width,height] duration-200;
+  @apply relative mt-1.5 overflow-hidden ring-1 ring-border transition-[width,height] duration-200;
 }
 
 .viewport[data-state="open"] {
@@ -244,6 +234,26 @@
 }
 
 /* Enhanced list item styles */
+.navbar-menu
+  .motion-study:is(
+    [data-scene="tiles"],
+    [data-scene="tag"],
+    [data-scene="quotes"],
+    [data-scene="disclosure"],
+    [data-scene="blocks"],
+    [data-scene="components"]
+  ) {
+  --denim: var(--shade);
+  --hide: var(--gray);
+  --midnight: color-mix(in oklch, var(--gray) 65%, var(--ink));
+}
+
+.navbar-menu .motion-study[data-scene="type"] {
+  --denim: var(--white);
+  --hide: var(--sheet);
+  --midnight: var(--edge);
+}
+
 .enhanced-list-item {
   @apply w-full;
 }
@@ -263,20 +273,6 @@
     var(--color-foreground) 5%,
     transparent
   );
-}
-
-.enhanced-list-item-icon {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: var(--color-background);
-  border-radius: 8px;
-  box-shadow:
-    var(--shadow-sm),
-    0 0 0 1px color-mix(in oklch, var(--color-foreground) 10%, transparent);
 }
 
 .enhanced-list-item-content {
@@ -361,7 +357,7 @@
 
 .viewport-position {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: 50%;
   display: flex;
   justify-content: center;
@@ -451,11 +447,11 @@
 }
 
 .mobile-navbar-header {
-  @apply flex items-center justify-between rounded-full px-4 py-2;
+  @apply flex items-center justify-between py-1 pr-1 pl-3;
 }
 
 .mobile-navbar-menu {
-  @apply bg-background border-border absolute top-full right-0 left-0 mt-2 flex flex-col divide-y divide-border/20 rounded-lg border p-2 shadow-lg;
+  @apply border-border absolute top-full right-0 left-0 mt-1.5 flex max-h-[calc(100dvh-5rem)] flex-col divide-y divide-border/20 overflow-y-auto overscroll-contain rounded-lg border p-2;
 }
 
 .mobile-navbar-section {
@@ -491,9 +487,12 @@
   .submenu-preview {
     @apply hidden; /* Hide preview on mobile */
   }
+}
 
-  .navbar-menu {
-    @apply px-4;
+@media (min-width: 768px) and (max-width: 900px) {
+  .menu-list .trigger {
+    gap: 0.375rem;
+    padding-inline: 0.5rem;
   }
 }
 

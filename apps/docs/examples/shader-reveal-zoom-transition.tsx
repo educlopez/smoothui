@@ -5,7 +5,7 @@ import { TransitionDemoFrame } from "./transition-demo-frame";
 
 const ShaderRevealZoomTransitionDemo = () => (
   <TransitionDemoFrame
-    artwork={["cove", "terracotta"]}
+    artwork={["sapphireLake", "redEscarpment"]}
     renderTransition={({ children, className, transitionKey }) => (
       <ShaderRevealZoomTransition
         className={className}

@@ -1,0 +1,30 @@
+---
+title: Window Light
+description: Soft daylight projected through adjustable blinds, with subtle pointer parallax and WebGL2 shadows.
+icon: SunMedium
+dependencies:
+  - motion.dev
+installer: window-light
+---
+
+## Usage
+
+Enable `foliage` for a palm shadow that moves on a separate depth plane from the blinds.
+
+```tsx
+import WindowLight from "@/components/smoothui/window-light"
+
+<WindowLight angle={118} openness={0.6} className="grid min-h-72 place-items-center rounded-2xl">
+  <article className="rounded-xl bg-card p-6 text-foreground">Studio hours</article>
+</WindowLight>
+```
+
+Set the host height or supply content. Choose a CSS color for `tint` or change the base surface via `className`. Set `interactive={false}` for a still backdrop.
+
+## Accessibility
+
+The light is decorative. Parallax is disabled on touch and with reduced motion. Place text on an opaque surface for stable contrast.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/window-light/index.tsx" name="WindowLightProps" />

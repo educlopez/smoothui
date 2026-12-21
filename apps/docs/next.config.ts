@@ -1,6 +1,7 @@
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
+import { usesSeparateCiTypecheck } from "./lib/ci-static-params";
 import {
   docBasicDirectRedirects,
   docsComponentRedirects,
@@ -53,7 +54,30 @@ const config: NextConfig = {
   reactStrictMode: true,
   redirects() {
     return [
+      // Component renames share their destination with the installer aliases.
       ...docsComponentRedirects(),
+      {
+        destination: "/docs/components",
+        permanent: true,
+        source: "/docs/libraries",
+      },
+      {
+        destination: "https://github.com/educlopez/smoothui/discussions",
+        permanent: true,
+        source: "/docs/community",
+      },
+      {
+        destination:
+          "https://github.com/educlopez/smoothui/discussions/categories/ideas",
+        permanent: true,
+        source: "/docs/community/request",
+      },
+      {
+        destination:
+          "https://github.com/educlopez/smoothui/discussions/categories/show-and-tell",
+        permanent: true,
+        source: "/docs/community/showcase",
+      },
       {
         destination: "/docs/blocks/logo-clouds",
         permanent: true,
@@ -158,6 +182,7 @@ const config: NextConfig = {
     "shiki",
     "@takumi-rs/core",
   ],
+  typescript: { ignoreBuildErrors: usesSeparateCiTypecheck() },
 };
 
 let nextConfig = withMDX({ ...config });

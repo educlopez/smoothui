@@ -2,20 +2,24 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { posterClip } from "./capture-component-posters";
-import { galleryComponentSlugs } from "./component-poster-slugs";
+import {
+  galleryComponentSlugs,
+  POSTER_SECTIONS,
+} from "./component-poster-slugs";
 
 const ROOT = join(import.meta.dirname, "..");
 const COVERS = join(ROOT, "apps/docs/components/gallery/covers/components");
 
-const readPages = (): string[] => {
-  const meta = JSON.parse(
-    readFileSync(
-      join(ROOT, "apps/docs/content/docs/components/meta.json"),
-      "utf8"
-    )
-  ) as { pages: string[] };
-  return meta.pages;
-};
+const readPages = (): string[] =>
+  POSTER_SECTIONS.flatMap((section) => {
+    const meta = JSON.parse(
+      readFileSync(
+        join(ROOT, "apps/docs/content/docs", section, "meta.json"),
+        "utf8",
+      ),
+    ) as { pages: string[] };
+    return meta.pages;
+  });
 
 describe("component index posters", () => {
   it("lists every component and skips the guide", () => {
@@ -29,7 +33,7 @@ describe("component index posters", () => {
     const slugs = galleryComponentSlugs(readPages());
     const manifest = readFileSync(
       join(ROOT, "apps/docs/components/gallery/component-shots.ts"),
-      "utf8"
+      "utf8",
     );
     const imported = [
       ...manifest.matchAll(/from "\.\/covers\/components\/([^"]+)\.webp"/g),
@@ -46,11 +50,11 @@ describe("component index posters", () => {
   it("does not mount live demos on the index", () => {
     const card = readFileSync(
       join(ROOT, "apps/docs/components/gallery/component-card.tsx"),
-      "utf8"
+      "utf8",
     );
     const gallery = readFileSync(
       join(ROOT, "apps/docs/components/gallery/component-gallery.tsx"),
-      "utf8"
+      "utf8",
     );
 
     expect(card).not.toContain("GalleryPreview");
@@ -70,7 +74,7 @@ describe("component index posters", () => {
         top: 40,
         viewportHeight: 1400,
         viewportWidth: 560,
-      })
+      }),
     ).toEqual({ height: 640, width: 560, x: 0, y: 24 });
 
     expect(
@@ -81,7 +85,7 @@ describe("component index posters", () => {
         top: 40,
         viewportHeight: 1400,
         viewportWidth: 560,
-      }).height
+      }).height,
     ).toBeGreaterThanOrEqual(112);
   });
 });

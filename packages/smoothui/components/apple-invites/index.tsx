@@ -2,7 +2,12 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { Crown } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import { wrap } from "popmotion";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -68,7 +73,7 @@ function formatSize(size: number | string): string {
 
 function getInitialSize(
   size: number | string | ResponsiveSize | undefined,
-  defaultValue: number | string
+  defaultValue: number | string,
 ): string {
   if (!size) {
     return formatSize(defaultValue);
@@ -85,7 +90,7 @@ function getInitialSize(
 
 function getSizeForBreakpoint(
   size: ResponsiveSize,
-  width: number
+  width: number,
 ): number | string | undefined {
   if (width >= breakpoints["2xl"]) {
     return size["2xl"] ?? size.xl ?? size.lg ?? size.md ?? size.sm ?? size.base;
@@ -107,10 +112,10 @@ function getSizeForBreakpoint(
 
 function useResponsiveSize(
   size: number | string | ResponsiveSize | undefined,
-  defaultValue: number | string
+  defaultValue: number | string,
 ): string {
   const [currentSize, setCurrentSize] = useState<string>(() =>
-    getInitialSize(size, defaultValue)
+    getInitialSize(size, defaultValue),
   );
 
   useEffect(() => {
@@ -189,6 +194,8 @@ export default function AppleInvites({
   aspectRatio = DEFAULT_ASPECT_RATIO,
 }: AppleInvitesProps) {
   const shouldReduceMotion = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(stageRef);
   const [internalPage, setInternalPage] = useState(0);
   const [direction, setDirection] = useState(0);
   const responsiveWidth = useResponsiveSize(cardWidth, DEFAULT_CARD_WIDTH);
@@ -246,21 +253,21 @@ export default function AppleInvites({
         zIndex: 2,
       },
     }),
-    [shouldReduceMotion]
+    [shouldReduceMotion],
   );
   const explicitHeight = useResponsiveSize(
     cardHeight,
-    calculateHeightFromWidth(responsiveWidth, aspectRatio)
+    calculateHeightFromWidth(responsiveWidth, aspectRatio),
   );
   const [calculatedHeight, setCalculatedHeight] = useState<string>(() =>
-    calculateHeightFromWidth(responsiveWidth, aspectRatio)
+    calculateHeightFromWidth(responsiveWidth, aspectRatio),
   );
 
   // Update calculated height when width changes (if using aspect ratio)
   useEffect(() => {
     if (cardHeight === undefined) {
       setCalculatedHeight(
-        calculateHeightFromWidth(responsiveWidth, aspectRatio)
+        calculateHeightFromWidth(responsiveWidth, aspectRatio),
       );
     }
   }, [responsiveWidth, aspectRatio, cardHeight]);
@@ -275,67 +282,67 @@ export default function AppleInvites({
   // Responsive sizes for internal content
   const badgeFontSize = Math.max(
     MIN_BADGE_FONT_SIZE,
-    Math.round(BASE_BADGE_FONT_SIZE * scaleFactor)
+    Math.round(BASE_BADGE_FONT_SIZE * scaleFactor),
   );
   const badgePaddingX = Math.max(
     MIN_BADGE_PADDING_X,
-    Math.round(BASE_BADGE_PADDING_X * scaleFactor)
+    Math.round(BASE_BADGE_PADDING_X * scaleFactor),
   );
   // Use a more aggressive scaling for vertical padding to keep it compact
   // Scale padding Y less aggressively to keep badges more compact
   const badgePaddingY = Math.max(
     MIN_BADGE_PADDING_Y,
     Math.round(
-      BASE_BADGE_PADDING_Y * scaleFactor * BADGE_PADDING_Y_SCALE_FACTOR
-    )
+      BASE_BADGE_PADDING_Y * scaleFactor * BADGE_PADDING_Y_SCALE_FACTOR,
+    ),
   );
   const badgeIconSize = Math.max(
     MIN_BADGE_ICON_SIZE,
-    Math.round(BASE_BADGE_ICON_SIZE * scaleFactor)
+    Math.round(BASE_BADGE_ICON_SIZE * scaleFactor),
   );
   const titleFontSize = Math.max(
     MIN_TITLE_FONT_SIZE,
-    Math.round(BASE_TITLE_FONT_SIZE * scaleFactor)
+    Math.round(BASE_TITLE_FONT_SIZE * scaleFactor),
   );
   const subtitleFontSize = Math.max(
     MIN_SUBTITLE_FONT_SIZE,
-    Math.round(BASE_SUBTITLE_FONT_SIZE * scaleFactor)
+    Math.round(BASE_SUBTITLE_FONT_SIZE * scaleFactor),
   );
   const locationFontSize = Math.max(
     MIN_LOCATION_FONT_SIZE,
-    Math.round(BASE_LOCATION_FONT_SIZE * scaleFactor)
+    Math.round(BASE_LOCATION_FONT_SIZE * scaleFactor),
   );
   const avatarSize = Math.max(
     MIN_AVATAR_SIZE,
-    Math.round(BASE_AVATAR_SIZE * scaleFactor)
+    Math.round(BASE_AVATAR_SIZE * scaleFactor),
   );
   const contentPadding = Math.max(
     MIN_CONTENT_PADDING,
-    Math.round(BASE_CONTENT_PADDING * scaleFactor)
+    Math.round(BASE_CONTENT_PADDING * scaleFactor),
   );
   const badgeTop = Math.max(
     MIN_BADGE_TOP,
-    Math.round(BASE_BADGE_TOP * scaleFactor)
+    Math.round(BASE_BADGE_TOP * scaleFactor),
   );
   const badgeLeft = Math.max(
     MIN_BADGE_LEFT,
-    Math.round(BASE_BADGE_LEFT * scaleFactor)
+    Math.round(BASE_BADGE_LEFT * scaleFactor),
   );
   const badgeGap = Math.max(
     MIN_BADGE_GAP,
-    Math.round(BASE_BADGE_GAP * scaleFactor)
+    Math.round(BASE_BADGE_GAP * scaleFactor),
   );
   const avatarGap = Math.max(
     MIN_AVATAR_GAP,
-    Math.round(BASE_AVATAR_GAP * scaleFactor)
+    Math.round(BASE_AVATAR_GAP * scaleFactor),
   );
   const avatarMarginBottom = Math.max(
     MIN_AVATAR_MARGIN_BOTTOM,
-    Math.round(BASE_AVATAR_MARGIN_BOTTOM * scaleFactor)
+    Math.round(BASE_AVATAR_MARGIN_BOTTOM * scaleFactor),
   );
   const titleMarginBottom = Math.max(
     MIN_TITLE_MARGIN_BOTTOM,
-    Math.round(BASE_TITLE_MARGIN_BOTTOM * scaleFactor)
+    Math.round(BASE_TITLE_MARGIN_BOTTOM * scaleFactor),
   );
 
   const page = controlledIndex === undefined ? internalPage : controlledIndex;
@@ -353,21 +360,36 @@ export default function AppleInvites({
   });
 
   useEffect(() => {
+    if (shouldReduceMotion || !isInView || events.length < 2 || interval <= 0) {
+      return;
+    }
     const timer = setInterval(() => {
-      setPageRef.current(page + 1, 1);
+      if (!document.hidden) {
+        setPageRef.current(page + 1, 1);
+      }
     }, interval);
     return () => clearInterval(timer);
-  }, [page, interval]);
+  }, [events.length, interval, isInView, page, shouldReduceMotion]);
 
-  const visibleEvents = [-1, 0, 1].map(
-    (offset) => events[wrap(0, events.length, activeIndex + offset)]
-  );
+  const offsets = [0];
+  if (events.length > 1) {
+    offsets.push(1);
+  }
+  if (events.length > 2) {
+    offsets.unshift(-1);
+  }
+  const visibleEvents = events.length
+    ? offsets.map((offset) => ({
+        event: events[wrap(0, events.length, activeIndex + offset)],
+        offset,
+      }))
+    : [];
 
-  const getVariant = (index: number) => {
-    if (index === 1) {
+  const getVariant = (offset: number) => {
+    if (offset === 0) {
       return "center";
     }
-    if (index === 0) {
+    if (offset < 0) {
       return "left";
     }
     return "right";
@@ -396,16 +418,17 @@ export default function AppleInvites({
     <div
       className={cn(
         "relative flex h-full w-full items-center justify-center",
-        className
+        className,
       )}
+      ref={stageRef}
     >
       <AnimatePresence custom={direction} initial={false}>
-        {visibleEvents.map((event, index) => (
+        {visibleEvents.map(({ event, offset }) => (
           <motion.div
-            animate={getVariant(index)}
+            animate={getVariant(offset)}
             className={cn(
               "absolute top-1/2 left-1/2 origin-center -translate-y-1/2",
-              cardClassName
+              cardClassName,
             )}
             custom={direction}
             exit="hidden"

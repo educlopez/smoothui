@@ -1,0 +1,21 @@
+---
+title: Backplate Composer
+description: A composer where one backplate slides from the connections below to the project above.
+icon: PanelTop
+dependencies:
+  - motion.dev
+installer: backplate-composer
+---
+
+## Usage
+
+Use the connection and project callbacks to open their corresponding flows. The approval toggle reports a UI preference; an application must still enforce authorization independently.
+
+## Accessibility
+
+Connection, project and approval actions are native buttons. The composer has a named textarea, and reduced motion moves the shared tray instantly.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/backplate-composer/index.tsx"
+  name="BackplateComposerProps"
+/>

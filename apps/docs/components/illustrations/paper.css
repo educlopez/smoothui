@@ -1,0 +1,23 @@
+.motion-study {
+  --white: var(--color-white);
+  --sheet: var(--color-neutral-50);
+  --shade: var(--color-neutral-200);
+  --edge: var(--color-neutral-300);
+  --gray: var(--color-neutral-400);
+  --ink: var(--color-neutral-800);
+  --midnight: var(--color-neutral-900);
+  --denim: var(--color-neutral-500);
+  --hide: var(--color-neutral-700);
+  --bronze: var(--color-amber-700);
+  --brass-light: var(--color-amber-50);
+  --brass: var(--color-amber-200);
+  --brass-dark: var(--color-amber-500);
+  --lacquer-light: color-mix(in oklch, var(--color-brand) 46%, var(--white));
+  --lacquer: var(--color-brand);
+  --lacquer-dark: var(--color-brand);
+  --bubble-light: var(--lacquer-light);
+  --bubble: var(--lacquer);
+  --bubble-dark: var(--lacquer-dark);
+  --mint: var(--color-emerald-200);
+  --river: var(--lacquer-light);
+}

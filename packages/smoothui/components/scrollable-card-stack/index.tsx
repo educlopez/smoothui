@@ -1,8 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { motion, useMotionValue, useReducedMotion } from "motion/react";
+import { motion, useMotionValue } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SCROLL_TIMEOUT_OFFSET = 100;
 const MIN_SCROLL_INTERVAL = 300;
@@ -46,7 +47,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollY = useMotionValue(0);
   const lastScrollTime = useRef(0);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
 
   // Calculate the total number of items
   const totalItems = items.length;
@@ -61,7 +62,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
   const clamp = useCallback(
     (val: number, [min, max]: [number, number]): number =>
       Math.min(Math.max(val, min), max),
-    []
+    [],
   );
 
   // Controlled scroll function to move exactly one card
@@ -91,7 +92,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
         }, transitionDuration + SCROLL_TIMEOUT_OFFSET);
       }
     },
-    [currentIndex, maxIndex, scrollY, isScrolling, transitionDuration, clamp]
+    [currentIndex, maxIndex, scrollY, isScrolling, transitionDuration, clamp],
   );
 
   // Handle scroll events with improved responsiveness
@@ -108,7 +109,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
       const scrollDirection = deltaY > 0 ? 1 : -1;
       scrollToCard(scrollDirection);
     },
-    [isDragging, isScrolling, scrollToCard]
+    [isDragging, isScrolling, scrollToCard],
   );
 
   // Handle wheel events
@@ -117,7 +118,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
       e.preventDefault();
       handleScroll(e.deltaY);
     },
-    [handleScroll]
+    [handleScroll],
   );
 
   // Handle keyboard navigation - improved with reference code logic
@@ -177,7 +178,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
       isScrolling,
       scrollToCard,
       transitionDuration,
-    ]
+    ],
   );
 
   // Handle touch events for mobile
@@ -194,7 +195,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
       touchMoved.current = false;
       setIsDragging(true);
     },
-    [currentIndex]
+    [currentIndex],
   );
 
   const handleTouchMove = useCallback(
@@ -212,7 +213,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
         touchMoved.current = true;
       }
     },
-    [isDragging, isScrolling, scrollToCard]
+    [isDragging, isScrolling, scrollToCard],
   );
 
   const handleTouchEnd = useCallback(() => {
@@ -277,7 +278,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
         zIndex,
       };
     },
-    [currentIndex, items.length, clamp, shouldReduceMotion]
+    [currentIndex, items.length, clamp, shouldReduceMotion],
   );
 
   return (
@@ -382,7 +383,9 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
                 className={cn(
                   "flex aspect-16/10 w-full flex-col rounded-xl bg-background transition-shadow duration-200",
                   isHovered && "shadow-xl",
-                  isScrolling && isActive && "ring-2 ring-brand ring-opacity-50"
+                  isScrolling &&
+                    isActive &&
+                    "ring-2 ring-brand ring-opacity-50",
                 )}
                 style={{ height: `${cardHeight}px` }}
               >
@@ -431,7 +434,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
                 <a
                   aria-label={`View ${item.name}'s profile`}
                   className={cn(
-                    "flex items-center justify-center gap-1 bg-background/95 p-3 text-decoration-none text-inherit backdrop-blur-sm transition-colors duration-200"
+                    "flex items-center justify-center gap-1 bg-background/95 p-3 text-decoration-none text-inherit backdrop-blur-sm transition-colors duration-200",
                   )}
                   href={item.href}
                   rel="noopener noreferrer"
@@ -475,7 +478,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
                 "h-2 w-2 cursor-pointer rounded-full transition-[scale,background-color,box-shadow] duration-200 focus:outline-none focus:ring-1 focus:ring-brand focus:ring-offset-1",
                 i === currentIndex
                   ? "scale-125 bg-brand"
-                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50",
               )}
               key={`scrollable-indicator-${items[i]?.id || i}`}
               onClick={() => {

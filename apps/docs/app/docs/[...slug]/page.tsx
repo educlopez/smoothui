@@ -1,4 +1,3 @@
-import { AddToKitButton } from "@docs/components/add-to-kit-button";
 import { BlurMagic } from "@docs/components/blurmagic/blurmagic";
 import { BodyText } from "@docs/components/body-text";
 import { brandify } from "@docs/components/brand-mark";
@@ -6,6 +5,7 @@ import { brandMdxComponents } from "@docs/components/brand-mdx";
 import { BreadcrumbSchema } from "@docs/components/breadcrumb-schema";
 import { BundleSizeBadge } from "@docs/components/bundle-size-badge";
 import { ChangelogEntry } from "@docs/components/changelog-entry";
+import { ChangeBadge } from "@docs/components/component-browser";
 import { ComponentSchema } from "@docs/components/component-schema";
 import { Contributor } from "@docs/components/contributor";
 import { DocsDiagram } from "@docs/components/docs-diagram";
@@ -17,6 +17,7 @@ import { FeatureCard } from "@docs/components/feature-card";
 import { FeatureCardHover } from "@docs/components/feature-card-hover";
 import {
   BlocksGalleryPage,
+  ChartsGalleryPage,
   GalleryPage,
   PrimitivesGalleryPage,
   TemplateShowcase,
@@ -43,13 +44,16 @@ import { SplitDocsChrome } from "@docs/components/preview/split-docs-chrome";
 import { SplitPreviewShell } from "@docs/components/preview/split-shell";
 import { Reference } from "@docs/components/reference";
 import { SponsorsPageContent } from "@docs/components/sponsors-page-content";
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { domain } from "@docs/lib/domain";
 import {
   type ContributorInfo,
   getComponentContributors,
 } from "@docs/lib/git-contributor";
+import { requiresUiSdkInstaller } from "@docs/lib/install-edition";
 import { getLastModified } from "@docs/lib/last-modified";
 import { createMetadata } from "@docs/lib/metadata";
+import { getAllPackageNameMapping, getPackage } from "@docs/lib/package";
 import { createUiSdkRegistry } from "@docs/lib/registry-ui-sdk";
 import { getSectionNav } from "@docs/lib/section-nav";
 import { getPageImage, source } from "@docs/lib/source";
@@ -71,6 +75,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { IconChevronDownFill24 } from "nucleo-core-fill-24";
 
 export const revalidate = false;
 
@@ -79,10 +84,26 @@ export const revalidate = false;
 const SHADCN_SOURCE_IMPORT = /@repo\/shadcn-ui\//g;
 const REPO_SOURCE_IMPORT = /@repo\//g;
 
-// Wrapper component for AutoTypeTable with typeGenerator
+// Keep the generated API reference in the reading flow without opening it by default.
 const AutoTypeTableWithGenerator = (
-  props: React.ComponentProps<typeof AutoTypeTable>
-) => <AutoTypeTable {...props} data-docs-props="" generator={typeGenerator} />;
+  props: React.ComponentProps<typeof AutoTypeTable>,
+) => (
+  <details className="group/props my-3 min-w-0" data-props-disclosure="">
+    <summary className="not-prose focus-ring state-transition flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-border bg-card px-3 text-foreground text-sm outline-none hover:bg-muted [&::-webkit-details-marker]:hidden">
+      <span className="shrink-0 font-medium">View props</span>
+      {props.name ? (
+        <span className="min-w-0 truncate font-mono text-muted-foreground text-xs">
+          {props.name}
+        </span>
+      ) : null}
+      <IconChevronDownFill24
+        aria-hidden="true"
+        className="ms-auto size-3 shrink-0 text-muted-foreground group-open/props:rotate-180 motion-safe:transition-transform"
+      />
+    </summary>
+    <AutoTypeTable {...props} data-docs-props="" generator={typeGenerator} />
+  </details>
+);
 
 // Renders BodyText as div to avoid <p>-in-<p> hydration errors when MDX wraps content in <p>
 const BodyTextAsDiv = (props: React.ComponentProps<typeof BodyText>) => (
@@ -120,6 +141,9 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 
   const type = page.data.info.path.startsWith("blocks") ? "block" : "component";
   const isComponentOrBlock =
+    page.slugs[0] === "libraries" ||
+    page.slugs[0] === "transitions" ||
+    page.data.info.path.startsWith("charts") ||
     page.data.info.path.startsWith("components") ||
     page.data.info.path.startsWith("blocks");
 
@@ -154,7 +178,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
       // This allows the page to build successfully even if GitHub API is unavailable
       console.error(
         `Failed to fetch contributors for ${type}/${componentName}:`,
-        error instanceof Error ? error.message : String(error)
+        error instanceof Error ? error.message : String(error),
       );
       allContributors = [];
     }
@@ -193,7 +217,9 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   const isTemplate = page.data.info.path.startsWith("templates/");
   const isTemplateDetail = isTemplate && page.slugs.length > 1;
   const isSplit = Boolean(
-    installer && !isTemplate && (page.data.splitPreview ?? type === "component")
+    installer &&
+    !isTemplate &&
+    (page.data.splitPreview ?? type === "component"),
   );
 
   const previewData =
@@ -210,7 +236,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         ...new Set(
           templateData.sourceComponents
             .map((component) => component.name)
-            .filter((name) => !name.includes("/") && name !== installer)
+            .filter((name) => !name.includes("/") && name !== installer),
         ),
       ].sort()
     : [];
@@ -227,7 +253,8 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   // they get the whole track rather than the reading-width cap.
   const isBlocksIndex = type === "block" && page.slugs.length === 1;
   const isGalleryIndex =
-    (isComponentOrBlock || isTemplate) && page.slugs.length === 1;
+    page.slugs[0] === "technologies" ||
+    ((isComponentOrBlock || isTemplate) && page.slugs.length === 1);
   let contentWidth = "min-w-0";
   if (!isSplit) {
     contentWidth =
@@ -275,11 +302,23 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
       </>
     ) : undefined;
 
+  const pageTitle = (
+    <DocsTitle className="docs-page-title font-allo-display font-semibold">
+      {brandify(page.data.heading ?? page.data.title)}
+    </DocsTitle>
+  );
   const heading = (
     <header className="docs-intro">
-      <DocsTitle className="docs-page-title font-allo-display font-semibold">
-        {brandify(page.data.heading ?? page.data.title)}
-      </DocsTitle>
+      {componentName ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          {pageTitle}
+          <span className="inline-flex h-5 self-center empty:hidden">
+            <ChangeBadge href={page.url} />
+          </span>
+        </div>
+      ) : (
+        pageTitle
+      )}
       {page.data.description ? (
         <DocsDescription className="text-base leading-relaxed">
           {brandify(page.data.description)}
@@ -300,6 +339,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         BlocksGallery: BlocksGalleryPage,
         BodyText: BodyTextAsDiv,
         ChangelogEntry,
+        ChartsGallery: ChartsGalleryPage,
         Contributor,
         Diagram: DocsDiagram,
         Divider,
@@ -342,14 +382,6 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         markdownUrl={`${page.url}.mdx`}
         registryUrl={registryUrl}
       />
-      {installer ? (
-        <AddToKitButton
-          iconOnly
-          size="sm"
-          slug={installer}
-          title={page.data.title}
-        />
-      ) : null}
       {componentName || lastModified ? (
         <div className="order-last flex w-full items-center gap-2 pt-2 sm:order-0 sm:ml-auto sm:w-auto sm:pt-0">
           {componentName ? <BundleSizeBadge slug={componentName} /> : null}
@@ -396,14 +428,19 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   const sdkItem = installer
     ? await (await createUiSdkRegistry()).resolve(installer)
     : undefined;
+  const defaultPackageName = installer
+    ? (await getAllPackageNameMapping()).get(installer)
+    : undefined;
+  const defaultItem = defaultPackageName
+    ? await getPackage(defaultPackageName)
+    : undefined;
   const installSection = installer ? (
     <section aria-labelledby="installation" className="docs-install-section">
       <h2 id="installation">Installation</h2>
       <Installer
-        addToKit={false}
         packageName={installer}
         uiSdk={
-          installer === "responsive-combobox"
+          requiresUiSdkInstaller(defaultItem?.dependencies)
             ? "required"
             : sdkItem !== undefined && sdkItem.status !== "unavailable"
         }
@@ -442,7 +479,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         }
         // Headings below the blocks gallery must not mount an extra mobile
         // TOC row above the catalogue, even in full-width mode.
-        tableOfContentPopover={isBlocksIndex ? { enabled: false } : undefined}
+        tableOfContentPopover={isGalleryIndex ? { enabled: false } : undefined}
         toc={isSplit ? [] : updatedToc}
       >
         {isSplit && previewData ? (
@@ -588,7 +625,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/docs/[...slug]">
+  props: PageProps<"/docs/[...slug]">,
 ): Promise<Metadata> {
   const { slug = [] } = await props.params;
   const page = source.getPage(slug);
@@ -636,5 +673,5 @@ export async function generateMetadata(
 }
 
 export function generateStaticParams() {
-  return source.generateParams();
+  return sampleStaticParams(source.generateParams(), ({ slug }) => slug);
 }

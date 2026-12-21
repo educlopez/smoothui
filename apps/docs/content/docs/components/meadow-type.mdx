@@ -1,0 +1,26 @@
+---
+title: Meadow Type
+description: Varying blades of grass grow into your lettering and part around the pointer.
+icon: Type
+dependencies:
+  - motion.dev
+installer: meadow-type
+---
+
+## Usage
+
+```tsx
+import MeadowType from "@/components/smoothui/meadow-type"
+
+<MeadowType text="Welcome" />
+```
+
+The blades themselves carry the lettering, so a pointer sweep bends both the grass and the text. Short words render best. Set `wind={0}` to remove idle movement, or `interactive={false}` to disable the local wake.
+
+## Accessibility
+
+The label is available to screen readers. With reduced motion enabled, the field renders a still frame. Without WebGL2, the component renders a static backing and readable text.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/meadow-type/index.tsx" name="MeadowTypeProps" />

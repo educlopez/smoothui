@@ -9,7 +9,7 @@ import {
   useAnimation,
   useReducedMotion,
 } from "motion/react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EASE_LINEAR } from "../../lib/animation";
 
 export interface AppData {
@@ -74,6 +74,16 @@ export default function AppDownloadStack({
   const [downloadComplete, setDownloadComplete] = useState(false);
   const shineControls = useAnimation();
   const shouldReduceMotion = useReducedMotion();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const focusNext = useRef(false);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const focusOnMount = (node: HTMLButtonElement | null) => {
+    if (node && focusNext.current) {
+      focusNext.current = false;
+      node.focus({ preventScroll: true });
+    }
+  };
 
   const isExpanded =
     controlledExpanded === undefined ? internalExpanded : controlledExpanded;
@@ -92,10 +102,14 @@ export default function AppDownloadStack({
       setInternalSelected(newSelected);
       onChange?.(newSelected);
     },
-    [selected, onChange]
+    [selected, onChange],
   );
 
   const handleDownload = useCallback(() => {
+    if (selected.length === 0 || timer.current !== undefined) {
+      return;
+    }
+    focusNext.current = true;
     setIsDownloading(true);
     if (onDownload) {
       onDownload(selected);
@@ -110,10 +124,11 @@ export default function AppDownloadStack({
         x: ["0%", "100%"],
       });
     }
-    setTimeout(() => {
+    timer.current = setTimeout(() => {
       shineControls.stop();
       setDownloadComplete(true);
-      setTimeout(() => {
+      timer.current = setTimeout(() => {
+        timer.current = undefined;
         setInternalExpanded(false);
         onExpandChange?.(false);
         setInternalSelected([]);
@@ -183,14 +198,14 @@ export default function AppDownloadStack({
               zIndex: BASE_Z_INDEX - i * Z_INDEX_STEP,
             },
     }),
-    [shouldReduceMotion]
+    [shouldReduceMotion],
   );
 
   return (
     <div
       className={cn(
         "flex h-auto flex-col items-center justify-center",
-        className
+        className,
       )}
     >
       <motion.div
@@ -200,11 +215,17 @@ export default function AppDownloadStack({
         <AnimatePresence mode="wait">
           {!(isExpanded || isDownloading) && (
             <motion.button
+              aria-expanded={false}
               aria-label="Expand app selection"
-              className="group relative isolate flex h-16 w-16 cursor-pointer items-center justify-center"
+              className="focus-ring group relative isolate flex h-16 w-16 cursor-pointer items-center justify-center rounded-xl outline-none"
               key="initial-stack"
               layout={!shouldReduceMotion}
-              onClick={() => setExpanded(true)}
+              onClick={() => {
+                focusNext.current = true;
+                setExpanded(true);
+              }}
+              ref={focusOnMount}
+              type="button"
               whileHover={shouldReduceMotion ? {} : "hover"}
             >
               {apps.map((app, index) => (
@@ -252,19 +273,31 @@ export default function AppDownloadStack({
               }
               key="app-selector"
               layout={!shouldReduceMotion}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.stopPropagation();
+                  focusNext.current = true;
+                  setExpanded(false);
+                }
+              }}
             >
               <button
-                className="flex w-full cursor-pointer items-center justify-between px-0.5"
-                onClick={() => setExpanded(false)}
+                aria-expanded={true}
+                className="focus-ring flex min-h-10 w-full cursor-pointer items-center justify-between rounded-md px-2 outline-none"
+                onClick={() => {
+                  focusNext.current = true;
+                  setExpanded(false);
+                }}
+                ref={focusOnMount}
                 type="button"
               >
-                <p className="my-0 font-medium leading-0">{title}</p>
-                <div className="flex items-center gap-1">
-                  <p className="my-0 font-medium leading-0">
+                <span className="font-medium">{title}</span>
+                <span className="flex items-center gap-1 text-muted-foreground">
+                  <span className="font-medium tabular-nums">
                     {selected.length}
-                  </p>
-                  <ChevronDown className="text-mauve-11" size={16} />
-                </div>
+                  </span>
+                  <ChevronDown aria-hidden="true" size={16} />
+                </span>
               </button>
               <motion.ul className="grid grid-cols-2 gap-3">
                 {apps.map((app, index) => (
@@ -292,8 +325,8 @@ export default function AppDownloadStack({
                       className={cn(
                         "pointer-events-none absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full border border-solid",
                         selected.includes(app.id)
-                          ? "border-info bg-info text-info-foreground"
-                          : "border-border"
+                          ? "border-brand bg-brand/25 text-foreground"
+                          : "border-border",
                       )}
                     >
                       {selected.includes(app.id) && (
@@ -318,17 +351,18 @@ export default function AppDownloadStack({
                       )}
                     </div>
                     <button
+                      aria-pressed={selected.includes(app.id)}
                       className={cn(
-                        "group state-transition flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent bg-background/80 p-2 hover:border-info",
+                        "focus-ring group state-transition flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent bg-card p-2 outline-none hover:border-brand",
                         selected.includes(app.id)
-                          ? "border-info bg-info/10"
-                          : ""
+                          ? "border-brand bg-brand/10"
+                          : "",
                       )}
                       onClick={() => toggleApp(app.id)}
                       type="button"
                     >
                       <img
-                        alt={app.name}
+                        alt=""
                         className="rounded-lg"
                         draggable={false}
                         height={40}
@@ -344,7 +378,7 @@ export default function AppDownloadStack({
               </motion.ul>
               <SmoothButton
                 className="mt-4 w-full"
-                color="blue"
+                color="accent"
                 disabled={selected.length === 0}
                 onClick={handleDownload}
                 type="button"
@@ -375,7 +409,7 @@ export default function AppDownloadStack({
               <div className="relative flex h-16 w-16 items-center justify-center">
                 <motion.div
                   animate={shineControls}
-                  className="absolute inset-0 rounded-xl bg-info/20"
+                  className="absolute inset-0 rounded-xl bg-brand/20"
                   style={{ x: 0 }}
                 />
                 {apps.map((app, index) => (
@@ -404,7 +438,9 @@ export default function AppDownloadStack({
                   />
                 ))}
               </div>
-              <span className="font-semibold text-info">Downloading...</span>
+              <span className="font-semibold text-foreground" role="status">
+                Downloading…
+              </span>
             </motion.div>
           )}
 
@@ -425,8 +461,8 @@ export default function AppDownloadStack({
               key="download-complete"
               layout={!shouldReduceMotion}
             >
-              <span className="font-semibold text-success">
-                Download Complete!
+              <span className="font-semibold text-success" role="status">
+                Download complete
               </span>
             </motion.div>
           ) : null}

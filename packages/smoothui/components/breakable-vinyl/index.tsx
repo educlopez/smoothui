@@ -189,7 +189,7 @@ const SHARDS = CRACK_ANGLES.map((start, i) => {
   // Its middle, so a piece picked up turns about itself, not the record.
   const [cx, cy] = points.reduce(
     ([x, y], [px, py]) => [x + px / points.length, y + py / points.length],
-    [0, 0]
+    [0, 0],
   );
   return {
     centre: `${cx.toFixed(1)}% ${cy.toFixed(1)}%`,
@@ -210,7 +210,7 @@ function DiscFace({ cover, spinning }: { cover: string; spinning: boolean }) {
       <div
         className={cn(
           "absolute inset-0 rounded-full bg-[#0d0d0d]",
-          spinning && "motion-safe:animate-[spin_6s_linear_infinite]"
+          spinning && "motion-safe:animate-[spin_6s_linear_infinite]",
         )}
         style={{
           backgroundImage: [
@@ -243,6 +243,52 @@ function DiscFace({ cover, spinning }: { cover: string; spinning: boolean }) {
 
 /** How far the disc sticks out of the sleeve at rest, as a share of it. */
 const DISC_PEEK = 0.36;
+
+function SleeveFace({ alt, cover }: { alt: string; cover: string }) {
+  return (
+    <>
+      <img
+        alt={alt}
+        className="pointer-events-none absolute inset-0 size-full rounded-[6px] object-cover shadow-[0_1px_2px_rgb(0_0_0/0.14),0_6px_14px_-6px_rgb(0_0_0/0.3)]"
+        draggable={false}
+        src={cover}
+      />
+      {/* Gloss from the top left, shade toward the bottom right. */}
+      <span className="pointer-events-none absolute inset-0 rounded-[6px] bg-gradient-to-br from-white/30 via-white/0 to-black/25 mix-blend-overlay" />
+      {/* The open edge, where the record comes out. */}
+      <span className="pointer-events-none absolute inset-y-0 right-0 w-[4%] rounded-r-[6px] bg-gradient-to-l from-black/30 to-transparent" />
+      <span className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12),inset_0_1px_0_rgb(255_255_255/0.25)] ring-1 ring-black/15" />
+    </>
+  );
+}
+
+/** A read-only pose for interfaces where the gesture belongs to the caller. */
+export function VinylPreview({
+  className,
+  cover,
+  spinning = false,
+}: {
+  className?: string;
+  cover: string;
+  spinning?: boolean;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative block aspect-square",
+        className,
+      )}
+    >
+      <span className="absolute inset-y-[3%] left-[35%] aspect-square rounded-full shadow-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1.5">
+        <DiscFace cover={cover} spinning={spinning} />
+      </span>
+      <span className="absolute inset-0">
+        <SleeveFace alt="" cover={cover} />
+      </span>
+    </span>
+  );
+}
 
 /**
  * A record sleeve with its disc half out, built like the home's now-playing
@@ -302,7 +348,7 @@ export default function BreakableVinyl({
       removeDrag.current?.();
       cancelFlight();
     },
-    [cancelFlight]
+    [cancelFlight],
   );
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -364,7 +410,7 @@ export default function BreakableVinyl({
       wrap,
       boundsRef?.current,
       [wrap.offsetWidth * (0.5 + peek * 0.94), wrap.offsetHeight / 2],
-      28
+      28,
     );
 
   const onDiscDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -412,7 +458,7 @@ export default function BreakableVinyl({
       if (freeRef.current) {
         const [x, y] = limit(
           from[0] + at[0] - origin[0],
-          from[1] + at[1] - origin[1]
+          from[1] + at[1] - origin[1],
         );
         discX.set(x);
         discY.set(y);
@@ -490,7 +536,7 @@ export default function BreakableVinyl({
         const k = 1 - Math.exp(-(now - start) / THROW.timeConstant);
         const [x, y] = limit(
           launch[0] + reach[0] * k,
-          launch[1] + reach[1] * k
+          launch[1] + reach[1] * k,
         );
         discX.set(x);
         discY.set(y);
@@ -537,7 +583,7 @@ export default function BreakableVinyl({
     <div
       className={cn(
         "pointer-events-none relative aspect-square",
-        className ?? "w-[78%]"
+        className ?? "w-[78%]",
       )}
       data-vinyl-state={state}
       ref={wrapRef}
@@ -559,7 +605,7 @@ export default function BreakableVinyl({
           // on its own.
           broken
             ? "pointer-events-none"
-            : "pointer-events-auto cursor-grab shadow-[0_1px_2px_rgb(0_0_0/0.18),0_6px_14px_-6px_rgb(0_0_0/0.35)] active:cursor-grabbing"
+            : "pointer-events-auto cursor-grab shadow-[0_1px_2px_rgb(0_0_0/0.18),0_6px_14px_-6px_rgb(0_0_0/0.35)] active:cursor-grabbing",
         )}
         animate={carried ? LIFTED : RESTING}
         initial={false}
@@ -604,17 +650,7 @@ export default function BreakableVinyl({
         transition={sleeve.lifted ? LIFT_SPRING : LAND}
         {...sleeve.handlers}
       >
-        <img
-          alt={alt}
-          className="pointer-events-none absolute inset-0 size-full rounded-[6px] object-cover shadow-[0_1px_2px_rgb(0_0_0/0.14),0_6px_14px_-6px_rgb(0_0_0/0.3)]"
-          draggable={false}
-          src={cover}
-        />
-        {/* Gloss from the top left, shade toward the bottom right. */}
-        <span className="pointer-events-none absolute inset-0 rounded-[6px] bg-gradient-to-br from-white/30 via-white/0 to-black/25 mix-blend-overlay" />
-        {/* The open edge, where the record comes out. */}
-        <span className="pointer-events-none absolute inset-y-0 right-0 w-[4%] rounded-r-[6px] bg-gradient-to-l from-black/30 to-transparent" />
-        <span className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12),inset_0_1px_0_rgb(255_255_255/0.25)] ring-1 ring-black/15" />
+        <SleeveFace alt={alt} cover={cover} />
       </motion.div>
     </div>
   );

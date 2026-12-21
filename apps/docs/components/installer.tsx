@@ -1,8 +1,8 @@
 "use client";
 
-import { AddToKitButton } from "@docs/components/add-to-kit-button";
 import { DocsTabButton } from "@docs/components/docs-tab-button";
 import { FloatCopyAction } from "@docs/components/float-copy-action";
+import { Icon as BrandMark } from "@docs/components/icon";
 import {
   PackageManagerIcon,
   packageManagers,
@@ -10,7 +10,6 @@ import {
 import { useInstallCli } from "@docs/hooks/use-install-cli";
 import type { PackageManager } from "@docs/hooks/use-package-manager";
 import { usePackageManager } from "@docs/hooks/use-package-manager";
-import { prettify } from "@docs/lib/kit-context";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { ChevronDown } from "lucide-react";
@@ -18,24 +17,12 @@ import Link from "next/link";
 import { type ComponentPropsWithoutRef, useId, useState } from "react";
 
 interface InstallerProps {
-  /** Show the "Add to bundle" button (default true). */
-  addToKit?: boolean;
   packageName: string;
   /** Require the UI SDK shadcn registry instead of offering a choice. */
   uiSdk?: boolean | "required";
 }
 
-export const SmoothUIIcon = () => (
-  <svg
-    aria-hidden="true"
-    className="size-4"
-    fill="currentColor"
-    viewBox="0 0 512 512"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M329.205 6.05469C331.396 0.985458 337.281 -1.34888 342.351 0.84082L355.644 6.58301C356.018 6.74496 356.377 6.93032 356.722 7.13086L439.729 42.9902C444.799 45.1805 447.134 51.066 444.944 56.1357L439.202 69.4277C437.012 74.4976 431.126 76.8315 426.056 74.6416L351.12 42.2705L330.918 89.0332C376.141 114.344 408.567 159.794 416.052 213.239H429.756V278.752H397.765L397.27 282.408L386.144 369.047C383.266 392.108 380.937 415.238 377.957 438.284C376.66 448.318 375.865 459.058 373.398 468.858C372.384 471.375 371.168 473.657 369.527 475.817C353.072 497.475 312.68 504.556 287.003 508.111C273.789 510.037 260.45 510.964 247.098 510.888C217.287 510.485 162.338 502.749 138.37 484.41C133.049 480.338 128.118 475.314 126.057 468.793C124.143 462.739 123.772 455.672 122.899 449.391L117.649 411.719L99.9443 278.752H67.7119V213.239H80.5723C92.1014 130.913 162.808 67.5599 248.312 67.5596C266.066 67.5596 283.183 70.2933 299.265 75.3594L329.205 6.05469ZM298.618 347.714C290.008 349.185 284.699 357.994 277.604 362.6C260.758 373.533 233.532 371.369 217.451 359.928C211.198 355.48 206.551 346.709 197.798 348.069C194.209 348.628 190.796 350.598 188.722 353.611C186.781 356.428 186.276 360.028 186.956 363.345C188.187 369.351 193.243 374.041 197.507 378.105C213.771 391.889 237.722 397.757 258.754 395.938C277.382 394.327 294.852 386.112 306.932 371.629C309.792 368.2 311.798 364.372 311.3 359.786C310.918 356.283 309.287 352.397 306.453 350.188C304.098 348.351 301.526 347.879 298.618 347.714ZM187.43 188.242C177.489 188.242 169.43 196.301 169.43 206.242V305.578C169.43 315.519 177.489 323.578 187.43 323.578H194.529C204.47 323.578 212.529 315.519 212.529 305.578V206.242C212.529 196.301 204.47 188.242 194.529 188.242H187.43ZM302.939 188.242C292.998 188.242 284.94 196.301 284.939 206.242V305.578C284.939 315.519 292.998 323.578 302.939 323.578H310.04C319.981 323.578 328.04 315.519 328.04 305.578V206.242C328.04 196.301 319.981 188.242 310.04 188.242H302.939Z" />
-  </svg>
-);
+export const SmoothUIIcon = () => <BrandMark className="size-4" />;
 
 export const ShadcnIcon = () => (
   <svg
@@ -82,7 +69,7 @@ const CommandPre = ({
       {...props}
       className={cn(
         "m-0 py-1 font-mono text-foreground text-xs leading-5",
-        className
+        className,
       )}
     />
   </section>
@@ -93,11 +80,7 @@ const COMMAND_HIGHLIGHT_OPTIONS = {
   themes: { dark: "github-dark", light: "github-light" },
 };
 
-export const Installer = ({
-  packageName,
-  addToKit = true,
-  uiSdk = false,
-}: InstallerProps) => {
+export const Installer = ({ packageName, uiSdk = false }: InstallerProps) => {
   // Shared with each block's toolbar rather than local: both are answering
   // "how do I install this", and they should not disagree.
   const [preferredTab, setActiveTab] = useInstallCli();
@@ -146,14 +129,6 @@ export const Installer = ({
           </fieldset>
         )}
 
-        {addToKit ? (
-          <AddToKitButton
-            className={activeTab === "smoothui" ? "ms-auto" : undefined}
-            size="xs"
-            slug={packageName}
-            title={prettify(packageName)}
-          />
-        ) : null}
         {activeTab === "shadcn" ? (
           <div className="relative ms-auto flex shrink-0 items-center">
             <span
@@ -167,7 +142,7 @@ export const Installer = ({
               className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 cursor-pointer appearance-none rounded-md border border-border bg-background ps-7 pe-6 text-foreground text-xs outline-none hover:bg-muted"
               onChange={(event) => {
                 const id = packageManagers.find(
-                  (pm) => pm === event.target.value
+                  (pm) => pm === event.target.value,
                 );
                 if (id) {
                   setActivePm(id);
@@ -201,7 +176,7 @@ export const Installer = ({
             className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 max-w-27 shrink-0 rounded-md border border-border bg-background px-2 text-foreground text-xs outline-none hover:bg-muted"
             onChange={(event) =>
               setEdition(
-                event.target.value === "ui-sdk" ? "ui-sdk" : "standard"
+                event.target.value === "ui-sdk" ? "ui-sdk" : "standard",
               )
             }
             value={edition}

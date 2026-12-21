@@ -1,0 +1,26 @@
+---
+title: Loupe Caption
+description: A floating photographic caption card that banks into a turn.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: loupe-caption
+---
+
+## Usage
+
+```tsx
+import LoupeCaption from "@/components/smoothui/loupe-caption"
+
+<LoupeCaption preview="/detail.webp" label="View collection"><img src="/photo.webp" alt="Collection" /></LoupeCaption>
+```
+
+The pointer stays inside its host and ignores clicks. Set `resting` to show a centred preview before a pointer enters.
+
+## Accessibility
+
+The overlay is decorative and does not replace the system cursor. Motion stops for touch and reduced motion. Provide all essential information in the underlying content.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/loupe-caption/index.tsx" name="LoupeCaptionProps" />

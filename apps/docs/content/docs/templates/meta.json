@@ -3,5 +3,5 @@
   "description": "Whole surfaces, installed in one command — every SmoothUI component already wired together",
   "icon": "PanelsTopLeft",
   "root": true,
-  "pages": ["---Guide---", "index", "---Templates---", "chat"]
+  "pages": ["---Guide---", "index", "---Templates---", "chat", "dashboard"]
 }

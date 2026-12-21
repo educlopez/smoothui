@@ -1,0 +1,42 @@
+{
+  "name": "@repo/sparkline",
+  "description": "Line, area and bar sparklines without axes for table cells, stat cards and sentences. A crosshair follows the pointer and the arrow keys, and the value is announced in a live region.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "sparkline",
+      "trend",
+      "kpi",
+      "data-visualization"
+    ],
+    "complexity": "intermediate",
+    "animationType": "tween",
+    "useCases": [
+      "Trend next to a KPI in a stat card",
+      "Seven-day activity in a table cell",
+      "Several sparklines sharing one hovered day through useSparklineHover"
+    ],
+    "compositionHints": [
+      "Works at 96 x 28 with no axes: pass width and height, or let it fill the parent",
+      "One valueFormat feeds the announced value",
+      "Colours come from chart roles: chart-1 to chart-6, positive, negative"
+    ],
+    "hasReducedMotion": true
+  }
+}

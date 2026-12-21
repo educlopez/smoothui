@@ -1,0 +1,22 @@
+---
+title: Paper Toss
+description: A drag-to-delete interaction where a document crumples, flies into a bin, and can be restored.
+icon: FileImage
+dependencies:
+  - motion.dev
+  - lucide-react
+installer: paper-toss
+---
+
+## Usage
+
+Drag a file toward the rim to drop it directly, or flick upward and let the throw carry it across. A miss returns the file and does not call `onDiscard`. Use `onUndo` to restore the file from the confirmation.
+
+## Accessibility
+
+Activate the file button with Enter or Space to toss it without dragging. Reduced motion skips the throw; the confirmation and Undo action remain available.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/paper-toss/index.tsx"
+  name="PaperTossProps"
+/>

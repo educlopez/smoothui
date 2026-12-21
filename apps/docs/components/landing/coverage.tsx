@@ -50,7 +50,7 @@ const COVERAGE: { label: string; url: string }[] = [
 export function Coverage() {
   return (
     <section className="relative bg-background px-8 py-20 transition">
-      <div className="mx-auto w-full max-w-7xl text-center">
+      <div className="mx-auto w-full max-w-[var(--landing-content-limit,80rem)] text-center">
         <h2 className="font-medium text-[11px] text-muted-foreground uppercase tracking-[0.18em]">
           Featured across the community
         </h2>
@@ -61,7 +61,7 @@ export function Coverage() {
         </blockquote>
 
         <a
-          className="mt-3 inline-block text-muted-foreground text-sm transition-colors hover:text-brand-ink"
+          className="mt-3 inline-block text-muted-foreground text-sm transition-colors hover:text-foreground hover:underline hover:decoration-brand hover:underline-offset-4"
           href={COVERAGE[0].url}
           rel="noopener noreferrer"
           target="_blank"

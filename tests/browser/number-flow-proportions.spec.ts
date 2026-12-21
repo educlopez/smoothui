@@ -8,7 +8,9 @@ for (const width of [390, 1440]) {
     const docsSize = await docsButton.boundingBox();
     await page.goto("/");
     const counter = page.locator('[data-showcase="number-flow"]');
-    await counter.scrollIntoViewIfNeeded();
+    await expect(async () => {
+      await counter.scrollIntoViewIfNeeded();
+    }).toPass({ timeout: 5000 });
     await counter.screenshot({
       path: `/tmp/smoothui-number-flow-after-${width}.png`,
     });

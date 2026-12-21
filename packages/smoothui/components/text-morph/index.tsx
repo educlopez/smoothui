@@ -4,6 +4,7 @@ import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ElementType } from "react";
 import { useMemo } from "react";
+import { DURATION_INSTANT, EASE_OUT } from "../../lib/animation";
 
 export type TextMorphMode = "characters" | "words";
 export type TextMorphAlign = "start" | "center" | "end";
@@ -33,11 +34,10 @@ interface TextMorphToken {
 const DEFAULT_DURATION = 250;
 const DEFAULT_STAGGER = 16;
 const MS = 1000;
-const POP_SCALE = 0.72;
+const POP_SCALE = 0.95;
 const POP_OFFSET = 6;
 const MAX_STAGGER_MS = 260;
 const EXIT_DURATION_S = 0.15;
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const ALIGN_CLASS: Record<TextMorphAlign, string> = {
   center: "justify-center",
@@ -97,10 +97,6 @@ export default function TextMorph({
   const tokens = useMemo(() => buildTokens(text, mode), [text, mode]);
   const Tag = as as ElementType;
 
-  if (shouldReduceMotion) {
-    return <Tag className={className}>{text}</Tag>;
-  }
-
   return (
     <Tag className={className}>
       {/*
@@ -110,10 +106,16 @@ export default function TextMorph({
        * readers dropped it — and with every token marked `aria-hidden`, the
        * component announced nothing at all.
        */}
-      <span className="sr-only">{text}</span>
+      <span className="sr-only whitespace-pre-wrap motion-reduce:not-sr-only">
+        {text}
+      </span>
       <motion.span
-        className={cn("relative inline-flex flex-wrap", ALIGN_CLASS[align])}
-        layout
+        aria-hidden="true"
+        className={cn(
+          "relative inline-flex max-w-full flex-wrap motion-reduce:hidden",
+          ALIGN_CLASS[align],
+        )}
+        layout={shouldReduceMotion ? false : "position"}
         transition={{ bounce: 0.1, duration: duration / MS, type: "spring" }}
       >
         <AnimatePresence initial={false} mode="popLayout">
@@ -129,14 +131,18 @@ export default function TextMorph({
               }}
               initial={{ opacity: 0, scale: POP_SCALE, y: POP_OFFSET }}
               key={token.key}
-              layout
+              layout={shouldReduceMotion ? false : "position"}
               style={{ display: "inline-block", whiteSpace: "pre" }}
-              transition={{
-                bounce: 0.1,
-                delay: Math.min(index * stagger, MAX_STAGGER_MS) / MS,
-                duration: duration / MS,
-                type: "spring",
-              }}
+              transition={
+                shouldReduceMotion
+                  ? DURATION_INSTANT
+                  : {
+                      bounce: 0.1,
+                      delay: Math.min(index * stagger, MAX_STAGGER_MS) / MS,
+                      duration: duration / MS,
+                      type: "spring",
+                    }
+              }
             >
               {token.value}
             </motion.span>

@@ -1,0 +1,26 @@
+---
+title: Spin Bloom
+description: A bevelled flower that spins under a flick and splits into spectral scanlines.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: spin-bloom
+---
+
+## Usage
+
+```tsx
+import SpinBloom from "@/components/smoothui/spin-bloom"
+
+<SpinBloom petals={12} />
+```
+
+Drag around the rim or click to spin. Override the face with a text color utility. The bevel stays aligned with the light as the face turns.
+
+## Accessibility
+
+Enter and Space also spin the flower. Reduced motion removes momentum and scanlines.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/spin-bloom/index.tsx" name="SpinBloomProps" />

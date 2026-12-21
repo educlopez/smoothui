@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface ShimmerSweepProps {
   children: string;
@@ -31,12 +32,13 @@ const ShimmerSweep = ({
 }: ShimmerSweepProps) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
 
   return (
     <span aria-label={children} className={className} ref={ref}>
       <motion.span
+        key={shouldReduceMotion ? "static" : "motion"}
         animate={play ? { filter: "blur(0px)", opacity: 1, x: 0 } : undefined}
         aria-hidden="true"
         initial={

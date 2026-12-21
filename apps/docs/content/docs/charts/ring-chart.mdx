@@ -1,0 +1,121 @@
+---
+title: Ring Chart
+description: Concentric progress rings, each filled to its share of its own maximum, with a grid, labels and a centre readout.
+icon: LoaderCircle
+dependencies:
+  - motion.dev
+installer: ring-chart
+---
+
+## Usage
+
+Each datum is one ring with a `value` and a `maxValue`. Compose one `Ring` per datum, then `RingCenter` for a centre readout, or `RingGrid` and `RingLabels` on a partial arc.
+
+```tsx
+import RingChart, { Ring, RingCenter } from "@repo/smoothui/components/ring-chart";
+
+const goals = [
+  { label: "Orders shipped", value: 1840, maxValue: 2200 },
+  { label: "Returns processed", value: 310, maxValue: 400 },
+  { label: "Tickets closed", value: 960, maxValue: 1000 },
+];
+
+<RingChart aria-label="Weekly goals" data={goals}>
+  {goals.map((goal, index) => (
+    <Ring index={index} key={goal.label} />
+  ))}
+  <RingCenter defaultLabel="Completed" />
+</RingChart>;
+```
+
+`startAngle` and `endAngle` take radians, 0 at 12 o'clock and clockwise. A three-quarter arc (`startAngle={-Math.PI}` and `endAngle={Math.PI / 2}`) leaves room for `RingLabels` at the start of each ring.
+
+## Effects
+
+Dither, patterns and the shader reveal are general chart utilities. Dither is a prop on the mark; for a pattern, put the definition among the chart's children and point a ring's `fill` at it. Pattern ids are global to the page, so build them with `useId()` when a chart can appear twice.
+
+**Dither.** Set `dither` on each ring. The ramp comes from the ring's own radii and arc, so it stays right at any size: angular by default, sparse where the arc starts and solid at the value. Options follow bklit's dither utilities: `cell`, `gap`, `gamma`, `matrix`, `tint`, `from`, `to` and `kind` (`angular` or `radial`):
+
+```tsx
+<RingChart data={goals}>
+  {goals.map((goal, index) => (
+    <Ring dither index={index} key={goal.label} />
+  ))}
+</RingChart>;
+```
+
+**Pattern.** A `PatternPreset` in the ring's role:
+
+```tsx
+import { PatternPreset } from "@repo/smoothui/components/chart";
+
+<RingChart data={goals}>
+  <PatternPreset color="chart-1" id="goals-lines" preset="diagonal-up" />
+  <Ring fill="url(#goals-lines)" index={0} />
+  <Ring index={1} />
+</RingChart>;
+```
+
+**Shader reveal.** `ShaderReveal` sweeps a WebGL light across the rings as they appear, then wakes around the pointer. It renders nothing without WebGL or under reduced motion:
+
+```tsx
+import { ShaderReveal } from "@repo/smoothui/components/chart-shader-reveal";
+
+<RingChart data={goals}>
+  {goals.map((goal, index) => (
+    <Ring index={index} key={goal.label} />
+  ))}
+  <ShaderReveal blend="normal" effect="aurora" />
+</RingChart>;
+```
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/ring-chart/index.tsx"
+  name="RingChartProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/ring-chart/index.tsx"
+  name="RingProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/ring-chart/index.tsx"
+  name="RingCenterProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/ring-chart/index.tsx"
+  name="RingGridProps"
+/>
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/ring-chart/index.tsx"
+  name="RingLabelsProps"
+/>
+
+## Accessibility
+
+The centre value of `RingCenter` always stays inside the hole: it shrinks to as little as 10px, then switches to compact notation (48.3K), then truncates with an ellipsis, and the full value stays in the accessible text and the tooltip (`fit={false}` turns this off).
+
+### Keyboard
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Focuses the chart as one group |
+| `ArrowRight` / `ArrowDown` | Next ring |
+| `ArrowLeft` / `ArrowUp` | Previous ring |
+| `Home` / `End` | Outermost or innermost ring |
+| `Escape` | Clears the active ring |
+
+### Screen Reader
+
+- The plot is a `group` labelled by `aria-label` and described by `summary` and the keyboard hint.
+- A polite live region reads the active ring: its label, value against its maximum and the share reached.
+- `loading`, `empty` and `error` states replace the plot with a labelled state.
+
+### Reduced Motion
+
+With `prefers-reduced-motion`, rings draw at their final length and hover emphasis is instant.

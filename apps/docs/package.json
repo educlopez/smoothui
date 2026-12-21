@@ -3,12 +3,13 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "build": "tsx scripts/generate-last-modified.mts && next build --turbopack",
+    "build": "tsx scripts/classify-components.mts && tsx scripts/generate-last-modified.mts && next build --turbopack",
+    "classify": "tsx scripts/classify-components.mts",
     "counts": "tsx scripts/generate-counts.mts",
     "last-modified": "tsx scripts/generate-last-modified.mts",
-    "dev": "next dev --turbopack",
+    "dev": "tsx scripts/classify-components.mts && next dev --turbopack",
     "start": "next start",
-    "typecheck": "fumadocs-mdx && _FUMADOCS_MDX=1 next typegen && tsc --noEmit"
+    "typecheck": "fumadocs-mdx && _FUMADOCS_MDX=1 next typegen && bun check --no-script --noEmit --declaration=false --declarationMap=false"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -60,8 +61,8 @@
     "shiki": "^4.0.2",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
-    "twoslash": "^0.3.4",
-    "use-sound": "^5.0.0"
+    "three": "^0.187.0",
+    "twoslash": "^0.3.4"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
@@ -71,6 +72,7 @@
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.187.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.17",
     "ts-morph": "^28.0.0",

@@ -1,108 +1,122 @@
 "use client";
-
 import DitherImage, {
   type DitherAlgorithm,
 } from "@repo/smoothui/components/dither-image";
-import { sceneById } from "@smoothui/data/scenes";
+import { ChevronsLeftRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  DemoOptionRange,
+  DemoOptionSelect,
+  DemoOptionsPanel,
+} from "./demo-options";
+import { BLUE_BRUSHWORK as art } from "./shared/demo-art";
 
-interface Sample {
-  algorithm: DitherAlgorithm;
-  caption: string;
-  levels: number;
-  pixelSize: number;
-  seed: string;
+const methods = [
+  "screen",
+  "bayer",
+  "atkinson",
+  "floyd-steinberg",
+  "threshold",
+] as const;
+const photos = {
+  "Blue and white": art[2],
+  "Bright blue": art[1],
+  "Deep blue": art[0],
+  "Layered blue": art[3],
+};
+const photoNames = Object.keys(photos);
+export const fullCanvas = true;
+export default function DitherImageDemo() {
+  const [photo, setPhoto] = useState<keyof typeof photos>("Deep blue");
+  const stage = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ height: 450, width: 720 });
+  useEffect(() => {
+    const node = stage.current;
+    if (!node) {
+      return;
+    }
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      if (contentRect.width && contentRect.height) {
+        setSize({
+          height: Math.round(contentRect.height),
+          width: Math.round(contentRect.width),
+        });
+      }
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  const [split, setSplit] = useState(68);
+  const [pixel, setPixel] = useState(3);
+  const [algorithm, setAlgorithm] = useState<DitherAlgorithm>("screen");
+  return (
+    <div className="relative w-full">
+      <div
+        className="relative in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl overflow-hidden has-focus-visible:ring-2 has-focus-visible:ring-ring"
+        ref={stage}
+      >
+        <DitherImage
+          {...photos[photo]}
+          sourceColor
+          className="size-full! rounded-none"
+          width={size.width}
+          height={size.height}
+          algorithm={algorithm}
+          pixelSize={pixel}
+          coverage={split}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 w-0.5 bg-card"
+          style={{ left: `${split}%` }}
+        />
+        <span
+          aria-hidden="true"
+          style={{ left: `clamp(22px, ${split}%, 100% - 22px)` }}
+          className="pointer-events-none absolute top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-foreground shadow-sm"
+        >
+          <ChevronsLeftRight size={17} />
+        </span>
+        <input
+          aria-label="Dither coverage"
+          aria-valuetext={`${split}% dithered`}
+          className="absolute inset-0 size-full cursor-ew-resize appearance-none opacity-0 [&::-webkit-slider-thumb]:w-px [&::-webkit-slider-thumb]:appearance-none"
+          type="range"
+          min={0}
+          max={100}
+          value={split}
+          onChange={(event) => setSplit(event.currentTarget.valueAsNumber)}
+        />
+      </div>
+      <DemoOptionsPanel>
+        <DemoOptionSelect
+          label="Artwork"
+          value={photo}
+          options={photoNames.map((value) => ({ label: value, value }))}
+          onValueChange={(selectedValue) => {
+            if (Object.hasOwn(photos, selectedValue)) {
+              setPhoto(selectedValue as keyof typeof photos);
+            }
+          }}
+        />
+        <DemoOptionSelect
+          label="Algorithm"
+          value={algorithm}
+          options={methods.map((value) => ({ label: value, value }))}
+          onValueChange={(selectedValue) =>
+            setAlgorithm(
+              methods.find((method) => method === selectedValue) ?? "atkinson",
+            )
+          }
+        />
+        <DemoOptionRange
+          label="Pixel size"
+          min={1}
+          max={8}
+          value={pixel}
+          onChange={(event) => setPixel(event.currentTarget.valueAsNumber)}
+        />
+      </DemoOptionsPanel>
+    </div>
+  );
 }
-
-/** One photograph across every algorithm, so the algorithm is the variable. */
-const SAMPLE_SCENE = sceneById("luca-moretti");
-
-const SAMPLES: Sample[] = [
-  {
-    algorithm: "bayer",
-    caption: "Bayer 8×8 · 2 levels",
-    levels: 2,
-    pixelSize: 3,
-    seed: "dither-bayer",
-  },
-  {
-    algorithm: "atkinson",
-    caption: "Atkinson · 2 levels",
-    levels: 2,
-    pixelSize: 3,
-    seed: "dither-atkinson",
-  },
-  {
-    algorithm: "floyd-steinberg",
-    caption: "Floyd–Steinberg · 4 levels",
-    levels: 4,
-    pixelSize: 2,
-    seed: "dither-floyd",
-  },
-  {
-    algorithm: "threshold",
-    caption: "Threshold · 2 levels",
-    levels: 2,
-    pixelSize: 4,
-    seed: "dither-threshold",
-  },
-];
-
-const SAMPLE_WIDTH = 320;
-const SAMPLE_HEIGHT = 220;
-const DUOTONE_PALETTE = ["#0b1026", "#3b2f8f", "#f2557a", "#ffd9a0"];
-
-const DitherImageDemo = () => (
-  <div className="mx-auto w-full max-w-5xl px-4 py-8">
-    <div className="flex flex-wrap justify-center gap-6">
-      {SAMPLES.map((sample) => (
-        <figure className="flex flex-col gap-2" key={sample.seed}>
-          <DitherImage
-            algorithm={sample.algorithm}
-            alt={SAMPLE_SCENE?.alt ?? ""}
-            className="border border-foreground/20"
-            height={SAMPLE_HEIGHT}
-            levels={sample.levels}
-            pixelSize={sample.pixelSize}
-            src={`${SAMPLE_SCENE?.src}?tr=w-640,h-440,f-auto`}
-            width={SAMPLE_WIDTH}
-          />
-          <figcaption className="text-muted-foreground text-xs">
-            {sample.caption}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-
-    <div className="mt-10 flex flex-wrap justify-center gap-6">
-      <figure className="flex flex-col gap-2">
-        <DitherImage
-          algorithm="floyd-steinberg"
-          alt="Amber and violet blurred color fields, on a four-stop palette"
-          className="border border-foreground/20"
-          height={SAMPLE_HEIGHT}
-          levels={4}
-          palette={DUOTONE_PALETTE}
-          pixelSize={3}
-          src="https://ik.imagekit.io/16u211libb/smoothui/scenes/amber-violet.webp?tr=w-640,h-440,f-auto"
-          width={SAMPLE_WIDTH}
-        />
-      </figure>
-
-      <figure className="flex flex-col gap-2">
-        <DitherImage
-          algorithm="bayer"
-          alt="Cobalt and pink blurred color fields"
-          className="border border-foreground/20"
-          height={SAMPLE_HEIGHT}
-          levels={3}
-          pixelSize={3}
-          progressive
-          src="https://ik.imagekit.io/16u211libb/smoothui/scenes/cobalt-pink.webp?tr=w-640,h-440,f-auto"
-          width={SAMPLE_WIDTH}
-        />
-      </figure>
-    </div>
-  </div>
-);
-
-export default DitherImageDemo;

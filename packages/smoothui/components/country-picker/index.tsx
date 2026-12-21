@@ -2,6 +2,8 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
+// biome-ignore lint/performance/noNamespaceImport: The caller supplies ISO codes at runtime; support the full set with no network request.
+import * as flags from "country-flag-icons/react/3x2";
 import { Check, Search, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -14,23 +16,55 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import {
+  DURATION_INSTANT,
+  EASE_OUT,
+  OVERLAY_ENTER,
+  OVERLAY_ENTER_INITIAL,
+  OVERLAY_EXIT,
+  spring,
+} from "../../lib/animation";
 
 const ROW_HEIGHT = 40;
 const LIST_MAX_HEIGHT = 288;
 const OVERSCAN_ROWS = 4;
 const VIRTUALIZE_THRESHOLD = 50;
-const FOCUS_DELAY_MS = 100;
-const REGIONAL_INDICATOR_OFFSET = 0x1_f1_e6;
-const CHAR_CODE_A = "A".charCodeAt(0);
 const DIACRITIC_REGEX = /[̀-ͯ]/g;
-const ISO_CODE_REGEX = /^[A-Za-z]{2}$/;
 
 export interface Country {
   code: string;
   dialCode?: string;
+  /** Optional custom marker in place of the default SVG flag. */
   flag?: string;
   group?: string;
   name: string;
+}
+
+function resolveFlag(iso: string) {
+  if (!Object.hasOwn(flags, iso)) {
+    return;
+  }
+  // biome-ignore lint/performance/noDynamicNamespaceImportAccess: Unknown and caller-defined ISO codes must be resolved at runtime.
+  return flags[iso as keyof typeof flags];
+}
+
+export function CountryFlag({ code, flag }: Pick<Country, "code" | "flag">) {
+  const iso = code.toUpperCase();
+  const Flag = resolveFlag(iso);
+
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-grid w-7 shrink-0 place-items-center text-muted-foreground text-xs tabular-nums"
+      data-country-flag={iso}
+    >
+      {Flag && flag === undefined ? (
+        <Flag className="w-6 rounded-sm ring-1 ring-border" />
+      ) : (
+        (flag ?? code)
+      )}
+    </span>
+  );
 }
 
 export interface CountryPickerProps {
@@ -65,22 +99,11 @@ const matchesQuery = (country: Country, query: string) => {
   );
 };
 
-const getFlagEmoji = (code: string): string | null => {
-  if (!ISO_CODE_REGEX.test(code)) {
-    return null;
-  }
-  const upper = code.toUpperCase();
-  const first = REGIONAL_INDICATOR_OFFSET + (upper.charCodeAt(0) - CHAR_CODE_A);
-  const second =
-    REGIONAL_INDICATOR_OFFSET + (upper.charCodeAt(1) - CHAR_CODE_A);
-  return String.fromCodePoint(first, second);
-};
-
 const buildRows = (
   countries: Country[],
   query: string,
   recent: string[] | undefined,
-  groupBy: boolean
+  groupBy: boolean,
 ): Row[] => {
   const trimmedQuery = query.trim();
   const filtered = trimmedQuery
@@ -159,25 +182,21 @@ const CountryOption = ({
   onSelect: () => void;
   selected: boolean;
 }) => {
-  const emoji = country.flag ?? getFlagEmoji(country.code);
-
   return (
     // biome-ignore lint/a11y/useFocusableInteractive: DOM focus intentionally stays on the search input (role="combobox" + aria-activedescendant above), not on this option, per the WAI-ARIA APG "editable combobox with list autocomplete" pattern.
     <div
       aria-selected={selected}
       className={cn(
-        "flex min-h-[40px] cursor-pointer items-center gap-3 px-3 text-sm transition-colors",
+        "state-transition mx-1 flex min-h-10 cursor-pointer items-center gap-3 rounded-sm px-2 text-sm",
         highlighted && "bg-muted",
-        selected && "font-medium text-brand"
+        selected && "font-semibold",
       )}
       id={id}
       onClick={onSelect}
       onMouseDown={(event) => event.preventDefault()}
       role="option"
     >
-      <span aria-hidden="true" className="w-6 shrink-0 text-center text-base">
-        {emoji ?? country.code}
-      </span>
+      <CountryFlag code={country.code} flag={country.flag} />
       <span className="min-w-0 flex-1 truncate">{country.name}</span>
       {country.dialCode ? (
         <span className="shrink-0 text-muted-foreground text-xs">
@@ -185,7 +204,7 @@ const CountryOption = ({
         </span>
       ) : null}
       {selected ? (
-        <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-brand" />
+        <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-ink" />
       ) : null}
     </div>
   );
@@ -223,15 +242,15 @@ const CountryPicker = ({
 
   // Focus the search field on open, restore focus to whatever opened the dialog on close.
   useEffect(() => {
-    if (open) {
-      previousActiveElementRef.current = document.activeElement as HTMLElement;
-      const timeoutId = setTimeout(() => {
-        searchInputRef.current?.focus();
-      }, FOCUS_DELAY_MS);
-      return () => clearTimeout(timeoutId);
+    if (open && mounted) {
+      if (document.activeElement instanceof HTMLElement) {
+        previousActiveElementRef.current = document.activeElement;
+      }
+      searchInputRef.current?.focus({ preventScroll: true });
+    } else if (!open) {
+      previousActiveElementRef.current?.focus({ preventScroll: true });
     }
-    previousActiveElementRef.current?.focus();
-  }, [open]);
+  }, [open, mounted]);
 
   // Escape closes the dialog; Tab is trapped within it while open.
   useEffect(() => {
@@ -248,8 +267,8 @@ const CountryPicker = ({
       if (event.key === "Tab" && dialogRef.current) {
         const focusableElements = Array.from(
           dialogRef.current.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          )
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          ),
         );
         const [firstElement] = focusableElements;
         const lastElement = focusableElements.at(-1);
@@ -272,15 +291,15 @@ const CountryPicker = ({
 
   const rows = useMemo(
     () => buildRows(countries, query, recent, groupBy),
-    [countries, query, recent, groupBy]
+    [countries, query, recent, groupBy],
   );
 
   const optionRows = useMemo(
     () =>
       rows.filter(
-        (row): row is Row & { kind: "option" } => row.kind === "option"
+        (row): row is Row & { kind: "option" } => row.kind === "option",
       ),
-    [rows]
+    [rows],
   );
 
   const clampedHighlightedIndex =
@@ -325,7 +344,7 @@ const CountryPicker = ({
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setHighlightedIndex((index) =>
-        Math.min(index + 1, optionRows.length - 1)
+        Math.min(index + 1, optionRows.length - 1),
       );
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
@@ -382,51 +401,32 @@ const CountryPicker = ({
             exit={{ opacity: 0 }}
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
             onClick={() => onOpenChange(false)}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+            transition={
+              shouldReduceMotion
+                ? DURATION_INSTANT
+                : { duration: spring.moderate.duration, ease: EASE_OUT }
+            }
           />
-          <motion.div
-            animate={{ opacity: 1 }}
-            className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto px-4 py-16 sm:p-16"
-            exit={{ opacity: 0 }}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-          >
+          <div className="pointer-events-none fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto px-4 py-6 sm:py-12">
             <motion.div
-              animate={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 1, scale: 1, y: 0 }
-              }
+              animate={shouldReduceMotion ? { opacity: 1 } : OVERLAY_ENTER}
               aria-label="Select a country"
               aria-modal="true"
-              className="relative w-full max-w-sm overflow-hidden rounded-xl border bg-primary shadow-xl"
+              className="overlay-surface pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground"
               exit={
                 shouldReduceMotion
                   ? { opacity: 0, transition: { duration: 0 } }
                   : {
-                      opacity: 0,
-                      scale: 0.97,
-                      transition: { duration: 0.15 },
-                      y: 8,
+                      ...OVERLAY_EXIT,
+                      transition: spring.slow.exit,
                     }
               }
               initial={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 0, scale: 0.97, y: 8 }
+                shouldReduceMotion ? { opacity: 1 } : OVERLAY_ENTER_INITIAL
               }
               ref={dialogRef}
               role="dialog"
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : {
-                      damping: 25,
-                      duration: 0.25,
-                      stiffness: 300,
-                      type: "spring" as const,
-                    }
-              }
+              transition={shouldReduceMotion ? DURATION_INSTANT : spring.slow}
             >
               <div className="flex items-center gap-2 border-b p-3">
                 <Search
@@ -439,7 +439,7 @@ const CountryPicker = ({
                   aria-controls={listboxId}
                   aria-expanded={open}
                   aria-label="Search countries"
-                  className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm"
+                  className="focus-ring h-10 w-full rounded-sm bg-transparent px-1.5 text-base outline-none placeholder:text-muted-foreground focus-visible:ring-inset md:text-sm"
                   onChange={(event) => handleQueryChange(event.target.value)}
                   onKeyDown={handleInputKeyDown}
                   placeholder={placeholder}
@@ -476,14 +476,13 @@ const CountryPicker = ({
 
               <div
                 aria-label="Countries"
-                className="overflow-y-auto py-1"
+                className="max-h-[min(18rem,calc(100dvh-8rem))] overflow-y-auto overscroll-contain py-1"
                 id={listboxId}
                 onScroll={(event) =>
                   setScrollTop(event.currentTarget.scrollTop)
                 }
                 ref={listRef}
                 role="listbox"
-                style={{ maxHeight: LIST_MAX_HEIGHT }}
               >
                 {optionRows.length === 0 ? (
                   <p className="px-4 py-8 text-center text-muted-foreground text-sm">
@@ -497,7 +496,7 @@ const CountryPicker = ({
                     {visibleRows.map((row) =>
                       row.kind === "header" ? (
                         <div
-                          className="px-3 pt-3 pb-1 font-medium text-muted-foreground text-xs uppercase tracking-wide"
+                          className="flex h-10 items-center px-3 font-medium text-muted-foreground text-xs uppercase tracking-wide"
                           key={row.id}
                           role="presentation"
                         >
@@ -512,7 +511,7 @@ const CountryPicker = ({
                           onSelect={() => handleSelect(row.country)}
                           selected={value === row.country.code}
                         />
-                      )
+                      ),
                     )}
                     {bottomPadding > 0 ? (
                       <div
@@ -524,7 +523,7 @@ const CountryPicker = ({
                 )}
               </div>
             </motion.div>
-          </motion.div>
+          </div>
         </>
       ) : null}
     </AnimatePresence>

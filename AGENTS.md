@@ -20,15 +20,15 @@ smoothui/
 └── packages/cli/           smoothui CLI
 ```
 
-Stack: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Motion 12 (`motion/react`), Fumadocs, Turborepo 2, pnpm 11, TypeScript 5, Ultracite (Biome).
+Stack: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Motion 12 (`motion/react`), Fumadocs, Turborepo 2, pnpm 11, TypeScript 5, Bun and Biome.
 
 ## Commands
 
 ```bash
 pnpm install
 pnpm dev                    # all dev servers (docs on :3000)
-pnpm build                  # runs tests first (see turbo.json)
-pnpm check / pnpm fix       # Ultracite lint / autofix
+pnpm build                  # production builds; CI runs tests separately
+pnpm check / pnpm fix       # Bun lint and format checks / format changed files
 pnpm test                   # risk suite + turbo test
 pnpm test:risk              # registry, tokens and docs tests (fast)
 pnpm capture:posters --force --only <slug>
@@ -87,6 +87,14 @@ Text on any fill needs 4.5:1. The rule of thumb in oklch: white text needs the f
 
 Rules for every animated component. `packages/smoothui/lib/animation.ts` holds the shared values; use them instead of local numbers.
 
+For reference recreations, choose the library or renderer that reproduces the
+interaction and material faithfully. Motion is the default for ordinary UI,
+not a requirement for effects. Use Three.js, React Three Fiber, Rapier, WebGL,
+WebGPU, GSAP, or another tool when it better matches the reference. If an
+interaction depends on forces, constraints, or inertia, verify the loaded
+and released states with the chosen simulation rather than substituting a
+visual spring. Preserve approved gestures and provide an appropriate fallback.
+
 1. Import `useReducedMotion` from `motion/react` and, when it is true, drop movement and make transitions instant (`DURATION_INSTANT`).
 2. Animate `transform` and `opacity` only. Not `width`, `height`, `top`, `left` or `margin`; use `scale` with a `transform-origin` instead.
 3. Durations: 0.2–0.3s for UI, 0.4s max for complex motion, 1s max for decorative loops.
@@ -126,9 +134,9 @@ Each component in `packages/smoothui/components/<name>/`:
 - `pnpm --filter docs exec tsx scripts/verify-registry.mts` checks leaks, schema, sibling imports and token coverage.
 - Assets referenced by blocks must ship with the item. A `/brand/...` path only exists on smoothui.dev.
 
-## Code style (Ultracite / Biome)
+## Code style (Bun / Biome)
 
-Run `pnpm fix` before committing. Beyond what Biome catches:
+Install the Bun version from `.bun-version`. Run `pnpm fix` before committing; the formatter only touches changed files by default. Biome retains its additional lint rules. Beyond what the tooling catches:
 
 - TypeScript without `any`; prefer `unknown` and narrowing over assertions. `export type` for types.
 - Arrow functions, `const`, `for…of`, optional chaining, template literals, destructuring.
@@ -139,7 +147,7 @@ Run `pnpm fix` before committing. Beyond what Biome catches:
 
 ## Testing
 
-- Library tests: `packages/smoothui/**/__tests__/` (Vitest + Testing Library + vitest-axe).
+- Library tests: `packages/smoothui/**/__tests__/` (Bun test with the Vitest compatibility API, Testing Library and vitest-axe).
 - Docs and registry tests: `apps/docs/lib/__tests__/`, `scripts/*.test.ts` (risk suite).
 - Browser smoke: `tests/browser/`. `docs-mobile.spec.ts` is flaky in CI; rerun the failed job before investigating.
 - No `.only` / `.skip` in committed code; assertions inside `it()`.
@@ -154,6 +162,7 @@ The `Check Weakening` workflow fails a PR when a line it adds switches a check o
 ## Git
 
 - Integration branch is `develop`; `main` receives `develop` at release time.
+- Catalogue badges are release-scoped. **New** is automatic; **Updated** requires an explicit `pnpm catalogue:badges mark <id> <slug...>` entry in the component PR. Do not mark fixes or reset badges on small releases. Only rotate the baseline for an explicitly featured catalogue release to `main`. See [Catalogue release badges](docs/contributing/catalogue-badges.md).
 - Conventional Commits in English (`feat:`, `fix:`, `docs:`…).
 - `main` requires an up-to-date branch (`gh pr update-branch <n>`) and every review thread resolved. CodeRabbit reviews each push to a release PR, so answer or resolve its threads before merging.
 
@@ -184,7 +193,40 @@ Harnesses that load skills on demand read the same policy from
 `.claude/skills/friction-log/SKILL.md` or
 `.cursor/skills/friction-log/SKILL.md`.
 
+## Internal skill routing
+
+Use the relevant project skills under `.agents/skills/<name>/SKILL.md`. These are contributor tools, not registry items. Start with `smoothui-design-system` for UI changes; check existing primitives before adding a new control. Read only the specialist guides that match the work:
+
+| Work | Skill |
+| --- | --- |
+| Links, gestures, async states and feedback | `smoothui-microinteractions` |
+| Physical folds, angular input and depth | `smoothui-tactile-geometry` |
+| Animated decorative SVG illustrations, miniature objects and floating coffee marks | `smoothui-motion-illustrations` |
+| SmoothUI mascot, new drinks, seasonal costumes and the live brand mark | `smoothui-mascot-wardrobe` |
+| Photo distortion and Canvas 2D sampling | `smoothui-canvas-warp` |
+| Rendering live DOM into canvas, with fallback | `smoothui-html-in-canvas` |
+| GLSL fields, textures and WebGL lifecycle | `smoothui-shader-craft` |
+| Choosing effects, material studies or scene changes | `smoothui-effect-craft`, `smoothui-material-lab`, `smoothui-transition-craft` respectively |
+| Recreating a reference or verifying a visual change | `smoothui-visual-parity` |
+| Adding, splitting, renaming or deleting catalogue entries | `smoothui-catalogue-release` |
+
 ## Demo craft
+
+The docs use one opt-in sound layer for the UI, previews and demos.
+Classic is the default collection; do not override the user's selection
+in a child provider or bring back per-component audio players. Use
+`useInterfaceSound()` for outcomes a generic click cannot infer, such as a
+valid drop, a rejected file or a finished request. Decorative and autoplay
+effects stay silent. Apply `data-sui-sound="off"` to dedicated audio audition
+buttons or to controls that report their own outcome.
+
+Use SmoothUI’s custom `Select` through `DemoOptionSelect` for dropdowns in Options and Examples, never a native `<select>`. A portalled menu belongs to its panel: selection keeps the panel open, and Escape closes the menu before the panel.
+
+When a demo depicts a person, use a real photograph for the avatar or portrait
+by default. Use a licensed or owned local image and record its source in
+`docs/contributing/media-provenance/`. Reserve illustrations, initials and
+gradient placeholders for deliberate art direction or a documented fallback
+state, not the default demo.
 
 Before adding or changing an example in `apps/docs/examples/`, read
 `.agents/skills/smoothui-demo-craft/SKILL.md`. Keep explanatory copy in the docs,

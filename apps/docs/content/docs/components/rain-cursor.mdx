@@ -1,0 +1,26 @@
+---
+title: Rain Cursor
+description: Concentric ripples that bend the image beneath the pointer.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: rain-cursor
+---
+
+## Usage
+
+```tsx
+import RainCursor from "@/components/smoothui/rain-cursor"
+
+<RainCursor className="aspect-video w-full" src="/photo.webp" alt="Shoreline" />
+```
+
+Use a same-origin or CORS-enabled photo. The radius is a fraction of the shorter edge. Set `paused` to freeze the lens. Child controls stay above the artwork.
+
+## Accessibility
+
+The original image carries the alternative text. The effect stays centred on touch and under reduced motion. Do not rely on hover for essential information.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/rain-cursor/index.tsx" name="RainCursorProps" />

@@ -191,7 +191,7 @@ Every shipped primitive needs at least:
 Run from `packages/smoothui`:
 
 ```bash
-pnpm exec vitest run components/<slug>
+CI_UNIT_MODE=affected CI_SLUGS=dropdown-menu node ../../scripts/run-ci-unit.mjs
 ```
 
 After a cohort lands, run the full shipped set before asking for review.

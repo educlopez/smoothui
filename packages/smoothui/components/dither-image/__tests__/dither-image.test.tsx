@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import {
   type Canvas2DMock,
+  flushFrame,
   installCanvas2DMock,
   installIntersectionObserverMock,
   installMediaElementMock,
@@ -38,7 +39,7 @@ describe("DitherImage", () => {
         alt="A photo"
         progressive
         src={SRC}
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -59,7 +60,8 @@ describe("DitherImage dither pass", () => {
 
   /** Renders and lets the stubbed image decode. */
   const setup = async (
-    props: Partial<Parameters<typeof DitherImage>[0]> = {}
+    props: Partial<Parameters<typeof DitherImage>[0]> = {},
+    expectRaster = true,
   ) => {
     const result = render(
       <DitherImage
@@ -69,11 +71,15 @@ describe("DitherImage dither pass", () => {
         src={SRC}
         width={WIDTH}
         {...props}
-      />
+      />,
     );
     await act(async () => {
       await Promise.resolve();
     });
+    if (expectRaster) {
+      act(() => flushFrame());
+      expect(canvas2d.contexts[2]?.putImageData).toHaveBeenCalled();
+    }
     return result;
   };
 
@@ -95,6 +101,34 @@ describe("DitherImage dither pass", () => {
     return tones;
   };
 
+  it("centres a wide crop and reuses the same grid when coverage changes", async () => {
+    const { rerender } = await setup({ coverage: 20, height: 32 });
+    const { grid } = contextsOf();
+    expect(grid.drawImage).toHaveBeenCalledWith(
+      expect.anything(),
+      0,
+      16,
+      128,
+      64,
+      0,
+      0,
+      GRID_WIDTH,
+      8,
+    );
+    rerender(
+      <DitherImage
+        alt="A photo"
+        src={SRC}
+        width={WIDTH}
+        height={32}
+        pixelSize={PIXEL_SIZE}
+        coverage={75}
+      />,
+    );
+    expect(canvas2d.contexts).toHaveLength(3);
+    expect(grid.drawImage).toHaveBeenCalledTimes(1);
+  });
+
   it("samples the image into a low-resolution grid and blits it back", async () => {
     await setup();
     const { grid, screen } = contextsOf();
@@ -105,14 +139,18 @@ describe("DitherImage dither pass", () => {
       expect.anything(),
       0,
       0,
+      128,
+      96,
+      0,
+      0,
       GRID_WIDTH,
-      GRID_HEIGHT
+      GRID_HEIGHT,
     );
     expect(grid.getImageData).toHaveBeenCalledWith(
       0,
       0,
       GRID_WIDTH,
-      GRID_HEIGHT
+      GRID_HEIGHT,
     );
     expect(grid.putImageData).toHaveBeenCalledTimes(1);
 
@@ -123,8 +161,13 @@ describe("DitherImage dither pass", () => {
       0,
       0,
       WIDTH,
-      HEIGHT
+      HEIGHT,
     );
+  });
+
+  it("preserves source variation by default instead of applying two fixed inks", async () => {
+    await setup();
+    expect(distinctTones(contextsOf().grid.writes[0]).size).toBeGreaterThan(2);
   });
 
   it("quantises the sampled pixels down to the requested tone count", async () => {
@@ -138,7 +181,7 @@ describe("DitherImage dither pass", () => {
   it("clamps the tone count to the supported range", async () => {
     await setup({ levels: 99 });
     expect(distinctTones(contextsOf().grid.writes[0]).size).toBeLessThanOrEqual(
-      8
+      8,
     );
   });
 
@@ -186,9 +229,9 @@ describe("DitherImage dither pass", () => {
     uninstallMediaElementMock();
     installMediaElementMock({ fail: true });
 
-    await setup();
-
-    expect(canvas2d.contexts[2]?.putImageData).not.toHaveBeenCalled();
+    const { getByAltText } = await setup({}, false);
+    expect(getByAltText("A photo")).toBeVisible();
+    expect(canvas2d.contexts).toHaveLength(0);
   });
 });
 
@@ -207,7 +250,7 @@ describe("DitherImage reveal", () => {
     });
 
     const { container } = render(
-      <DitherImage alt="A photo" progressive src={SRC} />
+      <DitherImage alt="A photo" progressive src={SRC} />,
     );
     await act(async () => {
       await Promise.resolve();

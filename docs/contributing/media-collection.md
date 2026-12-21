@@ -1,22 +1,27 @@
-# Approved abstract collection
+# Demo image collections
 
-Four Magnific generations approved on 2026-09-19. The downloaded PNG originals
-are retained locally in the gitignored `.media-staging/magnific-originals/`.
+Current: the [Nature collection](media-provenance/nature-photographs.md) has 11 attributed photographs from Unsplash. Existing landscape IDs now point to the same local files used by demos, landing sections, and editorial covers. The 12 generated abstracts and their lookup aliases are no longer part of the active catalogue; historical source records below are retained and remote originals were not modified.
+
+Use the shared Troupe cast for fictional people and animals, and the nature collection for landscape examples. Give a retained one-off an explicit reason, such as a real person in a certificate or the subject of an effect. App marks and product imagery follow their own collections. Search runtime references (including constructed paths and collection consumers) before removing a local file.
+
+## Historical: approved abstract collection
+Four generated backgrounds approved on 2026-09-19. The downloaded PNG originals
+are retained locally in the gitignored media staging directory.
 The approved exports are WebP quality 88 (method 6), preserving source dimensions,
 served from `https://ik.imagekit.io/16u211libb/smoothui/scenes/`.
 
-| Catalog ID / filename | Magnific generation ID | Main uses |
-| --- | --- | --- |
-| `amber-violet.webp` | `rg61Ic3xtc` | Dock wallpaper, SVG mask, coverflow, cursor trail, orbital wheel |
-| `cobalt-pink.webp` | `KL45BDMkqp` | Glass-card artwork, SVG mask, coverflow, cursor trail, orbital wheel |
-| `coral-lavender.webp` | `Xmbd3WOBfo` | Landing metadata preview, scroll article, coverflow, cursor trail, orbital wheel |
-| `cyan-tangerine.webp` | `fHla0cqCDY` | Glass-card background, coverflow, cursor trail, orbital wheel |
+| Catalog ID / filename | Main uses |
+| --- | --- |
+| `amber-violet.webp` | Dock wallpaper, SVG mask, coverflow, cursor trail, orbital wheel |
+| `cobalt-pink.webp` | Glass-card artwork, SVG mask, coverflow, cursor trail, orbital wheel |
+| `coral-lavender.webp` | Landing metadata preview, scroll article, coverflow, cursor trail, orbital wheel |
+| `cyan-tangerine.webp` | Glass-card background, coverflow, cursor trail, orbital wheel |
 
 ## Expanded collection
 
 The final gallery has **95 unique assets**: 12 backgrounds, 8 landscapes, 4 events, 50 people, 18 animals,
 1 card artwork and 2 products. Eight additional generations are documented in
-`media-provenance/expanded-backgrounds.json`, including generation IDs, original
+`media-provenance/expanded-backgrounds.json`, including original
 PNG hashes and 1376 × 768 source dimensions.
 
 All former Abstract, Scenes and Backgrounds assets are retired from the active
@@ -30,7 +35,7 @@ background URLs are retained in `media-provenance/` for rollback.
 
 Imported from the local **Troupe** project (`troupe/assets/people/` and
 `troupe/assets/animals/`), not from external avatar providers. Troupe's
-`SOURCES.md` records these Magnific generations as owned output approved for
+`SOURCES.md` records these generated assets as owned output approved for
 redistribution. All 68 originals remain untouched in Troupe. WebP exports retain
 1024 × 1024 dimensions at quality 88, method 6, totaling 7,692,908 bytes, and live
 in ImageKit folders `smoothui/troupe-people-v2/` and `smoothui/troupe-animals/`.
@@ -68,12 +73,12 @@ single source for both gallery and product-card demo URLs, alt text and names.
 The demo now labels the actual items **Ivory runner** and **Ivory headphones**,
 not a brand claim or perfume.
 
-- Sneaker: Magnific generation `mExmSWqhJQ`, `ivory-sneaker.webp`.
-- Headphones: Magnific generation `ks9kZ5r16B`, `ivory-headphones.webp`.
+- Sneaker: `ivory-sneaker.webp`.
+- Headphones: `ivory-headphones.webp`.
 
-Both Nano Banana 2 Fast generations retain 1024 × 1024 dimensions in WebP quality
+Both generated images retain 1024 × 1024 dimensions in WebP quality
 88, method 6 (161,410 bytes total). Full PNGs remain in local gitignored staging.
-`media-provenance/generated-products.json` records source hashes, generation URLs,
+`media-provenance/generated-products.json` records source hashes,
 dimensions and retired URLs. New filenames were uploaded without overwriting or
 deleting the original JPEGs. The gallery count remains **83**.
 
@@ -84,7 +89,7 @@ deleting the original JPEGs. The gallery count remains **83**.
 the gallery plus docs and canvas HolographicFoil demos. Canonical ID `nymara`
 resolves through `sceneById`; the retired ID is no longer active.
 
-Magnific generation `w4YJhQq7EI` is retained at its full **896 × 1200** source
+The generated card is retained at its full **896 × 1200** source
 size (approximately 3:4), exported as `cards/nymara.webp`, quality 92, method 6,
 149,116 bytes. The full frame, border and printed text are preserved: demos use
 intrinsic image height and width-only ImageKit transforms; gallery thumbnails and
@@ -92,7 +97,7 @@ full previews use `object-contain`, with no thumbnail hover zoom for card art.
 The original foil component, interactive tilt, intensity/pattern controls and
 canvas idle sheen are unchanged.
 
-`media-provenance/nymara-card.json` records generation URL, original PNG hash,
+`media-provenance/nymara-card.json` records the original PNG hash,
 dimensions, export settings and retired source URL. Original files remain intact;
 no remote artwork was overwritten or deleted. Gallery count remains **83**.
 
@@ -127,10 +132,10 @@ All fictional demo/block avatar consumers now draw from the 50 canonical Troupe 
 
 ## Semantic landscape and event scenes
 
-Seven newly generated subject images complement the abstract backgrounds: `alpine-dawn`, `tidal-cove`, `emerald-forest`, `sunrise-yoga`, `supper-club`, `dawn-patrol`, `open-air-cinema`. Phototab icons and Mountains/Sea/Forest labels match the three landscapes. AppleInvites and ExpandableCards share four events and canonical generated hosts; locations describe fictional settings rather than claiming real venues. All seven are new non-overwriting ImageKit files. `media-provenance/semantic-scenes.json` records creation IDs, dimensions, source hashes and conversion; originals remain in `.media-staging/magnific-originals`. Gallery is now 90 unique assets (Landscapes and Events are independent subject categories, not retired stock scenes).
+Seven newly generated subject images complement the abstract backgrounds: `alpine-dawn`, `tidal-cove`, `emerald-forest`, `sunrise-yoga`, `supper-club`, `dawn-patrol`, `open-air-cinema`. Phototab icons and Mountains/Sea/Forest labels match the three landscapes. AppleInvites and ExpandableCards share four events and canonical generated hosts; locations describe fictional settings rather than claiming real venues. All seven are new non-overwriting ImageKit files. `media-provenance/semantic-scenes.json` records dimensions, source hashes and conversion; originals remain in the ignored media staging directory. Gallery is now 90 unique assets (Landscapes and Events are independent subject categories, not retired stock scenes).
 
 ## Stack and metadata landscape expansion
 
-Five additional generated landscapes replace abstract demo subjects: `volcanic-coast`, `terracotta-dunes`, `emerald-terraces`, `glacial-lagoon` in ScrollableCardStack (four docs cards, first three in its unchanged auto-advancing canvas); `turquoise-canyon` in both metadata previews. Active landscape files are served from `smoothui/landscapes-v2/`. The previous files remain at `smoothui/landscapes/` for rollback. Real Eduardo identity/profile links remain unchanged. Metadata explicitly identifies AI generation and links the Magnific creation, not a real photographer. The decorative landing map now contains five abstracts; the metadata subject is a separate shared fixture. Gallery total: 95 unique assets. `media-provenance/stack-metadata-landscapes.json` records originals, hashes, dimensions and non-overwriting uploads.
+Five additional generated landscapes replace abstract demo subjects: `volcanic-coast`, `terracotta-dunes`, `emerald-terraces`, `glacial-lagoon` in ScrollableCardStack (four docs cards, first three in its unchanged auto-advancing canvas); `turquoise-canyon` in both metadata previews. Active landscape files are served from `smoothui/landscapes-v2/`. The previous files remain at `smoothui/landscapes/` for rollback. Real Eduardo identity/profile links remain unchanged. The images are AI-generated, not credited to a photographer. The decorative landing map now contains five abstracts; the metadata subject is a separate shared fixture. Gallery total: 95 unique assets. `media-provenance/stack-metadata-landscapes.json` records originals, hashes, dimensions and non-overwriting uploads.
 
 UI Craft now uses the blue-dominant `cobalt-pink` background with the optional subtle contour layer beneath a neutral content panel. Install selection/copy behavior is unchanged; neutral tokens provide contrast without dimming the artwork. This reuses an existing approved asset, so the gallery stays at 95 images.

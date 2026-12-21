@@ -2,8 +2,9 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { Check } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -51,7 +52,7 @@ const AIApproval = ({
   question,
   resolvedId,
 }: AIApprovalProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [chosenId, setChosenId] = useState<string | null>(resolvedId ?? null);
 
   const chosen = options.find((option) => option.id === chosenId) ?? null;
@@ -68,7 +69,7 @@ const AIApproval = ({
     <motion.div
       className={cn(
         "w-full rounded-xl border border-border bg-background p-3.5",
-        className
+        className,
       )}
       layout={!shouldReduceMotion}
       transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
@@ -91,7 +92,7 @@ const AIApproval = ({
                 "flex items-center gap-2 rounded-lg px-3 py-2 text-sm",
                 chosen.destructive
                   ? "bg-destructive/10 text-destructive"
-                  : "bg-foreground text-background"
+                  : "bg-foreground text-background",
               )}
               initial={
                 shouldReduceMotion
@@ -133,7 +134,7 @@ const AIApproval = ({
                     "flex w-full cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
                     option.destructive
                       ? "border-destructive/30 text-destructive hover:bg-destructive/10"
-                      : "border-border text-foreground hover:bg-muted"
+                      : "border-border text-foreground hover:bg-muted",
                   )}
                   initial={
                     shouldReduceMotion

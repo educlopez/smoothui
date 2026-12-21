@@ -1,0 +1,26 @@
+---
+title: Colour Window
+description: A circular brush restoring the original colours through a monochrome print.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: colour-window
+---
+
+## Usage
+
+```tsx
+import ColourWindow from "@/components/smoothui/colour-window"
+
+<ColourWindow className="aspect-video w-full" src="/photo.webp" alt="Shoreline" />
+```
+
+Use a same-origin or CORS-enabled photo. The radius is a fraction of the shorter edge. Set `paused` to freeze the lens. Child controls stay above the artwork.
+
+## Accessibility
+
+The original image carries the alternative text. The effect stays centred on touch and under reduced motion. Do not rely on hover for essential information.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/colour-window/index.tsx" name="ColourWindowProps" />

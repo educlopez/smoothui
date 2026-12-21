@@ -73,13 +73,13 @@ export default function RichTooltip({
       {icon ?? (preview ? null : <YouTubeIcon />)}
       {href ? (
         <a
-          className="inline-flex items-center gap-1 hover:underline"
+          className="focus-ring inline-flex items-center gap-1 rounded-sm outline-none hover:underline"
           href={href}
           rel="noopener noreferrer"
           target="_blank"
         >
           <span>{title}</span>
-          <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+          <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 opacity-70" />
         </a>
       ) : (
         <span>{title}</span>
@@ -92,8 +92,7 @@ export default function RichTooltip({
       return null;
     }
 
-    const actionClassName =
-      "bg-white text-black hover:bg-white/90 dark:bg-white dark:text-black";
+    const actionClassName = "bg-primary text-primary-foreground hover:bg-muted";
 
     if (actionHref) {
       return (
@@ -144,7 +143,7 @@ export default function RichTooltip({
                 ? { opacity: 1 }
                 : { filter: "blur(0px)", opacity: 1, scale: 1, y: 0 }
             }
-            className="relative rounded-2xl border border-white/10 bg-black px-4 py-3 text-white shadow-xl"
+            className="overlay-surface relative max-w-[min(22rem,var(--radix-popover-content-available-width))] rounded-2xl border border-border bg-popover px-4 py-3 text-popover-foreground"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
@@ -167,21 +166,21 @@ export default function RichTooltip({
             }
           >
             {preview ? (
-              <div className="mb-3 aspect-[8/5] w-[min(16rem,calc(100vw-4rem))] overflow-hidden rounded-lg bg-muted [&>*]:size-full [&>img]:object-cover [&>img]:object-top">
+              <div className="mb-3 aspect-[8/5] w-[min(16rem,calc(100vw-4rem))] max-w-full overflow-hidden rounded-lg bg-muted [&>*]:size-full [&>img]:object-cover [&>img]:object-top">
                 {preview}
               </div>
             ) : null}
             {Title}
             {description ? (
-              <p className="mt-3 max-w-xs text-balance text-base text-white/90 leading-relaxed">
+              <p className="mt-3 max-w-xs text-pretty text-base text-muted-foreground leading-relaxed">
                 {description}
               </p>
             ) : null}
             {meta || Action ? (
               <div className="mt-4 flex items-center justify-between gap-3">
                 {meta ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-white text-xs">
-                    <Clock className="h-3.5 w-3.5" /> {meta}
+                  <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-xs">
+                    <Clock aria-hidden="true" className="h-3.5 w-3.5" /> {meta}
                   </span>
                 ) : (
                   <span />

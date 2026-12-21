@@ -1,6 +1,7 @@
 import {
   BLOCK_CATEGORY_COUNT,
   BLOCK_COUNT,
+  CHART_COUNT,
   COMPONENT_COUNT,
   PRIMITIVE_COUNT,
   TEMPLATE_COUNT,
@@ -9,13 +10,14 @@ import {
 const TOKENS: Record<string, number> = {
   blockCategories: BLOCK_CATEGORY_COUNT,
   blocks: BLOCK_COUNT,
+  charts: CHART_COUNT,
   components: COMPONENT_COUNT,
   primitives: PRIMITIVE_COUNT,
   templates: TEMPLATE_COUNT,
 };
 
 const TOKEN_PATTERN =
-  /\{\{(components|blocks|blockCategories|templates|primitives)\}\}/g;
+  /\{\{(components|charts|blocks|blockCategories|templates|primitives)\}\}/g;
 
 /**
  * Substitutes `{{components}}`-style tokens with the generated counts.
@@ -31,5 +33,5 @@ const TOKEN_PATTERN =
  */
 export const substituteCounts = (value: string): string =>
   value.replace(TOKEN_PATTERN, (_match, token: string) =>
-    String(TOKENS[token] ?? "")
+    String(TOKENS[token] ?? ""),
   );

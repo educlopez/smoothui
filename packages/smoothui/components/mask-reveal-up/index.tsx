@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface MaskRevealUpProps {
   /** Text content. Use "\n" to separate lines, or pass `lines` instead. */
@@ -37,7 +38,7 @@ export default function MaskRevealUp({
 }: MaskRevealUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
 
   const lines = linesProp ?? (children ? children.split("\n") : []);
@@ -54,6 +55,7 @@ export default function MaskRevealUp({
         // biome-ignore lint/suspicious/noArrayIndexKey: lines have no stable id
         <span key={index} style={{ display: "block", overflow: "hidden" }}>
           <motion.span
+            key={shouldReduceMotion ? "static" : "motion"}
             animate={
               play ? { filter: "blur(0px)", opacity: 1, y: 0 } : undefined
             }

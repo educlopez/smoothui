@@ -1,0 +1,32 @@
+---
+title: Thermal Print
+description: Reveal a layout through a thermal impression of its text and images.
+icon: Layers
+dependencies:
+  - motion.dev
+installer: thermal-print
+---
+
+## Usage
+
+```tsx
+import ThermalPrint from "@/components/smoothui/thermal-print"
+
+<ThermalPrint className="aspect-video w-full rounded-xl" replay={version}>
+  <article className="grid size-full place-items-center bg-card text-foreground">New release</article>
+</ThermalPrint>
+```
+
+Change `replay` when the next content is ready. This is a visual reveal, not a loading indicator or a way to conceal private content.
+
+## Rendering
+
+HTML requires a browser with drawable canvas and WebGL2. Use a self-contained, opaque layout with local images. Forms, embedded media, animated subtrees and custom elements are not intended capture sources. Without native capture, a single same-origin cover image can still use the shader. Other layouts keep the original HTML.
+
+## Accessibility
+
+The original DOM provides the accessible content. The visual layer ignores pointer input and yields to focus. Reduced motion skips the effect.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/thermal-print/index.tsx" name="ThermalPrintProps" />

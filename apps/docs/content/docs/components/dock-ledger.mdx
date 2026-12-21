@@ -1,0 +1,21 @@
+---
+title: Dock Ledger
+description: A shortcut dock that expands into a panel with nested destinations and collapses back into the same surface.
+icon: BookOpen
+dependencies:
+  - motion.dev
+installer: dock-ledger
+---
+
+## Usage
+
+Pass shortcut items for the compact dock and menu items for the expanded surface. Add children to an item to open a second level in the same panel rather than in a separate popover.
+
+## Accessibility
+
+Every destination is a labelled button. Keyboard activation transfers focus to the expanded list. Escape returns to the preceding level or closes the dock.
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/dock-ledger/index.tsx"
+  name="DockLedgerProps"
+/>

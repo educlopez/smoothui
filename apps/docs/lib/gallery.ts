@@ -1,3 +1,4 @@
+import chartsMeta from "@docs/content/docs/charts/meta.json";
 import componentsMeta from "@docs/content/docs/components/meta.json";
 import primitivesMeta from "@docs/content/docs/primitives/meta.json";
 import { getBundleSize } from "@docs/lib/bundle-size";
@@ -72,15 +73,19 @@ const getCategoriesFromPages = (pages: readonly string[]): string[] => {
 export const getCategories = (): string[] =>
   getCategoriesFromPages(componentsMeta.pages);
 
+/** Chart groups in sidebar order (Cartesian, Comparison, …). */
+export const getChartCategories = (): string[] =>
+  getCategoriesFromPages(chartsMeta.pages);
+
 /** Full primitive categories including planned Base UI coverage. */
 export const getPrimitiveCategories = (): string[] => [
   ...PRIMITIVE_CATEGORY_ORDER,
 ];
 
 const getGalleryForSection = (
-  sectionPrefix: "components/" | "primitives/",
+  sectionPrefix: "charts/" | "components/" | "primitives/",
   pages: readonly string[],
-  fallbackDescription: string
+  fallbackDescription: string,
 ): GalleryComponentMeta[] => {
   const allPages = source.getPages();
   const categoryMap = buildCategoryMap(pages);
@@ -124,8 +129,15 @@ export const getGalleryComponents = (): GalleryComponentMeta[] =>
   getGalleryForSection(
     "components/",
     componentsMeta.pages,
-    "A SmoothUI component"
+    "A SmoothUI component",
   );
+
+/**
+ * Charts under /docs/charts. Same card shape as components: posters and clips
+ * are keyed by slug, so a chart reuses the component poster pipeline.
+ */
+export const getGalleryCharts = (): GalleryComponentMeta[] =>
+  getGalleryForSection("charts/", chartsMeta.pages, "A SmoothUI chart");
 
 /**
  * Owned primitives under /docs/primitives, plus planned Base UI entries
@@ -135,12 +147,12 @@ export const getGalleryPrimitives = (): GalleryComponentMeta[] => {
   const shipped = getGalleryForSection(
     "primitives/",
     primitivesMeta.pages,
-    "A SmoothUI primitive"
+    "A SmoothUI primitive",
   );
   const shippedSlugs = new Set(shipped.map((item) => item.slug));
 
   const planned: GalleryComponentMeta[] = PRIMITIVES_INVENTORY.filter(
-    (item) => item.status === "planned" && !shippedSlugs.has(item.slug)
+    (item) => item.status === "planned" && !shippedSlugs.has(item.slug),
   ).map((item) => ({
     category: item.category,
     description: item.description,
@@ -151,7 +163,7 @@ export const getGalleryPrimitives = (): GalleryComponentMeta[] => {
   }));
 
   const inventoryBySlug = new Map(
-    PRIMITIVES_INVENTORY.map((item) => [item.slug, item])
+    PRIMITIVES_INVENTORY.map((item) => [item.slug, item]),
   );
   const merged = shipped.map((item) => {
     const inv = inventoryBySlug.get(item.slug);

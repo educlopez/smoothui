@@ -1,0 +1,27 @@
+---
+title: Reaction Picker
+description: A single reaction opens into a compact spring-loaded icon palette.
+icon: Sparkles
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: reaction-picker
+---
+
+## Usage
+
+```tsx
+import ReactionPicker from "@/components/smoothui/reaction-picker"
+
+<ReactionPicker />
+```
+
+Listen for the selected reaction with onReaction. Use onTint for the six color choices. The palette uses 24 Lucide icons rather than platform-dependent glyphs.
+
+## Accessibility
+
+Tab through labeled buttons. Escape restores focus and reduced motion skips the opening spring.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/reaction-picker/index.tsx" name="ReactionPickerProps" />

@@ -1,62 +1,41 @@
 "use client";
 
-import FloatInput from "@repo/smoothui/components/float-input";
+import FloatInput, {
+  type FloatInputProps,
+} from "@repo/smoothui/components/float-input";
 import { Lock, Mail, User } from "lucide-react";
-import { useState } from "react";
 
-const EmailDemo = () => {
-  const [email, setEmail] = useState("");
+const scene = (props: FloatInputProps) => (
+  <FloatInput className="w-full max-w-xs" {...props} />
+);
 
-  return (
-    <div className="flex items-center justify-center p-8">
-      <div className="w-full max-w-sm">
-        <FloatInput
-          icon={<Mail className="h-4 w-4 text-gray-400" />}
-          label="Email Address"
-          onChange={setEmail}
-          placeholder="Enter your email"
-          value={email}
-        />
-      </div>
-    </div>
-  );
-};
-
-const UsernameDemo = () => {
-  const [username, setUsername] = useState("");
-
-  return (
-    <div className="flex items-center justify-center p-8">
-      <div className="w-full max-w-sm">
-        <FloatInput
-          icon={<User className="h-4 w-4 text-gray-400" />}
-          label="Username"
-          onChange={setUsername}
-          placeholder="Choose a username"
-          value={username}
-        />
-      </div>
-    </div>
-  );
-};
-
-const PasswordDemo = () => {
-  const [password, setPassword] = useState("");
-
-  return (
-    <div className="flex items-center justify-center p-8">
-      <div className="w-full max-w-sm">
-        <FloatInput
-          icon={<Lock className="h-4 w-4 text-gray-400" />}
-          label="Password"
-          onChange={setPassword}
-          placeholder="Enter your password"
-          value={password}
-        />
-      </div>
-    </div>
-  );
-};
+const EmailDemo = () =>
+  scene({
+    autoComplete: "email",
+    icon: <Mail />,
+    label: "Email address",
+    name: "email",
+    placeholder: "alex@example.com",
+    required: true,
+    type: "email",
+  });
+const UsernameDemo = () =>
+  scene({
+    autoComplete: "username",
+    icon: <User />,
+    label: "Username",
+    name: "username",
+    placeholder: "alex",
+  });
+const PasswordDemo = () =>
+  scene({
+    autoComplete: "current-password",
+    icon: <Lock />,
+    label: "Password",
+    name: "password",
+    placeholder: "Enter your password",
+    type: "password",
+  });
 
 export const demoScenes = {
   Email: EmailDemo,
@@ -65,6 +44,4 @@ export const demoScenes = {
   Username: UsernameDemo,
 };
 
-export default function FloatInputDemo() {
-  return <EmailDemo />;
-}
+export default EmailDemo;

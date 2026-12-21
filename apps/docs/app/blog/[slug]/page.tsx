@@ -2,9 +2,10 @@ import { ArticleSchema } from "@docs/components/article-schema";
 import { PostCover } from "@docs/components/post-cover";
 import { RelatedPosts } from "@docs/components/related-posts";
 import { ShareButtons } from "@docs/components/share-buttons";
-import { blogCoverImage } from "@docs/lib/blog-cover";
 import { blogSource, formatDate, getReadingTime } from "@docs/lib/blog-source";
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { createMetadata } from "@docs/lib/metadata";
+import { getBlogPageImage } from "@docs/lib/source";
 import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import { DocsBody } from "fumadocs-ui/page";
@@ -156,7 +157,7 @@ export async function generateMetadata({
     });
   }
 
-  const image = blogCoverImage(post.url);
+  const image = getBlogPageImage(slug).url;
 
   return createMetadata({
     alternates: {
@@ -178,7 +179,8 @@ export async function generateMetadata({
 }
 
 export function generateStaticParams() {
-  return blogSource.getPages().map((page) => ({
-    slug: page.slugs[0],
-  }));
+  return sampleStaticParams(
+    blogSource.getPages().map((page) => ({ slug: page.slugs[0] })),
+    ({ slug }) => slug,
+  );
 }

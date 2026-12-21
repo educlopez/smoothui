@@ -34,7 +34,7 @@ const ChatTemplate = ({
   defaultConversationId,
 }: ChatTemplateProps) => {
   const [activeId, setActiveId] = useState(
-    defaultConversationId ?? conversations[0]?.id ?? NEW_CHAT_ID
+    defaultConversationId ?? conversations[0]?.id ?? NEW_CHAT_ID,
   );
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   // Narrow screens have no column for the list, so it arrives as a drawer.
@@ -49,7 +49,7 @@ const ChatTemplate = ({
     if (isDrawerOpen) {
       returnFocusRef.current = document.activeElement as HTMLElement | null;
       const firstFocusable = drawerRef.current?.querySelector<HTMLElement>(
-        "button, [href], input, [tabindex]:not([tabindex='-1'])"
+        "button, [href], input, [tabindex]:not([tabindex='-1'])",
       );
       (firstFocusable ?? drawerRef.current)?.focus();
       return;
@@ -71,14 +71,14 @@ const ChatTemplate = ({
   };
 
   const active = conversations.find(
-    (conversation) => conversation.id === activeId
+    (conversation) => conversation.id === activeId,
   );
 
   return (
     <div
       className={cn(
         "relative flex h-full min-h-0 w-full overflow-hidden bg-background text-foreground",
-        className
+        className,
       )}
     >
       {/* Collapses to an icon rail rather than disappearing, so navigation stays
@@ -123,7 +123,7 @@ const ChatTemplate = ({
               animate={{ opacity: 1, x: 0 }}
               aria-label="Conversations"
               aria-modal="true"
-              className="absolute inset-y-0 left-0 z-30 flex outline-none md:hidden"
+              className="absolute inset-y-0 left-0 z-30 flex outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:hidden"
               exit={
                 shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: "-100%" }
               }

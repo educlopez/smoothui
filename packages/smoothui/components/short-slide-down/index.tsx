@@ -1,8 +1,9 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface ShortSlideDownProps {
   className?: string;
@@ -27,15 +28,18 @@ export default function ShortSlideDown({
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [wordCount, setWordCount] = useState(1);
   const [exiting, setExiting] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
+  const [holdInitialPhrase, setHoldInitialPhrase] =
+    useState(shouldReduceMotion);
 
   const currentPhrase = phrases[phraseIndex] ?? "";
   const words = currentPhrase.split(" ");
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: words.length drives the build schedule
   useEffect(() => {
-    if (shouldReduceMotion) {
+    if (shouldReduceMotion || holdInitialPhrase) {
       const holdId = setTimeout(() => {
+        setHoldInitialPhrase(false);
         setPhraseIndex((prev) => (prev + 1) % phrases.length);
       }, interval);
       return () => clearTimeout(holdId);
@@ -50,18 +54,20 @@ export default function ShortSlideDown({
       buildTimers.push(
         setTimeout(() => {
           setWordCount(i + 1);
-        }, i * 500)
+        }, i * 500),
       );
     }
 
     const totalBuild = (words.length - 1) * 500 + 360;
     const holdId = setTimeout(() => {
       setExiting(true);
-      setTimeout(() => {
-        setPhraseIndex((prev) => (prev + 1) % phrases.length);
-        setWordCount(1);
-        setExiting(false);
-      }, 320 + 180);
+      buildTimers.push(
+        setTimeout(() => {
+          setPhraseIndex((prev) => (prev + 1) % phrases.length);
+          setWordCount(1);
+          setExiting(false);
+        }, 320 + 180),
+      );
     }, totalBuild + interval);
 
     buildTimers.push(holdId);
@@ -70,9 +76,17 @@ export default function ShortSlideDown({
         clearTimeout(t);
       }
     };
-  }, [phraseIndex, phrases.length, interval, shouldReduceMotion, words.length]);
+  }, [
+    phraseIndex,
+    phrases.length,
+    interval,
+    shouldReduceMotion,
+    holdInitialPhrase,
+    words.length,
+  ]);
 
-  const visibleWords = shouldReduceMotion ? words : words.slice(0, wordCount);
+  const visibleWords =
+    shouldReduceMotion || holdInitialPhrase ? words : words.slice(0, wordCount);
   const restingAnimate = shouldReduceMotion
     ? { opacity: 1 }
     : { filter: "blur(0px)", opacity: 1, scale: 1, y: 0 };
@@ -92,7 +106,9 @@ export default function ShortSlideDown({
       <AnimatePresence mode="popLayout">
         {visibleWords.map((word, i) => (
           <motion.span
-            animate={exiting ? exitAnimate : restingAnimate}
+            animate={
+              exiting && !shouldReduceMotion ? exitAnimate : restingAnimate
+            }
             initial={
               shouldReduceMotion
                 ? { opacity: 1 }
@@ -100,7 +116,7 @@ export default function ShortSlideDown({
             }
             // biome-ignore lint/suspicious/noArrayIndexKey: word position is the stable identity within a phrase
             key={`${phraseIndex}-${i}`}
-            layout
+            layout={!shouldReduceMotion}
             style={{ display: "block" }}
             transition={
               shouldReduceMotion

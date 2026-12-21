@@ -19,8 +19,8 @@ installer: wallet-card
 - **A stack that recedes with perspective.** Inactive cards tilt away on `rotateX` inside a 1400px perspective container, and selecting one lifts it toward the viewer on `translateZ` with a spring, rather than merely scaling it up.
 - **An intentional masked state.** Hiding the balance keeps the currency symbol and swaps the digits for a fixed run of dots at reduced opacity with wider tracking, so it reads as a deliberate choice rather than missing data. Each glyph still blurs in and out per character.
 - Keyboard-operable account switching with roving tabindex.
-- Money formatting via `Intl.NumberFormat`, including symbol extraction through `formatToParts` — no manual string math.
-- Reduced-motion support via `useReducedMotion`.
+- Money formatting via `Intl.NumberFormat`. Set `locale` from your app's locale on both the server and client, or omit it for the default `en-US`.
+- Server-rendered cards are readable without animation; animation is enabled after hydration when motion is allowed.
 
 ## Scope
 
@@ -54,7 +54,7 @@ Card surfaces are Tailwind classes on `gradient`, so you can style each card ind
 |-----------|---------|---------|
 | `role="listbox"` | Card stack container | Identifies the stack as a single-select list |
 | `role="option"` + `aria-selected` | Each card | Marks the active account for assistive tech |
-| `aria-label` | Balance figure | Announces "Balance hidden" or the formatted amount instead of raw dot/character glyphs |
+| Visually hidden text | Balance figure | Exposes "Balance hidden" or the formatted amount instead of individual decorative characters |
 | `aria-hidden="true"` | Chip, contactless glyph, network mark, grain, sheen | Hides the decorative card construction from assistive technology |
 | `role="img"` + `aria-label` | Avatar | Gives each member avatar an accessible name |
 | `aria-expanded` / `aria-controls` | Overflow "+N" button | Exposes the disclosure state and target list |
@@ -71,7 +71,7 @@ Card surfaces are Tailwind classes on `gradient`, so you can style each card ind
 
 ### Screen Reader
 
-- The balance is exposed as a single accessible string via `aria-label` on its container, while the animated per-character glyphs are marked `aria-hidden`, so screen readers never read out dots or blur-in characters individually.
+- The balance is exposed as a single visually hidden string; the animated characters are marked `aria-hidden`.
 - The hide/show toggle announces its state through `aria-pressed` and a text label that switches between "Hide balance" and "Show balance".
 
 ### Reduced Motion

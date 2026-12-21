@@ -9,9 +9,8 @@ const avatars = somePeople(8).map((person) => ({
 }));
 
 const AnimatedAvatarGroupDemo = () => (
-  <div className="flex min-h-[300px] flex-col items-center justify-center gap-12">
-    <AnimatedAvatarGroup avatars={avatars} />
-    <AnimatedAvatarGroup avatars={avatars} maxVisible={6} size={48} />
+  <div className="flex w-full justify-center px-4">
+    <AnimatedAvatarGroup avatars={avatars} maxVisible={5} size={48} />
   </div>
 );
 

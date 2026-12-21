@@ -27,7 +27,7 @@ const members: WalletMember[] = [{ id: "ada", name: "Ada Lovelace" }];
 describe("WalletCard", () => {
   it("renders without throwing", () => {
     const { container } = render(
-      <WalletCard accounts={accounts} members={members} />
+      <WalletCard accounts={accounts} members={members} />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -37,9 +37,24 @@ describe("WalletCard", () => {
     expect(container).toBeInTheDocument();
   });
 
+  it("uses the supplied locale for the labelled balance", () => {
+    const { container } = render(
+      <WalletCard accounts={accounts} locale="es-ES" />,
+    );
+    const amount = new Intl.NumberFormat("es-ES", {
+      currency: "USD",
+      style: "currency",
+    }).format(accounts[0].balance);
+    expect(
+      Array.from(container.querySelectorAll(".sr-only")).find(
+        (element) => element.textContent === amount,
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <WalletCard accounts={accounts} members={members} />
+      <WalletCard accounts={accounts} members={members} />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

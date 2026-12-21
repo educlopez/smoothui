@@ -7,30 +7,13 @@ dependencies:
 installer: cursor-follow
 ---
 
-## Features
+## Usage
 
-- Tracks pointer with spring animation
-- Blend/blur styling options
-- Performance-aware updates
-- Easy theming
+Wrap the surface that owns the cursor. Add `data-cursor-text` to an element to reveal a label when a mouse enters it. Nested content inherits that label until the pointer leaves the annotated element.
 
 ## Accessibility
 
-### ARIA Attributes
-
-| Attribute | Element | Purpose |
-|-----------|---------|---------|
-| `role="application"` | Container | Indicates the region is an interactive application widget |
-| `tabIndex={0}` | Container | Makes the container focusable for keyboard/focus events |
-
-### Screen Reader
-
-- The component listens to `onFocus` and `onBlur` events in addition to mouse events, allowing `data-cursor-text` content to be triggered by focus.
-- The cursor bubble itself is purely decorative and uses `pointer-events: none`, so it does not interfere with assistive technology.
-
-### Reduced Motion
-
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the cursor bubble appears instantly without scale or opacity entrance animations. The spring-based position tracking still operates via motion values.
+The decoration is ignored by assistive technology and does not add a focus stop. Keep the same information visible in captions or accessible names. Touch and reduced-motion visitors keep the native pointer behavior; no follower is rendered.
 
 ## Props
 

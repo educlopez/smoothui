@@ -50,6 +50,8 @@ export interface DigitRollProps {
   format?: Intl.NumberFormatOptions;
   /** Visible label rendered above the field */
   label?: string;
+  /** Locale shared by the server and client. Defaults to en-US. */
+  locale?: string;
   /** Maximum allowed value */
   max?: number;
   /** Minimum allowed value */
@@ -82,7 +84,7 @@ const isDigitChar = (char: string) => DIGIT_CHAR_REGEX.test(char);
 const parseRawValue = (
   text: string,
   prefix?: string,
-  suffix?: string
+  suffix?: string,
 ): number | null => {
   let cleaned = text.trim();
   if (prefix && cleaned.startsWith(prefix)) {
@@ -175,6 +177,7 @@ const DigitRoll = ({
   disabled = false,
   label,
   className,
+  locale = "en-US",
 }: DigitRollProps) => {
   const shouldReduceMotion = !!useReducedMotion();
   const reactId = useId();
@@ -200,18 +203,28 @@ const DigitRoll = ({
 
   const numberFormatter = useMemo(
     () =>
-      new Intl.NumberFormat(undefined, {
+      new Intl.NumberFormat(locale, {
         maximumFractionDigits: precision,
         minimumFractionDigits: precision,
         ...format,
       }),
-    [precision, format]
+    [locale, precision, format],
   );
 
   const formattedText = useMemo(
     () => numberFormatter.format(value),
-    [numberFormatter, value]
+    [numberFormatter, value],
   );
+  const { decimal, group } = useMemo(() => {
+    const parts = numberFormatter.formatToParts(1234.5);
+    const fallback = new Intl.NumberFormat(locale).formatToParts(1.5);
+    return {
+      decimal:
+        [...parts, ...fallback].find((part) => part.type === "decimal")
+          ?.value ?? ".",
+      group: parts.find((part) => part.type === "group")?.value,
+    };
+  }, [locale, numberFormatter]);
 
   useEffect(() => {
     lastValueRef.current = value;
@@ -258,11 +271,18 @@ const DigitRoll = ({
       setIsEditing(false);
       setIsInvalid(false);
     },
-    [isControlled, min, max, precision, onValueChange]
+    [isControlled, min, max, precision, onValueChange],
   );
 
   const commitFromText = useCallback(() => {
-    const parsed = parseRawValue(rawInputValue, prefix, suffix);
+    const ungrouped = group
+      ? rawInputValue.replaceAll(group, "")
+      : rawInputValue;
+    const parsed = parseRawValue(
+      ungrouped.replace(decimal, "."),
+      prefix,
+      suffix,
+    );
     if (parsed === null) {
       setIsInvalid(true);
       setIsEditing(false);
@@ -270,15 +290,26 @@ const DigitRoll = ({
       return;
     }
     applyValue(parsed, { clamp: clampOnBlur });
-  }, [rawInputValue, prefix, suffix, formattedText, clampOnBlur, applyValue]);
+  }, [
+    rawInputValue,
+    group,
+    decimal,
+    prefix,
+    suffix,
+    formattedText,
+    clampOnBlur,
+    applyValue,
+  ]);
 
   const handleFocus = () => {
     setIsEditing(true);
-    setRawInputValue(formattedText);
+    setRawInputValue(String(value).replace(".", decimal));
   };
 
   const handleBlur = () => {
-    commitFromText();
+    if (isEditing) {
+      commitFromText();
+    }
   };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -330,7 +361,9 @@ const DigitRoll = ({
         break;
       case "Enter":
         event.preventDefault();
-        commitFromText();
+        if (isEditing) {
+          commitFromText();
+        }
         break;
       default:
         break;
@@ -338,7 +371,12 @@ const DigitRoll = ({
   };
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLInputElement>) => {
-    if (!scrub || disabled) {
+    if (
+      !scrub ||
+      disabled ||
+      event.button !== 0 ||
+      event.pointerType === "touch"
+    ) {
       return;
     }
     scrubRef.current = {
@@ -360,7 +398,7 @@ const DigitRoll = ({
       }
       state.active = true;
       setIsScrubbing(true);
-      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.setPointerCapture?.(event.pointerId);
     }
     event.preventDefault();
     const steps = Math.trunc(deltaX / SCRUB_STEP_PX);
@@ -368,10 +406,10 @@ const DigitRoll = ({
   };
 
   const handlePointerUp = (event: ReactPointerEvent<HTMLInputElement>) => {
-    if (scrubRef.current?.active) {
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
-      setIsScrubbing(false);
     }
+    setIsScrubbing(false);
     scrubRef.current = null;
   };
 
@@ -397,11 +435,11 @@ const DigitRoll = ({
       <motion.div
         animate={shakeControls}
         className={cn(
-          "relative flex h-10 items-center overflow-hidden rounded-lg border border-border bg-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background",
+          "relative flex h-10 items-center overflow-hidden rounded-lg border border-border bg-background",
           isInvalid && "border-destructive",
           disabled && "cursor-not-allowed opacity-50",
           scrub && !disabled && !isScrubbing && "cursor-ew-resize",
-          isScrubbing && "cursor-ew-resize"
+          isScrubbing && "cursor-ew-resize",
         )}
       >
         <div
@@ -439,7 +477,7 @@ const DigitRoll = ({
           aria-valuemin={Number.isFinite(min) ? min : undefined}
           aria-valuenow={value}
           aria-valuetext={formattedText}
-          className="absolute inset-0 h-full w-full bg-transparent px-3 text-transparent outline-none"
+          className="focus-ring absolute inset-0 h-full w-full bg-transparent px-3 text-base text-transparent outline-none focus-visible:ring-inset md:text-sm"
           disabled={disabled}
           id={inputId}
           inputMode="decimal"
@@ -448,6 +486,8 @@ const DigitRoll = ({
           onFocus={handleFocus}
           onKeyDown={handleKeyDown}
           onPointerDown={handlePointerDown}
+          onLostPointerCapture={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           role="spinbutton"

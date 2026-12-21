@@ -1,124 +1,97 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { DURATION, EASE_OUT } from "../../lib/animation";
 
-const STAGGER_DELAY = 50;
+const STAGGER_DELAY = 35;
+const DIGIT = /^\d$/;
 
 export interface PriceFlowProps {
   className?: string;
+  /** Number to display and roll to. */
   value: number;
 }
 
-const animateDigit = (
-  prevElement: HTMLElement | null,
-  nextElement: HTMLElement | null,
-  isIncreasing: boolean
-) => {
-  if (prevElement === null || nextElement === null) {
-    return;
+const format = (value: number) =>
+  value.toString().padStart(value < 0 ? 1 : 2, "0");
+
+export default function PriceFlow({ value, className }: PriceFlowProps) {
+  const [values, setValues] = useState({ current: value, previous: value });
+  if (value !== values.current) {
+    setValues({ current: value, previous: values.current });
   }
+  const stage = useRef<HTMLSpanElement>(null);
+  const current = format(value);
+  const previous = format(values.previous).padStart(current.length, " ");
+  const offset = Math.max(0, previous.length - current.length);
 
-  if (isIncreasing) {
-    prevElement.classList.add("slide-out-up");
-    nextElement.classList.add("slide-in-up");
-  } else {
-    prevElement.classList.add("slide-out-down");
-    nextElement.classList.add("slide-in-down");
-  }
-
-  const handleAnimationEnd = () => {
-    prevElement.classList.remove("slide-out-up", "slide-out-down");
-    nextElement.classList.remove("slide-in-up", "slide-in-down");
-    prevElement.removeEventListener("animationend", handleAnimationEnd);
-  };
-
-  prevElement.addEventListener("animationend", handleAnimationEnd);
-};
-
-export default function PriceFlow({ value, className = "" }: PriceFlowProps) {
-  const [prevValue, setPrevValue] = useState(value);
-
-  // Create refs for each digit position (tens and ones)
-  const prevTensRef = useRef<HTMLElement>(null);
-  const nextTensRef = useRef<HTMLElement>(null);
-  const prevOnesRef = useRef<HTMLElement>(null);
-  const nextOnesRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (value === prevValue) {
+  useLayoutEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (value === values.previous || media.matches || !stage.current) {
       return;
     }
-
-    const prevTens = prevTensRef.current;
-    const nextTens = nextTensRef.current;
-    const prevOnes = prevOnesRef.current;
-    const nextOnes = nextOnesRef.current;
-
-    const prevTensValue = Math.floor(prevValue / 10);
-    const currentTensValue = Math.floor(value / 10);
-    const tensChanged = currentTensValue !== prevTensValue;
-
-    if (tensChanged && prevTens && nextTens) {
-      const isTensIncreasing = currentTensValue > prevTensValue;
-      animateDigit(prevTens, nextTens, isTensIncreasing);
-    }
-
-    const prevOnesValue = prevValue % 10;
-    const currentOnesValue = value % 10;
-    const onesChanged = currentOnesValue !== prevOnesValue;
-
-    if (onesChanged && prevOnes && nextOnes) {
-      const isOnesIncreasing = currentOnesValue > prevOnesValue;
-      setTimeout(() => {
-        animateDigit(prevOnes, nextOnes, isOnesIncreasing);
-      }, STAGGER_DELAY);
-    }
-
-    setPrevValue(value);
-  }, [value, prevValue]);
-
-  const formatValue = (val: number) => val.toString().padStart(2, "0");
-
-  const prevFormatted = formatValue(prevValue);
-  const currentFormatted = formatValue(value);
+    const direction = value > values.previous ? 1 : -1;
+    const animations = Array.from(
+      stage.current.querySelectorAll<HTMLElement>("[data-roll]"),
+    )
+      .filter((element) => typeof element.animate === "function")
+      .map((element, index) => {
+        const incoming = element.dataset.roll === "in";
+        const hidden = {
+          opacity: 0,
+          transform: `translateY(${direction * (incoming ? 100 : -100)}%)`,
+        };
+        const visible = { opacity: 1, transform: "translateY(0)" };
+        return element.animate(
+          incoming ? [hidden, visible] : [visible, hidden],
+          {
+            delay: Math.min(Math.floor(index / 2) * STAGGER_DELAY, 105),
+            duration: DURATION.default * 1000,
+            easing: `cubic-bezier(${EASE_OUT.join(",")})`,
+            fill: "backwards",
+          },
+        );
+      });
+    const cancel = () => {
+      for (const animation of animations) {
+        animation.cancel();
+      }
+    };
+    media.addEventListener("change", cancel);
+    return () => {
+      media.removeEventListener("change", cancel);
+      cancel();
+    };
+  }, [value, values.previous]);
 
   return (
-    <span className={cn("relative inline-flex items-center", className)}>
-      <span className="relative inline-block overflow-hidden">
-        {/* Tens digit */}
-        <span
-          className="absolute inset-0 flex items-center justify-center"
-          ref={prevTensRef}
-          style={{ transform: "translateY(-100%)" }}
-        >
-          {prevFormatted[0]}
-        </span>
-        <span
-          className="flex items-center justify-center"
-          ref={nextTensRef}
-          style={{ transform: "translateY(0%)" }}
-        >
-          {currentFormatted[0]}
-        </span>
-      </span>
-
-      <span className="relative inline-block overflow-hidden">
-        {/* Ones digit */}
-        <span
-          className="absolute inset-0 flex items-center justify-center"
-          ref={prevOnesRef}
-          style={{ transform: "translateY(-100%)" }}
-        >
-          {prevFormatted[1]}
-        </span>
-        <span
-          className="flex items-center justify-center"
-          ref={nextOnesRef}
-          style={{ transform: "translateY(0%)" }}
-        >
-          {currentFormatted[1]}
-        </span>
+    <span
+      className={cn(
+        "relative inline-flex items-center tabular-nums",
+        className,
+      )}
+    >
+      <span className="sr-only">{current}</span>
+      <span aria-hidden="true" className="inline-flex" ref={stage}>
+        {Array.from(current, (char, index) => {
+          const old = previous[index + offset];
+          const roll = old !== char && DIGIT.test(char);
+          return (
+            <span
+              className="relative inline-grid overflow-hidden"
+              // biome-ignore lint/suspicious/noArrayIndexKey: slots track position, not character identity
+              key={current.length - index}
+            >
+              {roll && DIGIT.test(old) ? (
+                <span className="absolute inset-0 opacity-0" data-roll="out">
+                  {old}
+                </span>
+              ) : null}
+              <span data-roll={roll ? "in" : undefined}>{char}</span>
+            </span>
+          );
+        })}
       </span>
     </span>
   );

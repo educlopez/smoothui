@@ -54,7 +54,7 @@ interface MenuPosition {
  */
 const positionOf = (
   rect: DOMRect,
-  menuHeight = MENU_MAX_HEIGHT
+  menuHeight = MENU_MAX_HEIGHT,
 ): MenuPosition => {
   const spaceBelow = window.innerHeight - rect.bottom - VIEWPORT_PAD;
   const spaceAbove = rect.top - VIEWPORT_PAD;
@@ -64,7 +64,7 @@ const positionOf = (
   if (openUp) {
     const maxHeight = Math.max(
       80,
-      Math.min(MENU_MAX_HEIGHT, spaceAbove - DROPDOWN_OFFSET)
+      Math.min(MENU_MAX_HEIGHT, spaceAbove - DROPDOWN_OFFSET),
     );
     return {
       bottom: window.innerHeight - rect.top + DROPDOWN_OFFSET,
@@ -78,7 +78,7 @@ const positionOf = (
 
   const maxHeight = Math.max(
     80,
-    Math.min(MENU_MAX_HEIGHT, spaceBelow - DROPDOWN_OFFSET)
+    Math.min(MENU_MAX_HEIGHT, spaceBelow - DROPDOWN_OFFSET),
   );
   return {
     bottom: null,
@@ -139,7 +139,7 @@ export default function Select({
         ref.current = node;
       }
     },
-    [ref]
+    [ref],
   );
   const wrapperRef = useRef<HTMLDivElement>(null);
   const portalRef = useRef<HTMLDivElement>(null);
@@ -152,7 +152,7 @@ export default function Select({
       return;
     }
     setPosition(
-      positionOf(triggerRef.current.getBoundingClientRect(), measuredHeight)
+      positionOf(triggerRef.current.getBoundingClientRect(), measuredHeight),
     );
   }, []);
 
@@ -181,7 +181,7 @@ export default function Select({
       : undefined;
 
   const selectedLabel = allOptions.find(
-    (opt) => opt.value === selectedValue
+    (opt) => opt.value === selectedValue,
   )?.label;
 
   // ---------------------------------------------------------------------------
@@ -201,7 +201,7 @@ export default function Select({
       setFocusedIndex(-1);
       triggerRef.current?.focus();
     },
-    [controlledValue, onValueChange]
+    [controlledValue, onValueChange],
   );
 
   const handleToggle = useCallback(() => {
@@ -294,12 +294,12 @@ export default function Select({
       } else if (event.key === "ArrowDown") {
         event.preventDefault();
         setFocusedIndex((prev) =>
-          prev < allOptions.length - 1 ? prev + 1 : 0
+          prev < allOptions.length - 1 ? prev + 1 : 0,
         );
       } else if (event.key === "ArrowUp") {
         event.preventDefault();
         setFocusedIndex((prev) =>
-          prev > 0 ? prev - 1 : allOptions.length - 1
+          prev > 0 ? prev - 1 : allOptions.length - 1,
         );
       } else if (event.key === "Enter" && focusedIndex >= 0) {
         event.preventDefault();
@@ -352,13 +352,13 @@ export default function Select({
         <button
           aria-selected={isSelected}
           className={cn(
-            "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-left text-sm outline-hidden",
+            "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-left text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
             "transition-colors",
             opt.disabled
               ? "pointer-events-none opacity-50"
               : "hover:bg-muted hover:text-foreground",
             isFocused && "bg-muted text-foreground",
-            isSelected && "font-medium"
+            isSelected && "font-medium",
           )}
           disabled={opt.disabled}
           id={optionId(itemIndex)}
@@ -427,7 +427,7 @@ export default function Select({
             className={cn(
               "overlay-surface fixed z-[60] overflow-hidden rounded-md border bg-popover text-popover-foreground",
               openUp ? "origin-bottom" : "origin-top",
-              contentClassName
+              contentClassName,
             )}
             exit={
               shouldReduceMotion
@@ -532,7 +532,7 @@ export default function Select({
           className={cn(
             "state-transition focus-ring flex w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text-muted-foreground",
             size === "default" ? "h-9" : "h-8",
-            className
+            className,
           )}
           data-placeholder={!selectedLabel || undefined}
           disabled={disabled}
@@ -544,7 +544,7 @@ export default function Select({
           <span
             className={cn(
               "line-clamp-1 flex items-center gap-2 text-left",
-              !selectedLabel && "text-muted-foreground"
+              !selectedLabel && "text-muted-foreground",
             )}
           >
             {selectedLabel ?? placeholder}

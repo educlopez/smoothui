@@ -2,6 +2,7 @@
 
 import GlassCard from "@repo/smoothui/components/glass-card";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
+import { natureScene } from "@smoothui/data/scenes";
 import {
   Pause,
   Play,
@@ -14,8 +15,8 @@ import { useState } from "react";
 
 const PROGRESS = 42;
 
-const PHOTO =
-  "url(https://ik.imagekit.io/16u211libb/smoothui/scenes/cyan-tangerine.webp?tr=w-1200,h-800,f-auto) center/cover no-repeat";
+const PHOTO = `url(${natureScene("tidal-cove").src}) center/cover no-repeat`;
+const COVER = `url(${natureScene("glacial-lagoon").src})`;
 /** Saturated gradient over the right two thirds — the diagonal seam it forms
  * with the photo is the first hard edge the rim has to bend. */
 const VIVID =
@@ -60,7 +61,8 @@ const GlassCardDemo = () => {
           <div className="flex items-center gap-3">
             <div
               aria-hidden="true"
-              className="size-14 shrink-0 rounded-lg bg-[url(https://ik.imagekit.io/16u211libb/smoothui/scenes/cobalt-pink.webp?tr=w-160,h-160,f-auto)] bg-center bg-cover ring-1 ring-white/25 ring-inset"
+              className="size-14 shrink-0 rounded-lg bg-center bg-cover ring-1 ring-white/25 ring-inset"
+              style={{ backgroundImage: COVER }}
             />
             <div className="min-w-0 flex-1">
               <p

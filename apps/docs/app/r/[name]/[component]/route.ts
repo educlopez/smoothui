@@ -1,3 +1,4 @@
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { LEGACY_REGISTRY_NAMES } from "@docs/lib/legacy-registry";
 import { getAllPackageNames } from "@docs/lib/package";
 import { getRegistryPackageResponse } from "@docs/lib/registry-response";
@@ -30,7 +31,7 @@ export const GET = async (_: NextRequest, { params }: StyleRegistryParams) => {
   if (isAriaStyle(style)) {
     return NextResponse.json(
       { error: UNSUPPORTED_ARIA_STYLE_ERROR },
-      { status: 404 }
+      { status: 404 },
     );
   }
 
@@ -41,7 +42,7 @@ export const GET = async (_: NextRequest, { params }: StyleRegistryParams) => {
   if (!component.endsWith(".json")) {
     return NextResponse.json(
       { error: "Component must end with .json" },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -53,7 +54,7 @@ export const GET = async (_: NextRequest, { params }: StyleRegistryParams) => {
   ) {
     const catalogue = await getUiSdkCatalogue();
     return NextResponse.json(
-      shortName === "coverage" ? catalogue.coverage : catalogue.registry
+      shortName === "coverage" ? catalogue.coverage : catalogue.registry,
     );
   }
 
@@ -74,15 +75,15 @@ export const generateStaticParams = async () => {
   const styles = PRERENDERED_REGISTRY_STYLES;
   const names = [
     ...allPackageNames.map(
-      (packageName) => packageName.split("/").at(-1) || packageName
+      (packageName) => packageName.split("/").at(-1) || packageName,
     ),
     ...LEGACY_REGISTRY_NAMES,
   ];
 
   return styles.flatMap((style) =>
-    names.map((component) => ({
-      component,
-      name: style,
-    }))
+    sampleStaticParams(
+      names.map((component) => ({ component, name: style })),
+      ({ component }) => component,
+    ),
   );
 };

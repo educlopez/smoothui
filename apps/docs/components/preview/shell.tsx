@@ -1,6 +1,5 @@
 "use client";
 
-import { AddToKitButton } from "@docs/components/add-to-kit-button";
 import { FloatCopyAction } from "@docs/components/float-copy-action";
 import { ShadcnIcon, SmoothUIIcon } from "@docs/components/installer";
 import { OpenInV0Button } from "@docs/components/open-in-v0-button";
@@ -10,7 +9,6 @@ import {
 } from "@docs/components/preview/code-explorer";
 import { type InstallCli, useInstallCli } from "@docs/hooks/use-install-cli";
 import { usePackageManager } from "@docs/hooks/use-package-manager";
-import { prettify } from "@docs/lib/kit-context";
 import { Button } from "@repo/shadcn-ui/components/ui/button";
 import { Separator } from "@repo/shadcn-ui/components/ui/separator";
 import {
@@ -81,7 +79,7 @@ const PREVIEW_SIZES: { icon: ReactNode; label: string; value: PreviewSize }[] =
 // to, resolved on the server.
 const toExplorerFiles = (
   parsedCode: string,
-  sourceComponents: SourceComponentSummary[]
+  sourceComponents: SourceComponentSummary[],
 ): ExplorerFile[] => [
   { code: parsedCode, path: "demo.tsx" },
   ...sourceComponents.map((component) => ({
@@ -152,7 +150,7 @@ export const PreviewShell = ({
 
     try {
       await navigator.clipboard.writeText(
-        installCommand(cli, packageManager, blockPath)
+        installCommand(cli, packageManager, blockPath),
       );
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), COPIED_FEEDBACK_MS);
@@ -176,7 +174,7 @@ export const PreviewShell = ({
         // demo with its own internal scroller — grows the frame instead of
         // being cut off by it.
         type === "component" && "h-auto min-h-[24rem]",
-        className
+        className,
       )}
     >
       <div className="docs-tab-rail flex flex-wrap items-center justify-between gap-2 border-border border-b bg-muted/30">
@@ -263,7 +261,7 @@ export const PreviewShell = ({
                         aria-hidden={option !== cli}
                         className={cn(
                           "col-start-1 row-start-1 whitespace-nowrap",
-                          option !== cli && "invisible"
+                          option !== cli && "invisible",
                         )}
                         key={option}
                       >
@@ -289,12 +287,6 @@ export const PreviewShell = ({
                 label="Copy install command"
                 value={installCommand(cli, packageManager, blockPath)}
                 variant="ghost-icon"
-              />
-              <AddToKitButton
-                iconOnly
-                size="xs"
-                slug={blockPath}
-                title={prettify(blockPath)}
               />
               {/* Per block, not per page: a blocks page documents several
                   packages, so a single "Open in v0" at the top could only ever
@@ -328,7 +320,7 @@ export const PreviewShell = ({
             "bg-background",
             // `calc(100% - header)` only worked while the frame had a fixed
             // height; against an auto-height frame it resolved to nothing.
-            type === "component" ? "min-h-[calc(24rem-3.25rem)]" : "h-auto"
+            type === "component" ? "min-h-[calc(24rem-3.25rem)]" : "h-auto",
           )}
         >
           <PreviewContent blockPath={blockPath} size={previewSize} type={type}>
@@ -367,7 +359,7 @@ const CliTab = ({
       "docs-inset-control focus-ring state-transition flex size-6 cursor-pointer items-center justify-center rounded-md outline-none",
       isActive
         ? "bg-muted text-foreground"
-        : "text-muted-foreground/60 hover:text-foreground"
+        : "text-muted-foreground/60 hover:text-foreground",
     )}
     onClick={onClick}
     title={label}
@@ -393,7 +385,7 @@ const ViewTab = ({
       "docs-inset-control focus-ring state-transition min-h-7 pointer-coarse:min-h-10 cursor-pointer rounded-md px-2.5 font-medium text-xs outline-none",
       isActive
         ? "text-foreground"
-        : "text-muted-foreground hover:text-foreground"
+        : "text-muted-foreground hover:text-foreground",
     )}
     onClick={onClick}
     type="button"

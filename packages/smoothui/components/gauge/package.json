@@ -1,0 +1,46 @@
+{
+  "name": "@repo/gauge",
+  "description": "A gauge: how far a value is toward a goal on an arc, with bands, ticks, a needle or fill, and a centre readout. Built on the SmoothUI polar core.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "d3-shape": "3.2.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/polar-chart": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/d3-shape": "^3.2.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "gauge",
+      "progress",
+      "kpi",
+      "radial",
+      "data-visualization"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Score against a target",
+      "Server load with warning and critical bands",
+      "Goal completion on a KPI card"
+    ],
+    "compositionHints": [
+      "Use Gauge for the full composed gauge or GaugeDial for the bare arc",
+      "Bands colour ranges of the scale with chart roles",
+      "Values format with the shared chart formatting"
+    ],
+    "hasReducedMotion": true
+  }
+}

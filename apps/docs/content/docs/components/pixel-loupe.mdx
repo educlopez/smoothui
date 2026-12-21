@@ -1,0 +1,26 @@
+---
+title: Pixel Loupe
+description: A stepped magnifier showing the individual colour cells of a photograph.
+icon: MousePointer
+dependencies:
+  - motion.dev
+installer: pixel-loupe
+---
+
+## Usage
+
+```tsx
+import PixelLoupe from "@/components/smoothui/pixel-loupe"
+
+<PixelLoupe className="aspect-video w-full" src="/photo.webp" alt="Shoreline" />
+```
+
+Use a same-origin photo. The radius is a fraction of the shorter edge. Set `paused` to centre the lens. Pass a decorative layout to `artwork` to magnify HTML with the picture. Keep buttons in `children` above the lens. Without native HTML capture, the plain photo alone can still be magnified.
+
+## Accessibility
+
+The original image carries the alternative text. Reduced motion keeps the original unmodified. Do not rely on magnification for essential information.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/pixel-loupe/index.tsx" name="PixelLoupeProps" />

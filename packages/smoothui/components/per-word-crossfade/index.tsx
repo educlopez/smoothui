@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export interface PerWordCrossfadeProps {
   children: string;
@@ -33,7 +34,7 @@ export default function PerWordCrossfade({
 }: PerWordCrossfadeProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
   const words = children.split(" ");
 
@@ -43,6 +44,7 @@ export default function PerWordCrossfade({
         // biome-ignore lint/suspicious/noArrayIndexKey: words have no stable id
         <span key={index} style={{ display: "inline-block" }}>
           <motion.span
+            key={shouldReduceMotion ? "static" : "motion"}
             animate={play ? { opacity: 1, y: 0 } : undefined}
             aria-hidden="true"
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}

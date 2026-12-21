@@ -1,0 +1,43 @@
+{
+  "name": "@repo/bar-chart",
+  "description": "Bars for categories, vertical or horizontal, grouped or stacked, composed from Bar parts on the SmoothUI chart grid, axes, tooltip and legend. Lollipop, squares, whisker and depth variants come as parts of the family.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@repo/chart": "workspace:*",
+    "@repo/chart-dither-pattern": "workspace:*",
+    "motion": "^12.23.25"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "data-display",
+    "tags": [
+      "chart",
+      "bar-chart",
+      "column-chart",
+      "comparison",
+      "data-visualization",
+      "d3"
+    ],
+    "complexity": "advanced",
+    "animationType": "tween",
+    "useCases": [
+      "Revenue by region side by side",
+      "Stacked plan mix per month",
+      "Ranked horizontal bars with long labels"
+    ],
+    "compositionHints": [
+      "Compose Bar children with ChartGrid, BarXAxis, BarYAxis, ChartTooltip and ChartLegend",
+      "Bars end in a 6px corner; set radius on Bar to change it",
+      "orientation=\"horizontal\" puts categories down the left"
+    ],
+    "hasReducedMotion": true
+  }
+}

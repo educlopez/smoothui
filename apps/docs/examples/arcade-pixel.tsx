@@ -3,8 +3,8 @@
 import ArcadePixel, {
   ARCADE_SPRITES,
 } from "@repo/smoothui/components/arcade-pixel";
-import { useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../../packages/smoothui/lib/hydration-motion";
 import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
 /**
@@ -85,14 +85,42 @@ const MARQUEE_TEXT =
 
 const ALIEN_FRAMES = [ARCADE_SPRITES.alien, ARCADE_SPRITES.alienAlt];
 const ALIEN_FRAME_MS = 420;
+const CABINET_DISPLAY_WIDTH = 620;
+const MARQUEE_COLUMNS = 80;
+const PIXEL_GAP = 1;
 
 export default function ArcadePixelDemo() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
+  const screen = useRef<HTMLDivElement>(null);
   const [paletteId, setPaletteId] = useState<PaletteId>("green");
   const [replayKey, setReplayKey] = useState(0);
   const [alienFrame, setAlienFrame] = useState(0);
+  const [screenWidth, setScreenWidth] = useState(CABINET_DISPLAY_WIDTH);
 
   const palette = PALETTES[paletteId];
+  const pixel = (size: number) =>
+    Math.max(
+      2,
+      Math.floor(size * Math.min(1, screenWidth / CABINET_DISPLAY_WIDTH)),
+    );
+  const marqueeColumns = Math.min(
+    MARQUEE_COLUMNS,
+    Math.max(1, Math.floor((screenWidth + PIXEL_GAP) / (pixel(8) + PIXEL_GAP))),
+  );
+
+  useEffect(() => {
+    const element = screen.current;
+    if (!element) {
+      return;
+    }
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0) {
+        setScreenWidth(entry.contentRect.width);
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   // Sprite animation is two frames swapped on a timer, the way the original
   // boards did it. Held still when the visitor asked for reduced motion.
@@ -111,32 +139,33 @@ export default function ArcadePixelDemo() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-8">
+    <div className="@container mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-8">
       <div
         className="rounded-[28px] border border-white/10 p-3 shadow-[0_1px_0_0_rgba(255,255,255,0.08)_inset,0_18px_40px_-16px_rgba(0,0,0,0.7)]"
         style={{ backgroundImage: CABINET_BACKGROUND }}
       >
         <div
-          className="flex h-[340px] flex-col justify-between gap-4 overflow-hidden rounded-[20px] p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.6)_inset]"
+          className="flex @xl:min-h-[340px] min-h-60 flex-col justify-between gap-4 overflow-hidden rounded-[20px] @xl:p-5 p-4 shadow-[0_0_0_1px_rgba(0,0,0,0.6)_inset]"
+          ref={screen}
           style={{ backgroundColor: palette.screen }}
         >
           <ArcadePixel
             animate="marquee"
-            columns={80}
+            columns={marqueeColumns}
             crt
             glow={0.75}
             palette={palette.values}
-            pixelSize={8}
+            pixelSize={pixel(8)}
             scanlines
             text={MARQUEE_TEXT}
           />
 
-          <div className="flex flex-1 items-center justify-between gap-6">
-            <div className="flex items-end gap-5">
+          <div className="flex flex-1 flex-wrap items-center justify-between @xl:gap-6 gap-3">
+            <div className="flex shrink-0 items-end @xl:gap-5 gap-2">
               <ArcadePixel
                 glow={0.7}
                 palette={palette.values}
-                pixelSize={11}
+                pixelSize={pixel(11)}
                 scanlines
                 sprite={ALIEN_FRAMES[alienFrame]}
               />
@@ -145,7 +174,7 @@ export default function ArcadePixelDemo() {
                 glow={0.7}
                 loop
                 palette={palette.values}
-                pixelSize={7}
+                pixelSize={pixel(7)}
                 scanlines
                 speed={0.7}
                 sprite={ARCADE_SPRITES.heart}
@@ -153,7 +182,7 @@ export default function ArcadePixelDemo() {
               <ArcadePixel
                 glow={0.55}
                 palette={palette.values}
-                pixelSize={7}
+                pixelSize={pixel(7)}
                 scanlines
                 sprite={ARCADE_SPRITES.arrow}
               />
@@ -163,7 +192,7 @@ export default function ArcadePixelDemo() {
               <ArcadePixel
                 glow={0.55}
                 palette={palette.values}
-                pixelSize={5}
+                pixelSize={pixel(5)}
                 scanlines
                 text="1UP"
               />
@@ -172,20 +201,20 @@ export default function ArcadePixelDemo() {
                 glow={0.8}
                 key={`score-${replayKey}`}
                 palette={palette.values}
-                pixelSize={8}
+                pixelSize={pixel(8)}
                 scanlines
                 text="042500"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between @xl:gap-4 gap-2">
             <ArcadePixel
               animate="blink"
               glow={0.8}
               loop
               palette={palette.values}
-              pixelSize={6}
+              pixelSize={pixel(6)}
               scanlines
               text="READY"
             />
@@ -194,7 +223,7 @@ export default function ArcadePixelDemo() {
               glow={0.6}
               key={`hi-${replayKey}`}
               palette={palette.values}
-              pixelSize={6}
+              pixelSize={pixel(6)}
               scanlines
               speed={0.8}
               text="HI 999999"

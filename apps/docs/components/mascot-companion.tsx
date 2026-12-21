@@ -101,7 +101,7 @@ export function MascotCompanion({
         className="not-prose inline-flex shrink-0 items-center gap-2"
         data-mascot-surface=""
       >
-        <Icon className="h-6 w-auto shrink-0" />
+        <Icon className="size-8 shrink-0" />
         <span className="select-none font-allo-wordmark text-2xl text-foreground leading-none sm:text-3xl">
           Smooth<span className="text-brand">UI</span>
         </span>
@@ -126,7 +126,7 @@ export function MascotCompanion({
         type="button"
       >
         <Icon
-          className="h-7 w-auto shrink-0"
+          className="size-7 shrink-0"
           expression={open && !failed ? "happy" : undefined}
           reactionKey={reaction}
         />

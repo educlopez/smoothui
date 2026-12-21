@@ -1,6 +1,12 @@
 const SECTION_SEPARATOR_REGEX = /^---(.+)---$/;
 
 /**
+ * Docs sections whose pages use the component poster pipeline. Charts are
+ * components with their own section: same covers folder, same manifest.
+ */
+export const POSTER_SECTIONS = ["components", "charts"] as const;
+
+/**
  * Component slugs from the docs nav, in nav order.
  *
  * Skips the guide (the index page) and the section labels. These are the

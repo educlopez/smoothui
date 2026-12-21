@@ -1,0 +1,26 @@
+---
+title: Particle Atlas
+description: A cloud of dots takes the shape of a butterfly, a lightning bolt and a globe.
+icon: Sparkles
+dependencies:
+  - motion.dev
+installer: particle-atlas
+---
+
+## Usage
+
+```tsx
+import ParticleAtlas from "@/components/smoothui/particle-atlas"
+
+<ParticleAtlas density={2000} />
+```
+
+Drag to rotate, tap to morph, or double-click to scatter and regroup. On a fine pointer nearby particles make room for the cursor. Density is capped at 7000.
+
+## Accessibility
+
+Press Space to advance, the arrow keys to turn, or S to scatter. Reduced motion skips the scatter, pointer repulsion and animated interpolation.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/particle-atlas/index.tsx" name="ParticleAtlasProps" />

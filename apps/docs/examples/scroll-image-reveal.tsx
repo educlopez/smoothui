@@ -7,6 +7,8 @@ import { useRef, useState } from "react";
 import { DemoOptionSelect, DemoOptionsPanel } from "./demo-options";
 import { GALLERY_ART } from "./shared/gallery-art";
 
+export const fullCanvas = true;
+
 const MASKS = [
   { label: "Wipe", value: "wipe" },
   { label: "Curtain", value: "curtain" },
@@ -16,37 +18,34 @@ const MASKS = [
 ] as const;
 
 export default function ScrollImageRevealDemo() {
-  const scroll = useRef<HTMLDivElement>(null);
+  const scroll = useRef<HTMLElement>(null);
   const [mask, setMask] = useState<ScrollImageRevealMask>("circle");
 
   return (
-    <div className="w-full max-w-lg">
-      <div
+    <div className="w-full">
+      <section
         aria-label="Photo reveal"
-        className="focus-ring relative h-72 overflow-y-auto overscroll-contain rounded-xl outline-none"
+        className="focus-ring relative h-[var(--demo-stage-height,100dvh)] in-[#poster-root]:h-96 min-h-72 w-full overflow-y-auto overscroll-contain outline-none focus-visible:ring-inset"
         ref={scroll}
-        role="region"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: allow keyboard access to the nested scroll viewport.
         tabIndex={0}
       >
-        <div aria-hidden="true" className="h-20" />
+        <div aria-hidden="true" className="h-[44%]" />
         <ScrollImageReveal
-          {...GALLERY_ART.river}
-          className="h-52 w-full"
+          {...GALLERY_ART.coastalCurve}
+          className="mx-auto aspect-[1.5] w-[calc(100%-3rem)] max-w-lg"
           container={scroll}
           mask={mask}
-          offset={["start 0.8", "end 0.75"]}
-          parallax={18}
+          offset={["start 0.53", "start -0.23"]}
+          parallax={12}
         />
-        <div aria-hidden="true" className="h-36" />
-      </div>
+        <div aria-hidden="true" className="h-[54%]" />
+      </section>
       <DemoOptionsPanel>
         <DemoOptionSelect
           label="Mask"
-          onChange={(event) => {
-            const selected = MASKS.find(
-              ({ value }) => value === event.currentTarget.value
-            );
+          onValueChange={(selectedValue) => {
+            const selected = MASKS.find(({ value }) => value === selectedValue);
             if (selected) {
               setMask(selected.value);
               scroll.current?.scrollTo({ top: 0 });

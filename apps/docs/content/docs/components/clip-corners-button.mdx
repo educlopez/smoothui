@@ -9,22 +9,11 @@ installer: clip-corners-button
 
 ## Features
 
-- Unique clipped-corners style
-- Hover/press micro-interactions
-- Works with icons and labels
-- Easy theming
+The silhouette is drawn on a clipped decorative layer, so the button keeps a full-sized hit area and a visible focus outline. Its four corner marks move inward on hover or keyboard focus.
 
 ## Accessibility
 
-### ARIA Attributes
-
-| Attribute | Element | Purpose |
-|-----------|---------|---------|
-| `aria-label` | Corner SVGs | Each decorative corner triangle has an accessible label and `<title>` |
-
-### Reduced Motion
-
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, the corner triangle hover animations are disabled. The component also detects hover-capable devices and disables hover animations on touch devices.
+The marks are decorative and hidden from assistive technology. The root is a native button and accepts standard button attributes, including toggle state when used with `aria-pressed`. Reduced motion removes the corner movement while keeping the focus and pressed states visible.
 
 ## Props
 

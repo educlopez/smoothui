@@ -5,7 +5,6 @@ import {
   AnimatePresence,
   motion,
   type TargetAndTransition,
-  useReducedMotion,
 } from "motion/react";
 import {
   type KeyboardEvent,
@@ -17,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const DEFAULT_DEPTH = 50;
 const DEFAULT_OFFSET_Y = 36;
@@ -84,14 +84,14 @@ export default function TimeMachineStack({
   scaleStep = DEFAULT_SCALE_STEP,
   visibleCount = DEFAULT_VISIBLE_COUNT,
 }: TimeMachineStackProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const listboxId = useId();
   const lastIndex = Math.max(items.length - 1, 0);
   const isControlled = index !== undefined;
   const [internalIndex, setInternalIndex] = useState(0);
   const currentIndex = clampIndex(
     isControlled ? (index as number) : internalIndex,
-    lastIndex
+    lastIndex,
   );
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -122,7 +122,7 @@ export default function TimeMachineStack({
       }
       onIndexChange?.(clamped);
     },
-    [currentIndex, isControlled, lastIndex, onIndexChange]
+    [currentIndex, isControlled, lastIndex, onIndexChange],
   );
 
   useEffect(() => {
@@ -167,14 +167,14 @@ export default function TimeMachineStack({
         goTo(lastIndex);
       }
     },
-    [currentIndex, goTo, lastIndex]
+    [currentIndex, goTo, lastIndex],
   );
 
   const handlePointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       dragOriginRef.current = event.clientY;
     },
-    []
+    [],
   );
 
   const handlePointerUp = useCallback(
@@ -190,7 +190,7 @@ export default function TimeMachineStack({
       }
       goTo(currentIndex + (delta > 0 ? FORWARD : BACKWARD));
     },
-    [currentIndex, goTo]
+    [currentIndex, goTo],
   );
 
   const handlePointerCancel = useCallback(() => {
@@ -219,11 +219,11 @@ export default function TimeMachineStack({
         transform: toTransform(
           -pos * offsetY,
           -pos * depth,
-          1 - pos * scaleStep
+          1 - pos * scaleStep,
         ),
       };
     },
-    [depth, offsetY, scaleStep, shouldReduceMotion, visibleCount]
+    [depth, offsetY, scaleStep, shouldReduceMotion, visibleCount],
   );
 
   const visibleItems = items

@@ -15,7 +15,7 @@ installer: grid-loader
 - Five color presets plus custom CSS color support
 - Four size presets plus custom pixel values
 - Glow effect that scales with size
-- Respects reduced motion preferences
+- Respects reduced motion preferences and stops animating when offscreen
 - Accessible with proper ARIA attributes
 
 ## Accessibility
@@ -24,7 +24,7 @@ installer: grid-loader
 
 | Attribute | Element | Purpose |
 |-----------|---------|---------|
-| `aria-label="Loading"` | `output` element | Communicates the loading status to screen readers |
+| `aria-label` | `output` element | Communicates the loading status to screen readers; set `label` to describe the operation |
 
 ### Screen Reader
 

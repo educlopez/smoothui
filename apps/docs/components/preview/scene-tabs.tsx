@@ -56,14 +56,14 @@ export const SceneTabs = ({
   return (
     <div
       className={cn(
-        "absolute right-4 bottom-16 z-20 max-w-[calc(100%-2rem)] lg:bottom-6",
-        className
+        "absolute right-4 bottom-16 z-20 max-w-[calc(100%-2rem)]",
+        className,
       )}
     >
       <DemoOptionsPanel includeChildFrames label="Examples">
         <DemoOptionSelect
           label="Scene"
-          onChange={(event) => onSelect(event.currentTarget.value)}
+          onValueChange={(selectedValue) => onSelect(selectedValue)}
           options={options}
           value={active || (hasDefault ? "default" : (chips[0] ?? ""))}
         />

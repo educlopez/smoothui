@@ -1,0 +1,26 @@
+---
+title: Ion Tunnel
+description: An electric flight through nested luminous gates.
+icon: Image
+dependencies:
+  - motion.dev
+installer: ion-tunnel
+---
+
+## Usage
+
+```tsx
+import IonTunnel from "@/components/smoothui/ion-tunnel"
+
+<IonTunnel className="min-h-96 rounded-2xl" depth={1} />
+```
+
+Set a height or pass children. Adjust `depth` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ion-tunnel/index.tsx" name="IonTunnelProps" />

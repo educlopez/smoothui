@@ -2,6 +2,8 @@ import type { StaticImageData } from "next/image";
 
 import chatDesktop from "./shots/chat-template-desktop.webp";
 import chatMobile from "./shots/chat-template-mobile.webp";
+import dashboardDesktop from "./shots/dashboard-template-desktop.webp";
+import dashboardMobile from "./shots/dashboard-template-mobile.webp";
 
 export interface TemplateShot {
   alt: string;
@@ -35,6 +37,20 @@ export const TEMPLATE_SHOTS: Record<string, TemplateShot[]> = {
       alt: "Chat template on a phone, with the conversation list behind a header button",
       caption: "The same surface at 390px",
       image: chatMobile,
+      narrow: true,
+    },
+  ],
+  "dashboard-template": [
+    {
+      alt: "Dashboard template overview on a desktop viewport, with KPI cards, a revenue chart and the sidebar open",
+      caption:
+        "Overview with the sidebar, KPIs and revenue on a desktop viewport",
+      image: dashboardDesktop,
+    },
+    {
+      alt: "Dashboard template overview on a phone, with the navigation behind a header button",
+      caption: "The same overview at 360px",
+      image: dashboardMobile,
       narrow: true,
     },
   ],

@@ -1,0 +1,24 @@
+---
+title: Soft Dock
+description: A connected dock whose active icon swells out of the rail.
+icon: LayoutGrid
+dependencies:
+  - motion.dev
+installer: soft-dock
+---
+
+## Usage
+
+```tsx
+import SoftDock from "@/components/smoothui/soft-dock"
+
+<SoftDock items={items} />
+```
+
+## Accessibility
+
+Hover or focus an item to preview its label. Press and drag along the dock to move the lens continuously, then release to select the nearest item. Click, Enter and Space also select. Dragging away from the dock and releasing cancels the gesture.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/soft-dock/index.tsx" name="SoftDockProps" />

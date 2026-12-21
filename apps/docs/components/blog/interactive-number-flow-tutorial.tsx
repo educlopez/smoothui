@@ -1,4 +1,5 @@
 "use client";
+import { Icon as BrandMark } from "@docs/components/icon";
 
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
@@ -7,14 +8,7 @@ import { useEffect, useRef, useState } from "react";
 
 const SmoothUIIsotype = () => (
   <div className="flex size-7 items-center justify-center rounded-full bg-brand/20">
-    <svg
-      aria-hidden="true"
-      className="size-4 text-brand"
-      fill="currentColor"
-      viewBox="0 0 512 512"
-    >
-      <circle cx="256" cy="256" r="200" />
-    </svg>
+    <BrandMark className="size-4 text-brand" />
   </div>
 );
 
@@ -129,7 +123,7 @@ export function InteractiveNumberFlowTutorial({
           }
         }
       },
-      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 }
+      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 },
     );
     for (const ref of stepRefs.current.values()) {
       observer.observe(ref);
@@ -184,7 +178,7 @@ export function InteractiveNumberFlowTutorial({
               <section
                 className={cn(
                   "state-transition relative cursor-pointer scroll-mt-32 rounded-xl p-4 hover:bg-muted/50",
-                  currentStep === step.id && "bg-muted/30"
+                  currentStep === step.id && "bg-muted/30",
                 )}
                 data-step={step.id}
                 key={step.id}
@@ -266,7 +260,7 @@ export function InteractiveNumberFlowTutorial({
                           </span>
                         ) : (
                           <span key={`static-${slot}`}>{digit}</span>
-                        )
+                        ),
                       )}
                   </span>
                 ) : (

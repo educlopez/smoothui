@@ -1,0 +1,26 @@
+---
+title: Rocker Switch
+description: A pivoting power switch with a bevelled housing and live indicator.
+icon: Box
+dependencies:
+  - motion.dev
+installer: rocker-switch
+---
+
+## Usage
+
+```tsx
+import RockerSwitch from "@/components/smoothui/rocker-switch"
+
+<RockerSwitch aria-label="Power" defaultPressed/>
+```
+
+Use `defaultPressed` for local state or drive `pressed` through `onPressedChange`. The control forwards native button attributes.
+
+## Accessibility
+
+Provide an accessible name that stays stable across states. Space and Enter toggle the button. Reduced motion applies the final pose immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/rocker-switch/index.tsx" name="RockerSwitchProps" />

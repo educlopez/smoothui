@@ -33,6 +33,8 @@ export interface AnimatedListProps {
   direction?: AnimatedListDirection;
   feed?: boolean;
   feedInterval?: number;
+  /** Number of items already present before the feed starts. */
+  initialVisible?: number;
   items: AnimatedListItem[];
   maxVisible?: number;
   onItemClick?: (id: string) => void;
@@ -47,20 +49,26 @@ const AnimatedList = ({
   stagger = DEFAULT_STAGGER,
   feed = false,
   feedInterval = DEFAULT_FEED_INTERVAL,
+  initialVisible = 0,
   pauseOnHover = true,
   onItemClick,
   className,
 }: AnimatedListProps) => {
   const shouldReduceMotion = useReducedMotion();
-  const [feedCount, setFeedCount] = useState(feed ? 0 : items.length);
+  const firstCount = Number.isFinite(initialVisible)
+    ? Math.max(0, Math.floor(initialVisible))
+    : 0;
+  const [feedCount, setFeedCount] = useState(firstCount);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    setFeedCount(feed ? 0 : items.length);
-  }, [feed, items]);
+    if (feed) {
+      setFeedCount(firstCount);
+    }
+  }, [feed, firstCount]);
 
   useEffect(() => {
-    if (!feed || isPaused || feedCount >= items.length) {
+    if (!feed || shouldReduceMotion || isPaused || feedCount >= items.length) {
       return;
     }
 
@@ -69,11 +77,24 @@ const AnimatedList = ({
     }, feedInterval);
 
     return () => window.clearInterval(timer);
-  }, [feed, isPaused, feedCount, items.length, feedInterval]);
+  }, [
+    feed,
+    isPaused,
+    feedCount,
+    items.length,
+    feedInterval,
+    shouldReduceMotion,
+  ]);
+
+  useEffect(() => {
+    if (feed && shouldReduceMotion) {
+      setFeedCount(items.length);
+    }
+  }, [feed, items.length, shouldReduceMotion]);
 
   const activeItems = feed ? items.slice(0, feedCount) : items;
   const visibleItems = activeItems.slice(
-    Math.max(0, activeItems.length - maxVisible)
+    Math.max(0, activeItems.length - maxVisible),
   );
   const orderedItems =
     direction === "down" ? [...visibleItems].reverse() : visibleItems;
@@ -91,21 +112,22 @@ const AnimatedList = ({
   };
 
   return (
+    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: hovering only pauses the visual feed
     <ul
       aria-live="polite"
       className={cn("flex flex-col gap-2", className)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <AnimatePresence mode="popLayout">
+      <AnimatePresence initial={false} mode="popLayout">
         {orderedItems.map((item, index) => {
           const recedeOpacity = Math.max(
             MIN_RECEDE_OPACITY,
-            1 - index * RECEDE_OPACITY_STEP
+            1 - index * RECEDE_OPACITY_STEP,
           );
           const recedeScale = Math.max(
             MIN_RECEDE_SCALE,
-            1 - index * RECEDE_SCALE_STEP
+            1 - index * RECEDE_SCALE_STEP,
           );
           const enterY = direction === "down" ? -ENTER_OFFSET : ENTER_OFFSET;
           const delay = shouldReduceMotion
@@ -131,7 +153,7 @@ const AnimatedList = ({
                   : { opacity: 0, scale: 0.95, y: enterY }
               }
               key={item.id}
-              layout
+              layout={!shouldReduceMotion}
               transition={
                 shouldReduceMotion
                   ? { duration: 0 }

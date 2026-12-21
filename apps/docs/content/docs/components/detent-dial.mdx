@@ -1,0 +1,26 @@
+---
+title: Detent Dial
+description: Turn a tactile selector between discrete modes, with a compact panel or an orbiting headline.
+icon: Gauge
+dependencies:
+  - motion.dev
+installer: detent-dial
+---
+
+## Usage
+
+```tsx
+import DetentDial from "@/components/smoothui/detent-dial"
+
+<DetentDial modes={modes} />
+```
+
+Use `variant="orbit"` to bring the selected label onto the same baseline as the title. The labels follow the angle continuously while you drag and snap into place on release. Clicking the knob advances one mode. The default `panel` variant remains a compact mode picker.
+
+## Accessibility
+
+Drag around the rim, activate a label, or use the arrow keys on the slider. Escape cancels an active drag and Home or End select the extremes. While held, the needle follows the pointer angle directly. With reduced motion, release and keyboard selection settle immediately.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/detent-dial/index.tsx" name="DetentDialProps" />

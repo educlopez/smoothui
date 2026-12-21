@@ -1,5 +1,6 @@
 "use client";
 
+import { docsHrefForSlug } from "@docs/lib/docs-href";
 import type { MediaAsset } from "@docs/lib/media-catalog";
 import {
   Dialog,
@@ -16,6 +17,19 @@ import { useEffect, useRef, useState } from "react";
 const actionClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 text-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50";
 
+function usageLink(demo: string) {
+  if (demo === "landing") {
+    return { href: "/", label: "Landing page" };
+  }
+  if (demo.startsWith("/blog/")) {
+    return { href: demo, label: `Blog: ${demo.slice(6)}` };
+  }
+  return {
+    href: docsHrefForSlug(demo) ?? `/docs/components/${demo}`,
+    label: demo,
+  };
+}
+
 function AssetCard({ asset }: { asset: MediaAsset }) {
   const [feedback, setFeedback] = useState("");
   const [copying, setCopying] = useState(false);
@@ -24,7 +38,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
     () => () => {
       attempt.current += 1;
     },
-    []
+    [],
   );
   const copy = async (text: string, label: string) => {
     const current = ++attempt.current;
@@ -38,7 +52,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
     } catch {
       if (current === attempt.current) {
         setFeedback(
-          "Could not copy. Select the source below and copy it manually."
+          "Could not copy. Select the source below and copy it manually.",
         );
       }
     } finally {
@@ -72,8 +86,12 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
               }
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              src={`${asset.src}?tr=w-640,f-auto`}
-              unoptimized
+              src={
+                asset.src.includes("ik.imagekit.io")
+                  ? `${asset.src}?tr=w-640,f-auto`
+                  : asset.src
+              }
+              unoptimized={asset.src.startsWith("https://")}
             />
             <span
               aria-hidden
@@ -104,6 +122,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
           </DialogTitle>
           <DialogDescription className="mt-1">
             {asset.category} · {asset.alt}
+            {asset.author ? ` · ${asset.author}` : ""}
           </DialogDescription>
         </div>
         <div className="relative h-[45dvh] min-h-48 rounded-xl border border-border bg-muted/40 sm:h-[55dvh]">
@@ -121,13 +140,9 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
           {asset.usage.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {asset.usage.map((demo) => {
-                const label = demo === "landing" ? "Landing page" : demo;
+                const { href, label } = usageLink(demo);
                 return (
-                  <Link
-                    className={actionClass}
-                    href={demo === "landing" ? "/" : `/docs/components/${demo}`}
-                    key={demo}
-                  >
+                  <Link className={actionClass} href={href} key={demo}>
                     {label}
                     <ArrowUpRight aria-hidden className="size-4" />
                   </Link>
@@ -162,7 +177,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
           </button>
           <a
             className={actionClass}
-            href={asset.src}
+            href={asset.source ?? asset.src}
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -198,12 +213,12 @@ export function MediaLibrary({ assets }: { assets: MediaAsset[] }) {
         gender === "All people" ||
         (asset.gender ?? "unspecified") === gender) &&
       (collection === "All images" ||
-        (collection === "Approved abstracts"
+        (collection === "Nature collection"
           ? asset.approved
           : !asset.approved)) &&
       `${asset.id} ${asset.alt} ${asset.usage.join(" ")}`
         .toLowerCase()
-        .includes(needle)
+        .includes(needle),
   );
   return (
     <main className="mx-auto max-w-7xl px-6 pt-28 pb-32 sm:px-8">
@@ -217,9 +232,9 @@ export function MediaLibrary({ assets }: { assets: MediaAsset[] }) {
             Image library
           </h1>
           <p className="mt-3 max-w-xl text-muted-foreground">
-            {assets.length} images: blurred, grain-rich backgrounds, generated
-            people and animals, and selected objects. Open an image for demo
-            usage and its source. Legacy backgrounds are archived, not shown.
+            {assets.length} images: nature photography, generated people and
+            animals, and selected objects. Open an image for its usage, source,
+            and credits.
           </p>
         </div>
         <label className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-border bg-background px-3 focus-within:outline-2 focus-within:outline-ring sm:w-72">
@@ -238,7 +253,7 @@ export function MediaLibrary({ assets }: { assets: MediaAsset[] }) {
         aria-label="Image collection"
         className="mb-4 flex flex-wrap gap-2"
       >
-        {["All images", "Approved abstracts", "People, animals & objects"].map(
+        {["All images", "Nature collection", "Other collections"].map(
           (item) => (
             <button
               aria-pressed={collection === item}
@@ -252,7 +267,7 @@ export function MediaLibrary({ assets }: { assets: MediaAsset[] }) {
             >
               {item}
             </button>
-          )
+          ),
         )}
       </fieldset>
       <fieldset

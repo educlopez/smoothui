@@ -1,3 +1,4 @@
+import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { getComponentCatalog } from "@docs/lib/component-catalog";
 import { getAllPackageNameMapping, getPackage } from "@docs/lib/package";
 import type { ComponentDetailResponse } from "@smoothui/data";
@@ -14,7 +15,7 @@ interface RouteParams {
 
 export const GET = async (
   request: NextRequest,
-  { params }: RouteParams
+  { params }: RouteParams,
 ): Promise<Response> => {
   const { name } = await params;
   const { searchParams } = request.nextUrl;
@@ -55,5 +56,8 @@ export const GET = async (
 
 export const generateStaticParams = async (): Promise<{ name: string }[]> => {
   const catalog = await getComponentCatalog();
-  return catalog.map((c) => ({ name: c.name }));
+  return sampleStaticParams(
+    catalog.map((c) => ({ name: c.name })),
+    ({ name }) => name,
+  );
 };

@@ -1,0 +1,26 @@
+---
+title: Solar Blinds
+description: Ribbed glass splitting an apricot sun into stepped reflections.
+icon: Image
+dependencies:
+  - motion.dev
+installer: solar-blinds
+---
+
+## Usage
+
+```tsx
+import SolarBlinds from "@/components/smoothui/solar-blinds"
+
+<SolarBlinds className="min-h-96 rounded-2xl" ribs={1} />
+```
+
+Set a height or pass children. Adjust `ribs` from 0.25 to 1.75. Set `interactive={false}` to decouple the scene from the pointer. A CSS gradient remains without WebGL2.
+
+## Accessibility
+
+The canvas is decorative and holds a still frame for reduced motion. Provide a pause control for continued motion and an opaque surface behind copy.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/solar-blinds/index.tsx" name="SolarBlindsProps" />

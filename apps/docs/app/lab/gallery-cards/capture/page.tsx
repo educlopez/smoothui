@@ -1,4 +1,5 @@
 import { sceneFor } from "@docs/components/gallery/preview-scenes";
+import charts from "@docs/content/docs/charts/meta.json";
 import catalogue from "@docs/content/docs/components/meta.json";
 import primitives from "@docs/content/docs/primitives/meta.json";
 import { getBlockCategories } from "@docs/lib/blocks-gallery";
@@ -24,7 +25,6 @@ const CONTEXTUAL_PRIMITIVES = new Set([
 const CONTEXTUAL_SURFACES = new Set([
   "emboss-surface",
   "squircle",
-  "tilt-card",
   "tweet-card",
 ]);
 
@@ -39,11 +39,11 @@ function RecordingStage({
     <div
       className={
         wide
-          ? "light min-h-dvh w-full bg-muted text-foreground"
-          : "light relative isolate grid min-h-dvh w-full place-items-center overflow-hidden bg-muted px-5 text-foreground"
+          ? "light min-h-dvh w-full bg-muted text-foreground [--demo-stage-height:100dvh]"
+          : "light relative isolate grid min-h-dvh w-full grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden bg-muted px-5 text-foreground [--demo-stage-height:100dvh]"
       }
       data-gallery-capture=""
-      id="poster-root"
+      id={wide ? undefined : "poster-root"}
     >
       <style>{`
         nextjs-portal, [data-demo-options], [data-demo-options-island] { display: none !important }
@@ -118,7 +118,19 @@ export default async function Capture({
       </RecordingStage>
     );
   }
-  if (!(catalogue.pages.includes(scene) || primitives.pages.includes(scene))) {
+  const isStandaloneVariant =
+    scene === "toast-fold-stack" ||
+    scene === "island-ruler" ||
+    scene === "genie-popover" ||
+    scene === "split-activity";
+  if (
+    !(
+      isStandaloneVariant ||
+      catalogue.pages.includes(scene) ||
+      charts.pages.includes(scene) ||
+      primitives.pages.includes(scene)
+    )
+  ) {
     notFound();
   }
   if (CONTEXTUAL_PRIMITIVES.has(scene)) {
@@ -159,7 +171,7 @@ export default async function Capture({
       : undefined;
   const Example = alternate ?? example.default;
   return (
-    <RecordingStage>
+    <RecordingStage wide={Boolean(example.fullCanvas)}>
       <Example />
     </RecordingStage>
   );

@@ -3,8 +3,10 @@
     "guides",
     "primitives",
     "components",
+    "charts",
+    "technologies",
+    "transitions",
     "blocks",
-    "templates",
-    "community"
+    "templates"
   ]
 }

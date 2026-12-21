@@ -1,0 +1,32 @@
+---
+title: Facet Drift
+description: Shift a field of glass tiles around the pointer without recolouring the source.
+icon: Layers
+dependencies:
+  - motion.dev
+installer: facet-drift
+---
+
+## Usage
+
+```tsx
+import FacetDrift from "@/components/smoothui/facet-drift"
+
+<FacetDrift className="aspect-video w-full rounded-xl">
+  <img alt="Mountain lake" src="/lake.webp" className="size-full object-cover" />
+</FacetDrift>
+```
+
+Move a pointer or drag over the surface. Set `paused` for a static composition.
+
+## Rendering
+
+HTML requires a browser with drawable canvas and WebGL2. Use a self-contained, opaque layout with local images. Forms, embedded media, animated subtrees and custom elements are not intended capture sources. Without native capture, a single same-origin cover image can still use the shader. Other layouts keep the original HTML.
+
+## Accessibility
+
+The original DOM provides the accessible content. The visual layer ignores pointer input and yields to focus. Reduced motion skips the effect.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/facet-drift/index.tsx" name="FacetDriftProps" />

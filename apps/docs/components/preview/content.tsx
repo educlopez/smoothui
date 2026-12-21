@@ -1,13 +1,12 @@
 "use client";
 
-import { useUiSound } from "@docs/components/sound-provider";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@repo/shadcn-ui/components/ui/resizable";
 import { cn } from "@repo/shadcn-ui/lib/utils";
-import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 // biome-ignore lint/style/useImportType: used as generic type parameter only
 import { type PanelImperativeHandle } from "react-resizable-panels";
@@ -49,7 +48,7 @@ interface HeightMessage {
 
 function extractHeightFromMessage(
   data: unknown,
-  currentBlockId?: string
+  currentBlockId?: string,
 ): number | null {
   if (!data || typeof data !== "object" || data === null) {
     return null;
@@ -88,7 +87,7 @@ export const PreviewContent = ({
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const blockIdRef = useRef<string | undefined>(blockPath);
   const [blockHeight, setBlockHeight] = useState<number>(
-    BLOCK_PREVIEW_MIN_HEIGHT_PX
+    BLOCK_PREVIEW_MIN_HEIGHT_PX,
   );
 
   useEffect(() => {
@@ -116,7 +115,7 @@ export const PreviewContent = ({
           blockId: blockIdRef.current,
           type: HEIGHT_REQUEST_MESSAGE_TYPE,
         },
-        "*"
+        "*",
       );
     }
   }, [size, type]);
@@ -136,7 +135,7 @@ export const PreviewContent = ({
       const nextHeight = Math.max(height, BLOCK_PREVIEW_MIN_HEIGHT_PX);
 
       setBlockHeight((previousHeight) =>
-        Math.abs(previousHeight - nextHeight) < 1 ? previousHeight : nextHeight
+        Math.abs(previousHeight - nextHeight) < 1 ? previousHeight : nextHeight,
       );
     };
 
@@ -155,20 +154,6 @@ export const PreviewContent = ({
     return `/blocks/preview/${blockPath}`;
   }, [blockPath, type]);
 
-  // Delegated UI sound: a subtle tap on any interactive click inside a live
-  // component demo, gated by the global sound preference (off by default).
-  const playTap = useUiSound("/sounds/button.wav", 0.3);
-  const handleDemoClick = (event: ReactMouseEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement;
-    if (
-      target.closest(
-        'button,[role="button"],a[href],label,[data-slot="button"],input[type="checkbox"],input[type="radio"]'
-      )
-    ) {
-      playTap();
-    }
-  };
-
   return (
     <div
       className={cn(
@@ -178,13 +163,13 @@ export const PreviewContent = ({
         "flex-col",
         type === "component"
           ? "size-full"
-          : `h-auto ${BLOCK_PREVIEW_MIN_HEIGHT_CLASS}`
+          : `h-auto ${BLOCK_PREVIEW_MIN_HEIGHT_CLASS}`,
       )}
     >
       <ResizablePanelGroup
         className={cn(
           "flex-1",
-          type === "component" ? "size-full" : "h-auto w-full"
+          type === "component" ? "size-full" : "h-auto w-full",
         )}
         orientation="horizontal"
       >
@@ -200,8 +185,8 @@ export const PreviewContent = ({
                   "h-auto",
                   "overflow-hidden!",
                   "w-full",
-                  BLOCK_PREVIEW_MIN_HEIGHT_CLASS
-                )
+                  BLOCK_PREVIEW_MIN_HEIGHT_CLASS,
+                ),
           )}
           defaultSize="100%"
           maxSize="100%"
@@ -221,16 +206,14 @@ export const PreviewContent = ({
                 border: 0,
                 height: `${Math.max(
                   blockHeight,
-                  BLOCK_PREVIEW_MIN_HEIGHT_PX
+                  BLOCK_PREVIEW_MIN_HEIGHT_PX,
                 )}px`,
                 minHeight: `${IFRAME_MIN_HEIGHT_REM}rem`,
               }}
               title={`${blockPath ?? "block"} preview`}
             />
           ) : (
-            <div className="contents" onClickCapture={handleDemoClick}>
-              {children}
-            </div>
+            children
           )}
         </ResizablePanel>
         <ResizableHandle withHandle />
