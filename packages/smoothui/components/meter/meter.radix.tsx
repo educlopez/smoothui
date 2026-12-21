@@ -70,8 +70,10 @@ const MeterContext = createContext<MeterContextValue>({
   value: 0,
 });
 
-export interface MeterRootProps
-  extends Omit<ComponentProps<"div">, "children"> {
+export interface MeterRootProps extends Omit<
+  ComponentProps<"div">,
+  "children"
+> {
   children?: ReactNode;
   max?: number;
   min?: number;
@@ -102,11 +104,11 @@ export const MeterRoot = ({
   const percent = toPercent(value, min, max);
   const formattedValue = useMemo(
     () =>
-      new Intl.NumberFormat(undefined, {
+      new Intl.NumberFormat("en-US", {
         maximumFractionDigits: 0,
         style: "percent",
       }).format(percent / FULL_PERCENT),
-    [percent]
+    [percent],
   );
   const clampedValue = Math.min(max, Math.max(min, value));
 
@@ -120,7 +122,7 @@ export const MeterRoot = ({
       setHasLabel,
       value: clampedValue,
     }),
-    [clampedValue, formattedValue, labelId, max, min, percent]
+    [clampedValue, formattedValue, labelId, max, min, percent],
   );
 
   return (
@@ -153,7 +155,7 @@ export const MeterTrack = ({
     className={cn(
       "relative w-full min-w-0 overflow-hidden rounded-full bg-foreground/40",
       TRACK_SIZE[size],
-      className
+      className,
     )}
     data-slot="meter-track"
     {...props}
@@ -175,7 +177,7 @@ export const MeterIndicator = ({
         shouldReduceMotion
           ? null
           : "transition-[width] duration-[250ms] ease-out motion-reduce:transition-none",
-        className
+        className,
       )}
       data-slot="meter-indicator"
       style={{ ...style, width: `${percent}%` }}

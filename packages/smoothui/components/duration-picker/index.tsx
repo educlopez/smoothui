@@ -64,10 +64,7 @@ const PX_PER_DRAG_STEP = 6;
 const DIGIT_ROLL_DISTANCE = 10;
 const DIGIT_KEY_PATTERN = /^[0-9]$/;
 
-const PAD_FORMATTER = new Intl.NumberFormat(undefined, {
-  minimumIntegerDigits: 2,
-  useGrouping: false,
-});
+const padDurationUnit = (value: number) => String(value).padStart(2, "0");
 
 const clamp = (val: number, min: number, max: number) =>
   Math.min(Math.max(val, min), max);
@@ -115,7 +112,7 @@ export const formatDuration = (
 ): string => {
   const sortedUnits = sortUnits(units);
   const values = decomposeDuration(totalSeconds, sortedUnits);
-  return values.map((value) => PAD_FORMATTER.format(value)).join(":");
+  return values.map((value) => padDurationUnit(value)).join(":");
 };
 
 interface AnimatedDigitProps {
@@ -407,7 +404,7 @@ const DurationPicker = ({
         role="group"
       >
         {sortedUnits.map((unit, index) => {
-          const text = PAD_FORMATTER.format(values[index]);
+          const text = padDurationUnit(values[index]);
           const isDragging = draggingIndex === index;
           return (
             <span className="flex items-center" key={unit}>
