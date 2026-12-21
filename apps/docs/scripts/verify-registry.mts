@@ -117,7 +117,7 @@ const validateSchema = (name: string, item: unknown) => {
 
 const checkSiblingImports = (
   name: string,
-  item: { files?: Array<{ content?: string; path: string }> }
+  item: { files?: Array<{ content?: string; path: string }> },
 ) => {
   const shipped = new Set((item.files ?? []).map((file) => file.path));
 
@@ -132,12 +132,12 @@ const checkSiblingImports = (
       for (const [, specifier] of line.matchAll(SIBLING_IMPORT_REGEX)) {
         if (
           !resolutionCandidates(specifier).some((candidate) =>
-            shipped.has(candidate)
+            shipped.has(candidate),
           )
         ) {
           unresolved++;
           console.log(
-            `UNRESOLVED ${name} ${file.path}:${i + 1} imports ${specifier}, which the item does not ship`
+            `UNRESOLVED ${name} ${file.path}:${i + 1} imports ${specifier}, which the item does not ship`,
           );
         }
       }
@@ -146,7 +146,7 @@ const checkSiblingImports = (
         if (!(SHADCN_TOKENS.has(token) || declared.has(token))) {
           undeclaredTokens++;
           console.log(
-            `UNDECLARED-TOKEN ${name} ${file.path}:${i + 1} reads --color-${token}, which neither shadcn nor the tokens item defines`
+            `UNDECLARED-TOKEN ${name} ${file.path}:${i + 1} reads --color-${token}, which neither shadcn nor the tokens item defines`,
           );
         }
       }
@@ -162,7 +162,7 @@ const resolvedByName = await Promise.all(
       getPackage(name, UI_SDK_REGISTRY_STYLE),
     ]);
     return { item, name, radixItem, uiSdkItem };
-  })
+  }),
 );
 
 let uiSdkChecked = 0;
@@ -199,12 +199,12 @@ for (const { item, name, radixItem, uiSdkItem } of resolvedByName) {
     checkSiblingImports(`${name}@${UI_SDK_REGISTRY_STYLE}`, uiSdkItem);
 
     const uiSdkDependsOnTokens = (uiSdkItem.registryDependencies ?? []).some(
-      (dep) => dep.endsWith(tokensDep)
+      (dep) => dep.endsWith(tokensDep),
     );
     if (collectUsedTokens(uiSdkContent).length > 0 && !uiSdkDependsOnTokens) {
       missingTokenDeps++;
       console.log(
-        `MISSING-TOKENS-DEP ${name}@${UI_SDK_REGISTRY_STYLE} uses SmoothUI tokens but does not depend on ${TOKENS_ITEM_NAME}.json`
+        `MISSING-TOKENS-DEP ${name}@${UI_SDK_REGISTRY_STYLE} uses SmoothUI tokens but does not depend on ${TOKENS_ITEM_NAME}.json`,
       );
     }
 
@@ -214,12 +214,12 @@ for (const { item, name, radixItem, uiSdkItem } of resolvedByName) {
         (dep) =>
           dep.startsWith("@base-ui/") ||
           dep === "radix-ui" ||
-          dep.startsWith("@radix-ui/")
+          dep.startsWith("@radix-ui/"),
       )
     ) {
       uiSdkErrors++;
       console.log(
-        `UI-SDK-DEPS ${name}@${UI_SDK_REGISTRY_STYLE}: UI SDK twin must not list @base-ui/* or radix-ui / @radix-ui/*`
+        `UI-SDK-DEPS ${name}@${UI_SDK_REGISTRY_STYLE}: UI SDK twin must not list @base-ui/* or radix-ui / @radix-ui/*`,
       );
     }
     if (
@@ -228,20 +228,20 @@ for (const { item, name, radixItem, uiSdkItem } of resolvedByName) {
     ) {
       uiSdkErrors++;
       console.log(
-        `UI-SDK-DEPS ${name}@${UI_SDK_REGISTRY_STYLE}: UI SDK twin imports @ui-sdk/react but does not declare it`
+        `UI-SDK-DEPS ${name}@${UI_SDK_REGISTRY_STYLE}: UI SDK twin imports @ui-sdk/react but does not declare it`,
       );
     }
   }
 
   const allContent = defaultContent;
   const dependsOnTokens = (item.registryDependencies ?? []).some((dep) =>
-    dep.endsWith(tokensDep)
+    dep.endsWith(tokensDep),
   );
 
   if (collectUsedTokens(allContent).length > 0 && !dependsOnTokens) {
     missingTokenDeps++;
     console.log(
-      `MISSING-TOKENS-DEP ${name} uses SmoothUI tokens but does not depend on ${TOKENS_ITEM_NAME}.json`
+      `MISSING-TOKENS-DEP ${name} uses SmoothUI tokens but does not depend on ${TOKENS_ITEM_NAME}.json`,
     );
   }
 }
@@ -278,7 +278,7 @@ const dualNames = await getDualPrimitivePackageNames();
 if (dualNames.length === 0) {
   dualStyleErrors++;
   console.log(
-    "DUAL-EMPTY: no dual primitives discovered from *.base.tsx + *.radix.tsx"
+    "DUAL-EMPTY: no dual primitives discovered from *.base.tsx + *.radix.tsx",
   );
 }
 
@@ -286,7 +286,7 @@ for (const name of HISTORICAL_DUAL_INSTANCES) {
   if (!dualNames.includes(name)) {
     dualStyleErrors++;
     console.log(
-      `DUAL-MISSING ${name}: discovery dropped a known dual primitive`
+      `DUAL-MISSING ${name}: discovery dropped a known dual primitive`,
     );
   }
 }
@@ -308,7 +308,7 @@ const dualPayloads = await Promise.all(
       getPackage(name, null),
     ]);
     return { baseItem, name, plainItem, radixItem };
-  })
+  }),
 );
 
 for (const { baseItem, name, plainItem, radixItem } of dualPayloads) {
@@ -326,14 +326,14 @@ for (const { baseItem, name, plainItem, radixItem } of dualPayloads) {
   if (plainContent !== baseContent) {
     dualStyleErrors++;
     console.log(
-      `DUAL-DEFAULT ${name}: plain /r payload must match base-nova (product default)`
+      `DUAL-DEFAULT ${name}: plain /r payload must match base-nova (product default)`,
     );
   }
 
   if (baseContent === radixContent) {
     dualStyleErrors++;
     console.log(
-      `DUAL-IDENTICAL ${name}: base-nova and radix-nova payloads must differ`
+      `DUAL-IDENTICAL ${name}: base-nova and radix-nova payloads must differ`,
     );
   }
 
@@ -346,7 +346,7 @@ for (const { baseItem, name, plainItem, radixItem } of dualPayloads) {
   ) {
     dualStyleErrors++;
     console.log(
-      `DUAL-BASE-DEPS ${name}: Base twin must not list radix-ui / @radix-ui/*`
+      `DUAL-BASE-DEPS ${name}: Base twin must not list radix-ui / @radix-ui/*`,
     );
   }
 
@@ -357,7 +357,7 @@ for (const { baseItem, name, plainItem, radixItem } of dualPayloads) {
     // Content imports Base but deps omitted — still a problem for installers.
     dualStyleErrors++;
     console.log(
-      `DUAL-BASE-DEPS ${name}: Base twin imports @base-ui/react but does not declare it`
+      `DUAL-BASE-DEPS ${name}: Base twin imports @base-ui/react but does not declare it`,
     );
   }
 
@@ -370,7 +370,7 @@ for (const { baseItem, name, plainItem, radixItem } of dualPayloads) {
   ) {
     dualStyleErrors++;
     console.log(
-      `DUAL-RADIX-DEPS ${name}: Radix twin imports radix but does not declare it`
+      `DUAL-RADIX-DEPS ${name}: Radix twin imports radix but does not declare it`,
     );
   }
 
@@ -381,12 +381,12 @@ for (const { baseItem, name, plainItem, radixItem } of dualPayloads) {
 if (uiSdkChecked === 0) {
   uiSdkErrors++;
   console.log(
-    `UI-SDK-EMPTY: no distinct ${UI_SDK_REGISTRY_STYLE} payloads discovered`
+    `UI-SDK-EMPTY: no distinct ${UI_SDK_REGISTRY_STYLE} payloads discovered`,
   );
 }
 
 console.log(
-  `Items: ${names.length} packages (${uiSdkChecked} ui-sdk) + ${themeNames.length} themes + tokens + skill, leaks: ${leaks}, schema errors: ${schemaErrors}, unresolved sibling imports: ${unresolved}, undeclared tokens: ${undeclaredTokens}, missing token deps: ${missingTokenDeps}, dual-style errors: ${dualStyleErrors}, ui-sdk errors: ${uiSdkErrors}`
+  `Items: ${names.length} packages (${uiSdkChecked} ui-sdk) + ${themeNames.length} themes + tokens + skill, leaks: ${leaks}, schema errors: ${schemaErrors}, unresolved sibling imports: ${unresolved}, undeclared tokens: ${undeclaredTokens}, missing token deps: ${missingTokenDeps}, dual-style errors: ${dualStyleErrors}, ui-sdk errors: ${uiSdkErrors}`,
 );
 process.exit(
   leaks ||
@@ -397,5 +397,5 @@ process.exit(
     dualStyleErrors ||
     uiSdkErrors
     ? 1
-    : 0
+    : 0,
 );

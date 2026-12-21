@@ -34,7 +34,7 @@ describe("UI SDK adapter comments do not cite replaced backends", () => {
         if (stale) {
           const line = source.slice(0, match.index).split("\n").length;
           violations.push(
-            `${file}:${line}: stale backend reference "${stale[0]}" in comment`
+            `${file}:${line}: stale backend reference "${stale[0]}" in comment`,
           );
         }
       }
