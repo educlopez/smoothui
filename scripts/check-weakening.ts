@@ -312,7 +312,8 @@ const summarize = (findings: readonly Finding[], allowed: boolean) => {
     ? `Allowed by the \`${ALLOW_LABEL}\` label. Each line below needs its reason in the PR body.`
     : `Failing. Remove these lines, or explain them in the PR body and ask the maintainer to add the \`${ALLOW_LABEL}\` label.`;
   const rows = findings.map(
-    (f) => `| \`${f.file}:${f.line}\` | ${f.rule} | \`${escapeCell(f.text)}\` |`
+    (f) =>
+      `| \`${f.file}:${f.line}\` | ${f.rule} | \`${escapeCell(f.text)}\` |`,
   );
   return [
     "### Check weakening",
@@ -354,7 +355,7 @@ const main = () => {
       "--find-renames",
       `${base}...${head}`,
     ],
-    { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }
+    { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 },
   );
   const findings = findWeakenings(parseAddedLines(diff));
   const level = allowed ? "warning" : "error";
@@ -363,11 +364,11 @@ const main = () => {
   for (const f of findings) {
     if (inActions) {
       process.stdout.write(
-        `::${level} file=${escapeProperty(f.file)},line=${f.line},title=${escapeProperty(f.rule)}::${escapeAnnotation(f.message)}\n`
+        `::${level} file=${escapeProperty(f.file)},line=${f.line},title=${escapeProperty(f.rule)}::${escapeAnnotation(f.message)}\n`,
       );
     } else {
       process.stdout.write(
-        `${f.file}:${f.line} [${f.rule}] ${f.message}\n  ${f.text.trim()}\n`
+        `${f.file}:${f.line} [${f.rule}] ${f.message}\n  ${f.text.trim()}\n`,
       );
     }
   }
@@ -379,7 +380,7 @@ const main = () => {
   process.stdout.write(
     findings.length === 0
       ? `No added line in ${base}...${head} weakens a check.\n`
-      : `\n${summary}`
+      : `\n${summary}`,
   );
   if (findings.length > 0 && !allowed) {
     process.exitCode = 1;
