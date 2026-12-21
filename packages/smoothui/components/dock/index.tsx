@@ -238,7 +238,7 @@ const DockIcon = ({
           duration: BOUNCE_DURATION,
           ease: [EASE_OUT, EASE_IN, EASE_OUT, EASE_IN],
           times: BOUNCE_TIMES,
-        }
+        },
       );
     }
     item.onSelect?.();
@@ -258,7 +258,7 @@ const DockIcon = ({
     <motion.div
       className={cn(
         "absolute",
-        isHorizontal ? "bottom-0 left-0" : "top-0 right-0"
+        isHorizontal ? "bottom-0 left-0" : "top-0 right-0",
       )}
       onPointerEnter={onPointerEnter}
       style={{
@@ -276,7 +276,7 @@ const DockIcon = ({
               "overlay-surface pointer-events-none absolute z-20 whitespace-nowrap rounded-md bg-popover px-2 py-1 font-medium text-popover-foreground text-xs",
               isHorizontal
                 ? "bottom-full left-1/2 mb-2.5"
-                : "top-1/2 right-full mr-2.5"
+                : "top-1/2 right-full mr-2.5",
             )}
             exit={{ opacity: 0, scale: TOOLTIP_HIDDEN_SCALE }}
             initial={{ opacity: 0, scale: TOOLTIP_HIDDEN_SCALE }}
@@ -323,7 +323,7 @@ const DockIcon = ({
             "absolute size-[3px] rounded-full bg-foreground/45",
             isHorizontal
               ? "-bottom-1.5 left-1/2 -translate-x-1/2"
-              : "top-1/2 -right-1.5 -translate-y-1/2"
+              : "top-1/2 -right-1.5 -translate-y-1/2",
           )}
         />
       ) : null}
@@ -381,7 +381,7 @@ export default function Dock({
   const fieldPointer = useTransform(
     [smoothPointer, influence],
     (latest: number[]) =>
-      solvePointer(latest[0], { ...fieldRef.current, influence: latest[1] })
+      solvePointer(latest[0], { ...fieldRef.current, influence: latest[1] }),
   );
 
   /** The bar hugs the magnified row, so it widens with it and never jumps. */
@@ -393,7 +393,7 @@ export default function Dock({
         influence: latest[1],
         pointer: latest[0],
       }) +
-      CHROME_PADDING * 2
+      CHROME_PADDING * 2,
   );
 
   const [focusedIndex, setFocusedIndex] = useState(0);
@@ -486,7 +486,7 @@ export default function Dock({
   const handleFocusItem = (
     index: number,
     id: string,
-    event: ReactFocusEvent<DockIconElement>
+    event: ReactFocusEvent<DockIconElement>,
   ) => {
     setFocusedIndex(index);
     const keyboard = event.currentTarget.matches(":focus-visible");

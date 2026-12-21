@@ -86,7 +86,7 @@ export default function EmberCoast({
       {...props}
       className={cn(
         "relative isolate overflow-hidden bg-linear-to-b from-destructive via-amber to-smooth-1000",
-        className
+        className,
       )}
     >
       <div

@@ -6,7 +6,7 @@ import GridLoader from "../index";
 describe("GridLoader", () => {
   it("names the loaded operation and clamps oversized gaps", () => {
     const { getByRole } = render(
-      <GridLoader gap={50} label="Searching files" size={18} static />
+      <GridLoader gap={50} label="Searching files" size={18} static />,
     );
     expect(getByRole("status", { name: "Searching files" })).toHaveStyle({
       gap: "7.5px",

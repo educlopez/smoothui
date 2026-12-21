@@ -42,7 +42,7 @@ function Feedback({ recipe, active, playbackRate }: Selection<"Feedback">) {
         effect === "lock" && "rounded-2xl bg-primary text-primary-foreground",
         effect === "chime" && "relative",
         effect === "ink" && "rounded-lg",
-        effect === "comet" && "min-w-32"
+        effect === "comet" && "min-w-32",
       )}
     >
       <SymbolTransition
@@ -53,7 +53,7 @@ function Feedback({ recipe, active, playbackRate }: Selection<"Feedback">) {
           (effect === "burst" || effect === "confetti") && "text-brand",
           effect === "spark" && "text-warning",
           effect === "orbit" && !active && "text-warning",
-          effect === "ink" && active && "text-info"
+          effect === "ink" && active && "text-info",
         )}
         first={
           <First
@@ -70,7 +70,7 @@ function Feedback({ recipe, active, playbackRate }: Selection<"Feedback">) {
               (effect === "burst" ||
                 effect === "spark" ||
                 effect === "pulse") &&
-                "fill-current"
+                "fill-current",
             )}
           />
         }
@@ -115,7 +115,7 @@ function Typography({ recipe, active, playbackRate }: Selection<"Type">) {
             "size-3 rounded-full ring-4",
             active
               ? "bg-success ring-success/15"
-              : "bg-smooth-600 ring-smooth-600/15"
+              : "bg-smooth-600 ring-smooth-600/15",
           )}
         />
       )}
@@ -160,7 +160,7 @@ function Print({
         className={cn(
           "grid size-12 place-items-center rounded-2xl bg-card shadow-sm ring-1 ring-foreground/10",
           slot === 1 && "bg-foreground text-background",
-          slot === 2 && "text-info"
+          slot === 2 && "text-info",
         )}
       >
         <Icon size={22} />
@@ -179,13 +179,13 @@ function Print({
           helix: "size-[84px] p-1",
           shuffle: "h-24 w-[70px] p-1",
           terrace: "h-20 w-32 p-1",
-        }[effect]
+        }[effect],
       )}
     >
       <span
         className={cn(
           "block size-full rounded-md bg-center bg-cover",
-          effect === "float" && "rounded-full"
+          effect === "float" && "rounded-full",
         )}
         style={photo(art)}
       />

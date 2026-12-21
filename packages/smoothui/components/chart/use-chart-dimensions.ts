@@ -17,7 +17,7 @@ export interface ChartDimensions {
  */
 export function useChartDimensions(
   ref: React.RefObject<HTMLElement | null>,
-  options: { height?: number; aspectRatio?: number } = {}
+  options: { height?: number; aspectRatio?: number } = {},
 ): ChartDimensions {
   const { height, aspectRatio } = options;
   const fallback = React.useMemo<ChartDimensions>(() => {
@@ -52,7 +52,7 @@ export function useChartDimensions(
         Math.abs(prev.width - width) < 0.5 &&
         Math.abs(prev.height - measured) < 0.5
           ? prev
-          : { height: measured, width }
+          : { height: measured, width },
       );
     };
     read();
@@ -69,7 +69,7 @@ export function useChartDimensions(
 
 /** `"2 / 1"` → 2. Returns undefined for anything it cannot read. */
 export function parseAspectRatio(
-  value: string | number | undefined
+  value: string | number | undefined,
 ): number | undefined {
   if (value === undefined) {
     return;

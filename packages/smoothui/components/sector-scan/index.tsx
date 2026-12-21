@@ -134,7 +134,7 @@ function SectorField({
         Object.entries(sectorTokens).map(([name, token]) => [
           name,
           style.getPropertyValue(token).trim(),
-        ])
+        ]),
       ) as typeof colors;
       ({ color: ink } = style);
       update();
@@ -183,12 +183,12 @@ export default function SectorScan({
   const [freed, setFreed] = useState(0);
   const reduced = useReducedMotion();
   const usable = items.filter(
-    (item) => item.clearable && sectorSize(item.size) > 0
+    (item) => item.clearable && sectorSize(item.size) > 0,
   );
   const used = items.reduce((sum, item) => sum + sectorSize(item.size), 0);
   const clearable = usable.reduce(
     (sum, item) => sum + sectorSize(item.size),
-    0
+    0,
   );
   const total =
     phase === "scanning"
@@ -260,7 +260,7 @@ export default function SectorScan({
       className={cn(
         neutral,
         "w-full max-w-xl rounded-2xl border border-current/15 p-4 sm:p-5",
-        className
+        className,
       )}
       data-sector-state={phase}
     >
@@ -299,7 +299,7 @@ export default function SectorScan({
           "relative my-4",
           visual === "liquid"
             ? "h-12"
-            : "h-20 rounded-lg border border-current/15 bg-smooth-50/5 dark:bg-smooth-1000/5"
+            : "h-20 rounded-lg border border-current/15 bg-smooth-50/5 dark:bg-smooth-1000/5",
         )}
         data-sector-focus={hovered ?? selection}
         data-sector-meter=""
@@ -311,8 +311,8 @@ export default function SectorScan({
               sectorAt(
                 items,
                 capacity,
-                (event.clientX - rect.left) / Math.max(1, rect.width)
-              )
+                (event.clientX - rect.left) / Math.max(1, rect.width),
+              ),
             );
           }
         }}
@@ -345,7 +345,7 @@ export default function SectorScan({
           if (phase === "scanning") {
             visibleSize = Math.min(
               visibleSize,
-              Math.max(0, used * progress - before)
+              Math.max(0, used * progress - before),
             );
           } else if (phase === "clearing" && item.clearable) {
             visibleSize *= 1 - progress;
@@ -359,7 +359,7 @@ export default function SectorScan({
               onBlur={() => setHovered(undefined)}
               onClick={() =>
                 setSelection((selected) =>
-                  selected === item.id ? undefined : item.id
+                  selected === item.id ? undefined : item.id,
                 )
               }
               onFocus={() => setHovered(item.id)}
@@ -375,7 +375,7 @@ export default function SectorScan({
                 aria-hidden="true"
                 className={cn(
                   "size-2 shrink-0 rounded-sm",
-                  toneClasses[item.tone]
+                  toneClasses[item.tone],
                 )}
               />
               <span className="truncate">{item.label}</span>

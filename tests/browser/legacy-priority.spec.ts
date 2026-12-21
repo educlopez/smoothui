@@ -32,7 +32,7 @@ test("Orbital Image Wheel fits 320px and accepts keyboard input", async ({
   await active.press("ArrowRight");
   await expect(active).not.toHaveAttribute("aria-label", oldName ?? "");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    320
+    320,
   );
 });
 
@@ -47,14 +47,14 @@ test.describe("Wallet Card in a Spanish browser", () => {
     await page.goto("/preview/wallet-card");
     const selected = page.getByRole("option", { selected: true });
     await expect(selected.getByText("$4,820.42", { exact: true })).toHaveCount(
-      1
+      1,
     );
     await page.getByRole("button", { name: "Hide balance" }).press("Enter");
     await expect(
-      selected.getByText("Balance hidden", { exact: true })
+      selected.getByText("Balance hidden", { exact: true }),
     ).toHaveCount(1);
     await expect(selected.getByText("$4,820.42", { exact: true })).toHaveCount(
-      0
+      0,
     );
     expect(errors).toEqual([]);
   });

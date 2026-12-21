@@ -101,8 +101,8 @@ export default function DetentOrbit({
   const [picked, setPicked] = useState(() =>
     Math.max(
       0,
-      modes.findIndex(({ id }) => id === defaultMode)
-    )
+      modes.findIndex(({ id }) => id === defaultMode),
+    ),
   );
   const [preview, setPreview] = useState<number | null>(null);
   const gesture = useRef<Gesture | null>(null);
@@ -115,7 +115,7 @@ export default function DetentOrbit({
   const degreesPerMode = KNOB_SWEEP / Math.max(1, last);
   const needle = useTransform(
     position,
-    (value) => -KNOB_SWEEP / 2 + value * degreesPerMode
+    (value) => -KNOB_SWEEP / 2 + value * degreesPerMode,
   );
   const shown = clamp(preview ?? index);
   const mode = modes[shown];
@@ -209,7 +209,7 @@ export default function DetentOrbit({
       aria-label={title}
       className={cn(
         "@container relative mx-auto w-full max-w-5xl overflow-clip px-4 text-foreground sm:px-7",
-        className
+        className,
       )}
       data-detent-mode={mode.id}
       data-detent-variant="orbit"

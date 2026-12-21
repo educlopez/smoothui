@@ -27,7 +27,7 @@ export default function MarkerSwipe({
       className={cn(
         "relative isolate inline-block bg-transparent text-inherit",
         visible && "z-10",
-        className
+        className,
       )}
     >
       <motion.span

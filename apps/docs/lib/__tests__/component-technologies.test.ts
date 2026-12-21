@@ -6,7 +6,7 @@ import inventory from "../generated/component-technologies.json";
 
 it("indexes every component and only known technologies", () => {
   const components = [...componentPages, ...chartPages].filter(
-    (p) => p !== "index" && !p.startsWith("---")
+    (p) => p !== "index" && !p.startsWith("---"),
   );
   const byName = (a: string, b: string) => a.localeCompare(b, "en");
   expect(Object.keys(inventory).sort(byName)).toEqual(components.sort(byName));

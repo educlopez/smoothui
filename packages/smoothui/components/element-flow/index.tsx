@@ -134,7 +134,7 @@ function Surface({
           canvas as HTMLCanvasElement,
           material,
           view,
-          signal
+          signal,
         );
         if (!engine) {
           return;
@@ -177,7 +177,9 @@ function Surface({
           });
     // At rest the travelling band is outside the clip. Watch its stationary host.
     observer?.observe(
-      view === "band" ? (canvas.parentElement?.parentElement ?? canvas) : canvas
+      view === "band"
+        ? (canvas.parentElement?.parentElement ?? canvas)
+        : canvas,
     );
     if (!observer) {
       visible = true;
@@ -225,7 +227,7 @@ function Surface({
         data-renderer={ready ? "three" : "fallback"}
         className={cn(
           "pointer-events-none absolute inset-0 size-full",
-          !ready && "invisible"
+          !ready && "invisible",
         )}
       />
     </>
@@ -276,7 +278,7 @@ export default function ElementFlow({
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute inset-0 isolate block overflow-hidden rounded-[inherit]",
-        className
+        className,
       )}
     >
       <Surface

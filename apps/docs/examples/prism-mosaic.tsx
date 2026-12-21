@@ -28,7 +28,7 @@ const tiles: PrismTile[] = grid.map(
     width,
     x,
     y,
-  })
+  }),
 );
 
 export default function PrismMosaicDemo() {

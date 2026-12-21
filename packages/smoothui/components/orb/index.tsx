@@ -375,7 +375,7 @@ const cssToOklab = (input: string): [number, number, number] => {
 const compileShader = (
   gl: WebGL2RenderingContext,
   type: number,
-  source: string
+  source: string,
 ) => {
   const shader = gl.createShader(type);
   if (!shader) {
@@ -626,7 +626,7 @@ export default function Orb({ className, size = 240, ...rest }: OrbProps) {
           stop();
         }
       },
-      { rootMargin: ROOT_MARGIN }
+      { rootMargin: ROOT_MARGIN },
     );
     seen.observe(canvas);
 

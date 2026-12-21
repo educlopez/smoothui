@@ -60,7 +60,7 @@ export function RingGrid({
     ? ticks
     : Array.from(
         { length: Math.max(1, Math.floor(ticks)) + 1 },
-        (_, i) => i / Math.max(1, Math.floor(ticks))
+        (_, i) => i / Math.max(1, Math.floor(ticks)),
       );
   const sweep = ring.endAngle - ring.startAngle;
   const fullCircle = Math.abs(Math.abs(sweep) - 2 * Math.PI) < 1e-6;
@@ -73,7 +73,7 @@ export function RingGrid({
       formatNumber(
         f * 100,
         { maximumFractionDigits: 0, style: "percent" },
-        ring.format.locale
+        ring.format.locale,
       ));
   const progress = ring.revealProgress;
   return (
@@ -84,7 +84,7 @@ export function RingGrid({
         const b = polarPoint(angle, outer + tickLength);
         const t = polarPoint(
           angle,
-          outer + tickLength + labelOffset + fontSize * 0.6
+          outer + tickLength + labelOffset + fontSize * 0.6,
         );
         const sin = Math.sin(angle);
         const anchor = polarTextAnchor(sin, 0.3);

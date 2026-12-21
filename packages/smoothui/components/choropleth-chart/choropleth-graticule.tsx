@@ -30,7 +30,7 @@ function ChoroplethGraticuleImpl({
   const [lon, lat] = step;
   const d = React.useMemo(
     () => path(geoGraticule().step([lon, lat])()) ?? "",
-    [path, lon, lat]
+    [path, lon, lat],
   );
   const hidden = hideOnFocus && focusedKey !== null;
   return (
@@ -51,5 +51,5 @@ function ChoroplethGraticuleImpl({
 /** Latitude and longitude lines under the regions. */
 export const ChoroplethGraticule = withChoroplethLayer(
   ChoroplethGraticuleImpl,
-  "camera"
+  "camera",
 );

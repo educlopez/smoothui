@@ -92,7 +92,7 @@ export const { useToastManager } = ToastPrimitive;
 
 const add = (input: string | ToastOptions, extra?: ToastOptions) =>
   toastManager.add(
-    typeof input === "string" ? { title: input, ...extra } : input
+    typeof input === "string" ? { title: input, ...extra } : input,
   );
 
 /**
@@ -156,7 +156,7 @@ export const ToastViewport = ({ className, ...props }: ToastViewportProps) => (
   <ToastPrimitive.Viewport
     className={cn(
       "pointer-events-none fixed right-0 bottom-0 z-[100] flex w-full max-w-sm flex-col-reverse gap-2 p-4 outline-none",
-      className
+      className,
     )}
     data-slot="toast-viewport"
     {...props}
@@ -175,7 +175,7 @@ export const ToastRoot = ({ className, ...props }: ToastRootProps) => {
     <ToastPrimitive.Root
       className={cn(
         "overlay-surface pointer-events-auto relative w-full min-w-0 touch-none select-none rounded-lg border bg-popover p-4 text-popover-foreground outline-none [translate:var(--toast-swipe-movement-x,0px)_var(--toast-swipe-movement-y,0px)]",
-        className
+        className,
       )}
       data-slot="toast"
       render={
@@ -221,7 +221,7 @@ export const ToastAction = ({ className, ...props }: ToastActionProps) => (
   <ToastPrimitive.Action
     className={cn(
       "focus-ring mt-2 inline-flex h-7 items-center rounded-md border border-input bg-background px-2.5 font-medium text-xs outline-none transition-colors hover:bg-accent focus-visible:border-ring",
-      className
+      className,
     )}
     data-slot="toast-action"
     {...props}
@@ -237,7 +237,7 @@ export const ToastClose = ({
     aria-label="Close notification"
     className={cn(
       "focus-ring -mt-1 -mr-1 ml-auto inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground",
-      className
+      className,
     )}
     data-slot="toast-close"
     {...props}

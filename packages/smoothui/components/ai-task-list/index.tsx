@@ -198,7 +198,7 @@ const AITaskList = ({ className, label = "Plan", tasks }: AITaskListProps) => {
     <div
       className={cn(
         "w-full rounded-xl border border-border bg-background p-3",
-        className
+        className,
       )}
     >
       <div className="mb-1.5 flex items-baseline justify-between">

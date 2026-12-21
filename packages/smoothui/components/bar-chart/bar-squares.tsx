@@ -26,7 +26,7 @@ export function squareColumn(
   length: number,
   size: number,
   gap: number,
-  fit: boolean
+  fit: boolean,
 ): { count: number; step: number } {
   if (!(size > 0 && length > 0)) {
     return { count: 0, step: size + gap };
@@ -42,7 +42,7 @@ function squareSizing(
   rect: BarRect,
   gapProp: number | undefined,
   fitProp: boolean | undefined,
-  snap: ReturnType<typeof useBarLayout>["squareSnap"]
+  snap: ReturnType<typeof useBarLayout>["squareSnap"],
 ) {
   const gap = gapProp ?? snap?.squareGap ?? 3;
   const fit = fitProp ?? snap?.fit ?? false;
@@ -140,7 +140,7 @@ function BarSquaresImpl({
           rect,
           squareGap,
           squareFit,
-          layout.squareSnap
+          layout.squareSnap,
         );
         const { count, step } = squareColumn(rect.length, size, gap, fit);
         const toward = rect.endPixel <= rect.basePixel ? -1 : 1;
@@ -257,7 +257,7 @@ function TrackColumn({
           rect,
           squareGap,
           squareFit,
-          layout.squareSnap
+          layout.squareSnap,
         );
         const filled = squareColumn(rect.length, size, gap, fit).count;
         const full = squareColumn(rect.basePixel, size, gap, fit);
@@ -282,7 +282,7 @@ function TrackColumn({
                     fill={fill}
                   />
                 );
-              }
+              },
             )}
           </g>
         );

@@ -8,19 +8,19 @@ describe("ContentSkeleton", () => {
     const { container, rerender } = render(
       <ContentSkeleton loading={false}>
         <input aria-label="Draft" defaultValue="Saved" />
-      </ContentSkeleton>
+      </ContentSkeleton>,
     );
     const input = container.querySelector("input");
     rerender(
       <ContentSkeleton loading>
         <input aria-label="Draft" defaultValue="Saved" />
-      </ContentSkeleton>
+      </ContentSkeleton>,
     );
     expect(input?.closest("[inert]")).not.toBeNull();
     rerender(
       <ContentSkeleton loading={false}>
         <input aria-label="Draft" defaultValue="Saved" />
-      </ContentSkeleton>
+      </ContentSkeleton>,
     );
     expect(container.querySelector("input")).toBe(input);
     expect(input?.closest("[inert]")).toBeNull();

@@ -94,14 +94,14 @@ function Sheet({
       paused,
       reduced: Boolean(reduced),
       speed,
-    }
+    },
   );
 
   return (
     <div
       className={cn(
         "relative isolate overflow-hidden rounded-2xl bg-linear-to-br from-smooth-800 via-smooth-100 to-smooth-600",
-        className
+        className,
       )}
     >
       <div

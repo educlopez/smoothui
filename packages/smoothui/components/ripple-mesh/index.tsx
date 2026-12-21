@@ -32,7 +32,7 @@ function line(
   isLength: boolean,
   fixed: number,
   phase: number,
-  amplitude: number
+  amplitude: number,
 ) {
   const samples = isLength ? 34 : 8;
   let path = "";
@@ -42,7 +42,7 @@ function line(
       isLength ? t : fixed,
       isLength ? fixed : t,
       phase,
-      amplitude
+      amplitude,
     );
     path += `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`;
   }
@@ -77,7 +77,7 @@ export default function RippleMesh({
       for (const [index, cell] of grid.entries()) {
         paths[index]?.setAttribute(
           "d",
-          line(cell.longitudinal, cell.offset, phase, amplitude)
+          line(cell.longitudinal, cell.offset, phase, amplitude),
         );
       }
       const mark = Math.max(0, Math.min(1, (phase - 0.15) / 0.7));
@@ -101,7 +101,10 @@ export default function RippleMesh({
     const loop = (now: number) => {
       if (visible) {
         update(
-          Math.min(1, ((now - start + length * 0.29) % length) / (length * 0.7))
+          Math.min(
+            1,
+            ((now - start + length * 0.29) % length) / (length * 0.7),
+          ),
         );
       }
       frame = requestAnimationFrame(loop);

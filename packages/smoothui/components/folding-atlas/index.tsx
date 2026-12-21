@@ -72,7 +72,7 @@ export default function FoldingAtlas({
       }}
       className={cn(
         "@container focus-ring relative aspect-[1.54] w-96 max-w-full shrink-0 cursor-pointer select-none outline-none disabled:cursor-not-allowed disabled:opacity-50",
-        className
+        className,
       )}
     >
       <span
@@ -119,7 +119,7 @@ function Leaf({
   const shadow = useTransform(
     pose,
     (panels) =>
-      (Math.abs(panels[index].degrees) / 76) * (index % 2 ? 0.41 : 0.13)
+      (Math.abs(panels[index].degrees) / 76) * (index % 2 ? 0.41 : 0.13),
   );
   return (
     <motion.span

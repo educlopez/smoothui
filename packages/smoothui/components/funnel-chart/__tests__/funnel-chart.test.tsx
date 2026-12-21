@@ -57,7 +57,7 @@ describe("funnelShares", () => {
 describe("FunnelChart", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <FunnelChart aria-label="Checkout funnel" data={DATA} />
+      <FunnelChart aria-label="Checkout funnel" data={DATA} />,
     );
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -96,7 +96,7 @@ describe("FunnelChart", () => {
         ]}
         formatPercentage={(p) => `${p.toFixed(1)} pct`}
         formatValue={(v) => `${v} units`}
-      />
+      />,
     );
     expect(screen.getByText("1k")).toBeInTheDocument();
     expect(screen.getByText("250 units")).toBeInTheDocument();
@@ -110,7 +110,7 @@ describe("FunnelChart", () => {
         showLabels={false}
         showPercentage={false}
         showValues={false}
-      />
+      />,
     );
     expect(screen.queryByText("Visits")).toBeNull();
     expect(screen.queryByText("100%")).toBeNull();
@@ -119,12 +119,12 @@ describe("FunnelChart", () => {
 
   it("shows only names, or only values, in the spread band", () => {
     const { rerender } = render(
-      <FunnelChart data={DATA} showPercentage={false} showValues={false} />
+      <FunnelChart data={DATA} showPercentage={false} showValues={false} />,
     );
     expect(screen.getByText("Visits")).toBeInTheDocument();
     expect(screen.queryByText("1,000")).toBeNull();
     rerender(
-      <FunnelChart data={DATA} showLabels={false} showPercentage={false} />
+      <FunnelChart data={DATA} showLabels={false} showPercentage={false} />,
     );
     expect(screen.getByText("1,000")).toBeInTheDocument();
     expect(screen.queryByText("Visits")).toBeNull();
@@ -136,7 +136,7 @@ describe("FunnelChart", () => {
     fireEvent.keyDown(group(), { key: "ArrowRight" });
     expect(live(container)).toBe("Visits: 1,000, 100% of the first stage");
     expect(
-      container.querySelector('[data-slot="funnel-active-stage"]')
+      container.querySelector('[data-slot="funnel-active-stage"]'),
     ).toBeTruthy();
     fireEvent.keyDown(group(), { key: "ArrowRight" });
     expect(live(container)).toBe("Sign-ups: 500, 50% of the first stage");
@@ -154,7 +154,7 @@ describe("FunnelChart", () => {
 
   it("uses up and down in a vertical funnel and clears on blur", () => {
     const { container } = render(
-      <FunnelChart data={DATA} orientation="vertical" />
+      <FunnelChart data={DATA} orientation="vertical" />,
     );
     fireEvent.keyDown(group(), { key: "ArrowUp" });
     expect(live(container)).toContain("Purchases");
@@ -167,10 +167,10 @@ describe("FunnelChart", () => {
   it("activates a stage on pointer enter and clears on leave", () => {
     const onHoverChange = vi.fn();
     const { container } = render(
-      <FunnelChart data={DATA} onHoverChange={onHoverChange} />
+      <FunnelChart data={DATA} onHoverChange={onHoverChange} />,
     );
     const stageGroups = container.querySelectorAll(
-      '[data-slot="funnel-stage"]'
+      '[data-slot="funnel-stage"]',
     );
     fireEvent.pointerEnter(stageGroups[1]);
     expect(onHoverChange).toHaveBeenLastCalledWith(1);
@@ -184,7 +184,11 @@ describe("FunnelChart", () => {
   it("follows a controlled hoveredIndex", () => {
     const onHoverChange = vi.fn();
     const { container, rerender } = render(
-      <FunnelChart data={DATA} hoveredIndex={2} onHoverChange={onHoverChange} />
+      <FunnelChart
+        data={DATA}
+        hoveredIndex={2}
+        onHoverChange={onHoverChange}
+      />,
     );
     expect(live(container)).toContain("Purchases");
     fireEvent.keyDown(group(), { key: "Home" });
@@ -196,12 +200,12 @@ describe("FunnelChart", () => {
 
   it("renders a static image when not interactive", () => {
     const { container } = render(
-      <FunnelChart data={DATA} interactive={false} />
+      <FunnelChart data={DATA} interactive={false} />,
     );
     const img = screen.getByRole("img");
     expect(img).not.toHaveAttribute("tabindex");
     expect(
-      container.querySelector('[data-slot="chart-live-region"]')
+      container.querySelector('[data-slot="chart-live-region"]'),
     ).toBeNull();
   });
 
@@ -214,14 +218,18 @@ describe("FunnelChart", () => {
   it("renders the loading, empty and error states", () => {
     const onRetry = vi.fn();
     const { rerender } = render(
-      <FunnelChart data={DATA} loadingLabel="Loading funnel" status="loading" />
+      <FunnelChart
+        data={DATA}
+        loadingLabel="Loading funnel"
+        status="loading"
+      />,
     );
     expect(screen.getByText("Loading funnel")).toBeInTheDocument();
     rerender(<FunnelChart data={DATA} status="empty" />);
     expect(screen.getByText("No data to show")).toBeInTheDocument();
     rerender(<FunnelChart data={DATA} onRetry={onRetry} status="error" />);
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "The chart could not load"
+      "The chart could not load",
     );
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
@@ -243,7 +251,7 @@ describe("FunnelChart", () => {
           lineWidth: 2,
         }}
         orientation="vertical"
-      />
+      />,
     );
     expect(gridLayer().querySelectorAll("rect")).toHaveLength(0);
     const line = gridLayer().querySelector("line") as Element;
@@ -254,7 +262,7 @@ describe("FunnelChart", () => {
         data={DATA}
         grid={{ bandColor: "chart-3", lines: false }}
         orientation="vertical"
-      />
+      />,
     );
     expect(gridLayer().querySelectorAll("line")).toHaveLength(0);
     expect(gridLayer().querySelectorAll("rect")).toHaveLength(2);
@@ -271,7 +279,7 @@ describe("FunnelChart", () => {
           { fill: "url(#dither)", label: "C", value: 3 },
         ]}
         pattern="diagonal-up"
-      />
+      />,
     );
     expect(container.querySelectorAll("linearGradient")).toHaveLength(1);
     const [a, , c] = Array.from(stages(container));
@@ -285,7 +293,7 @@ describe("FunnelChart", () => {
 
   it("applies the chart fill to every stage", () => {
     const { container } = render(
-      <FunnelChart data={DATA} fill="url(#all)" layers={1} />
+      <FunnelChart data={DATA} fill="url(#all)" layers={1} />,
     );
     for (const stage of Array.from(stages(container))) {
       expect(stage).toHaveAttribute("fill", "url(#all)");
@@ -315,12 +323,12 @@ describe("FunnelChart", () => {
           labelLayout="grouped"
           labelOrientation={labelOrientation}
           orientation={orientation}
-        />
+        />,
       );
       expect(screen.getByText("Visits")).toBeInTheDocument();
       expect(screen.getByText("100%")).toBeInTheDocument();
       expect(screen.getByText("1,000")).toBeInTheDocument();
-    }
+    },
   );
 
   it("spreads names and figures beside a vertical funnel", () => {
@@ -329,7 +337,7 @@ describe("FunnelChart", () => {
         data={DATA}
         margin={{ bottom: 0, left: 0, right: 0, top: 0 }}
         orientation="vertical"
-      />
+      />,
     );
     expect(screen.getByText("Visits")).toBeInTheDocument();
     expect(screen.getByText("13%")).toBeInTheDocument();
@@ -343,7 +351,7 @@ describe("FunnelChart", () => {
         showLabels={false}
         showPercentage={false}
         showValues={false}
-      />
+      />,
     );
     expect(stages(container)).toHaveLength(3);
   });
@@ -361,7 +369,7 @@ describe("FunnelChart", () => {
           { label: "A", value: 0 },
           { label: "B", value: 0 },
         ]}
-      />
+      />,
     );
     expect(stages(container)).toHaveLength(2);
     expect(stages(container)[0]).toHaveAttribute("data-percent", "0");
@@ -385,7 +393,7 @@ describe("FunnelChart", () => {
           funnelStage: (label, value, percent) =>
             `${label} ${value} ${percent}`,
         }}
-      />
+      />,
     );
     expect(group()).toHaveAccessibleName("Embudo");
     expect(screen.getByText("Usa las flechas")).toBeInTheDocument();
@@ -396,7 +404,7 @@ describe("FunnelChart", () => {
   it("describes the plot with the summary", () => {
     render(<FunnelChart data={DATA} summary="Most visitors drop out." />);
     expect(group()).toHaveAccessibleDescription(
-      expect.stringContaining("Most visitors drop out.")
+      expect.stringContaining("Most visitors drop out."),
     );
   });
 });

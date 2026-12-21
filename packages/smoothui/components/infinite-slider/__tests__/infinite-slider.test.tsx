@@ -23,19 +23,19 @@ describe("InfiniteSlider", () => {
     const { rerender } = render(
       <InfiniteSlider paused>
         <span>One</span>
-      </InfiniteSlider>
+      </InfiniteSlider>,
     );
     expect(schedule).not.toHaveBeenCalled();
     rerender(
       <InfiniteSlider>
         <span>One</span>
-      </InfiniteSlider>
+      </InfiniteSlider>,
     );
     expect(schedule).toHaveBeenCalledTimes(1);
     rerender(
       <InfiniteSlider paused>
         <span>One</span>
-      </InfiniteSlider>
+      </InfiniteSlider>,
     );
     expect(cancel).toHaveBeenCalledWith(22);
   });
@@ -45,7 +45,7 @@ describe("InfiniteSlider", () => {
     render(
       <InfiniteSlider speed={0}>
         <span>One</span>
-      </InfiniteSlider>
+      </InfiniteSlider>,
     );
     expect(schedule).not.toHaveBeenCalled();
   });
@@ -55,7 +55,7 @@ describe("InfiniteSlider", () => {
       <InfiniteSlider>
         <span>One</span>
         <span>Two</span>
-      </InfiniteSlider>
+      </InfiniteSlider>,
     );
     expect(container).toBeInTheDocument();
   });
@@ -65,7 +65,7 @@ describe("InfiniteSlider", () => {
       <InfiniteSlider>
         <span>One</span>
         <span>Two</span>
-      </InfiniteSlider>
+      </InfiniteSlider>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

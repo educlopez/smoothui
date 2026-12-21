@@ -21,7 +21,7 @@ export default function LiquidCluster({
       aria-hidden="true"
       className={cn(
         "relative grid h-28 w-52 place-items-center text-brand",
-        className
+        className,
       )}
     >
       <svg width="0" height="0" className="absolute" aria-hidden="true">

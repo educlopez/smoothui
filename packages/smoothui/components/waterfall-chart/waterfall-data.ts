@@ -31,7 +31,7 @@ export interface WaterfallOptions {
  */
 export function waterfallData<T extends Record<string, unknown>>(
   rows: readonly T[],
-  options: WaterfallOptions = {}
+  options: WaterfallOptions = {},
 ): (T & WaterfallFields)[] {
   const { valueKey = "value", totalKey = "total", colors = {} } = options;
   const roles: Record<WaterfallKind, ChartColor> = {

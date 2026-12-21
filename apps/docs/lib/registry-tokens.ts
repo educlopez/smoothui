@@ -99,7 +99,7 @@ const MODE_TOKENS: Record<string, { dark: string; light: string }> = {
     SMOOTH_STEPS.map((step) => [
       `smooth-${step}`,
       { dark: DARK_SCALE[step], light: LIGHT_SCALE[step] },
-    ])
+    ]),
   ),
 };
 
@@ -216,12 +216,12 @@ const UTILITY_PREFIXES = [
 
 const tokenUsageRegex = (token: string): RegExp =>
   new RegExp(
-    `var\\(\\s*--color-${token}\\s*[,)]|(?<![\\w-])(?:${UTILITY_PREFIXES.join("|")})-${token}(?![\\w-])`
+    `var\\(\\s*--color-${token}\\s*[,)]|(?<![\\w-])(?:${UTILITY_PREFIXES.join("|")})-${token}(?![\\w-])`,
   );
 
 // Longest first so `brand-secondary` is not reported as `brand`.
 const TOKENS_BY_SPECIFICITY = [...DECLARED_TOKENS].sort(
-  (a, b) => b.length - a.length
+  (a, b) => b.length - a.length,
 );
 
 const utilityUsageRegex = (name: string): RegExp =>
@@ -234,10 +234,10 @@ const utilityUsageRegex = (name: string): RegExp =>
  */
 export const collectUsedTokens = (content: string): string[] => [
   ...TOKENS_BY_SPECIFICITY.filter((token) =>
-    tokenUsageRegex(token).test(content)
+    tokenUsageRegex(token).test(content),
   ),
   ...Object.keys(SHARED_UTILITIES).filter((name) =>
-    utilityUsageRegex(name).test(content)
+    utilityUsageRegex(name).test(content),
   ),
 ];
 
@@ -269,7 +269,7 @@ export const getTokensItem = (): RegistryItem => {
       Object.entries(SHARED_UTILITIES).map(([name, rules]) => [
         `@utility ${name}`,
         rules,
-      ])
+      ]),
     ) as RegistryItem["css"],
     cssVars: { dark, light, theme },
     description:

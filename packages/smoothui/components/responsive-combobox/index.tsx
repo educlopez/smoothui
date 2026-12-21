@@ -77,7 +77,7 @@ export default function ResponsiveCombobox({
             "group/sheet overlay-surface focus-ring m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:calc(var(--available-height,18rem)-0.875rem)] focus-visible:ring-inset",
             "data-[presentation=sheet]:flex data-[presentation=sheet]:h-[min(22rem,calc(var(--visual-viewport-height,100dvh)/2))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:flex-col data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3",
             "motion-safe:data-[presentation=popover]:transition-[opacity,translate] motion-safe:data-[presentation=popover]:duration-[var(--combobox-enter,200ms)] motion-safe:data-[presentation=popover]:[transition-timing-function:cubic-bezier(.23,1,.32,1)]",
-            "motion-safe:data-[presentation=popover]:data-ending-style:translate-y-1 motion-safe:data-[presentation=popover]:data-starting-style:translate-y-1 motion-safe:data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:opacity-0 motion-safe:data-[presentation=popover]:data-ending-style:duration-[var(--combobox-exit,140ms)]"
+            "motion-safe:data-[presentation=popover]:data-ending-style:translate-y-1 motion-safe:data-[presentation=popover]:data-starting-style:translate-y-1 motion-safe:data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:opacity-0 motion-safe:data-[presentation=popover]:data-ending-style:duration-[var(--combobox-exit,140ms)]",
           )}
           collisionPadding={12}
           sideOffset={6}

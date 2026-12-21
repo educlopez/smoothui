@@ -33,7 +33,7 @@ export function cameraPose(
   h: number,
   t: number,
   look: number,
-  pair: Pair
+  pair: Pair,
 ) {
   const dive = progress(t, 0.12, 0.92);
   const approach = progress(t, 0.06, 0.87);
@@ -96,7 +96,7 @@ export function createArtwork(title: string, colors: SceneColors) {
       Math.abs(x) * 800,
       Math.abs(y) * 360,
       1 + (i % 7 === 0 ? 1 : 0),
-      1
+      1,
     );
   }
   const titleField = c.createRadialGradient(400, 180, 38, 400, 180, 280);
@@ -121,7 +121,7 @@ export function paintAuditorium(
   look: number,
   pair: Pair,
   colors: SceneColors,
-  artwork: HTMLCanvasElement
+  artwork: HTMLCanvasElement,
 ) {
   c.clearRect(0, 0, w, h);
   if (t <= 0) {
@@ -186,7 +186,7 @@ export function paintAuditorium(
       [half, 1.5, end],
       [-half, 1.5, end],
     ],
-    glow
+    glow,
   );
 
   for (const sign of [-1, 1]) {
@@ -198,7 +198,7 @@ export function paintAuditorium(
         [x, 6, end],
         [x, 1.5, end],
       ],
-      ink(11)
+      ink(11),
     );
     for (let rib = 0; rib < 24; rib++) {
       const z = end - 0.3 - rib * 0.61;
@@ -210,7 +210,7 @@ export function paintAuditorium(
           [x, 5.7, z + 0.14],
           [x, base, z + 0.14],
         ],
-        warm(38)
+        warm(38),
       );
       const lip = x - sign * 0.036;
       shape(
@@ -220,7 +220,7 @@ export function paintAuditorium(
           [lip, 5.7, z + 0.088],
           [lip, base, z + 0.088],
         ],
-        colors.ink
+        colors.ink,
       );
     }
   }
@@ -232,7 +232,7 @@ export function paintAuditorium(
       [half, 6, 0],
       [-half, 6, 0],
     ],
-    ink(6)
+    ink(6),
   );
   const panel: Point[] = [
     [-4.9, 4.65, 0.08],
@@ -269,7 +269,7 @@ export function paintAuditorium(
       [5.65, 0.2, 1.32],
       [-5.65, 0.2, 1.32],
     ],
-    glow
+    glow,
   );
   for (let row = 0; row < 8; row++) {
     const y = floorY(row);
@@ -281,7 +281,7 @@ export function paintAuditorium(
         [half, y, z + 0.65],
         [-half, y, z + 0.65],
       ],
-      glow
+      glow,
     );
     shape(
       [
@@ -290,7 +290,7 @@ export function paintAuditorium(
         [half, y - 0.19, z - 0.62],
         [half, y, z - 0.62],
       ],
-      ink(7)
+      ink(7),
     );
     for (let column = 0; column < 12; column++) {
       const x = seatX(column);
@@ -306,7 +306,7 @@ export function paintAuditorium(
           [x + 0.34, y + 0.48, z + 0.19],
           [x - 0.34, y + 0.48, z + 0.19],
         ],
-        ink(19)
+        ink(19),
       );
       shape(
         [
@@ -321,7 +321,7 @@ export function paintAuditorium(
           [x - 0.35, y + 0.94, z + 0.34],
           [x - 0.38, y + 0.73, z + 0.32],
         ],
-        back
+        back,
       );
       shape(
         [
@@ -336,7 +336,7 @@ export function paintAuditorium(
           [x - 0.125, y + 1.082, z + 0.377],
           [x - 0.25, y + 1.047, z + 0.365],
         ],
-        ink(29)
+        ink(29),
       );
       shape(
         [
@@ -345,7 +345,7 @@ export function paintAuditorium(
           [x - 0.29, y + 0.74, z + 0.29],
           [x - 0.38, y + 0.74, z + 0.29],
         ],
-        base
+        base,
       );
     }
   }
@@ -372,7 +372,7 @@ export function paintAuditorium(
     h * 0.16,
     w / 2,
     h * 0.46,
-    Math.max(h * 0.69, w * 0.57)
+    Math.max(h * 0.69, w * 0.57),
   );
   vignette.addColorStop(0, "transparent");
   vignette.addColorStop(1, ink(3));

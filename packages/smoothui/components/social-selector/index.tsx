@@ -99,15 +99,15 @@ export default function SocialSelector({
   className = "",
 }: SocialSelectorProps) {
   const [internalSelected, setInternalSelected] = useState<Platform>(
-    platforms[0]
+    platforms[0],
   );
   const shouldReduceMotion = useReducedMotion();
   const selectedIndex = Math.max(
     0,
     platforms.findIndex(
       (platform) =>
-        platform.name === (controlledSelected ?? internalSelected)?.name
-    )
+        platform.name === (controlledSelected ?? internalSelected)?.name,
+    ),
   );
   const selectedPlatform = platforms[selectedIndex];
   if (!selectedPlatform) {
@@ -130,7 +130,7 @@ export default function SocialSelector({
                   "focus-ring state-transition relative z-10 grid size-10 cursor-pointer place-items-center rounded-full outline-none",
                   selectedPlatform.name === platform.name
                     ? "fill-foreground"
-                    : "fill-primary-foreground hover:bg-primary"
+                    : "fill-primary-foreground hover:bg-primary",
                 )}
                 key={platform.name}
                 onClick={() => {

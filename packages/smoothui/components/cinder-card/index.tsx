@@ -142,7 +142,7 @@ export default function CinderCard({
   ...props
 }: CinderCardProps) {
   const [disposition, setDisposition] = useState<"photo" | "dust" | "removed">(
-    "photo"
+    "photo",
   );
   const reduced = useReducedMotion();
   const rotateX = useSpring(0, tilt);
@@ -168,7 +168,7 @@ export default function CinderCard({
       {...props}
       className={cn(
         "group perspective-[840px] relative isolate aspect-[4/5] w-full max-w-[17rem]",
-        className
+        className,
       )}
       data-cinder-state={live && !ready ? "loading" : disposition}
       onPointerLeave={(event) => {

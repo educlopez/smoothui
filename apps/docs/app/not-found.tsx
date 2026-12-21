@@ -78,7 +78,7 @@ export default function NotFound() {
 
   const quote = useMemo(
     () => quotes[Math.floor(Math.random() * quotes.length)],
-    []
+    [],
   );
 
   const containerMotion = prefersReducedMotion

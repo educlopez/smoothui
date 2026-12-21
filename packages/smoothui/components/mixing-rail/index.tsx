@@ -31,7 +31,7 @@ export default function MixingRail({
       className={cn(
         "relative inline-block max-w-full select-none",
         "h-24 w-72 max-w-full",
-        className
+        className,
       )}
     >
       <span aria-hidden="true" className="pointer-events-none absolute inset-0">

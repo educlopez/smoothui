@@ -15,7 +15,7 @@ interface RouteParams {
 
 export const GET = async (
   request: NextRequest,
-  { params }: RouteParams
+  { params }: RouteParams,
 ): Promise<Response> => {
   const { name } = await params;
   const { searchParams } = request.nextUrl;
@@ -57,6 +57,6 @@ export const generateStaticParams = async (): Promise<{ name: string }[]> => {
   const catalog = await getBlockCatalog();
   return sampleStaticParams(
     catalog.map((b) => ({ name: b.name })),
-    ({ name }) => name
+    ({ name }) => name,
   );
 };

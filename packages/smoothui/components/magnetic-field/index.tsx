@@ -68,7 +68,7 @@ const computeOffset = (
   distance: number,
   falloff: number,
   strength: number,
-  mode: MagneticFieldMode
+  mode: MagneticFieldMode,
 ): { x: number; y: number } => {
   if (distance === 0) {
     return { x: 0, y: 0 };
@@ -217,7 +217,7 @@ const MagneticField = ({
 
     const syncElements = () => {
       const found = Array.from(
-        container.querySelectorAll<HTMLElement>(MAGNETIC_SELECTOR)
+        container.querySelectorAll<HTMLElement>(MAGNETIC_SELECTOR),
       );
       const map = elementsRef.current;
       for (const el of Array.from(map.keys())) {
@@ -337,7 +337,7 @@ const MagneticField = ({
             distance,
             falloff,
             strength,
-            mode
+            mode,
           );
           targetX = offset.x;
           targetY = offset.y;
@@ -345,7 +345,7 @@ const MagneticField = ({
             targetRotate = clamp(
               ((Math.atan2(dy, dx) * 180) / Math.PI) * falloff,
               -MAX_ROTATE_DEG,
-              MAX_ROTATE_DEG
+              MAX_ROTATE_DEG,
             );
           }
         }
@@ -359,7 +359,7 @@ const MagneticField = ({
         Math.max(
           Math.abs(targetX - currentX),
           Math.abs(targetY - currentY),
-          Math.abs(targetRotate - currentRotate)
+          Math.abs(targetRotate - currentRotate),
         ) < 0.05 &&
         Math.max(Math.abs(state.vx), Math.abs(state.vy), Math.abs(state.vr)) <
           0.5;

@@ -6,7 +6,7 @@ import { CUSTOMERS } from "../dashboard-data";
 import DashboardTemplate from "../index";
 
 vi.mock("motion/react", async (load) =>
-  (await import("./motion-mock")).mockMotion(load)
+  (await import("./motion-mock")).mockMotion(load),
 );
 
 const renderCustomers = () => {
@@ -20,7 +20,8 @@ const companiesInTable = () => {
   const table = screen.getByRole("table");
   const rows = within(table).getAllByRole("row").slice(1);
   return rows.map(
-    (row) => within(row).getAllByRole("cell")[1].querySelector("p")?.textContent
+    (row) =>
+      within(row).getAllByRole("cell")[1].querySelector("p")?.textContent,
   );
 };
 
@@ -33,19 +34,19 @@ describe("DashboardTemplate customers", () => {
   it("lists the first page sorted by MRR, with a count and pagination", () => {
     renderCustomers();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Customers" })
+      screen.getByRole("heading", { level: 1, name: "Customers" }),
     ).toBeInTheDocument();
     expect(screen.getByText("15 accounts")).toBeInTheDocument();
     expect(screen.getByText("Page 1 of 2")).toBeInTheDocument();
     expect(companiesInTable()).toEqual(
-      byMrrDescending.slice(0, 8).map((customer) => customer.company)
+      byMrrDescending.slice(0, 8).map((customer) => customer.company),
     );
     expect(
-      screen.getByText("Customers, sorted by mrr descending")
+      screen.getByText("Customers, sorted by mrr descending"),
     ).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: /MRR/ })).toHaveAttribute(
       "aria-sort",
-      "descending"
+      "descending",
     );
   });
 
@@ -54,7 +55,7 @@ describe("DashboardTemplate customers", () => {
     await user.click(screen.getByRole("button", { name: "Go to next page" }));
     expect(screen.getByText("Page 2 of 2")).toBeInTheDocument();
     expect(companiesInTable()).toEqual(
-      byMrrDescending.slice(8).map((customer) => customer.company)
+      byMrrDescending.slice(8).map((customer) => customer.company),
     );
     await user.click(screen.getByRole("button", { name: "Go to page 1" }));
     expect(screen.getByText("Page 1 of 2")).toBeInTheDocument();
@@ -69,7 +70,7 @@ describe("DashboardTemplate customers", () => {
     expect(screen.getByText("1 account")).toBeInTheDocument();
     expect(screen.getByText("Page 1 of 1")).toBeInTheDocument();
     expect(
-      screen.queryByRole("navigation", { name: "Pagination" })
+      screen.queryByRole("navigation", { name: "Pagination" }),
     ).not.toBeInTheDocument();
 
     await user.clear(search);
@@ -93,10 +94,10 @@ describe("DashboardTemplate customers", () => {
     await user.click(screen.getByRole("tab", { name: "Past due" }));
     const pastDue = CUSTOMERS.filter((c) => c.status === "past-due");
     expect(
-      screen.getByRole("heading", { level: 2, name: "Past due" })
+      screen.getByRole("heading", { level: 2, name: "Past due" }),
     ).toBeInTheDocument();
     expect(alphabetical(companiesInTable())).toEqual(
-      alphabetical(pastDue.map((c) => c.company))
+      alphabetical(pastDue.map((c) => c.company)),
     );
 
     await user.click(screen.getByRole("tab", { name: "All customers" }));
@@ -105,7 +106,7 @@ describe("DashboardTemplate customers", () => {
     const scale = CUSTOMERS.filter((c) => c.plan === "scale");
     expect(screen.getByText(`${scale.length} accounts`)).toBeInTheDocument();
     expect(alphabetical(companiesInTable())).toEqual(
-      alphabetical(scale.map((c) => c.company))
+      alphabetical(scale.map((c) => c.company)),
     );
   });
 
@@ -113,12 +114,12 @@ describe("DashboardTemplate customers", () => {
     const { user } = renderCustomers();
     const sortButton = (label: string) =>
       within(screen.getByRole("columnheader", { name: label })).getByRole(
-        "button"
+        "button",
       );
 
     await user.click(sortButton("Customer"));
     expect(
-      screen.getByRole("columnheader", { name: "Customer" })
+      screen.getByRole("columnheader", { name: "Customer" }),
     ).toHaveAttribute("aria-sort", "ascending");
     const byName = [...CUSTOMERS]
       .map((c) => c.company)
@@ -127,25 +128,25 @@ describe("DashboardTemplate customers", () => {
 
     await user.click(sortButton("Customer"));
     expect(
-      screen.getByRole("columnheader", { name: "Customer" })
+      screen.getByRole("columnheader", { name: "Customer" }),
     ).toHaveAttribute("aria-sort", "descending");
     expect(companiesInTable()[0]).toBe(byName.at(-1));
 
     await user.click(sortButton("Joined"));
     const [newest] = [...CUSTOMERS].sort((a, b) =>
-      b.joined.localeCompare(a.joined)
+      b.joined.localeCompare(a.joined),
     );
     expect(companiesInTable()[0]).toBe(newest.company);
 
     await user.click(sortButton("MRR"));
     expect(screen.getByRole("columnheader", { name: "MRR" })).toHaveAttribute(
       "aria-sort",
-      "descending"
+      "descending",
     );
     await user.click(sortButton("MRR"));
     expect(screen.getByRole("columnheader", { name: "MRR" })).toHaveAttribute(
       "aria-sort",
-      "ascending"
+      "ascending",
     );
   });
 
@@ -154,7 +155,7 @@ describe("DashboardTemplate customers", () => {
     const [first, second] = byMrrDescending;
 
     await user.click(
-      screen.getByRole("checkbox", { name: `Select ${first.company}` })
+      screen.getByRole("checkbox", { name: `Select ${first.company}` }),
     );
     expect(screen.getByText("1 selected")).toBeInTheDocument();
     const selectAll = screen.getByRole("checkbox", {
@@ -163,11 +164,11 @@ describe("DashboardTemplate customers", () => {
     expect(selectAll).toHaveAttribute("aria-checked", "mixed");
 
     await user.click(
-      screen.getByRole("checkbox", { name: `Select ${second.company}` })
+      screen.getByRole("checkbox", { name: `Select ${second.company}` }),
     );
     expect(screen.getByText("2 selected")).toBeInTheDocument();
     await user.click(
-      screen.getByRole("checkbox", { name: `Select ${second.company}` })
+      screen.getByRole("checkbox", { name: `Select ${second.company}` }),
     );
     expect(screen.getByText("1 selected")).toBeInTheDocument();
 
@@ -177,7 +178,7 @@ describe("DashboardTemplate customers", () => {
 
     await user.click(screen.getByRole("button", { name: "Export selected" }));
     expect(
-      await screen.findByText("8 customers in customers.csv.")
+      await screen.findByText("8 customers in customers.csv."),
     ).toBeInTheDocument();
 
     await user.click(selectAll);
@@ -192,7 +193,7 @@ describe("DashboardTemplate customers", () => {
     const { user } = renderCustomers();
     await user.click(screen.getByRole("button", { name: "Export" }));
     expect(
-      await screen.findByText("15 customers in customers.csv.")
+      await screen.findByText("15 customers in customers.csv."),
     ).toBeInTheDocument();
   });
 
@@ -206,30 +207,30 @@ describe("DashboardTemplate customers", () => {
     });
 
     await user.click(
-      screen.getByRole("button", { name: `Actions for ${top.company}` })
+      screen.getByRole("button", { name: `Actions for ${top.company}` }),
     );
     await user.click(
-      await screen.findByRole("menuitem", { name: "Copy email" })
+      await screen.findByRole("menuitem", { name: "Copy email" }),
     );
     expect(writeText).toHaveBeenCalledWith(top.email);
     expect(await screen.findByText("Email copied")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: `Actions for ${top.company}` })
+      screen.getByRole("button", { name: `Actions for ${top.company}` }),
     );
     await user.click(
-      await screen.findByRole("menuitem", { name: "Send latest invoice" })
+      await screen.findByRole("menuitem", { name: "Send latest invoice" }),
     );
     expect(await screen.findByText("Invoice sent")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: `Actions for ${top.company}` })
+      screen.getByRole("button", { name: `Actions for ${top.company}` }),
     );
     await user.click(
-      await screen.findByRole("menuitem", { name: "Cancel subscription" })
+      await screen.findByRole("menuitem", { name: "Cancel subscription" }),
     );
     expect(
-      await screen.findByText("Subscription canceled")
+      await screen.findByText("Subscription canceled"),
     ).toBeInTheDocument();
 
     // A canceled account bills nothing, so it drops to the bottom of the MRR sort.
@@ -248,35 +249,35 @@ describe("DashboardTemplate customers", () => {
     }
     expect(within(dialog).getByLabelText("Work email")).toHaveAttribute(
       "type",
-      "email"
+      "email",
     );
     expect(within(dialog).getByLabelText("Contact name")).toBeInvalid();
 
     await user.type(within(dialog).getByLabelText("Contact name"), "Rui Costa");
     await user.type(
       within(dialog).getByLabelText("Work email"),
-      "rui@tidewater.pt"
+      "rui@tidewater.pt",
     );
     await user.type(within(dialog).getByLabelText("Company"), "Tidewater");
     await user.click(within(dialog).getByRole("combobox"));
     await user.click(screen.getByRole("option", { name: "Scale" }));
     await user.click(
-      within(dialog).getByRole("button", { name: "Add customer" })
+      within(dialog).getByRole("button", { name: "Add customer" }),
     );
 
     await waitFor(() => {
       expect(
-        screen.queryByRole("dialog", { name: "Add customer" })
+        screen.queryByRole("dialog", { name: "Add customer" }),
       ).not.toBeInTheDocument();
     });
     expect(
-      await screen.findByText("Tidewater is on a 14-day trial.")
+      await screen.findByText("Tidewater is on a 14-day trial."),
     ).toBeInTheDocument();
     expect(screen.getByText("16 accounts")).toBeInTheDocument();
     // New customers sort to the top by join date.
     expect(companiesInTable()[0]).toBe("Tidewater");
     expect(
-      screen.getByRole("columnheader", { name: /Joined/ })
+      screen.getByRole("columnheader", { name: /Joined/ }),
     ).toHaveAttribute("aria-sort", "descending");
   });
 
@@ -287,7 +288,7 @@ describe("DashboardTemplate customers", () => {
     await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
     await waitFor(() => {
       expect(
-        screen.queryByRole("dialog", { name: "Add customer" })
+        screen.queryByRole("dialog", { name: "Add customer" }),
       ).not.toBeInTheDocument();
     });
     expect(screen.getByText("15 accounts")).toBeInTheDocument();

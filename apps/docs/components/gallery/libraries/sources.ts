@@ -4,7 +4,7 @@ import { join } from "node:path";
 function source(file: string) {
   return readFileSync(
     join(process.cwd(), "components/gallery/libraries", file),
-    "utf8"
+    "utf8",
   ).replaceAll("@repo/smoothui/components/", "@/components/smoothui/");
 }
 export const elementSource = () => source("elements.tsx");

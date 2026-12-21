@@ -246,7 +246,7 @@ const BalanceDisplay = ({
     <span
       className={cn(
         "flex font-semibold text-[26px] text-white tabular-nums leading-none",
-        hidden && "text-white/75 tracking-[0.06em]"
+        hidden && "text-white/75 tracking-[0.06em]",
       )}
     >
       <span className="sr-only">{accessibleBalance}</span>
@@ -373,7 +373,7 @@ const AccountCard = ({
           account.gradient ?? DEFAULT_CARD_SURFACE,
           isActive
             ? "shadow-[0_2px_4px_rgba(0,0,0,0.10),0_14px_28px_-10px_rgba(0,0,0,0.34),0_34px_60px_-24px_rgba(0,0,0,0.40)]"
-            : "shadow-[0_1px_2px_rgba(0,0,0,0.10),0_10px_20px_-10px_rgba(0,0,0,0.28)]"
+            : "shadow-[0_1px_2px_rgba(0,0,0,0.10),0_10px_20px_-10px_rgba(0,0,0,0.28)]",
         )}
         onClick={onSelect}
         onPointerLeave={handlePointerLeave}

@@ -53,7 +53,7 @@ export default function RainCursor({
       reduced: Boolean(reduced),
       speed,
     },
-    src
+    src,
   );
   return (
     <div

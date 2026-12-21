@@ -109,7 +109,7 @@ export function ParcelStill({
                 )}
             </g>
           );
-        })
+        }),
       )}
     </svg>
   );

@@ -15,12 +15,12 @@ describe("PinnedList", () => {
         items={items}
         maxPinned={2}
         pinnedIds={["missing", "1", "1"]}
-      />
+      />,
     );
     const control = screen.getByRole("button", { name: "Pin Regular item" });
     expect(control).not.toHaveAttribute("aria-disabled");
     expect(
-      container.querySelector("button[aria-label='Pin Regular item']")
+      container.querySelector("button[aria-label='Pin Regular item']"),
     ).toBe(control);
   });
 
@@ -30,7 +30,7 @@ describe("PinnedList", () => {
     control.focus();
     fireEvent.keyDown(control, { key: "p" });
     expect(
-      screen.getByRole("button", { name: "Unpin Regular item" })
+      screen.getByRole("button", { name: "Unpin Regular item" }),
     ).toHaveFocus();
   });
 
@@ -44,7 +44,7 @@ describe("PinnedList", () => {
       <PinnedList
         emptyPinnedMessage="No pins yet"
         items={[{ id: "1", title: "Regular item" }]}
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });

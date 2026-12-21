@@ -115,7 +115,7 @@ describe("radial helpers", () => {
     expect(radialCurve("basis", false)).not.toBe(radialCurve("basis", true));
     expect(radialCurve("linear", true)).not.toBe(radialCurve("linear", false));
     expect(defaultRadialLayout.center).toBeLessThan(
-      defaultRadialLayout.bandInner
+      defaultRadialLayout.bandInner,
     );
   });
 
@@ -146,22 +146,22 @@ describe("radial helpers", () => {
       radialValueAtAngle(
         { ...base, binCount: 0 } as unknown as typeof chart,
         "v",
-        10
-      )
+        10,
+      ),
     ).toBeNull();
     expect(
       radialValueAtAngle(
         { ...base, endAngle: 0 } as unknown as typeof chart,
         "v",
-        10
-      )
+        10,
+      ),
     ).toBeNull();
     expect(
       radialValueAtAngle(
         { ...base, data: [{}, {}, {}, {}] } as unknown as typeof chart,
         "w",
-        10
-      )
+        10,
+      ),
     ).toBeNull();
   });
 });
@@ -170,23 +170,23 @@ describe("RadialChart", () => {
   it("draws bars for present bins, ghosts for future ones and the axis", () => {
     const { container } = render(<Day />);
     const steps = container.querySelectorAll(
-      '[data-series="steps"] [data-mark="bar"]'
+      '[data-series="steps"] [data-mark="bar"]',
     );
     expect(steps).toHaveLength(18);
     // Hours 0, 4, 8, 12 and 16 have no runs.
     expect(
-      container.querySelectorAll('[data-series="runs"] [data-mark="bar"]')
+      container.querySelectorAll('[data-series="runs"] [data-mark="bar"]'),
     ).toHaveLength(13);
     expect(container.querySelectorAll('[data-mark="ghost-bar"]')).toHaveLength(
-      6
+      6,
     );
     expect(container.querySelectorAll('[data-mark="axis-tick"]')).toHaveLength(
-      24
+      24,
     );
     expect(
       Array.from(container.querySelectorAll('[data-mark="axis-label"]')).map(
-        (t) => t.textContent
-      )
+        (t) => t.textContent,
+      ),
     ).toEqual(["00", "06", "12", "18"]);
     expect(container.querySelector('[data-mark="line"]')).toHaveAttribute("d");
     expect(container.querySelector('[data-mark="now-marker"]')).not.toBeNull();
@@ -210,7 +210,7 @@ describe("RadialChart", () => {
     fireEvent.keyDown(plot, { key: "ArrowRight" });
     expect(onHoverChange).toHaveBeenLastCalledWith(0);
     expect(screen.getByRole("status")).toHaveTextContent(
-      "00: Steps 100, Runs 0"
+      "00: Steps 100, Runs 0",
     );
     fireEvent.keyDown(plot, { key: "End" });
     expect(screen.getByRole("status")).toHaveTextContent("23: Steps –, Runs –");
@@ -228,7 +228,7 @@ describe("RadialChart", () => {
     const onHoverChange = vi.fn();
     const { container } = render(<Day onHoverChange={onHoverChange} />);
     const hit = container.querySelector(
-      '[data-slot="chart-hit-area"]'
+      '[data-slot="chart-hit-area"]',
     ) as Element;
     fireEvent.pointerMove(hit, pointAt(5, 24));
     expect(onHoverChange).toHaveBeenLastCalledWith(5);
@@ -251,16 +251,16 @@ describe("RadialChart", () => {
   it("dims the other series while a legend item is hovered", () => {
     const { container } = render(<Day />);
     fireEvent.pointerEnter(
-      container.querySelector('[data-legend-item="runs"]') as Element
+      container.querySelector('[data-legend-item="runs"]') as Element,
     );
     expect(container.querySelector('g[data-series="steps"]')).toHaveAttribute(
       "opacity",
-      "0.2"
+      "0.2",
     );
     fireEvent.pointerLeave(screen.getByRole("list"));
     expect(container.querySelector('g[data-series="steps"]')).toHaveAttribute(
       "opacity",
-      "1"
+      "1",
     );
   });
 
@@ -271,7 +271,7 @@ describe("RadialChart", () => {
     render(
       <RadialChart data={HOURS} hoveredIndex={20} series={SERIES}>
         <RadialCenter>{render1}</RadialCenter>
-      </RadialChart>
+      </RadialChart>,
     );
     expect(screen.getByText("20|true|20|0")).toBeInTheDocument();
     const { container } = render(
@@ -282,7 +282,7 @@ describe("RadialChart", () => {
           prefix="="
           suffix="!"
         />
-      </RadialChart>
+      </RadialChart>,
     );
     const center = container.querySelector('[data-slot="radial-center"]');
     expect(center).toHaveTextContent(/[=]3\.580,00\s€!/u);
@@ -299,11 +299,11 @@ describe("RadialChart", () => {
           height: 20,
           width: size ? size * 0.6 * (this.textContent?.length ?? 0) : 80,
         } as DOMRect;
-      }
+      },
     );
     const { container } = render(<Day />);
     expect(
-      container.querySelector('[data-slot="chart-center-stat-value"]')
+      container.querySelector('[data-slot="chart-center-stat-value"]'),
     ).toHaveAttribute("data-fit", "full");
   });
 
@@ -313,27 +313,27 @@ describe("RadialChart", () => {
         <RadialBar cornerRadius={4} stackGap={2} />
         <RadialBar dither fill="url(#ignored)" maxValue={500} padAngle={0} />
         <RadialBar fill={{ steps: "url(#mine)" }} />
-      </RadialChart>
+      </RadialChart>,
     );
     const layers = container.querySelectorAll('[data-slot="radial-bar"]');
     expect(layers[0].querySelector("radialGradient")).not.toBeNull();
     expect(
       layers[0].querySelectorAll('[data-series="runs"] path[fill^="url(#"]')
-        .length
+        .length,
     ).toBeGreaterThan(0);
     expect(
-      layers[1].querySelectorAll('[data-slot="polar-dither-pattern"]')
+      layers[1].querySelectorAll('[data-slot="polar-dither-pattern"]'),
     ).toHaveLength(2);
     expect(
-      layers[1].querySelector('[data-series="steps"] [data-mark="bar"]')
+      layers[1].querySelector('[data-series="steps"] [data-mark="bar"]'),
     ).toHaveAttribute("fill", expect.stringMatching(/bar-dither-0\)$/));
     expect(
-      layers[2].querySelector('[data-series="steps"] [data-mark="bar"]')
+      layers[2].querySelector('[data-series="steps"] [data-mark="bar"]'),
     ).toHaveAttribute("fill", "url(#mine)");
     const tallest = Math.max(
       ...Array.from(
-        layers[1].querySelectorAll('[data-series="steps"] [data-mark="bar"]')
-      ).map((b) => Number(b.getAttribute("data-radius")))
+        layers[1].querySelectorAll('[data-series="steps"] [data-mark="bar"]'),
+      ).map((b) => Number(b.getAttribute("data-radius"))),
     );
     expect(tallest).toBeLessThan(defaultRadialLayout.bandOuter * 300);
   });
@@ -354,15 +354,15 @@ describe("RadialChart", () => {
           }}
           rows={10}
         />
-      </RadialChart>
+      </RadialChart>,
     );
     const dots = container.querySelectorAll('[data-mark="dot"]');
     expect(dots.length).toBeGreaterThan(18);
     expect(
-      container.querySelectorAll('[data-mark="ghost-dot"]').length
+      container.querySelectorAll('[data-mark="ghost-dot"]').length,
     ).toBeGreaterThan(0);
     expect(container.querySelectorAll('[data-mark="annotation"]')).toHaveLength(
-      2
+      2,
     );
     expect(screen.getByText("Peak")).toBeInTheDocument();
     expect(container.querySelectorAll("defs pattern").length).toBe(2);
@@ -371,21 +371,21 @@ describe("RadialChart", () => {
         <RadialDotBar dither layout="columns" maxValue={400} />
         <RadialDotBar dither={{ tint: 0 }} fill="url(#x)" />
         <RadialDotBar fill={{ steps: "url(#own)" }} />
-      </RadialChart>
+      </RadialChart>,
     );
     const layers = dithered.querySelectorAll('[data-slot="radial-dot-bar"]');
     const lit = Number(
-      layers[0].querySelector('[data-mark="dots"]')?.getAttribute("data-count")
+      layers[0].querySelector('[data-mark="dots"]')?.getAttribute("data-count"),
     );
     const off = Number(
       layers[0]
         .querySelector('[data-mark="dots-dither-off"]')
-        ?.getAttribute("data-count")
+        ?.getAttribute("data-count"),
     );
     expect(lit + off).toBeGreaterThan(0);
     expect(layers[1].querySelector('[data-mark="dots-dither-off"]')).toBeNull();
     expect(
-      layers[2].querySelector('[data-series="steps"] [data-mark="dots"]')
+      layers[2].querySelector('[data-series="steps"] [data-mark="dots"]'),
     ).toHaveAttribute("fill", "url(#own)");
   });
 
@@ -406,25 +406,25 @@ describe("RadialChart", () => {
           stroke="positive"
           strokeOpacity={0.5}
         />
-      </RadialChart>
+      </RadialChart>,
     );
     const lines = container.querySelectorAll('[data-slot="radial-line"]');
     expect(lines[0]).toHaveAttribute("data-series", "steps");
     expect(lines[1]).toHaveAttribute("data-comparison", "plan");
     expect(lines[0].querySelector('[data-mark="line"]')).toHaveAttribute(
       "stroke-dasharray",
-      "4 12"
+      "4 12",
     );
     expect(lines[0].querySelector('[data-mark="now-marker"]')).toBeNull();
     expect(lines[0].querySelector("radialGradient")).not.toBeNull();
     expect(lines[1].querySelector('[data-mark="line-area"]')).toHaveAttribute(
       "fill",
-      expect.stringMatching(/-dither\)$/)
+      expect.stringMatching(/-dither\)$/),
     );
     expect(lines[2].querySelector("clipPath")).not.toBeNull();
     expect(lines[2].querySelector('[data-mark="line-area"]')).toHaveAttribute(
       "fill",
-      "url(#own)"
+      "url(#own)",
     );
     expect(lines[2].querySelector('[data-mark="now-marker"]')).not.toBeNull();
   });
@@ -444,7 +444,7 @@ describe("RadialChart", () => {
           rampFrom={0.5}
         />
         <RadialArea activeDotMotion="none" dataKey="plan" maxValue={200} />
-      </RadialChart>
+      </RadialChart>,
     );
     const layers = container.querySelectorAll('[data-slot="radial-area"]');
     expect(layers).toHaveLength(6);
@@ -452,26 +452,26 @@ describe("RadialChart", () => {
     expect(layers[0].querySelectorAll('[data-mark="area"]')).toHaveLength(2);
     // Stacked series snap their dot to the hovered bin; overlaid ones ride the edge.
     expect(layers[0].querySelectorAll('[data-mark="active-dot"]')).toHaveLength(
-      2
+      2,
     );
     expect(
-      layers[1].querySelector('[data-mark="area"]')?.getAttribute("fill")
+      layers[1].querySelector('[data-mark="area"]')?.getAttribute("fill"),
     ).toMatch(/area-dither-0\)$/);
     expect(layers[1].querySelectorAll('[data-mark="active-dot"]')).toHaveLength(
-      2
+      2,
     );
     expect(layers[2].querySelector('[data-mark="area"]')).toHaveAttribute(
       "fill",
-      "url(#own)"
+      "url(#own)",
     );
     expect(layers[2].querySelector('[data-mark="area-edge"]')).toBeNull();
     expect(layers[3].querySelector('[data-mark="area"]')).toHaveAttribute(
       "fill",
-      "none"
+      "none",
     );
     expect(layers[4].querySelector('[data-mark="area-edge"]')).toHaveAttribute(
       "stroke",
-      "var(--color-success)"
+      "var(--color-success)",
     );
     expect(layers[5]).toHaveTextContent("");
     expect(layers[5].querySelector("[data-comparison='plan']")).not.toBeNull();
@@ -496,30 +496,30 @@ describe("RadialChart", () => {
         <RadialRingBar cornerRadius={3} dither maxValue={100} track={false} />
         <RadialRingBar fill={{ a: "url(#a)" }} trackColor="muted" />
         <RadialScrubber />
-      </RadialChart>
+      </RadialChart>,
     );
     const layers = container.querySelectorAll('[data-slot="radial-ring-bar"]');
     expect(
-      layers[0].querySelectorAll('[data-slot="radial-ring"]')
+      layers[0].querySelectorAll('[data-slot="radial-ring"]'),
     ).toHaveLength(3);
     // West has no B, so only five segments.
     expect(
-      layers[0].querySelectorAll('[data-mark="ring-segment"]')
+      layers[0].querySelectorAll('[data-mark="ring-segment"]'),
     ).toHaveLength(5);
     expect(layers[1].querySelector('[data-mark="ring-track"]')).toBeNull();
     expect(
-      layers[1].querySelector('[data-mark="ring-segment"]')
+      layers[1].querySelector('[data-mark="ring-segment"]'),
     ).toHaveAttribute("fill", expect.stringMatching(/ring-dither-0\)$/));
     expect(
-      layers[2].querySelector('[data-series="a"] [data-mark="ring-segment"]')
+      layers[2].querySelector('[data-series="a"] [data-mark="ring-segment"]'),
     ).toHaveAttribute("fill", "url(#a)");
     expect(screen.getByText("NORTH")).toBeInTheDocument();
     expect(
-      container.querySelectorAll('[data-mark="value-tick"]').length
+      container.querySelectorAll('[data-mark="value-tick"]').length,
     ).toBeGreaterThan(0);
     expect(container.querySelector('[data-slot="radial-scrubber"]')).toBeNull();
     const hit = container.querySelector(
-      '[data-slot="chart-hit-area"]'
+      '[data-slot="chart-hit-area"]',
     ) as Element;
     // Rings sit between 40.8% and 83% of the radius (122 to 249 px here, ~42 px each).
     const svg = container.querySelector("svg") as SVGSVGElement;
@@ -527,20 +527,20 @@ describe("RadialChart", () => {
       svg
         .querySelector("g")
         ?.getAttribute("transform")
-        ?.match(/\(([\d.]+)/)?.[1]
+        ?.match(/\(([\d.]+)/)?.[1],
     );
     const cy = Number(
       svg
         .querySelector("g")
         ?.getAttribute("transform")
-        ?.match(/,([\d.]+)\)/)?.[1]
+        ?.match(/,([\d.]+)\)/)?.[1],
     );
     fireEvent.pointerMove(hit, { clientX: cx, clientY: cy - 140 });
     expect(onHoverChange).toHaveBeenLastCalledWith(0);
     fireEvent.pointerMove(hit, { clientX: cx, clientY: cy - 5 });
     expect(onHoverChange).toHaveBeenLastCalledWith(null);
     expect(
-      layers[0].querySelector('[data-slot="radial-ring"]')
+      layers[0].querySelector('[data-slot="radial-ring"]'),
     ).toHaveAttribute("opacity", "1");
   });
 
@@ -567,33 +567,33 @@ describe("RadialChart", () => {
           valueTicks={[10, 20]}
         />
         <RadialAxis labels={false} />
-      </RadialChart>
+      </RadialChart>,
     );
     const axes = container.querySelectorAll('[data-slot="radial-axis"]');
     expect(axes[0].querySelector("radialGradient")).not.toBeNull();
     expect(
       Array.from(axes[0].querySelectorAll('[data-mark="axis-label"]')).map(
-        (t) => t.textContent
-      )
+        (t) => t.textContent,
+      ),
     ).toEqual(["North", "West"]);
     expect(axes[0].querySelector('[data-mark="axis-label"]')).toHaveAttribute(
-      "transform"
+      "transform",
     );
     expect(
-      axes[0].querySelectorAll('[data-mark="value-ring"]').length
+      axes[0].querySelectorAll('[data-mark="value-ring"]').length,
     ).toBeGreaterThan(1);
     expect(axes[0]).toHaveTextContent("u");
     expect(axes[1].querySelectorAll('[data-mark="axis-label"]')).toHaveLength(
-      4
+      4,
     );
     expect(
-      axes[1].querySelector('[data-slot="radial-axis-circle"]')
+      axes[1].querySelector('[data-slot="radial-axis-circle"]'),
     ).toBeNull();
     expect(axes[1].querySelectorAll('[data-mark="value-ring"]')).toHaveLength(
-      2
+      2,
     );
     expect(axes[2].querySelectorAll('[data-mark="axis-label"]')).toHaveLength(
-      0
+      0,
     );
 
     const { container: time } = render(
@@ -611,14 +611,14 @@ describe("RadialChart", () => {
           timeTickFormat={(d) => `M${d.getUTCMonth() + 1}`}
           timeTicks={[Date.UTC(2026, 0, 1), new Date(Date.UTC(2026, 6, 1))]}
         />
-      </RadialChart>
+      </RadialChart>,
     );
     const timeAxes = time.querySelectorAll('[data-slot="radial-axis"]');
     expect(timeAxes[0]).toHaveTextContent("Feb");
     expect(
       Array.from(timeAxes[1].querySelectorAll('[data-mark="axis-label"]')).map(
-        (t) => t.textContent
-      )
+        (t) => t.textContent,
+      ),
     ).toEqual(["M1", "M7"]);
     fireEvent.keyDown(screen.getAllByRole("group").at(-1) as Element, {
       key: "Home",
@@ -643,22 +643,22 @@ describe("RadialChart", () => {
         <RadialScrubber rest="hidden" />
         <RadialLine dataKey="steps" />
         <RadialArea dataKey="steps" />
-      </RadialChart>
+      </RadialChart>,
     );
     expect(
       Array.from(container.querySelectorAll('[data-mark="axis-label"]')).map(
-        (t) => t.textContent
-      )
+        (t) => t.textContent,
+      ),
     ).toEqual(["00", "06", "12", "18", "24"]);
     expect(
-      container.querySelector('[data-mark="value-ring"] path')
+      container.querySelector('[data-mark="value-ring"] path'),
     ).not.toBeNull();
     expect(container.querySelector('[data-slot="radial-scrubber"]')).toBeNull();
     const svg = container.querySelector("svg") as SVGSVGElement;
     const height = Number(svg.getAttribute("height"));
     expect(height).toBeLessThan(Number(svg.getAttribute("width")));
     const hit = container.querySelector(
-      '[data-slot="chart-hit-area"]'
+      '[data-slot="chart-hit-area"]',
     ) as Element;
     const match = svg
       .querySelector("g")
@@ -678,24 +678,24 @@ describe("RadialChart", () => {
         <RadialScrubber variant="gradient" />
         <RadialScrubber dashArray="1 1" dotRadius={6} variant="dashed" />
         <RadialScrubber color="positive" showDot={false} />
-      </RadialChart>
+      </RadialChart>,
     );
     const scrubbers = container.querySelectorAll(
-      '[data-slot="radial-scrubber"]'
+      '[data-slot="radial-scrubber"]',
     );
     expect(scrubbers).toHaveLength(3);
     expect(scrubbers[0].querySelector("linearGradient")).not.toBeNull();
     expect(scrubbers[0].querySelector("circle")).toBeNull();
     expect(scrubbers[1].querySelector("line")).toHaveAttribute(
       "stroke-dasharray",
-      "1 1"
+      "1 1",
     );
     expect(scrubbers[1].querySelector("circle")).toHaveAttribute("r", "6");
     expect(scrubbers[2].querySelector("circle")).toBeNull();
     const { container: idle } = render(
       <RadialChart data={HOURS} series={SERIES} trackNow={false}>
         <RadialScrubber />
-      </RadialChart>
+      </RadialChart>,
     );
     expect(idle.querySelector('[data-slot="radial-scrubber"]')).toBeNull();
   });
@@ -705,13 +705,13 @@ describe("RadialChart", () => {
       <RadialChart data={HOURS} series={SERIES}>
         <RadialLegend formatValue={(v) => `${v} st`} />
         <RadialLegend aria-label="Key" showValues={false} />
-      </RadialChart>
+      </RadialChart>,
     );
     expect(screen.getByRole("list", { name: "Series" })).toHaveTextContent(
-      "3330 st"
+      "3330 st",
     );
     expect(screen.getByRole("list", { name: "Key" })).not.toHaveTextContent(
-      "3"
+      "3",
     );
   });
 
@@ -730,7 +730,7 @@ describe("RadialChart", () => {
         <RadialDotBar />
         <RadialRingBar />
         <RadialScrubber />
-      </RadialChart>
+      </RadialChart>,
     );
     expect(empty.querySelector('[data-slot="chart-hit-area"]')).toBeNull();
     expect(empty.querySelector("svg")).toHaveAttribute("height", "200");
@@ -739,7 +739,7 @@ describe("RadialChart", () => {
   it("shows the loading, empty and error states", () => {
     const onRetry = vi.fn();
     const { rerender } = render(
-      <Day loadingLabel="Loading steps" status="loading" />
+      <Day loadingLabel="Loading steps" status="loading" />,
     );
     expect(screen.getByRole("status")).toHaveTextContent("Loading steps");
     expect(screen.queryByRole("list")).toBeNull();
@@ -755,7 +755,7 @@ describe("RadialChart", () => {
       <Day
         aria-label="Pasos"
         messages={{ radialKeyboardHint: "Flechas", total: "Suma" }}
-      />
+      />,
     );
     expect(screen.getByRole("group", { name: "Pasos" })).toBeInTheDocument();
     expect(screen.getByText("Flechas")).toBeInTheDocument();

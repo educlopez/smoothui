@@ -12,7 +12,7 @@ describe("AIContextMeter", () => {
         breakdown={[{ label: "System prompt", tokens: 1800 }]}
         limit={200_000}
         used={48_000}
-      />
+      />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -28,7 +28,7 @@ describe("AIContextMeter", () => {
     expect(
       screen.getByRole("button", {
         name: "Context window 50% used, 100k of 200k tokens",
-      })
+      }),
     ).toBeInTheDocument();
   });
 
@@ -44,7 +44,7 @@ describe("AIContextMeter", () => {
         breakdown={[{ label: "System prompt", tokens: 1800 }]}
         limit={200_000}
         used={48_000}
-      />
+      />,
     );
     await user.hover(screen.getByRole("button"));
     expect(screen.getByText("System prompt")).toBeInTheDocument();
@@ -54,14 +54,14 @@ describe("AIContextMeter", () => {
   it("clamps beyond the limit instead of overflowing the ring", () => {
     render(<AIContextMeter limit={100} used={250} />);
     expect(screen.getByRole("button").getAttribute("aria-label")).toContain(
-      "100%"
+      "100%",
     );
   });
 
   it("survives a zero limit", () => {
     render(<AIContextMeter limit={0} used={0} />);
     expect(screen.getByRole("button").getAttribute("aria-label")).toContain(
-      "0%"
+      "0%",
     );
   });
 });

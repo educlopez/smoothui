@@ -31,7 +31,7 @@ export default function RailDrawer({
     <section
       className={cn(
         "relative isolate flex h-60 w-full max-w-[26rem] overflow-hidden rounded-xl border border-border bg-card shadow-sm",
-        className
+        className,
       )}
     >
       <nav
@@ -63,7 +63,7 @@ export default function RailDrawer({
               "focus-ring grid size-10 place-items-center rounded-md outline-none [&_svg]:size-4",
               open === index
                 ? "bg-muted text-foreground"
-                : "text-muted-foreground hover:text-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
             key={item.label}
             onClick={() => setOpen(index)}

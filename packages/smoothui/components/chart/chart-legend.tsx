@@ -56,8 +56,10 @@ function useLegendItem() {
  * @description The list of series of a chart with their markers, values and shares, composed from ChartLegendItem, ChartLegendMarker, ChartLegendLabel, ChartLegendValue and ChartLegendProgress.
  * @whenToUse A chart with two or more series, or a part-to-whole chart whose shares need words.
  */
-export interface ChartLegendProps
-  extends Omit<React.ComponentProps<"div">, "title"> {
+export interface ChartLegendProps extends Omit<
+  React.ComponentProps<"div">,
+  "title"
+> {
   /** Custom entry layout; each child renders once per item. Defaults to marker, label and value. */
   children?: React.ReactNode;
   /** The entry the pointer or keyboard is on, when controlled. */
@@ -95,7 +97,7 @@ function ChartLegendImpl({
         label: s.name,
       })) ??
       [],
-    [itemsProp, chart?.series]
+    [itemsProp, chart?.series],
   );
   const [innerHovered, setInnerHovered] = React.useState<number | null>(null);
   const hovered = hoveredIndex === undefined ? innerHovered : hoveredIndex;
@@ -106,7 +108,7 @@ function ChartLegendImpl({
       }
       onHoverChange?.(index);
     },
-    [hoveredIndex, onHoverChange]
+    [hoveredIndex, onHoverChange],
   );
   const total = items.reduce((sum, item) => sum + (item.value ?? 0), 0);
   return (
@@ -122,7 +124,7 @@ function ChartLegendImpl({
           <p
             className={cn(
               "font-medium text-muted-foreground text-xs",
-              titleClassName
+              titleClassName,
             )}
           >
             {title}
@@ -132,7 +134,7 @@ function ChartLegendImpl({
           aria-label={typeof title === "string" ? title : messages.legend}
           className={cn(
             "flex gap-x-4 gap-y-2",
-            layout === "row" ? "flex-wrap items-center" : "flex-col"
+            layout === "row" ? "flex-wrap items-center" : "flex-col",
           )}
         >
           {items.map((item, index) => (
@@ -182,7 +184,7 @@ export function ChartLegendItem({
       className={cn(
         "flex min-w-0 items-center gap-2 text-xs transition-opacity duration-150 ease-out motion-reduce:transition-none",
         dimmed && "opacity-40",
-        className
+        className,
       )}
     >
       {children}
@@ -194,7 +196,7 @@ export function ChartLegendItem({
 function splitSwatch(colors: ChartColor[]): string {
   const step = PERCENT / colors.length;
   const stops = colors.map(
-    (color, i) => `${chartColorVar(color)} ${i * step}% ${(i + 1) * step}%`
+    (color, i) => `${chartColorVar(color)} ${i * step}% ${(i + 1) * step}%`,
   );
   return `linear-gradient(135deg, ${stops.join(", ")})`;
 }
@@ -263,7 +265,7 @@ export function ChartLegendValue({
   const format = useChartFormat(
     typeof formatValue === "function"
       ? { formatValue, locale }
-      : { locale, valueFormat: formatValue }
+      : { locale, valueFormat: formatValue },
   );
   const percentFormat = useChartFormat({
     locale,
@@ -279,7 +281,7 @@ export function ChartLegendValue({
       data-slot="chart-legend-value"
       className={cn(
         "ms-auto ps-2 font-medium text-foreground tabular-nums",
-        className
+        className,
       )}
     >
       {format.value(item.value)}
@@ -287,7 +289,7 @@ export function ChartLegendValue({
         <span
           className={cn(
             "ms-1 font-normal text-muted-foreground",
-            percentageClassName
+            percentageClassName,
           )}
         >
           {formatPercentage
@@ -330,7 +332,7 @@ export function ChartLegendProgress({
         "block w-full overflow-hidden rounded-full bg-muted",
         height === "sm" ? "h-1" : "h-1.5",
         trackClassName,
-        className
+        className,
       )}
     >
       <span

@@ -43,7 +43,7 @@ type Palette = ReturnType<typeof readPalette>;
 function texture(
   width: number,
   height: number,
-  paint: (ctx: CanvasRenderingContext2D) => void
+  paint: (ctx: CanvasRenderingContext2D) => void,
 ) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -103,12 +103,12 @@ function inkTexture(copy: BadgeCopy, palette: Palette, isBack: boolean) {
     const stock = ctx.createLinearGradient(0, 0, 512, 730);
     stock.addColorStop(
       0,
-      `color-mix(in srgb,${palette.paper} 94%,${palette.silver})`
+      `color-mix(in srgb,${palette.paper} 94%,${palette.silver})`,
     );
     stock.addColorStop(0.43, palette.paper);
     stock.addColorStop(
       1,
-      `color-mix(in srgb,${palette.paper} 84%,${palette.silver})`
+      `color-mix(in srgb,${palette.paper} 84%,${palette.silver})`,
     );
     ctx.fillStyle = stock;
     ctx.fillRect(0, 0, 512, 730);
@@ -176,7 +176,7 @@ export function makeBadge(copy: BadgeCopy, palette: Palette) {
       uv.setXY(
         i,
         uv.getX(i) / CARD_WIDTH + 0.5,
-        uv.getY(i) / CARD_HEIGHT + 0.5
+        uv.getY(i) / CARD_HEIGHT + 0.5,
       );
     }
     const print = new Mesh(
@@ -184,7 +184,7 @@ export function makeBadge(copy: BadgeCopy, palette: Palette) {
       new MeshBasicMaterial({
         map: inkTexture(copy, palette, back),
         toneMapped: false,
-      })
+      }),
     );
     print.position.z = back ? -0.057 : 0.057;
     if (back) {
@@ -205,7 +205,7 @@ export function makeBadge(copy: BadgeCopy, palette: Palette) {
   group.add(eyelet);
   const hook = new Mesh(
     new TorusGeometry(0.126, 0.027, 9, 36, Math.PI * 1.76),
-    steel
+    steel,
   );
   hook.scale.set(0.73, 1.17, 1);
   hook.rotation.set(0.45, Math.PI / 2 - 0.15, 0.25);
@@ -223,7 +223,7 @@ export function makeBadge(copy: BadgeCopy, palette: Palette) {
     new MeshStandardMaterial({
       color: colorFromCss(palette.ink),
       roughness: 0.9,
-    })
+    }),
   );
   foldedWebbing.position.set(0, HOOK + 0.045, 0.006);
   group.add(foldedWebbing);
@@ -273,6 +273,6 @@ export function makeShadow(palette: Palette) {
       map,
       opacity: 0.16,
       transparent: true,
-    })
+    }),
   );
 }

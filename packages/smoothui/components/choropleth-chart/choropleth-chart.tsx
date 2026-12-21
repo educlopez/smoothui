@@ -96,7 +96,8 @@ export interface ChoroplethZoomTransition {
  * message: by country, region or province. Use a bar chart when the ranking matters more than the place.
  */
 export interface ChoroplethChartProps
-  extends Omit<React.ComponentProps<"div">, "children" | "translate">,
+  extends
+    Omit<React.ComponentProps<"div">, "children" | "translate">,
     Pick<ChartFormatProps, "valueFormat" | "formatValue" | "locale">,
     ChartStatusProps,
     Omit<ChartA11yProps, "messages"> {
@@ -118,7 +119,7 @@ export interface ChoroplethChartProps
   /** Value of a region in the announcement, the tooltip and the default colour scale. Defaults to `properties.value`. */
   getFeatureValue?: (
     feature: ChoroplethFeatureData,
-    index: number
+    index: number,
   ) => number | null | undefined;
   /** Fixed height in pixels. Wins over `aspectRatio`. */
   height?: number;
@@ -226,7 +227,7 @@ function ChoroplethChartPlot({
       reducedMotion && !chartMotion.reduced
         ? { ...chartMotion, reduced: true }
         : chartMotion,
-    [chartMotion, reducedMotion]
+    [chartMotion, reducedMotion],
   );
   const emphasize = useChartMotion().reveal;
   const format = useChartFormat({ formatValue, locale, valueFormat });
@@ -245,7 +246,7 @@ function ChoroplethChartPlot({
 
   const rawFeatures = React.useMemo(
     () => (Array.isArray(data?.features) ? data.features : []),
-    [data]
+    [data],
   );
   const _centerKey = center ? center.join(",") : "";
   const _translateKey = translate ? translate.join(",") : "";
@@ -263,7 +264,7 @@ function ChoroplethChartPlot({
         {
           features: rawFeatures,
           type: "FeatureCollection",
-        } as unknown as GeoPermissibleObjects
+        } as unknown as GeoPermissibleObjects,
       );
     } else {
       p.scale(scale ?? plotWidth / (2 * Math.PI))
@@ -294,11 +295,11 @@ function ChoroplethChartPlot({
             typeof value === "number" && Number.isFinite(value) ? value : null,
         };
       }),
-    [rawFeatures, path, getFeatureName, getFeatureValue]
+    [rawFeatures, path, getFeatureName, getFeatureValue],
   );
   const order = React.useMemo(
     () => keyboardOrder(features.map((f) => f.centroid)),
-    [features]
+    [features],
   );
   const valueExtent = React.useMemo<[number, number] | null>(() => {
     const values = features
@@ -319,7 +320,7 @@ function ChoroplethChartPlot({
       initialZoom?.translateX,
       initialZoom?.translateY,
       initialZoom,
-    ]
+    ],
   );
   const [camera, setCamera] =
     React.useState<ChoroplethCameraTransform>(initialCamera);
@@ -369,7 +370,7 @@ function ChoroplethChartPlot({
         onUpdate: (t) => setCamera(lerpCamera(from, target, t)),
       });
     },
-    [cameraTransition]
+    [cameraTransition],
   );
   React.useEffect(() => () => flight.current?.stop(), []);
 
@@ -392,11 +393,11 @@ function ChoroplethChartPlot({
           bounds as [[number, number], [number, number]],
           plotWidth,
           plotHeight,
-          focusMaxZoom
-        )
+          focusMaxZoom,
+        ),
       );
     },
-    [features, path, flyTo, plotWidth, plotHeight, focusMaxZoom]
+    [features, path, flyTo, plotWidth, plotHeight, focusMaxZoom],
   );
   const focusPoint = React.useCallback(
     (coordinates: [number, number], key?: string) => {
@@ -410,11 +411,11 @@ function ChoroplethChartPlot({
           point,
           plotWidth,
           plotHeight,
-          Math.min(focusMaxZoom, Math.max(2, focusMaxZoom / 2))
-        )
+          Math.min(focusMaxZoom, Math.max(2, focusMaxZoom / 2)),
+        ),
       );
     },
-    [projection, flyTo, plotWidth, plotHeight, focusMaxZoom]
+    [projection, flyTo, plotWidth, plotHeight, focusMaxZoom],
   );
   const reset = React.useCallback(() => {
     setFocusedKey(null);
@@ -429,11 +430,11 @@ function ChoroplethChartPlot({
           factor,
           [plotWidth / 2, plotHeight / 2],
           zoomMin,
-          max
-        )
+          max,
+        ),
       );
     },
-    [flyTo, plotWidth, plotHeight, zoomMin, zoomMax, focusMaxZoom, focusedKey]
+    [flyTo, plotWidth, plotHeight, zoomMin, zoomMax, focusMaxZoom, focusedKey],
   );
 
   // Active region or marker.
@@ -472,8 +473,8 @@ function ChoroplethChartPlot({
           Math.exp(-event.deltaY * WHEEL_SENSITIVITY),
           at,
           zoomMin,
-          zoomMax
-        )
+          zoomMax,
+        ),
       );
     };
     node.addEventListener("wheel", onWheel, { passive: false });
@@ -584,7 +585,7 @@ function ChoroplethChartPlot({
 
   const revealProgress = useRevealProgress(
     motionValues.reveal,
-    status === "ready"
+    status === "ready",
   );
 
   const toScreen = React.useCallback(
@@ -592,7 +593,7 @@ function ChoroplethChartPlot({
       camera.x + camera.k * point[0],
       camera.y + camera.k * point[1],
     ],
-    [camera]
+    [camera],
   );
 
   const context: ChoroplethContextValue = {
@@ -653,7 +654,7 @@ function ChoroplethChartPlot({
     ) {
       event.preventDefault();
       zoomBy(
-        key === "+" || key === "=" ? KEY_ZOOM_FACTOR : 1 / KEY_ZOOM_FACTOR
+        key === "+" || key === "=" ? KEY_ZOOM_FACTOR : 1 / KEY_ZOOM_FACTOR,
       );
       return;
     }
@@ -663,7 +664,7 @@ function ChoroplethChartPlot({
     const next = nextIndexForKey(
       mapped,
       position === -1 ? null : position,
-      order.length
+      order.length,
     );
     if (next === undefined || next === null) {
       return;
@@ -686,19 +687,19 @@ function ChoroplethChartPlot({
     }
     return messages.activePoint(
       entry.name,
-      entry.value === null ? messages.noData : format.value(entry.value)
+      entry.value === null ? messages.noData : format.value(entry.value),
     );
   }, [active, features, messages, format]);
 
   const elements = flattenChartChildren(children);
   const background = elements.filter(
-    (el) => choroplethLayerOf(el) === "background"
+    (el) => choroplethLayerOf(el) === "background",
   );
   const cameraLayer = elements.filter(
-    (el) => choroplethLayerOf(el) === "camera"
+    (el) => choroplethLayerOf(el) === "camera",
   );
   const screenLayer = elements.filter(
-    (el) => choroplethLayerOf(el) === "screen"
+    (el) => choroplethLayerOf(el) === "screen",
   );
   const htmlLayer = elements.filter((el) => choroplethLayerOf(el) === "html");
 
@@ -740,7 +741,7 @@ function ChoroplethChartPlot({
                   ? (event) => {
                       if (
                         !event.currentTarget.contains(
-                          event.relatedTarget as Node | null
+                          event.relatedTarget as Node | null,
                         )
                       ) {
                         setActive(null);
@@ -750,7 +751,7 @@ function ChoroplethChartPlot({
               }
               className={cn(
                 "absolute inset-0 overflow-hidden rounded-md",
-                interactive && CHART_FOCUS_RING
+                interactive && CHART_FOCUS_RING,
               )}
             >
               {background}

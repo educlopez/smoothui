@@ -9,10 +9,10 @@ afterEach(() => vi.unstubAllGlobals());
 it("exposes progress before presenting the image actions", () => {
   const remove = vi.fn();
   const { rerender } = render(
-    <CinderCard {...source} onDelete={remove} progress={0.45} />
+    <CinderCard {...source} onDelete={remove} progress={0.45} />,
   );
   expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe(
-    "45"
+    "45",
   );
   expect(screen.queryByRole("button", { name: "Delete image" })).toBeNull();
   rerender(<CinderCard {...source} onDelete={remove} />);

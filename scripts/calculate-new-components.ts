@@ -25,7 +25,7 @@ const DOCS_CONTENT_DIR = join(
   "docs",
   "content",
   "docs",
-  "components"
+  "components",
 );
 const OUTPUT_PATH = join(
   REPO_ROOT,
@@ -33,7 +33,7 @@ const OUTPUT_PATH = join(
   "docs",
   "lib",
   "generated",
-  "component-added.json"
+  "component-added.json",
 );
 
 /**
@@ -94,7 +94,7 @@ const gitAddedDate = (repoPath: string): string | null => {
 
 const getAddedDate = (
   absolutePath: string,
-  stagedRenames: Map<string, string>
+  stagedRenames: Map<string, string>,
 ): string | null => {
   const repoPath = relative(REPO_ROOT, absolutePath);
   const direct = gitAddedDate(repoPath);
@@ -150,7 +150,7 @@ const readPreviousManifest = (): Record<string, string> => {
   }
   try {
     const parsed = JSON.parse(
-      readFileSync(OUTPUT_PATH, "utf-8")
+      readFileSync(OUTPUT_PATH, "utf-8"),
     ) as Partial<AddedManifest>;
     return parsed.added ?? {};
   } catch {
@@ -204,7 +204,7 @@ function recentUpdates(now: string) {
 const main = (): void => {
   if (isShallow()) {
     process.stderr.write(
-      "Refusing to run in a shallow clone: git cannot see when files were added.\nRun `git fetch --unshallow` first.\n"
+      "Refusing to run in a shallow clone: git cannot see when files were added.\nRun `git fetch --unshallow` first.\n",
     );
     process.exit(1);
   }
@@ -251,7 +251,7 @@ const main = (): void => {
   const missingRatio = docPaths.length ? untracked.length / docPaths.length : 0;
   if (missingRatio > MISSING_DATE_RATIO_LIMIT) {
     process.stderr.write(
-      `Refusing to write: ${untracked.length} of ${docPaths.length} docs have no add commit.\nThat usually means truncated git history rather than a very productive afternoon.\n`
+      `Refusing to write: ${untracked.length} of ${docPaths.length} docs have no add commit.\nThat usually means truncated git history rather than a very productive afternoon.\n`,
     );
     process.exit(1);
   }
@@ -264,11 +264,11 @@ const main = (): void => {
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
 
   process.stdout.write(
-    `Wrote ${Object.keys(added).length} entries to ${relative(REPO_ROOT, OUTPUT_PATH)}\n`
+    `Wrote ${Object.keys(added).length} entries to ${relative(REPO_ROOT, OUTPUT_PATH)}\n`,
   );
   if (untracked.length > 0) {
     process.stdout.write(
-      `Stamped as added today (no commit yet): ${untracked.join(", ")}\n`
+      `Stamped as added today (no commit yet): ${untracked.join(", ")}\n`,
     );
   }
 };

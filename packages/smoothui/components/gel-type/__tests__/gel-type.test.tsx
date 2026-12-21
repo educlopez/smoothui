@@ -51,10 +51,10 @@ beforeEach(() => {
     return id;
   });
   vi.stubGlobal("cancelAnimationFrame", (target: number) =>
-    frames.delete(target)
+    frames.delete(target),
   );
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(0, 0, 124, 172)
+    new DOMRect(0, 0, 124, 172),
   );
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
 });
@@ -74,12 +74,12 @@ describe("Gel Type", () => {
     expect(container.querySelector("canvas")).toHaveAttribute("hidden");
     expect(container.querySelector("[data-gel-tint]")).toHaveAttribute(
       "stop-color",
-      "var(--color-brand)"
+      "var(--color-brand)",
     );
     rerender(<GelType palette={["rebeccapurple"]} text="a" />);
     expect(container.querySelector("[data-gel-tint]")).toHaveAttribute(
       "stop-color",
-      "rebeccapurple"
+      "rebeccapurple",
     );
     rerender(<GelType text="!" />);
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
@@ -92,7 +92,7 @@ describe("Gel Type", () => {
         const [, y] = layer.pose;
         position = y;
         return true;
-      }
+      },
     );
     vi.mocked(createMaterial).mockReturnValue({ destroy: vi.fn(), draw });
     const { container } = render(<GelType text="L" />);
@@ -140,7 +140,7 @@ describe("Gel Type", () => {
         const [, y] = layer.pose;
         position = y;
         return true;
-      }
+      },
     );
     vi.mocked(createMaterial).mockReturnValue({ destroy, draw });
     const { container, unmount } = render(<GelType text="L" />);

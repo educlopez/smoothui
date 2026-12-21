@@ -90,11 +90,11 @@ const ParallaxLayerItem = ({
     : 0;
   const pointerOffsetX = useTransform(
     pointerX,
-    (latest) => latest * pointerDepth
+    (latest) => latest * pointerDepth,
   );
   const pointerOffsetY = useTransform(
     pointerY,
-    (latest) => latest * pointerDepth
+    (latest) => latest * pointerDepth,
   );
 
   const x = useTransform([scrollX, pointerOffsetX], (latest) => {

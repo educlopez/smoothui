@@ -71,7 +71,7 @@ export function IslandTourDemo({ autoplay = false }: { autoplay?: boolean }) {
     const next = window.setInterval(() => {
       if (!document.hidden) {
         setTour((current) =>
-          current === null ? null : (current + 1) % TOUR.length
+          current === null ? null : (current + 1) % TOUR.length,
         );
       }
     }, 2600);

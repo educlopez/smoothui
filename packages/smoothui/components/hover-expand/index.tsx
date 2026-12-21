@@ -44,7 +44,7 @@ const HoverExpand = ({
   const [internalActive, setInternalActive] = useState(0);
   const activeIndex = Math.max(
     0,
-    Math.min(items.length - 1, activeIndexProp ?? internalActive)
+    Math.min(items.length - 1, activeIndexProp ?? internalActive),
   );
   const [isHoverDevice, setIsHoverDevice] = useState(false);
   const panelRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -72,7 +72,7 @@ const HoverExpand = ({
 
   const handleKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
-    index: number
+    index: number,
   ) => {
     const isRtl = getComputedStyle(event.currentTarget).direction === "rtl";
     const horizontalNext = isRtl ? "ArrowLeft" : "ArrowRight";
@@ -110,7 +110,7 @@ const HoverExpand = ({
       className={cn(
         "flex w-full min-w-0 gap-2",
         isHorizontal ? "h-[360px] flex-row" : "h-[520px] flex-col",
-        className
+        className,
       )}
     >
       {items.map((item, index) => {
@@ -164,7 +164,7 @@ const HoverExpand = ({
                 className={cn(
                   "pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap font-medium text-xs",
                   item.image ? "text-white" : "text-foreground",
-                  isHorizontal && "rotate-180 [writing-mode:vertical-rl]"
+                  isHorizontal && "rotate-180 [writing-mode:vertical-rl]",
                 )}
                 initial={false}
                 transition={
@@ -182,7 +182,7 @@ const HoverExpand = ({
               aria-hidden="true"
               className={cn(
                 "pointer-events-none absolute inset-x-0 bottom-0 flex min-w-0 flex-col gap-1 p-3 sm:p-4",
-                item.image ? "text-white" : "text-foreground"
+                item.image ? "text-white" : "text-foreground",
               )}
               initial={false}
               transition={

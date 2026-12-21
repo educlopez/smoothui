@@ -100,7 +100,7 @@ function dotsPath(dots: Dot[], r: number): string {
   return dots
     .map(
       (d) =>
-        `M${+(d.x - r).toFixed(3)} ${d.y}a${rr} ${rr} 0 1 0 ${dd} 0a${rr} ${rr} 0 1 0 -${dd} 0`
+        `M${+(d.x - r).toFixed(3)} ${d.y}a${rr} ${rr} 0 1 0 ${dd} 0a${rr} ${rr} 0 1 0 -${dd} 0`,
     )
     .join("");
 }
@@ -155,7 +155,7 @@ function RadialDotBarImpl({
       ? 0
       : Math.min(
           rowCount,
-          Math.max(1, Math.round((scale(value) - innerRadius) / rowSpacing))
+          Math.max(1, Math.round((scale(value) - innerRadius) / rowSpacing)),
         );
 
   // Dots of one bin between two row counts.
@@ -164,8 +164,8 @@ function RadialDotBarImpl({
       return Math.max(
         1,
         Math.floor(
-          ((innerRadius + rowSpacing / 2) * binSpan * DEG) / rowSpacing
-        )
+          ((innerRadius + rowSpacing / 2) * binSpan * DEG) / rowSpacing,
+        ),
       );
     }
     const r = innerRadius + (row + 0.5) * rowSpacing;
@@ -212,7 +212,7 @@ function RadialDotBarImpl({
         : base *
           Math.max(
             0.4,
-            (key === "ghost" ? ghostDotSize * rowSpacing : dotDiameter) / 8
+            (key === "ghost" ? ghostDotSize * rowSpacing : dotDiameter) / 8,
           );
     patternDefs.push(
       <ChartPattern
@@ -223,7 +223,7 @@ function RadialDotBarImpl({
         scale={scaleFactor}
         strokeWidth={p.strokeWidth ?? 1}
         tileBackground={p.background}
-      />
+      />,
     );
     return {
       fill: chartPatternFill(id),
@@ -312,7 +312,7 @@ function RadialDotBarImpl({
           for (const d of dots) {
             const t = (d.row + 0.5) / rowCount;
             (polarDitherLit(ditherOptions, t, d.col, d.row) ? lit : unlit).push(
-              d
+              d,
             );
           }
           return (
@@ -393,11 +393,11 @@ function RadialDotBarImpl({
         const total = series.reduce(
           (sum, s) =>
             sum + Math.max(0, radialNumberAt(data[note.index], s.dataKey) ?? 0),
-          0
+          0,
         );
         const tip = polarToCartesian(
           angle,
-          Math.min(outerRadius, scale(total)) + 4
+          Math.min(outerRadius, scale(total)) + 4,
         );
         const end = polarToCartesian(angle, ringLayout.scrubberOuter * radius);
         const paint = note.color

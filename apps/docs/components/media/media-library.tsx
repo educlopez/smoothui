@@ -38,7 +38,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
     () => () => {
       attempt.current += 1;
     },
-    []
+    [],
   );
   const copy = async (text: string, label: string) => {
     const current = ++attempt.current;
@@ -52,7 +52,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
     } catch {
       if (current === attempt.current) {
         setFeedback(
-          "Could not copy. Select the source below and copy it manually."
+          "Could not copy. Select the source below and copy it manually.",
         );
       }
     } finally {
@@ -218,7 +218,7 @@ export function MediaLibrary({ assets }: { assets: MediaAsset[] }) {
           : !asset.approved)) &&
       `${asset.id} ${asset.alt} ${asset.usage.join(" ")}`
         .toLowerCase()
-        .includes(needle)
+        .includes(needle),
   );
   return (
     <main className="mx-auto max-w-7xl px-6 pt-28 pb-32 sm:px-8">
@@ -267,7 +267,7 @@ export function MediaLibrary({ assets }: { assets: MediaAsset[] }) {
             >
               {item}
             </button>
-          )
+          ),
         )}
       </fieldset>
       <fieldset

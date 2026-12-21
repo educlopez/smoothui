@@ -38,7 +38,7 @@ export function rasterMenu(panel: HTMLElement, width: number, height: number) {
       y,
       rect.width,
       rect.height,
-      Number.parseFloat(style.borderTopLeftRadius) || 0
+      Number.parseFloat(style.borderTopLeftRadius) || 0,
     );
     context.fill();
     context.fillStyle = style.color;
@@ -48,7 +48,7 @@ export function rasterMenu(panel: HTMLElement, width: number, height: number) {
       row.textContent?.trim() ?? "",
       x + Number.parseFloat(style.paddingLeft),
       y + rect.height / 2 + 0.3,
-      rect.width - 34
+      rect.width - 34,
     );
     if (row.getAttribute("aria-selected") === "true") {
       const right = x + rect.width - 14;
@@ -69,7 +69,7 @@ export function paintMenuFracture(
   output: CanvasRenderingContext2D,
   texture: HTMLCanvasElement,
   progress: number,
-  accent: string
+  accent: string,
 ) {
   const { width, height } = texture;
   const m = FRACTURE_MARGIN;
@@ -77,7 +77,7 @@ export function paintMenuFracture(
   const head = progress * (height + depth * 2) - depth;
   const solid = Math.min(
     height,
-    Math.max(0, Math.floor((head - depth) / CELL) * CELL)
+    Math.max(0, Math.floor((head - depth) / CELL) * CELL),
   );
   const tail = Math.min(height, Math.max(0, head + depth + CELL));
 

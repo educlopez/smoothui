@@ -57,7 +57,7 @@ export const SceneTabs = ({
     <div
       className={cn(
         "absolute right-4 bottom-16 z-20 max-w-[calc(100%-2rem)]",
-        className
+        className,
       )}
     >
       <DemoOptionsPanel includeChildFrames label="Examples">

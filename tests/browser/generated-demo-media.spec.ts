@@ -6,7 +6,7 @@ for (const width of [390, 1440]) {
     await page.goto("/blog");
     const cover = page
       .locator(
-        'img[src*="/examples/gallery-art/"], img[src*="%2Fexamples%2Fgallery-art%2F"]'
+        'img[src*="/examples/gallery-art/"], img[src*="%2Fexamples%2Fgallery-art%2F"]',
       )
       .first();
     await expect(cover).toBeVisible();
@@ -21,9 +21,9 @@ for (const width of [390, 1440]) {
     expect(
       await page
         .locator(
-          'img[src*="smoothui/people/"],img[src*="smoothui%2Fpeople%2F"]'
+          'img[src*="smoothui/people/"],img[src*="smoothui%2Fpeople%2F"]',
         )
-        .count()
+        .count(),
     ).toBe(0);
     await portraits.first().scrollIntoViewIfNeeded();
     await page.screenshot({
@@ -64,11 +64,11 @@ test("animated-list starts with decoded shared portraits", async ({ page }) => {
               image.naturalWidth > 0 &&
               new URL(
                 url.searchParams.get("url") ?? url.pathname,
-                location.origin
+                location.origin,
               ).pathname.includes("/smoothui/troupe-people-v2/")
             );
-          }).length
-      )
+          }).length,
+      ),
     )
     .toBeGreaterThanOrEqual(2);
 });
@@ -92,7 +92,7 @@ for (const block of [
   test(`${block} uses generated demo people`, async ({ page }) => {
     await page.goto(`/blocks/preview/${block}`);
     await expect(
-      page.locator('img[src*="troupe-people"]').first()
+      page.locator('img[src*="troupe-people"]').first(),
     ).toBeVisible();
     expect(await page.locator('img[src*="smoothui/people/"]').count()).toBe(0);
   });
@@ -115,7 +115,7 @@ for (const width of [390, 1440]) {
           await tab.click();
           await expect(tab).toHaveAttribute("aria-selected", "true");
           await expect(
-            page.getByRole("img", { exact: true, name })
+            page.getByRole("img", { exact: true, name }),
           ).toBeVisible();
         }
         await page.mouse.move(1, 1);

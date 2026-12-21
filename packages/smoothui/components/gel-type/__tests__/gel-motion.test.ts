@@ -62,7 +62,7 @@ describe("Gel Type motion", () => {
     pressNeighbors(contacts, active, first, 1 / 60);
     expect(active.has(second)).toBe(true);
     expect(second.speed.some((speed, i) => i % 2 === 1 && speed > 0)).toBe(
-      true
+      true,
     );
   });
 });

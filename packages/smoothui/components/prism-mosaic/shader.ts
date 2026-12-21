@@ -95,7 +95,7 @@ export function prismProgram(canvas: HTMLCanvasElement) {
         gl.RGBA,
         gl.RGBA,
         gl.UNSIGNED_BYTE,
-        scene
+        scene,
       );
     },
   };

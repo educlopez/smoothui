@@ -101,7 +101,7 @@ const along = (
   h: number,
   n: Vec,
   fold: number,
-  stops: [string, number][]
+  stops: [string, number][],
 ) => {
   const angle = (Math.atan2(n[0], -n[1]) * 180) / Math.PI;
   const length = Math.abs(w * n[0]) + Math.abs(h * n[1]) || 1;
@@ -135,7 +135,7 @@ export const totalRotation = (element: HTMLElement): number => {
 export const toFrame = (
   element: HTMLElement,
   clientX: number,
-  clientY: number
+  clientY: number,
 ): Vec => {
   const r = element.getBoundingClientRect();
   const w = element.offsetWidth;
@@ -154,7 +154,7 @@ export function getCanvasOffsetLimits(
   anchor: HTMLElement,
   bounds: HTMLElement | null | undefined,
   centre: Vec,
-  margin: number
+  margin: number,
 ): (x: number, y: number) => Vec {
   if (!bounds) {
     return (x, y) => [x, y];
@@ -178,7 +178,7 @@ const tearEdge = (
   poly: Vec[],
   n: Vec,
   fold: number,
-  path: { from: Vec; points: Vec[]; to: Vec } | null
+  path: { from: Vec; points: Vec[]; to: Vec } | null,
 ) => {
   const onLine = (p: Vec) => Math.abs(dot(p, n) - fold) < 0.01;
   for (let i = 0; i < poly.length; i++) {
@@ -359,7 +359,7 @@ function StickerPiece({
 
   const parts = (): Parts | null => {
     const found = Object.fromEntries(
-      Object.entries(refs).map(([key, ref]) => [key, ref.current])
+      Object.entries(refs).map(([key, ref]) => [key, ref.current]),
     );
     return Object.values(found).every(Boolean)
       ? (found as unknown as Parts)
@@ -381,7 +381,7 @@ function StickerPiece({
     const c: Vec = [box.w / 2, box.h / 2];
     const back_ = rotate(
       [p[0] - c[0] - s.shift[0], p[1] - c[1] - s.shift[1]],
-      -s.rot
+      -s.rot,
     );
     return [c[0] + back_[0] / s.scale, c[1] + back_[1] / s.scale];
   };
@@ -427,12 +427,10 @@ function StickerPiece({
     if (lift > 0.4) {
       const flatPart = lifted ? clip(S, (q) => fold - dot(q, n)) : S;
       p.shadowKeepShape.style.clipPath = polygon(
-        flatPart.map(
-          (q): Vec => [
-            q[0] - LIGHT[0] * lift * 0.6,
-            q[1] - LIGHT[1] * lift * 0.6,
-          ]
-        )
+        flatPart.map((q): Vec => [
+          q[0] - LIGHT[0] * lift * 0.6,
+          q[1] - LIGHT[1] * lift * 0.6,
+        ]),
       );
       p.shadowKeep.style.filter = `blur(${(2 + lift * 0.3).toFixed(1)}px)`;
       p.shadowKeep.style.opacity = (0.32 / (1 + lift / 50)).toFixed(3);
@@ -480,7 +478,7 @@ function StickerPiece({
           (-n[0] * sin * LIGHT[0] - n[1] * sin * LIGHT[1] + cos * LIGHT[2])) /
           LIGHT[2],
         0,
-        1
+        1,
       );
     p.shade.style.opacity = (0.5 - 0.5 * lit(1)).toFixed(3);
     p.backShade.style.opacity = (0.16 - 0.16 * lit(-1)).toFixed(3);
@@ -546,7 +544,7 @@ function StickerPiece({
     const length = first_.path
       ? Math.hypot(
           first_.path.to[0] - first_.path.from[0],
-          first_.path.to[1] - first_.path.from[1]
+          first_.path.to[1] - first_.path.from[1],
         )
       : 200;
     stopRasp();
@@ -611,7 +609,7 @@ function StickerPiece({
       return;
     }
     rasp.current?.update(
-      (Math.abs(s.fold - prevFold) + Math.abs(s.angle - prevAngle) * 40) / dt
+      (Math.abs(s.fold - prevFold) + Math.abs(s.angle - prevAngle) * 40) / dt,
     );
   };
 
@@ -629,7 +627,7 @@ function StickerPiece({
     const q = project(s, s.grab);
     const arm = rotate(
       [(q[0] - c[0]) * s.scale, (q[1] - c[1]) * s.scale],
-      s.rot
+      s.rot,
     );
     const reach = Math.hypot(...arm);
     if (!reduce && reach > 4) {
@@ -644,7 +642,7 @@ function StickerPiece({
     s.rot += s.omega * dt;
     const placed = rotate(
       [(q[0] - c[0]) * s.scale, (q[1] - c[1]) * s.scale],
-      s.rot
+      s.rot,
     );
     const { at } = pointer.current;
     s.shift = [at[0] - c[0] - placed[0], at[1] - c[1] - placed[1]];
@@ -783,7 +781,7 @@ function StickerPiece({
           anchor,
           boundsRef.current,
           centre,
-          24
+          24,
         )(...s.shift);
       }
       s.mode = "drop";
@@ -936,7 +934,7 @@ function StickerPiece({
     <div
       className={cn(
         "size-full overflow-hidden bg-[#f4f1ea] dark:bg-[#e2ded5]",
-        backClassName
+        backClassName,
       )}
     >
       {back}
@@ -948,7 +946,7 @@ function StickerPiece({
       aria-pressed={flipped}
       className={cn(
         "perspective-[1400px] pointer-events-auto block w-full cursor-grab touch-none select-none text-left focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 active:cursor-grabbing",
-        first ? "relative" : "absolute inset-0"
+        first ? "relative" : "absolute inset-0",
       )}
       onClick={onClick}
       onPointerDown={onPointerDown}
@@ -970,7 +968,7 @@ function StickerPiece({
         className={cn(
           "transform-3d relative",
           !reduce &&
-            "transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+            "transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
         )}
         style={{ transform: flipped ? "rotateY(180deg)" : undefined }}
       >
@@ -983,12 +981,10 @@ function StickerPiece({
           style={{
             clipPath: shape
               ? polygon(
-                  shape.map(
-                    ([x, y]): Vec => [
-                      (refs.root.current?.offsetWidth ?? 0) - x,
-                      y,
-                    ]
-                  )
+                  shape.map(([x, y]): Vec => [
+                    (refs.root.current?.offsetWidth ?? 0) - x,
+                    y,
+                  ]),
                 )
               : undefined,
           }}
@@ -1092,7 +1088,7 @@ export default function PeelableSticker({
           onTear={(keep, tornShape, hold) => {
             setPieces((current) => [
               ...current.map((p) =>
-                p.id === piece.id ? { ...p, shape: keep } : p
+                p.id === piece.id ? { ...p, shape: keep } : p,
               ),
               { hold, id: current.length, shape: tornShape },
             ]);

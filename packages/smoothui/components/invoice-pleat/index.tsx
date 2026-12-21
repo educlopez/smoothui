@@ -58,7 +58,7 @@ function Surface({
     return index === 0 ? pose.topAngle : pose.bottomAngle;
   });
   const shade = useTransform(angle, (value) =>
-    Math.min(0.13, Math.abs(value) / 720)
+    Math.min(0.13, Math.abs(value) / 720),
   );
   const ink = useTransform(progress, [0.37, 0.64], [0, 1]);
   const top = (index - 1) * height;
@@ -139,25 +139,25 @@ export default function InvoicePleat({
   const strip = Math.min(110, Math.max(94, 32 + items.length * 14));
   const x = useTransform(
     progress,
-    (value) => launch.dx * (1 - foldPose(value).grow)
+    (value) => launch.dx * (1 - foldPose(value).grow),
   );
   const y = useTransform(
     progress,
-    (value) => launch.dy * (1 - foldPose(value).grow)
+    (value) => launch.dy * (1 - foldPose(value).grow),
   );
   const scaleX = useTransform(
     progress,
-    (value) => launch.sx + (1 - launch.sx) * foldPose(value).grow
+    (value) => launch.sx + (1 - launch.sx) * foldPose(value).grow,
   );
   const scaleY = useTransform(
     progress,
-    (value) => launch.sy + (1 - launch.sy) * foldPose(value).grow
+    (value) => launch.sy + (1 - launch.sy) * foldPose(value).grow,
   );
   const veil = useTransform(progress, [0, 0.45], [0, 1]);
   const action = useTransform(progress, [0.82, 1], [0, 1]);
   const finishedSheet = useTransform(progress, (p) => (p >= 0.999 ? 1 : 0));
   const paperFaces = useTransform(progress, (p) =>
-    p >= 0.999 ? "hidden" : "visible"
+    p >= 0.999 ? "hidden" : "visible",
   );
   useEffect(() => () => task.current?.stop(), []);
   useEffect(() => {
@@ -202,7 +202,7 @@ export default function InvoicePleat({
       active.current = false;
       setPresent(false);
       requestAnimationFrame(() =>
-        trigger.current?.focus({ preventScroll: true })
+        trigger.current?.focus({ preventScroll: true }),
       );
     };
     if (reduced) {
@@ -272,7 +272,7 @@ export default function InvoicePleat({
     <div
       className={cn(
         "relative grid min-h-[min(25rem,100dvh)] w-full place-items-center overflow-hidden px-5",
-        className
+        className,
       )}
       ref={stage}
     >
@@ -307,7 +307,7 @@ export default function InvoicePleat({
               aria-hidden="true"
               className={cn(
                 "h-3 w-6 rounded-sm [background:var(--color-on-brand)]",
-                present && "invisible"
+                present && "invisible",
               )}
               ref={thumb}
             />
@@ -360,7 +360,7 @@ export default function InvoicePleat({
               <motion.div
                 className={cn(
                   paper,
-                  "pointer-events-none inset-y-auto rounded-sm shadow-md"
+                  "pointer-events-none inset-y-auto rounded-sm shadow-md",
                 )}
                 data-invoice-flat=""
                 style={{

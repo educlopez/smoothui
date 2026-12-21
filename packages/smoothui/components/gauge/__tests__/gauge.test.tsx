@@ -45,7 +45,7 @@ const lit = (container: HTMLElement) =>
 describe("gauge helpers", () => {
   it("blends two roles and finds the zone at a position", () => {
     expect(gaugeGradientColor(["chart-1", "chart-5"], 2)).toBe(
-      "color-mix(in oklab, var(--color-chart-5) 100%, var(--color-chart-1))"
+      "color-mix(in oklab, var(--color-chart-5) 100%, var(--color-chart-1))",
     );
     expect(gaugeGradientColor(["chart-1", "chart-5"], -1)).toContain(" 0%");
     expect(gaugeZoneAt(undefined, 50)).toBeUndefined();
@@ -65,10 +65,10 @@ describe("gauge helpers", () => {
     };
     expect(gaugeNotchFill({ ...base, isLit: true })).toBe("A");
     expect(
-      gaugeNotchFill({ ...base, isLit: true, zoneColor: "positive" })
+      gaugeNotchFill({ ...base, isLit: true, zoneColor: "positive" }),
     ).toBe("var(--color-success)");
     expect(
-      gaugeNotchFill({ ...base, isLit: true, useGradient: true })
+      gaugeNotchFill({ ...base, isLit: true, useGradient: true }),
     ).toContain("50%");
     expect(gaugeNotchFill({ ...base, isLit: false })).toBe("I");
     expect(
@@ -77,10 +77,10 @@ describe("gauge helpers", () => {
         inactiveGradient: ["muted", "foreground"],
         isLit: false,
         useGradient: true,
-      })
+      }),
     ).toContain("foreground");
     expect(
-      gaugeNotchFill({ ...base, isLit: false, useGradient: true })
+      gaugeNotchFill({ ...base, isLit: false, useGradient: true }),
     ).toContain("chart-5");
     expect(
       gaugeNotchFill({
@@ -88,7 +88,7 @@ describe("gauge helpers", () => {
         inactiveFill: "muted",
         isLit: false,
         useGradient: true,
-      })
+      }),
     ).toBe("I");
   });
 
@@ -120,7 +120,7 @@ describe("gauge helpers", () => {
     expect(inside.trackInner).toBe(inside.trackOuter);
     expect(inside.innerLimit).toBeLessThan(inside.rulerInsideOuter);
     expect(gaugeRadii({ ...model, arcStyle: "solid" }).trackInner).toBeCloseTo(
-      93
+      93,
     );
   });
 });
@@ -133,7 +133,7 @@ describe("Gauge", () => {
         locale="en-US"
         summary="CPU load over the last minute"
         value={72.4}
-      />
+      />,
     );
     const meter = screen.getByRole("meter", { name: "CPU" });
     expect(meter).toHaveAttribute("aria-valuemin", "0");
@@ -164,7 +164,7 @@ describe("Gauge", () => {
         suffix=" net"
         value={40}
         valueFormat={{ currency: "EUR", style: "currency" }}
-      />
+      />,
     );
     const label = container.querySelector('[data-slot="gauge-label"]');
     expect(label).toHaveTextContent(/~1\.234,50\s€ net/u);
@@ -176,11 +176,11 @@ describe("Gauge", () => {
         formatOptions={{ style: "percent" }}
         locale="en-US"
         value={42}
-      />
+      />,
     );
     expect(screen.getByRole("meter")).toHaveAttribute("aria-valuetext", "42%");
     expect(
-      container.querySelector('[data-slot="gauge-label"]')
+      container.querySelector('[data-slot="gauge-label"]'),
     ).toHaveTextContent("Total");
   });
 
@@ -194,11 +194,11 @@ describe("Gauge", () => {
           height: 20,
           width: size ? size * 0.6 * (this.textContent?.length ?? 0) : 80,
         } as DOMRect;
-      }
+      },
     );
     const { container } = render(<Gauge centerValue={64} value={64} />);
     expect(
-      container.querySelector('[data-slot="chart-center-stat-value"]')
+      container.querySelector('[data-slot="chart-center-stat-value"]'),
     ).toHaveAttribute("data-fit", "full");
   });
 
@@ -214,15 +214,15 @@ describe("Gauge", () => {
         sector={{ gradient: "radial", innerRadius: 0.2, pattern: "dots" }}
         value={60}
         zones={ZONES}
-      />
+      />,
     );
     expect(container.querySelectorAll('[data-mark="ruler-tick"]')).toHaveLength(
-      11
+      11,
     );
     expect(
       Array.from(container.querySelectorAll('[data-mark="ruler-label"]')).map(
-        (t) => t.textContent
-      )
+        (t) => t.textContent,
+      ),
     ).toEqual(["0", "50", "100"]);
     const needle = container.querySelector('[data-mark="needle"]');
     expect(needle?.querySelector("polygon")).not.toBeNull();
@@ -231,34 +231,34 @@ describe("Gauge", () => {
     expect(Number(needle?.getAttribute("data-angle"))).toBeCloseTo(387);
     expect(container.querySelectorAll('[data-mark="zone"]')).toHaveLength(3);
     expect(
-      container.querySelectorAll('[data-mark="sector"] path')
+      container.querySelectorAll('[data-mark="sector"] path'),
     ).toHaveLength(2);
     expect(
-      container.querySelector('[data-mark="progress-ring"]')
+      container.querySelector('[data-mark="progress-ring"]'),
     ).not.toBeNull();
     expect(
-      container.querySelectorAll('[data-mark="gauge-dot"]').length
+      container.querySelectorAll('[data-mark="gauge-dot"]').length,
     ).toBeGreaterThan(10);
     expect(container.querySelector("filter feGaussianBlur")).not.toBeNull();
     expect(
-      container.querySelector('[data-mark="center-disc"]')
+      container.querySelector('[data-mark="center-disc"]'),
     ).toHaveAttribute("fill", expect.stringContaining("muted"));
   });
 
   it("draws every needle variant and tip", () => {
     const { container, rerender } = render(<Gauge needle value={30} />);
     expect(
-      container.querySelector('[data-mark="needle"] linearGradient')
+      container.querySelector('[data-mark="needle"] linearGradient'),
     ).not.toBeNull();
     rerender(<Gauge needle="line" value={30} />);
     expect(
-      container.querySelector('[data-mark="needle"] line')
+      container.querySelector('[data-mark="needle"] line'),
     ).toHaveAttribute("stroke-width", "2.5");
     rerender(
       <Gauge
         needle={{ length: 2, tip: "edge", variant: "polygon" }}
         value={30}
-      />
+      />,
     );
     const points = container
       .querySelector('[data-mark="needle"] polygon')
@@ -286,21 +286,21 @@ describe("Gauge", () => {
         }}
         sector
         value={50}
-      />
+      />,
     );
     expect(container.querySelector('[data-mark="notch"]')).toBeNull();
     expect(
-      container.querySelectorAll('[data-mark="sector"] path').length
+      container.querySelectorAll('[data-mark="sector"] path').length,
     ).toBeGreaterThanOrEqual(8);
     expect(
       Array.from(container.querySelectorAll('[data-mark="ruler-label"]')).map(
-        (t) => t.textContent
-      )
+        (t) => t.textContent,
+      ),
     ).toEqual(["-10°", "40°"]);
     expect(
       container.querySelectorAll(
-        '[data-mark="ruler-tick"][stroke-opacity="0.9"]'
-      )
+        '[data-mark="ruler-tick"][stroke-opacity="0.9"]',
+      ),
     ).toHaveLength(0);
     const { container: empty } = render(<Gauge sector value={0} />);
     expect(empty.querySelector('[data-mark="sector"]')).toBeNull();
@@ -308,12 +308,12 @@ describe("Gauge", () => {
 
   it("draws a solid arc with zones, gradient, custom fill and glow", () => {
     const { container, rerender } = render(
-      <Gauge arcStyle="solid" value={70} zoneDisplay="fill" zones={ZONES} />
+      <Gauge arcStyle="solid" value={70} zoneDisplay="fill" zones={ZONES} />,
     );
     expect(container.querySelector('[data-mark="solid-track"]')).not.toBeNull();
     expect(container.querySelector('[data-mark="solid-fill"]')).toHaveAttribute(
       "stroke",
-      "var(--color-chart-3)"
+      "var(--color-chart-3)",
     );
     expect(container.querySelector('[data-mark="zone"]')).toBeNull();
     rerender(
@@ -322,14 +322,14 @@ describe("Gauge", () => {
         glow={{ blur: 2, intensity: 0.5 }}
         useGradient
         value={70}
-      />
+      />,
     );
     expect(container.querySelector('[data-mark="solid-fill"]')).toHaveAttribute(
       "stroke",
-      expect.stringMatching(/solid-gradient\)$/)
+      expect.stringMatching(/solid-gradient\)$/),
     );
     expect(
-      container.querySelector('[data-mark="solid-track"]')
+      container.querySelector('[data-mark="solid-track"]'),
     ).toHaveAttribute("stroke", expect.stringMatching(/solid-gradient\)$/));
     rerender(
       <Gauge
@@ -339,11 +339,11 @@ describe("Gauge", () => {
         inactiveFill="muted"
         progressRing={{ color: "chart-2" }}
         value={70}
-      />
+      />,
     );
     expect(container.querySelector('[data-mark="solid-fill"]')).toHaveAttribute(
       "stroke",
-      "url(#own)"
+      "url(#own)",
     );
     rerender(<Gauge arcStyle="solid" glow progressRing value={0} />);
     expect(container.querySelector('[data-mark="solid-fill"]')).toBeNull();
@@ -352,7 +352,7 @@ describe("Gauge", () => {
 
   it("paints notches with zones, gradients, patterns, dither and uniform shapes", () => {
     const { container, rerender } = render(
-      <Gauge totalNotches={20} value={95} zoneDisplay="both" zones={ZONES} />
+      <Gauge totalNotches={20} value={95} zoneDisplay="both" zones={ZONES} />,
     );
     const notches = lit(container);
     expect(notches[0]).toHaveAttribute("fill", "var(--color-success)");
@@ -366,23 +366,23 @@ describe("Gauge", () => {
         totalNotches={10}
         uniformWidth
         value={50}
-      />
+      />,
     );
     expect(lit(container)[0]).toHaveAttribute(
       "fill",
-      expect.stringMatching(/active-pattern\)$/)
+      expect.stringMatching(/active-pattern\)$/),
     );
     expect(lit(container)[0].querySelector("rect")).not.toBeNull();
     expect(
-      container.querySelector('[data-mark="notch"][data-lit="false"]')
+      container.querySelector('[data-mark="notch"][data-lit="false"]'),
     ).toHaveAttribute("fill", expect.stringMatching(/inactive-pattern\)$/));
     rerender(<Gauge dither glow totalNotches={10} value={50} />);
     expect(lit(container)[0]).toHaveAttribute(
       "fill",
-      expect.stringMatching(/-dither\)$/)
+      expect.stringMatching(/-dither\)$/),
     );
     expect(
-      container.querySelector('[data-slot="polar-dither-pattern"]')
+      container.querySelector('[data-slot="polar-dither-pattern"]'),
     ).not.toBeNull();
     rerender(
       <Gauge
@@ -390,7 +390,7 @@ describe("Gauge", () => {
         totalNotches={10}
         useGradient
         value={50}
-      />
+      />,
     );
     expect(lit(container)[0].getAttribute("fill")).toContain("color-mix");
   });
@@ -404,7 +404,7 @@ describe("Gauge", () => {
         totalNotches={10}
         value={30}
         zones={ZONES}
-      />
+      />,
     );
     expect(container.querySelectorAll('[data-mark="notch"]')).toHaveLength(10);
     expect(lit(container)).toHaveLength(3);
@@ -414,15 +414,15 @@ describe("Gauge", () => {
     const before = (node: Element | null, other: Element | null) =>
       Boolean(
         node &&
-          other &&
-          // biome-ignore lint/suspicious/noBitwiseOperators: compareDocumentPosition returns a bitmask.
-          node.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING
+        other &&
+        // biome-ignore lint/suspicious/noBitwiseOperators: compareDocumentPosition returns a bitmask.
+        node.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING,
       );
     expect(
       before(
         container.querySelector('[data-slot="gauge-label"]'),
-        container.querySelector("svg")
-      )
+        container.querySelector("svg"),
+      ),
     ).toBe(true);
     rerender(
       <Gauge
@@ -438,7 +438,7 @@ describe("Gauge", () => {
         value={30}
         zoneDisplay="fill"
         zones={ZONES}
-      />
+      />,
     );
     expect(lit(container)[0]).toHaveAttribute("fill", "var(--color-success)");
     expect(lit(container)[0].querySelector("polygon")).not.toBeNull();
@@ -446,8 +446,8 @@ describe("Gauge", () => {
     expect(
       before(
         container.querySelector("svg"),
-        container.querySelector('[data-slot="gauge-label"]')
-      )
+        container.querySelector('[data-slot="gauge-label"]'),
+      ),
     ).toBe(true);
     expect(meter.className).toContain("flex-row");
     rerender(
@@ -457,11 +457,11 @@ describe("Gauge", () => {
         orientation="linear"
         totalNotches={10}
         value={60}
-      />
+      />,
     );
     expect(lit(container)[0]).toHaveAttribute(
       "fill",
-      expect.stringMatching(/-dither\)$/)
+      expect.stringMatching(/-dither\)$/),
     );
     rerender(
       <Gauge
@@ -470,7 +470,7 @@ describe("Gauge", () => {
         orientation="linear"
         totalNotches={10}
         value={60}
-      />
+      />,
     );
     expect(lit(container)[0]).toHaveAttribute("fill", "var(--color-chart-2)");
     expect(container.querySelector('[data-slot="gauge-label"]')).toBeNull();
@@ -483,7 +483,7 @@ describe("Gauge", () => {
         messages={{ gauge: "Indicador" }}
         value={10}
         width={200}
-      />
+      />,
     );
     expect(screen.getByRole("meter", { name: "Indicador" })).toHaveStyle({
       width: "200px",
@@ -494,7 +494,7 @@ describe("Gauge", () => {
   it("shows the loading, empty and error states", () => {
     const onRetry = vi.fn();
     const { rerender } = render(
-      <Gauge loadingLabel="Loading CPU" status="loading" value={10} />
+      <Gauge loadingLabel="Loading CPU" status="loading" value={10} />,
     );
     expect(screen.getByRole("status")).toHaveTextContent("Loading CPU");
     rerender(<Gauge orientation="linear" status="empty" value={10} />);
@@ -506,7 +506,7 @@ describe("Gauge", () => {
 
   it("renders at rest under reduced motion", () => {
     const { container, rerender } = render(
-      <Gauge totalNotches={10} value={80} />
+      <Gauge totalNotches={10} value={80} />,
     );
     expect(lit(container)).toHaveLength(8);
     rerender(<Gauge totalNotches={10} value={20} />);
@@ -515,7 +515,7 @@ describe("Gauge", () => {
 
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <Gauge centerValue={64} needle ruler={{ labels: true }} value={64} />
+      <Gauge centerValue={64} needle ruler={{ labels: true }} value={64} />,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

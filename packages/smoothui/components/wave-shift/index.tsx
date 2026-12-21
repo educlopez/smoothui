@@ -93,7 +93,7 @@ export default function WaveShift({
       panel.style.clipPath = waveFront(
         progress.reveal,
         incoming.direction,
-        incoming.pivot
+        incoming.pivot,
       );
       map.setAttribute("scale", progress.bend.toFixed(2));
     };
@@ -101,7 +101,7 @@ export default function WaveShift({
       setLayers((value) =>
         value.incoming === incoming
           ? { base: forward ? incoming : value.base }
-          : value
+          : value,
       );
     };
     const clock = gsap.timeline({
@@ -114,7 +114,7 @@ export default function WaveShift({
       .to(
         progress,
         { duration: DURATION.complex, ease: "power1.inOut", reveal: 1 },
-        0
+        0,
       )
       .to(progress, { bend: 16, duration: DURATION.fast, ease: "sine.out" }, 0)
       .to(
@@ -124,7 +124,7 @@ export default function WaveShift({
           duration: DURATION.complex - DURATION.fast,
           ease: "sine.inOut",
         },
-        DURATION.fast
+        DURATION.fast,
       );
     image.style.filter = `url("#${id}")`;
     paint();
@@ -194,7 +194,7 @@ export default function WaveShift({
           <div
             className={cn(
               "relative col-start-1 row-start-1",
-              entering && "z-10"
+              entering && "z-10",
             )}
             data-wave-layer={entering ? "incoming" : "base"}
             inert={Boolean(incoming)}

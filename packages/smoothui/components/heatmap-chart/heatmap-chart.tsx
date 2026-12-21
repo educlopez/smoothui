@@ -166,7 +166,8 @@ export function useOptionalHeatmap(): HeatmapContextValue | null {
  * day by hour or a year of daily counts. Use `LineChart` for one trend over time.
  */
 export interface HeatmapChartProps
-  extends Omit<React.ComponentProps<"div">, "children">,
+  extends
+    Omit<React.ComponentProps<"div">, "children">,
     ChartFormatProps,
     ChartStatusProps,
     Omit<ChartA11yProps, "messages"> {
@@ -294,7 +295,7 @@ function HeatmapChartPlot({
   const ratio = parseAspectRatio(aspectRatio);
   const dims = useChartDimensions(
     containerRef,
-    layout === "fluid" ? { height: 1 } : { aspectRatio: ratio, height }
+    layout === "fluid" ? { height: 1 } : { aspectRatio: ratio, height },
   );
   const { width } = dims;
 
@@ -310,7 +311,7 @@ function HeatmapChartPlot({
     (el) =>
       (el.type as unknown as Record<string, unknown>)?.[
         HEATMAP_SEPARATOR_MARK
-      ] === true
+      ] === true,
   );
   const separator: HeatmapSeparatorConfig | undefined = separatorElement
     ? (separatorElement.props as HeatmapSeparatorConfig)
@@ -323,8 +324,8 @@ function HeatmapChartPlot({
     const [from, to] = xDomain.map((d) => d.getTime());
     return data.filter((c) =>
       c.bins.some(
-        (b) => b.date && b.date.getTime() >= from && b.date.getTime() <= to
-      )
+        (b) => b.date && b.date.getTime() >= from && b.date.getTime() <= to,
+      ),
     );
   }, [data, xDomain, mode]);
 
@@ -334,14 +335,14 @@ function HeatmapChartPlot({
       : Math.max(
           rowLabelsProp?.length ?? 0,
           ...columns.flatMap((c) => c.bins.map((b) => b.bin + 1)),
-          1
+          1,
         );
 
   const rowLabels = React.useMemo(() => {
     if (mode === "grid") {
       return Array.from(
         { length: rows },
-        (_, r) => rowLabelsProp?.[r] ?? String(r + 1)
+        (_, r) => rowLabelsProp?.[r] ?? String(r + 1),
       );
     }
     const weekday = new Intl.DateTimeFormat(format.locale, {
@@ -413,27 +414,27 @@ function HeatmapChartPlot({
   const columnX = React.useCallback(
     (column: number) =>
       column * (cellSize + gap) + (columnGroups[column] ?? 0) * spacing,
-    [cellSize, gap, columnGroups, spacing]
+    [cellSize, gap, columnGroups, spacing],
   );
   const rowY = React.useCallback(
     (row: number) => row * (cellSize + gap),
-    [cellSize, gap]
+    [cellSize, gap],
   );
 
   const maxValue = Math.max(
     0,
-    ...columns.flatMap((c) => c.bins.map((b) => b.count ?? 0))
+    ...columns.flatMap((c) => c.bins.map((b) => b.count ?? 0)),
   );
   const levels = Math.max(
     1,
-    Math.round(levelsProp ?? (bins ? bins.length + 1 : 4))
+    Math.round(levelsProp ?? (bins ? bins.length + 1 : 4)),
   );
   const thresholds = React.useMemo(
     () =>
       bins
         ? [...bins].sort((a, b) => a - b)
         : evenHeatmapThresholds(maxValue, levels),
-    [bins, maxValue, levels]
+    [bins, maxValue, levels],
   );
 
   const cells = React.useMemo<HeatmapCellGeometry[]>(() => {
@@ -482,7 +483,7 @@ function HeatmapChartPlot({
 
   const cellIndex = React.useMemo(
     () => new Map(cells.map((c) => [c.key, c])),
-    [cells]
+    [cells],
   );
 
   const fillForLevel = React.useCallback(
@@ -496,36 +497,36 @@ function HeatmapChartPlot({
       }
       return sequentialColor(level / levels, color);
     },
-    [levelStyles, levels, color]
+    [levelStyles, levels, color],
   );
   const cellFillForLevel = React.useCallback(
     (level: number) => levelStyles?.[level]?.fill ?? fillForLevel(level),
-    [levelStyles, fillForLevel]
+    [levelStyles, fillForLevel],
   );
   const patternForLevel = React.useCallback(
     (level: number) =>
       levelStyles?.[level]?.fillMode === "pattern"
         ? `url(#${chartId}-level-${level})`
         : null,
-    [levelStyles, chartId]
+    [levelStyles, chartId],
   );
   const levelText = React.useCallback(
     (level: number) => messages.heatmapLevel(level, levels),
-    [messages, levels]
+    [messages, levels],
   );
   const valueText = React.useCallback(
     (value: number | null) =>
       value === null ? messages.heatmapNoValue : format.value(value),
-    [messages, format]
+    [messages, format],
   );
   const describeCell = React.useCallback(
     (cell: HeatmapCellGeometry) =>
       messages.heatmapCell(
         cell.label,
         valueText(cell.value),
-        levelText(cell.level)
+        levelText(cell.level),
       ),
-    [messages, valueText, levelText]
+    [messages, valueText, levelText],
   );
 
   const [innerActive, setInnerActive] =
@@ -543,13 +544,13 @@ function HeatmapChartPlot({
       }
       onHoverChange?.(cell);
     },
-    [hoveredCell, onHoverChange]
+    [hoveredCell, onHoverChange],
   );
   const [hoveredLevel, setHoveredLevel] = React.useState<number | null>(null);
 
   const revealProgress = useRevealProgress(
     motion.reveal,
-    status === "ready" && animate
+    status === "ready" && animate,
   );
 
   const onPlotKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -559,7 +560,7 @@ function HeatmapChartPlot({
       cells,
       cellIndex,
       columns.length,
-      rows
+      rows,
     );
     if (next === undefined) {
       return;
@@ -651,7 +652,7 @@ function HeatmapChartPlot({
                     color={style.patternColor ?? "foreground"}
                     opacity={0.35}
                   />
-                ) : null
+                ) : null,
               )}
             </defs>
             {svg}
@@ -669,7 +670,7 @@ export function nextHeatmapCell(
   cells: readonly HeatmapCellGeometry[],
   index: Map<string, HeatmapCellGeometry>,
   columnCount: number,
-  rowCount: number
+  rowCount: number,
 ): HeatmapCellGeometry | null | undefined {
   const navigation = [
     "ArrowRight",
@@ -688,7 +689,7 @@ export function nextHeatmapCell(
   }
   if (!current) {
     const ordered = [...cells].sort(
-      (a, b) => a.column - b.column || a.row - b.row
+      (a, b) => a.column - b.column || a.row - b.row,
     );
     return key === "End" ? ordered.at(-1) : ordered[0];
   }

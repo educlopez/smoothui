@@ -80,7 +80,7 @@ export default function CrystalLoupe({
           draggable={false}
           className={cn(
             "absolute inset-0 size-full object-cover",
-            imageClassName
+            imageClassName,
           )}
           data-loupe-layer={markFallback ? "" : undefined}
         />

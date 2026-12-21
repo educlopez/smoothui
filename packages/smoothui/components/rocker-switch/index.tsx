@@ -43,7 +43,7 @@ export default function RockerSwitch({
       className={cn(
         "focus-ring perspective-midrange relative isolate shrink-0 cursor-pointer select-none outline-none disabled:cursor-not-allowed disabled:opacity-50",
         "h-52 w-32 rounded-3xl bg-linear-to-b from-smooth-500 to-smooth-800 p-3 shadow-xl",
-        className
+        className,
       )}
     >
       <span className="perspective-midrange grid size-full rounded-2xl bg-smooth-1000 p-1.5 dark:bg-smooth-50">
@@ -54,7 +54,7 @@ export default function RockerSwitch({
             "flex size-full flex-col items-center justify-between rounded-xl border border-on-brand/30 py-7 shadow-lg",
             active
               ? "bg-linear-to-b from-brand to-destructive"
-              : "bg-linear-to-t from-smooth-600 to-smooth-800"
+              : "bg-linear-to-t from-smooth-600 to-smooth-800",
           )}
         >
           <span className="h-7 w-1.5 rounded-full bg-on-brand" />

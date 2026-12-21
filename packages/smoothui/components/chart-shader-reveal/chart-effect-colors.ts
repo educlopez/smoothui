@@ -72,7 +72,7 @@ const GREY: ChartEffectRgb = [0.5, 0.5, 0.5];
  */
 export function resolveChartColors(
   element: Element | null,
-  colors: readonly ChartColor[]
+  colors: readonly ChartColor[],
 ): ChartEffectRgb[] {
   if (
     !element ||

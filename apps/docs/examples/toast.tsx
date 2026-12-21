@@ -40,7 +40,7 @@ const FeaturesDemo = () => (
               error: "Could not save",
               loading: "Saving…",
               success: "Saved",
-            }
+            },
           )
         }
         type="button"

@@ -50,15 +50,15 @@ describe("CandlestickChart", () => {
         <ChartXAxis />
         <ChartYAxis />
         <Rows />
-      </CandlestickChart>
+      </CandlestickChart>,
     );
     expect(
-      container.querySelector('[data-chart="candlestick-chart"]')
+      container.querySelector('[data-chart="candlestick-chart"]'),
     ).toBeInTheDocument();
     const candles = container.querySelectorAll('[data-mark="candle"]');
     expect(candles).toHaveLength(6);
     expect(
-      screen.getByRole("group", { name: "ACME daily prices" })
+      screen.getByRole("group", { name: "ACME daily prices" }),
     ).toBeInTheDocument();
     pressKey(container, "Home");
     expect(liveRegionText(container)).toContain("Close 104");
@@ -103,7 +103,7 @@ describe("CandlestickChart", () => {
           openKey="o"
           widthRatio={0.4}
         />
-      </CandlestickChart>
+      </CandlestickChart>,
     );
     expect(container.querySelectorAll('[data-mark="candle"]')).toHaveLength(12);
     expect(container.querySelectorAll("pattern").length).toBeGreaterThan(0);
@@ -112,7 +112,7 @@ describe("CandlestickChart", () => {
 
   it("reads tooltip rows for rises, falls and gaps", () => {
     const { result } = renderHook(() =>
-      useCandlestickTooltipRows({ closeKey: "close" })
+      useCandlestickTooltipRows({ closeKey: "close" }),
     );
     const point = (datum: Record<string, unknown>): ChartTooltipPoint => ({
       datum,
@@ -139,7 +139,7 @@ describe("CandlestickChart", () => {
       const { container, rerender } = render(
         <CandlestickChart animationDuration={50} data={rows}>
           <Candlestick />
-        </CandlestickChart>
+        </CandlestickChart>,
       );
       rerender(
         <CandlestickChart
@@ -147,13 +147,13 @@ describe("CandlestickChart", () => {
           data={rows.map((r) => ({ ...r, close: r.close + 5 }))}
         >
           <Candlestick />
-        </CandlestickChart>
+        </CandlestickChart>,
       );
       await act(async () => {
         await vi.advanceTimersByTimeAsync(800);
       });
       expect(container.querySelectorAll('[data-mark="candle"]')).toHaveLength(
-        6
+        6,
       );
     } finally {
       vi.useRealTimers();
@@ -166,7 +166,7 @@ describe("CandlestickChart", () => {
         <Candlestick />
         <ChartXAxis />
         <ChartYAxis />
-      </CandlestickChart>
+      </CandlestickChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

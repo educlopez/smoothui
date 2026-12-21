@@ -51,14 +51,14 @@ describe("formatNumber", () => {
 
   it("formats currency with the currency's digits and compact form", () => {
     expect(
-      formatNumber(1234.5, { currency: "EUR", style: "currency" }, "es-ES")
+      formatNumber(1234.5, { currency: "EUR", style: "currency" }, "es-ES"),
     ).toMatch(/^1\.234,50\s€$/);
     expect(
       formatNumber(48_300, {
         compact: true,
         currency: "USD",
         style: "currency",
-      })
+      }),
     ).toBe("$48.3K");
   });
 
@@ -77,17 +77,17 @@ describe("formatNumber", () => {
         maximumFractionDigits: 1,
         minimumFractionDigits: 3,
         style: "percent",
-      })
+      }),
     ).toBe("12.0%");
   });
 
   it("scales durations and bytes to a readable unit", () => {
     expect(formatNumber(5400, { style: "duration" })).toBe("1.5 hr");
     expect(formatNumber(0, { style: "duration", unit: "minute" })).toBe(
-      "0 min"
+      "0 min",
     );
     expect(formatNumber(250, { style: "duration", unit: "millisecond" })).toBe(
-      "250 ms"
+      "250 ms",
     );
     expect(formatNumber(1_500_000, { style: "bytes" })).toBe("1.5 MB");
     expect(formatNumber(-2048, { style: "bytes" })).toBe("−2 kB");
@@ -95,7 +95,7 @@ describe("formatNumber", () => {
 
   it("appends a literal unit and a sign", () => {
     expect(formatNumber(42, { signDisplay: "always", unit: "users" })).toBe(
-      "+42\u202fusers"
+      "+42\u202fusers",
     );
     expect(formatNumber(4100, { compact: true })).toBe("4.1K");
   });
@@ -113,7 +113,7 @@ describe("formatNumber", () => {
 
   it("builds a formatter with shared defaults", () => {
     const { result } = renderHook(() =>
-      useFormatNumber({ maximumFractionDigits: 0, style: "percent" }, "en-US")
+      useFormatNumber({ maximumFractionDigits: 0, style: "percent" }, "en-US"),
     );
     expect(result.current(12.6)).toBe("13%");
     expect(result.current(12.6, { maximumFractionDigits: 1 })).toBe("12.6%");
@@ -153,7 +153,7 @@ describe("chart formatters", () => {
       useChartFormat({
         valueFormat: { maximumFractionDigits: 0 },
         xFormat: { year: "numeric" },
-      })
+      }),
     );
     expect(result.current.locale).toBe(navigator.language);
     expect(result.current.value(1.6)).toBe("2");
@@ -239,7 +239,7 @@ describe("weekends", () => {
     // 2 Mar 2026 is a Monday.
     const ranges = computeWeekendRanges(
       new Date(2026, 2, 2),
-      new Date(2026, 2, 16)
+      new Date(2026, 2, 16),
     );
     expect(ranges).toHaveLength(2);
     expect(ranges[0].start).toEqual(new Date(2026, 2, 7));
@@ -250,27 +250,27 @@ describe("weekends", () => {
     const centered = computeWeekendRanges(
       new Date(2026, 2, 2),
       new Date(2026, 2, 9),
-      { align: "centered" }
+      { align: "centered" },
     );
     expect(centered[0].start.getHours()).toBe(12);
     const utc = computeWeekendRanges(
       new Date(Date.UTC(2026, 2, 2)),
       new Date(Date.UTC(2026, 2, 8)),
-      { utc: true, weekendDays: [5] }
+      { utc: true, weekendDays: [5] },
     );
     expect(utc).toHaveLength(1);
     expect(utc[0].start.getUTCDay()).toBe(5);
     // A range that ends on a weekend stays open to the end.
     expect(
-      computeWeekendRanges(new Date(2026, 2, 6), new Date(2026, 2, 7, 12))
+      computeWeekendRanges(new Date(2026, 2, 6), new Date(2026, 2, 7, 12)),
     ).toHaveLength(1);
     expect(
-      computeWeekendRanges(new Date(2026, 2, 9), new Date(2026, 2, 2))
+      computeWeekendRanges(new Date(2026, 2, 9), new Date(2026, 2, 2)),
     ).toEqual([]);
     expect(
       computeWeekendRanges(new Date(2026, 2, 2), new Date(2026, 2, 9), {
         weekendDays: [],
-      })
+      }),
     ).toEqual([]);
   });
 
@@ -278,16 +278,16 @@ describe("weekends", () => {
     expect(
       computeWeekendIndexRuns([new Date(Date.UTC(2026, 2, 7, 12))], {
         utc: true,
-      })
+      }),
     ).toEqual([{ end: 0, start: 0 }]);
     const dates: (Date | null)[] = Array.from(
       { length: 8 },
-      (_, i) => new Date(2026, 2, 5 + i)
+      (_, i) => new Date(2026, 2, 5 + i),
     );
     dates[1] = null;
     expect(computeWeekendIndexRuns(dates)).toEqual([{ end: 3, start: 2 }]);
     expect(
-      computeWeekendIndexRuns(dates.slice(0, 3), { weekendDays: [6] })
+      computeWeekendIndexRuns(dates.slice(0, 3), { weekendDays: [6] }),
     ).toEqual([{ end: 2, start: 2 }]);
   });
 });
@@ -344,7 +344,11 @@ describe("projections", () => {
     });
     expect(numeric[1]).toEqual({ date: 6, value: 5 });
     expect(
-      buildProjectionPath({ mode: "auto", seriesKey: "none", sourceData: rows })
+      buildProjectionPath({
+        mode: "auto",
+        seriesKey: "none",
+        sourceData: rows,
+      }),
     ).toEqual([]);
   });
 
@@ -354,7 +358,7 @@ describe("projections", () => {
     ]);
     expect(domain?.[1]).toEqual(new Date(2026, 0, 9));
     expect(projectionXDomain([{ x: 1 }], [{ date: 5, value: 0 }], "x")).toEqual(
-      [1, 5]
+      [1, 5],
     );
     expect(projectionXDomain([], [])).toBeUndefined();
   });
@@ -399,7 +403,7 @@ describe("patterns", () => {
           <ChartPattern id="tinted" tint={0.3} />
           <ChartPattern id="tiled" tileBackground="muted" />
         </defs>
-      </svg>
+      </svg>,
     );
     const patterns = container.querySelectorAll('[data-slot="chart-pattern"]');
     expect(patterns).toHaveLength(CHART_PATTERN_PRESETS.length + 2);
@@ -422,10 +426,10 @@ describe("patterns", () => {
           <PatternPreset id="bg" tileBackground="muted" />
           <PatternPreset id="clear" tint={0} />
         </defs>
-      </svg>
+      </svg>,
     );
     expect(
-      container.querySelectorAll('[data-slot="chart-pattern-preset"]')
+      container.querySelectorAll('[data-slot="chart-pattern-preset"]'),
     ).toHaveLength(PATTERN_PRESETS.length + 2);
     expect(container.querySelector("#clear > rect")).toBeNull();
     for (const preset of PATTERN_PRESETS) {
@@ -440,11 +444,11 @@ describe("patterns", () => {
       <>
         <PatternTile preset="dots" />
         <PatternTile label="Forecast" preset="grid" size={16} />
-      </>
+      </>,
     );
     expect(getByRole("img", { name: "Forecast" })).toBeInTheDocument();
     expect(
-      container.querySelector('[data-slot="chart-pattern-tile"][aria-hidden]')
+      container.querySelector('[data-slot="chart-pattern-tile"][aria-hidden]'),
     ).toBeTruthy();
   });
 });

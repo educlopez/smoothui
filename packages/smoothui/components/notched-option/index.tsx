@@ -48,8 +48,8 @@ const plain = Array.from({ length: 4 }, (_, i) =>
     20,
     18,
     Math.PI + (i * Math.PI) / 8,
-    Math.PI + ((i + 1) * Math.PI) / 8
-  )
+    Math.PI + ((i + 1) * Math.PI) / 8,
+  ),
 );
 const enter = polar(center, center, radius, Math.PI * 0.75);
 const exit = polar(center, center, radius, -Math.PI * 0.25);
@@ -101,7 +101,7 @@ export default function NotchedOption({
   const [dimensions, setDimensions] = useState({ height: 115, width: 330 });
   const shape = useMotionValue(active ? 1 : 0);
   const path = useTransform(shape, (t) =>
-    outline(dimensions.width, dimensions.height, Math.max(0, Math.min(1, t)))
+    outline(dimensions.width, dimensions.height, Math.max(0, Math.min(1, t))),
   );
   const notchHighlight = useTransform(shape, [0, 1], [0, 1]);
   useEffect(() => {
@@ -112,7 +112,7 @@ export default function NotchedOption({
     const resize = () => {
       const { clientWidth: width, clientHeight: height } = element;
       setDimensions((old) =>
-        old.width === width && old.height === height ? old : { height, width }
+        old.width === width && old.height === height ? old : { height, width },
       );
     };
     const observer = new ResizeObserver(resize);
@@ -138,7 +138,7 @@ export default function NotchedOption({
     <label
       className={cn(
         "relative block min-h-32 w-full max-w-sm cursor-pointer px-6 pt-17 pb-5 text-foreground has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
-        className
+        className,
       )}
       ref={box}
     >
@@ -176,7 +176,7 @@ export default function NotchedOption({
         aria-hidden="true"
         className={cn(
           "absolute grid size-8 place-items-center rounded-full border border-input bg-card text-brand",
-          active && "border-brand bg-brand text-on-brand"
+          active && "border-brand bg-brand text-on-brand",
         )}
         style={{ left: corner + 2 - check / 2, top: corner + 2 - check / 2 }}
         animate={{ scale: active ? 1 : 0.85 }}

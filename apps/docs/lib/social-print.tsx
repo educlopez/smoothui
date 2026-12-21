@@ -71,6 +71,6 @@ export async function socialPrint(title: string) {
       fonts: [{ data: font, name: "Allo", weight: 600 }],
       height: 630,
       width: 1200,
-    }
+    },
   );
 }

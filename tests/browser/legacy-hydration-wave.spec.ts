@@ -35,7 +35,7 @@ test.describe("Legacy previews hydrate with reduced motion and a dark theme", ()
       if (slug === "shader-tint") {
         await expect(page.locator("canvas").last()).toHaveCSS(
           "mix-blend-mode",
-          "darken"
+          "darken",
         );
       }
       expect(errors).toEqual([]);
@@ -70,6 +70,6 @@ test("the readable server render still gives way to the authored entrance", asyn
 
   await expect(page.locator("[data-live-demo-preview]")).toHaveAttribute(
     "data-observed-entrance",
-    "true"
+    "true",
   );
 });

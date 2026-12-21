@@ -18,7 +18,7 @@ const CANDLE_DEFAULTS = {
  */
 export function normalizeScatterFamilyChildren(
   children: React.ReactNode,
-  options: { candleName?: string } = {}
+  options: { candleName?: string } = {},
 ): React.ReactElement[] {
   return flattenChartChildren(children).map((element, i) => {
     const role = chartRoleOf(element);

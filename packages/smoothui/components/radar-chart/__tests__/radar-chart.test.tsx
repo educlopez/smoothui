@@ -90,25 +90,25 @@ describe("RadarChart", () => {
   it("draws the web, the axes, the labels and one polygon per series", () => {
     const { container } = render(<Cars />);
     expect(
-      container.querySelectorAll('[data-mark="radar-level"]')
+      container.querySelectorAll('[data-mark="radar-level"]'),
     ).toHaveLength(5);
     expect(container.querySelectorAll('[data-mark="radar-axis"]')).toHaveLength(
-      5
+      5,
     );
     expect(
       Array.from(container.querySelectorAll('[data-mark="radar-label"]')).map(
-        (t) => t.textContent
-      )
+        (t) => t.textContent,
+      ),
     ).toEqual(["Speed", "Power", "Range", "Comfort", "Price"]);
     expect(container.querySelectorAll('[data-mark="radar-area"]')).toHaveLength(
-      2
+      2,
     );
     expect(
-      container.querySelectorAll('[data-mark="radar-point"]')
+      container.querySelectorAll('[data-mark="radar-point"]'),
     ).toHaveLength(10);
     // Radius = 400 / 2 - 60 = 140; speed sits on 12 o'clock.
     const first = container.querySelector(
-      '[data-mark="radar-point"][data-metric="speed"]'
+      '[data-mark="radar-point"][data-metric="speed"]',
     );
     expect(first).toHaveAttribute("cy", "-112");
     // Values above maxValue clamp to the outer level.
@@ -116,8 +116,8 @@ describe("RadarChart", () => {
     expect(clamped).toHaveAttribute("cy", "-140");
     expect(
       Array.from(
-        container.querySelectorAll('[data-slot="chart-radar-grid"] text')
-      ).map((t) => t.textContent)
+        container.querySelectorAll('[data-slot="chart-radar-grid"] text'),
+      ).map((t) => t.textContent),
     ).toEqual(["20", "40", "60", "80", "100"]);
   });
 
@@ -138,7 +138,7 @@ describe("RadarChart", () => {
     expect(status).toHaveTextContent("");
     fireEvent.keyDown(plot, { key: "ArrowUp" });
     expect(status).toHaveTextContent(
-      "Model B: Speed 150, Power 55, Range 65, Comfort 85, Price 75"
+      "Model B: Speed 150, Power 55, Range 65, Comfort 85, Price 75",
     );
     fireEvent.keyDown(plot, { key: "q" });
     expect(status).toHaveTextContent("Model B:");
@@ -157,7 +157,7 @@ describe("RadarChart", () => {
     vi.useFakeTimers();
     const onHoverChange = vi.fn();
     const { container } = render(
-      <Cars hoverChangeDelayMs={200} onHoverChange={onHoverChange} />
+      <Cars hoverChangeDelayMs={200} onHoverChange={onHoverChange} />,
     );
     const polygons = container.querySelectorAll('[data-mark="radar-area"]');
     fireEvent.pointerEnter(polygons[0]);
@@ -176,7 +176,7 @@ describe("RadarChart", () => {
   it("switches at once without a delay", () => {
     const onHoverChange = vi.fn();
     const { container } = render(
-      <Cars hoverChangeDelayMs={0} onHoverChange={onHoverChange} />
+      <Cars hoverChangeDelayMs={0} onHoverChange={onHoverChange} />,
     );
     const points = container.querySelectorAll('[data-mark="radar-point"]');
     fireEvent.pointerEnter(points[0]);
@@ -192,7 +192,7 @@ describe("RadarChart", () => {
         hoverChangeDelayMs={0}
         onHoverChange={onHoverChange}
         onPointClick={onPointClick}
-      />
+      />,
     );
     const points = container.querySelectorAll('[data-mark="radar-point"]');
     fireEvent.click(points[6]);
@@ -213,7 +213,7 @@ describe("RadarChart", () => {
         lockOnPointClick={false}
         onHoverChange={onHoverChange}
         onPointClick={onPointClick}
-      />
+      />,
     );
     fireEvent.click(container.querySelectorAll('[data-mark="radar-point"]')[2]);
     expect(onPointClick).toHaveBeenCalledWith(0, "range");
@@ -231,7 +231,7 @@ describe("RadarChart", () => {
     const { container } = render(
       <RadarChart data={DATA} metrics={METRICS} size={400}>
         <RadarLabels fontSize={12} interactive offset={10} />
-      </RadarChart>
+      </RadarChart>,
     );
     const [, , label] = container.querySelectorAll('[data-mark="radar-label"]');
     fireEvent.pointerEnter(label);
@@ -256,19 +256,19 @@ describe("RadarChart", () => {
         <RadarArea dither index={0} showPoints={false} />
         <RadarArea fill="url(#x)" index={1} showGlow />
         <RadarArea index={5} />
-      </RadarChart>
+      </RadarChart>,
     );
     const levels = container.querySelectorAll('[data-mark="radar-level"]');
     expect(levels).toHaveLength(3);
     expect(levels[0].tagName.toLowerCase()).toBe("polygon");
     expect(
-      container.querySelector('[data-slot="chart-radar-grid"] text')
+      container.querySelector('[data-slot="chart-radar-grid"] text'),
     ).toBeNull();
     const polygons = container.querySelectorAll('[data-mark="radar-area"]');
     expect(polygons[0].getAttribute("fill")).toMatch(/-dither\)$/);
     expect(polygons[1].getAttribute("fill")).toBe("url(#x)");
     expect(
-      areas(container)[0].querySelectorAll('[data-mark="radar-point"]')
+      areas(container)[0].querySelectorAll('[data-mark="radar-point"]'),
     ).toHaveLength(0);
     expect(container.querySelector("polygon[filter]")).not.toBeNull();
   });
@@ -281,17 +281,17 @@ describe("RadarChart", () => {
         size={400}
       >
         <RadarGrid shape="polygon" />
-      </RadarChart>
+      </RadarChart>,
     );
     expect(
-      container.querySelector("circle[data-mark='radar-level']")
+      container.querySelector("circle[data-mark='radar-level']"),
     ).not.toBeNull();
     fireEvent.keyDown(screen.getByRole("group"), { key: "ArrowRight" });
     expect(screen.getByRole("status")).toHaveTextContent("Speed: One –");
     const { container: tiny } = render(
       <RadarChart data={DATA} margin={200} metrics={METRICS} size={300}>
         <RadarGrid />
-      </RadarChart>
+      </RadarChart>,
     );
     expect(tiny.querySelector('[data-slot="chart-radar-grid"]')).toBeNull();
   });
@@ -302,7 +302,7 @@ describe("RadarChart", () => {
         data={undefined as unknown as RadarDatum[]}
         metrics={undefined as unknown as RadarMetric[]}
         size={300}
-      />
+      />,
     );
     expect(screen.getByRole("group")).not.toHaveAttribute("tabindex");
   });
@@ -310,11 +310,11 @@ describe("RadarChart", () => {
   it("is a static image when not interactive", () => {
     const onPointClick = vi.fn();
     const { container } = render(
-      <Cars interactive={false} onPointClick={onPointClick} />
+      <Cars interactive={false} onPointClick={onPointClick} />,
     );
     expect(screen.getByRole("img")).toBeInTheDocument();
     fireEvent.click(
-      container.querySelector('[data-mark="radar-point"]') as Element
+      container.querySelector('[data-mark="radar-point"]') as Element,
     );
     expect(onPointClick).not.toHaveBeenCalled();
   });
@@ -335,7 +335,7 @@ describe("RadarChart", () => {
       <Cars
         messages={{ radarKeyboardHint: "Usa las flechas" }}
         valueFormat={{ style: "percent" }}
-      />
+      />,
     );
     expect(screen.getByText("Usa las flechas")).toBeInTheDocument();
     fireEvent.keyDown(screen.getByRole("group"), { key: "ArrowRight" });

@@ -200,8 +200,10 @@ function presetTile(preset: ChartPatternPreset): Tile {
  * @description An SVG pattern in a chart role (lines, dots, crosses, waves) for fills that must read without colour.
  * @whenToUse Telling series apart in print or greyscale, or marking a forecast or partial period.
  */
-export interface ChartPatternProps
-  extends Omit<React.ComponentProps<"pattern">, "color" | "id"> {
+export interface ChartPatternProps extends Omit<
+  React.ComponentProps<"pattern">,
+  "color" | "id"
+> {
   /** Role of the pattern's lines and dots. Defaults to `chart-1`. */
   color?: ChartColor;
   /** Id the fill points to: `fill={`url(#${id})`}`. Pair it with `chartPatternFill(id)`. */

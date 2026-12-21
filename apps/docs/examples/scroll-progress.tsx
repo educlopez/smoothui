@@ -115,7 +115,7 @@ export default function ScrollProgressDemo() {
           onValueChange={(selectedValue) =>
             setVariant(
               variants.find(({ value }) => value === selectedValue)?.value ??
-                "bar"
+                "bar",
             )
           }
           options={variants}

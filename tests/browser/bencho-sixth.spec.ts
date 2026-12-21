@@ -128,7 +128,7 @@ test("shared photo and invoice states return to the same keyboard anchor", async
           ? Math.abs(top.bottom - middle.top) +
               Math.abs(middle.bottom - bottom.top)
           : Number.POSITIVE_INFINITY;
-      })
+      }),
     )
     .toBeLessThan(2);
   await page.keyboard.press("Escape");
@@ -140,17 +140,17 @@ test("the certificate roll travels right and reduced motion starts fully open", 
 }) => {
   await page.goto("/preview/certificate-stack");
   await expect(
-    page.getByRole("heading", { name: "Certificate of Completion" })
+    page.getByRole("heading", { name: "Certificate of Completion" }),
   ).toBeAttached();
   const roll = page.locator("[data-certificate-roll]");
   const sheet = page.locator("[data-certificate-paper]");
   await expect(
-    page.locator('[data-certificate-state="settled"]')
+    page.locator('[data-certificate-state="settled"]'),
   ).toBeAttached();
   await page.getByRole("button", { exact: true, name: "Options" }).click();
   await page.getByRole("button", { exact: true, name: "Replay" }).click();
   await expect(
-    page.locator('[data-certificate-state="unrolling"]')
+    page.locator('[data-certificate-state="unrolling"]'),
   ).toBeAttached();
   const first = await center(roll);
   const fixed = await center(sheet);

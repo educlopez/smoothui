@@ -43,7 +43,7 @@ export interface SeriesPoint {
 export function linePath(
   points: SeriesPoint[],
   curve: CurveFactory,
-  connectNulls: boolean
+  connectNulls: boolean,
 ): string {
   const usable = connectNulls ? points.filter((p) => p.defined) : points;
   return (
@@ -59,7 +59,7 @@ export function linePath(
 export function areaPath(
   points: SeriesPoint[],
   curve: CurveFactory,
-  connectNulls: boolean
+  connectNulls: boolean,
 ): string {
   const usable = connectNulls ? points.filter((p) => p.defined) : points;
   return (
@@ -79,7 +79,7 @@ export function areaPath(
  */
 export function highlightWindow(
   points: SeriesPoint[],
-  active: number | null
+  active: number | null,
 ): { x: number; width: number } | null {
   if (active === null || points.length < 2 || !points[active]?.defined) {
     return null;

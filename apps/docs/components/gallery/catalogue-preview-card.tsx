@@ -14,8 +14,7 @@ export const CATALOGUE_PREVIEW_FRAME = {
 export const CATALOGUE_PREVIEW_SIZES =
   "(min-width: 1280px) 420px, (min-width: 768px) 50vw, 100vw";
 
-interface CataloguePreviewSurfaceProps
-  extends ComponentPropsWithRef<"article"> {
+interface CataloguePreviewSurfaceProps extends ComponentPropsWithRef<"article"> {
   action?: ReactNode;
   hasPoster?: boolean;
   href?: string;

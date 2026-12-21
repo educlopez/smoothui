@@ -55,7 +55,7 @@ const SCALE_PREFIX = "color-mix(in oklab, var(--";
 /** Resolves a region colour to its CSS value; anything that is not a role or a chart scale step falls back. */
 export function resolveChoroplethColor(
   color: ChoroplethColor | null | undefined,
-  fallback: ChartColor = "chart-1"
+  fallback: ChartColor = "chart-1",
 ): string {
   if (isChartColor(color)) {
     return chartColorVar(color);
@@ -69,7 +69,7 @@ export function resolveChoroplethColor(
 /** Stable key of a feature: `properties.id`, else `feature.id`, else its position. */
 export function featureKey(
   feature: ChoroplethFeatureData,
-  index: number
+  index: number,
 ): string {
   const id = feature.properties?.id ?? feature.id;
   return id === undefined || id === null || id === ""
@@ -80,7 +80,7 @@ export function featureKey(
 /** Default name of a feature: `properties.name`, else its id. */
 export function defaultFeatureName(
   feature: ChoroplethFeatureData,
-  index: number
+  index: number,
 ): string {
   const name = feature.properties?.name;
   if (typeof name === "string" && name) {
@@ -91,7 +91,7 @@ export function defaultFeatureName(
 
 /** Default value of a feature: a finite `properties.value`, else null. */
 export function defaultFeatureValue(
-  feature: ChoroplethFeatureData
+  feature: ChoroplethFeatureData,
 ): number | null {
   const raw = feature.properties?.value;
   let n = Number.NaN;
@@ -133,7 +133,7 @@ export function keyboardOrder(centroids: [number, number][]): number[] {
 /** The polygon of a feature with the largest projected area: France frames France, not French Guiana. */
 export function largestPart(
   feature: ChoroplethFeatureData,
-  path: GeoPath
+  path: GeoPath,
 ): GeoPermissibleObjects {
   const { geometry } = feature;
   if (geometry?.type !== "MultiPolygon") {
@@ -158,14 +158,14 @@ export function cameraForBounds(
   width: number,
   height: number,
   maxZoom: number,
-  padding = 0.85
+  padding = 0.85,
 ): ChoroplethCameraTransform {
   const [[x0, y0], [x1, y1]] = bounds;
   const dx = Math.max(1e-6, x1 - x0);
   const dy = Math.max(1e-6, y1 - y0);
   const k = Math.max(
     1,
-    Math.min(maxZoom, padding / Math.max(dx / width, dy / height))
+    Math.min(maxZoom, padding / Math.max(dx / width, dy / height)),
   );
   const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
@@ -177,7 +177,7 @@ export function cameraForPoint(
   point: [number, number],
   width: number,
   height: number,
-  k: number
+  k: number,
 ): ChoroplethCameraTransform {
   return { k, x: width / 2 - k * point[0], y: height / 2 - k * point[1] };
 }
@@ -188,7 +188,7 @@ export function zoomCameraAround(
   factor: number,
   center: [number, number],
   min: number,
-  max: number
+  max: number,
 ): ChoroplethCameraTransform {
   const k = Math.min(max, Math.max(min, camera.k * factor));
   const ratio = k / camera.k;
@@ -200,7 +200,7 @@ export function zoomCameraAround(
 }
 
 export function cameraFromMatrix(
-  matrix: ChoroplethTransformMatrix | undefined
+  matrix: ChoroplethTransformMatrix | undefined,
 ): ChoroplethCameraTransform {
   if (!matrix) {
     return IDENTITY_CAMERA;
@@ -214,7 +214,7 @@ export function cameraFromMatrix(
 
 export function sameCamera(
   a: ChoroplethCameraTransform,
-  b: ChoroplethCameraTransform
+  b: ChoroplethCameraTransform,
 ): boolean {
   return (
     Math.abs(a.k - b.k) < 1e-3 &&
@@ -226,7 +226,7 @@ export function sameCamera(
 export function lerpCamera(
   a: ChoroplethCameraTransform,
   b: ChoroplethCameraTransform,
-  t: number
+  t: number,
 ): ChoroplethCameraTransform {
   // Interpolate the scale geometrically so a long flight does not rush the zoom.
   const k = a.k * (b.k / a.k) ** t;
@@ -253,7 +253,7 @@ export function edgeFadeFactor(
   y: number,
   width: number,
   height: number,
-  fade: number
+  fade: number,
 ): number {
   if (fade <= 0) {
     return 1;

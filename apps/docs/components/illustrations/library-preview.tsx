@@ -151,7 +151,7 @@ function ComponentKit({ active, paint }: ArtProps) {
                 fill={x === y ? paint.accent : paint.graphite}
                 animate={{ x: active ? x * 0.28 : 0, y: active ? y * 0.28 : 0 }}
               />
-            ))
+            )),
           )}
         </g>
       </motion.g>

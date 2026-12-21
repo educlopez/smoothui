@@ -62,7 +62,7 @@ export default function RefractedCompare({
       speed: 0,
     },
     first,
-    second
+    second,
   );
   return (
     <div

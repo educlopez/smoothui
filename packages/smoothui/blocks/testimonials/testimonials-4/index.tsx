@@ -55,7 +55,7 @@ const PlainCard = ({
     <p
       className={cn(
         "text-balance text-foreground/90 text-sm leading-relaxed",
-        compact && "line-clamp-4"
+        compact && "line-clamp-4",
       )}
     >
       {data.quote}
@@ -124,8 +124,8 @@ const SideTile = ({
           ? "w-full flex-[1.7]"
           : cn(
               "aspect-square flex-1",
-              align === "end" ? "self-end" : "self-start"
-            )
+              align === "end" ? "self-end" : "self-start",
+            ),
       )}
       layout
       transition={reduce ? { duration: 0 } : morphSpring}
@@ -183,12 +183,12 @@ export default function Testimonials4({
   const goTo = (delta: number) =>
     setPage(
       (current) =>
-        (Math.min(current, pageCount - 1) + delta + pageCount) % pageCount
+        (Math.min(current, pageCount - 1) + delta + pageCount) % pageCount,
     );
 
   const [lt = null, lb = null, rt = null, rb = null] = sideSlots;
   const mobileSlots = sideSlots.filter(
-    (slot): slot is TestimonialSlot => slot?.activePage === activePage
+    (slot): slot is TestimonialSlot => slot?.activePage === activePage,
   );
 
   const arrowClass =

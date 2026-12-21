@@ -117,7 +117,7 @@ export function InterfaceSoundProvider({
         clip.currentTime = 0;
         const take = pickSoundVariation(
           SOUND_VARIATION_RATES.length,
-          lastTakes.current.get(clip.src)
+          lastTakes.current.get(clip.src),
         );
         lastTakes.current.set(clip.src, take);
         clip.preservesPitch = false;
@@ -130,7 +130,7 @@ export function InterfaceSoundProvider({
       player.current ??= createSoundPlayer();
       player.current.play(collection, cue, volume);
     },
-    [collection, enabled, samples, volume]
+    [collection, enabled, samples, volume],
   );
 
   return <Context.Provider value={play}>{children}</Context.Provider>;
@@ -158,7 +158,7 @@ function clickCue(origin: Element): SoundCue | null {
   }
   if (
     control.matches(
-      '[role="switch"], [role="checkbox"], [role="menuitemcheckbox"], [aria-pressed]:not([role="tab"])'
+      '[role="switch"], [role="checkbox"], [role="menuitemcheckbox"], [aria-pressed]:not([role="tab"])',
     )
   ) {
     const active =
@@ -168,7 +168,7 @@ function clickCue(origin: Element): SoundCue | null {
   }
   if (
     control.matches(
-      '[role="tab"], [role="option"], [role="radio"], [role="menuitem"], [role="menuitemradio"]'
+      '[role="tab"], [role="option"], [role="radio"], [role="menuitem"], [role="menuitemradio"]',
     )
   ) {
     return "select";
@@ -184,7 +184,7 @@ export function SoundScope({ children }: { children: ReactNode }) {
     value: string | null;
   } | null>(null);
   const keyStart = useRef<{ element: Element; value: string | null } | null>(
-    null
+    null,
   );
   const gesture = useRef<{
     anchor: Element;
@@ -209,7 +209,7 @@ export function SoundScope({ children }: { children: ReactNode }) {
     !(owner.contains(node) || node.closest(scopeSelector));
   const passedThreshold = (
     start: { x: number; y: number },
-    event: { clientX: number; clientY: number }
+    event: { clientX: number; clientY: number },
   ) =>
     Math.hypot(event.clientX - start.x, event.clientY - start.y) >=
     gestureThreshold;

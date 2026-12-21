@@ -75,7 +75,7 @@ export default function CursorFollow({
     updateLabel(
       tagged && root.contains(tagged)
         ? (tagged.getAttribute("data-cursor-text") ?? "")
-        : ""
+        : "",
     );
   };
 
@@ -87,7 +87,7 @@ export default function CursorFollow({
       className={cn(
         "relative min-h-64 w-full",
         active && "cursor-none",
-        className
+        className,
       )}
       onPointerCancel={clear}
       onPointerEnter={handlePointer}

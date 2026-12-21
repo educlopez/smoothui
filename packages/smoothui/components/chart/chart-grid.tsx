@@ -92,7 +92,7 @@ function ChartGridImpl({
   const valueLines = valueTicks.map((v) => scale(v)).filter(Number.isFinite);
   const step = Math.max(
     1,
-    Math.ceil(data.length / Math.max(1, numTicksColumns))
+    Math.ceil(data.length / Math.max(1, numTicksColumns)),
   );
   const categoryLines = data
     .map((_, i) => i)

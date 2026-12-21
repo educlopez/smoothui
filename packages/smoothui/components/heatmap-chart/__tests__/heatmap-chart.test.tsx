@@ -28,7 +28,7 @@ const CALENDAR = buildHeatmapCalendar(
   Array.from({ length: 14 }, (_, i) => ({
     date: new Date(2026, 2, 1 + i),
     value: i,
-  }))
+  })),
 );
 
 const GRID: HeatmapColumn[] = [
@@ -107,7 +107,7 @@ const cells = (container: HTMLElement) =>
   Array.from(container.querySelectorAll('[data-mark="cell"]'));
 const cellAt = (container: HTMLElement, column: number, row: number) =>
   container.querySelector(
-    `[data-mark="cell"][data-column="${column}"][data-row="${row}"]`
+    `[data-mark="cell"][data-column="${column}"][data-row="${row}"]`,
   ) as Element;
 const live = (container: HTMLElement) =>
   container.querySelector('[data-slot="chart-live-region"]')?.textContent ?? "";
@@ -135,7 +135,7 @@ describe("nextHeatmapCell", () => {
   it("ignores other keys and empty grids", () => {
     expect(next("Enter", list[0])).toBeUndefined();
     expect(nextHeatmapCell("ArrowRight", null, [], new Map(), 0, 0)).toBe(
-      undefined
+      undefined,
     );
   });
 
@@ -175,7 +175,7 @@ describe("HeatmapChart", () => {
     expect(cellAt(container, 0, 3)).toHaveAttribute("data-level", "2");
     expect(cellAt(container, 1, 2)).toHaveAttribute("data-level", "4");
     expect(
-      container.querySelector('[data-chart="heatmap-chart"]')
+      container.querySelector('[data-chart="heatmap-chart"]'),
     ).toBeTruthy();
   });
 
@@ -199,7 +199,7 @@ describe("HeatmapChart", () => {
     press("ArrowRight");
     expect(live(container)).toBe("D9: 8, level 3 of 4");
     expect(
-      container.querySelector('[data-slot="heatmap-active-cell"]')
+      container.querySelector('[data-slot="heatmap-active-cell"]'),
     ).toBeTruthy();
     press("Home");
     expect(live(container)).toContain("D2");
@@ -223,7 +223,7 @@ describe("HeatmapChart", () => {
     expect(live(container)).toBe("");
     fireEvent.pointerEnter(cellAt(container, 0, 4).parentElement as Element);
     expect(onHoverChange).toHaveBeenLastCalledWith(
-      expect.objectContaining({ column: 0, row: 4, value: 4 })
+      expect.objectContaining({ column: 0, row: 4, value: 4 }),
     );
     const root = container.querySelector('[data-slot="heatmap-cells"]')
       ?.parentElement as Element;
@@ -256,7 +256,7 @@ describe("HeatmapChart", () => {
           instant
           showDelay={200}
         />
-      </Calendar>
+      </Calendar>,
     );
     fireEvent.pointerEnter(cellAt(container, 0, 5).parentElement as Element);
     expect(tooltip(container)).toBeNull();
@@ -272,7 +272,7 @@ describe("HeatmapChart", () => {
       <Calendar hoveredCell={{ column: 0, row: 0 }}>
         <HeatmapCells />
         <HeatmapTooltip damping={0} />
-      </Calendar>
+      </Calendar>,
     );
     expect(tooltip(container)).not.toHaveClass("-translate-y-full");
   });
@@ -283,7 +283,7 @@ describe("HeatmapChart", () => {
       <Calendar
         hoveredCell={{ column: 1, row: 1 }}
         onHoverChange={onHoverChange}
-      />
+      />,
     );
     expect(live(container)).toContain("D9");
     press("ArrowDown");
@@ -304,16 +304,16 @@ describe("HeatmapChart", () => {
           inactiveScale={0.9}
           rowOpacity={[1, 1, 0.5]}
         />
-      </Calendar>
+      </Calendar>,
     );
     expect(cellAt(container, 0, 1).parentElement).toHaveAttribute(
       "transform",
-      expect.stringContaining("scale(1.2)")
+      expect.stringContaining("scale(1.2)"),
     );
     const other = cellAt(container, 1, 2).parentElement as Element;
     expect(other).toHaveAttribute(
       "transform",
-      expect.stringContaining("scale(0.9)")
+      expect.stringContaining("scale(0.9)"),
     );
     expect(other).toHaveAttribute("opacity", "0.25");
   });
@@ -323,7 +323,7 @@ describe("HeatmapChart", () => {
     const { container } = render(
       <Calendar onHoverChange={onHoverChange}>
         <HeatmapCells interactive={false} />
-      </Calendar>
+      </Calendar>,
     );
     fireEvent.pointerEnter(cellAt(container, 0, 1).parentElement as Element);
     expect(onHoverChange).not.toHaveBeenCalled();
@@ -342,15 +342,15 @@ describe("HeatmapChart", () => {
     expect(screen.getByText("More")).toBeInTheDocument();
     fireEvent.pointerEnter(levels[4]);
     const dimmed = cells(container).filter(
-      (c) => c.parentElement?.getAttribute("opacity") === "0.3"
+      (c) => c.parentElement?.getAttribute("opacity") === "0.3",
     );
     expect(dimmed.length).toBe(14 - 5);
     expect(levels[0]).toHaveStyle({ opacity: "0.3" });
     fireEvent.pointerLeave(levels[4]);
     expect(
       cells(container).every(
-        (c) => c.parentElement?.getAttribute("opacity") === "1"
-      )
+        (c) => c.parentElement?.getAttribute("opacity") === "1",
+      ),
     ).toBe(true);
   });
 
@@ -364,10 +364,10 @@ describe("HeatmapChart", () => {
           moreLabel="High"
           variant="gradient"
         />
-      </Calendar>
+      </Calendar>,
     );
     expect(
-      screen.getByRole("img", { name: "Colour scale: Low – High" })
+      screen.getByRole("img", { name: "Colour scale: Low – High" }),
     ).toBeInTheDocument();
   });
 
@@ -383,13 +383,13 @@ describe("HeatmapChart", () => {
           { color: "chart-3" },
           { fillMode: "pattern", pattern: "dots", patternColor: "chart-2" },
         ]}
-      />
+      />,
     );
     const levels = container.querySelectorAll('[data-mark="legend-level"]');
     expect(levels).toHaveLength(3);
     expect(levels[1].querySelector("rect")).toHaveAttribute(
       "fill",
-      "var(--color-chart-3)"
+      "var(--color-chart-3)",
     );
     expect(levels[2].querySelectorAll("rect")).toHaveLength(2);
     expect(levels[2]).toHaveAttribute("aria-label", "level 2 of 2");
@@ -404,17 +404,17 @@ describe("HeatmapChart", () => {
           { fill: "url(#dither)" },
           { fillMode: "pattern" },
         ]}
-      />
+      />,
     );
     expect(cellAt(container, 0, 0)).toHaveAttribute(
       "fill",
-      "var(--color-muted)"
+      "var(--color-muted)",
     );
     expect(cellAt(container, 0, 1)).toHaveAttribute("fill", "url(#dither)");
     const patterned = cellAt(container, 0, 3).parentElement as Element;
     expect(patterned.querySelectorAll("rect")).toHaveLength(2);
     const legendLevel = container.querySelector(
-      '[data-mark="legend-level"][data-level="2"]'
+      '[data-mark="legend-level"][data-level="2"]',
     ) as Element;
     expect(legendLevel.querySelectorAll("rect")).toHaveLength(2);
   });
@@ -424,7 +424,7 @@ describe("HeatmapChart", () => {
       <Calendar>
         <HeatmapCells />
         <HeatmapSeparator every={1} spacing={4} strokeStyle="dashed" />
-      </Calendar>
+      </Calendar>,
     );
     const lines = () => container.querySelectorAll('[data-mark="separator"]');
     expect(lines()).toHaveLength(1);
@@ -433,7 +433,7 @@ describe("HeatmapChart", () => {
       Array.from({ length: 35 }, (_, i) => ({
         date: new Date(2026, 2, 15 + i),
         value: 1,
-      }))
+      })),
     );
     rerender(
       <Calendar data={quarters}>
@@ -445,7 +445,7 @@ describe("HeatmapChart", () => {
           startOffset={4}
           stroke="chart-2"
         />
-      </Calendar>
+      </Calendar>,
     );
     expect(lines()).toHaveLength(1);
     expect(lines()[0].getAttribute("stroke")).toMatch(/^url\(#/);
@@ -457,7 +457,7 @@ describe("HeatmapChart", () => {
     const { container } = render(
       <Calendar columnSeparators={{ every: 1, spacing: 10 }}>
         <HeatmapCells />
-      </Calendar>
+      </Calendar>,
     );
     const x0 = Number(cellAt(container, 0, 0).getAttribute("x"));
     const x1 = Number(cellAt(container, 1, 0).getAttribute("x"));
@@ -467,7 +467,7 @@ describe("HeatmapChart", () => {
 
   it("keeps only the columns inside xDomain", () => {
     const { container } = render(
-      <Calendar xDomain={[new Date(2026, 2, 9), new Date(2026, 2, 20)]} />
+      <Calendar xDomain={[new Date(2026, 2, 9), new Date(2026, 2, 20)]} />,
     );
     expect(cells(container)).toHaveLength(7);
   });
@@ -475,11 +475,11 @@ describe("HeatmapChart", () => {
   it("rotates weekday rows by weekStartDay", () => {
     const { container } = render(<Calendar weekStartDay={1} />);
     const sunday = container.querySelector(
-      '[data-mark="cell"][data-value="0"]'
+      '[data-mark="cell"][data-value="0"]',
     );
     expect(sunday).toHaveAttribute("data-row", "6");
     expect(
-      container.querySelector('[data-slot="heatmap-y-axis"] text')
+      container.querySelector('[data-slot="heatmap-y-axis"] text'),
     ).toHaveTextContent("Tue");
   });
 
@@ -487,11 +487,11 @@ describe("HeatmapChart", () => {
     const { container, rerender } = render(
       <Calendar>
         <HeatmapYAxis labelFormat="initial" rowOpacity={0.5} tickFilter="all" />
-      </Calendar>
+      </Calendar>,
     );
     const texts = () =>
       Array.from(
-        container.querySelectorAll('[data-slot="heatmap-y-axis"] text')
+        container.querySelectorAll('[data-slot="heatmap-y-axis"] text'),
       );
     expect(texts()).toHaveLength(7);
     expect(texts()[0]).toHaveTextContent("S");
@@ -499,7 +499,7 @@ describe("HeatmapChart", () => {
     rerender(
       <Calendar>
         <HeatmapYAxis tickFilter="even" />
-      </Calendar>
+      </Calendar>,
     );
     expect(texts()).toHaveLength(4);
   });
@@ -510,13 +510,13 @@ describe("HeatmapChart", () => {
         <HeatmapXAxis every={2} />
         <HeatmapYAxis />
         <HeatmapCells />
-      </HeatmapChart>
+      </HeatmapChart>,
     );
     expect(cells(container)).toHaveLength(5);
     const x = container.querySelector('[data-slot="heatmap-x-axis"]');
     expect(x?.textContent).toBe("MonWed");
     expect(
-      container.querySelector('[data-slot="heatmap-y-axis"]')?.textContent
+      container.querySelector('[data-slot="heatmap-y-axis"]')?.textContent,
     ).toBe("AMPM");
     press("ArrowRight");
     expect(live(container)).toBe("AM, Mon: 1, level 1 of 4");
@@ -536,10 +536,10 @@ describe("HeatmapChart", () => {
       >
         <HeatmapXAxis />
         <HeatmapCells />
-      </HeatmapChart>
+      </HeatmapChart>,
     );
     expect(
-      container.querySelector('[data-slot="heatmap-x-axis"]')?.textContent
+      container.querySelector('[data-slot="heatmap-x-axis"]')?.textContent,
     ).toBe("1");
     press("Home");
     expect(live(container)).toBe("3, 1: 3, level 2 of 2");
@@ -555,14 +555,14 @@ describe("HeatmapChart", () => {
         <HeatmapCells />
         <HeatmapXAxis />
         <HeatmapSeparator groupBy="quarter" showLabels />
-      </HeatmapChart>
+      </HeatmapChart>,
     );
     expect(cells(container)[0]).toHaveAttribute("data-row", "2");
   });
 
   it("fits cells into a fixed height with the fill layout", () => {
     const { container } = render(
-      <Calendar height={140} layout="fill" sizingColumnCount={4} />
+      <Calendar height={140} layout="fill" sizingColumnCount={4} />,
     );
     const svg = container.querySelector("svg") as SVGElement;
     expect(svg).toHaveAttribute("height", "140");
@@ -579,24 +579,27 @@ describe("HeatmapChart", () => {
     const { container } = render(<Calendar animationDuration={30} />);
     expect(cells(container)[13].parentElement).toHaveAttribute("opacity", "0");
     await waitFor(() =>
-      expect(cells(container)[13].parentElement).toHaveAttribute("opacity", "1")
+      expect(cells(container)[13].parentElement).toHaveAttribute(
+        "opacity",
+        "1",
+      ),
     );
     restore = mockReducedMotion(true);
     const reduced = render(<Calendar enterStaggerScale={2} />);
     expect(cells(reduced.container)[13].parentElement).toHaveAttribute(
       "opacity",
-      "1"
+      "1",
     );
   });
 
   it("renders a static image when not interactive", () => {
     const { container } = render(<Calendar interactive={false} />);
     expect(screen.getByRole("img", { name: "Activity" })).not.toHaveAttribute(
-      "tabindex"
+      "tabindex",
     );
     fireEvent.pointerEnter(screen.getByText("Less"));
     expect(
-      container.querySelector('[data-slot="chart-live-region"]')
+      container.querySelector('[data-slot="chart-live-region"]'),
     ).toBeNull();
   });
 
@@ -628,7 +631,7 @@ describe("HeatmapChart", () => {
         }}
       >
         <HeatmapCells />
-      </HeatmapChart>
+      </HeatmapChart>,
     );
     press("End");
     expect(live(container)).toBe("D14|13 commits|L4");
@@ -637,7 +640,7 @@ describe("HeatmapChart", () => {
   it("throws when a part is used outside the chart", () => {
     const spy = vi.spyOn(console, "error").mockImplementation(noop);
     expect(() => renderHook(() => useHeatmap())).toThrow(
-      "useHeatmap must be used inside HeatmapChart."
+      "useHeatmap must be used inside HeatmapChart.",
     );
     expect(renderHook(() => useOptionalHeatmap()).result.current).toBeNull();
     spy.mockRestore();

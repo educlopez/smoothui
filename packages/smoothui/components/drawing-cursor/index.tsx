@@ -50,7 +50,7 @@ const clamp = (value: number, min: number, max: number) =>
 
 const getPointerCoordinates = (
   event: PointerEvent,
-  rect: DOMRect
+  rect: DOMRect,
 ): { time: number; x: number; y: number }[] => {
   const coalesced =
     typeof event.getCoalescedEvents === "function"
@@ -117,7 +117,7 @@ const DrawingCursor = ({
       toDataURL: (type?: string, quality?: number) =>
         canvasRef.current?.toDataURL(type, quality) ?? "",
     }),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -139,7 +139,7 @@ const DrawingCursor = ({
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(
         window.devicePixelRatio || 1,
-        MAX_DEVICE_PIXEL_RATIO
+        MAX_DEVICE_PIXEL_RATIO,
       );
       canvas.width = Math.max(1, Math.round(rect.width * dpr));
       canvas.height = Math.max(1, Math.round(rect.height * dpr));
@@ -178,7 +178,7 @@ const DrawingCursor = ({
         const factor = clamp(
           1 - speed * SPEED_TO_WIDTH_SCALE,
           MIN_WIDTH_FACTOR,
-          1
+          1,
         );
         width = lineWidth * factor;
       }
@@ -279,7 +279,7 @@ const DrawingCursor = ({
       }
 
       strokesRef.current = strokesRef.current.filter(
-        (stroke) => stroke.points.length > 0
+        (stroke) => stroke.points.length > 0,
       );
 
       if (!paused && decay > 0 && strokesRef.current.length > 0) {

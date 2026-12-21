@@ -25,7 +25,7 @@ export const GET = async (_: NextRequest, { params }: RegistryParams) => {
   if (!name.endsWith(".json")) {
     return NextResponse.json(
       { error: "Component must end with .json" },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -71,6 +71,6 @@ export const generateStaticParams = async () => {
       ...getAllThemeNames().map((themeName) => ({ name: themeName })),
       { name: SKILL_ITEM_NAME },
     ],
-    ({ name }) => name
+    ({ name }) => name,
   );
 };

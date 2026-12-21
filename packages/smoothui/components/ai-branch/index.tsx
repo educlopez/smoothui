@@ -104,7 +104,7 @@ export const AIBranchMessages = ({ children }: AIBranchMessagesProps) => {
   const shouldReduceMotion = useHydrationSafeReducedMotion();
   const childrenArray = useMemo(
     () => (Array.isArray(children) ? children : [children]),
-    [children]
+    [children],
   );
 
   // Use useEffect to update branches when they change
@@ -129,7 +129,7 @@ export const AIBranchMessages = ({ children }: AIBranchMessagesProps) => {
         }
         className={cn(
           "grid gap-2 [&>div]:pb-0",
-          pos === currentBranch ? "block" : "hidden"
+          pos === currentBranch ? "block" : "hidden",
         )}
         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
         key={`${id}-${currentBranch}`}
@@ -161,7 +161,7 @@ export const AIBranchSelector = ({
       className={cn(
         "flex items-center gap-2 self-end px-10",
         from === "assistant" ? "justify-start" : "justify-end",
-        className
+        className,
       )}
       {...props}
     />
@@ -188,7 +188,7 @@ export const AIBranchPrevious = ({
         "hover:bg-muted hover:text-foreground disabled:hover:bg-transparent disabled:hover:text-muted-foreground",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "flex items-center justify-center",
-        className
+        className,
       )}
       disabled={totalBranches <= 1}
       onClick={goToPrevious}
@@ -221,7 +221,7 @@ export const AIBranchNext = ({ className, children }: AIBranchNextProps) => {
         "hover:bg-muted hover:text-foreground disabled:hover:bg-transparent disabled:hover:text-muted-foreground",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "flex items-center justify-center",
-        className
+        className,
       )}
       disabled={totalBranches <= 1}
       onClick={goToNext}
@@ -248,7 +248,7 @@ export const AIBranchPage = ({ className }: AIBranchPageProps) => {
     <span
       className={cn(
         "font-medium text-muted-foreground text-xs tabular-nums",
-        className
+        className,
       )}
     >
       {currentBranch + 1} of {totalBranches}
@@ -282,7 +282,7 @@ export function LegacyAiBranch({
 }: LegacyAiBranchProps) {
   const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [currentBranchIndex, setCurrentBranchIndex] = useState(() =>
-    branches.findIndex((branch) => branch.isActive)
+    branches.findIndex((branch) => branch.isActive),
   );
 
   const activeBranch = branches[currentBranchIndex];
@@ -328,7 +328,7 @@ export function LegacyAiBranch({
                     className={cn(
                       "size-6 shrink-0 cursor-pointer rounded text-foreground/70 transition-colors",
                       "hover:bg-muted hover:text-foreground",
-                      "flex items-center justify-center"
+                      "flex items-center justify-center",
                     )}
                     transition={
                       shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
@@ -345,7 +345,7 @@ export function LegacyAiBranch({
                     className={cn(
                       "size-6 shrink-0 cursor-pointer rounded text-foreground/70 transition-colors",
                       "hover:bg-muted hover:text-foreground",
-                      "flex items-center justify-center"
+                      "flex items-center justify-center",
                     )}
                     transition={
                       shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
@@ -363,7 +363,7 @@ export function LegacyAiBranch({
                       "size-6 shrink-0 cursor-pointer rounded text-foreground/70 transition-colors",
                       "hover:bg-muted hover:text-foreground disabled:hover:bg-transparent disabled:hover:text-foreground/70",
                       "disabled:cursor-not-allowed disabled:opacity-50",
-                      "flex items-center justify-center"
+                      "flex items-center justify-center",
                     )}
                     disabled={branches.length <= 1}
                     onClick={goToPrevious}
@@ -391,7 +391,7 @@ export function LegacyAiBranch({
                       "size-6 shrink-0 cursor-pointer rounded text-foreground/70 transition-colors",
                       "hover:bg-muted hover:text-foreground disabled:hover:bg-transparent disabled:hover:text-foreground/70",
                       "disabled:cursor-not-allowed disabled:opacity-50",
-                      "flex items-center justify-center"
+                      "flex items-center justify-center",
                     )}
                     disabled={branches.length <= 1}
                     onClick={goToNext}

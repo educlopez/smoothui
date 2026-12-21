@@ -45,16 +45,16 @@ function PickerFace({
   position: MotionValue<number>;
 }) {
   const offset = useTransform(position, (value) =>
-    Math.max(-3.2, Math.min(3.2, index - value))
+    Math.max(-3.2, Math.min(3.2, index - value)),
   );
   const y = useTransform(offset, (x) => Math.sin(x * 0.43) * 89);
   const rotateX = useTransform(offset, (x) => -x * 26);
   const scale = useTransform(
     offset,
-    (x) => 1 - Math.min(0.28, Math.abs(x) * 0.075)
+    (x) => 1 - Math.min(0.28, Math.abs(x) * 0.075),
   );
   const opacity = useTransform(offset, (x) =>
-    Math.max(0, 1 - Math.abs(x) ** 1.37 * 0.33)
+    Math.max(0, 1 - Math.abs(x) ** 1.37 * 0.33),
   );
   return (
     <motion.div
@@ -83,7 +83,7 @@ export default function DetentPicker({
   const position = useMotionValue(selected);
   const travel = useSpring(position, SPRING_SNAPPY);
   const gesture = useRef<{ id: number; start: number; origin: number } | null>(
-    null
+    null,
   );
   const lastWheel = useRef(Number.NEGATIVE_INFINITY);
   useLayoutEffect(() => {
@@ -125,7 +125,7 @@ export default function DetentPicker({
       {...props}
       className={cn(
         "relative h-48 w-44 select-none overflow-hidden rounded-xl focus-within:ring-ring/80 has-focus-visible:ring-[3px]",
-        className
+        className,
       )}
     >
       <div
@@ -199,7 +199,7 @@ export default function DetentPicker({
           to(
             Math.abs(distance) > 5
               ? drag.origin + distance / ROW
-              : drag.origin + (event.clientY - box.top - box.height / 2) / ROW
+              : drag.origin + (event.clientY - box.top - box.height / 2) / ROW,
           );
         }}
         onWheel={(event) => {

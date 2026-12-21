@@ -112,7 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           lastModified: lastModified ? new Date(lastModified) : undefined,
           priority: getPriority(page.url),
           url: url(page.url),
-        }) as MetadataRoute.Sitemap[number]
+        }) as MetadataRoute.Sitemap[number],
     ),
     {
       changeFrequency: "weekly",
@@ -134,7 +134,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             : undefined,
           priority: 0.6,
           url: url(post.url),
-        }) as MetadataRoute.Sitemap[number]
+        }) as MetadataRoute.Sitemap[number],
     ),
   ];
 }

@@ -37,7 +37,7 @@ function springStep(
   velocity: number,
   goal: number,
   dt: number,
-  settle: number
+  settle: number,
 ) {
   const rate = 4.3 / settle;
   const offset = position - goal;
@@ -53,13 +53,13 @@ function springStep(
 export function useMascotPose(
   small: boolean,
   active: boolean,
-  sharedAim?: Aim
+  sharedAim?: Aim,
 ) {
   const initialReduced = useReducedMotion();
   const reduced = useSyncExternalStore(
     subscribeToMotionPreference,
     () => matchMedia(REDUCED_QUERY).matches,
-    () => initialReduced
+    () => initialReduced,
   );
   const previous = useRef(small ? 0 : 1);
   const [turn, setTurn] = useState(previous.current);
@@ -156,7 +156,7 @@ export function useMascotPose(
         event.currentTarget.getBoundingClientRect();
       target.current = normalizeAim(
         (2 * (event.clientX - x)) / width - 1,
-        (2 * (event.clientY - y)) / height - 1
+        (2 * (event.clientY - y)) / height - 1,
       );
       wake();
     },

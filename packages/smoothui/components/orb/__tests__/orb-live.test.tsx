@@ -29,10 +29,10 @@ function mockRenderer() {
         }
         return () => undefined;
       },
-    }
+    },
   );
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(((
-    kind: string
+    kind: string,
   ) => (kind === "webgl2" ? gl : null)) as HTMLCanvasElement["getContext"]);
   const request = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(42);
   const cancel = vi
@@ -51,19 +51,19 @@ describe("Orb live configuration", () => {
     const gl = mockRenderer();
     vi.spyOn(
       HTMLCanvasElement.prototype,
-      "getBoundingClientRect"
+      "getBoundingClientRect",
     ).mockReturnValue(new DOMRect(0, 0, 280, 280));
     render(
       <StrictMode>
         <Orb paused size={280} />
-      </StrictMode>
+      </StrictMode>,
     );
     expect(gl.createProgram).toHaveBeenCalledTimes(2);
     expect(gl.uniform2f.mock.calls.filter(([name]) => name === "uRes")).toEqual(
       [
         ["uRes", 280, 280],
         ["uRes", 280, 280],
-      ]
+      ],
     );
   });
 

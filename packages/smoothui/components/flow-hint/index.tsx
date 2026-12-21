@@ -52,10 +52,10 @@ function HintLabel({
 }) {
   const offset = useTransform(
     travel,
-    (position) => index * ROW_HEIGHT - position
+    (position) => index * ROW_HEIGHT - position,
   );
   const opacity = useTransform(offset, (distance) =>
-    Math.max(0, 1 - Math.abs(distance) / HINT_HEIGHT)
+    Math.max(0, 1 - Math.abs(distance) / HINT_HEIGHT),
   );
   return (
     <motion.span
@@ -83,7 +83,7 @@ export default function FlowHint({
   const [pointer, setPointer] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
   const [pressed, setPressed] = useState<string | null>(
-    defaultSelected ?? null
+    defaultSelected ?? null,
   );
   const active = pointer ?? focused;
   const [previous, setPrevious] = useState<number | null>(null);
@@ -121,7 +121,7 @@ export default function FlowHint({
   const entered = useRef(false);
   const velocity = useVelocity(travel);
   const stretch = useTransform(velocity, (speed) =>
-    reduced ? 1 : 1 + Math.min(0.13, Math.abs(speed) / 3600)
+    reduced ? 1 : 1 + Math.min(0.13, Math.abs(speed) / 3600),
   );
   const transition = reduced
     ? DURATION_INSTANT
@@ -145,7 +145,7 @@ export default function FlowHint({
       aria-label="Workspace"
       className={cn(
         "relative flex w-full max-w-[15rem] items-start gap-3",
-        className
+        className,
       )}
       data-flow-hint=""
     >
@@ -164,7 +164,7 @@ export default function FlowHint({
             aria-label={entry.label}
             className={cn(
               "focus-ring grid size-11 place-items-center rounded-xl text-foreground/75 outline-none hover:bg-foreground/10 hover:text-foreground [&_svg]:size-[1.05rem]",
-              pressed === entry.id && "bg-foreground/14 text-foreground"
+              pressed === entry.id && "bg-foreground/14 text-foreground",
             )}
             data-flow-hint-item={entry.id}
             key={entry.id}
@@ -184,7 +184,7 @@ export default function FlowHint({
                 return;
               }
               const next = items.find(
-                (option) => option.shortcut === event.key
+                (option) => option.shortcut === event.key,
               );
               if (next) {
                 event.preventDefault();

@@ -72,7 +72,7 @@ export function buildArcs(data: SunburstNode): SunburstLayout {
   const rootNode: SunburstNode =
     data && typeof data === "object" ? data : { children: [], name: "" };
   const root = partition<SunburstNode>().size([1, 1])(
-    hierarchy(rootNode, (d) => d.children).sum(leafValue)
+    hierarchy(rootNode, (d) => d.children).sum(leafValue),
   ) as HierarchyRectangularNode<SunburstNode>;
   const ids = new Map<HierarchyRectangularNode<SunburstNode>, string>();
   const rootId = rootNode.name || "root";
@@ -90,7 +90,7 @@ export function buildArcs(data: SunburstNode): SunburstLayout {
         .filter((s) => s.data.name === node.data.name).length;
       ids.set(
         node,
-        `${parentId}/${node.data.name}${repeats ? `~${repeats + 1}` : ""}`
+        `${parentId}/${node.data.name}${repeats ? `~${repeats + 1}` : ""}`,
       );
     }
     const id = ids.get(node) ?? rootId;

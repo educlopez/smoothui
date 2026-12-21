@@ -62,7 +62,7 @@ export const RadialChartDemo = () => {
   const [status, setStatus] = useState<ChartStatus>("ready");
   const lineMax = useMemo(
     () => Math.max(...TICKETS.map((row) => row.yesterday)),
-    []
+    [],
   );
   const fx = useChartEffect();
   const id = useChartId("radial-demo");
@@ -71,7 +71,7 @@ export const RadialChartDemo = () => {
   const seriesFill =
     fx.effect === "pattern"
       ? Object.fromEntries(
-          SERIES.map((s, index) => [s.dataKey, `url(#${id}-pattern-${index})`])
+          SERIES.map((s, index) => [s.dataKey, `url(#${id}-pattern-${index})`]),
         )
       : undefined;
 

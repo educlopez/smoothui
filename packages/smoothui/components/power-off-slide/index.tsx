@@ -102,7 +102,7 @@ export default function PowerOffSlide({
         className={cn(
           "relative h-14 w-56 overflow-hidden rounded-full",
           isPoweringOff &&
-            "has-focus-visible:ring-[3px] has-focus-visible:ring-ring/80"
+            "has-focus-visible:ring-[3px] has-focus-visible:ring-ring/80",
         )}
       >
         <motion.span
@@ -156,7 +156,7 @@ export default function PowerOffSlide({
             !disabled &&
               phase === "idle" &&
               "cursor-grab active:cursor-grabbing",
-            isPoweringOff && "pointer-events-none opacity-0"
+            isPoweringOff && "pointer-events-none opacity-0",
           )}
           disabled={disabled}
           drag={disabled || phase !== "idle" ? false : "x"}

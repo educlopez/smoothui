@@ -40,7 +40,8 @@ import {
  * A stream you watch as it happens: a metric arriving every second or minute. Choose LineChart for data that has already arrived.
  */
 export interface LiveLineChartProps
-  extends Omit<React.ComponentProps<"div">, "children">,
+  extends
+    Omit<React.ComponentProps<"div">, "children">,
     ChartFormatProps,
     ChartStatusProps,
     Omit<ChartA11yProps, "messages"> {
@@ -98,7 +99,7 @@ function targetDomain(
   key: string,
   from: number,
   tip: number,
-  exaggerate: boolean
+  exaggerate: boolean,
 ): [number, number] {
   let lo = Number.isFinite(tip) ? tip : 0;
   let hi = lo;
@@ -225,7 +226,7 @@ export function LiveLineChart({
       dataKey,
       lastTime - windowSeconds,
       value,
-      exaggerate
+      exaggerate,
     );
     return { display: value, hi, lo, now: lastTime, phase: 0 };
   });
@@ -265,7 +266,7 @@ export function LiveLineChart({
           l.dataKey,
           now - l.windowSeconds,
           display,
-          l.exaggerate
+          l.exaggerate,
         );
         return {
           display,
@@ -292,7 +293,7 @@ export function LiveLineChart({
         dataKey,
         now - windowSeconds,
         displayValue,
-        exaggerate
+        exaggerate,
       );
 
   const elements = flattenChartChildren(children);
@@ -300,7 +301,7 @@ export function LiveLineChart({
   const lineWithBadge = elements.some(
     (el) =>
       partRole(el) === "line" &&
-      (el.props as { badge?: boolean }).badge !== false
+      (el.props as { badge?: boolean }).badge !== false,
   );
   const yAxis = elements.find((el) => partRole(el) === "y-axis");
   const yPosition =
@@ -310,7 +311,7 @@ export function LiveLineChart({
     const ticks = scaleLinear().domain([lo, hi]).ticks(5);
     const longest = ticks.reduce(
       (max, t) => Math.max(max, format.tick(t).length),
-      1
+      1,
     );
     return longest * LABEL_CHAR_WIDTH + 10;
   }, [lo, hi, format]);
@@ -442,7 +443,7 @@ export function LiveLineChart({
                         {elements.map((el, i) =>
                           React.cloneElement(el, {
                             key: el.key ?? `live-part-${i}`,
-                          })
+                          }),
                         )}
                       </g>
                     </svg>

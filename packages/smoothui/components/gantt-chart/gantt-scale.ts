@@ -32,7 +32,7 @@ const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** Reads a date: a `Date`, a timestamp, or a string (`"2026-12-01"` is a local date, not UTC midnight). */
 export function parseGanttDate(
-  value: GanttDateInput | null | undefined
+  value: GanttDateInput | null | undefined,
 ): Date | null {
   if (value === null || value === undefined || value === "") {
     return null;
@@ -53,7 +53,7 @@ export function parseGanttDate(
 
 function calendarDay(date: Date): number {
   return Math.round(
-    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / MS_PER_DAY
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / MS_PER_DAY,
   );
 }
 
@@ -67,7 +67,7 @@ export function ganttDateAt(offset: number, today: Date): Date {
   return new Date(
     today.getFullYear(),
     today.getMonth(),
-    today.getDate() + Math.floor(offset)
+    today.getDate() + Math.floor(offset),
   );
 }
 
@@ -143,7 +143,7 @@ function clampProgress(value: unknown): number | undefined {
 function readSegment(
   input: GanttSegmentInput,
   index: number,
-  today: Date
+  today: Date,
 ): GanttSegment | null {
   const start = parseGanttDate(input.start);
   if (!start) {
@@ -172,7 +172,7 @@ function readSegment(
 
 /** A dependency entry as written (an id, or `{ id, type }`), or null when it is neither. */
 function readDependency(
-  d: unknown
+  d: unknown,
 ): { id: string; type: GanttLinkType } | null {
   if (typeof d === "string") {
     return { id: d, type: "FS" };
@@ -194,7 +194,7 @@ function readDependency(
 export function normalizeGanttRows<T extends object>(
   data: T[],
   today: Date,
-  keys: GanttFieldKeys = {}
+  keys: GanttFieldKeys = {},
 ): GanttRow<T>[] {
   const {
     idKey = "id",
@@ -273,7 +273,7 @@ export function normalizeGanttRows<T extends object>(
  */
 export function ganttSegmentProgress(
   row: GanttRow<unknown>,
-  segment: GanttSegment
+  segment: GanttSegment,
 ): number | undefined {
   if (segment.progress !== undefined) {
     return segment.progress;
@@ -303,7 +303,7 @@ export function ganttSegmentProgress(
 export function ganttScaleViewport(
   scale: GanttScaleName,
   revealed: boolean,
-  today: Date
+  today: Date,
 ): { start: number; end: number } {
   const span = GANTT_SCALES[scale].days;
   const end = span;
@@ -325,7 +325,7 @@ export function ganttScaleViewport(
 /** What the Today reveal adds, for its accessible name: the previous week, or the previous month or quarter. */
 export function ganttRevealPeriod(
   scale: GanttScaleName,
-  today: Date
+  today: Date,
 ): { unit: "week" | "month" | "quarter"; date: Date } {
   if (scale === "month") {
     return {
@@ -353,12 +353,12 @@ export const GANTT_ZOOM_LIMITS = { max: 182, min: 7 } as const;
 export function ganttZoomRange(
   range: { start: number; end: number },
   factor: number,
-  pivot: number
+  pivot: number,
 ) {
   const span = range.end - range.start;
   const next = Math.min(
     GANTT_ZOOM_LIMITS.max,
-    Math.max(GANTT_ZOOM_LIMITS.min, span * factor)
+    Math.max(GANTT_ZOOM_LIMITS.min, span * factor),
   );
   const ratio = span > 0 ? (pivot - range.start) / span : 0.5;
   const start = pivot - ratio * next;
@@ -404,7 +404,7 @@ export function ganttTierTicks(
   from: number,
   to: number,
   today: Date,
-  weekStartsOn = 1
+  weekStartsOn = 1,
 ): GanttTick[] {
   const ticks: GanttTick[] = [];
   const first = Math.floor(from);
@@ -431,7 +431,7 @@ export function ganttWeekendRuns(
   from: number,
   to: number,
   today: Date,
-  weekendDays: number[] = [6, 0]
+  weekendDays: number[] = [6, 0],
 ) {
   const runs: { start: number; end: number }[] = [];
   const set = new Set(weekendDays);
@@ -460,7 +460,7 @@ interface Point {
 export function ganttElbowPath(
   points: Point[],
   corner: GanttCorner = "round",
-  radius = 6
+  radius = 6,
 ): string {
   if (points.length < 2) {
     return "";
@@ -512,7 +512,7 @@ export interface GanttLinkGeometry {
 export function ganttLinkEnds(
   type: GanttLinkType,
   source: { x0: number; x1: number; y: number },
-  target: { x0: number; x1: number; y: number }
+  target: { x0: number; x1: number; y: number },
 ): GanttLinkGeometry {
   const fromEnd = type === "FS" || type === "FF";
   const intoStart = type === "FS" || type === "SS";
@@ -536,7 +536,7 @@ export function ganttLinkPath(
     cornerRadius?: number;
     stub?: number;
     rowHeight?: number;
-  } = {}
+  } = {},
 ): string {
   const {
     curve = "step",
@@ -553,18 +553,18 @@ export function ganttLinkPath(
   }
   const lo = Math.max(
     link.out > 0 ? from.x + stub : Number.NEGATIVE_INFINITY,
-    link.in < 0 ? to.x + stub : Number.NEGATIVE_INFINITY
+    link.in < 0 ? to.x + stub : Number.NEGATIVE_INFINITY,
   );
   const hi = Math.min(
     link.out < 0 ? from.x - stub : Number.POSITIVE_INFINITY,
-    link.in > 0 ? to.x - stub : Number.POSITIVE_INFINITY
+    link.in > 0 ? to.x - stub : Number.POSITIVE_INFINITY,
   );
   if (lo <= hi) {
     const mx = link.out > 0 ? lo : hi;
     return ganttElbowPath(
       [from, { x: mx, y: from.y }, { x: mx, y: to.y }, to],
       corner,
-      cornerRadius
+      cornerRadius,
     );
   }
   const ax = from.x + link.out * stub;
@@ -580,6 +580,6 @@ export function ganttLinkPath(
       to,
     ],
     corner,
-    cornerRadius
+    cornerRadius,
   );
 }

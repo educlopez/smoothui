@@ -102,7 +102,7 @@ export default function WaveText({
                 </motion.span>
               ))}
             </span>
-          )
+          ),
         )}
       </span>
     </span>

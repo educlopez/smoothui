@@ -96,7 +96,7 @@ function BarXAxisImpl({
         text: text(value),
         value,
       })),
-      innerWidth
+      innerWidth,
     );
     return (
       <g
@@ -123,7 +123,7 @@ function BarXAxisImpl({
   const picked = pickRows(
     data.length,
     Math.max(1, resolveLabelCount(maxLabels, width)),
-    showAllLabels
+    showAllLabels,
   ).map((i) => {
     const text = format.x(xValues[i]);
     return { i, lines: [text], pixel: categoryAt(i), text };
@@ -139,11 +139,11 @@ function BarXAxisImpl({
         picked.map((row) => {
           const lines = balanceLabelLines(row.text);
           const widest = lines.reduce((a, b) =>
-            estimateLabelWidth(b) > estimateLabelWidth(a) ? b : a
+            estimateLabelWidth(b) > estimateLabelWidth(a) ? b : a,
           );
           return { ...row, lines, text: widest };
         }),
-        innerWidth
+        innerWidth,
       );
     }
   }
@@ -230,7 +230,7 @@ function BarYAxisImpl({
         pixel: scale(value),
         text: text(value),
         value,
-      }))
+      })),
     );
     return (
       <g data-slot="chart-y-axis" data-axis="value">
@@ -256,7 +256,7 @@ function BarYAxisImpl({
       i,
       pixel: categoryAt(i),
       text: format.x(xValues[i]),
-    }))
+    })),
   );
   return (
     <g data-slot="chart-y-axis" data-axis="category">

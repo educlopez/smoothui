@@ -30,7 +30,7 @@ export function prepareContacts(bodies: GelBody[], diameter: number): Pair[] {
         for (let b = 0; b < second.count * 4; b += 8) {
           const gap = Math.hypot(
             first.segments[a] - second.segments[b],
-            first.segments[a + 1] - second.segments[b + 1]
+            first.segments[a + 1] - second.segments[b + 1],
           );
           const minimum = Math.min(diameter, gap - 1.8);
           if (minimum > diameter * 0.42 && gap < diameter + 42) {
@@ -50,7 +50,7 @@ export function pressNeighbors(
   pairs: Pair[],
   active: Set<GelBody>,
   held: GelBody | undefined,
-  dt: number
+  dt: number,
 ) {
   for (const { contacts, first, second } of pairs) {
     if (!(active.has(first) || active.has(second))) {
@@ -62,7 +62,7 @@ export function pressNeighbors(
       const { a, b, minimum } = contact;
       const gap = Math.hypot(
         second.pose[b] - first.pose[a],
-        second.pose[b + 1] - first.pose[a + 1]
+        second.pose[b + 1] - first.pose[a + 1],
       );
       if (gap > 0.1 && minimum - gap > depth) {
         depth = minimum - gap;
@@ -148,7 +148,7 @@ export function advanceBody(
   body: GelBody,
   time: number,
   elasticity: number,
-  held: boolean
+  held: boolean,
 ) {
   const steps = Math.max(1, Math.ceil(time * 280));
   const dt = time / steps;

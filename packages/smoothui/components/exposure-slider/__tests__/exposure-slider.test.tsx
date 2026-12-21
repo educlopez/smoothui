@@ -30,7 +30,7 @@ describe("ExposureSlider", () => {
         max={1}
         onChange={onChange}
         step={0.1}
-      />
+      />,
     );
     const slider = screen.getByRole("slider", { name: "Exposure EV" });
     fireEvent.change(slider, { target: { value: "0.3" } });

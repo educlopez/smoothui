@@ -48,7 +48,7 @@ export default function SpectrumLink({
             { color: tint(hue + 60), offset: 0.7 },
             { color: tint(hue + 60) },
           ]),
-          options
+          options,
         );
         glyph.firstElementChild?.animate(
           stepped([
@@ -74,7 +74,7 @@ export default function SpectrumLink({
             { offset: 0.42, opacity: 0 },
             { opacity: 0 },
           ]),
-          options
+          options,
         );
       });
   }
@@ -86,7 +86,7 @@ export default function SpectrumLink({
           <span className="absolute -inset-x-[.03em] top-[.22em] bottom-[.12em] opacity-0" />
           {segment}
         </span>
-      )
+      ),
     );
   }
   return (
@@ -95,7 +95,7 @@ export default function SpectrumLink({
       href={href}
       className={cn(
         "focus-ring state-transition relative inline-flex items-baseline gap-2 rounded-lg px-2 py-1 text-foreground outline-none hover:bg-muted",
-        className
+        className,
       )}
       onFocus={(e) => {
         onFocus?.(e);

@@ -34,7 +34,7 @@ export interface ChoroplethTooltipProps {
   /** Value of a region; defaults to the root's `getFeatureValue`. */
   getFeatureValue?: (
     feature: ChoroplethFeatureData,
-    index: number
+    index: number,
   ) => number | null | undefined;
   /** Grace period in milliseconds before hiding, so the panel moves to the next region across a border. Defaults to 120. */
   hideDelay?: number;
@@ -101,7 +101,7 @@ function ChoroplethTooltipImpl({
   }
   // The last pointer position, so a panel held through `hideDelay` stays where it was.
   const [lastPointer, setLastPointer] = React.useState<[number, number] | null>(
-    pointer
+    pointer,
   );
   if (pointer && pointer !== lastPointer) {
     setLastPointer(pointer);
@@ -174,8 +174,8 @@ function ChoroplethTooltipImpl({
         0,
         Math.min(
           fullHeight - PANEL_HEIGHT_ESTIMATE,
-          anchor[1] - PANEL_HEIGHT_ESTIMATE / 2
-        )
+          anchor[1] - PANEL_HEIGHT_ESTIMATE / 2,
+        ),
       )
     : 0;
   const transition = reducedMotion
@@ -197,7 +197,7 @@ function ChoroplethTooltipImpl({
           transition={transition}
           className={cn(
             "overlay-surface absolute top-0 left-0 z-20 min-w-36 max-w-64 rounded-lg bg-popover px-3 py-2 text-popover-foreground",
-            className
+            className,
           )}
         >
           {body}
@@ -210,5 +210,5 @@ function ChoroplethTooltipImpl({
 /** The panel for the region or marker under the pointer, or the region the keyboard is on. */
 export const ChoroplethTooltip = withChoroplethLayer(
   ChoroplethTooltipImpl,
-  "html"
+  "html",
 );

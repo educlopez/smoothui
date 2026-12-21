@@ -65,12 +65,12 @@ const ExposureSlider = ({
   const increment = Number.isFinite(step) && step > 0 ? step : 1;
   const last = Math.max(
     0,
-    Math.round(Math.floor((upper - lower) / increment + 1e-8))
+    Math.round(Math.floor((upper - lower) / increment + 1e-8)),
   );
   const [storedIndex, setStoredIndex] = useState(() =>
     Number.isFinite(defaultValue)
       ? clamp(Math.round((defaultValue - lower) / increment), 0, last)
-      : 0
+      : 0,
   );
   const index = clamp(storedIndex, 0, last);
   const latestIndex = useRef(index);
@@ -80,7 +80,7 @@ const ExposureSlider = ({
   const springX = useSpring(rawX, SPRING_CONFIG);
   const x = reduce ? rawX : springX;
   const displayValue = useTransform(x, (left) =>
-    toValue(clamp(Math.round(-left / NOTCH_WIDTH), 0, last))
+    toValue(clamp(Math.round(-left / NOTCH_WIDTH), 0, last)),
   );
   const normalizedValue = useTransform(x, (left) => {
     const value = toValue(clamp(Math.round(-left / NOTCH_WIDTH), 0, last));
@@ -128,7 +128,7 @@ const ExposureSlider = ({
     const offset = clamp(
       active.offset + event.clientX - active.x,
       -last * NOTCH_WIDTH,
-      0
+      0,
     );
     rawX.set(offset);
     setIndex(clamp(Math.round(-offset / NOTCH_WIDTH), 0, last));
@@ -153,7 +153,7 @@ const ExposureSlider = ({
     <div
       className={cn(
         "flex w-full max-w-[500px] flex-col items-center gap-4 text-foreground",
-        className
+        className,
       )}
       style={{ "--es-accent": accentColor ?? DEFAULT_ACCENT } as CSSProperties}
     >
@@ -176,10 +176,10 @@ const ExposureSlider = ({
           onChange={(event) => {
             const next = clamp(
               Math.round(
-                (event.currentTarget.valueAsNumber - lower) / increment
+                (event.currentTarget.valueAsNumber - lower) / increment,
               ),
               0,
-              last
+              last,
             );
             setIndex(next);
             rawX.set(-next * NOTCH_WIDTH);
@@ -216,7 +216,7 @@ const ExposureSlider = ({
           aria-hidden="true"
           className={cn(
             "-translate-1/2 pointer-events-none absolute top-1/2 left-1/2 h-10 w-px rounded-full opacity-0 outline outline-2 outline-ring outline-offset-2",
-            !pointerFocus && "peer-focus-visible:opacity-100"
+            !pointerFocus && "peer-focus-visible:opacity-100",
           )}
           data-exposure-focus=""
         />
@@ -239,7 +239,7 @@ const Notch = ({ index, x }: { index: number; x: MotionValue<number> }) => {
 
   const isCenter = useTransform(distance, (d) => d < 0.5);
   const bg = useTransform(isCenter, (center) =>
-    center ? "var(--es-accent)" : "currentColor"
+    center ? "var(--es-accent)" : "currentColor",
   );
 
   return (
@@ -274,17 +274,17 @@ const ProgressCircle = ({
 }) => {
   // Positive arc (right side, 0 to 1)
   const positiveDash = useTransform(normalizedValue, (v) =>
-    v > 0 ? `${v} ${1 - v}` : "0 1"
+    v > 0 ? `${v} ${1 - v}` : "0 1",
   );
 
   // Negative arc (left side, mirrored)
   const negativeDash = useTransform(normalizedValue, (v) =>
-    v < 0 ? `${-v} ${1 + v}` : "0 1"
+    v < 0 ? `${-v} ${1 + v}` : "0 1",
   );
 
   // Color: accent when non-zero, foreground when zero
   const color = useTransform(normalizedValue, (v) =>
-    Math.abs(v) > 0.01 ? "var(--es-accent)" : "currentColor"
+    Math.abs(v) > 0.01 ? "var(--es-accent)" : "currentColor",
   );
 
   return (

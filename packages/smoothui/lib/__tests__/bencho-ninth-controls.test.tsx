@@ -20,7 +20,7 @@ it("types exact measurements, keeps the opposite edge fixed and restores cancell
   const change = vi.fn();
   const view = render(<DimensionFrame onResize={change} />);
   const height = view.container.querySelector(
-    '[data-frame-dimension="height"]'
+    '[data-frame-dimension="height"]',
   );
   expect(height).not.toBeNull();
   if (!height) {
@@ -41,7 +41,7 @@ it("types exact measurements, keeps the opposite edge fixed and restores cancell
   fireEvent.change(edit, { target: { value: "230" } });
   fireEvent.keyDown(edit, { key: "Escape" });
   expect(
-    screen.getByRole("button", { name: /Edit frame height: 100/ })
+    screen.getByRole("button", { name: /Edit frame height: 100/ }),
   ).toBeVisible();
   expect(change).toHaveBeenCalledTimes(1);
   fireEvent.keyDown(screen.getByRole("button", { name: "Resize left" }), {
@@ -80,10 +80,10 @@ it("promotes a hovered queue edge without exposing background actions", () => {
   fireEvent.focus(edge);
   fireEvent.click(edge);
   expect(
-    screen.getByRole("button", { name: "Dismiss Delivery" })
+    screen.getByRole("button", { name: "Dismiss Delivery" }),
   ).toBeVisible();
   expect(
-    screen.queryByRole("button", { name: "Read note" })
+    screen.queryByRole("button", { name: "Read note" }),
   ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Dismiss Delivery" }));
   fireEvent.click(screen.getByRole("button", { name: "Read note" }));

@@ -50,7 +50,7 @@ for (const width of [390, 1440]) {
             (Math.max(foreground, background) + 0.05) /
             (Math.min(foreground, background) + 0.05)
           );
-        })
+        }),
       );
     expect(contrasts).toHaveLength(2);
     for (const contrast of contrasts) {
@@ -61,7 +61,7 @@ for (const width of [390, 1440]) {
     });
     await expect(community).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Next testimonials" })
+      page.getByRole("button", { name: "Next testimonials" }),
     ).toHaveCount(0);
     await page.goto("/blocks/preview/testimonials-4");
     const carousel = page.getByRole("button", { name: "Next testimonials" });
@@ -69,7 +69,7 @@ for (const width of [390, 1440]) {
     await carousel.click();
     await expect(page.getByRole("status")).toHaveText("2 / 2");
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 }

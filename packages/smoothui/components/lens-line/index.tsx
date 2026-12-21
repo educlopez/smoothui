@@ -21,7 +21,7 @@ export default function LensLine({
       {...props}
       className={cn(
         "relative block aspect-[2] w-full max-w-2xl overflow-hidden rounded-2xl bg-on-brand text-on-brand",
-        className
+        className,
       )}
       onPointerMove={(e) => {
         onPointerMove?.(e);

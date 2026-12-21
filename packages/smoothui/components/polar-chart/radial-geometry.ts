@@ -9,7 +9,7 @@ export const DEG = Math.PI / 180;
 /** A point at `angle` degrees and `radius` pixels from the centre. */
 export function polarToCartesian(
   angle: number,
-  radius: number
+  radius: number,
 ): { x: number; y: number } {
   const a = angle * DEG;
   // Rounded like polarPoint, so server and browser write the same attribute.
@@ -40,7 +40,7 @@ export function normalizeAngleFrom(angle: number, start: number): number {
 /** The value of a datum key as a finite number, or null. */
 export function radialNumberAt(
   datum: Record<string, unknown> | undefined,
-  key: string
+  key: string,
 ): number | null {
   if (!datum) {
     return null;
@@ -56,7 +56,7 @@ export function radialNumberAt(
 /** Bounding box of an arc of the unit circle, centre included. */
 export function arcBoundingBox(
   startAngle: number,
-  endAngle: number
+  endAngle: number,
 ): { minX: number; minY: number; maxX: number; maxY: number } {
   const span = endAngle - startAngle;
   if (Math.abs(span) >= 360) {
@@ -89,7 +89,7 @@ export function radialArcPath(
   innerRadius: number,
   outerRadius: number,
   startAngle: number,
-  endAngle: number
+  endAngle: number,
 ): string {
   const span = endAngle - startAngle;
   if (Math.abs(span) < 1e-6 || outerRadius <= innerRadius) {
@@ -121,7 +121,7 @@ export function radialArcPath(
 export function radialWedgePath(
   radius: number,
   startAngle: number,
-  endAngle: number
+  endAngle: number,
 ): string {
   return radialArcPath(0, radius, startAngle, endAngle);
 }
@@ -130,7 +130,7 @@ export function radialWedgePath(
 export function radialStrokePath(
   radius: number,
   startAngle: number,
-  endAngle: number
+  endAngle: number,
 ): string {
   const span = endAngle - startAngle;
   if (Math.abs(span) < 1e-6 || radius <= 0) {
@@ -173,7 +173,7 @@ export function createRadialScale({
 export function niceDomain(
   lo: number,
   hi: number,
-  nice = true
+  nice = true,
 ): [number, number] {
   const a = Number.isFinite(lo) ? lo : 0;
   let b = Number.isFinite(hi) ? hi : 1;

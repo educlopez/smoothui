@@ -73,10 +73,10 @@ describe("WaterfallChart", () => {
         <BarXAxis />
         <BarYAxis />
         <TooltipRows />
-      </WaterfallChart>
+      </WaterfallChart>,
     );
     expect(
-      container.querySelector('[data-chart="waterfall-chart"]')
+      container.querySelector('[data-chart="waterfall-chart"]'),
     ).toBeInTheDocument();
     expect(container.querySelectorAll('[data-mark="bar"]')).toHaveLength(5);
     pressKey(container, "Home");
@@ -103,7 +103,7 @@ describe("WaterfallChart", () => {
           dataKey="waterfallEnd"
           pattern="dots"
         />
-      </WaterfallChart>
+      </WaterfallChart>,
     );
     expect(liveRegionText(container)).toBe("Sales: Cambio 400");
   });
@@ -111,12 +111,12 @@ describe("WaterfallChart", () => {
   it("passes dither and fill to the default bars", () => {
     const { container } = render(<WaterfallChart data={rows} dither />);
     expect(
-      container.querySelectorAll('[data-slot="chart-bar-dither"]').length
+      container.querySelectorAll('[data-slot="chart-bar-dither"]').length,
     ).toBe(5);
     const filled = render(<WaterfallChart data={rows} fill="url(#hatch)" />);
     expect(filled.container.querySelector('[data-mark="bar"]')).toHaveAttribute(
       "fill",
-      "url(#hatch)"
+      "url(#hatch)",
     );
   });
 
@@ -125,7 +125,7 @@ describe("WaterfallChart", () => {
       <WaterfallChart aria-label="Bridge" data={rows} summary="Cash grows">
         <BarXAxis />
         <BarYAxis />
-      </WaterfallChart>
+      </WaterfallChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
     expect(screen.getByRole("group", { name: "Bridge" })).toBeInTheDocument();

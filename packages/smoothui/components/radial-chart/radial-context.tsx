@@ -151,7 +151,7 @@ export interface RadialSpringOptions {
 }
 
 const RadialChartContext = React.createContext<RadialChartContextValue | null>(
-  null
+  null,
 );
 
 export const RadialChartProvider = RadialChartContext.Provider;
@@ -173,7 +173,7 @@ export type RadialPartComponent<P> = React.FC<P> & { radialPart?: RadialPart };
 /** Marks a component with the place the RadialChart renders it. Returns the same component. */
 export function withRadialPart<P>(
   component: React.FC<P>,
-  part: RadialPart
+  part: RadialPart,
 ): RadialPartComponent<P> {
   const marked = component as RadialPartComponent<P>;
   marked.radialPart = part;
@@ -192,13 +192,13 @@ export function radialPartOf(element: React.ReactElement): RadialPart {
 /** CSS value of a series' role (palette slot for its position when unset). */
 export function radialSeriesColor(
   color: ChartColor | undefined,
-  index: number
+  index: number,
 ): string {
   return chartColorVar(color, index);
 }
 
 export function resolveRadialSeries(
-  series: RadialSeries[]
+  series: RadialSeries[],
 ): ResolvedRadialSeries[] {
   return series.map((s, index) => ({
     ...s,
@@ -215,7 +215,7 @@ export function seriesOpacity(
   chart: Pick<RadialChartContextValue, "hoveredSeries">,
   key: string,
   base: number,
-  faded: number
+  faded: number,
 ): number {
   if (chart.hoveredSeries === null || chart.hoveredSeries === key) {
     return base;

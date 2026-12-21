@@ -42,7 +42,7 @@ function santa(kit: Studio, d: number) {
       [11, 68, d * 0.62, 51],
       [-5, 28, 25, 91],
     ],
-    true
+    true,
   );
   plate(
     red,
@@ -57,7 +57,7 @@ function santa(kit: Studio, d: number) {
       [110, 32],
     ],
     -20,
-    20
+    20,
   );
   ball(wool, 191, 100, 0, 34);
   fittedBrim(kit, wool, d);
@@ -86,7 +86,7 @@ function santa(kit: Studio, d: number) {
       [21, 436],
       [21, 466],
       [-21, 466],
-    ]
+    ],
   );
   plate(
     gold,
@@ -97,7 +97,7 @@ function santa(kit: Studio, d: number) {
       [0, 455],
     ],
     d + 21,
-    d + 28
+    d + 28,
   );
   wrap(wool, [
     [484, 142, d + 19],
@@ -122,7 +122,7 @@ function reindeer({ plate, wrap, ball }: Studio, d: number) {
         [142, 179],
       ]),
       -15,
-      15
+      15,
     );
     plate(
       "#f2ba98",
@@ -134,7 +134,7 @@ function reindeer({ plate, wrap, ball }: Studio, d: number) {
         [168, 164],
       ]),
       15,
-      17
+      17,
     );
     plate(
       "#efca91",
@@ -153,7 +153,7 @@ function reindeer({ plate, wrap, ball }: Studio, d: number) {
         [85, 102],
       ]),
       -16,
-      16
+      16,
     );
   }
   wrap(brown, [
@@ -175,7 +175,7 @@ function reindeer({ plate, wrap, ball }: Studio, d: number) {
       [-8, 457],
     ],
     d + 19,
-    d + 48
+    d + 48,
   );
   ball(gold, 0, 470, d + 46, 30);
   plate(
@@ -187,7 +187,7 @@ function reindeer({ plate, wrap, ball }: Studio, d: number) {
       [-22, 471],
     ],
     d + 64,
-    d + 77
+    d + 77,
   );
 }
 function winter(kit: Studio, d: number) {
@@ -201,7 +201,7 @@ function winter(kit: Studio, d: number) {
       [28, 91, d * 0.72],
       [15, 42, 37],
     ],
-    true
+    true,
   );
   ball("#a8e1c2", 0, 3, 0, 34);
   fittedBrim(kit, pine, d);
@@ -233,7 +233,7 @@ function winter(kit: Studio, d: number) {
       [106, 526],
     ],
     d + 26,
-    d + 48
+    d + 48,
   );
   plate(
     wool,
@@ -244,7 +244,7 @@ function winter(kit: Studio, d: number) {
       [102, 521],
     ],
     d + 48,
-    d + 50
+    d + 50,
   );
 }
 
@@ -280,7 +280,7 @@ function model(outfit: Holiday, material: Material) {
         [x - 18, 64],
       ],
       -1,
-      0.5
+      0.5,
     );
   }
   const eyes = eyeKit.finish();
@@ -367,7 +367,7 @@ export function HolidayMark(props: Props) {
       eyes.position.set(
         Math.max(-horizontalLimit, Math.min(horizontalLimit, p.gazeX)),
         -center - Math.max(-travel, Math.min(travel, p.gazeY)),
-        d
+        d,
       );
       eyes.scale.y = (p.eyeOpen * halfHeight) / 64;
       engine.render(scene, camera);

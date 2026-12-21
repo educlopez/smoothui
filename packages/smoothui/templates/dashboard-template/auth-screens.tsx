@@ -147,7 +147,7 @@ export const CredentialsScreen = ({
         setError(
           mode === "sign-in"
             ? "That email and password don't match. Try again or reset your password."
-            : "Pick a password with at least 8 characters."
+            : "Pick a password with at least 8 characters.",
         );
         return;
       }
@@ -413,7 +413,7 @@ export const ForgotPasswordScreen = ({
               aria-current={item === step ? "step" : undefined}
               className={cn(
                 "state-transition h-1 flex-1 rounded-full",
-                index <= STEP_INDEX[step] ? "bg-brand" : "bg-foreground/10"
+                index <= STEP_INDEX[step] ? "bg-brand" : "bg-foreground/10",
               )}
               key={item}
             >

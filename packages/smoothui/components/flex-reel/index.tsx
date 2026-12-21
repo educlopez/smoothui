@@ -54,16 +54,16 @@ function paintRibbon(
   left: number,
   span: number,
   width: number,
-  height: number
+  height: number,
 ) {
   const desiredRatio = span / (height * 0.46);
   const cropWidth = Math.min(
     image.naturalWidth,
-    image.naturalHeight * desiredRatio
+    image.naturalHeight * desiredRatio,
   );
   const cropHeight = Math.min(
     image.naturalHeight,
-    image.naturalWidth / desiredRatio
+    image.naturalWidth / desiredRatio,
   );
   const sourceX = (image.naturalWidth - cropWidth) / 2;
   const sourceY = (image.naturalHeight - cropHeight) / 2;
@@ -90,7 +90,7 @@ function paintRibbon(
       from,
       (height - displayHeight) / 2,
       to - from,
-      displayHeight
+      displayHeight,
     );
   }
 }
@@ -140,7 +140,7 @@ export default function FlexReel({
       return;
     }
     const cards = Array.from(
-      root.querySelectorAll<HTMLButtonElement>("button")
+      root.querySelectorAll<HTMLButtonElement>("button"),
     );
     const imagesOnStrip = cards.map((card) => card.querySelector("img"));
     const surface = canvas.current;
@@ -167,7 +167,7 @@ export default function FlexReel({
         const scaleY = context
           ? Math.max(
               ribbonHeight(start, width, height),
-              ribbonHeight(end, width, height)
+              ribbonHeight(end, width, height),
             ) / Math.max(1, card.offsetHeight)
           : 1;
         card.style.transform = `translate3d(calc(-50% + ${center - width / 2}px),-50%,0) scale(${scaleX},${scaleY})`;
@@ -219,7 +219,7 @@ export default function FlexReel({
       clearTimeout(wheel.current);
       wheel.current = window.setTimeout(
         () => settle.current(Math.round(moved.position)),
-        110
+        110,
       );
     }
     root.addEventListener("wheel", scroll, { passive: false });
@@ -268,7 +268,7 @@ export default function FlexReel({
     const speed = timeStamp - moved.stamp > 90 ? 0 : moved.velocity;
     if (moved.moved && !cancel) {
       choose(
-        Math.round(moved.position + Math.max(-1.3, Math.min(1.3, speed * 105)))
+        Math.round(moved.position + Math.max(-1.3, Math.min(1.3, speed * 105))),
       );
     } else {
       choose(moved.target);
@@ -402,7 +402,7 @@ export default function FlexReel({
             <span
               className={cn(
                 "size-1.5 rounded-full bg-foreground/30",
-                i === active && "bg-foreground"
+                i === active && "bg-foreground",
               )}
             />
           </button>

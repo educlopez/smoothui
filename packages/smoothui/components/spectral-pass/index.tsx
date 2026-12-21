@@ -142,7 +142,7 @@ export default function SpectralPass({
   const sleeveOpacity = useTransform(
     shift,
     [28, 73, 101, 103],
-    [1, 0.96, 0.22, 0]
+    [1, 0.96, 0.22, 0],
   );
   const inset = useTransform(shift, [28, 64, 103], [6, 2, 0]);
   const rotate = useTransform(shift, [28, 62, 103], [-1.3, 0.7, 0]);
@@ -344,7 +344,7 @@ export default function SpectralPass({
             className={cn(
               "focus-ring min-h-10 rounded-full px-3 text-xs outline-none hover:bg-primary",
               i === picked &&
-                "bg-foreground font-semibold text-background shadow-sm hover:bg-foreground/90"
+                "bg-foreground font-semibold text-background shadow-sm hover:bg-foreground/90",
             )}
             key={entry.id}
             onClick={() => run(i)}

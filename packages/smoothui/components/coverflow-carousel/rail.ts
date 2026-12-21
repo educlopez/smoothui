@@ -5,7 +5,7 @@ export function railOffset(
   index: number,
   cursor: number,
   total: number,
-  loop: boolean
+  loop: boolean,
 ) {
   const offset = index - cursor;
   if (!loop || total < 2) {
@@ -19,7 +19,7 @@ export function railPose(
   spacing: number,
   depth: number,
   rotation: number,
-  scaleStep: number
+  scaleStep: number,
 ) {
   const distance = Math.abs(offset);
   return {

@@ -13,7 +13,7 @@ export default function PearlPress({
       type={props.type ?? "button"}
       className={cn(
         "group focus-ring relative rounded-full p-px outline-none disabled:opacity-50",
-        className
+        className,
       )}
     >
       <span className="relative isolate flex min-h-14 items-center justify-center overflow-hidden rounded-full bg-card px-8 py-4 font-medium text-foreground shadow-blue/15 shadow-lg motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-active:group-enabled:scale-x-107 motion-safe:group-active:group-enabled:scale-y-91">

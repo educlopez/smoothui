@@ -72,7 +72,7 @@ export default function ButtonCopy({
         clearTimeout(timer.current);
       }
     },
-    []
+    [],
   );
 
   const copy = async () => {
@@ -132,7 +132,7 @@ export default function ButtonCopy({
           "focus-ring grid size-11 shrink-0 place-items-center overflow-hidden bg-card p-0",
           state === "success" && "text-green-ink",
           state === "error" && "text-destructive-ink",
-          className
+          className,
         )}
         disabled={disabled}
         onClick={async (event) => {

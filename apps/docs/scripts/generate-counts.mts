@@ -41,10 +41,10 @@ const countBlocks = async (): Promise<{
 }> => {
   const blocksDir = join(DOCS_ROOT, "blocks");
   const files = (await readdir(blocksDir)).filter(
-    (file) => file.endsWith(".mdx") && file !== "index.mdx"
+    (file) => file.endsWith(".mdx") && file !== "index.mdx",
   );
   const bodies = await Promise.all(
-    files.map((file) => readFile(join(blocksDir, file), "utf-8"))
+    files.map((file) => readFile(join(blocksDir, file), "utf-8")),
   );
   let blocks = 0;
   let blockCategories = 0;
@@ -72,7 +72,7 @@ const [primitives, components, charts, templates, { blockCategories, blocks }] =
 
 if (components === 0 || blocks === 0) {
   console.error(
-    `Refusing to write suspicious counts (components: ${components}, blocks: ${blocks}). Is the working directory apps/docs?`
+    `Refusing to write suspicious counts (components: ${components}, blocks: ${blocks}). Is the working directory apps/docs?`,
   );
   process.exit(1);
 }
@@ -109,7 +109,7 @@ if (process.argv.includes("--check")) {
 
   if (existing !== contents) {
     console.error(
-      `lib/generated/counts.ts is out of date (${summary}). Run \`pnpm counts\`.`
+      `lib/generated/counts.ts is out of date (${summary}). Run \`pnpm counts\`.`,
     );
     process.exit(1);
   }

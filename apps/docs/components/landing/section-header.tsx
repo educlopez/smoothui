@@ -27,7 +27,7 @@ export function SectionHeader({
       <h2
         className={cn(
           "text-balance font-allo-display font-medium text-3xl text-foreground leading-[1.08] tracking-[-0.035em] sm:text-[2.5rem] lg:text-[2.75rem]",
-          isCenter && "text-center"
+          isCenter && "text-center",
         )}
         id={id}
       >
@@ -37,7 +37,7 @@ export function SectionHeader({
         <p
           className={cn(
             "mt-3 max-w-[53ch] text-pretty text-base text-muted-foreground leading-relaxed",
-            isCenter && "mx-auto text-center"
+            isCenter && "mx-auto text-center",
           )}
         >
           {description}

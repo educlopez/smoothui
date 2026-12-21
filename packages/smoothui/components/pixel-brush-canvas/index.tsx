@@ -114,7 +114,7 @@ const clamp = (value: number, min: number, max: number) =>
 const createInitialPixels = (
   gridWidth: number,
   gridHeight: number,
-  initial?: number[][]
+  initial?: number[][],
 ): Uint8Array => {
   const pixels = new Uint8Array(gridWidth * gridHeight);
   if (!initial) {
@@ -144,7 +144,7 @@ const drawCell = (
   y: number,
   cellSize: number,
   palette: string[],
-  showGrid: boolean
+  showGrid: boolean,
 ) => {
   const value = pixels[y * gridWidth + x];
   const left = x * cellSize;
@@ -169,7 +169,7 @@ const drawRegion = (
   cellSize: number,
   palette: string[],
   showGrid: boolean,
-  box: BoundingBox
+  box: BoundingBox,
 ) => {
   const startX = Math.max(0, box.minX);
   const startY = Math.max(0, box.minY);
@@ -189,7 +189,7 @@ const floodFillIterative = (
   gridHeight: number,
   startX: number,
   startY: number,
-  newValue: number
+  newValue: number,
 ): BoundingBox | null => {
   const targetValue = pixels[startY * gridWidth + startX];
   if (targetValue === newValue) {
@@ -223,7 +223,7 @@ const floodFillIterative = (
       { x: x + 1, y },
       { x: x - 1, y },
       { x, y: y + 1 },
-      { x, y: y - 1 }
+      { x, y: y - 1 },
     );
   }
   return box;
@@ -284,7 +284,7 @@ const getCellFromPoint = (
   rect: DOMRect,
   gridWidth: number,
   gridHeight: number,
-  cellSize: number
+  cellSize: number,
 ): Cell => {
   const scaleX = rect.width / (gridWidth * cellSize) || 1;
   const scaleY = rect.height / (gridHeight * cellSize) || 1;
@@ -334,7 +334,7 @@ const ToolPalette = ({
               className={cn(
                 "relative flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full",
                 "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)]",
-                "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               )}
               // biome-ignore lint/suspicious/noArrayIndexKey: palette is a flat color list with no stable id and colors may repeat
               key={`${hex}-${index}`}
@@ -390,7 +390,7 @@ const ToolPalette = ({
                 "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
                 isActive
                   ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
               key={option.value}
               onClick={() => onSelectBrush(option.value)}
@@ -436,7 +436,7 @@ const PixelBrushCanvas = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const pixelsRef = useRef<Uint8Array>(
-    createInitialPixels(width, height, initial)
+    createInitialPixels(width, height, initial),
   );
   const undoStackRef = useRef<Uint8Array[]>([]);
   const isPaintingRef = useRef(false);
@@ -446,7 +446,7 @@ const PixelBrushCanvas = ({
 
   const [internalColor, setInternalColor] = useState(color ?? 0);
   const [internalBrush, setInternalBrush] = useState<PixelBrushCanvasBrush>(
-    brush ?? "pencil"
+    brush ?? "pencil",
   );
   const [cursor, setCursor] = useState<Cell>({ x: 0, y: 0 });
   const [announcement, setAnnouncement] = useState("");
@@ -497,7 +497,7 @@ const PixelBrushCanvas = ({
         maxY: height - 1,
         minX: 0,
         minY: 0,
-      }
+      },
     );
   }, [width, height, pixelSize, palette, grid, initial]);
 
@@ -515,10 +515,10 @@ const PixelBrushCanvas = ({
         pixelSize,
         palette,
         grid,
-        box
+        box,
       );
     },
-    [width, height, pixelSize, palette, grid]
+    [width, height, pixelSize, palette, grid],
   );
 
   const notifyChange = useCallback(() => {
@@ -536,7 +536,7 @@ const PixelBrushCanvas = ({
   const announceFocusedCell = (x: number, y: number) => {
     const value = pixelsRef.current[y * width + x];
     setAnnouncement(
-      `Column ${x + 1}, row ${y + 1}. Color: ${describeValue(value, palette)}.`
+      `Column ${x + 1}, row ${y + 1}. Color: ${describeValue(value, palette)}.`,
     );
   };
 
@@ -583,7 +583,7 @@ const PixelBrushCanvas = ({
       height,
       x,
       y,
-      internalColor + 1
+      internalColor + 1,
     );
     if (box) {
       redrawRegion(box);
@@ -618,7 +618,7 @@ const PixelBrushCanvas = ({
       toDataURL: () => canvasRef.current?.toDataURL() ?? "",
       undo,
     }),
-    [clear, undo]
+    [clear, undo],
   );
 
   const selectBrush = (next: PixelBrushCanvasBrush) => {
@@ -640,7 +640,7 @@ const PixelBrushCanvas = ({
       rect,
       width,
       height,
-      pixelSize
+      pixelSize,
     );
     wrapperRef.current?.focus();
     setCursor(cell);
@@ -677,7 +677,7 @@ const PixelBrushCanvas = ({
       rect,
       width,
       height,
-      pixelSize
+      pixelSize,
     );
     const last = lastPaintedRef.current;
     if (last && last.x === cell.x && last.y === cell.y) {
@@ -710,7 +710,7 @@ const PixelBrushCanvas = ({
         rect,
         width,
         height,
-        pixelSize
+        pixelSize,
       );
       const cells =
         internalBrush === "line"
@@ -748,7 +748,7 @@ const PixelBrushCanvas = ({
       if (!anchor) {
         anchorRef.current = { x: cursor.x, y: cursor.y };
         setAnnouncement(
-          `Anchor set at column ${cursor.x + 1}, row ${cursor.y + 1}. Move and press space again to finish.`
+          `Anchor set at column ${cursor.x + 1}, row ${cursor.y + 1}. Move and press space again to finish.`,
         );
         return;
       }

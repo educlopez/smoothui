@@ -28,7 +28,7 @@ export type HeatmapWeekDay = 0 | 1 | 2 | 3 | 4 | 5 | 6;
  */
 export function getHeatmapLevel(
   value: number | null | undefined,
-  thresholds: readonly number[]
+  thresholds: readonly number[],
 ): number {
   if (
     value === null ||
@@ -59,7 +59,7 @@ export function evenHeatmapThresholds(max: number, levels: number): number[] {
 /** Display row of a date in a calendar whose first row is `weekStartDay`. */
 export function heatmapCalendarRow(
   date: Date,
-  weekStartDay: HeatmapWeekDay = 0
+  weekStartDay: HeatmapWeekDay = 0,
 ): number {
   return (date.getDay() - weekStartDay + 7) % 7;
 }
@@ -70,7 +70,7 @@ export function heatmapCalendarRow(
  */
 export function buildHeatmapCalendar(
   days: readonly { date: Date; value: number | null }[],
-  options: { weekStartDay?: HeatmapWeekDay } = {}
+  options: { weekStartDay?: HeatmapWeekDay } = {},
 ): HeatmapColumn[] {
   const weekStartDay = options.weekStartDay ?? 0;
   const sorted = [...days].sort((a, b) => a.date.getTime() - b.date.getTime());
@@ -81,17 +81,17 @@ export function buildHeatmapCalendar(
   const start = new Date(
     first.getFullYear(),
     first.getMonth(),
-    first.getDate() - heatmapCalendarRow(first, weekStartDay)
+    first.getDate() - heatmapCalendarRow(first, weekStartDay),
   );
   const columns: HeatmapColumn[] = [];
   for (const day of sorted) {
     const dayStart = new Date(
       day.date.getFullYear(),
       day.date.getMonth(),
-      day.date.getDate()
+      day.date.getDate(),
     );
     const week = Math.floor(
-      Math.round((dayStart.getTime() - start.getTime()) / 86_400_000) / 7
+      Math.round((dayStart.getTime() - start.getTime()) / 86_400_000) / 7,
     );
     while (columns.length <= week) {
       columns.push({ bin: columns.length, bins: [] });
@@ -112,19 +112,19 @@ export function buildHeatmapCalendar(
 export function buildHeatmapRowOpacity(
   rows: readonly number[] | ((row: number) => boolean),
   opacity: number,
-  rowCount = 7
+  rowCount = 7,
 ): number[] {
   const match =
     typeof rows === "function" ? rows : (row: number) => rows.includes(row);
   return Array.from({ length: rowCount }, (_, row) =>
-    match(row) ? opacity : 1
+    match(row) ? opacity : 1,
   );
 }
 
 /** Opacity of a display row from a `rowOpacity` prop. */
 export function rowOpacityAt(
   rowOpacity: number | readonly number[] | undefined,
-  row: number
+  row: number,
 ): number {
   if (rowOpacity === undefined) {
     return 1;

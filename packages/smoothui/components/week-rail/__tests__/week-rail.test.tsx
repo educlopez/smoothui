@@ -9,7 +9,7 @@ const weeks = [
   ["2026-11-02", "2026-11-03"],
   ["2026-11-09", "2026-11-10"],
 ].map((days) =>
-  days.map((date, index): WeekRailDay => ({ date, progress: index - 0.1 }))
+  days.map((date, index): WeekRailDay => ({ date, progress: index - 0.1 })),
 );
 
 const strip = () => screen.getByRole("region", { name: /use left and right/i });
@@ -24,7 +24,7 @@ describe("WeekRail", () => {
   it("announces the first day of a week, including a week spanning two months", () => {
     const onWeekChange = vi.fn();
     render(
-      <WeekRail label="Activity" onWeekChange={onWeekChange} weeks={weeks} />
+      <WeekRail label="Activity" onWeekChange={onWeekChange} weeks={weeks} />,
     );
     expect(screen.getByText("October 2026")).toBeInTheDocument();
     expect(within(strip()).getAllByRole("listitem")).toHaveLength(2);

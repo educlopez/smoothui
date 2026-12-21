@@ -136,7 +136,7 @@ const mascotHost = (svg: SVGSVGElement) =>
 
 export function useMascotMotion(
   expression: MascotExpression | undefined,
-  reactionKey: number
+  reactionKey: number,
 ) {
   const ref = useRef<SVGSVGElement>(null);
   const observedMouseHover = useRef(false);
@@ -145,7 +145,7 @@ export function useMascotMotion(
   const liveReduced = useSyncExternalStore<boolean | null>(
     subscribeReducedMotion,
     readReducedMotion,
-    readServerReducedMotion
+    readServerReducedMotion,
   );
   const reduced = liveReduced ?? initialReduced;
   const controls = useAnimationControls();
@@ -201,12 +201,12 @@ export function useMascotMotion(
 
     const syncCostume = () =>
       setDressed(
-        !reduced && (hovered || (focused && host.matches(":focus-visible")))
+        !reduced && (hovered || (focused && host.matches(":focus-visible"))),
       );
     const rest = () => {
       syncCostume();
       setLocalExpression(
-        !reduced && (hovered || focused) ? "curious" : "neutral"
+        !reduced && (hovered || focused) ? "curious" : "neutral",
       );
     };
     const enter = (event: Event) => {
@@ -340,7 +340,7 @@ export function useMascotMotion(
             });
             schedule();
           },
-          MIN_IDLE_BLINK + Math.random() * IDLE_BLINK_RANGE
+          MIN_IDLE_BLINK + Math.random() * IDLE_BLINK_RANGE,
         );
       }
     };

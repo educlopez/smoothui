@@ -86,7 +86,7 @@ export function mountMeadow({
     gl.SRC_ALPHA,
     gl.ONE_MINUS_SRC_ALPHA,
     gl.ONE,
-    gl.ONE_MINUS_SRC_ALPHA
+    gl.ONE_MINUS_SRC_ALPHA,
   );
   const loc = (name: string) => gl.getUniformLocation(program, name);
   const size = loc("size"),
@@ -147,7 +147,7 @@ export function mountMeadow({
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(size, width, height);
     count = Math.round(
-      Math.min(45_000, Math.max(14_000, width * height * 0.39)) * density
+      Math.min(45_000, Math.max(14_000, width * height * 0.39)) * density,
     );
     gl.uniform1i(countLoc, count);
     mask.width = 1024;

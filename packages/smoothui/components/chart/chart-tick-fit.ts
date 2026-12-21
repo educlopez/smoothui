@@ -20,7 +20,7 @@ const DIGIT = /\d/;
 /** Estimated width of a label in pixels. Errs a little wide, so estimates keep labels apart rather than touching. */
 export function estimateLabelWidth(
   text: string,
-  fontSize = AXIS_LABEL_FONT_SIZE
+  fontSize = AXIS_LABEL_FONT_SIZE,
 ): number {
   let em = 0;
   for (const ch of text) {
@@ -76,7 +76,7 @@ function place<T extends AxisTickInput>(
   tick: T,
   extent: number,
   fontSize: number,
-  mode: "clamp" | "middle"
+  mode: "clamp" | "middle",
 ): Span<T> {
   const w = estimateLabelWidth(tick.text, fontSize);
   if (mode === "clamp" && tick.pixel - w / 2 < 0) {
@@ -115,7 +115,7 @@ function byStride<T>(
   k: number,
   key: (item: T, index: number) => number,
   keepLast: boolean,
-  fits: (picked: T[]) => boolean
+  fits: (picked: T[]) => boolean,
 ): T[] {
   const picked = items.filter((item, i) => {
     const n = key(item, i);
@@ -141,7 +141,7 @@ function byStride<T>(
 export function fitXTicks<T extends AxisTickInput>(
   ticks: readonly T[],
   extent: number,
-  options: FitXTicksOptions<T> = {}
+  options: FitXTicksOptions<T> = {},
 ): (T & { anchor: AxisLabelAnchor })[] {
   const {
     anchor = "clamp",
@@ -180,7 +180,7 @@ export interface FitYTicksOptions {
  */
 export function fitYTicks<T extends AxisTickInput>(
   ticks: readonly T[],
-  options: FitYTicksOptions = {}
+  options: FitYTicksOptions = {},
 ): T[] {
   const { fontSize = AXIS_LABEL_FONT_SIZE, gap = 4 } = options;
   const list = [...ticks];
@@ -213,7 +213,7 @@ export function fitYTicks<T extends AxisTickInput>(
  */
 export function balanceLabelLines(
   text: string,
-  fontSize = AXIS_LABEL_FONT_SIZE
+  fontSize = AXIS_LABEL_FONT_SIZE,
 ): string[] {
   const words = text.split(" ");
   if (words.length < 2) {
@@ -224,7 +224,7 @@ export function balanceLabelLines(
   for (let i = 1; i < words.length; i += 1) {
     const lines = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
     const width = Math.max(
-      ...lines.map((line) => estimateLabelWidth(line, fontSize))
+      ...lines.map((line) => estimateLabelWidth(line, fontSize)),
     );
     if (width < bestWidth) {
       best = lines;

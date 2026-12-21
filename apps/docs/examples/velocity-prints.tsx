@@ -33,7 +33,7 @@ const images: VelocityPrint[] = layouts.map(
     width,
     x,
     y,
-  })
+  }),
 );
 
 export default function VelocityPrintsDemo() {

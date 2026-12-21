@@ -33,7 +33,7 @@ const buildSeries = (
   base: number,
   trend: number,
   weekly: number,
-  seed: number
+  seed: number,
 ): DayRow[] =>
   Array.from({ length: DAYS }, (_, i) => {
     const weekday = (i + 1) % 7;
@@ -53,7 +53,7 @@ export const SparklineDemo = () => {
   const revenue = useMemo(() => buildSeries(4200, 85, 380, seed), [seed]);
   const visitors = useMemo(
     () => buildSeries(12_800, 140, 2100, seed + 3),
-    [seed]
+    [seed],
   );
   const signups = useMemo(() => buildSeries(46, 1.2, 14, seed + 7), [seed]);
 

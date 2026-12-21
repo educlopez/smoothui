@@ -115,5 +115,5 @@ function ChoroplethBackgroundImpl({
 /** A static pattern behind the map; it does not zoom, pan or tilt with the camera. */
 export const ChoroplethBackground = withChoroplethLayer(
   ChoroplethBackgroundImpl,
-  "background"
+  "background",
 );

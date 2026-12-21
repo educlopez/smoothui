@@ -14,7 +14,7 @@ export type ResponsiveChartLabelCount =
 /** The label count for a chart of `width` pixels. */
 export function resolveLabelCount(
   count: ResponsiveChartLabelCount,
-  width: number
+  width: number,
 ): number {
   if (typeof count === "number") {
     return count;
@@ -208,7 +208,7 @@ function ChartYAxisImpl({
       pixel: scale(value),
       text: text(value),
       value,
-    }))
+    })),
   );
   return (
     <g data-slot="chart-y-axis" data-axis={yAxisId}>

@@ -26,7 +26,7 @@ test.describe("mobile landing", () => {
       expect((bounds?.x ?? 0) + (bounds?.width ?? 0)).toBeLessThanOrEqual(390);
     }
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(390);
   });
 });
@@ -38,7 +38,7 @@ test("legacy themes URL preserves the shared preset in Playground", async ({
   await expect(page).toHaveURL("/playground?preset=s1.candy.16.20.mono.warm");
   await expect(page).toHaveTitle(PLAYGROUND_TITLE);
   await expect(
-    page.getByRole("heading", { name: "SmoothUI Playground" })
+    page.getByRole("heading", { name: "SmoothUI Playground" }),
   ).toBeAttached();
 });
 
@@ -52,7 +52,7 @@ test("showcase cards show only the demo and its documentation link", async ({
   await expect(cards.locator("footer")).toHaveCount(0);
   const dialog = page.locator('[data-showcase="dialog"]');
   await expect(
-    dialog.getByRole("link", { name: "View Dialog documentation" })
+    dialog.getByRole("link", { name: "View Dialog documentation" }),
   ).toHaveAttribute("href", "/docs/primitives/dialog");
   await expect(dialog.locator(":scope > :not(figure, a)")).toHaveCount(0);
   const counter = page.locator('[data-showcase="number-flow"]');
@@ -80,7 +80,7 @@ test("photo tabs and passport remain keyboard operable", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(tab).toHaveAttribute("aria-selected", "true");
   const passport = page.locator(
-    '[data-showcase="field-passport"] [data-passport-toggle]'
+    '[data-showcase="field-passport"] [data-passport-toggle]',
   );
   await passport.scrollIntoViewIfNeeded();
   await passport.focus();
@@ -125,9 +125,9 @@ test("intrinsic showcase demos remain horizontally centered", async ({
         (box?.x ?? 0) +
           (box?.width ?? 0) / 2 -
           (target?.x ?? 0) -
-          (target?.width ?? 0) / 2
+          (target?.width ?? 0) / 2,
       ),
-      slug
+      slug,
     ).toBeLessThan(20);
   }
 });
@@ -149,7 +149,7 @@ test("the home island is centered and static with reduced motion", async ({
   const inner = await pill.boundingBox();
   const visibleCenter = (inner?.y ?? 0) + (inner?.height ?? 0) / 2;
   expect(
-    Math.abs(visibleCenter - (outer?.y ?? 0) - (outer?.height ?? 0) / 2)
+    Math.abs(visibleCenter - (outer?.y ?? 0) - (outer?.height ?? 0) / 2),
   ).toBeLessThan(12);
 });
 
@@ -180,7 +180,7 @@ test("hovering the plus gathers the agents into an overlapping cluster", async (
     const bounds = await agents
       .getByRole("link")
       .evaluateAll((links) =>
-        links.slice(0, 2).map((link) => link.getBoundingClientRect().left)
+        links.slice(0, 2).map((link) => link.getBoundingClientRect().left),
       );
     return bounds[1] - bounds[0];
   };
@@ -206,11 +206,11 @@ test("hovering the plus gathers the agents into an overlapping cluster", async (
           links.every((link) => {
             const { x, y, width, height } = link.getBoundingClientRect();
             return link.contains(
-              document.elementFromPoint(x + width / 2, y + height / 2)
+              document.elementFromPoint(x + width / 2, y + height / 2),
             );
           })
         );
-      })
+      }),
     )
     .toBe(true);
   const openCode = agents.getByRole("link", { name: "OpenCode" });
@@ -219,9 +219,9 @@ test("hovering the plus gathers the agents into an overlapping cluster", async (
       openCode.evaluate((link) => {
         const { x, y, width, height } = link.getBoundingClientRect();
         return link.contains(
-          document.elementFromPoint(x + width / 2, y + height / 2)
+          document.elementFromPoint(x + width / 2, y + height / 2),
         );
-      })
+      }),
     )
     .toBe(true);
   const bounds = await openCode.boundingBox();
@@ -230,7 +230,7 @@ test("hovering the plus gathers the agents into an overlapping cluster", async (
   }
   await page.mouse.move(
     bounds.x + bounds.width / 2,
-    bounds.y + bounds.height / 2
+    bounds.y + bounds.height / 2,
   );
   await expect
     .poll(() => openCode.evaluate((link) => link.matches(":hover")))
@@ -256,9 +256,9 @@ test("Allo is loaded for docs reading while code stays monospace", async ({
     await paragraph.evaluate(async () => {
       await document.fonts.ready;
       return [...document.fonts].some(
-        (face) => /allo/i.test(face.family) && face.status === "loaded"
+        (face) => /allo/i.test(face.family) && face.status === "loaded",
       );
-    })
+    }),
   ).toBe(true);
 });
 
@@ -274,7 +274,7 @@ for (const width of [390, 1440]) {
       .getByRole("button", { exact: true, name: "Open Metadata Preview" })
       .click();
     await expect(
-      metadata.getByRole("button", { name: "Close metadata preview" })
+      metadata.getByRole("button", { name: "Close metadata preview" }),
     ).toBeVisible();
     await expect
       .poll(async () => {
@@ -290,10 +290,10 @@ for (const width of [390, 1440]) {
       metadata.getByRole("button", {
         exact: true,
         name: "Open Metadata Preview",
-      })
+      }),
     ).toBeVisible();
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 
@@ -335,10 +335,10 @@ for (const width of [390, 1440]) {
         const menu = await dialog.boundingBox();
         return Boolean(
           menu &&
-            menu.x >= 0 &&
-            menu.y >= 0 &&
-            menu.x + menu.width <= width + 1 &&
-            menu.y + menu.height <= 901
+          menu.x >= 0 &&
+          menu.y >= 0 &&
+          menu.x + menu.width <= width + 1 &&
+          menu.y + menu.height <= 901,
         );
       })
       .toBe(true);
@@ -353,7 +353,7 @@ for (const width of [390, 1440]) {
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 
@@ -366,11 +366,11 @@ for (const width of [390, 1440]) {
     }).toPass({ timeout: 5000 });
     await expect(island.locator("[data-island-scene]")).toHaveAttribute(
       "inert",
-      ""
+      "",
     );
     await expect(island.getByRole("button")).toHaveCount(0);
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 }
@@ -387,15 +387,15 @@ test("metadata preserves nonreduced moving-image expansion inside frame", async 
     .click();
   await expect
     .poll(() =>
-      photo.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m42)
+      photo.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m42),
     )
     .toBeLessThan(-1);
   const mid = await photo.evaluate(
-    (e) => new DOMMatrix(getComputedStyle(e).transform).m42
+    (e) => new DOMMatrix(getComputedStyle(e).transform).m42,
   );
   await page.waitForTimeout(350);
   const end = await photo.evaluate(
-    (e) => new DOMMatrix(getComputedStyle(e).transform).m42
+    (e) => new DOMMatrix(getComputedStyle(e).transform).m42,
   );
   expect(end).toBeLessThanOrEqual(mid);
   const frame = await card.boundingBox();
@@ -404,7 +404,7 @@ test("metadata preserves nonreduced moving-image expansion inside frame", async 
   await card.getByRole("button", { name: "Close metadata preview" }).click();
   await expect
     .poll(() =>
-      photo.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m42)
+      photo.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m42),
     )
     .toBe(0);
 });
@@ -427,10 +427,10 @@ for (const width of [390, 1440, 1920]) {
       expect(bounds?.width).toBeCloseTo(expectedWidth, 0);
     }
     await expect(
-      page.getByRole("heading", { name: "From the blog" })
+      page.getByRole("heading", { name: "From the blog" }),
     ).toHaveCount(0);
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 }
@@ -448,22 +448,22 @@ for (const width of [390, 1440]) {
     await expect(heading).toHaveCSS("font-family", ALLO_FONT);
     await expect(page.locator("h2.font-allo-display").first()).toHaveCSS(
       "font-family",
-      ALLO_FONT
+      ALLO_FONT,
     );
     await expect(page.locator("footer [data-footer-wordmark]")).toHaveCount(0);
     const hero = heading.locator("xpath=ancestor::section[1]");
     const heroIntro = heading.locator("..");
     await expect(
-      heroIntro.getByRole("link", { name: "Explore components" })
+      heroIntro.getByRole("link", { name: "Explore components" }),
     ).toHaveAttribute("href", "/docs/components");
     await expect(
-      heroIntro.getByRole("link", { name: "1,000+ stars on GitHub" })
+      heroIntro.getByRole("link", { name: "1,000+ stars on GitHub" }),
     ).toHaveCount(0);
     await expect(
-      page.locator('a[href="https://github.com/educlopez/smoothui"]').first()
+      page.locator('a[href="https://github.com/educlopez/smoothui"]').first(),
     ).toBeAttached();
     await expect(
-      hero.getByRole("list", { name: "Drink pairings" })
+      hero.getByRole("list", { name: "Drink pairings" }),
     ).toHaveCount(0);
     const agents = heroIntro.getByRole("list", { name: "AI agent resources" });
     await expect(agents.getByRole("link")).toHaveCount(4);
@@ -472,7 +472,7 @@ for (const width of [390, 1440]) {
         const agent = agents.getByRole("link", { exact: true, name });
         await expect(agent).toBeVisible();
         await expect(agent.locator("img")).toHaveJSProperty("naturalWidth", 96);
-      })
+      }),
     );
     const more = agents.getByRole("button", { name: "More AI agents" });
     const closedRowBounds = await agents.boundingBox();
@@ -483,10 +483,10 @@ for (const width of [390, 1440]) {
     expect((await agents.boundingBox())?.height).toBe(closedRowBounds?.height);
     await expect(agents.getByRole("link", { name: "OpenCode" })).toBeFocused();
     await expect(
-      agents.getByRole("link", { exact: true, name: "Pi" })
+      agents.getByRole("link", { exact: true, name: "Pi" }),
     ).toBeVisible();
     await expect(
-      agents.getByRole("link", { name: "Gemini CLI" })
+      agents.getByRole("link", { name: "Gemini CLI" }),
     ).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(more).toHaveAttribute("aria-expanded", "false");
@@ -494,12 +494,12 @@ for (const width of [390, 1440]) {
     await expect(more).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(
-      heroIntro.getByRole("link", { name: "Explore components" })
+      heroIntro.getByRole("link", { name: "Explore components" }),
     ).toBeFocused();
     await expect(heroIntro.getByRole("link")).toHaveCount(5);
     await expect(heroIntro.locator("code")).toHaveCount(0);
     await expect(
-      hero.getByRole("img", { name: "Vercel Open Source Software Program" })
+      hero.getByRole("img", { name: "Vercel Open Source Software Program" }),
     ).toHaveCount(0);
     await expect(
       page
@@ -508,10 +508,10 @@ for (const width of [390, 1440]) {
           exact: false,
         })
         .locator("..")
-        .getByRole("link", { name: "Vercel Open Source Software Program" })
+        .getByRole("link", { name: "Vercel Open Source Software Program" }),
     ).toHaveAttribute(
       "href",
-      "https://vercel.com/blog/vercel-open-source-program-winter-2026-cohort#smoothui"
+      "https://vercel.com/blog/vercel-open-source-program-winter-2026-cohort#smoothui",
     );
     await hero.screenshot({ path: `/tmp/smoothui-hero-refined-${width}.png` });
     const expectedWidth = Math.min(1360, width - (width < 1024 ? 40 : 80));
@@ -536,7 +536,7 @@ for (const width of [390, 1440]) {
         : expectedLeft;
     expect(faqBounds?.x).toBeCloseTo(faqLeft, 0);
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 }
@@ -562,10 +562,10 @@ for (const width of [390, 1440]) {
     expect(showcaseBounds?.x).toBe((width - frameWidth) / 2);
     expect(showcaseBounds?.width).toBe(frameWidth);
     await expect(
-      archive.getByRole("link", { name: "Holographic Foil" })
+      archive.getByRole("link", { name: "Holographic Foil" }),
     ).toHaveAttribute("href", "/docs/components/holographic-foil");
     await expect(archive.getByRole("listitem")).toHaveCount(
-      HERO_FEATURED.length
+      HERO_FEATURED.length,
     );
     await expect(archive.getByRole("button")).toHaveCount(0);
 
@@ -577,10 +577,10 @@ for (const width of [390, 1440]) {
     await expect(centre).toBeVisible();
 
     await expect(
-      page.getByText("Pairs well with", { exact: true })
+      page.getByText("Pairs well with", { exact: true }),
     ).toHaveCount(0);
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 }
@@ -597,12 +597,12 @@ test("landing playground switches shelves and restores all previews", async ({
   await expect(media).toHaveAttribute("aria-selected", "true");
   await expect(cards).toHaveCount(4);
   await expect(
-    cards.locator("..").first().getByText("Number Flow", { exact: true })
+    cards.locator("..").first().getByText("Number Flow", { exact: true }),
   ).toHaveCount(0);
   await page.getByRole("tab", { exact: true, name: "All" }).press("Enter");
   await expect(cards).toHaveCount(SHOWCASE_CARD_COUNT);
   await expect(
-    page.getByRole("link", { name: "Browse components" }).last()
+    page.getByRole("link", { name: "Browse components" }).last(),
   ).toHaveAttribute("href", "/docs/components");
 });
 
@@ -619,7 +619,7 @@ test("home MCP preview updates through the Scrubber without exposing code", asyn
   await expect(section.locator("code")).toHaveCount(0);
   await expect(section.getByRole("img", { name: "Claude" })).toBeVisible();
   await expect(
-    section.getByRole("link", { name: "Set up MCP" })
+    section.getByRole("link", { name: "Set up MCP" }),
   ).toHaveAttribute("href", "/docs/guides/mcp");
   await expect(page.locator("footer [data-footer-wordmark]")).toHaveCount(0);
 });
@@ -645,7 +645,7 @@ test("the hero never flashes the flat carousel while textures are loading", asyn
     release();
     await expect(hero.locator('[data-tunnel-state="ready"]')).toBeVisible();
     await expect(
-      hero.getByRole("link", { name: "Holographic Foil" })
+      hero.getByRole("link", { name: "Holographic Foil" }),
     ).toBeVisible();
     await expect(hero.locator("[data-tunnel-loading]")).toHaveCount(0);
   } finally {
@@ -673,7 +673,7 @@ test("hero fold tunnel keeps its links when WebGL is unavailable", async ({
   await expect(archive.locator("canvas")).toBeHidden();
   await expect(archive.getByRole("link")).toHaveCount(HERO_FEATURED.length);
   await expect(
-    archive.getByRole("link", { name: "Holographic Foil" })
+    archive.getByRole("link", { name: "Holographic Foil" }),
   ).toHaveAttribute("href", "/docs/components/holographic-foil");
 });
 
@@ -685,14 +685,14 @@ for (const width of [320, 390]) {
     await page.goto("/");
     await expect
       .poll(async () =>
-        page.evaluate(() => document.documentElement.scrollWidth)
+        page.evaluate(() => document.documentElement.scrollWidth),
       )
       .toBeLessThanOrEqual(width);
     const gel = page.locator('[data-showcase="gel-type"]');
     await gel.scrollIntoViewIfNeeded();
     await expect
       .poll(async () =>
-        page.evaluate(() => document.documentElement.scrollWidth)
+        page.evaluate(() => document.documentElement.scrollWidth),
       )
       .toBeLessThanOrEqual(width);
   });
@@ -731,8 +731,8 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
           (element) =>
             element
               .getAnimations({ subtree: true })
-              .filter((animation) => animation.playState === "running").length
-        )
+              .filter((animation) => animation.playState === "running").length,
+        ),
       ).toBeGreaterThan(0);
     }
     await counter.getByRole("button", { name: "Decrease number" }).click();

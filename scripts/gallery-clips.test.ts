@@ -15,7 +15,7 @@ const FIRST_TRANSITION_ART = /artwork=\{\[\s*"([^"]+)"/;
 
 const sectionFiles = (section: string) =>
   readdirSync(new URL(`${section}/`, DOCS)).filter((file) =>
-    SECTION_PAGE.test(file)
+    SECTION_PAGE.test(file),
   );
 
 const readPage = (section: string, file: string) =>
@@ -23,7 +23,7 @@ const readPage = (section: string, file: string) =>
 
 test("each transition demo starts with its own available artwork", () => {
   const sourceByName = new Map(
-    Object.entries(GALLERY_ART).map(([name, image]) => [name, image.src])
+    Object.entries(GALLERY_ART).map(([name, image]) => [name, image.src]),
   );
   const sources: string[] = [];
   for (const file of readdirSync(EXAMPLES)) {
@@ -56,12 +56,12 @@ test("every published catalogue entry has a poster and recorded entries have a c
   for (const slug of liveOnly) {
     const posters = slug.startsWith("block-")
       ? ["desktop", "mobile"].map(
-          (size) => new URL(`showcase/${slug.slice(6)}-${size}.webp`, PUBLIC)
+          (size) => new URL(`showcase/${slug.slice(6)}-${size}.webp`, PUBLIC),
         )
       : [
           new URL(
             `../apps/docs/components/gallery/covers/components/${slug}.webp`,
-            import.meta.url
+            import.meta.url,
           ),
         ];
     for (const poster of posters) {
@@ -72,13 +72,13 @@ test("every published catalogue entry has a poster and recorded entries have a c
   const expected = [
     ...new Set([
       ...["components", "charts", "primitives"].flatMap((section) =>
-        sectionFiles(section).map((file) => file.slice(0, -4))
+        sectionFiles(section).map((file) => file.slice(0, -4)),
       ),
       ...sectionFiles("blocks").flatMap((file) =>
         Array.from(
           readPage("blocks", file).matchAll(PREVIEW_TAG),
-          (match) => `block-${match[1]}`
-        )
+          (match) => `block-${match[1]}`,
+        ),
       ),
       ...sectionFiles("templates").map((file) => {
         const installer = readPage("templates", file).match(INSTALLER)?.[1];
@@ -88,7 +88,7 @@ test("every published catalogue entry has a poster and recorded entries have a c
         return `template-${installer}`;
       }),
       ...getAllThemeNames().map((name) =>
-        name === "theme" ? "theme-base" : name
+        name === "theme" ? "theme-base" : name,
       ),
     ]),
   ].sort();

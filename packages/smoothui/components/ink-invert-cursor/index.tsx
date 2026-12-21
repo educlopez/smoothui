@@ -23,10 +23,10 @@ export default function InkInvertCursor({
   const vx = useVelocity(x),
     vy = useVelocity(y);
   const stretch = useTransform(
-    () => 1 + Math.min(0.6, Math.hypot(vx.get(), vy.get()) / 3400)
+    () => 1 + Math.min(0.6, Math.hypot(vx.get(), vy.get()) / 3400),
   );
   const direction = useTransform(
-    () => (Math.atan2(vy.get(), vx.get()) * 180) / Math.PI
+    () => (Math.atan2(vy.get(), vx.get()) * 180) / Math.PI,
   );
   return (
     <div

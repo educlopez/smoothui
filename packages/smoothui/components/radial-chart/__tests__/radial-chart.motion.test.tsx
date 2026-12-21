@@ -27,7 +27,7 @@ describe("RadialChart with motion", () => {
     const { container } = render(
       <RadialChart animate={false} data={HOURS} series={SERIES}>
         <RadialLine dataKey="steps" pulse />
-      </RadialChart>
+      </RadialChart>,
     );
     const marker = container.querySelector('[data-mark="now-marker"]');
     expect(marker?.querySelectorAll("circle")).toHaveLength(2);
@@ -41,11 +41,13 @@ describe("RadialChart with motion", () => {
     const { container } = render(
       <RadialChart animationDuration={40} data={HOURS} series={SERIES}>
         <RadialLine dataKey="steps" enterDelay={0.02} />
-      </RadialChart>
+      </RadialChart>,
     );
     expect(container.querySelector('[data-mark="now-marker"]')).toBeNull();
     await waitFor(() =>
-      expect(container.querySelector('[data-mark="now-marker"]')).not.toBeNull()
+      expect(
+        container.querySelector('[data-mark="now-marker"]'),
+      ).not.toBeNull(),
     );
   });
 
@@ -59,21 +61,21 @@ describe("RadialChart with motion", () => {
           markerSpring={{ damping: 20, stiffness: 500 }}
         />
         <RadialArea dataKey="steps" />
-      </RadialChart>
+      </RadialChart>,
     );
     const plot = screen.getByRole("group");
     const line = container.querySelector(
-      '[data-slot="radial-scrubber"] line'
+      '[data-slot="radial-scrubber"] line',
     ) as SVGLineElement;
     const restX2 = line.getAttribute("x2");
     fireEvent.keyDown(plot, { key: "Home" });
     expect(container.querySelectorAll('[data-mark="active-dot"]')).toHaveLength(
-      2
+      2,
     );
     await waitFor(() => expect(line.getAttribute("x2")).not.toBe(restX2));
     fireEvent.keyDown(plot, { key: "End" });
     await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("23:")
+      expect(screen.getByRole("status")).toHaveTextContent("23:"),
     );
   });
 });

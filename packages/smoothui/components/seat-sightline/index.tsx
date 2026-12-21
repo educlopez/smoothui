@@ -77,7 +77,7 @@ function SeatTile({
         unavailable && "border-border bg-muted before:border-border",
         selected &&
           "border-brand bg-brand/25 font-semibold text-foreground before:border-brand",
-        candidate && "border-brand bg-brand/18 before:border-brand"
+        candidate && "border-brand bg-brand/18 before:border-brand",
       )}
     >
       {children}
@@ -109,7 +109,7 @@ export default function SeatSightline({
       ? defaultPair
       : (rowIds
           .flatMap((row) => columnIds.map((column) => ({ column, row })))
-          .find(allowed) ?? null)
+          .find(allowed) ?? null),
   );
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [preview, setPreview] = useState(false);
@@ -121,7 +121,7 @@ export default function SeatSightline({
   const seats = useRef(new Map<number, HTMLButtonElement>());
   const grip = useRef<MapDrag | null>(null);
   const lookDrag = useRef<{ id: number; start: number; origin: number } | null>(
-    null
+    null,
   );
   const camera = useMotionValue(0);
   const look = useMotionValue(0);
@@ -229,7 +229,7 @@ export default function SeatSightline({
       }
       const rank = Math.hypot(
         x - (cell.left + neighbor.right) / 2,
-        (y - cell.top - cell.height / 2) * 1.2
+        (y - cell.top - cell.height / 2) * 1.2,
       );
       if (rank < distance) {
         closest = { column, row };
@@ -241,7 +241,7 @@ export default function SeatSightline({
 
   const dragGhost = (
     event: PointerEvent<HTMLDivElement>,
-    drag: MapDrag
+    drag: MapDrag,
   ): Ghost | null => {
     const rect = scene.current?.getBoundingClientRect();
     if (!rect) {
@@ -338,7 +338,7 @@ export default function SeatSightline({
   const seatKeys = (
     event: KeyboardEvent<HTMLButtonElement>,
     row: number,
-    column: number
+    column: number,
   ) => {
     let dr = 0;
     let dc = 0;
@@ -373,7 +373,7 @@ export default function SeatSightline({
     <div
       className={cn(
         "relative isolate grid min-h-[26rem] w-full place-items-center overflow-hidden",
-        className
+        className,
       )}
       data-mode={preview ? "preview" : "seats"}
       data-seat-sightline=""
@@ -403,8 +403,8 @@ export default function SeatSightline({
               event.preventDefault();
               look.set(
                 clampLook(
-                  look.get() + (event.key === "ArrowRight" ? 0.2 : -0.2)
-                )
+                  look.get() + (event.key === "ArrowRight" ? 0.2 : -0.2),
+                ),
               );
             }
           }}
@@ -419,7 +419,7 @@ export default function SeatSightline({
         <motion.header
           className={cn(
             "flex items-start justify-between gap-5",
-            cinemaChrome && "text-on-brand"
+            cinemaChrome && "text-on-brand",
           )}
           style={{ y: headerY }}
         >
@@ -436,7 +436,7 @@ export default function SeatSightline({
           <motion.span
             className={cn(
               "shrink-0 rounded-full border border-border bg-muted px-3 py-1 font-medium text-[0.65rem]",
-              cinemaChrome && "border-on-brand/25 bg-btn-drop"
+              cinemaChrome && "border-on-brand/25 bg-btn-drop",
             )}
             style={{ x: countX }}
           >
@@ -490,7 +490,7 @@ export default function SeatSightline({
                         "focus-ring grid size-full place-items-center rounded-sm outline-none",
                         selected
                           ? "cursor-grab touch-none active:cursor-grabbing"
-                          : "cursor-default"
+                          : "cursor-default",
                       )}
                       data-held-seat={selected ? "" : undefined}
                       data-seat={`${rowLabel(row)}${column + 1}`}
@@ -566,7 +566,7 @@ export default function SeatSightline({
                 <div
                   className={cn(
                     "relative flex w-full max-w-6 justify-center text-on-brand",
-                    column === 6 && "ml-2"
+                    column === 6 && "ml-2",
                   )}
                   key={column}
                 >
@@ -575,7 +575,7 @@ export default function SeatSightline({
                       "grid size-full min-h-3.5 place-items-center rounded-[4px] border border-on-brand/45 text-[0.55rem]",
                       occupied[held.row]?.[column] && "bg-on-brand/25",
                       selected &&
-                        "border-brand bg-brand/25 font-semibold text-foreground"
+                        "border-brand bg-brand/25 font-semibold text-foreground",
                     )}
                   >
                     {selected ? column + 1 : null}
@@ -588,7 +588,7 @@ export default function SeatSightline({
             aria-live="polite"
             className={cn(
               "flex justify-between gap-2 border-border border-t pt-2 pb-1.5 text-[0.65rem]",
-              cinemaChrome && "border-on-brand/20 text-on-brand"
+              cinemaChrome && "border-on-brand/20 text-on-brand",
             )}
             data-reservation-summary=""
           >
@@ -606,7 +606,7 @@ export default function SeatSightline({
               className={cn(
                 "focus-ring state-transition flex h-10 items-center justify-center gap-1.5 rounded-full border border-border bg-muted px-4 font-medium text-xs outline-none hover:bg-primary",
                 cinemaChrome &&
-                  "border-on-brand/30 bg-btn-drop text-on-brand backdrop-blur-md hover:bg-btn-drop"
+                  "border-on-brand/30 bg-btn-drop text-on-brand backdrop-blur-md hover:bg-btn-drop",
               )}
               disabled={!picked}
               onClick={toggle}
@@ -622,7 +622,7 @@ export default function SeatSightline({
             <button
               className={cn(
                 "focus-ring state-transition flex h-10 items-center justify-center rounded-full bg-foreground px-3 font-semibold text-background text-xs outline-none enabled:hover:opacity-85",
-                cinemaChrome && "bg-on-brand text-warning-foreground"
+                cinemaChrome && "bg-on-brand text-warning-foreground",
               )}
               disabled={!(picked && onBook)}
               onClick={() => picked && onBook?.(picked)}

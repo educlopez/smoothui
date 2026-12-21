@@ -75,7 +75,7 @@ const DrawPath = ({
   const pathLength = useTransform(
     progress,
     range,
-    shouldReduceMotion ? [1, 1] : [0, 1]
+    shouldReduceMotion ? [1, 1] : [0, 1],
   );
 
   return (
@@ -156,14 +156,14 @@ export default function SvgDrawOnScroll({
       const progress = shouldReduceMotion ? FULL_PROGRESS : clampUnit(latest);
       const point = pathElement.getPointAtLength(progress * totalLength);
       const screenPoint = new DOMPoint(point.x, point.y).matrixTransform(
-        matrix
+        matrix,
       );
       const rect = wrapper.getBoundingClientRect();
 
       markerX.set(screenPoint.x - rect.left);
       markerY.set(screenPoint.y - rect.top);
     },
-    [markerX, markerY, shouldReduceMotion]
+    [markerX, markerY, shouldReduceMotion],
   );
 
   useMotionValueEvent(spring, "change", syncMarker);

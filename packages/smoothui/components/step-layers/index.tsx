@@ -30,7 +30,7 @@ export default function StepLayers({
     <figure
       className={cn(
         "relative grid min-h-[24rem] w-full max-w-[30rem] items-start justify-items-center pt-14",
-        className
+        className,
       )}
       data-step-layers=""
     >
@@ -59,7 +59,7 @@ export default function StepLayers({
                     "absolute inset-0 rounded-3xl border [transform:translateZ(-7px)]",
                     current
                       ? "border-brand/45 bg-brand/25"
-                      : "border-border bg-muted"
+                      : "border-border bg-muted",
                   )}
                 />
                 <div
@@ -67,7 +67,7 @@ export default function StepLayers({
                     "absolute inset-0 rounded-3xl border [transform:translateZ(-3.5px)]",
                     current
                       ? "border-brand/35 bg-brand/20"
-                      : "border-border bg-card"
+                      : "border-border bg-card",
                   )}
                 />
                 <div
@@ -75,7 +75,7 @@ export default function StepLayers({
                     "state-transition absolute inset-0 overflow-hidden rounded-3xl border bg-card text-left [transform:translateZ(0)]",
                     current
                       ? "border-brand/45 text-foreground"
-                      : "border-border text-muted-foreground"
+                      : "border-border text-muted-foreground",
                   )}
                 >
                   <motion.div
@@ -102,7 +102,7 @@ export default function StepLayers({
                     transition={transition}
                     className={cn(
                       "absolute inset-x-0 px-4",
-                      index === 0 ? "top-12" : "bottom-5"
+                      index === 0 ? "top-12" : "bottom-5",
                     )}
                   >
                     {step.content}

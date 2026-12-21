@@ -78,10 +78,10 @@ export function ComponentBrowser({
     () =>
       new Map(
         [...entries, ...chartEntries].flatMap((e) =>
-          e.change ? [[e.slug, e.change] as const] : []
-        )
+          e.change ? [[e.slug, e.change] as const] : [],
+        ),
       ),
-    [entries, chartEntries]
+    [entries, chartEntries],
   );
   const value = useMemo(() => {
     if (!active) {
@@ -90,7 +90,7 @@ export function ComponentBrowser({
     const matches = searchEntries(entries, category, query).filter(
       (e) =>
         (!change || e.change === change) &&
-        (!technology || usesTechnology(e.slug, technology))
+        (!technology || usesTechnology(e.slug, technology)),
     );
     return {
       categories: [
@@ -339,7 +339,7 @@ export function ComponentSeparator({ item }: { item: PageTree.Separator }) {
       className={cn(
         "mt-6 mb-1.5 inline-flex items-center gap-2 px-2 empty:mb-0 [&_svg:first-child]:size-4 [&_svg]:shrink-0",
         collapsible && "w-full",
-        depth === 0 && "first:mt-0"
+        depth === 0 && "first:mt-0",
       )}
       style={{ paddingInlineStart: `calc(${2 + depth * 3} * var(--spacing))` }}
     >
@@ -357,7 +357,7 @@ export function ComponentSeparator({ item }: { item: PageTree.Separator }) {
             size={12}
             className={cn(
               "ms-auto size-3 text-muted-foreground/75 motion-safe:transition-transform",
-              filter.collapsed.has(name) && "-rotate-90"
+              filter.collapsed.has(name) && "-rotate-90",
             )}
           />
         </button>
@@ -389,7 +389,7 @@ export function ChangeBadge({
       data-change={change}
       className={cn(
         "docs-change-badge pointer-events-none self-center leading-none tracking-normal",
-        card ? "absolute top-3 left-3 z-10" : "ml-auto text-[11px]"
+        card ? "absolute top-3 left-3 z-10" : "ml-auto text-[11px]",
       )}
     >
       <span>{change}</span>

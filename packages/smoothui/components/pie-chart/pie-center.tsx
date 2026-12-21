@@ -65,7 +65,7 @@ function PieCenterImpl({
     text = formatNumber(
       pie.total > 0 ? (value / pie.total) * 100 : 0,
       { style: "percent", ...valueFormat },
-      pie.format.locale
+      pie.format.locale,
     );
     compact = undefined;
   } else if (valueFormat) {
@@ -73,7 +73,7 @@ function PieCenterImpl({
     compact = formatNumber(
       value,
       { ...valueFormat, compact: true },
-      pie.format.locale
+      pie.format.locale,
     );
   }
   const affix = (s: string) => `${prefix ?? ""}${s}${suffix ?? ""}`;

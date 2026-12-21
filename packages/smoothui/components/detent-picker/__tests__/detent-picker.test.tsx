@@ -8,7 +8,7 @@ describe("DetentPicker", () => {
   it("updates the readable option when the consumer only listens", () => {
     const onChange = vi.fn();
     const { getByRole } = render(
-      <DetentPicker onChange={onChange} options={options} />
+      <DetentPicker onChange={onChange} options={options} />,
     );
     const input = getByRole("slider");
     fireEvent.change(input, { target: { value: "2" } });
@@ -18,7 +18,7 @@ describe("DetentPicker", () => {
   it("leaves a controlled value with its owner", () => {
     const onChange = vi.fn();
     const { getByRole } = render(
-      <DetentPicker onChange={onChange} value={1} options={options} />
+      <DetentPicker onChange={onChange} value={1} options={options} />,
     );
     const input = getByRole("slider");
     fireEvent.change(input, { target: { value: "0" } });

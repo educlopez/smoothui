@@ -20,5 +20,5 @@ export const CLASSIC_SAMPLES: SoundSampleBank = Object.fromEntries(
       cue,
       original ? `/sounds/${original[1]}.wav` : `/sounds/classic/${cue}.wav`,
     ];
-  })
+  }),
 );

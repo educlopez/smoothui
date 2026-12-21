@@ -20,7 +20,7 @@ export default function WidthSwitch({
       {...props}
       className={cn(
         "flex w-full max-w-2xl flex-col items-center gap-5",
-        className
+        className,
       )}
     >
       <div className="flex max-w-full flex-wrap justify-center rounded-full bg-muted p-1">

@@ -90,7 +90,7 @@ export default function UndoRow({
       <section
         className={cn(
           "relative isolate w-full max-w-[23rem] p-3 text-foreground",
-          className
+          className,
         )}
         aria-label={label}
       >

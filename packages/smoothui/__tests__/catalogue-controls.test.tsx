@@ -19,17 +19,17 @@ it("keeps a focused preview decorative, then fades every layer on blur", () => {
   render(
     <PreviewTrail href="/work" previews={["/coast.webp"]}>
       Work
-    </PreviewTrail>
+    </PreviewTrail>,
   );
   const link = screen.getByRole("link", { name: "Work" });
   const matches = link.matches.bind(link);
   vi.spyOn(link, "matches").mockImplementation(
-    (selector) => selector === ":focus-visible" || matches(selector)
+    (selector) => selector === ":focus-visible" || matches(selector),
   );
   fireEvent.focus(link);
   act(() => vi.advanceTimersByTime(600));
   const layers = link.querySelectorAll<HTMLElement>(
-    "[aria-hidden=true] > span"
+    "[aria-hidden=true] > span",
   );
   expect(layers.length).toBeGreaterThan(1);
   expect(layers[0].style.opacity).toBe("1");
@@ -110,14 +110,14 @@ it("keeps the active photo flat, wraps selection and yields vertical wheel to th
   expect(current).toHaveAccessibleName("Shore");
   expect(ribbonHeight(240, 480, 200)).toBe(ribbonHeight(190, 480, 200));
   expect(ribbonHeight(12, 480, 200)).toBeGreaterThan(
-    ribbonHeight(240, 480, 200)
+    ribbonHeight(240, 480, 200),
   );
   expect(ribbonSourceX(240, 480)).toBe(240);
   expect(ribbonSourceX(12, 480)).toBeLessThan(12);
   fireEvent.keyDown(current, { key: "ArrowRight" });
   expect(select).toHaveBeenLastCalledWith(2);
   expect(
-    screen.getByRole("button", { name: "Forest", pressed: true })
+    screen.getByRole("button", { name: "Forest", pressed: true }),
   ).toHaveFocus();
   fireEvent.click(screen.getByRole("button", { name: "Show Sea" }));
   expect(select).toHaveBeenLastCalledWith(0);
@@ -141,7 +141,7 @@ it("snaps a wheel gesture to the adjacent image and accepts a drag", () => {
 it("limits the prism reel to existing slides after resizing the collection", () => {
   const select = vi.fn();
   const { rerender } = render(
-    <PrismReel images={images} initialIndex={0} onSelection={select} />
+    <PrismReel images={images} initialIndex={0} onSelection={select} />,
   );
   const stage = screen.getByRole("group", { name: "Photographs" });
   fireEvent.click(screen.getByLabelText("Next image"));
@@ -203,7 +203,7 @@ it("selects a reaction and returns to a compact trigger", () => {
     .getAllByRole("button")
     .filter(
       (el) =>
-        el !== trigger && !el.getAttribute("aria-label")?.startsWith("Tint:")
+        el !== trigger && !el.getAttribute("aria-label")?.startsWith("Tint:"),
     );
   fireEvent.click(choices[1]);
   expect(trigger.getAttribute("aria-label")).not.toBe(first);
@@ -233,7 +233,7 @@ it("retries a failed download and saves exactly the streamed bytes", async () =>
     .fn()
     .mockResolvedValueOnce(new Response(null, { status: 503 }))
     .mockResolvedValueOnce(
-      new Response("hello", { headers: { "Content-Length": "5" } })
+      new Response("hello", { headers: { "Content-Length": "5" } }),
     );
   vi.stubGlobal("fetch", fetcher);
   const save = vi.fn(() => "blob:guide");
@@ -245,7 +245,7 @@ it("retries a failed download and saves exactly the streamed bytes", async () =>
     class extends URL {
       static createObjectURL = save;
       static revokeObjectURL = vi.fn();
-    }
+    },
   );
   render(<DownloadFold href="/guide.txt" download="guide.txt" />);
   const link = screen.getByRole("link");

@@ -157,20 +157,20 @@ const codeLines = (source: string): [number, string][] =>
           line.trim().startsWith("//") ||
           line.trim().startsWith("*") ||
           line.trim().startsWith("/*")
-        )
+        ),
     );
 
 export const findHardcodedColors = (source: string): string[] =>
   codeLines(source).flatMap(([line, text]) =>
     FORBIDDEN.filter(([, pattern]) => pattern.test(text)).map(
-      ([label]) => `line ${line}: ${label}`
-    )
+      ([label]) => `line ${line}: ${label}`,
+    ),
   );
 
 describe("hardcoded colours in SmoothUI library", () => {
   const primitives = primitiveSources();
   const librarySources = LIBRARY_DIRS.flatMap((sub) =>
-    collectLibrarySources(path.join(LIBRARY_ROOT, sub))
+    collectLibrarySources(path.join(LIBRARY_ROOT, sub)),
   );
 
   it("scans primitives, non-primitive components, blocks, and templates", () => {
@@ -186,7 +186,7 @@ describe("hardcoded colours in SmoothUI library", () => {
   it("detects each forbidden form", () => {
     expect(findHardcodedColors('const c = "bg-[#fd4b4e]";')).not.toEqual([]);
     expect(findHardcodedColors('const c = "shadow-[0_0_#000]";')).not.toEqual(
-      []
+      [],
     );
     expect(findHardcodedColors('const c = "rgba(0,0,0,0.4)";')).not.toEqual([]);
     expect(findHardcodedColors('const c = "dark:bg-white";')).not.toEqual([]);
@@ -194,10 +194,10 @@ describe("hardcoded colours in SmoothUI library", () => {
     expect(findHardcodedColors('const c = "border-white/25";')).not.toEqual([]);
     expect(findHardcodedColors('const c = "bg-zinc-950";')).not.toEqual([]);
     expect(findHardcodedColors('const c = "text-emerald-500";')).not.toEqual(
-      []
+      [],
     );
     expect(
-      findHardcodedColors('const c = "bg-thumb text-on-brand bg-success/15";')
+      findHardcodedColors('const c = "bg-thumb text-on-brand bg-success/15";'),
     ).toEqual([]);
   });
 
@@ -210,7 +210,7 @@ describe("hardcoded colours in SmoothUI library", () => {
       expect(reason.length).toBeGreaterThan(15);
       expect(librarySources).toContain(file);
       const found = findHardcodedColors(
-        readFileSync(path.join(LIBRARY_ROOT, file), "utf8")
+        readFileSync(path.join(LIBRARY_ROOT, file), "utf8"),
       );
       expect(found.length).toBeGreaterThan(0);
     }
@@ -221,7 +221,7 @@ describe("hardcoded colours in SmoothUI library", () => {
       return;
     }
     const found = findHardcodedColors(
-      readFileSync(path.join(COMPONENTS, file), "utf8")
+      readFileSync(path.join(COMPONENTS, file), "utf8"),
     );
     expect(found).toEqual([]);
   });
@@ -234,7 +234,7 @@ describe("hardcoded colours in SmoothUI library", () => {
         continue;
       }
       const found = findHardcodedColors(
-        readFileSync(path.join(LIBRARY_ROOT, file), "utf8")
+        readFileSync(path.join(LIBRARY_ROOT, file), "utf8"),
       );
       for (const issue of found) {
         violations.push(`${file}:${issue}`);

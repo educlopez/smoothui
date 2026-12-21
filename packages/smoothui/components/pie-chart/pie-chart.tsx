@@ -113,7 +113,7 @@ function PieChartRoot({
   }, [data, groupOther, maxSlices, messages.other]);
   const total = slices.reduce(
     (sum, d) => sum + Math.max(0, Number(d.value) || 0),
-    0
+    0,
   );
 
   const arcs = React.useMemo<PieArcGeometry[]>(() => {
@@ -131,12 +131,12 @@ function PieChartRoot({
 
   const tweened = useTweenedNumbers(
     arcs.flatMap((a) => [a.startAngle, a.endAngle]),
-    motion.replace
+    motion.replace,
   );
   const revealProgress = useRevealProgress(
     motion.reveal,
     status === "ready" && animate,
-    revealSignature
+    revealSignature,
   );
   const sweepEnd = startAngle + (endAngle - startAngle) * revealProgress;
   const drawn = arcs.map((a, i) => {
@@ -152,14 +152,14 @@ function PieChartRoot({
   const inner = Math.min(Math.max(0, innerRadius), Math.max(0, radius - 1));
   const [activeIndex, setActiveIndex] = useActiveIndex(
     hoveredIndex,
-    onHoverChange
+    onHoverChange,
   );
   const colorFor = React.useCallback(
     (index: number): ChartColor => {
       const c = slices[index]?.color;
       return isChartColor(c) ? c : paletteColor(index);
     },
-    [slices]
+    [slices],
   );
 
   const context: PieContextValue = {
@@ -189,7 +189,7 @@ function PieChartRoot({
   const announcement = active
     ? messages.activePoint(
         active.label,
-        `${format.value(Math.max(0, Number(active.value) || 0))}, ${formatShare(Math.max(0, Number(active.value) || 0), total, format.locale)}`
+        `${format.value(Math.max(0, Number(active.value) || 0))}, ${formatShare(Math.max(0, Number(active.value) || 0), total, format.locale)}`,
       )
     : "";
 

@@ -55,8 +55,8 @@ export default function MeasureLens({ children, className }: MeasureLensProps) {
             x: b.x - frame.x,
             y: b.y - frame.y,
           };
-        }
-      ).filter((rectangle) => intersects(rectangle, rect))
+        },
+      ).filter((rectangle) => intersects(rectangle, rect)),
     );
   }
   function all() {
@@ -81,7 +81,7 @@ export default function MeasureLens({ children, className }: MeasureLensProps) {
       aria-label="Measure the layout. Drag an area or press Enter to inspect all."
       className={cn(
         "focus-ring relative grid min-h-[min(22rem,100dvh)] w-full cursor-crosshair touch-none select-none place-items-center overflow-hidden px-8 py-4 outline-none focus-visible:ring-inset",
-        className
+        className,
       )}
       onClick={(event) => {
         if (event.detail === 0) {

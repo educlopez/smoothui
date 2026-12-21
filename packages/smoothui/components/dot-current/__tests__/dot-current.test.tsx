@@ -18,13 +18,13 @@ function setup() {
     setTransform: vi.fn(),
   };
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
-    ctx as unknown as CanvasRenderingContext2D
+    ctx as unknown as CanvasRenderingContext2D,
   );
   vi.spyOn(HTMLCanvasElement.prototype, "clientWidth", "get").mockReturnValue(
-    120
+    120,
   );
   vi.spyOn(HTMLCanvasElement.prototype, "clientHeight", "get").mockReturnValue(
-    100
+    100,
   );
   let visibility: (visible: boolean) => void = vi.fn();
   vi.stubGlobal(
@@ -37,7 +37,7 @@ function setup() {
         visibility(true);
       }
       disconnect = vi.fn();
-    }
+    },
   );
   vi.stubGlobal(
     "ResizeObserver",
@@ -50,7 +50,7 @@ function setup() {
         this.resize();
       }
       disconnect = vi.fn();
-    }
+    },
   );
   return { ctx, visibility: (visible: boolean) => visibility(visible) };
 }
@@ -87,7 +87,7 @@ it("leaves nested controls alone and observes pointer movement on the host", () 
     <DotCurrent ambient={false} interactionRef={{ current: host }}>
       <button type="button">Action</button>
     </DotCurrent>,
-    { container: host }
+    { container: host },
   );
   advance();
   ctx.clearRect.mockClear();

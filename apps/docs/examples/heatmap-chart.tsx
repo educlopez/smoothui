@@ -29,7 +29,7 @@ const deploysOn = (index: number, seed: number) => {
   const date = new Date(
     YEAR_START.getFullYear(),
     YEAR_START.getMonth(),
-    YEAR_START.getDate() + index
+    YEAR_START.getDate() + index,
   );
   const weekend = date.getDay() === 0 || date.getDay() === 6;
   const season = 1 + 0.6 * Math.sin(((date.getMonth() + 1) / 12) * Math.PI);
@@ -69,9 +69,9 @@ export const HeatmapChartDemo = () => {
     () =>
       buildHeatmapCalendar(
         Array.from({ length: DAYS }, (_, i) => deploysOn(i, 3)),
-        { weekStartDay: weekStart }
+        { weekStartDay: weekStart },
       ),
-    [weekStart]
+    [weekStart],
   );
   const fx = useChartEffect();
   const id = useChartId("heatmap-demo");

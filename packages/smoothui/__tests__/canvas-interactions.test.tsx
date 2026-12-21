@@ -51,13 +51,13 @@ beforeEach(() => {
         this.callback();
       }
       disconnect = disconnect;
-    }
+    },
   );
   vi.stubGlobal(
     "IntersectionObserver",
     class {
       private readonly callback: (
-        entries: { isIntersecting: boolean }[]
+        entries: { isIntersecting: boolean }[],
       ) => void;
       constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
         this.callback = callback;
@@ -66,12 +66,12 @@ beforeEach(() => {
         this.callback([{ isIntersecting: true }]);
       }
       disconnect = disconnect;
-    }
+    },
   );
   vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(480);
   vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(360);
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(0, 0, 480, 360)
+    new DOMRect(0, 0, 480, 360),
   );
   const noop = () => undefined;
   const ctx = {
@@ -101,7 +101,7 @@ beforeEach(() => {
     translate,
   };
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
-    ctx as unknown as CanvasRenderingContext2D
+    ctx as unknown as CanvasRenderingContext2D,
   );
 });
 
@@ -142,7 +142,7 @@ it("warps a printed texture under pointer pressure and cancels the cloth simulat
   frame();
   expect(draw).toHaveBeenCalled();
   expect(transform.mock.calls.some(([, skew]) => Math.abs(skew) > 0.01)).toBe(
-    true
+    true,
   );
   expect(transform.mock.calls.flat().every(Number.isFinite)).toBe(true);
   unmount();
@@ -191,7 +191,7 @@ it("renders a bounded rotation while dragging and coasts on release", () => {
 it("moves depth layers only while playback is enabled", () => {
   const images = ["/a.webp", "/b.webp"];
   const { container, rerender, unmount } = render(
-    <BokehFlight images={images} />
+    <BokehFlight images={images} />,
   );
   const img = container.querySelector<HTMLElement>("[data-flight]");
   if (!img) {
@@ -203,7 +203,7 @@ it("moves depth layers only while playback is enabled", () => {
   expect(img.style.transform).not.toBe(initial);
   fireEvent.pointerLeave(img);
   rerender(
-    <BokehFlight images={images} paused interactive={false} focus={0.4} />
+    <BokehFlight images={images} paused interactive={false} focus={0.4} />,
   );
   const paused = img.style.transform;
   frame();

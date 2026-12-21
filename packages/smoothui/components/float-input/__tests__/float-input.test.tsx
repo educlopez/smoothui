@@ -29,7 +29,7 @@ describe("FloatInput", () => {
         ref={ref}
         required
         type="email"
-      />
+      />,
     );
     const field = getByRole("textbox", { name: "Email" });
     expect(ref.current).toBe(field);

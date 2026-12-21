@@ -59,7 +59,7 @@ const drawing = {
 
 const fakeContexts = (webgl: boolean) => {
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(((
-    kind: string
+    kind: string,
   ) => {
     if (kind === "2d") {
       return drawing;
@@ -115,7 +115,7 @@ describe("auditorium rendering", () => {
     }
     expect(drawing.drawImage).toHaveBeenCalled();
     expect(
-      drawing.lineTo.mock.calls.every((args) => args.every(Number.isFinite))
+      drawing.lineTo.mock.calls.every((args) => args.every(Number.isFinite)),
     ).toBe(true);
     expect(mountAuditorium(canvas, canvas, colors)).toBeNull();
   });
@@ -126,7 +126,7 @@ describe("auditorium rendering", () => {
     const renderer = mountAuditorium(
       canvas,
       createArtwork("Afterlight", colors),
-      colors
+      colors,
     );
     if (!renderer) {
       throw new Error("Missing mock WebGL renderer");
@@ -139,8 +139,8 @@ describe("auditorium rendering", () => {
     const above = lens.position.y;
     expect(
       scene.children.some(
-        (node) => node instanceof InstancedMesh && node.count === 96
-      )
+        (node) => node instanceof InstancedMesh && node.count === 96,
+      ),
     ).toBe(true);
     renderer.render(640, 500, 1, 1, 0, pair);
     expect(lens.position.y).toBeLessThan(above);
@@ -164,7 +164,12 @@ describe("auditorium rendering", () => {
     const camera = signal();
     const look = signal();
     const { container, unmount } = render(
-      <Cinema camera={camera} look={look} selection={pair} title="Afterlight" />
+      <Cinema
+        camera={camera}
+        look={look}
+        selection={pair}
+        title="Afterlight"
+      />,
     );
     const host = container.firstElementChild;
     if (!host) {
@@ -175,13 +180,13 @@ describe("auditorium rendering", () => {
       clientWidth: { value: 500 },
     });
     expect(
-      host.querySelector('[data-cinema-renderer="canvas2d"]')
+      host.querySelector('[data-cinema-renderer="canvas2d"]'),
     ).not.toBeNull();
     expect(gpu.render).not.toHaveBeenCalled();
     act(() => camera.set(1));
     await waitFor(() => {
       expect(
-        host.querySelector('[data-cinema-renderer="webgl"]')
+        host.querySelector('[data-cinema-renderer="webgl"]'),
       ).not.toBeNull();
     });
     const canvas = host.querySelector("canvas");
@@ -190,12 +195,12 @@ describe("auditorium rendering", () => {
     }
     fireEvent(canvas, new Event("webglcontextlost"));
     expect(
-      host.querySelector('[data-cinema-renderer="canvas2d"]')
+      host.querySelector('[data-cinema-renderer="canvas2d"]'),
     ).not.toBeNull();
     const before = drawing.drawImage.mock.calls.length;
     act(() => look.set(0.75));
     await waitFor(() =>
-      expect(drawing.drawImage.mock.calls.length).toBeGreaterThan(before)
+      expect(drawing.drawImage.mock.calls.length).toBeGreaterThan(before),
     );
     unmount();
     expect(camera.listeners.size).toBe(0);

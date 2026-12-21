@@ -68,7 +68,7 @@ export default function StepLayersDemo() {
     }
     const timer = window.setInterval(
       () => setActive((value) => (value + 1) % steps.length),
-      1550
+      1550,
     );
     return () => window.clearInterval(timer);
   }, [reduced]);

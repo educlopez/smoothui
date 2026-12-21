@@ -44,10 +44,10 @@ describe("interface sound scopes", () => {
       return now;
     });
     vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(
-      () => undefined
+      () => undefined,
     );
     vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (
-      this: HTMLMediaElement
+      this: HTMLMediaElement,
     ) {
       heard.push({ rate: this.playbackRate, src: new URL(this.src).pathname });
       return Promise.resolve();
@@ -66,7 +66,7 @@ describe("interface sound scopes", () => {
           <button type="button">Action</button>
           <Preview />
         </SoundScope>
-      </InterfaceSoundProvider>
+      </InterfaceSoundProvider>,
     );
     fireEvent.click(screen.getByText("Action"));
     expect(heard).toHaveLength(0);
@@ -78,7 +78,7 @@ describe("interface sound scopes", () => {
         <SoundScope>
           <button type="button">Action</button>
         </SoundScope>
-      </InterfaceSoundProvider>
+      </InterfaceSoundProvider>,
     );
     fireEvent.click(screen.getByText("Action"));
     fireEvent.click(screen.getByText("Action"));
@@ -118,7 +118,7 @@ describe("interface sound scopes", () => {
             {createPortal(<button type="button">Portal</button>, document.body)}
           </SoundScope>
         </SoundScope>
-      </InterfaceSoundProvider>
+      </InterfaceSoundProvider>,
     );
 
     for (const name of [
@@ -151,7 +151,7 @@ describe("interface sound scopes", () => {
         <SoundScope>
           <input defaultValue="40" type="range" aria-label="Level" />
         </SoundScope>
-      </InterfaceSoundProvider>
+      </InterfaceSoundProvider>,
     );
     const control = screen.getByRole<HTMLInputElement>("slider", {
       name: "Level",
@@ -199,7 +199,7 @@ describe("interface sound scopes", () => {
             Accept
           </button>
         </SoundScope>
-      </InterfaceSoundProvider>
+      </InterfaceSoundProvider>,
     );
     const node = screen.getByText("Move");
     fireEvent.pointerDown(node, {

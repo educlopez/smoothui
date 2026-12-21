@@ -100,11 +100,11 @@ function BarWhiskerImpl({
         toFiniteNumber(row[lowKey]) ?? Number.NaN,
         toFiniteNumber(row[highKey]) ?? Number.NaN,
       ]),
-    [chart.data, lowKey, highKey]
+    [chart.data, lowKey, highKey],
   );
   const tweened = useTweenedNumbers(
     target,
-    animate ? chart.motion.replace : { ...chart.motion.replace, duration: 0 }
+    animate ? chart.motion.replace : { ...chart.motion.replace, duration: 0 },
   );
   if (chart.stacked) {
     return null;
@@ -203,7 +203,7 @@ function BarWhiskerImpl({
 const BarWhiskerMarked: WithExtent<typeof BarWhiskerImpl> = BarWhiskerImpl;
 BarWhiskerMarked.barExtentKeys = (props) =>
   [props.lowKey, props.highKey, props.outliersKey].filter(
-    (k): k is string => typeof k === "string"
+    (k): k is string => typeof k === "string",
   );
 
 /** A line between two values on each bar, with caps: error bars, intervals, box plot whiskers and outliers. */
@@ -256,11 +256,11 @@ function BarTickImpl({
   const progressOf = useOverlayProgress(animate);
   const target = React.useMemo(
     () => chart.data.map((row) => toFiniteNumber(row[valueKey]) ?? Number.NaN),
-    [chart.data, valueKey]
+    [chart.data, valueKey],
   );
   const tweened = useTweenedNumbers(
     target,
-    animate ? chart.motion.replace : { ...chart.motion.replace, duration: 0 }
+    animate ? chart.motion.replace : { ...chart.motion.replace, duration: 0 },
   );
   if (chart.stacked) {
     return null;

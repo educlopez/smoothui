@@ -276,7 +276,7 @@ export default function Footer({
     <footer
       className={cn(
         "relative z-30 overflow-hidden pb-20 md:pb-24",
-        landing ? "border-border border-t bg-card" : "bg-background"
+        landing ? "border-border border-t bg-card" : "bg-background",
       )}
     >
       {landing ? (
@@ -399,7 +399,7 @@ export function FooterBody({
           <div
             className={cn(
               "grid gap-8 sm:grid-cols-3 md:col-span-3",
-              compact && "grid-cols-2"
+              compact && "grid-cols-2",
             )}
           >
             <LinkColumn column={navigateColumn} />
@@ -438,7 +438,7 @@ export function FooterBody({
       <div
         className={cn(
           contentWidth,
-          "flex flex-wrap items-center justify-between gap-4 pt-14"
+          "flex flex-wrap items-center justify-between gap-4 pt-14",
         )}
       >
         <p className="text-muted-foreground text-sm">

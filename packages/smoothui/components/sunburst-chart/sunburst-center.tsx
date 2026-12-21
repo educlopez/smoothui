@@ -54,7 +54,7 @@ function SunburstCenterImpl({
   );
   const shared = cn(
     "flex flex-col items-center justify-center rounded-full text-center",
-    className
+    className,
   );
   return (
     <div
@@ -68,7 +68,7 @@ function SunburstCenterImpl({
           onClick={() => sun.zoomTo(parent.id)}
           className={cn(
             shared,
-            "pointer-events-auto bg-card transition-colors duration-(--motion-hover-duration) ease-(--motion-hover-easing) hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+            "pointer-events-auto bg-card transition-colors duration-(--motion-hover-duration) ease-(--motion-hover-easing) hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
           )}
           style={{ height: diameter, width: diameter }}
         >

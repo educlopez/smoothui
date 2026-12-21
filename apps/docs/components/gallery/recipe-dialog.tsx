@@ -28,7 +28,7 @@ function Snippet({ value, title }: { value: string; title: string }) {
           type="button"
           className={cn(
             iconButton,
-            "w-auto gap-1.5 px-3 [grid-auto-flow:column]"
+            "w-auto gap-1.5 px-3 [grid-auto-flow:column]",
           )}
           aria-label={`Copy ${title}`}
           onClick={async () => {

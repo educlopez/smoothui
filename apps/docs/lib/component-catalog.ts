@@ -25,7 +25,7 @@ const toPascalCase = (kebab: string): string =>
 
 /** Read and parse a package.json file, returning null on failure */
 const readPackageJson = async (
-  dir: string
+  dir: string,
 ): Promise<Record<string, unknown> | null> => {
   try {
     const raw = await readFile(join(dir, "package.json"), "utf-8");
@@ -43,7 +43,7 @@ const countProps = async (dir: string): Promise<number> => {
   try {
     const files = (await readdir(dir)).filter((file) => file.endsWith(".tsx"));
     const contents = await Promise.all(
-      files.map((file) => readFile(join(dir, file), "utf-8"))
+      files.map((file) => readFile(join(dir, file), "utf-8")),
     );
     let total = 0;
 
@@ -100,7 +100,7 @@ const INSTALLER_FIELD = /^installer:\s*(\S+)\s*$/m;
 const listDocumentedComponents = async (): Promise<Set<string>> => {
   const componentsDir = join(process.cwd(), "content", "docs", "components");
   const files = (await readdir(componentsDir)).filter(
-    (file) => file.endsWith(".mdx") && file !== "index.mdx"
+    (file) => file.endsWith(".mdx") && file !== "index.mdx",
   );
 
   const names = await Promise.all(
@@ -108,7 +108,7 @@ const listDocumentedComponents = async (): Promise<Set<string>> => {
       const body = await readFile(join(componentsDir, file), "utf-8");
 
       return INSTALLER_FIELD.exec(body)?.[1] ?? file.replace(MDX_EXTENSION, "");
-    })
+    }),
   );
 
   return new Set(names);
@@ -133,7 +133,7 @@ const listComponentDirs = async (): Promise<string[]> => {
   return entries
     .filter(
       (e) =>
-        e.isDirectory() && !e.name.startsWith(".") && documented.has(e.name)
+        e.isDirectory() && !e.name.startsWith(".") && documented.has(e.name),
     )
     .map((e) => e.name);
 };
@@ -143,7 +143,7 @@ const listComponentDirs = async (): Promise<string[]> => {
  * Returns null if the directory does not contain a valid package.json.
  */
 const buildComponentMeta = async (
-  name: string
+  name: string,
 ): Promise<ComponentMeta | null> => {
   const dir = join(COMPONENTS_DIR, name);
   const pkg = await readPackageJson(dir);
@@ -158,7 +158,8 @@ const buildComponentMeta = async (
   // Extract npm dependencies (filter workspace/peer deps)
   const deps = (pkg.dependencies ?? {}) as Record<string, string>;
   const filteredDeps = Object.keys(deps).filter(
-    (dep) => !dep.startsWith("@repo/") && dep !== "react" && dep !== "react-dom"
+    (dep) =>
+      !dep.startsWith("@repo/") && dep !== "react" && dep !== "react-dom",
   );
 
   // Extract registry dependencies (other smoothui components)
@@ -218,7 +219,7 @@ const PREVIEW_TAG = /<Preview\s+path="([^"]+)"/g;
 const listBlockDocPages = async (): Promise<Map<string, string>> => {
   const blocksDir = join(process.cwd(), "content", "docs", "blocks");
   const files = (await readdir(blocksDir)).filter(
-    (file) => file.endsWith(".mdx") && file !== "index.mdx"
+    (file) => file.endsWith(".mdx") && file !== "index.mdx",
   );
   const pages = new Map<string, string>();
 
@@ -230,7 +231,7 @@ const listBlockDocPages = async (): Promise<Map<string, string>> => {
       for (const match of body.matchAll(PREVIEW_TAG)) {
         pages.set(match[1], slug);
       }
-    })
+    }),
   );
 
   return pages;
@@ -248,7 +249,7 @@ const listBlockDirs = async (): Promise<string[]> => {
   const categories = (
     await readdir(BLOCKS_DIR, { withFileTypes: true })
   ).filter(
-    (e) => e.isDirectory() && !e.name.startsWith(".") && e.name !== "shared"
+    (e) => e.isDirectory() && !e.name.startsWith(".") && e.name !== "shared",
   );
 
   const nested = await Promise.all(
@@ -260,7 +261,7 @@ const listBlockDirs = async (): Promise<string[]> => {
       return entries
         .filter((e) => e.isDirectory() && !e.name.startsWith("."))
         .map((e) => join(category.name, e.name));
-    })
+    }),
   );
 
   return nested.flat();
@@ -288,14 +289,14 @@ const detectBlockComponents = async (dir: string): Promise<string[]> => {
   try {
     const files = (await readdir(dir)).filter((file) => file.endsWith(".tsx"));
     const contents = await Promise.all(
-      files.map((file) => readFile(join(dir, file), "utf-8"))
+      files.map((file) => readFile(join(dir, file), "utf-8")),
     );
     const components = new Set<string>();
 
     for (const content of contents) {
       // Match imports from relative sibling component dirs: from "../component-name"
       const matches = Array.from(
-        content.matchAll(/from\s+["']\.\.\/([a-z-]+)["']/g)
+        content.matchAll(/from\s+["']\.\.\/([a-z-]+)["']/g),
       );
       for (const match of matches) {
         if (match[1]) {
@@ -315,7 +316,7 @@ const detectBlockComponents = async (dir: string): Promise<string[]> => {
  */
 const buildBlockMeta = async (
   relativePath: string,
-  docPages: Map<string, string>
+  docPages: Map<string, string>,
 ): Promise<BlockMeta | null> => {
   const dir = join(BLOCKS_DIR, relativePath);
   const pkg = await readPackageJson(dir);
@@ -339,7 +340,8 @@ const buildBlockMeta = async (
 
   const deps = (pkg.dependencies ?? {}) as Record<string, string>;
   const filteredDeps = Object.keys(deps).filter(
-    (dep) => !dep.startsWith("@repo/") && dep !== "react" && dep !== "react-dom"
+    (dep) =>
+      !dep.startsWith("@repo/") && dep !== "react" && dep !== "react-dom",
   );
 
   const components = await detectBlockComponents(dir);
@@ -374,7 +376,7 @@ export const getBlockCatalog = cache(async (): Promise<BlockMeta[]> => {
     listBlockDocPages(),
   ]);
   const results = await Promise.all(
-    dirs.map((dir) => buildBlockMeta(dir, docPages))
+    dirs.map((dir) => buildBlockMeta(dir, docPages)),
   );
 
   return results

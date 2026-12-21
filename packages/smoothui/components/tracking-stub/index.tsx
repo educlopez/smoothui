@@ -108,7 +108,7 @@ export default function TrackingStub({
     delta: Point,
     loose?: Loose,
     commit = false,
-    velocity = REST
+    velocity = REST,
   ) {
     setPulling(false);
     if (reduce) {
@@ -126,7 +126,7 @@ export default function TrackingStub({
           const k = (1 - t) ** 3;
           setView({ ...INITIAL, delta: { x: delta.x * k, y: delta.y * k } });
         },
-        () => setView(INITIAL)
+        () => setView(INITIAL),
       );
       return;
     }
@@ -134,7 +134,7 @@ export default function TrackingStub({
     animate(
       exit.duration,
       (t) => setView({ ...exit.frame(t), removed: false }),
-      detached
+      detached,
     );
   }
 
@@ -188,7 +188,7 @@ export default function TrackingStub({
       g.delta,
       g.loose,
       Boolean(g.loose || (!cancelled && peel(g.delta).progress >= THRESHOLD)),
-      cancelled ? REST : releaseVelocity(g.samples, performance.now())
+      cancelled ? REST : releaseVelocity(g.samples, performance.now()),
     );
   }
 
@@ -203,7 +203,7 @@ export default function TrackingStub({
       {...props}
       className={cn(
         "relative isolate mx-auto aspect-[4/3] w-full max-w-[43rem]",
-        className
+        className,
       )}
       data-stub={state}
       data-stub-progress={geometry.progress.toFixed(3)}

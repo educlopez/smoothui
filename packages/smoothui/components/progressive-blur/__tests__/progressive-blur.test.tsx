@@ -10,14 +10,14 @@ describe("ProgressiveBlur", () => {
     const { container } = render(
       <ProgressiveBlur>
         <p>Content above the blur</p>
-      </ProgressiveBlur>
+      </ProgressiveBlur>,
     );
     expect(container).toBeInTheDocument();
   });
 
   it("renders a radial direction without throwing", () => {
     const { container } = render(
-      <ProgressiveBlur direction="radial" layers={4} />
+      <ProgressiveBlur direction="radial" layers={4} />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -31,12 +31,12 @@ describe("ProgressiveBlur", () => {
       scrollHeight: { value: 400 },
     });
     const { container } = render(
-      <ProgressiveBlur direction="auto" scrollRef={scroll} />
+      <ProgressiveBlur direction="auto" scrollRef={scroll} />,
     );
     const active = () =>
       Array.from(
         container.querySelectorAll<HTMLElement>("[data-progressive-blur-edge]"),
-        (edge) => edge.dataset.progressiveBlurEdge
+        (edge) => edge.dataset.progressiveBlurEdge,
       );
     expect(active()).toEqual(["bottom"]);
     viewport.scrollTop = 90;
@@ -51,7 +51,7 @@ describe("ProgressiveBlur", () => {
     const { container } = render(
       <ProgressiveBlur>
         <p>Content above the blur</p>
-      </ProgressiveBlur>
+      </ProgressiveBlur>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

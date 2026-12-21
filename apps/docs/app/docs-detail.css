@@ -180,8 +180,7 @@ div.reading-veil {
   --docs-panel-inset: 0.25rem;
   --docs-panel-radius: var(--radius);
   --docs-control-radius: calc(
-    var(--docs-panel-radius) -
-    var(--docs-panel-inset)
+    var(--docs-panel-radius) - var(--docs-panel-inset)
   );
   --docs-hairline: var(--color-border);
   font-family: var(--font-allo), system-ui, sans-serif;
@@ -488,13 +487,13 @@ div.reading-veil {
   background:
     linear-gradient(var(--wash), var(--wash)) padding-box,
     linear-gradient(
-      125deg,
-      var(--edge) 8%,
-      var(--glint) 32%,
-      var(--edge) 62%,
-      var(--glint) 92%
-    )
-    border-box;
+        125deg,
+        var(--edge) 8%,
+        var(--glint) 32%,
+        var(--edge) 62%,
+        var(--glint) 92%
+      )
+      border-box;
 }
 
 .docs-change-badge[data-change="Updated"] {

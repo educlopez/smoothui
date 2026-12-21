@@ -92,7 +92,7 @@ export default function FocusImage({
         type="button"
         className={cn(
           "focus-ring aspect-[2.28] w-full max-w-xl cursor-zoom-in overflow-hidden rounded-xl outline-none",
-          className
+          className,
         )}
         onClick={show}
         aria-haspopup="dialog"

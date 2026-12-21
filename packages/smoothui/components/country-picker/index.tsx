@@ -103,7 +103,7 @@ const buildRows = (
   countries: Country[],
   query: string,
   recent: string[] | undefined,
-  groupBy: boolean
+  groupBy: boolean,
 ): Row[] => {
   const trimmedQuery = query.trim();
   const filtered = trimmedQuery
@@ -189,7 +189,7 @@ const CountryOption = ({
       className={cn(
         "state-transition mx-1 flex min-h-10 cursor-pointer items-center gap-3 rounded-sm px-2 text-sm",
         highlighted && "bg-muted",
-        selected && "font-semibold"
+        selected && "font-semibold",
       )}
       id={id}
       onClick={onSelect}
@@ -267,8 +267,8 @@ const CountryPicker = ({
       if (event.key === "Tab" && dialogRef.current) {
         const focusableElements = Array.from(
           dialogRef.current.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          )
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          ),
         );
         const [firstElement] = focusableElements;
         const lastElement = focusableElements.at(-1);
@@ -291,15 +291,15 @@ const CountryPicker = ({
 
   const rows = useMemo(
     () => buildRows(countries, query, recent, groupBy),
-    [countries, query, recent, groupBy]
+    [countries, query, recent, groupBy],
   );
 
   const optionRows = useMemo(
     () =>
       rows.filter(
-        (row): row is Row & { kind: "option" } => row.kind === "option"
+        (row): row is Row & { kind: "option" } => row.kind === "option",
       ),
-    [rows]
+    [rows],
   );
 
   const clampedHighlightedIndex =
@@ -344,7 +344,7 @@ const CountryPicker = ({
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setHighlightedIndex((index) =>
-        Math.min(index + 1, optionRows.length - 1)
+        Math.min(index + 1, optionRows.length - 1),
       );
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
@@ -511,7 +511,7 @@ const CountryPicker = ({
                           onSelect={() => handleSelect(row.country)}
                           selected={value === row.country.code}
                         />
-                      )
+                      ),
                     )}
                     {bottomPadding > 0 ? (
                       <div

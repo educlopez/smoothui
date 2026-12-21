@@ -48,11 +48,11 @@ const BARS = BAR_WIDTHS.reduce<{ width: number; x: number }[]>(
     bars.push({ width, x });
     return bars;
   },
-  []
+  [],
 );
 const WIDTH = BARS.reduce(
   (width, bar) => Math.max(width, bar.x + bar.width),
-  0
+  0,
 );
 
 function ScanFeedback({
@@ -121,7 +121,7 @@ export default function BarcodeScan({
     ).getBoundingClientRect();
     if (box.height) {
       position.set(
-        Math.max(0, Math.min(1, (event.clientY - box.top) / box.height))
+        Math.max(0, Math.min(1, (event.clientY - box.top) / box.height)),
       );
     }
   };
@@ -141,7 +141,7 @@ export default function BarcodeScan({
       {...props}
       className={cn(
         "focus-ring relative isolate inline-flex max-w-full cursor-crosshair items-stretch gap-[.13em] rounded-sm outline-none disabled:cursor-not-allowed",
-        className
+        className,
       )}
       data-barcode-scan=""
       onBlur={(event) => {

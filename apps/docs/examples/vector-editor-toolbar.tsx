@@ -225,7 +225,7 @@ const clampNumber = (
   raw: string,
   fallback: number,
   min: number,
-  max: number
+  max: number,
 ) => {
   const parsed = Number.parseFloat(raw);
   if (!Number.isFinite(parsed)) {
@@ -292,7 +292,7 @@ export default function VectorEditorToolbarDemo() {
       setSelectedId(id);
       setPenPoints([]);
     },
-    [activeTool, penPoints, style.fill, style.strokeWidth]
+    [activeTool, penPoints, style.fill, style.strokeWidth],
   );
 
   // Canvas-level keys. Editable targets are skipped so typing a stroke width
@@ -319,7 +319,7 @@ export default function VectorEditorToolbarDemo() {
       ) {
         event.preventDefault();
         setShapes((previous) =>
-          previous.filter((shape) => shape.id !== selectedId)
+          previous.filter((shape) => shape.id !== selectedId),
         );
         setSelectedId(null);
       }
@@ -354,7 +354,7 @@ export default function VectorEditorToolbarDemo() {
     const matrix = event.currentTarget.getScreenCTM();
     if (matrix) {
       return new DOMPoint(event.clientX, event.clientY).matrixTransform(
-        matrix.inverse()
+        matrix.inverse(),
       );
     }
     const rect = event.currentTarget.getBoundingClientRect();
@@ -443,8 +443,8 @@ export default function VectorEditorToolbarDemo() {
                 dx: draft.start.x + (point.x - draft.origin.x),
                 dy: draft.start.y + (point.y - draft.origin.y),
               }
-            : shape
-        )
+            : shape,
+        ),
       );
     }
   };
@@ -465,8 +465,8 @@ export default function VectorEditorToolbarDemo() {
     if (selectedId) {
       setShapes((previous) =>
         previous.map((shape) =>
-          shape.id === selectedId ? { ...shape, ...patch } : shape
-        )
+          shape.id === selectedId ? { ...shape, ...patch } : shape,
+        ),
       );
     }
   };
@@ -567,7 +567,7 @@ export default function VectorEditorToolbarDemo() {
                 event.target.value,
                 activeStyle.strokeWidth,
                 1,
-                MAX_STROKE_WIDTH
+                MAX_STROKE_WIDTH,
               ),
             })
           }
@@ -588,7 +588,7 @@ export default function VectorEditorToolbarDemo() {
                   event.target.value,
                   activeStyle.radius,
                   0,
-                  MAX_CORNER_RADIUS
+                  MAX_CORNER_RADIUS,
                 ),
               })
             }
@@ -657,7 +657,7 @@ export default function VectorEditorToolbarDemo() {
           aria-label="Vector canvas"
           className={cn(
             "absolute inset-0 h-full w-full",
-            (activeTool === "move" || isShapeTool) && "touch-none"
+            (activeTool === "move" || isShapeTool) && "touch-none",
           )}
           onPointerCancel={() => setDraft({ kind: "none" })}
           onPointerDown={handlePointerDown}

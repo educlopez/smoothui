@@ -158,7 +158,7 @@ export default function FolderCascade({
     <div
       className={cn(
         "relative h-[18rem] w-full max-w-[43rem] overflow-hidden rounded-xl border border-border bg-muted/40",
-        className
+        className,
       )}
       ref={surface}
       onKeyDown={(event) => {
@@ -196,7 +196,7 @@ export default function FolderCascade({
           aria-label={`Move ${file}`}
           className={cn(
             "focus-ring absolute top-29 right-3 flex w-20 touch-none select-none flex-col items-center rounded-lg p-2 text-center text-[10px] text-foreground outline-none hover:bg-primary",
-            dragging && "opacity-25"
+            dragging && "opacity-25",
           )}
           onClick={(event) => {
             if (!event.detail) {
@@ -254,7 +254,7 @@ export default function FolderCascade({
             finish(
               dragging && target !== undefined
                 ? destination(parse(target))
-                : undefined
+                : undefined,
             );
           }}
           ref={source}
@@ -298,13 +298,13 @@ export default function FolderCascade({
                         <button
                           aria-expanded={
                             Boolean(
-                              child.children?.length || child.files?.length
+                              child.children?.length || child.files?.length,
                             ) && selected === index
                           }
                           className={cn(
                             "focus-ring flex min-h-7 w-full min-w-0 items-center gap-0.5 rounded px-1 text-left text-[10px] outline-none hover:bg-primary",
                             selected === index &&
-                              "bg-primary text-primary-foreground"
+                              "bg-primary text-primary-foreground",
                           )}
                           data-folder-path={indices.join(".")}
                           key={child.name}

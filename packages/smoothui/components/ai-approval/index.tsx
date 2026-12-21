@@ -69,7 +69,7 @@ const AIApproval = ({
     <motion.div
       className={cn(
         "w-full rounded-xl border border-border bg-background p-3.5",
-        className
+        className,
       )}
       layout={!shouldReduceMotion}
       transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
@@ -92,7 +92,7 @@ const AIApproval = ({
                 "flex items-center gap-2 rounded-lg px-3 py-2 text-sm",
                 chosen.destructive
                   ? "bg-destructive/10 text-destructive"
-                  : "bg-foreground text-background"
+                  : "bg-foreground text-background",
               )}
               initial={
                 shouldReduceMotion
@@ -134,7 +134,7 @@ const AIApproval = ({
                     "flex w-full cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
                     option.destructive
                       ? "border-destructive/30 text-destructive hover:bg-destructive/10"
-                      : "border-border text-foreground hover:bg-muted"
+                      : "border-border text-foreground hover:bg-muted",
                   )}
                   initial={
                     shouldReduceMotion

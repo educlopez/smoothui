@@ -64,7 +64,7 @@ function GanttGridImpl({
   for (const tier of [...tiers].sort(
     (a, b) =>
       ["quarter", "month", "week", "day"].indexOf(a) -
-      ["quarter", "month", "week", "day"].indexOf(b)
+      ["quarter", "month", "week", "day"].indexOf(b),
   )) {
     const opacity =
       tier === "month" || tier === "quarter"
@@ -78,7 +78,7 @@ function GanttGridImpl({
       horizon.start,
       horizon.end,
       today,
-      weekStartsOn
+      weekStartsOn,
     )) {
       if (seen.has(tick.day)) {
         continue;
@@ -165,7 +165,7 @@ function GanttGridImpl({
                   stroke={paint}
                 />
               );
-            }
+            },
           )
         : null}
     </g>
@@ -213,7 +213,7 @@ function GanttWeekendsImpl({
   const { horizon, x, today, dayWidth, rowsHeight } = chart;
   const fade = Math.min(
     1,
-    Math.max(0, (dayWidth - minDayWidth) / Math.max(1, minDayWidth))
+    Math.max(0, (dayWidth - minDayWidth) / Math.max(1, minDayWidth)),
   );
   if (fade <= 0) {
     return null;

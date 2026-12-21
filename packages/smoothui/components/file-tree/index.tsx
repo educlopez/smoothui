@@ -61,7 +61,7 @@ const flattenVisible = (
   nodes: FileTreeItem[],
   expandedSet: Set<string>,
   level: number,
-  parentId: string | null
+  parentId: string | null,
 ): FlatNode[] => {
   const result: FlatNode[] = [];
   for (const node of nodes) {
@@ -73,7 +73,7 @@ const flattenVisible = (
       expandedSet.has(node.id)
     ) {
       result.push(
-        ...flattenVisible(node.children, expandedSet, level + 1, node.id)
+        ...flattenVisible(node.children, expandedSet, level + 1, node.id),
       );
     }
   }
@@ -172,7 +172,7 @@ const FileTreeRow = ({
           "state-transition flex min-h-10 cursor-pointer items-center gap-1.5 rounded-md px-2 py-1",
           isSelected
             ? "bg-primary font-medium text-primary-foreground"
-            : "hover:bg-muted"
+            : "hover:bg-muted",
         )}
         data-file-tree-row=""
         style={{ paddingInlineStart: level * indent }}
@@ -207,7 +207,7 @@ const FileTreeRow = ({
           aria-hidden={isOpen ? undefined : "true"}
           className={cn(
             "grid transition-[grid-template-rows] duration-250 ease-out motion-reduce:transition-none",
-            isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+            isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
           )}
           inert={!isOpen}
         >
@@ -216,7 +216,7 @@ const FileTreeRow = ({
             className={cn(
               "relative min-h-0 overflow-hidden",
               showLines &&
-                "before:absolute before:inset-y-0 before:w-px before:bg-border before:[inset-inline-start:var(--tree-guide)]"
+                "before:absolute before:inset-y-0 before:w-px before:bg-border before:[inset-inline-start:var(--tree-guide)]",
             )}
             role="group"
             style={
@@ -262,25 +262,25 @@ const FileTree = ({
   const shouldReduceMotion = Boolean(useReducedMotion());
   const isExpandedControlled = expandedProp !== undefined;
   const [internalExpanded, setInternalExpanded] = useState<string[]>(
-    defaultExpanded ?? []
+    defaultExpanded ?? [],
   );
   const expandedList = isExpandedControlled ? expandedProp : internalExpanded;
   const expandedSet = useMemo(() => new Set(expandedList), [expandedList]);
 
   const isSelectedControlled = selectedProp !== undefined;
   const [internalSelected, setInternalSelected] = useState<string | undefined>(
-    undefined
+    undefined,
   );
   const selectedId = isSelectedControlled ? selectedProp : internalSelected;
 
   const flatList = useMemo(
     () => flattenVisible(items, expandedSet, 1, null),
-    [items, expandedSet]
+    [items, expandedSet],
   );
   const [focusedId, setFocusedId] = useState<string | undefined>(undefined);
   const visible = useMemo(
     () => new Set(flatList.map(({ item }) => item.id)),
-    [flatList]
+    [flatList],
   );
   const parents = useMemo(() => {
     const index = new Map<string, string>();
@@ -334,7 +334,7 @@ const FileTree = ({
       setInternalExpanded(next);
       onExpandedChange?.(next);
     },
-    [onExpandedChange]
+    [onExpandedChange],
   );
 
   const toggleExpanded = useCallback(
@@ -347,10 +347,10 @@ const FileTree = ({
       setExpandedList(
         shouldOpen
           ? [...expandedList, id]
-          : expandedList.filter((existing) => existing !== id)
+          : expandedList.filter((existing) => existing !== id),
       );
     },
-    [expandedSet, expandedList, setExpandedList]
+    [expandedSet, expandedList, setExpandedList],
   );
 
   const handleSelect = useCallback(
@@ -359,7 +359,7 @@ const FileTree = ({
       onSelectedChange?.(id);
       setFocusedId(id);
     },
-    [onSelectedChange]
+    [onSelectedChange],
   );
 
   const flatIndexById = useMemo(() => {
@@ -378,7 +378,7 @@ const FileTree = ({
       setFocusedId(id);
       focusItem(id);
     },
-    [focusItem]
+    [focusItem],
   );
 
   const typeahead = useCallback(
@@ -393,7 +393,7 @@ const FileTree = ({
         }
       }
     },
-    [flatList, moveFocusTo]
+    [flatList, moveFocusTo],
   );
 
   const handleKeyDown = useCallback(
@@ -470,7 +470,7 @@ const FileTree = ({
       moveFocusTo,
       handleSelect,
       typeahead,
-    ]
+    ],
   );
 
   return (

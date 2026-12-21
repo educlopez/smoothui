@@ -66,7 +66,7 @@ export function useSoundFloatNav({
                 aria-hidden="true"
                 className={cn(
                   "size-3.5 shrink-0",
-                  collection !== key && "invisible"
+                  collection !== key && "invisible",
                 )}
               />
             </button>

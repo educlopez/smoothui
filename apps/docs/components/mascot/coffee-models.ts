@@ -57,7 +57,7 @@ function cappuccino({ wrap, ball, rod }: Studio, d: number) {
       [83, 109, d * 0.75],
       [76, 54, d * 0.44],
     ],
-    true
+    true,
   );
   for (const [x, y, r] of [
     [-115, 105, 33],
@@ -94,7 +94,7 @@ function espresso({ wrap, plate, ball }: Studio, d: number) {
       [228, 258],
       [194, 294],
       [146, 294],
-    ]
+    ],
   );
   wrap("#422720", [
     [154, 164, d],
@@ -115,7 +115,7 @@ function espresso({ wrap, plate, ball }: Studio, d: number) {
       [124, 140, d - 6],
       [132, 151, d - 3],
     ],
-    true
+    true,
   );
   ball(cream, -27, 119, 0, 39);
   ball(cream, 17, 118, 0, 28);
@@ -136,7 +136,7 @@ function espresso({ wrap, plate, ball }: Studio, d: number) {
       [397, 207, d + 61],
       [413, 120, d + 16],
     ],
-    true
+    true,
   );
 }
 
@@ -160,7 +160,7 @@ function frappuccino({ rod, wrap, ball }: Studio, d: number) {
       [122, 138, d],
       [114, 105, d - 7],
     ],
-    true
+    true,
   );
   wrap(
     cream,
@@ -170,7 +170,7 @@ function frappuccino({ rod, wrap, ball }: Studio, d: number) {
       [64, 91, d - 9],
       [57, 66, d - 17],
     ],
-    true
+    true,
   );
   wrap(
     cream,
@@ -181,7 +181,7 @@ function frappuccino({ rod, wrap, ball }: Studio, d: number) {
       [-13, 11, 11, -11],
       [-21, 3, 3, 1],
     ],
-    true
+    true,
   );
   for (const [x, y, z] of [
     [-109, 153, d * 0.75],
@@ -237,7 +237,7 @@ function macchiato({ plate, wrap, rod }: Studio, d: number) {
           [x - 10, y],
         ],
         s * (d + 1) - 3,
-        s * (d + 1) + 3
+        s * (d + 1) + 3,
       );
     }
   }
@@ -291,7 +291,7 @@ function affogato({ wrap, ball, rod }: Studio, d: number) {
       [420, 110, d],
       [437, 112, d],
     ],
-    true
+    true,
   );
 }
 
@@ -312,7 +312,7 @@ function icedLatte({ wrap, rod, plate }: Studio, d: number) {
         [x - 24, y + 42],
       ],
       -34,
-      35
+      35,
     );
   }
   wrap("#885232", [
@@ -337,7 +337,7 @@ function icedLatte({ wrap, rod, plate }: Studio, d: number) {
       [433, 134, d + 2],
       [452, 131, d],
     ],
-    true
+    true,
   );
 }
 

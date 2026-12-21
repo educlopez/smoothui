@@ -49,7 +49,7 @@ const pigment = (context: CanvasRenderingContext2D, css: string) => {
 function texture(
   width: number,
   height: number,
-  paint: (context: CanvasRenderingContext2D) => void
+  paint: (context: CanvasRenderingContext2D) => void,
 ) {
   const tile = document.createElement("canvas");
   tile.width = width;
@@ -87,7 +87,7 @@ function grainTexture() {
 export function mountAuditorium(
   canvas: HTMLCanvasElement,
   artwork: HTMLCanvasElement,
-  colors: SceneColors
+  colors: SceneColors,
 ) {
   const context = canvas.getContext("webgl2", {
     alpha: false,
@@ -111,18 +111,18 @@ export function mountAuditorium(
   canvasTexture.colorSpace = SRGBColorSpace;
   canvasTexture.anisotropy = Math.min(
     4,
-    renderer.capabilities.getMaxAnisotropy()
+    renderer.capabilities.getMaxAnisotropy(),
   );
   const grain = grainTexture();
   const warm = pigment(
     reader,
-    `color-mix(in srgb,${colors.ink} 76%,${colors.amber})`
+    `color-mix(in srgb,${colors.ink} 76%,${colors.amber})`,
   );
   const neutral = (amount: number) =>
     pigment(reader, `color-mix(in srgb,${colors.ink} ${amount}%,black)`);
   const green = pigment(
     reader,
-    `color-mix(in srgb,${colors.ink} 69%,${colors.green})`
+    `color-mix(in srgb,${colors.ink} 69%,${colors.green})`,
   );
   scene.background = neutral(3);
 
@@ -130,7 +130,7 @@ export function mountAuditorium(
   const place = (
     geometry: BufferGeometry,
     material: Material,
-    locations: Location[]
+    locations: Location[],
   ) => {
     geometries.add(geometry);
     materials.add(material);
@@ -151,7 +151,7 @@ export function mountAuditorium(
     geometry: BufferGeometry,
     material: Material,
     where: Location,
-    parent: Group | Scene = scene
+    parent: Group | Scene = scene,
   ) => {
     geometries.add(geometry);
     materials.add(material);
@@ -251,12 +251,12 @@ export function mountAuditorium(
   place(
     new RoundedBoxGeometry(0.66, 0.78, 0.56, 4, 0.25).scale(1, 1, 0.52),
     upholstery,
-    backs
+    backs,
   );
   place(
     new RoundedBoxGeometry(0.39, 0.49, 0.36, 3, 0.17).scale(1, 1, 0.12),
     seam,
-    inserts
+    inserts,
   );
   place(new RoundedBoxGeometry(0.62, 0.2, 0.66, 3, 0.1), upholstery, cushions);
   place(new RoundedBoxGeometry(0.34, 0.42, 0.37, 2, 0.055), trim, supports);
@@ -272,7 +272,7 @@ export function mountAuditorium(
     new BoxGeometry(12.2, 0.13, 15.1),
     facade,
     { x: 0, y: 5.94, z: 7.55 },
-    ceiling
+    ceiling,
   );
   const bulb = new BoxGeometry(0.066, 0.035, 0.16);
   for (let z = 1.3; z < 14; z += 1.8) {
@@ -319,7 +319,7 @@ export function mountAuditorium(
       ratio: number,
       t: number,
       look: number,
-      pair: Pair
+      pair: Pair,
     ) {
       if (w !== width || h !== height || ratio !== pixelRatio) {
         renderer.setPixelRatio(ratio);
@@ -335,7 +335,7 @@ export function mountAuditorium(
       camera.lookAt(
         camera.position.x + Math.sin(pose.yaw) * Math.cos(pose.pitch),
         camera.position.y - Math.sin(pose.pitch),
-        camera.position.z - Math.cos(pose.yaw) * Math.cos(pose.pitch)
+        camera.position.z - Math.cos(pose.yaw) * Math.cos(pose.pitch),
       );
       camera.updateProjectionMatrix();
       camera.projectionMatrix.elements[9] += (pose.horizon - 0.5) * 2;

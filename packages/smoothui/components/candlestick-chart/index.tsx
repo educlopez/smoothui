@@ -30,8 +30,10 @@ import * as React from "react";
  * Open, high, low and close per period as candles, coloured by rise or fall, with the shared axes, grid and tooltip.
  * Prices or any measure with an opening, a range and a close per period. Choose LineChart for a single closing value.
  */
-export interface CandlestickChartProps
-  extends Omit<CartesianChartProps, "messages"> {
+export interface CandlestickChartProps extends Omit<
+  CartesianChartProps,
+  "messages"
+> {
   /** Replaces any of the English strings: the shared chart ones plus the price names (`open`, `high`, `low`, `close`). */
   messages?: CartesianChartProps["messages"] & Partial<ScatterFamilyMessages>;
 }
@@ -55,12 +57,12 @@ export function CandlestickChart({
       !xDomain && hasContinuousX(rows, xDataKey)
         ? insetXDomain(rows, xDataKey, 0.5)
         : undefined,
-    [xDomain, rows, xDataKey]
+    [xDomain, rows, xDataKey],
   );
   const normalized = React.useMemo(
     () =>
       normalizeScatterFamilyChildren(children, { candleName: messages.close }),
-    [children, messages.close]
+    [children, messages.close],
   );
   return (
     <CartesianChart
@@ -169,7 +171,7 @@ function CandlestickImpl({
   const step = React.useMemo(() => {
     const xs = [
       ...new Set(
-        chart.data.map((_, i) => chart.categoryAt(i)).filter(Number.isFinite)
+        chart.data.map((_, i) => chart.categoryAt(i)).filter(Number.isFinite),
       ),
     ].sort((a, b) => a - b);
     let gap = Number.POSITIVE_INFINITY;
@@ -216,7 +218,7 @@ function CandlestickImpl({
       ) : null}
       {Array.from({ length: n }, (_, i) => {
         const [open, high, low, close] = [0, 1, 2, 3].map(
-          (k) => values[i * 4 + k] ?? target[i * 4 + k]
+          (k) => values[i * 4 + k] ?? target[i * 4 + k],
         );
         if (![open, high, low, close].every(Number.isFinite)) {
           return null;
@@ -297,7 +299,7 @@ export function useCandlestickTooltipRows(
     closeKey?: string;
   } = {},
   /** The same `messages` the chart takes, for the row labels. */
-  overrides?: Partial<ScatterFamilyMessages>
+  overrides?: Partial<ScatterFamilyMessages>,
 ): (point: ChartTooltipPoint) => ChartTooltipRow[] {
   const messages = useScatterFamilyMessages(overrides);
   const {
@@ -325,7 +327,7 @@ export function useCandlestickTooltipRows(
         { color, key: closeKey, label: messages.close, value: close },
       ];
     },
-    [messages, openKey, highKey, lowKey, closeKey]
+    [messages, openKey, highKey, lowKey, closeKey],
   );
 }
 

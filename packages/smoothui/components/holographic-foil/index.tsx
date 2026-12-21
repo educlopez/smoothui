@@ -232,37 +232,37 @@ const ClassicFoil = ({
   const rotateX = useTransform(
     springY,
     [AXIS_MIN, AXIS_MAX],
-    [MAX_TILT_DEG, -MAX_TILT_DEG]
+    [MAX_TILT_DEG, -MAX_TILT_DEG],
   );
   const rotateY = useTransform(
     springX,
     [AXIS_MIN, AXIS_MAX],
-    [-MAX_TILT_DEG, MAX_TILT_DEG]
+    [-MAX_TILT_DEG, MAX_TILT_DEG],
   );
   const hue = useTransform(
     springX,
     [AXIS_MIN, AXIS_MAX],
-    [-material.hueRange, material.hueRange]
+    [-material.hueRange, material.hueRange],
   );
   const foilX = useTransform(
     springX,
     [AXIS_MIN, AXIS_MAX],
-    [`${-FOIL_DRIFT}%`, `${FOIL_DRIFT}%`]
+    [`${-FOIL_DRIFT}%`, `${FOIL_DRIFT}%`],
   );
   const foilY = useTransform(
     springY,
     [AXIS_MIN, AXIS_MAX],
-    [`${-FOIL_DRIFT}%`, `${FOIL_DRIFT}%`]
+    [`${-FOIL_DRIFT}%`, `${FOIL_DRIFT}%`],
   );
   const glareX = useTransform(
     springX,
     [AXIS_MIN, AXIS_MAX],
-    [`${-GLARE_DRIFT}%`, `${GLARE_DRIFT}%`]
+    [`${-GLARE_DRIFT}%`, `${GLARE_DRIFT}%`],
   );
   const glareY = useTransform(
     springY,
     [AXIS_MIN, AXIS_MAX],
-    [`${-GLARE_DRIFT}%`, `${GLARE_DRIFT}%`]
+    [`${-GLARE_DRIFT}%`, `${GLARE_DRIFT}%`],
   );
   const sheenX = useTransform(springX, [AXIS_MIN, AXIS_MAX], ["-18%", "18%"]);
 
@@ -300,7 +300,7 @@ const ClassicFoil = ({
       return;
     }
     setOrientationAccess(
-      typeof api.requestPermission === "function" ? "prompt" : "granted"
+      typeof api.requestPermission === "function" ? "prompt" : "granted",
     );
   }, [shouldReduceMotion, useDeviceOrientation]);
 
@@ -347,7 +347,7 @@ const ClassicFoil = ({
       pointerX.set(clampAxis((event.clientX - rect.left) / rect.width - 0.5));
       pointerY.set(clampAxis((event.clientY - rect.top) / rect.height - 0.5));
     },
-    [pointerX, pointerY]
+    [pointerX, pointerY],
   );
 
   const handlePointerLeave = useCallback(() => {
@@ -398,7 +398,7 @@ const ClassicFoil = ({
     <motion.div
       className={cn(
         "relative isolate overflow-hidden rounded-2xl border border-white/10 bg-[oklch(0.17_0.015_274)] shadow-lg",
-        className
+        className,
       )}
       onPointerLeave={tracksPointer ? handlePointerLeave : undefined}
       onPointerMove={tracksPointer ? handlePointerMove : undefined}

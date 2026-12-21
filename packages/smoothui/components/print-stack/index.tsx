@@ -28,7 +28,7 @@ export default function PrintStack({
       {...props}
       className={cn(
         "relative flex aspect-[1.42] w-full max-w-[500px] items-center justify-center",
-        className
+        className,
       )}
     >
       {prints.map((photo, i) => {

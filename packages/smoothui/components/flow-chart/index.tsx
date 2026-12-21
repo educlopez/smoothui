@@ -16,7 +16,4 @@ export type {
   FlowChartMessages,
   FlowChartMessagesInput,
 } from "./flow-chart-messages";
-export {
-  flowChartMessages,
-  useFlowChartMessages,
-} from "./flow-chart-messages";
+export { flowChartMessages, useFlowChartMessages } from "./flow-chart-messages";

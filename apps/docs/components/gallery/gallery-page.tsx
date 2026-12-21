@@ -102,7 +102,7 @@ export const GalleryPage = ({
   const categories = groups
     ? Object.keys(groups)
     : [...getCategories(), ...(technology ? getChartCategories() : [])].filter(
-        (name) => all.some((item) => item.category === name)
+        (name) => all.some((item) => item.category === name),
       );
   const components = groups
     ? Object.entries(groups).flatMap(([category, slugs]) =>
@@ -112,10 +112,10 @@ export const GalleryPage = ({
               slugs.includes(item.slug) ||
               (category === "Visual" &&
                 item.category === "Transitions" &&
-                item.slug !== "motion-switch")
+                item.slug !== "motion-switch"),
           )
           .sort((a, b) => rank(slugs, a.slug) - rank(slugs, b.slug))
-          .map((item) => ({ ...item, category }))
+          .map((item) => ({ ...item, category })),
       )
     : all;
 

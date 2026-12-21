@@ -29,7 +29,7 @@ type MotionState = ReturnType<typeof useMascotMotion>;
 
 export function useWardrobe(
   { dressed: interactive, visible, reduced }: MotionState,
-  preview?: Preview
+  preview?: Preview,
 ) {
   const dressed =
     visible && !reduced && (preview ? preview.active : interactive);

@@ -30,7 +30,7 @@ const closest = (values: readonly number[], picked: number) =>
   values.reduce(
     (best, next) =>
       Math.abs(next - picked) < Math.abs(best - picked) ? next : best,
-    values[0] ?? 184
+    values[0] ?? 184,
   );
 
 export default function LinkedColumns({
@@ -97,7 +97,7 @@ export default function LinkedColumns({
     <div
       className={cn(
         "relative w-full max-w-[43rem] overflow-hidden rounded-xl border border-border bg-card text-foreground",
-        className
+        className,
       )}
     >
       <div
@@ -147,7 +147,7 @@ export default function LinkedColumns({
                   aria-description={`Shared width: ${picked} pixels. Drag or use Left and Right.`}
                   className={cn(
                     "focus-ring group absolute inset-y-1 -right-3.5 z-10 w-7 cursor-col-resize touch-none rounded-lg outline-none",
-                    holding === index && "z-20"
+                    holding === index && "z-20",
                   )}
                   onKeyDown={(event) => {
                     if (event.key === "Escape") {
@@ -205,7 +205,7 @@ export default function LinkedColumns({
                     aria-hidden="true"
                     className={cn(
                       "state-transition absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-transparent group-hover:bg-foreground/30 group-focus-visible:bg-foreground/50",
-                      holding === index && "bg-brand group-hover:bg-brand"
+                      holding === index && "bg-brand group-hover:bg-brand",
                     )}
                   />
                 </button>

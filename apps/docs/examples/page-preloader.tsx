@@ -62,7 +62,7 @@ export default function PagePreloaderDemo() {
           label="Style"
           onValueChange={(selectedValue) => {
             const next = PAGE_PRELOADER_VARIANTS.find(
-              (item) => item === selectedValue
+              (item) => item === selectedValue,
             );
             if (next) {
               setVariant(next);

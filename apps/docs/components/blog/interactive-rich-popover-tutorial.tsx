@@ -130,7 +130,7 @@ animate={{
 // Helper function to get transition config
 const getTransition = (
   shouldReduceMotion: boolean | null,
-  showSpring: boolean
+  showSpring: boolean,
 ) => {
   if (shouldReduceMotion) {
     return { duration: 0 };
@@ -184,7 +184,7 @@ export function InteractiveRichPopoverTutorial({
           }
         }
       },
-      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 }
+      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 },
     );
 
     for (const ref of stepRefs.current.values()) {
@@ -235,7 +235,7 @@ export function InteractiveRichPopoverTutorial({
                 className={cn(
                   "state-transition relative cursor-pointer scroll-mt-32 rounded-xl p-4",
                   "hover:bg-muted/50",
-                  currentStep === step.id && "bg-muted/30"
+                  currentStep === step.id && "bg-muted/30",
                 )}
                 data-active={currentStep === step.id}
                 data-step={step.id}

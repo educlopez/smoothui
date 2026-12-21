@@ -55,7 +55,7 @@ function usePulseExpired(active: boolean): boolean {
 function lineAreaFill(
   dithered: boolean,
   fill: boolean | string,
-  fillId: string
+  fillId: string,
 ): string | undefined {
   if (dithered) {
     return `url(#${fillId}-dither)`;
@@ -179,7 +179,7 @@ function RadialLineImpl({
     : "";
   const lastIndex = values.reduce<number>(
     (last, v, i) => (v === null ? last : i),
-    -1
+    -1,
   );
   const nowOn = (showNowMarker ?? !closed) && lastIndex >= 0;
   const r = markerRadius ?? Math.min(5, Math.max(2.5, chart.radius * 0.014));
@@ -210,8 +210,8 @@ function RadialLineImpl({
           1,
           Math.max(
             0,
-            (chart.revealProgress * (total + enterDelay) - enterDelay) / total
-          )
+            (chart.revealProgress * (total + enterDelay) - enterDelay) / total,
+          ),
         )
       : chart.revealProgress;
   const clipId = `${chart.chartId}-line-${keyId}`;
@@ -228,7 +228,7 @@ function RadialLineImpl({
         chart,
         series ? dataKey : "",
         1,
-        series ? fadedOpacity : 1
+        series ? fadedOpacity : 1,
       )}
     >
       {enterDelay > 0 || areaFill ? (
@@ -240,7 +240,7 @@ function RadialLineImpl({
                   chart.radius * 2,
                   chart.startAngle,
                   chart.startAngle +
-                    span * (local >= 1 && chart.fullCircle ? 1 : local)
+                    span * (local >= 1 && chart.fullCircle ? 1 : local),
                 )}
               />
             </clipPath>

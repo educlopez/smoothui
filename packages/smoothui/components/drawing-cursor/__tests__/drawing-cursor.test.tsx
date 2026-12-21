@@ -20,7 +20,7 @@ describe("DrawingCursor", () => {
     const { container } = render(
       <DrawingCursor>
         <p>Draw over this area</p>
-      </DrawingCursor>
+      </DrawingCursor>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -30,7 +30,7 @@ describe("DrawingCursor", () => {
     const { container } = render(
       <DrawingCursor>
         <p>Draw over this area</p>
-      </DrawingCursor>
+      </DrawingCursor>,
     );
     expect(container).toBeInTheDocument();
   });
@@ -51,7 +51,7 @@ describe("DrawingCursor draw loop", () => {
     const result = render(
       <DrawingCursor {...props}>
         <p>Draw over this area</p>
-      </DrawingCursor>
+      </DrawingCursor>,
     );
     const host = result.container.firstElementChild as HTMLElement;
     const canvas = result.container.querySelector("canvas");
@@ -71,7 +71,7 @@ describe("DrawingCursor draw loop", () => {
           bubbles: true,
           clientX: x,
           clientY: y,
-        })
+        }),
       );
     });
   };

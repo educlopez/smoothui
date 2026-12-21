@@ -144,7 +144,7 @@ const buildThemeCss = (state: StudioPresetState): string => {
   }
   return `${toCssBlock(cssVars.theme, ":root")}\n\n${toCssBlock(
     cssVars.light,
-    ":root"
+    ":root",
   )}\n\n${toCssBlock(cssVars.dark, ".dark")}`;
 };
 
@@ -155,11 +155,11 @@ const buildThemeCss = (state: StudioPresetState): string => {
 const buildPreviewStyle = (
   palette: ThemePalette,
   mode: PreviewMode,
-  state: StudioPresetState
+  state: StudioPresetState,
 ): Record<string, string> => {
   const scale = tintScale(
     mode === "dark" ? DARK_SCALE : LIGHT_SCALE,
-    state.tint
+    state.tint,
   );
   const destructive = getTheme(`theme-${palette.name}`)?.cssVars?.[mode]
     ?.destructive;
@@ -243,14 +243,14 @@ function StudioSidebar({
   const cssCopy = useCopy();
   const state = useMemo<StudioPresetState>(
     () => ({ accent, font, palette: palette.name, radius, tint }),
-    [accent, font, palette.name, radius, tint]
+    [accent, font, palette.name, radius, tint],
   );
   const presetCode = useMemo(() => encodeStudioPreset(state), [state]);
   const themeCss = useMemo(() => buildThemeCss(state), [state]);
 
   function handleShuffle() {
     const others = THEME_PALETTES.filter(
-      (entry) => entry.name !== palette.name
+      (entry) => entry.name !== palette.name,
     );
     onPalette(others[Math.floor(Math.random() * others.length)]);
   }
@@ -323,7 +323,7 @@ function StudioSidebar({
               "state-transition flex h-7 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md font-medium text-[13px] capitalize",
               mode === entry
                 ? "bg-foreground/10 text-foreground"
-                : "text-muted-foreground"
+                : "text-muted-foreground",
             )}
             key={entry}
             onClick={() => onMode(entry)}
@@ -347,7 +347,7 @@ function StudioSidebar({
               "state-transition flex h-7 flex-1 cursor-pointer items-center justify-center rounded-md font-medium text-[13px]",
               font === option.id
                 ? "bg-foreground/10 text-foreground"
-                : "text-muted-foreground"
+                : "text-muted-foreground",
             )}
             key={option.id}
             onClick={() => onFont(option.id)}
@@ -367,7 +367,7 @@ function StudioSidebar({
               "state-transition flex h-7 flex-1 cursor-pointer items-center justify-center rounded-md font-medium text-[13px]",
               tint === option.id
                 ? "bg-foreground/10 text-foreground"
-                : "text-muted-foreground"
+                : "text-muted-foreground",
             )}
             key={option.id}
             onClick={() => onTint(option.id)}
@@ -421,7 +421,7 @@ function StudioSidebar({
             className="flex cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-[13px] text-foreground transition-colors hover:bg-foreground/5"
             onClick={() =>
               linkCopy.copy(
-                `${window.location.origin}/playground?preset=${presetCode}`
+                `${window.location.origin}/playground?preset=${presetCode}`,
               )
             }
             type="button"
@@ -760,7 +760,7 @@ function LazyDemo({ Demo }: { Demo: ComponentType }) {
           setVisible(false);
         }
       },
-      { rootMargin: LAZY_ROOT_MARGIN }
+      { rootMargin: LAZY_ROOT_MARGIN },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -782,8 +782,9 @@ const BOARD_COLUMNS: (typeof DEMO_CARDS)[] = Array.from(
   { length: BOARD_COLUMN_COUNT },
   (_, columnIndex) =>
     DEMO_CARDS.filter(
-      (_card, cardPosition) => cardPosition % BOARD_COLUMN_COUNT === columnIndex
-    )
+      (_card, cardPosition) =>
+        cardPosition % BOARD_COLUMN_COUNT === columnIndex,
+    ),
 );
 
 function CopyInstallButton({ slug }: { slug: string }) {
@@ -825,7 +826,7 @@ function PreviewCanvas({
       colorScheme: mode,
       fontFamily: fontStack(state.font),
     }),
-    [palette, mode, state]
+    [palette, mode, state],
   );
   const panRef = useRef<HTMLDivElement>(null);
   const panState = useRef({ active: false, left: 0, top: 0, x: 0, y: 0 });
@@ -858,7 +859,7 @@ function PreviewCanvas({
     // Real interactive controls keep full pointer ownership (slider drags).
     if (
       (event.target as HTMLElement).closest(
-        "button, a, input, textarea, select, [contenteditable], [role='tab'], [role='switch'], [role='slider'], [role='checkbox']"
+        "button, a, input, textarea, select, [contenteditable], [role='tab'], [role='switch'], [role='slider'], [role='checkbox']",
       )
     ) {
       return;
@@ -908,13 +909,13 @@ function PreviewCanvas({
       return BOARD_COLUMNS;
     }
     const matches = DEMO_CARDS.filter(({ slug }) =>
-      demoTitle(slug).toLowerCase().includes(normalizedQuery)
+      demoTitle(slug).toLowerCase().includes(normalizedQuery),
     );
     return Array.from({ length: BOARD_COLUMN_COUNT }, (_, columnIndex) =>
       matches.filter(
         (_card, cardPosition) =>
-          cardPosition % BOARD_COLUMN_COUNT === columnIndex
-      )
+          cardPosition % BOARD_COLUMN_COUNT === columnIndex,
+      ),
     );
   }, [normalizedQuery]);
 
@@ -923,7 +924,7 @@ function PreviewCanvas({
       className={cn(
         "min-w-0 flex-1 rounded-2xl bg-secondary text-foreground transition-colors duration-200 lg:rounded-r-none",
         mode === "dark" && "dark",
-        panning ? "cursor-grabbing select-none" : "cursor-grab"
+        panning ? "cursor-grabbing select-none" : "cursor-grab",
       )}
       onPointerCancel={handlePointerEnd}
       onPointerDown={handlePointerDown}
@@ -1004,7 +1005,7 @@ export function ThemeStudio() {
       return;
     }
     const restoredPalette = THEME_PALETTES.find(
-      (entry) => entry.name === restored.palette
+      (entry) => entry.name === restored.palette,
     );
     if (restoredPalette) {
       setPalette(restoredPalette);
@@ -1017,7 +1018,7 @@ export function ThemeStudio() {
 
   const state = useMemo<StudioPresetState>(
     () => ({ accent, font, palette: palette.name, radius, tint }),
-    [accent, font, palette.name, radius, tint]
+    [accent, font, palette.name, radius, tint],
   );
 
   return (

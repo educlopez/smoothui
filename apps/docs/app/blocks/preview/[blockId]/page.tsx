@@ -42,7 +42,7 @@ export default async function BlockPreviewPage({
 
   try {
     const BlockExample = await import(`@docs/examples/${blockId}.tsx`).then(
-      (mod) => mod.default
+      (mod) => mod.default,
     );
 
     if (typeof BlockExample !== "function") {
@@ -91,7 +91,7 @@ export async function generateStaticParams() {
         .filter((file) => file.endsWith(".tsx"))
         .sort()
         .map((file) => ({ blockId: file.replace(TSX_EXTENSION_REGEX, "") })),
-      ({ blockId }) => blockId
+      ({ blockId }) => blockId,
     );
   } catch {
     return [];

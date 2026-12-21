@@ -14,7 +14,7 @@ const weeks: WeekRailDay[][] = [25, 32, 39].map((first, week) =>
       .toISOString()
       .slice(0, 10),
     progress: levels[(week * 7 + day) % levels.length],
-  }))
+  })),
 );
 
 export default function WeekRailDemo() {

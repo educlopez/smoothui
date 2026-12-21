@@ -61,7 +61,7 @@ function createRibbon(palette: ReturnType<typeof readPalette>) {
   map.wrapT = RepeatWrapping;
   const mesh = new Mesh(
     geo,
-    new MeshStandardMaterial({ map, roughness: 0.92, side: DoubleSide })
+    new MeshStandardMaterial({ map, roughness: 0.92, side: DoubleSide }),
   );
   mesh.frustumCulled = false;
   const sample = Array.from({ length: POINTS }, () => new Vector3());
@@ -82,7 +82,7 @@ function createRibbon(palette: ReturnType<typeof readPalette>) {
         tangent
           .subVectors(
             sample[Math.min(SAMPLES, i + 1)],
-            sample[Math.max(0, i - 1)]
+            sample[Math.max(0, i - 1)],
           )
           .normalize();
         face
@@ -121,7 +121,7 @@ export function mountBadge(
   canvas: HTMLCanvasElement,
   control: HTMLButtonElement,
   copy: BadgeCopy,
-  onLost: () => void
+  onLost: () => void,
 ) {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, canvas });
   renderer.toneMapping = NeutralToneMapping;
@@ -152,7 +152,7 @@ export function mountBadge(
     shadow,
     key,
     fill,
-    new AmbientLight(0xff_ff_ff, 0.31)
+    new AmbientLight(0xff_ff_ff, 0.31),
   );
 
   const { body, end, points, step, world } = createRig();
@@ -162,7 +162,7 @@ export function mountBadge(
       ...points.map(() => new Vector3()),
     ],
     false,
-    "centripetal"
+    "centripetal",
   );
   const stretchAxis = new Vector3();
   const pivot = new Vector3();
@@ -230,7 +230,7 @@ export function mountBadge(
     shadow.position.set(
       badge.position.x + 0.31,
       badge.position.y - 0.24,
-      badge.position.z - 0.67
+      badge.position.z - 0.67,
     );
     shadow.rotation.z = badge.rotation.z;
 
@@ -243,7 +243,7 @@ export function mountBadge(
       corner.set(
         i % 2 === 1 ? bounds.max.x : bounds.min.x,
         Math.floor(i / 2) % 2 === 1 ? bounds.max.y : bounds.min.y,
-        i >= 4 ? bounds.max.z : bounds.min.z
+        i >= 4 ? bounds.max.z : bounds.min.z,
       );
       screen.copy(corner).project(camera);
       const x = ((1 + screen.x) * width) / 2;
@@ -262,7 +262,7 @@ export function mountBadge(
     host.dataset.badgeAngle = badge.rotation.z.toFixed(3);
     host.dataset.tension = Math.max(
       0,
-      stretchAxis.copy(end.translation()).distanceTo(ORIGIN) - ROPE_REST
+      stretchAxis.copy(end.translation()).distanceTo(ORIGIN) - ROPE_REST,
     ).toFixed(3);
     renderer.render(scene, camera);
   }
@@ -322,7 +322,7 @@ export function mountBadge(
     const rect = canvas.getBoundingClientRect();
     ndc.set(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
-      1 - ((event.clientY - rect.top) / rect.height) * 2
+      1 - ((event.clientY - rect.top) / rect.height) * 2,
     );
     ray.setFromCamera(ndc, camera);
   }
@@ -341,7 +341,7 @@ export function mountBadge(
       local: badge.worldToLocal(hit.point.clone()),
       plane: new Plane().setFromNormalAndCoplanarPoint(
         new Vector3(0, 0, 1),
-        hit.point
+        hit.point,
       ),
       target: hit.point.clone(),
       velocity: new Vector3(),
@@ -368,7 +368,7 @@ export function mountBadge(
         .sub(drag.target)
         .multiplyScalar(1 / dt)
         .clampLength(0, 9),
-      0.42
+      0.42,
     );
     drag.target.copy(target);
     drag.lastTime = event.timeStamp;

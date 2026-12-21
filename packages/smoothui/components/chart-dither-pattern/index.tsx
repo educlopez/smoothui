@@ -30,7 +30,7 @@ export function bayerThresholds(size: DitherMatrixSize = 8): number[] {
   while (m.length < size) {
     const n = m.length;
     const next: number[][] = Array.from({ length: n * 2 }, () =>
-      new Array<number>(n * 2).fill(0)
+      new Array<number>(n * 2).fill(0),
     );
     for (let y = 0; y < n; y += 1) {
       for (let x = 0; x < n; x += 1) {
@@ -192,7 +192,7 @@ function linearDensity(
   direction: NonNullable<ChartDitherPatternProps["direction"]>,
   width: number,
   height: number,
-  ramp: (t: number) => number
+  ramp: (t: number) => number,
 ) {
   return (px: number, py: number) => {
     if (direction === "down") {
@@ -211,7 +211,7 @@ function linearDensity(
 /** The tile and density function of one pattern, in its own user space. */
 export function ditherPatternGeometry(
   props: Omit<ChartDitherPatternProps, "id" | "color" | "colors">,
-  frame: { width: number; height: number }
+  frame: { width: number; height: number },
 ): PatternGeometry {
   const {
     kind = "linear",
@@ -247,7 +247,7 @@ export function ditherPatternGeometry(
 
   const r = Math.max(
     1,
-    props.radius ?? Math.min(frame.width, frame.height) / 2
+    props.radius ?? Math.min(frame.width, frame.height) / 2,
   );
   const inner = Math.min(r - 0.5, Math.max(0, props.innerRadius ?? 0));
   const [cx, cy] = center;
@@ -308,7 +308,7 @@ export function ChartDitherPattern({
   const { geometry, path } = useMemo(() => {
     const g = ditherPatternGeometry(
       { ...geometryProps, cell, matrix },
-      { height: frameHeight, width: frameWidth }
+      { height: frameHeight, width: frameWidth },
     );
     return {
       geometry: g,

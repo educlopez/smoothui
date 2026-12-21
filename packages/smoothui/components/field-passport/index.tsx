@@ -85,7 +85,7 @@ export default function FieldPassport({
       aria-label="Field Passport"
       className={cn(
         "group/passport @container relative grid w-full justify-items-center gap-6 py-10 md:gap-8 md:py-14",
-        className
+        className,
       )}
       data-open={openNow}
       data-passport=""
@@ -127,7 +127,7 @@ export default function FieldPassport({
         <div
           className={cn(
             "@container relative aspect-[360/522] w-[min(42cqi,20rem)] origin-[48%_50%] transition-transform duration-500 ease-[cubic-bezier(.3,0,.1,1)] motion-reduce:transition-none",
-            openNow && "translate-x-[43%] -rotate-1"
+            openNow && "translate-x-[43%] -rotate-1",
           )}
           data-passport-spread=""
         >
@@ -135,7 +135,7 @@ export default function FieldPassport({
             aria-hidden="true"
             className={cn(
               styles.fringe,
-              "pointer-events-none absolute top-[9%] right-[-8%] bottom-[10%] w-[17%] rounded-[50%] bg-[linear-gradient(to_bottom,var(--color-green),var(--color-amber)_29%,var(--color-brand)_49%,var(--color-blue)_74%,transparent)] opacity-[calc(var(--passport-light)*.83)] blur-[12px] transition-opacity duration-500 group-data-[open=true]/passport:opacity-0 group-data-[open=true]/passport:duration-200 motion-reduce:transition-none group-data-[open=true]/passport:[--passport-drift:paused]"
+              "pointer-events-none absolute top-[9%] right-[-8%] bottom-[10%] w-[17%] rounded-[50%] bg-[linear-gradient(to_bottom,var(--color-green),var(--color-amber)_29%,var(--color-brand)_49%,var(--color-blue)_74%,transparent)] opacity-[calc(var(--passport-light)*.83)] blur-[12px] transition-opacity duration-500 group-data-[open=true]/passport:opacity-0 group-data-[open=true]/passport:duration-200 motion-reduce:transition-none group-data-[open=true]/passport:[--passport-drift:paused]",
             )}
             data-passport-glow=""
           />
@@ -146,7 +146,7 @@ export default function FieldPassport({
             <div
               className={cn(
                 "absolute inset-x-[.7%] top-[.55%] bottom-[1.4%] overflow-visible rounded-r-md border-border border-y",
-                PAPER
+                PAPER,
               )}
               data-passport-paper=""
             >
@@ -201,7 +201,7 @@ export default function FieldPassport({
                 "transform-3d pointer-events-none absolute inset-x-[.8%] top-[.45%] bottom-[1.5%] z-10 origin-left transition-transform motion-reduce:transition-none",
                 openNow
                   ? "duration-[550ms] ease-[cubic-bezier(.5,0,.1,1.15)] [transform:translateZ(1px)_rotateY(-90deg)]"
-                  : "duration-[460ms] ease-[cubic-bezier(.5,0,.1,1)] [transform:translateZ(1px)_rotateY(0deg)]"
+                  : "duration-[460ms] ease-[cubic-bezier(.5,0,.1,1)] [transform:translateZ(1px)_rotateY(0deg)]",
               )}
               data-passport-leaf=""
             >
@@ -220,14 +220,14 @@ export default function FieldPassport({
                 "transform-3d pointer-events-none absolute inset-x-0 top-0 bottom-[1.8%] z-20 origin-left transition-transform duration-500 motion-reduce:transition-none",
                 openNow
                   ? "ease-[cubic-bezier(.3,0,.1,1.05)] [transform:translateZ(2px)_rotateY(-160deg)]"
-                  : "ease-[cubic-bezier(.3,0,.1,1)] [transform:translateZ(2px)_rotateY(0deg)]"
+                  : "ease-[cubic-bezier(.3,0,.1,1)] [transform:translateZ(2px)_rotateY(0deg)]",
               )}
               data-passport-cover=""
             >
               <div
                 className={cn(
                   "backface-hidden absolute inset-0 overflow-hidden rounded-r-lg font-mono",
-                  LEATHER
+                  LEATHER,
                 )}
                 inert={openNow}
               >
@@ -260,7 +260,7 @@ export default function FieldPassport({
               <div
                 className={cn(
                   "backface-hidden absolute inset-0 rounded-l-lg [transform:rotateY(180deg)]",
-                  LEATHER
+                  LEATHER,
                 )}
                 inert={!openNow}
               >

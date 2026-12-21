@@ -155,7 +155,7 @@ export default function ReactionPicker({
                   className={cn(
                     "size-5 rounded-full",
                     token === tint &&
-                      "ring-1 ring-foreground ring-offset-2 ring-offset-card"
+                      "ring-1 ring-foreground ring-offset-2 ring-offset-card",
                   )}
                 />
               </button>

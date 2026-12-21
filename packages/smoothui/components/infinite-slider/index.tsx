@@ -42,7 +42,7 @@ export default function InfiniteSlider({
       host.current = node;
       measureHost(node);
     },
-    [measureHost]
+    [measureHost],
   );
   const [measureRun, run] = useMeasure();
   const [hovering, setHovering] = useState(false);
@@ -85,7 +85,7 @@ export default function InfiniteSlider({
         velocity.current,
         reverse ? rate : -rate,
         dt,
-        span
+        span,
       );
       velocity.current = next.velocity;
       displacement.set(next.position);

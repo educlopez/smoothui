@@ -217,7 +217,7 @@ export function Stamp({
     <div
       className={cn(
         "absolute z-10 font-mono focus-within:z-20 hover:z-20",
-        FOILS[index]
+        FOILS[index],
       )}
     >
       <Tooltip

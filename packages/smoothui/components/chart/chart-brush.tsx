@@ -43,8 +43,10 @@ export interface ChartBrushLayoutState {
   xDomainSlotCount: number | undefined;
 }
 
-export interface ChartBrushLayoutProps
-  extends Omit<React.ComponentProps<"div">, "children"> {
+export interface ChartBrushLayoutProps extends Omit<
+  React.ComponentProps<"div">,
+  "children"
+> {
   /** The mini chart with a `ChartBrush` inside, under the main chart. */
   brushStrip?: (layout: ChartBrushLayoutState) => React.ReactNode;
   /** The main chart. */
@@ -77,7 +79,7 @@ function ChartBrushLayoutImpl({
   ...props
 }: ChartBrushLayoutProps) {
   const [selection, setSelection] = React.useState<ChartBrushSelection | null>(
-    null
+    null,
   );
   const layout = React.useMemo<ChartBrushLayoutState>(() => {
     if (!enabled) {
@@ -145,7 +147,7 @@ type Range = [number, number];
 
 function indexOfValue(
   chart: CartesianChartContextValue,
-  value: ChartXValue
+  value: ChartXValue,
 ): number {
   const target = xValueToNumber(value);
   let best = 0;
@@ -168,7 +170,7 @@ function indexOfValue(
 
 function rangeOf(
   chart: CartesianChartContextValue,
-  selection: ChartBrushSelection | undefined
+  selection: ChartBrushSelection | undefined,
 ): Range {
   const last = Math.max(0, chart.data.length - 1);
   if (!selection) {
@@ -195,7 +197,7 @@ function ChartBrushImpl({
   const count = chart.data.length;
   const last = Math.max(0, count - 1);
   const [inner, setInner] = React.useState<Range>(() =>
-    rangeOf(chart, initialSelection)
+    rangeOf(chart, initialSelection),
   );
   const controlled = selection ? rangeOf(chart, selection) : null;
   const [i0, i1] = controlled ?? [
@@ -254,7 +256,7 @@ function ChartBrushImpl({
   };
   const startDrag = (
     kind: "start" | "end" | "pan",
-    event: React.PointerEvent<HTMLElement>
+    event: React.PointerEvent<HTMLElement>,
   ) => {
     event.stopPropagation();
     event.currentTarget.setPointerCapture?.(event.pointerId);
@@ -335,7 +337,7 @@ function ChartBrushImpl({
         data-slot={`chart-brush-handle-${edge}`}
         className={cn(
           "absolute top-1/2 flex h-6 w-3 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full border border-border bg-background shadow-sm",
-          CHART_FOCUS_RING
+          CHART_FOCUS_RING,
         )}
         style={{ left: x }}
         onKeyDown={keyFor(edge)}
@@ -380,7 +382,7 @@ function ChartBrushImpl({
         data-slot="chart-brush-window"
         className={cn(
           "absolute inset-y-0 cursor-grab touch-none border-border border-x active:cursor-grabbing",
-          !selectionPattern && "bg-foreground/5"
+          !selectionPattern && "bg-foreground/5",
         )}
         style={{ left: x0, width: nonNegative(x1 - x0) }}
         onPointerDown={(event) => startDrag("pan", event)}
@@ -409,7 +411,7 @@ function ChartBrushImpl({
       {handle("start", x0)}
       {handle("end", x1)}
     </div>,
-    chart.overlay
+    chart.overlay,
   );
 }
 

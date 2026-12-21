@@ -194,7 +194,7 @@ export function TransitionPlayground({
               "focus-ring state-transition flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 pb-1 font-medium text-sm outline-none focus-visible:ring-inset",
               view === item
                 ? "border-foreground text-foreground"
-                : "border-transparent text-muted-foreground hover:text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {item}
@@ -210,7 +210,7 @@ export function TransitionPlayground({
             <label
               className={cn(
                 chip,
-                "relative border border-border bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring sm:hidden"
+                "relative border border-border bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring sm:hidden",
               )}
             >
               {familyLabel}
@@ -221,7 +221,7 @@ export function TransitionPlayground({
                 className="absolute inset-0 size-full cursor-pointer opacity-0"
                 onChange={(event) => {
                   const next = categories.find(
-                    (item) => item === event.target.value
+                    (item) => item === event.target.value,
                   );
                   if (next) {
                     filter(next);
@@ -249,7 +249,7 @@ export function TransitionPlayground({
                     chip,
                     category === item
                       ? "bg-foreground text-background"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
                   {item}
@@ -259,7 +259,7 @@ export function TransitionPlayground({
             <label
               className={cn(
                 chip,
-                "relative cursor-pointer border border-border bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring"
+                "relative cursor-pointer border border-border bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring",
               )}
             >
               <Gauge size={16} aria-hidden="true" />
@@ -281,7 +281,7 @@ export function TransitionPlayground({
           <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
             {recipes
               .filter(
-                (recipe) => category === "All" || recipe.category === category
+                (recipe) => category === "All" || recipe.category === category,
               )
               .map((recipe) => (
                 <Tile

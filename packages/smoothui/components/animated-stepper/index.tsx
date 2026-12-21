@@ -65,7 +65,7 @@ function StepMarker({
         className={cn(
           "relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-card font-medium font-mono text-muted-foreground text-xs",
           selected && "border-brand bg-brand text-on-brand",
-          complete && "border-transparent bg-primary text-primary-foreground"
+          complete && "border-transparent bg-primary text-primary-foreground",
         )}
       >
         <AnimatePresence initial={false} mode="popLayout">
@@ -86,7 +86,7 @@ function StepMarker({
         <span
           className={cn(
             "block truncate font-medium text-xs",
-            selected ? "text-foreground" : "text-muted-foreground"
+            selected ? "text-foreground" : "text-muted-foreground",
           )}
         >
           {step.label}
@@ -163,7 +163,7 @@ export default function AnimatedStepper({
       aria-label={allowClickNavigation ? undefined : "Progress steps"}
       className={cn(
         "m-0 flex min-w-0 list-none p-0",
-        vertical ? "shrink-0 flex-col" : "items-start"
+        vertical ? "shrink-0 flex-col" : "items-start",
       )}
       role={allowClickNavigation ? "presentation" : undefined}
     >
@@ -183,7 +183,7 @@ export default function AnimatedStepper({
         );
         const targetClass = cn(
           "relative z-10 flex min-h-11 w-full min-w-0 items-center gap-1.5 rounded-lg px-1 py-1",
-          vertical ? "gap-2 text-start" : "flex-col"
+          vertical ? "gap-2 text-start" : "flex-col",
         );
 
         return (
@@ -199,7 +199,7 @@ export default function AnimatedStepper({
                   "pointer-events-none absolute overflow-hidden bg-border",
                   vertical
                     ? "start-5 top-6 h-full w-px"
-                    : "start-1/2 top-5 h-px w-full"
+                    : "start-1/2 top-5 h-px w-full",
                 )}
               >
                 <motion.span
@@ -210,7 +210,7 @@ export default function AnimatedStepper({
                   }
                   className={cn(
                     "block size-full bg-brand",
-                    vertical ? "origin-top" : "origin-left rtl:origin-right"
+                    vertical ? "origin-top" : "origin-left rtl:origin-right",
                   )}
                   initial={false}
                   transition={transition}
@@ -224,7 +224,7 @@ export default function AnimatedStepper({
                 aria-selected={selected}
                 className={cn(
                   targetClass,
-                  "focus-ring state-transition outline-none hover:bg-primary/45"
+                  "focus-ring state-transition outline-none hover:bg-primary/45",
                 )}
                 id={`${id}-tab-${index}`}
                 onClick={() => select(index)}
@@ -258,7 +258,7 @@ export default function AnimatedStepper({
       className={cn(
         "flex w-full min-w-0 gap-4",
         vertical ? "flex-row" : "flex-col",
-        className
+        className,
       )}
     >
       {allowClickNavigation ? (

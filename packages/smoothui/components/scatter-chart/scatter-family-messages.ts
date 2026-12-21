@@ -43,12 +43,12 @@ export const scatterFamilyMessages: ScatterFamilyMessages = {
 
 /** The strings above with the root's `messages` overrides applied. */
 export function useScatterFamilyMessages(
-  overrides?: Partial<ScatterFamilyMessages>
+  overrides?: Partial<ScatterFamilyMessages>,
 ): ScatterFamilyMessages {
   const fromChart = useChartFamilyMessages(scatterFamilyMessages);
   // A root reads its strings before its own provider exists, so it passes its `messages` prop here.
   return useMemo(
     () => (overrides ? { ...fromChart, ...overrides } : fromChart),
-    [fromChart, overrides]
+    [fromChart, overrides],
   );
 }

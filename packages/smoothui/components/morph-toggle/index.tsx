@@ -93,7 +93,7 @@ const MorphToggle = ({
         { offset: 0.42, transform: "scale(1.16, 0.91)" },
         { transform: "scale(1)" },
       ],
-      { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+      { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
     );
   }, [checked, reduce, variant]);
 
@@ -109,7 +109,7 @@ const MorphToggle = ({
         "focus-ring state-transition relative inline-flex shrink-0 items-center rounded-full p-0.5 outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:min-h-10 pointer-coarse:after:min-w-10 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:content-[''] enabled:cursor-pointer disabled:opacity-50",
         checked ? "bg-brand" : "bg-muted-foreground/30",
         config.track,
-        className
+        className,
       )}
       disabled={disabled}
       onClick={(event) => {
@@ -131,7 +131,7 @@ const MorphToggle = ({
         className={cn(
           "pointer-events-none relative grid place-items-center transition-transform duration-200 ease-out motion-reduce:transition-none",
           config.thumb,
-          checked && config.travel
+          checked && config.travel,
         )}
       >
         <span
@@ -145,7 +145,7 @@ const MorphToggle = ({
               animate={{ opacity: 1, rotate: 0 }}
               className={cn(
                 "absolute grid place-items-center text-muted-foreground",
-                config.icon
+                config.icon,
               )}
               exit={reduce ? { opacity: 0 } : { opacity: 0, rotate: -35 }}
               initial={reduce ? { opacity: 1 } : { opacity: 0, rotate: 35 }}

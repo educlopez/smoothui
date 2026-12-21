@@ -33,7 +33,7 @@ export interface BoxPlotOptions {
  */
 export function boxPlotStats(
   samples: readonly unknown[],
-  whisker: BoxPlotWhisker = 1.5
+  whisker: BoxPlotWhisker = 1.5,
 ): BoxPlotFields {
   // Blank cells are skipped before the conversion: `Number(null)` and `Number("")` are 0, not missing.
   const sorted = samples
@@ -88,7 +88,7 @@ export function boxPlotStats(
 /** Rows with the box plot fields of their samples added; your own fields are kept. */
 export function boxPlotData<T extends Record<string, unknown>>(
   rows: readonly T[],
-  options: BoxPlotOptions = {}
+  options: BoxPlotOptions = {},
 ): (T & BoxPlotFields)[] {
   const { valuesKey = "values", whisker = 1.5 } = options;
   return rows.map((row) => {

@@ -40,7 +40,7 @@ export function studio() {
     points: Point[],
     back: number,
     front: number,
-    hole?: Point[]
+    hole?: Point[],
   ) {
     const path = (p: Point[]) => p.map(([x, y]) => new Vector2(x, -y));
     const shape = new Shape(path(points));
@@ -52,7 +52,7 @@ export function studio() {
       new ExtrudeGeometry(shape, {
         bevelEnabled: false,
         depth: front - back,
-      }).translate(0, 0, back)
+      }).translate(0, 0, back),
     );
   }
   function ball(color: string, x: number, y: number, z: number, r: number) {
@@ -62,7 +62,7 @@ export function studio() {
     color: string,
     from: [number, number, number],
     to: [number, number, number],
-    radius: number
+    radius: number,
   ) {
     const start = new Vector3(...from);
     const end = new Vector3(...to);
@@ -73,7 +73,7 @@ export function studio() {
       radius,
       radius,
       start.distanceTo(end) + 0.5,
-      8
+      8,
     );
     geo.rotateX(Math.PI / 2);
     geo.lookAt(end.sub(start));
@@ -112,7 +112,7 @@ export function studio() {
             ...next[i],
             ...p,
             ...ring[k],
-            ...next[k]
+            ...next[k],
           );
         }
         if (i > 0 && k > 0) {
@@ -173,7 +173,7 @@ export function openHood(
   d: number,
   color: string,
   graphite: string,
-  crown: Point[] = []
+  crown: Point[] = [],
 ) {
   const hood: [number, number][] = [
     ...crown,
@@ -216,6 +216,6 @@ export function openHood(
       [-137, 324],
     ],
     d - 11,
-    d
+    d,
   );
 }

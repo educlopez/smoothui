@@ -40,7 +40,7 @@ export function releaseVelocity(samples: Sample[], now: number): Point {
 export function sheetRelease(
   delta: Point,
   velocity: Point,
-  held?: Loose
+  held?: Loose,
 ): { duration: number; frame: (t: number) => TearFrame } {
   const length = Math.hypot(delta.x, delta.y) || 1;
   const axis = { x: delta.x / length, y: delta.y / length };

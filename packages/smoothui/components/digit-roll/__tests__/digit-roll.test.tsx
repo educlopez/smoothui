@@ -7,7 +7,7 @@ import DigitRoll from "../index";
 describe("DigitRoll", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <DigitRoll defaultValue={10} label="Quantity" scrub stepper />
+      <DigitRoll defaultValue={10} label="Quantity" scrub stepper />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -20,7 +20,7 @@ describe("DigitRoll", () => {
 
   it("renders with stepper and scrub enabled", () => {
     const { container } = render(
-      <DigitRoll defaultValue={10} label="Quantity" scrub stepper />
+      <DigitRoll defaultValue={10} label="Quantity" scrub stepper />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -36,7 +36,7 @@ describe("DigitRoll interactions", () => {
         locale="es-ES"
         precision={2}
         onValueChange={onValueChange}
-      />
+      />,
     );
     const input = screen.getByRole("spinbutton");
     expect(input).toHaveAttribute("aria-valuetext", "24,50");
@@ -77,7 +77,11 @@ describe("DigitRoll interactions", () => {
   it("divides the step by 10 when Alt is held", () => {
     const onValueChange = vi.fn();
     render(
-      <DigitRoll defaultValue={5} onValueChange={onValueChange} precision={1} />
+      <DigitRoll
+        defaultValue={5}
+        onValueChange={onValueChange}
+        precision={1}
+      />,
     );
     const input = screen.getByRole("spinbutton");
 
@@ -105,7 +109,7 @@ describe("DigitRoll interactions", () => {
         max={10}
         min={0}
         onValueChange={onValueChange}
-      />
+      />,
     );
     const input = screen.getByRole("spinbutton");
 
@@ -135,7 +139,7 @@ describe("DigitRoll interactions", () => {
         max={10}
         min={0}
         onValueChange={onValueChange}
-      />
+      />,
     );
     const input = screen.getByRole("spinbutton");
 
@@ -157,7 +161,7 @@ describe("DigitRoll interactions", () => {
         max={10}
         min={0}
         onValueChange={onValueChange}
-      />
+      />,
     );
     const input = screen.getByRole("spinbutton");
 
@@ -194,7 +198,7 @@ describe("DigitRoll interactions", () => {
         disabled
         onValueChange={onValueChange}
         stepper
-      />
+      />,
     );
     const input = screen.getByRole("spinbutton");
     expect(input).toBeDisabled();
@@ -214,7 +218,7 @@ describe("DigitRoll interactions", () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
     render(
-      <DigitRoll defaultValue={5} onValueChange={onValueChange} stepper />
+      <DigitRoll defaultValue={5} onValueChange={onValueChange} stepper />,
     );
 
     await user.click(screen.getByRole("button", { name: "Increase value" }));

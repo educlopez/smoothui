@@ -39,19 +39,19 @@ test("inline citations can be held, paged, and dismissed without replacing the s
           text: "Design builds on evidence.",
         },
       ]}
-    />
+    />,
   );
   expect(screen.getByText("Design builds on evidence.")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /Atlas/ }));
   expect(
-    screen.getByRole("link", { name: /example.com\/first/ })
+    screen.getByRole("link", { name: /example.com\/first/ }),
   ).toHaveAttribute("href", "https://example.com/first");
   fireEvent.click(screen.getByRole("button", { name: "Next source" }));
   expect(screen.getByText("Second study")).toBeInTheDocument();
   fireEvent.keyDown(document, { key: "Escape" });
   expect(screen.getByRole("button", { name: /Atlas/ })).toHaveAttribute(
     "aria-expanded",
-    "false"
+    "false",
   );
 });
 
@@ -84,7 +84,7 @@ test("phase-range changes replace the underlying plot data", () => {
   expect(onRangeChange).toHaveBeenCalledWith(ranges[1]);
   fireEvent.keyDown(
     screen.getByRole("region", { name: "Sleep stage timeline" }),
-    { key: "ArrowRight" }
+    { key: "ArrowRight" },
   );
 });
 
@@ -122,7 +122,7 @@ test("dock and hint report selection without treating focus alone as a commit", 
         ]}
         onSelect={selectHint}
       />
-    </>
+    </>,
   );
   const dock = screen.getByRole("button", { name: "Workspace" });
   const hint = screen.getByRole("button", { name: "Activity" });
@@ -145,11 +145,11 @@ test("transfer progress exposes running, cancel and completion states", () => {
       progress={54.5}
       running
       transferred="0.6 GB"
-    />
+    />,
   );
   expect(screen.getByRole("progressbar")).toHaveAttribute(
     "aria-valuenow",
-    "54"
+    "54",
   );
   fireEvent.click(screen.getByRole("button", { name: "Cancel download" }));
   expect(cancel).toHaveBeenCalledOnce();
@@ -159,7 +159,7 @@ test("transfer progress exposes running, cancel and completion states", () => {
       onStart={start}
       progress={110}
       transferred="1 GB"
-    />
+    />,
   );
   expect(screen.getByRole("status")).toHaveTextContent("Downloaded");
   fireEvent.click(screen.getByRole("button", { name: "Restart download" }));
@@ -187,7 +187,7 @@ test("the spectral sleeve gates the member commit without WebGL", async () => {
         collection="Field Archive"
         members={members}
         onSelect={onSelect}
-      />
+      />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Quinn" }));
     expect(onSelect).not.toHaveBeenCalled();
@@ -195,7 +195,7 @@ test("the spectral sleeve gates the member commit without WebGL", async () => {
       timeout: 2000,
     });
     expect(
-      screen.getByRole("region", { name: "Field Archive" })
+      screen.getByRole("region", { name: "Field Archive" }),
     ).toHaveAttribute("data-spectral-busy", "true");
   } finally {
     canvas.mockRestore();
@@ -213,13 +213,13 @@ test("undo prevents deletion until the time window finishes", () => {
   try {
     render(<UndoRow files={[file]} onRemove={onRemove} undoMs={800} />);
     fireEvent.click(
-      screen.getByRole("button", { name: "Delete Contact sheet" })
+      screen.getByRole("button", { name: "Delete Contact sheet" }),
     );
     fireEvent.click(screen.getByRole("button", { name: "Undo" }));
     act(() => vi.advanceTimersByTime(850));
     expect(onRemove).not.toHaveBeenCalled();
     fireEvent.click(
-      screen.getByRole("button", { name: "Delete Contact sheet" })
+      screen.getByRole("button", { name: "Delete Contact sheet" }),
     );
     act(() => vi.advanceTimersByTime(850));
     expect(onRemove).toHaveBeenCalledWith(file);
@@ -248,7 +248,7 @@ test("detents expose Home and End and ratio controls apply a concrete size", () 
         initial={{ height: 800, width: 800 }}
         onSizeChange={onSizeChange}
       />
-    </>
+    </>,
   );
   const grip = screen.getByRole("slider");
   fireEvent.keyDown(grip, { key: "End" });

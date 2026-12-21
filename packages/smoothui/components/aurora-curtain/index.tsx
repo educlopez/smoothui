@@ -252,7 +252,7 @@ const resolveCssColors = (inputs: string[], host: HTMLElement): Rgb[] => {
 const compileShader = (
   gl: WebGL2RenderingContext,
   type: number,
-  source: string
+  source: string,
 ) => {
   const shader = gl.createShader(type);
   if (!shader) {
@@ -268,7 +268,7 @@ const compileShader = (
 };
 
 const createAuroraController = (
-  canvas: HTMLCanvasElement
+  canvas: HTMLCanvasElement,
 ): AuroraController | null => {
   const gl = canvas.getContext("webgl2", {
     alpha: true,

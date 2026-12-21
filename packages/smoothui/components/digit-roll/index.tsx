@@ -84,7 +84,7 @@ const isDigitChar = (char: string) => DIGIT_CHAR_REGEX.test(char);
 const parseRawValue = (
   text: string,
   prefix?: string,
-  suffix?: string
+  suffix?: string,
 ): number | null => {
   let cleaned = text.trim();
   if (prefix && cleaned.startsWith(prefix)) {
@@ -208,12 +208,12 @@ const DigitRoll = ({
         minimumFractionDigits: precision,
         ...format,
       }),
-    [locale, precision, format]
+    [locale, precision, format],
   );
 
   const formattedText = useMemo(
     () => numberFormatter.format(value),
-    [numberFormatter, value]
+    [numberFormatter, value],
   );
   const { decimal, group } = useMemo(() => {
     const parts = numberFormatter.formatToParts(1234.5);
@@ -271,7 +271,7 @@ const DigitRoll = ({
       setIsEditing(false);
       setIsInvalid(false);
     },
-    [isControlled, min, max, precision, onValueChange]
+    [isControlled, min, max, precision, onValueChange],
   );
 
   const commitFromText = useCallback(() => {
@@ -281,7 +281,7 @@ const DigitRoll = ({
     const parsed = parseRawValue(
       ungrouped.replace(decimal, "."),
       prefix,
-      suffix
+      suffix,
     );
     if (parsed === null) {
       setIsInvalid(true);
@@ -439,7 +439,7 @@ const DigitRoll = ({
           isInvalid && "border-destructive",
           disabled && "cursor-not-allowed opacity-50",
           scrub && !disabled && !isScrubbing && "cursor-ew-resize",
-          isScrubbing && "cursor-ew-resize"
+          isScrubbing && "cursor-ew-resize",
         )}
       >
         <div

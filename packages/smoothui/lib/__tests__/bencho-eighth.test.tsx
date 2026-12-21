@@ -30,7 +30,7 @@ function pointer(
   type: string,
   x: number,
   y: number,
-  time = 0
+  time = 0,
 ) {
   const event = new PointerEvent(type, {
     bubbles: true,
@@ -82,11 +82,11 @@ describe("the eighth interaction batch", () => {
       },
     ];
     const view = render(
-      <AttachmentFill attachments={entries} onRemove={onRemove} />
+      <AttachmentFill attachments={entries} onRemove={onRemove} />,
     );
     expect(view.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
-      "42"
+      "42",
     );
     expect(view.getByText("Notes, Uploaded")).toBeInTheDocument();
     expect(view.getByText("Failed, Upload failed")).toBeInTheDocument();
@@ -95,10 +95,10 @@ describe("the eighth interaction batch", () => {
     });
     expect(onRemove).toHaveBeenLastCalledWith(entries[0]);
     view.rerender(
-      <AttachmentFill attachments={entries.slice(1)} onRemove={onRemove} />
+      <AttachmentFill attachments={entries.slice(1)} onRemove={onRemove} />,
     );
     await waitFor(() =>
-      expect(view.getByRole("button", { name: "Remove Notes" })).toHaveFocus()
+      expect(view.getByRole("button", { name: "Remove Notes" })).toHaveFocus(),
     );
   });
 
@@ -113,7 +113,7 @@ describe("the eighth interaction batch", () => {
         onPickProject={onPickProject}
         onAttach={onAttach}
         onApprovalChange={onApprovalChange}
-      />
+      />,
     );
     const body = view.container.querySelector("[data-composer-body]");
     fireEvent.click(view.getByRole("button", { name: "Add attachments" }));
@@ -155,7 +155,7 @@ describe("the eighth interaction batch", () => {
         ]}
         widths={[130, 170, 210]}
         defaultWidth={170}
-      />
+      />,
     );
     const track = view.container.querySelector("[data-linked-columns]");
     if (!track) {
@@ -195,15 +195,15 @@ describe("the eighth interaction batch", () => {
         shortcuts={[first, branch]}
         menu={[first, branch]}
         onSelect={onSelect}
-      />
+      />,
     );
     const shortcut = view.getByRole("button", { name: "Home" });
     vi.spyOn(shortcut, "getBoundingClientRect").mockReturnValue(
-      new DOMRect(25, 0, 36, 36)
+      new DOMRect(25, 0, 36, 36),
     );
     pointer(shortcut, "pointerover", 48, 19);
     expect(view.container.querySelector("[data-dock-tip]")).toHaveTextContent(
-      "Home"
+      "Home",
     );
     pointer(shortcut, "pointerout", 51, 23);
     fireEvent.click(shortcut, { detail: 1 });
@@ -222,14 +222,14 @@ describe("the eighth interaction batch", () => {
     const home = await view.findByRole("button", { name: "Home" });
     fireEvent.keyDown(home, { key: "Escape" });
     await waitFor(() =>
-      expect(view.getByRole("button", { name: "More" })).toHaveFocus()
+      expect(view.getByRole("button", { name: "More" })).toHaveFocus(),
     );
     fireEvent.click(view.getByRole("button", { name: "More" }), { detail: 1 });
     pointer(document.body, "pointerdown", 1, 1);
     await waitFor(() =>
       expect(
-        view.queryByRole("group", { name: "Dock destinations" })
-      ).toBeNull()
+        view.queryByRole("group", { name: "Dock destinations" }),
+      ).toBeNull(),
     );
   });
 
@@ -240,13 +240,13 @@ describe("the eighth interaction batch", () => {
     fireEvent.click(view.getByRole("button", { name: "Explode" }));
     expect(view.getByRole("button", { name: "Assemble" })).toHaveAttribute(
       "aria-expanded",
-      "true"
+      "true",
     );
     expect(view.getByText("Card")).toBe(panel);
     fireEvent.click(view.getByRole("button", { name: "Assemble" }));
     expect(view.getByRole("button", { name: "Explode" })).toHaveAttribute(
       "aria-expanded",
-      "false"
+      "false",
     );
     const steps = [
       { ...part, mark: <span /> },
@@ -254,11 +254,11 @@ describe("the eighth interaction batch", () => {
     ];
     view.rerender(<StepLayers steps={steps} activeIndex={0} />);
     expect(view.container.querySelector("figcaption")).toHaveTextContent(
-      "Front"
+      "Front",
     );
     view.rerender(<StepLayers steps={steps} activeIndex={1} />);
     expect(view.container.querySelector("figcaption")).toHaveTextContent(
-      "Base"
+      "Base",
     );
   });
 
@@ -270,7 +270,7 @@ describe("the eighth interaction batch", () => {
       { content: <p>Tracks</p>, id: "c", label: "The winding track" },
     ];
     const view = render(
-      <CornerTabs items={items} defaultValue="b" onValueChange={change} />
+      <CornerTabs items={items} defaultValue="b" onValueChange={change} />,
     );
     const journal = view.getByRole("tab", { name: "Journal" });
     expect(journal).toHaveAttribute("aria-selected", "true");
@@ -305,7 +305,7 @@ describe("the eighth interaction batch", () => {
             y: 4,
           },
         ]}
-      />
+      />,
     );
     const mosaic = view.getByRole("region");
     expect(view.getByAltText("Lake")).toBeVisible();
@@ -330,7 +330,7 @@ describe("the eighth interaction batch", () => {
     const onDiscard = vi.fn(),
       onUndo = vi.fn();
     const view = render(
-      <PaperToss fileName="Draft.png" onDiscard={onDiscard} onUndo={onUndo} />
+      <PaperToss fileName="Draft.png" onDiscard={onDiscard} onUndo={onUndo} />,
     );
     const file = view.getByRole("button", {
       name: "Toss Draft.png into the bin",
@@ -349,8 +349,8 @@ describe("the eighth interaction batch", () => {
     expect(onUndo).toHaveBeenCalledOnce();
     await waitFor(() =>
       expect(
-        view.getByRole("button", { name: "Toss Draft.png into the bin" })
-      ).toHaveFocus()
+        view.getByRole("button", { name: "Toss Draft.png into the bin" }),
+      ).toHaveFocus(),
     );
   });
 
@@ -408,7 +408,7 @@ describe("the eighth interaction batch", () => {
       setTransform: vi.fn(),
     };
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
-      context as unknown as CanvasRenderingContext2D
+      context as unknown as CanvasRenderingContext2D,
     );
     for (const [key, value] of [
       ["naturalWidth", 80],
@@ -423,14 +423,14 @@ describe("the eighth interaction batch", () => {
           ? HTMLImageElement.prototype
           : HTMLElement.prototype,
         key,
-        "get"
+        "get",
       ).mockReturnValue(value);
     }
     vi.spyOn(HTMLImageElement.prototype, "complete", "get").mockReturnValue(
-      true
+      true,
     );
     const view = render(
-      <VelocityPrints photos={[{ alt: "Lake", src: "/lake" }]} />
+      <VelocityPrints photos={[{ alt: "Lake", src: "/lake" }]} />,
     );
     const viewport = view.getByRole("region");
     viewport.scrollTop = 6;
@@ -439,14 +439,14 @@ describe("the eighth interaction batch", () => {
     frame(origin + 16);
     expect(context.drawImage).toHaveBeenCalled();
     expect(
-      Number(view.container.querySelector("canvas")?.dataset.bend)
+      Number(view.container.querySelector("canvas")?.dataset.bend),
     ).not.toBe(0);
     for (let i = 2; i < 70; i++) {
       frame(origin + 16 * i);
     }
     expect(view.container.querySelector("canvas")).toHaveAttribute(
       "data-bend",
-      "0"
+      "0",
     );
     view.unmount();
   });

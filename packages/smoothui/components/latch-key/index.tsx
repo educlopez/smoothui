@@ -44,7 +44,7 @@ export default function LatchKey({
       className={cn(
         "focus-ring perspective-midrange relative isolate shrink-0 cursor-pointer select-none outline-none disabled:cursor-not-allowed disabled:opacity-50",
         "size-36 rounded-3xl bg-smooth-900 p-2 shadow-xl dark:bg-smooth-100",
-        className
+        className,
       )}
     >
       <motion.span
@@ -57,7 +57,7 @@ export default function LatchKey({
             "absolute top-5 h-1.5 w-9 rounded-full",
             active
               ? "bg-success shadow-[0_0_14px_var(--color-success)]"
-              : "bg-foreground/20"
+              : "bg-foreground/20",
           )}
         />
         {children}

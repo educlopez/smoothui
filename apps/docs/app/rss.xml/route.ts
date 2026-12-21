@@ -91,7 +91,7 @@ async function getGitHubLastEditDate(
   owner: string,
   repo: string,
   filePath: string,
-  token?: string
+  token?: string,
 ): Promise<Date | null> {
   // Check cache first
   const cacheKey = `${owner}/${repo}/${filePath}`;
@@ -191,7 +191,7 @@ function getItemLastEditDate(
   componentName: string,
   owner: string,
   repo: string,
-  token?: string
+  token?: string,
 ): Promise<Date | null> {
   const githubPath = `packages/smoothui/components/${componentName}/index.tsx`;
   return getGitHubLastEditDate(owner, repo, githubPath, token);
@@ -205,7 +205,7 @@ async function getBlockLastEditDate(
   blockName: string,
   owner: string,
   repo: string,
-  token?: string
+  token?: string,
 ): Promise<Date | null> {
   // Check if blockName is a category (e.g., "faqs", "hero") or individual block (e.g., "faq-1")
   const isCategory = !Object.keys(blockCategoryMap).includes(blockName);
@@ -226,8 +226,8 @@ async function getBlockLastEditDate(
         owner,
         repo,
         `packages/smoothui/blocks/${blockFolderMap[block] ?? block}/${block}/index.tsx`,
-        token
-      )
+        token,
+      ),
     );
 
     const dates = await Promise.all(datePromises);
@@ -300,7 +300,7 @@ function extractItemNameFromItem(content: string): {
 function replaceItemPubDate(
   xml: string,
   item: { fullMatch: string; index: number },
-  pubDate: Date
+  pubDate: Date,
 ): string {
   const rfc822Date = pubDate.toUTCString().replace("GMT", "+0000");
   const newPubDate = `<pubDate>${rfc822Date}</pubDate>`;
@@ -329,7 +329,7 @@ async function fixPubDates(
   rssXml: string,
   owner: string,
   repo: string,
-  token?: string
+  token?: string,
 ): Promise<string> {
   // Extract all <item> blocks
   const items: Array<{ fullMatch: string; content: string; index: number }> =
@@ -389,11 +389,11 @@ function fixRssUrls(rssXml: string, baseUrl: string): string {
     // Match /docs/components/block-name and replace with /docs/blocks/category-name
     const regex = new RegExp(
       `${baseUrl}/docs/components/${escapedBlockName}([^<"\\s]*)`,
-      "g"
+      "g",
     );
     fixedXml = fixedXml.replace(
       regex,
-      `${baseUrl}/docs/blocks/${categoryName}$1`
+      `${baseUrl}/docs/blocks/${categoryName}$1`,
     );
   }
 
@@ -403,7 +403,7 @@ function fixRssUrls(rssXml: string, baseUrl: string): string {
   const blockNames = Object.keys(blockCategoryMap).join("|");
   fixedXml = fixedXml.replace(
     new RegExp(`${baseUrl}/components/(?!${blockNames})([^<"\\s]+)`, "g"),
-    `${baseUrl}/docs/components/$1`
+    `${baseUrl}/docs/components/$1`,
   );
 
   // Fix block URLs: map individual blocks to category pages
@@ -418,7 +418,7 @@ function fixRssUrls(rssXml: string, baseUrl: string): string {
     for (const regex of patterns) {
       fixedXml = fixedXml.replace(
         regex,
-        `${baseUrl}/docs/blocks/${categoryName}$1`
+        `${baseUrl}/docs/blocks/${categoryName}$1`,
       );
     }
   }
@@ -427,7 +427,7 @@ function fixRssUrls(rssXml: string, baseUrl: string): string {
   // These should still get the /docs/ prefix
   fixedXml = fixedXml.replace(
     new RegExp(`${baseUrl}/blocks/([^<"\\s]+)`, "g"),
-    `${baseUrl}/docs/blocks/$1`
+    `${baseUrl}/docs/blocks/$1`,
   );
 
   return fixedXml;
@@ -443,7 +443,7 @@ function removeExcludedItems(rssXml: string): string {
     const escapedName = excludedName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const excludedItemRegex = new RegExp(
       `<item>[\\s\\S]*?<(?:link|guid)>[^<]*/${escapedName}[^<]*</(?:link|guid)>[\\s\\S]*?</item>`,
-      "g"
+      "g",
     );
     cleanedXml = cleanedXml.replace(excludedItemRegex, "");
   }

@@ -235,14 +235,14 @@
 
 /* Enhanced list item styles */
 .navbar-menu
-.motion-study:is(
-  [data-scene="tiles"],
-  [data-scene="tag"],
-  [data-scene="quotes"],
-  [data-scene="disclosure"],
-  [data-scene="blocks"],
-  [data-scene="components"]
-) {
+  .motion-study:is(
+    [data-scene="tiles"],
+    [data-scene="tag"],
+    [data-scene="quotes"],
+    [data-scene="disclosure"],
+    [data-scene="blocks"],
+    [data-scene="components"]
+  ) {
   --denim: var(--shade);
   --hide: var(--gray);
   --midnight: color-mix(in oklch, var(--gray) 65%, var(--ink));

@@ -42,14 +42,14 @@ describe("FileTree interactions", () => {
         expanded={["folder"]}
         items={nestedItems}
         selected="folder/child"
-      />
+      />,
     );
     const child = getRow("child.ts");
     const folder = getRow("folder");
     expect(child.tabIndex).toBe(0);
     child.focus();
     rerender(
-      <FileTree expanded={[]} items={nestedItems} selected="folder/child" />
+      <FileTree expanded={[]} items={nestedItems} selected="folder/child" />,
     );
     expect(folder.tabIndex).toBe(0);
     expect(child.tabIndex).toBe(-1);
@@ -148,7 +148,7 @@ describe("FileTree interactions", () => {
         onExpandedChange={onExpandedChange}
         onSelectedChange={onSelectedChange}
         selected="other"
-      />
+      />,
     );
 
     const folder = getRow("folder");

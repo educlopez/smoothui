@@ -1425,16 +1425,16 @@ for (const [slug, step] of [
 
 recipes.set(
   "emboss-surface",
-  decisive({ kind: "pointer", selector: "h2", variant: "Interactive" })
+  decisive({ kind: "pointer", selector: "h2", variant: "Interactive" }),
 );
 recipes.set("animated-file-upload", decisive({ kind: "file", ms: 3100 }));
 recipes.set(
   "tweet-card",
-  decisive({ kind: "auto", ms: 4400, poster: 1, zoom: 0.8 })
+  decisive({ kind: "auto", ms: 4400, poster: 1, zoom: 0.8 }),
 );
 recipes.set(
   "switchboard-card",
-  decisive({ kind: "auto", ms: 3300, zoom: 0.78 })
+  decisive({ kind: "auto", ms: 3300, zoom: 0.78 }),
 );
 
 recipes.set("emboss-surface", decisive(click(/^Reverse relief$/)));
@@ -1451,7 +1451,7 @@ recipes.set("dither-image", {
 recipes.set("gravity-stars", { kind: "pointer", ms: 4200, requireWebgl: true });
 recipes.set(
   "gravity-letters",
-  decisive({ kind: "focus", selector: '[tabindex="0"]' })
+  decisive({ kind: "focus", selector: '[tabindex="0"]' }),
 );
 recipes.set("breakpoint-indicator", {
   kind: "reflow",
@@ -1473,12 +1473,12 @@ recipes.set(
   decisive({
     kind: "rightClick",
     selector: 'button:has-text("Release notes.md")',
-  })
+  }),
 );
 recipes.set("rich-popover", decisive({ ...click(/smoothui\.dev/i), ms: 3000 }));
 recipes.set(
   "orbital-image-wheel",
-  decisive({ kind: "auto", ms: 3200, zoom: 0.78 })
+  decisive({ kind: "auto", ms: 3200, zoom: 0.78 }),
 );
 recipes.set("aurora-curtain", {
   kind: "auto",
@@ -1500,7 +1500,7 @@ recipes.set(
     mode: "example",
     selector: "[data-tilt-depth]",
     waitForImages: "[data-gallery-capture] img",
-  })
+  }),
 );
 recipes.set("photo-stack", {
   dragPath: [
@@ -1526,7 +1526,7 @@ recipes.set("toggle", {
 });
 recipes.set(
   "toolbar",
-  decisive({ key: "ArrowRight", kind: "key", name: /^Bold$/, role: "button" })
+  decisive({ key: "ArrowRight", kind: "key", name: /^Bold$/, role: "button" }),
 );
 recipes.set("text-morph", { kind: "auto", ms: 3300, poster: 0 });
 recipes.set("shine-text", {
@@ -1545,7 +1545,7 @@ recipes.set(
     ms: 2800,
     scrollStep: 36,
     selector: '[aria-label="Layered landscape"]',
-  })
+  }),
 );
 recipes.set("progressive-blur", {
   kind: "scroll",
@@ -1557,13 +1557,13 @@ recipes.set("progressive-blur", {
 recipes.set("shader-tint", decisive({ ...click(/^Sparkbites$/), ms: 3000 }));
 recipes.set(
   "time-machine-stack",
-  decisive({ key: "ArrowDown", kind: "key", selector: '[role="listbox"]' })
+  decisive({ key: "ArrowDown", kind: "key", selector: '[role="listbox"]' }),
 );
 recipes.set("image-generation-panel", { kind: "auto", ms: 4450 });
 recipes.set("svg-clip-mask", { kind: "auto", ms: 2900 });
 recipes.set(
   "kinetic-type-scroll",
-  decisive({ kind: "scroll", ms: 3000, scrollStep: 26 })
+  decisive({ kind: "scroll", ms: 3000, scrollStep: 26 }),
 );
 
 recipes.set("flex-reel", {

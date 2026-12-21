@@ -49,17 +49,17 @@ function DragInk({ flight, word }: { flight: InkDrive; word: string }) {
   const shear = useRef<SVGFEDisplacementMapElement>(null);
   const bend = useRef<SVGFEDisplacementMapElement>(null);
   const h = useTransform(
-    () => 31 * flight.vx.get() + 21 * flight.pullX.get() + 9 * flight.vy.get()
+    () => 31 * flight.vx.get() + 21 * flight.pullX.get() + 9 * flight.vy.get(),
   );
   const v = useTransform(
     () =>
       26 * flight.vy.get() +
       24 * flight.vx.get() +
       23 * flight.pullY.get() +
-      15 * flight.pullX.get()
+      15 * flight.pullX.get(),
   );
   const filter = useTransform(() =>
-    Math.abs(h.get()) + Math.abs(v.get()) > 0.35 ? `url(#${id})` : "none"
+    Math.abs(h.get()) + Math.abs(v.get()) > 0.35 ? `url(#${id})` : "none",
   );
 
   useMotionValueEvent(h, "change", (value) => {
@@ -140,7 +140,7 @@ function TargetWord({
     <span
       className={cn(
         "inline-block whitespace-nowrap motion-safe:transition-colors",
-        active && "text-brand"
+        active && "text-brand",
       )}
       data-relay-destination=""
       data-near={active}
@@ -201,7 +201,7 @@ export default function WordRelay({
       aria-label={announced}
       className={cn(
         "relative inline-block max-w-full select-none py-[.85em] pr-[.9em] font-medium text-foreground leading-[1.07] tracking-[-.058em]",
-        className
+        className,
       )}
       data-relay-phase={phase}
       ref={layout}
@@ -224,7 +224,7 @@ export default function WordRelay({
             aria-hidden="true"
             className={cn(
               "pointer-events-none absolute inset-0 text-transparent opacity-0 [-webkit-text-stroke:.8px_var(--color-muted-foreground)] motion-safe:transition-opacity",
-              away && "opacity-55"
+              away && "opacity-55",
             )}
             data-relay-outline=""
           >

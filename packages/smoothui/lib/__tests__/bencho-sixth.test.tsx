@@ -38,11 +38,11 @@ describe("Bencho sixth catalogue", () => {
           },
           { id: "oak", label: "Oak" },
         ]}
-      />
+      />,
     );
     const slider = view.getByRole("slider", { name: "Model" });
     expect(
-      view.getByTestId("ash-mark").closest('[aria-hidden="true"]')
+      view.getByTestId("ash-mark").closest('[aria-hidden="true"]'),
     ).not.toBeNull();
     fireEvent.change(slider, { target: { value: 1 } });
     expect(slider).toHaveAttribute("aria-valuetext", "Oak");
@@ -55,7 +55,7 @@ describe("Bencho sixth catalogue", () => {
       class {
         observe = vi.fn();
         disconnect = vi.fn();
-      }
+      },
     );
     const children = (
       <>
@@ -65,14 +65,14 @@ describe("Bencho sixth catalogue", () => {
       </>
     );
     const view = render(
-      <FieldTrace targets={["email", "terms"]}>{children}</FieldTrace>
+      <FieldTrace targets={["email", "terms"]}>{children}</FieldTrace>,
     );
     expect(
-      view.container.querySelectorAll("[data-trace-routes] path")
+      view.container.querySelectorAll("[data-trace-routes] path"),
     ).toHaveLength(2);
     view.rerender(<FieldTrace targets={["terms"]}>{children}</FieldTrace>);
     expect(
-      view.container.querySelector('[data-trace-routes] path[d*=" 17,"]')
+      view.container.querySelector('[data-trace-routes] path[d*=" 17,"]'),
     ).not.toBeNull();
   });
 
@@ -88,11 +88,11 @@ describe("Bencho sixth catalogue", () => {
     expect(view.getByTestId("portrait")).toBeInTheDocument();
     const paper = view.container.querySelector("[data-certificate-paper]");
     expect(
-      view.container.querySelector('[data-certificate-state="settled"]')
+      view.container.querySelector('[data-certificate-state="settled"]'),
     ).not.toBeNull();
     view.rerender(<CertificateStack {...props} replayKey={1} />);
     expect(view.container.querySelector("[data-certificate-paper]")).not.toBe(
-      paper
+      paper,
     );
   });
 
@@ -104,18 +104,18 @@ describe("Bencho sixth catalogue", () => {
         items={[{ label: "Studio", value: "€25.00" }]}
         total="€25.00"
         portrait={<span data-testid="invoice-portrait" />}
-      />
+      />,
     );
     const trigger = view.getByRole("button", { name: "Get invoice" });
     fireEvent.click(trigger);
     const dialog = view.getByRole("dialog");
     expect(
-      view.getByRole("link", { name: "Download invoice" })
+      view.getByRole("link", { name: "Download invoice" }),
     ).toHaveAttribute("href", "/example.pdf");
     expect(
       dialog.querySelector(
-        '[data-invoice-flat] [data-testid="invoice-portrait"]'
-      )
+        '[data-invoice-flat] [data-testid="invoice-portrait"]',
+      ),
     ).not.toBeNull();
     fireEvent.click(view.getByRole("button", { name: "Close invoice" }));
     await waitFor(() => expect(trigger).toHaveFocus());
@@ -142,19 +142,19 @@ describe("Bencho sixth catalogue", () => {
     const view = render(
       <MeasureLens>
         <span data-measure-lens="Card">Card</span>
-      </MeasureLens>
+      </MeasureLens>,
     );
     const lens = view.getByRole("button", { name: /Measure the layout/ });
     const display = view.getByText("Card");
     vi.spyOn(lens, "getBoundingClientRect").mockReturnValue(
-      new DOMRect(0, 0, 300, 240)
+      new DOMRect(0, 0, 300, 240),
     );
     vi.spyOn(display, "getBoundingClientRect").mockReturnValue(
-      new DOMRect(20, 20, 110, 75)
+      new DOMRect(20, 20, 110, 75),
     );
     fireEvent.click(lens, { detail: 0 });
     expect(
-      view.container.querySelector("[data-measure-window]")
+      view.container.querySelector("[data-measure-window]"),
     ).not.toBeNull();
     fireEvent.keyDown(lens, { key: "Escape" });
     expect(view.container.querySelector("[data-measure-window]")).toBeNull();
@@ -164,7 +164,7 @@ describe("Bencho sixth catalogue", () => {
     const view = render(
       <PhotoReflow
         photos={[{ id: "lake", image: <span>Photo</span>, label: "The lake" }]}
-      />
+      />,
     );
     const layout = view.getByRole("button", { name: "Feature" });
     fireEvent.click(layout);
@@ -173,7 +173,7 @@ describe("Bencho sixth catalogue", () => {
     fireEvent.click(tile);
     fireEvent.click(view.getByRole("button", { name: "Close photo" }));
     await waitFor(() =>
-      expect(view.getByRole("button", { name: "The lake" })).toHaveFocus()
+      expect(view.getByRole("button", { name: "The lake" })).toHaveFocus(),
     );
   });
 
@@ -187,7 +187,7 @@ describe("Bencho sixth catalogue", () => {
           { label: "First", value: "first" },
           { label: "Second", value: "second" },
         ]}
-      />
+      />,
     );
     const select = view.getByRole("combobox");
     fireEvent.keyDown(select, { key: "ArrowDown" });
@@ -206,7 +206,7 @@ describe("Bencho sixth catalogue", () => {
       <RailDrawer
         items={[{ icon: null, label: "Library", pages: ["Collections"] }]}
         onNavigate={onNavigate}
-      />
+      />,
     );
     const library = view.getByRole("button", { name: "Library" });
     fireEvent.focus(library);
@@ -224,7 +224,7 @@ describe("Bencho sixth catalogue", () => {
         min={2}
         max={3}
         onValueChange={onValueChange}
-      />
+      />,
     );
     const value = () => view.getByRole("button", { name: /^Current value:/ });
     fireEvent.keyDown(value(), { key: "ArrowRight" });

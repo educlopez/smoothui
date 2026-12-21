@@ -48,7 +48,7 @@ const PhototabCanvasDemo = () => {
       }
       // Radix activates pointer selection on mousedown.
       next.dispatchEvent(
-        new MouseEvent("mousedown", { bubbles: true, button: 0 })
+        new MouseEvent("mousedown", { bubbles: true, button: 0 }),
       );
     }, SWITCH_MS);
     return () => clearInterval(timer);

@@ -227,7 +227,7 @@ function Overlay({ big, look }: { big: boolean; look: Look }) {
           <PawPrint
             className={cn(
               "absolute size-2.5 -rotate-12 text-white opacity-0 drop-shadow-[0_1px_1px_rgb(0_0_0/0.5)] motion-safe:animate-[island-paw_1.5s_ease-in-out_infinite]",
-              pos
+              pos,
             )}
             key={delay}
             style={{ animationDelay: delay }}
@@ -248,7 +248,7 @@ function Overlay({ big, look }: { big: boolean; look: Look }) {
         <Moon
           className={cn(
             "fill-brand-ink text-brand-ink drop-shadow-[0_0_6px_rgb(0_0_0/0.4)]",
-            big ? "size-4" : "size-2.5"
+            big ? "size-4" : "size-2.5",
           )}
         />
         {big
@@ -256,7 +256,7 @@ function Overlay({ big, look }: { big: boolean; look: Look }) {
               <span
                 className={cn(
                   "absolute -top-1 left-[80%] font-mono font-semibold text-white opacity-0 motion-safe:animate-[island-z_2.7s_ease-out_infinite]",
-                  size
+                  size,
                 )}
                 key={id}
                 style={{ animationDelay: delay }}
@@ -309,7 +309,7 @@ function Picture({
       <span
         className={cn(
           "relative size-full",
-          framed && "image-outline overflow-hidden rounded-xs"
+          framed && "image-outline overflow-hidden rounded-xs",
         )}
       >
         <AnimatePresence initial={false} mode="popLayout">
@@ -337,7 +337,7 @@ function Picture({
                 "size-full object-cover",
                 framed &&
                   "motion-safe:animate-[island-drift_14s_ease-in-out_infinite_alternate]",
-                look === "app" && "drop-shadow-[0_2px_3px_rgb(0_0_0/0.35)]"
+                look === "app" && "drop-shadow-[0_2px_3px_rgb(0_0_0/0.35)]",
               )}
               height={88}
               src={image}

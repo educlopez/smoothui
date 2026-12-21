@@ -90,7 +90,7 @@ export function VolumeMark({
     showModel ? [] : contour,
     pose,
     thickness,
-    material
+    material,
   );
   const gazeX = inspectedAngle ? 0 : aim.eyes.x * 50;
   const gazeY = inspectedAngle ? 0 : aim.eyes.y * 38;
@@ -125,7 +125,7 @@ export function VolumeMark({
           aria-label={small ? undefined : "SmoothUI mascot"}
           className={cn(
             "relative block aspect-square",
-            small ? "size-9" : "w-[76%] max-w-[19rem]"
+            small ? "size-9" : "w-[76%] max-w-[19rem]",
           )}
           data-mascot-turn={turn.toFixed(3)}
           data-mascot-yaw={pose.yaw.toFixed(3)}

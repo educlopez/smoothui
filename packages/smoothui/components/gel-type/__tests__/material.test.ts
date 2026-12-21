@@ -51,7 +51,7 @@ function fakeRenderer() {
     viewport: vi.fn(),
   };
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
-    gl as unknown as WebGL2RenderingContext
+    gl as unknown as WebGL2RenderingContext,
   );
   return gl;
 }
@@ -113,7 +113,7 @@ describe("Gel Type material", () => {
     gl.checkFramebufferStatus.mockReturnValue(0);
     const material = createMaterial(document.createElement("canvas"));
     expect(material?.draw([stroke()], 124, 1, origin, [1, 1, 1], 0.34)).toBe(
-      false
+      false,
     );
     expect(gl.drawArrays).not.toHaveBeenCalled();
     material?.destroy();

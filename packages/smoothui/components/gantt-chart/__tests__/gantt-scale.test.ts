@@ -100,7 +100,7 @@ describe("normalizeGanttRows", () => {
         { id: 3, name: "Child", parentId: 3 },
         { name: "Grandchild", parentId: "b" },
       ],
-      TODAY
+      TODAY,
     );
     expect(rows).toHaveLength(4);
     const [a, b, c, d] = rows;
@@ -145,7 +145,7 @@ describe("normalizeGanttRows", () => {
         { id: "open", start: "2026-03-04" },
         { end: "2026-03-01", id: "reversed", start: "2026-03-04" },
       ],
-      TODAY
+      TODAY,
     );
     for (const row of rows) {
       expect(row.segments[0].endDay - row.segments[0].startDay).toBe(1);
@@ -174,7 +174,7 @@ describe("normalizeGanttRows", () => {
         parentKey: "owner",
         progressKey: "done",
         startKey: "from",
-      }
+      },
     );
     expect(rows[0]).toMatchObject({
       endDay: 2,
@@ -186,7 +186,7 @@ describe("normalizeGanttRows", () => {
     });
     expect(rows[0].dependencies).toEqual([{ id: "x", type: "FS" }]);
     expect(normalizeGanttRows("nope" as unknown as object[], TODAY)).toEqual(
-      []
+      [],
     );
   });
 });
@@ -203,7 +203,7 @@ describe("ganttSegmentProgress", () => {
         ],
       },
     ],
-    TODAY
+    TODAY,
   );
 
   it("spreads row progress over the row's span", () => {
@@ -226,7 +226,7 @@ describe("ganttSegmentProgress", () => {
   it("handles open-ended segments", () => {
     const [open] = normalizeGanttRows(
       [{ end: null, id: "o", progress: 0.4, start: "2026-03-04" }],
-      TODAY
+      TODAY,
     );
     expect(ganttSegmentProgress(open, open.segments[0])).toBe(0.4);
 
@@ -241,7 +241,7 @@ describe("ganttSegmentProgress", () => {
           ],
         },
       ],
-      TODAY
+      TODAY,
     );
     // Boundary at day 2, open segment starts at day 4.
     expect(ganttSegmentProgress(mixed, mixed.segments[1])).toBe(0);
@@ -256,7 +256,7 @@ describe("ganttSegmentProgress", () => {
           ],
         },
       ],
-      TODAY
+      TODAY,
     );
     // Boundary at day 6 is past the open segment's start (day 4).
     expect(ganttSegmentProgress(overlap, overlap.segments[1])).toBe(0.75);
@@ -288,7 +288,7 @@ describe("viewport and reveal", () => {
     });
     // Back to 1 October 2025.
     expect(ganttScaleViewport("quarter", true, TODAY).start).toBe(
-      ganttDayOffset(new Date(2025, 9, 1), TODAY)
+      ganttDayOffset(new Date(2025, 9, 1), TODAY),
     );
   });
 
@@ -377,7 +377,7 @@ describe("paths", () => {
       ganttElbowPath([
         { x: 0, y: 0 },
         { x: 10.123, y: 0 },
-      ])
+      ]),
     ).toBe("M0,0 L10.12,0");
   });
 
@@ -389,7 +389,7 @@ describe("paths", () => {
 
   it("rounds, bevels or squares corners", () => {
     expect(ganttElbowPath(elbow, "round", 6)).toBe(
-      "M0,0 L14,0 Q20,0 20,6 L20,20"
+      "M0,0 L14,0 Q20,0 20,6 L20,20",
     );
     expect(ganttElbowPath(elbow, "bevel", 6)).toBe("M0,0 L14,0 L20,6 L20,20");
     expect(ganttElbowPath(elbow, "miter")).toBe("M0,0 L20,0 L20,20");
@@ -429,10 +429,10 @@ describe("paths", () => {
     const link = ganttLinkEnds(
       "FS",
       { x0: 0, x1: 10, y: 0 },
-      { x0: 100, x1: 110, y: 40 }
+      { x0: 100, x1: 110, y: 40 },
     );
     expect(ganttLinkPath(link, { curve: "bump" })).toBe(
-      "M10,0 C55,0 55,40 100,40"
+      "M10,0 C55,0 55,40 100,40",
     );
   });
 
@@ -440,7 +440,7 @@ describe("paths", () => {
     const roomy = ganttLinkEnds(
       "FS",
       { x0: 0, x1: 10, y: 0 },
-      { x0: 100, x1: 110, y: 40 }
+      { x0: 100, x1: 110, y: 40 },
     );
     const simple = ganttLinkPath(roomy, { corner: "miter" });
     expect(simple).toBe("M10,0 L20,0 L20,40 L100,40");
@@ -448,7 +448,7 @@ describe("paths", () => {
     const tight = ganttLinkEnds(
       "FS",
       { x0: 0, x1: 100, y: 0 },
-      { x0: 50, x1: 150, y: 40 }
+      { x0: 50, x1: 150, y: 40 },
     );
     const detour = ganttLinkPath(tight, { corner: "miter", rowHeight: 40 });
     expect(detour).toBe("M100,0 L110,0 L110,20 L40,20 L40,40 L50,40");
@@ -456,23 +456,23 @@ describe("paths", () => {
     const upward = ganttLinkEnds(
       "FS",
       { x0: 0, x1: 100, y: 40 },
-      { x0: 50, x1: 150, y: 40 }
+      { x0: 50, x1: 150, y: 40 },
     );
     expect(ganttLinkPath(upward, { corner: "miter" })).toContain("L110,60");
 
     const startToStart = ganttLinkEnds(
       "SS",
       { x0: 50, x1: 100, y: 0 },
-      { x0: 80, x1: 150, y: 40 }
+      { x0: 80, x1: 150, y: 40 },
     );
     expect(ganttLinkPath(startToStart)).toMatch(NUMBER_PATH);
     const finishToFinish = ganttLinkEnds(
       "FF",
       { x0: 0, x1: 100, y: 0 },
-      { x0: 20, x1: 60, y: 40 }
+      { x0: 20, x1: 60, y: 40 },
     );
     expect(ganttLinkPath(finishToFinish, { corner: "miter" })).toBe(
-      "M100,0 L110,0 L110,40 L60,40"
+      "M100,0 L110,0 L110,40 L60,40",
     );
   });
 });
@@ -485,7 +485,7 @@ describe("ganttMessages", () => {
     expect(ganttMessages.ganttQuarter(1, 2027)).toBe("Q1 2027");
     expect(ganttMessages.ganttRange("a", "b")).toBe("a to b");
     expect(ganttMessages.ganttRemoveDependency("A", "B")).toBe(
-      "Remove dependency from A to B"
+      "Remove dependency from A to B",
     );
     expect(
       ganttMessages.ganttTask({
@@ -494,13 +494,13 @@ describe("ganttMessages", () => {
         progress: "10% done",
         range: "a to b",
         selected: true,
-      })
+      }),
     ).toBe("Task, selected, Build, a to b, 10% done");
     expect(ganttMessages.ganttTask({ name: "Task", range: "r" })).toBe(
-      "Task, r"
+      "Task, r",
     );
     expect(ganttMessages.ganttTodayAction("return", "x")).toBe(
-      "go back to today"
+      "go back to today",
     );
     expect(ganttMessages.ganttTodayAction("show", "May")).toBe("show May");
     expect(ganttMessages.ganttTodayAction("hide", "May")).toBe("hide May");

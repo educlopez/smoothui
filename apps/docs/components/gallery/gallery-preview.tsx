@@ -50,7 +50,7 @@ const getExampleComponent = (slug: string, poster?: string): ComponentType => {
     {
       loading: () => <PreviewLoading poster={poster} />,
       ssr: false,
-    }
+    },
   );
 
   componentCache.set(key, LazyComponent);
@@ -145,7 +145,7 @@ export const GalleryPreview = ({
           observer.disconnect();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "200px" },
     );
 
     observer.observe(element);
@@ -188,7 +188,7 @@ export const GalleryPreview = ({
         "relative m-0 w-full overflow-hidden bg-primary",
         "isolate [contain:layout_paint]",
         "before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(var(--dots-color)_1px,transparent_1px)] before:[--dots-color:--alpha(var(--color-foreground)/5%)] before:[background-size:16px_16px]",
-        "pointer-events-none select-none"
+        "pointer-events-none select-none",
       )}
     >
       <PreviewStage eager={eager}>{demo}</PreviewStage>

@@ -38,7 +38,7 @@ function TagButton({
         "state-transition focus-ring flex min-h-10 max-w-full items-center gap-1.5 rounded-md border border-border px-2.5 text-sm outline-none hover:bg-muted",
         selected
           ? "bg-primary text-primary-foreground"
-          : "bg-card text-foreground"
+          : "bg-card text-foreground",
       )}
       data-selected={selected}
       data-tag={tag}
@@ -67,7 +67,7 @@ export default function AnimatedTags({
   const pendingFocus = useRef<{ selected: boolean; tag: string }>(null);
   const selectedTags = controlledSelectedTags ?? internalSelected;
   const availableTags = initialTags.filter(
-    (tag) => !selectedTags.includes(tag)
+    (tag) => !selectedTags.includes(tag),
   );
 
   useLayoutEffect(() => {
@@ -92,7 +92,7 @@ export default function AnimatedTags({
   const moveTag = (
     tag: string,
     selected: boolean,
-    event: MouseEvent<HTMLButtonElement>
+    event: MouseEvent<HTMLButtonElement>,
   ) => {
     pendingFocus.current = event.detail === 0 ? { selected, tag } : null;
     const updated = selected

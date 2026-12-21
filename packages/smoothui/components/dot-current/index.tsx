@@ -49,7 +49,7 @@ function sampleWaves(
   x: number,
   y: number,
   time: number,
-  maximumRadius: number
+  maximumRadius: number,
 ) {
   let flash = 0;
   let dx = 0;
@@ -88,7 +88,7 @@ export default function DotCurrent({
   const reduced = useSyncExternalStore(
     subscribeToMotion,
     readMotionPreference,
-    () => initialPreference ?? false
+    () => initialPreference ?? false,
   );
 
   useEffect(() => {
@@ -150,7 +150,7 @@ export default function DotCurrent({
             0,
             1 -
               ((x - width / 2) / Math.max(1, width * 0.66)) ** 4 -
-              ((y - height / 2) / Math.max(1, height * 0.56)) ** 4
+              ((y - height / 2) / Math.max(1, height * 0.56)) ** 4,
           );
           const drift =
             0.2 * bell((x - cx) / (radius * 1.5)) * bell((y - cy) / radius) +
@@ -168,7 +168,7 @@ export default function DotCurrent({
             x,
             y,
             time,
-            maximumRadius
+            maximumRadius,
           );
           const alpha = drift * fade * (1 - hover * 0.55) + lit + flash;
           if (alpha < 0.025) {
@@ -216,7 +216,7 @@ export default function DotCurrent({
         0,
         canvas.height / height,
         0,
-        0
+        0,
       );
       queue();
     };
@@ -264,7 +264,7 @@ export default function DotCurrent({
           queue();
         }
       },
-      options
+      options,
     );
     const leave = () => {
       aim = null;
@@ -288,7 +288,7 @@ export default function DotCurrent({
             activate.current(point);
           }
         },
-        options
+        options,
       );
     }
     document.addEventListener(
@@ -300,7 +300,7 @@ export default function DotCurrent({
           queue();
         }
       },
-      options
+      options,
     );
     activate.current = (point) => {
       if (!(interactive && !reduced)) {
@@ -330,7 +330,7 @@ export default function DotCurrent({
       {...props}
       className={cn(
         "relative isolate overflow-hidden text-foreground",
-        className
+        className,
       )}
     >
       <canvas
@@ -348,7 +348,7 @@ export default function DotCurrent({
             activate.current(
               event.detail
                 ? { x: event.clientX - rect.left, y: event.clientY - rect.top }
-                : null
+                : null,
             );
           }}
         />

@@ -44,7 +44,7 @@ export default function PinGallery({ className, items }: PinGalleryProps) {
     <div
       className={cn(
         "relative flex min-h-52 w-full items-start justify-center gap-[clamp(.65rem,3vw,2rem)] px-4 pt-12",
-        className
+        className,
       )}
       data-pin-gallery=""
     >
@@ -112,7 +112,7 @@ export default function PinGallery({ className, items }: PinGalleryProps) {
                   "absolute inset-0 isolate block overflow-hidden border border-foreground/25 shadow-md [backface-visibility:hidden]",
                   shape,
                   materials[profile],
-                  reduced && open && "invisible"
+                  reduced && open && "invisible",
                 )}
               >
                 <span
@@ -135,7 +135,9 @@ export default function PinGallery({ className, items }: PinGalleryProps) {
                 className={cn(
                   "absolute inset-0 overflow-hidden border border-foreground/25 p-0.5 shadow-sm [backface-visibility:hidden]",
                   shape,
-                  reduced ? !open && "invisible" : "[transform:rotateY(180deg)]"
+                  reduced
+                    ? !open && "invisible"
+                    : "[transform:rotateY(180deg)]",
                 )}
               >
                 <img

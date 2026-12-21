@@ -35,7 +35,7 @@ export interface ChoroplethFeatureProps {
    */
   getFeatureColor?: (
     feature: ChoroplethFeatureData,
-    index: number
+    index: number,
   ) => ChoroplethColor | null | undefined;
   /**
    * Paint of each region as any SVG paint, such as `url(#id)` of a dither or pattern definition picked by value; wins
@@ -43,12 +43,12 @@ export interface ChoroplethFeatureProps {
    */
   getFeatureFill?: (
     feature: ChoroplethFeatureData,
-    index: number
+    index: number,
   ) => string | null | undefined;
   /** Pattern drawn over a region, or null for none. */
   getFeaturePattern?: (
     feature: ChoroplethFeatureData,
-    index: number
+    index: number,
   ) => ChartPatternPreset | null | undefined;
   /** Role of the pattern lines. Defaults to `foreground`. */
   patternColor?: ChartColor;
@@ -62,7 +62,7 @@ export interface ChoroplethFeatureProps {
 export function defaultRegionColor(
   chart: ChoroplethContextValue,
   value: number | null,
-  base: ChartColor = "chart-1"
+  base: ChartColor = "chart-1",
 ) {
   if (!chart.valueExtent) {
     return chartColorVar(base);
@@ -96,7 +96,7 @@ export function useRegionHandlers() {
       }
       return [event.clientX - rect.left, event.clientY - rect.top];
     },
-    []
+    [],
   );
   return React.useCallback(
     (index: number) => ({
@@ -135,7 +135,7 @@ export function useRegionHandlers() {
       focusFeature,
       reset,
       consumeDrag,
-    ]
+    ],
   );
 }
 
@@ -195,7 +195,7 @@ function ChoroplethFeatureImpl({
           paint = regionFill;
         } else if (getFeatureColor) {
           paint = resolveChoroplethColor(
-            getFeatureColor(entry.feature, entry.index)
+            getFeatureColor(entry.feature, entry.index),
           );
         }
         const faded = activeIndex !== null && activeIndex !== entry.index;
@@ -237,5 +237,5 @@ function ChoroplethFeatureImpl({
 /** The regions of the map, filled by value, with hover and click-to-zoom. */
 export const ChoroplethFeature = withChoroplethLayer(
   ChoroplethFeatureImpl,
-  "camera"
+  "camera",
 );

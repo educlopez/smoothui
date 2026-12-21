@@ -163,7 +163,7 @@ const FolderReveal = ({
       }
       onOpenChange?.(next);
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange],
   );
 
   const handleMouseEnter = () => {

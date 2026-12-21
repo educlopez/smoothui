@@ -58,7 +58,8 @@ import { parseAspectRatio, useChartDimensions } from "./use-chart-dimensions";
 
 /** Props every cartesian root (LineChart, AreaChart, BarChart, ScatterChart, ComposedChart) shares. */
 export interface CartesianChartProps
-  extends Omit<React.ComponentProps<"div">, "children">,
+  extends
+    Omit<React.ComponentProps<"div">, "children">,
     ChartFormatProps,
     ChartStatusProps,
     ChartA11yProps {
@@ -110,7 +111,7 @@ export interface CartesianChartShellOptions {
    * plot derived keys (a waterfall's running total, a box plot's quartiles) and would otherwise announce the wrong one.
    */
   announceValues?: (
-    datum: ChartDatum
+    datum: ChartDatum,
   ) => { label: string; value: number | null }[];
   /** Outer padding of band and point scales, 0–1. */
   bandOuterPadding?: number;
@@ -175,7 +176,7 @@ function asXValue(value: unknown): ChartXValue {
 function seriesKeyOf(
   dataKey: unknown,
   kind: string,
-  extentKeys: string[]
+  extentKeys: string[],
 ): string | undefined {
   if (typeof dataKey === "string") {
     return dataKey;
@@ -187,7 +188,7 @@ function seriesKeyOf(
 function seriesColorOf(
   color: unknown,
   takesPosition: boolean,
-  index: number
+  index: number,
 ): ChartColor {
   if (isChartColor(color)) {
     return color as ChartColor;
@@ -224,7 +225,7 @@ function describeSeries(children: React.ReactNode): {
       axes.y.push({
         id: String(props.yAxisId ?? "left"),
         orientation: String(
-          props.orientation ?? (props.yAxisId === "right" ? "right" : "left")
+          props.orientation ?? (props.yAxisId === "right" ? "right" : "left"),
         ),
       });
     }
@@ -246,7 +247,7 @@ function describeSeries(children: React.ReactNode): {
     const color = seriesColorOf(
       props.color ?? props.fill,
       takesPosition,
-      index
+      index,
     );
     const name = seriesNameOf(props, key);
     const { colorAt, colors } = role;
@@ -357,15 +358,15 @@ function CartesianChartShell({
 
   const { series, axes } = React.useMemo(
     () => describeSeries(children),
-    [children]
+    [children],
   );
   const rows = React.useMemo(
     () => (Array.isArray(data) ? (data as ChartDatum[]) : []),
-    [data]
+    [data],
   );
   const xValues = React.useMemo(
     () => rows.map((row) => asXValue(row[xDataKey])),
-    [rows, xDataKey]
+    [rows, xDataKey],
   );
   const xKind: ChartXKind =
     xScaleOption === "auto" ? inferXKind(xValues) : xScaleOption;
@@ -373,7 +374,7 @@ function CartesianChartShell({
   // Margins: room for the axes this chart actually has.
   const valueOfRaw = React.useCallback(
     (key: string, index: number) => toNumber(rows[index]?.[key]),
-    [rows]
+    [rows],
   );
 
   // Stacking, in child order; negative values stack down from zero.
@@ -400,12 +401,12 @@ function CartesianChartShell({
         .value((row, key) => toNumber(row[key]) ?? 0)
         .order(stackOrderNone)
         .offset(
-          stackOffset === "expand" ? stackOffsetExpand : stackOffsetDiverging
+          stackOffset === "expand" ? stackOffsetExpand : stackOffsetDiverging,
         );
       for (const layer of generator(rows)) {
         map.set(
           layer.key,
-          layer.map((point) => [point[0], point[1]])
+          layer.map((point) => [point[0], point[1]]),
         );
       }
     }
@@ -421,7 +422,7 @@ function CartesianChartShell({
       const v = valueOfRaw(key, index);
       return v === null ? null : [0, v];
     },
-    [stackMap, valueOfRaw]
+    [stackMap, valueOfRaw],
   );
 
   const yAxisIds = React.useMemo(() => {
@@ -544,16 +545,16 @@ function CartesianChartShell({
       const ticks = scaleLinear().domain([lo, hi]).ticks(5);
       const longest = ticks.reduce(
         (max, t) => Math.max(max, format.tick(t).length),
-        1
+        1,
       );
       return longest * LABEL_CHAR_WIDTH + Y_AXIS_GAP;
     },
-    [targetDomains, format]
+    [targetDomains, format],
   );
   const [xAxisLines, setXAxisLines] = React.useState(1);
   const reserveXAxisLines = React.useCallback(
     (lines: number) => setXAxisLines(Math.max(1, Math.round(lines))),
-    []
+    [],
   );
   const margin: ChartMargin = React.useMemo(() => {
     const left = axes.y.filter((a) => a.orientation !== "right");
@@ -624,7 +625,7 @@ function CartesianChartShell({
       return { at, bandWidth: xKind === "band" ? bw : step, pixel };
     }
     const numeric = xValues.map((v) =>
-      v instanceof Date ? v.getTime() : Number(v)
+      v instanceof Date ? v.getTime() : Number(v),
     );
     const [lo, hi] = xDomain
       ? xDomain.map((v) => (v instanceof Date ? v.getTime() : Number(v)))
@@ -668,14 +669,14 @@ function CartesianChartShell({
       out[id] = scaleLinear()
         .domain([lo, hi])
         .range(
-          orientation === "vertical" ? [valueLength, 0] : [0, valueLength]
+          orientation === "vertical" ? [valueLength, 0] : [0, valueLength],
         );
     });
     return out;
   }, [yAxisIds, flatDomains, targetDomains, valueLength, orientation]);
   const valueScale = React.useCallback(
     (id = "left") => valueScales[id] ?? valueScales.left,
-    [valueScales]
+    [valueScales],
   );
   const toPixel = React.useCallback(
     (index: number, value: number, id = "left") => {
@@ -683,7 +684,7 @@ function CartesianChartShell({
       const v = valueScale(id)(value);
       return orientation === "vertical" ? { x: c, y: v } : { x: v, y: c };
     },
-    [category, valueScale, orientation]
+    [category, valueScale, orientation],
   );
 
   // Active point: controlled or internal.
@@ -696,18 +697,18 @@ function CartesianChartShell({
       }
       onHoverChange?.(index);
     },
-    [hoveredIndex, onHoverChange]
+    [hoveredIndex, onHoverChange],
   );
 
   const revealProgress = useRevealProgress(
     motion.reveal,
     status === "ready",
-    revealSignature
+    revealSignature,
   );
 
   const seriesFor = React.useCallback(
     (key: string) => series.find((s) => s.key === key),
-    [series]
+    [series],
   );
   const context: CartesianChartContextValue = {
     activeIndex,
@@ -748,7 +749,7 @@ function CartesianChartShell({
   // Pointer: nearest row along the category axis.
   const positions = React.useMemo(
     () => rows.map((_, i) => category.at(i)),
-    [rows, category]
+    [rows, category],
   );
   const nearest = React.useCallback(
     (pixel: number) => {
@@ -763,7 +764,7 @@ function CartesianChartShell({
       });
       return best;
     },
-    [positions]
+    [positions],
   );
   const onPointerMove = (event: React.PointerEvent<SVGRectElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -778,7 +779,7 @@ function CartesianChartShell({
       event.key,
       activeIndex,
       rows.length,
-      orientation === "vertical" ? "horizontal" : "vertical"
+      orientation === "vertical" ? "horizontal" : "vertical",
     );
     if (next === undefined) {
       return;
@@ -796,7 +797,7 @@ function CartesianChartShell({
         .announceValues(rows[activeIndex] as ChartDatum)
         .map(
           ({ label: valueLabel, value }) =>
-            `${valueLabel} ${value === null ? "–" : format.value(value)}`
+            `${valueLabel} ${value === null ? "–" : format.value(value)}`,
         )
         .join(", ");
       return messages.activePoint(format.xLong(xValues[activeIndex]), read);
@@ -832,10 +833,10 @@ function CartesianChartShell({
 
   const elements = flattenChartChildren(children);
   const before = elements.filter(
-    (el) => chartRoleOf(el)?.layer === "html-before"
+    (el) => chartRoleOf(el)?.layer === "html-before",
   );
   const after = elements.filter(
-    (el) => chartRoleOf(el)?.layer === "html-after"
+    (el) => chartRoleOf(el)?.layer === "html-after",
   );
   const svgChildren = elements.filter((el) => {
     const layer = chartRoleOf(el)?.layer;
@@ -879,7 +880,7 @@ function CartesianChartShell({
                 onBlur={interactive ? () => setActiveIndex(null) : undefined}
                 className={cn(
                   "absolute inset-0 rounded-lg",
-                  interactive && CHART_FOCUS_RING
+                  interactive && CHART_FOCUS_RING,
                 )}
               >
                 <svg

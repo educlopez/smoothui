@@ -110,7 +110,7 @@ const data = [
 
 function grid(container: HTMLElement) {
   const node = container.querySelector<HTMLElement>(
-    '[role="grid"], [role="treegrid"]'
+    '[role="grid"], [role="treegrid"]',
   );
   if (!node) {
     throw new Error("no grid");
@@ -127,7 +127,7 @@ function live(container: HTMLElement) {
 
 function todayChip(container: HTMLElement) {
   const chip = container.querySelector<HTMLButtonElement>(
-    '[data-slot="gantt-today"]'
+    '[data-slot="gantt-today"]',
   );
   if (!chip) {
     throw new Error("no today chip");
@@ -212,39 +212,39 @@ describe("GanttChart rendering", () => {
 
     // Rows: two visible bar rows, two offscreen pills.
     expect(container.querySelectorAll('[data-mark="gantt-bar"]')).toHaveLength(
-      3
+      3,
     );
     expect(
-      container.querySelectorAll('[data-slot="gantt-offscreen"]')
+      container.querySelectorAll('[data-slot="gantt-offscreen"]'),
     ).toHaveLength(2);
     expect(
-      container.querySelectorAll('[data-mark="gantt-progress"]').length
+      container.querySelectorAll('[data-mark="gantt-progress"]').length,
     ).toBeGreaterThan(0);
     expect(
-      container.querySelectorAll('[data-slot="gantt-notch"]')
+      container.querySelectorAll('[data-slot="gantt-notch"]'),
     ).toHaveLength(1);
     expect(container.querySelectorAll('[data-mark="gantt-link"]')).toHaveLength(
-      2
+      2,
     );
     expect(
-      container.querySelectorAll('[data-mark="gantt-weekend"]').length
+      container.querySelectorAll('[data-mark="gantt-weekend"]').length,
     ).toBeGreaterThan(0);
     expect(
-      container.querySelector('[data-mark="gantt-deadline-region"]')
+      container.querySelector('[data-mark="gantt-deadline-region"]'),
     ).not.toBeNull();
     expect(screen.getByText("Freeze")).toBeInTheDocument();
     expect(
-      container.querySelector('[data-slot="gantt-today-line"]')
+      container.querySelector('[data-slot="gantt-today-line"]'),
     ).not.toBeNull();
     expect(container.querySelectorAll('[data-slot="gantt-axis"]')).toHaveLength(
-      2
+      2,
     );
 
     // Dependencies are described.
     expect(screen.getByText("Blocks Build.")).toBeInTheDocument();
     // Build also lists itself as a dependency: the description skips it, like the links do.
     expect(
-      screen.getByText("Depends on Design. Blocks Launch.")
+      screen.getByText("Depends on Design. Blocks Launch."),
     ).toBeInTheDocument();
     expect(screen.getByText("Depends on Build.")).toBeInTheDocument();
 
@@ -255,7 +255,7 @@ describe("GanttChart rendering", () => {
     // The first cell names its segment.
     const firstCell = container.querySelector('[role="gridcell"]');
     expect(firstCell?.getAttribute("aria-label")).toBe(
-      "Design, Design work, Mar 2, 2026 to Mar 8, 2026, 50% done"
+      "Design, Design work, Mar 2, 2026 to Mar 8, 2026, 50% done",
     );
     expect(todayChip(container)).toHaveAccessibleName(SHOW_FEBRUARY);
     expect(await axe(container)).toHaveNoViolations();
@@ -269,7 +269,7 @@ describe("GanttChart rendering", () => {
         locale="en-US"
       >
         <GanttBars startLabel={(row) => <b>{row.name}</b>} track={false} />
-      </GanttChart>
+      </GanttChart>,
     );
     const g = grid(container);
     expect(g).toHaveAttribute("role", "grid");
@@ -281,18 +281,18 @@ describe("GanttChart rendering", () => {
   it("shows loading, empty and error states", () => {
     const onRetry = vi.fn();
     const { container, rerender } = render(
-      <GanttChart data={data} loadingLabel="Loading plan" status="loading" />
+      <GanttChart data={data} loadingLabel="Loading plan" status="loading" />,
     );
     expect(container.querySelector('[data-slot="chart"]')).toHaveAttribute(
       "data-status",
-      "loading"
+      "loading",
     );
     expect(screen.getByText("Loading plan")).toBeInTheDocument();
     rerender(<GanttChart data={[]} status="empty" />);
     expect(screen.getByText("No data to show")).toBeInTheDocument();
     rerender(<GanttChart data={[]} onRetry={onRetry} status="error" />);
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "The chart could not load"
+      "The chart could not load",
     );
     fireEvent.click(screen.getByRole("button"));
     expect(onRetry).toHaveBeenCalledTimes(1);
@@ -308,7 +308,7 @@ describe("GanttChart rendering", () => {
         today={TODAY}
       >
         <GanttToday showDate={false} />
-      </GanttChart>
+      </GanttChart>,
     );
     expect(grid(container)).toHaveAttribute("aria-label", "Tareas");
     expect(todayChip(container)).toHaveTextContent("Hoy");
@@ -325,7 +325,7 @@ describe("GanttChart rendering", () => {
       >
         <GanttBars fill={fill} showProgress={false} />
         <GanttGrid horizontal stroke="comparison" strokeDasharray="none" />
-      </GanttChart>
+      </GanttChart>,
     );
     expect(screen.getAllByRole("row")).toHaveLength(1);
     expect(container.querySelector('[data-slot="gantt-defs"]')).not.toBeNull();
@@ -342,7 +342,7 @@ describe("GanttChart rendering", () => {
       <GanttChart data={data} today={TODAY}>
         <GanttBars />
         <GanttDependencies />
-      </GanttChart>
+      </GanttChart>,
     );
     const clip = container.querySelector("clipPath rect");
     expect(Number(clip?.getAttribute("width"))).toBeLessThan(600);
@@ -353,20 +353,20 @@ describe("GanttChart keyboard", () => {
   it("moves between tasks and phases and announces them", () => {
     const onSelectedChange = vi.fn();
     const { container } = render(
-      <FullChart onSelectedChange={onSelectedChange} />
+      <FullChart onSelectedChange={onSelectedChange} />,
     );
     const g = grid(container);
     fireEvent.keyDown(g, { key: "ArrowRight" });
     expect(live(container)).toBe(
-      "Design, Design work, Mar 2, 2026 to Mar 8, 2026, 50% done"
+      "Design, Design work, Mar 2, 2026 to Mar 8, 2026, 50% done",
     );
     expect(g).toHaveAttribute(
       "aria-activedescendant",
-      expect.stringContaining("cell-0")
+      expect.stringContaining("cell-0"),
     );
     fireEvent.keyDown(g, { key: "ArrowDown" });
     expect(live(container)).toBe(
-      "Build, build, Mar 9, 2026 to Mar 15, 2026, 25% done"
+      "Build, build, Mar 9, 2026 to Mar 15, 2026, 25% done",
     );
     fireEvent.keyDown(g, { key: "ArrowRight" });
     expect(live(container)).toBe("Build, qa, Mar 16, 2026 to ongoing");
@@ -382,10 +382,10 @@ describe("GanttChart keyboard", () => {
     });
     expect(live(container)).toContain("Build, selected");
     expect(
-      container.querySelector('[data-slot="gantt-selected"]')
+      container.querySelector('[data-slot="gantt-selected"]'),
     ).not.toBeNull();
     expect(
-      container.querySelectorAll('[data-mark="gantt-link"][data-active]')
+      container.querySelectorAll('[data-mark="gantt-link"][data-active]'),
     ).toHaveLength(2);
 
     fireEvent.keyDown(g, { key: "Escape" });
@@ -430,7 +430,7 @@ describe("GanttChart keyboard", () => {
   it("ignores keys from children and keeps rows in a scrolling body", () => {
     const bodyRef = createRef<HTMLDivElement>();
     const { container } = render(
-      <FullChart bodyHeight={60} bodyRef={bodyRef} pannable={false} />
+      <FullChart bodyHeight={60} bodyRef={bodyRef} pannable={false} />,
     );
     const g = grid(container);
     expect(bodyRef.current).toHaveAttribute("data-slot", "gantt-body");
@@ -451,7 +451,7 @@ describe("GanttChart keyboard", () => {
   it("does not select when not selectable and does nothing with no rows", () => {
     const onSelectedChange = vi.fn();
     const { container, rerender } = render(
-      <FullChart onSelectedChange={onSelectedChange} selectable={false} />
+      <FullChart onSelectedChange={onSelectedChange} selectable={false} />,
     );
     const g = grid(container);
     fireEvent.keyDown(g, { key: "ArrowDown" });
@@ -478,26 +478,26 @@ describe("GanttChart pointer", () => {
     expect(panel).toHaveTextContent("Mar 2 to Mar 8");
     expect(panel).toHaveTextContent("50% done");
     expect(
-      container.querySelector('[data-slot="gantt-crosshair"]')
+      container.querySelector('[data-slot="gantt-crosshair"]'),
     ).not.toBeNull();
     expect(
-      container.querySelector('[data-slot="gantt-date-pill"]')
+      container.querySelector('[data-slot="gantt-date-pill"]'),
     ).toHaveTextContent("Sat, Mar 7");
     // Dims other rows and shows the connect handle of the hovered row.
     expect(
-      container.querySelector('[data-row-id="b"]')?.getAttribute("opacity")
+      container.querySelector('[data-row-id="b"]')?.getAttribute("opacity"),
     ).toBe("0.45");
 
     // Hover the open-ended phase.
     fireEvent.pointerMove(g, { clientX: 232 + 13.14 * 20, clientY: 50 });
     expect(
-      container.querySelector('[data-slot="gantt-tooltip-panel"]')
+      container.querySelector('[data-slot="gantt-tooltip-panel"]'),
     ).toHaveTextContent("ongoing");
 
     // Left of the plot clears the hover.
     fireEvent.pointerMove(g, { clientX: 100, clientY: 10 });
     expect(
-      container.querySelector('[data-slot="gantt-tooltip-panel"]')
+      container.querySelector('[data-slot="gantt-tooltip-panel"]'),
     ).toBeNull();
     fireEvent.pointerMove(g, { clientX: 300, clientY: 10 });
     fireEvent.pointerLeave(g);
@@ -513,12 +513,12 @@ describe("GanttChart pointer", () => {
           datePillVariant="outline"
         />
         <GanttAxis hoverEffect="fade" />
-      </GanttChart>
+      </GanttChart>,
     );
     fireEvent.pointerMove(grid(container), { clientX: 30, clientY: 100 });
     expect(screen.getByText("Custom Launch")).toBeInTheDocument();
     expect(
-      container.querySelector('[data-slot="gantt-date-pill"]')
+      container.querySelector('[data-slot="gantt-date-pill"]'),
     ).toHaveClass("border");
   });
 
@@ -531,11 +531,11 @@ describe("GanttChart pointer", () => {
           showDatePill={false}
         />
         <GanttAxis hoverEffect="highlight" />
-      </GanttChart>
+      </GanttChart>,
     );
     fireEvent.pointerMove(grid(container), { clientX: 60, clientY: 10 });
     expect(
-      container.querySelector('[data-slot="gantt-tooltip-panel"]')
+      container.querySelector('[data-slot="gantt-tooltip-panel"]'),
     ).toBeNull();
     expect(container.querySelector('[data-slot="gantt-crosshair"]')).toBeNull();
     expect(container.querySelector('[data-slot="gantt-date-pill"]')).toBeNull();
@@ -544,7 +544,7 @@ describe("GanttChart pointer", () => {
   it("selects a bar on click and clears it on empty plot", () => {
     const onSelectedChange = vi.fn();
     const { container } = render(
-      <FullChart onSelectedChange={onSelectedChange} />
+      <FullChart onSelectedChange={onSelectedChange} />,
     );
     const bar = container.querySelector('[data-row-id="b"] [data-gantt-bar]');
     if (!bar) {
@@ -565,7 +565,7 @@ describe("GanttChart pointer", () => {
       <FullChart
         defaultSelected={{ rowId: "a", segment: 0 }}
         onSelectedChange={onSelectedChange}
-      />
+      />,
     );
     const g = grid(container);
     // Ignored: other buttons, the label column, controls.
@@ -642,7 +642,7 @@ describe("GanttChart controls", () => {
   it("reveals the previous period from the Today chip", () => {
     const onRevealedChange = vi.fn();
     const { container } = render(
-      <FullChart onRevealedChange={onRevealedChange} />
+      <FullChart onRevealedChange={onRevealedChange} />,
     );
     fireEvent.click(todayChip(container));
     expect(onRevealedChange).toHaveBeenCalledWith(true);
@@ -674,7 +674,7 @@ describe("GanttChart controls", () => {
         onValueChange={onValueChange}
         scales={["day", "week"]}
         value="week"
-      />
+      />,
     );
     fireEvent.click(screen.getByRole("radio", { name: "DAY" }));
     expect(onValueChange).toHaveBeenCalledWith("day");
@@ -686,7 +686,7 @@ describe("GanttChart controls", () => {
     render(<GanttHeader>Head</GanttHeader>);
     expect(screen.getByText("Head")).toHaveAttribute(
       "data-slot",
-      "gantt-header"
+      "gantt-header",
     );
   });
 });
@@ -698,7 +698,7 @@ describe("GanttDependencies", () => {
       <FullChart
         defaultSelected={{ rowId: "b", segment: 0 }}
         onDisconnect={onDisconnect}
-      />
+      />,
     );
     const remove = screen.getByRole("button", {
       name: "Remove dependency from Design to Build",
@@ -713,7 +713,7 @@ describe("GanttDependencies", () => {
     expect(
       screen.getByRole("button", {
         name: "Remove dependency from Build to Launch",
-      })
+      }),
     ).toBeInTheDocument();
     expect(container.querySelector("path[stroke-dasharray]")).not.toBeNull();
   });
@@ -722,14 +722,14 @@ describe("GanttDependencies", () => {
     const onConnect = vi.fn();
     const { container } = render(<FullChart onConnect={onConnect} />);
     const handles = container.querySelectorAll<HTMLButtonElement>(
-      'button[title="Drag to add dependency"]'
+      'button[title="Drag to add dependency"]',
     );
     // Archive is offscreen but still has a handle; all four rows have segments.
     expect(handles).toHaveLength(4);
     const [, handle] = handles;
     fireEvent.pointerDown(handle, { clientX: 50, clientY: 60 });
     expect(
-      container.querySelector('[data-slot="gantt-connect-preview"]')
+      container.querySelector('[data-slot="gantt-connect-preview"]'),
     ).not.toBeNull();
     fireEvent.pointerMove(handle, { clientX: 60, clientY: 10 });
     fireEvent.click(handle);
@@ -740,7 +740,7 @@ describe("GanttDependencies", () => {
       type: "FS",
     });
     expect(
-      container.querySelector('[data-slot="gantt-connect-preview"]')
+      container.querySelector('[data-slot="gantt-connect-preview"]'),
     ).toBeNull();
 
     // Released over its own row: no link.
@@ -752,7 +752,7 @@ describe("GanttDependencies", () => {
     fireEvent.pointerDown(handle, { clientX: 50, clientY: 60 });
     fireEvent.pointerCancel(handle);
     expect(
-      container.querySelector('[data-slot="gantt-connect-preview"]')
+      container.querySelector('[data-slot="gantt-connect-preview"]'),
     ).toBeNull();
     // Moving without a drag does nothing.
     fireEvent.pointerMove(handle, { clientX: 60, clientY: 10 });
@@ -769,11 +769,11 @@ describe("GanttDependencies", () => {
           markerStart="dot"
         />
         <GanttDependencies corner="bevel" markerEnd="dot" />
-      </GanttChart>
+      </GanttChart>,
     );
     expect(container.querySelectorAll("circle").length).toBeGreaterThan(0);
     const paths = [...container.querySelectorAll("path")].map((p) =>
-      p.getAttribute("d")
+      p.getAttribute("d"),
     );
     expect(paths.some((d) => d?.includes(" C"))).toBe(true);
   });
@@ -789,16 +789,16 @@ describe("GanttDependencies", () => {
         today={TODAY}
       >
         <GanttDependencies activeStrokeDasharray="4 2" />
-      </GanttChart>
+      </GanttChart>,
     );
     expect(
-      container.querySelectorAll('[data-mark="gantt-link"][data-active]')
+      container.querySelectorAll('[data-mark="gantt-link"][data-active]'),
     ).toHaveLength(2);
     act(() => {
       vi.advanceTimersByTime(AUTO_PLAY_LIMIT_MS + 10);
     });
     expect(
-      container.querySelectorAll('[data-mark="gantt-link"] path')
+      container.querySelectorAll('[data-mark="gantt-link"] path'),
     ).toHaveLength(4);
   });
 });
@@ -821,14 +821,14 @@ describe("Gantt parts and helpers", () => {
         <GanttWeekends fillType="solid" />
         <GanttWeekends minDayWidth={100} />
         <GanttGrid fadeVertical="bottom" tiers={["quarter", "day"]} />
-      </GanttChart>
+      </GanttChart>,
     );
     expect(screen.getByText("Late")).toHaveAttribute("text-anchor", "end");
     expect(
-      container.querySelectorAll('[data-mark="gantt-deadline-region"]')
+      container.querySelectorAll('[data-mark="gantt-deadline-region"]'),
     ).toHaveLength(2);
     expect(
-      container.querySelectorAll('[data-slot="gantt-weekends"]')
+      container.querySelectorAll('[data-slot="gantt-weekends"]'),
     ).toHaveLength(1);
   });
 
@@ -858,12 +858,12 @@ describe("Gantt parts and helpers", () => {
           tiers={["month", "week", "day"]}
         />
         <GanttAxis position="top" tiers={["quarter"]} />
-      </GanttChart>
+      </GanttChart>,
     );
     expect(label).toBe("Q2 2026|Apr 2026|Jan 2026|Apr|Apr 6|6");
     expect(screen.getAllByText("week-8").length).toBeGreaterThan(0);
     expect(
-      container.querySelector('[data-slot="gantt-axis"] [data-tier="day"]')
+      container.querySelector('[data-slot="gantt-axis"] [data-tier="day"]'),
     ).not.toBeNull();
   });
 
@@ -893,7 +893,7 @@ describe("Gantt parts and helpers", () => {
       { s: { stroke: "positive" } },
       ["s"],
       "s",
-      "p"
+      "p",
     );
     expect(strokeOnly.fill).toBe("none");
     expect(strokeOnly.color).toBe("positive");
@@ -901,7 +901,7 @@ describe("Gantt parts and helpers", () => {
       { s: { pattern: "dots" } },
       ["s"],
       "s",
-      "p"
+      "p",
     );
     expect(patternOnly.color).toBe("comparison");
     expect(ganttLegendItems(config).map((i) => i.label)).toEqual([
@@ -917,7 +917,7 @@ describe("Gantt parts and helpers", () => {
       <>
         <GanttSwatch config={config} kind="qa" size={16} />
         <GanttLegendMarker kind="anything" />
-      </>
+      </>,
     );
     const swatches = container.querySelectorAll('[data-slot="gantt-swatch"]');
     expect(swatches).toHaveLength(2);
@@ -929,7 +929,7 @@ describe("Gantt parts and helpers", () => {
     expect(isGanttPart(<GanttBars />)).toBe(true);
     expect(isGanttPart(<div />)).toBe(false);
     expect(() => renderHook(() => useGantt())).toThrow(
-      "useGantt must be used inside GanttChart."
+      "useGantt must be used inside GanttChart.",
     );
     expect(renderHook(() => useOptionalGantt()).result.current).toBeNull();
   });
@@ -973,7 +973,7 @@ describe("gantt-locale", () => {
     expect(objectRef.current).toBe(node);
     expect(fnRef).toHaveBeenCalledWith(node);
     const { result: none } = renderHook(() =>
-      useMergedRefs<HTMLDivElement>(undefined, undefined)
+      useMergedRefs<HTMLDivElement>(undefined, undefined),
     );
     expect(() => none.current(node)).not.toThrow();
   });
@@ -984,7 +984,7 @@ describe("useAutoPlayLimit", () => {
     vi.useFakeTimers();
     const { result, rerender } = renderHook(
       ({ active, key }) => useAutoPlayLimit(active, key, 100),
-      { initialProps: { active: true, key: 1 } }
+      { initialProps: { active: true, key: 1 } },
     );
     expect(result.current).toBe(false);
     act(() => {

@@ -68,7 +68,7 @@ const INTERACTIVE_DEMOS = new Set([
 
 function PreviewGrid({ shelf }: { shelf: Shelf }) {
   const items = SHOWCASE_COMPONENTS.filter(
-    ({ group }) => shelf === "All" || shelf === group
+    ({ group }) => shelf === "All" || shelf === group,
   );
   return (
     <div className="columns-1 gap-3 md:columns-2 lg:columns-3">

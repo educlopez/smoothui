@@ -365,7 +365,7 @@ const NavPane = ({
         <div
           className={cn(
             "flex items-center justify-between gap-2",
-            collapsed && "justify-center"
+            collapsed && "justify-center",
           )}
         >
           {collapsed ? (
@@ -522,7 +522,7 @@ const NavPane = ({
             className={cn(
               "state-transition focus-ring flex w-full items-center gap-3 rounded-xl border border-border bg-card p-2.5 text-left outline-none hover:bg-muted/60",
               collapsed &&
-                "justify-center border-transparent bg-transparent p-1"
+                "justify-center border-transparent bg-transparent p-1",
             )}
             type="button"
           >

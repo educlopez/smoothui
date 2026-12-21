@@ -51,14 +51,14 @@ export default function BackplateComposer({
   const appsBlur = useTransform(
     progress,
     [0, 0.42],
-    ["blur(0px)", "blur(2px)"]
+    ["blur(0px)", "blur(2px)"],
   );
   const projectOpacity = useTransform(progress, [0.5, 0.98], [0, 1]);
   const projectY = useTransform(progress, [0.53, 1], [5, 0]);
   const projectBlur = useTransform(
     progress,
     [0.5, 1],
-    ["blur(2px)", "blur(0px)"]
+    ["blur(2px)", "blur(0px)"],
   );
   const active = useRef<ReturnType<typeof animate> | null>(null);
   const project = useRef<HTMLButtonElement>(null);
@@ -194,7 +194,7 @@ export default function BackplateComposer({
                   animate={LABEL.rest}
                   className={cn(
                     "col-start-1 row-start-1 flex items-center gap-1.5 whitespace-nowrap",
-                    approval ? "text-muted-foreground" : "text-destructive"
+                    approval ? "text-muted-foreground" : "text-destructive",
                   )}
                   data-composer-label=""
                   exit={reduced ? LABEL.rest : LABEL.exit}

@@ -61,7 +61,7 @@ function usePoint() {
     const row = rows[hover.row];
     const segment =
       row.segments.find(
-        (s) => hover.day >= s.startDay && hover.day < s.endDay
+        (s) => hover.day >= s.startDay && hover.day < s.endDay,
       ) ?? null;
     return {
       date: dateAt(Math.floor(hover.day)),
@@ -144,7 +144,7 @@ function GanttTooltipImpl<T = Record<string, unknown>>({
           "pointer-events-none absolute top-1 left-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 font-medium text-xs tabular-nums",
           datePillVariant === "solid"
             ? "bg-foreground text-background"
-            : "border border-border bg-card text-foreground"
+            : "border border-border bg-card text-foreground",
         )}
       >
         {formatDate(point.date, {
@@ -164,7 +164,7 @@ function GanttTooltipImpl<T = Record<string, unknown>>({
     point.x ?? (segmentEdges ? Math.max(0, segmentEdges.x0) : x(row.startDay));
   const left = Math.min(
     Math.max(0, anchorX + 12),
-    Math.max(0, plotWidth - PANEL_WIDTH)
+    Math.max(0, plotWidth - PANEL_WIDTH),
   );
   const below = (row.index + 1) * rowHeight;
   const top =
@@ -177,7 +177,7 @@ function GanttTooltipImpl<T = Record<string, unknown>>({
     progress === undefined
       ? undefined
       : new Intl.NumberFormat(chart.format.locale, { style: "percent" }).format(
-          progress
+          progress,
         );
   const paint = segment ? paintFor(segment.kind) : null;
   const panel = content ? (
@@ -200,7 +200,7 @@ function GanttTooltipImpl<T = Record<string, unknown>>({
               formatDate(segment.start),
               Number.isFinite(segment.endDay)
                 ? formatDate(ganttDateAt(segment.endDay - 1, today))
-                : messages.ganttOngoing
+                : messages.ganttOngoing,
             )}
           </li>
           {percent ? (
@@ -222,7 +222,7 @@ function GanttTooltipImpl<T = Record<string, unknown>>({
       className={cn(
         "overlay-surface pointer-events-none absolute top-0 left-0 z-10 w-52 rounded-lg bg-popover px-3 py-2 text-popover-foreground",
         above && "-translate-y-full",
-        className
+        className,
       )}
     >
       {panel}
@@ -236,9 +236,9 @@ export const GanttTooltip = Object.assign(
   {
     ganttDatePill: (props: Record<string, unknown>) =>
       props.showDatePill !== false,
-  }
+  },
 ) as (<T = Record<string, unknown>>(
-  props: GanttTooltipProps<T>
+  props: GanttTooltipProps<T>,
 ) => React.ReactNode) & {
   ganttDatePill: (props: Record<string, unknown>) => boolean;
 };

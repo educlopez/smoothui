@@ -32,12 +32,12 @@ export const barChartMessages: BarChartMessages = {
 
 /** The bar strings with any the root's `messages` prop defines. */
 export function useBarChartMessages(
-  overrides?: Partial<BarChartMessages>
+  overrides?: Partial<BarChartMessages>,
 ): BarChartMessages {
   const fromChart = useChartFamilyMessages(barChartMessages);
   // A root reads its strings before its own provider exists, so it passes its `messages` prop here.
   return useMemo(
     () => (overrides ? { ...fromChart, ...overrides } : fromChart),
-    [fromChart, overrides]
+    [fromChart, overrides],
   );
 }
