@@ -23,10 +23,10 @@ type CatalogueSection = (typeof CATALOGUE_SECTIONS)[number];
 
 const readMetaPages = (section: string): string[] => {
   const meta = JSON.parse(
-    readFileSync(path.join(DOCS, section, "meta.json"), "utf8")
+    readFileSync(path.join(DOCS, section, "meta.json"), "utf8"),
   ) as { pages: string[] };
   return meta.pages.filter(
-    (page) => page !== "index" && !page.startsWith("---")
+    (page) => page !== "index" && !page.startsWith("---"),
   );
 };
 
@@ -67,22 +67,22 @@ export const findCatalogueCompletenessIssues = ({
 
   for (const section of CATALOGUE_SECTIONS) {
     const meta = [...metaBySection[section]].sort((left, right) =>
-      left.localeCompare(right)
+      left.localeCompare(right),
     );
     const mdx = [...mdxBySection[section]].sort((left, right) =>
-      left.localeCompare(right)
+      left.localeCompare(right),
     );
     if (meta.join("\0") !== mdx.join("\0")) {
       const missingMdx = meta.filter((slug) => !mdx.includes(slug));
       const missingMeta = mdx.filter((slug) => !meta.includes(slug));
       for (const slug of missingMdx) {
         issues.push(
-          `${section}/${slug} is in meta.json but has no ${slug}.mdx page`
+          `${section}/${slug} is in meta.json but has no ${slug}.mdx page`,
         );
       }
       for (const slug of missingMeta) {
         issues.push(
-          `${section}/${slug}.mdx exists but is missing from meta.json`
+          `${section}/${slug}.mdx exists but is missing from meta.json`,
         );
       }
     }
@@ -92,7 +92,7 @@ export const findCatalogueCompletenessIssues = ({
       const example = `${installer}.tsx`;
       if (!examples.has(example)) {
         issues.push(
-          `${section}/${slug} is missing apps/docs/examples/${example}`
+          `${section}/${slug} is missing apps/docs/examples/${example}`,
         );
       }
 
@@ -103,7 +103,7 @@ export const findCatalogueCompletenessIssues = ({
       for (const file of ["index.tsx", "package.json", "tsconfig.json"]) {
         if (!packageFiles.has(`${root}/${file}`)) {
           issues.push(
-            `${section}/${slug} is missing packages/smoothui/${root}/${file}`
+            `${section}/${slug} is missing packages/smoothui/${root}/${file}`,
           );
         }
       }
@@ -114,7 +114,7 @@ export const findCatalogueCompletenessIssues = ({
         !indexSource.includes(`'./${installer}'`)
       ) {
         issues.push(
-          `${section}/${slug} is not exported from packages/smoothui/components/index.ts`
+          `${section}/${slug} is not exported from packages/smoothui/components/index.ts`,
         );
       }
 
@@ -122,7 +122,7 @@ export const findCatalogueCompletenessIssues = ({
       const known = baselineSlugs[section] ?? [];
       if (!(known.includes(slug) || changelog.includes(href))) {
         issues.push(
-          `${section}/${slug} was added after ${baseline.before} and is missing from the website changelog (${href})`
+          `${section}/${slug} was added after ${baseline.before} and is missing from the website changelog (${href})`,
         );
       }
     }
@@ -153,13 +153,13 @@ const collectPackageFiles = (): Set<string> => {
 
 const liveInventory = () => {
   const metaBySection = Object.fromEntries(
-    CATALOGUE_SECTIONS.map((section) => [section, readMetaPages(section)])
+    CATALOGUE_SECTIONS.map((section) => [section, readMetaPages(section)]),
   ) as Record<CatalogueSection, string[]>;
   const mdxBySection = Object.fromEntries(
-    CATALOGUE_SECTIONS.map((section) => [section, readMdxSlugs(section)])
+    CATALOGUE_SECTIONS.map((section) => [section, readMdxSlugs(section)]),
   ) as Record<CatalogueSection, string[]>;
   const examples = new Set(
-    readdirSync(EXAMPLES).filter((file) => file.endsWith(".tsx"))
+    readdirSync(EXAMPLES).filter((file) => file.endsWith(".tsx")),
   );
   const installers = Object.fromEntries(
     CATALOGUE_SECTIONS.map((section) => [
@@ -168,9 +168,9 @@ const liveInventory = () => {
         metaBySection[section].map((slug) => [
           slug,
           readInstaller(section, slug),
-        ])
+        ]),
       ),
-    ])
+    ]),
   ) as Record<CatalogueSection, Record<string, string>>;
   return {
     changelog: readFileSync(CHANGELOG, "utf8"),
@@ -215,7 +215,7 @@ describe("catalogue completeness", () => {
         "components/ember-wave is missing packages/smoothui/components/ember-wave/index.tsx",
         "components/ember-wave is not exported from packages/smoothui/components/index.ts",
         "components/ember-wave was added after 2026-12-14 and is missing from the website changelog (/docs/components/ember-wave)",
-      ])
+      ]),
     );
   });
 
