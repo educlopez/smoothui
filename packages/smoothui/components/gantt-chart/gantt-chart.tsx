@@ -331,8 +331,6 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       today
         ? (normalizeGanttRows(data, today, fieldKeys) as unknown as GanttRow[])
         : [],
-    // `fieldKey` stands for the field names.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, today, fieldKeys]
   );
   const rowById = React.useMemo(

@@ -271,8 +271,6 @@ function ChoroplethChartPlot({
         .translate(translate ?? [plotWidth / 2, plotHeight / 2]);
     }
     return p;
-    // `centerKey` and `translateKey` stand for the tuples.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rawFeatures, plotWidth, plotHeight, scale, center, translate]);
   const path = React.useMemo(() => geoPath(projection), [projection]);
 
@@ -315,7 +313,6 @@ function ChoroplethChartPlot({
   // Camera.
   const initialCamera = React.useMemo(
     () => cameraFromMatrix(initialZoom),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       initialZoom?.scaleX,
       initialZoom?.scaleY,
