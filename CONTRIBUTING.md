@@ -210,17 +210,20 @@ Do not hand-edit `apps/docs/components/gallery/component-shots.ts`.
 
 ### Linting and Formatting
 
-The project uses **Ultracite** (powered by Biome) for linting and formatting:
+The project lints with **oxlint** and **Biome**, and formats with **oxfmt**:
 
 ```bash
-# Check for issues
+# Lint
+pnpm lint
+
+# Check lint and formatting
 pnpm check
 
-# Auto-fix issues
+# Format changed files
 pnpm fix
 ```
 
-Run `pnpm check` before submitting a PR. Most issues are auto-fixable with `pnpm fix`.
+Run `pnpm check` before submitting a PR. `pnpm fix` formats the files you changed.
 
 ## Animation Guidelines
 
@@ -268,7 +271,8 @@ Import shared springs, easings, and durations from `packages/smoothui/lib/animat
 | `pnpm install` | Install all dependencies |
 | `pnpm dev` | Start all dev servers (Turborepo) |
 | `pnpm build` | Build all packages (runs tests first) |
-| `pnpm check` | Lint and format check (Ultracite) |
+| `pnpm lint` | Lint with oxlint and Biome |
+| `pnpm check` | Lint and format check |
 | `pnpm fix` | Auto-fix lint and format issues |
 | `pnpm test` | Run tests across workspaces |
 | `pnpm clean` | Remove all `node_modules` |
