@@ -4,10 +4,10 @@ import { expect, test } from "@playwright/test";
 test("the library previews and exports original sounds", async ({ page }) => {
   await page.goto("/sounds");
   await expect(
-    page.getByRole("heading", { name: "Sound effects" })
+    page.getByRole("heading", { name: "Sound effects" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { exact: true, name: "Classic" })
+    page.getByRole("heading", { exact: true, name: "Classic" }),
   ).toBeVisible();
   await page.getByRole("button", { exact: true, name: "Foley" }).click();
   const samples = await page
@@ -29,7 +29,7 @@ test("the library previews and exports original sounds", async ({ page }) => {
   }
   await page.getByRole("button", { exact: true, name: "Glass" }).press("Enter");
   await expect(
-    page.getByRole("heading", { exact: true, name: "Glass" })
+    page.getByRole("heading", { exact: true, name: "Glass" }),
   ).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download Press WAV" }).click();
@@ -46,7 +46,7 @@ test("the library previews and exports original sounds", async ({ page }) => {
   expect(bytes.subarray(44).some((value) => value !== 0)).toBe(true);
   await page.getByRole("button", { exact: true, name: "Classic" }).click();
   await expect(
-    page.getByRole("link", { name: "Download Celebration WAV" })
+    page.getByRole("link", { name: "Download Celebration WAV" }),
   ).toHaveAttribute("href", "/sounds/celebration.wav");
   const classic = page.getByRole("link", { name: /^Download .+ WAV$/ });
   await expect(classic).toHaveCount(18);
@@ -84,7 +84,7 @@ test("demos stay silent until enabled and follow preference changes in an open e
       if (this.src.includes("/sounds/foley/")) {
         const root = document.documentElement;
         root.dataset.foleyStarts = String(
-          Number(root.dataset.foleyStarts ?? 0) + 1
+          Number(root.dataset.foleyStarts ?? 0) + 1,
         );
       }
       return play.apply(this);
@@ -93,7 +93,7 @@ test("demos stay silent until enabled and follow preference changes in an open e
     OscillatorNode.prototype.start = function (...args) {
       const root = document.documentElement;
       root.dataset.soundStarts = String(
-        Number(root.dataset.soundStarts ?? 0) + 1
+        Number(root.dataset.soundStarts ?? 0) + 1,
       );
       return start.apply(this, args);
     };
@@ -101,7 +101,7 @@ test("demos stay silent until enabled and follow preference changes in an open e
   await page.goto("/sounds");
   await page.getByRole("button", { exact: true, name: "Studio" }).click();
   await expect(
-    page.getByRole("button", { name: "Use in SmoothUI" })
+    page.getByRole("button", { name: "Use in SmoothUI" }),
   ).toBeVisible();
   await page.evaluate(() => {
     const frame = document.createElement("iframe");
@@ -118,7 +118,7 @@ test("demos stay silent until enabled and follow preference changes in an open e
 
   await page.getByRole("button", { name: "Use in SmoothUI" }).click();
   await expect(
-    page.getByRole("button", { name: "Active in SmoothUI" })
+    page.getByRole("button", { name: "Active in SmoothUI" }),
   ).toBeVisible();
   await expect
     .poll(async () => {
@@ -132,7 +132,7 @@ test("demos stay silent until enabled and follow preference changes in an open e
     .filter({ hasText: "Mute interface sounds" })
     .click();
   await expect(
-    page.getByRole("button", { name: "Enable interface audio" })
+    page.getByRole("button", { name: "Enable interface audio" }),
   ).toBeVisible();
   const played = await root.getAttribute("data-sound-starts");
   await control.click();
@@ -162,7 +162,7 @@ test("the home sampler loads audio only after an explicit play", async ({
     name: "Give the gesture a sound.",
   });
   await expect(
-    sampler.getByRole("link", { name: "Explore all sounds" })
+    sampler.getByRole("link", { name: "Explore all sounds" }),
   ).toHaveAttribute("href", "/sounds");
   expect(requested).toHaveLength(0);
   await sampler
@@ -187,8 +187,17 @@ test("the floating Sound panel changes the shared collection without unmuting", 
   await trigger.press("Enter");
   await expect(panel).toBeVisible();
   await expect(panel).toBeFocused();
+  const covers = panel
+    .getByRole("group", { name: "Collection" })
+    .getByRole("button");
+  await expect(covers).toHaveCount(5);
+  await expect(covers).toHaveText(["", "", "", "", ""]);
+  const rows = await covers.evaluateAll((buttons) =>
+    buttons.map((button) => Math.round(button.getBoundingClientRect().top)),
+  );
+  expect(new Set(rows).size).toBe(1);
   await expect(
-    panel.getByRole("button", { exact: true, name: "Classic" })
+    panel.getByRole("button", { exact: true, name: "Classic" }),
   ).toHaveAttribute("aria-pressed", "true");
 
   const toggle = panel.getByRole("switch", { name: "Interface sounds" });
@@ -204,7 +213,7 @@ test("the floating Sound panel changes the shared collection without unmuting", 
 
   await page.getByRole("button", { exact: true, name: "Glass" }).click();
   await expect(
-    page.getByRole("button", { name: "Active in SmoothUI" })
+    page.getByRole("button", { name: "Active in SmoothUI" }),
   ).toBeVisible();
   await page.reload();
   await expect(trigger).toHaveAccessibleName("Sound settings: Glass");
@@ -237,10 +246,10 @@ test("the UI and previews share the collection, with Classic as the default", as
     .click();
   await expect(root).toHaveAttribute(
     "data-sound-paths",
-    "/sounds/toggle_on.wav"
+    "/sounds/toggle_on.wav",
   );
   await expect(
-    page.getByRole("button", { name: "Active in SmoothUI" })
+    page.getByRole("button", { name: "Active in SmoothUI" }),
   ).toBeVisible();
 
   await page.evaluate(() => {
@@ -302,7 +311,7 @@ test("all collections rotate takes without immediate repeats", async ({
 }) => {
   await page.goto("/sounds");
   await expect(
-    page.getByRole("button", { exact: true, name: "Switches" })
+    page.getByRole("button", { exact: true, name: "Switches" }),
   ).toHaveCount(0);
 
   for (const [collection, name] of [
@@ -350,7 +359,7 @@ test("all collections rotate takes without immediate repeats", async ({
       expect(first).not.toBe(second);
       for (const src of [first, second]) {
         expect(src).toMatch(
-          new RegExp(`^/sounds/switches/${key}-${suffix}-[12]\\.wav$`)
+          new RegExp(`^/sounds/switches/${key}-${suffix}-[12]\\.wav$`),
         );
         if (!src) {
           throw new Error("Missing take download");
@@ -368,6 +377,6 @@ test("all collections rotate takes without immediate repeats", async ({
     .click();
   await page.getByRole("button", { exact: true, name: "Favorites" }).click();
   await expect(
-    page.getByRole("link", { name: /^Download .+ WAV$/ })
+    page.getByRole("link", { name: /^Download .+ WAV$/ }),
   ).toHaveCount(1);
 });
