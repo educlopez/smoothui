@@ -637,7 +637,7 @@ test("landing playground switches shelves and restores all previews", async ({
   await page.getByRole("tab", { exact: true, name: "All" }).press("Enter");
   await expect(cards).toHaveCount(SHOWCASE_CARD_COUNT);
   await expect(
-    page.getByRole("link", { name: "Browse components" }).last(),
+    page.getByRole("link", { name: "View all components" }),
   ).toHaveAttribute("href", "/docs/components");
 });
 
