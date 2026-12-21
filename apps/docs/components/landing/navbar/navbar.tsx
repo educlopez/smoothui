@@ -29,7 +29,7 @@ import {
 import type React from "react";
 import { useEffect, useState } from "react";
 
-import "./navbar.css";
+import "./floating-navbar.css";
 
 import Logo from "@docs/components/logo";
 import { useIsMobile } from "@repo/shadcn-ui/hooks/use-mobile";

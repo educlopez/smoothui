@@ -3,10 +3,8 @@
 import { Cover } from "@docs/components/landing/sound-cover";
 import { useSoundToggle } from "@docs/components/sound-provider";
 import { bankDetails, soundBanks } from "@docs/lib/sound-collections";
-import { cn } from "@repo/shadcn-ui/lib/utils";
 import { useInterfaceSound } from "@repo/smoothui/components/interface-sounds";
 import Switch from "@repo/smoothui/components/switch";
-import { IconCheckFill24, IconChevronDownFill24 } from "nucleo-core-fill-24";
 import type { FloatPanelTrigger } from "./float-nav";
 
 export function useSoundFloatNav({
@@ -24,8 +22,8 @@ export function useSoundFloatNav({
 
   return {
     content: (
-      <div className="w-[min(14rem,calc(100vw-3rem))] p-1">
-        <div className="flex min-h-11 items-center justify-between gap-3 border-border border-b px-2 pb-2">
+      <div className="w-[min(17rem,calc(100vw-3rem))] p-1">
+        <div className="flex min-h-10 items-center justify-between gap-3 px-2">
           <span className="font-medium text-sm">Interface sounds</span>
           <Switch
             aria-label="Interface sounds"
@@ -40,14 +38,13 @@ export function useSoundFloatNav({
             }}
           />
         </div>
-        <fieldset className="mt-2 grid gap-0.5">
-          <legend className="px-2 pt-1 pb-1.5 font-medium text-muted-foreground text-xs">
-            Collection
-          </legend>
+        <fieldset className="mt-1 grid grid-cols-5 gap-0.5">
+          <legend className="sr-only">Collection</legend>
           {soundBanks.map((key) => (
             <button
+              aria-label={bankDetails[key].name}
               aria-pressed={collection === key}
-              className="focus-ring state-transition flex min-h-10 items-center gap-2 rounded-md px-2 text-left text-sm outline-none hover:bg-accent aria-pressed:bg-accent"
+              className="focus-ring state-transition min-h-10 min-w-0 cursor-pointer rounded-md border border-transparent p-0.5 outline-none hover:bg-muted aria-pressed:border-foreground aria-pressed:bg-muted"
               data-sui-sound="select"
               key={key}
               onClick={() => setCollection(key)}
@@ -55,20 +52,10 @@ export function useSoundFloatNav({
             >
               <span
                 aria-hidden="true"
-                className="relative size-7 shrink-0 overflow-hidden rounded-sm"
+                className="relative block aspect-square overflow-hidden rounded-sm"
               >
                 <Cover bank={key} />
               </span>
-              <span className="min-w-0 flex-1 truncate">
-                {bankDetails[key].name}
-              </span>
-              <IconCheckFill24
-                aria-hidden="true"
-                className={cn(
-                  "size-3.5 shrink-0",
-                  collection !== key && "invisible",
-                )}
-              />
             </button>
           ))}
         </fieldset>
@@ -111,10 +98,6 @@ export function useSoundFloatNav({
         <span aria-hidden="true" className="hidden sm:inline">
           Sound
         </span>
-        <IconChevronDownFill24
-          aria-hidden="true"
-          className="hidden size-3 sm:block"
-        />
       </button>
     ),
   };
