@@ -96,7 +96,7 @@ const Shortcut = ({ children }: { children: React.ReactNode }) => (
 
 /**
  * SmoothUI DropdownMenu — UI SDK edition.
- * Same public props as the Radix twin; headless via `@base-ui/react/menu`.
+ * Same public props as the Radix twin; headless via `@ui-sdk/react/menu`.
  */
 export default function DropdownMenu({
   children,

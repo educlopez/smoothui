@@ -18,7 +18,7 @@ export function HeroSpotlight() {
         {/* Spotlight beam */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 h-full w-[600px] -translate-x-1/2"
+          className="pointer-events-none absolute top-0 left-1/2 h-full w-full max-w-150 -translate-x-1/2"
           initial={
             shouldReduceMotion ? { opacity: 0.15 } : { opacity: 0, scaleX: 0 }
           }

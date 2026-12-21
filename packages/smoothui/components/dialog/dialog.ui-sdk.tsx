@@ -199,7 +199,7 @@ export const AlertDialogDescription = ({
 
 export const AlertDialogTrigger = AlertDialogPrimitiveTrigger;
 
-/** Confirm action — Base UI has no Action part; maps to Close. */
+/** Confirm action — maps to Close. */
 export const AlertDialogAction = ({
   className,
   ...props
@@ -211,7 +211,7 @@ export const AlertDialogAction = ({
   />
 );
 
-/** Cancel action — Base UI has no Cancel part; maps to Close. */
+/** Cancel action — maps to Close. */
 export const AlertDialogCancel = ({
   className,
   ...props
@@ -358,7 +358,7 @@ const useDialogOpenState = (
 
 /**
  * SmoothUI Dialog — UI SDK edition.
- * Same public props as the Radix twin; headless via `@base-ui/react/dialog`.
+ * Same public props as the Radix twin; headless via `@ui-sdk/react/dialog`.
  */
 export default function Dialog({
   open,

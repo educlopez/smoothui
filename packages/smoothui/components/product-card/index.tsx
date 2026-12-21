@@ -241,7 +241,9 @@ export default function ProductCard({
             "h-full w-full object-cover",
             !shouldReduceMotion &&
               "transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]",
-            isHoverDevice && !shouldReduceMotion && "group-hover:scale-105"
+            isHoverDevice &&
+              !shouldReduceMotion &&
+              "motion-safe:group-active:scale-[0.98]"
           )}
           draggable={false}
           src={image}

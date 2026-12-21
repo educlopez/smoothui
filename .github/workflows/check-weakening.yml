@@ -1,0 +1,47 @@
+name: Check Weakening
+
+# Fails a PR whose added lines switch a check off instead of passing it: a
+# skipped test, a suppression without a reason, a step allowed to fail, a hook
+# bypass, a wider ignore list. Rules live in scripts/check-weakening.ts.
+#
+# A legitimate exception: explain it in the PR body and let the maintainer add
+# the `weakens-checks` label. The run reports the findings as warnings then.
+# `labeled` and `unlabeled` re-run the check when that label changes.
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  check-weakening:
+    name: Check Weakening
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # Required by actions/checkout
+    steps:
+      # The PR merge commit and its first parent (the base branch) are enough
+      # to diff exactly what the PR adds.
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      # Node runs the TypeScript checker directly. No dependency is installed,
+      # so nothing from the candidate lockfile executes here.
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - name: Fail when the diff weakens a check
+        env:
+          WEAKENING_ALLOWED: ${{ contains(github.event.pull_request.labels.*.name, 'weakens-checks') }}
+        run: node scripts/check-weakening.ts --base HEAD^1 --head HEAD
