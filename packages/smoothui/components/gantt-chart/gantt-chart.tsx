@@ -61,7 +61,8 @@ import {
  * work happens and what waits for what.
  */
 export interface GanttChartProps<T extends object = Record<string, unknown>>
-  extends Omit<React.ComponentProps<"div">, "children" | "defaultValue">,
+  extends
+    Omit<React.ComponentProps<"div">, "children" | "defaultValue">,
     ChartStatusProps,
     Omit<ChartA11yProps, "messages">,
     GanttFieldKeys {
@@ -129,7 +130,7 @@ interface RegionContribution {
 }
 
 type RegionReader = (
-  props: Record<string, unknown>
+  props: Record<string, unknown>,
 ) => RegionContribution | null;
 
 function readRegion(element: React.ReactElement): RegionContribution | null {
@@ -149,7 +150,7 @@ function readLabelsWidth(element: React.ReactElement): number | null {
 function useControllable<V>(
   value: V | undefined,
   defaultValue: V,
-  onChange?: (value: V) => void
+  onChange?: (value: V) => void,
 ) {
   const [inner, setInner] = React.useState<V>(defaultValue);
   const current = value === undefined ? inner : value;
@@ -160,7 +161,7 @@ function useControllable<V>(
       }
       onChange?.(next);
     },
-    [value, onChange]
+    [value, onChange],
   );
   return [current, set] as const;
 }
@@ -170,7 +171,7 @@ const dateFormats = new Map<string, Intl.DateTimeFormat>();
 
 function dateFormatFor(
   locale: string | undefined,
-  options: Intl.DateTimeFormatOptions
+  options: Intl.DateTimeFormatOptions,
 ) {
   const key = `${locale}|${JSON.stringify(options)}`;
   let formatter = dateFormats.get(key);
@@ -196,7 +197,7 @@ function useLocalToday(fixed: GanttDateInput | undefined): Date | null {
   const localKey = React.useSyncExternalStore(
     subscribeToNothing,
     readLocalDayKey,
-    readServerDayKey
+    readServerDayKey,
   );
   const key = fixedDate ? dayKey(fixedDate) : (localKey ?? "");
   return React.useMemo(() => {
@@ -278,7 +279,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       reducedMotion && !chartMotion.reduced
         ? { ...chartMotion, reduced: true }
         : chartMotion,
-    [chartMotion, reducedMotion]
+    [chartMotion, reducedMotion],
   );
   const chartId = useChartId("gantt");
   const today = useLocalToday(todayProp);
@@ -291,17 +292,17 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
   const [scale, setScaleState] = useControllable(
     scaleProp,
     defaultScale,
-    onScaleChange
+    onScaleChange,
   );
   const [revealed, setRevealedState] = useControllable(
     revealedProp,
     defaultRevealed,
-    onRevealedChange
+    onRevealedChange,
   );
   const [selected, setSelected] = useControllable<GanttSelection | null>(
     selectedProp,
     defaultSelected,
-    onSelectedChange
+    onSelectedChange,
   );
   const [custom, setCustom] = React.useState<{
     start: number;
@@ -331,26 +332,25 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       today
         ? (normalizeGanttRows(data, today, fieldKeys) as unknown as GanttRow[])
         : [],
-    // `fieldKey` stands for the field names.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, today, fieldKeys]
+    // biome-ignore lint/correctness/useExhaustiveDependencies: `fieldKey` stands for the field names.
+    [data, today, fieldKeys],
   );
   const rowById = React.useMemo(
     () => new Map(rows.map((r) => [r.id, r])),
-    [rows]
+    [rows],
   );
   const kinds = React.useMemo(
     () =>
       ganttKinds(
         config,
-        rows.flatMap((r) => r.segments.map((s) => s.kind))
+        rows.flatMap((r) => r.segments.map((s) => s.kind)),
       ),
-    [config, rows]
+    [config, rows],
   );
   const paintFor = React.useCallback(
     (kind: string | undefined) =>
       resolveGanttPaint(config, kinds, kind, chartId),
-    [config, kinds, chartId]
+    [config, kinds, chartId],
   );
 
   // Children: Gantt parts go through the layers, anything else renders once above the chart.
@@ -388,7 +388,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       today
         ? ganttScaleViewport(scale, revealed, today)
         : { end: 28, start: 0 },
-    [scale, revealed, today]
+    [scale, revealed, today],
   );
   const bounds = React.useMemo(() => {
     let lo = Math.min(0, base.start);
@@ -414,19 +414,19 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       const start = Math.min(Math.max(v.start, Math.min(a, b)), Math.max(a, b));
       return { end: start + span, start };
     },
-    [bounds]
+    [bounds],
   );
   const target = custom ?? base;
   const tweened = useTweenedNumbers(
     [target.start, target.end],
-    instant ? { ...motion.replace, duration: 0 } : motion.replace
+    instant ? { ...motion.replace, duration: 0 } : motion.replace,
   );
   const view = React.useMemo(
     () => ({
       end: tweened[1] ?? target.end,
       start: tweened[0] ?? target.start,
     }),
-    [tweened, target]
+    [tweened, target],
   );
   const viewRef = React.useRef(view);
   React.useLayoutEffect(() => {
@@ -436,11 +436,11 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
   const dayWidth = plotWidth / span;
   const x = React.useCallback(
     (day: number) => ((day - view.start) / span) * plotWidth,
-    [view.start, span, plotWidth]
+    [view.start, span, plotWidth],
   );
   const horizon = React.useMemo(
     () => ({ end: Math.ceil(view.end) + 2, start: Math.floor(view.start) - 2 }),
-    [view.start, view.end]
+    [view.start, view.end],
   );
 
   const setScale = React.useCallback(
@@ -449,7 +449,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       setInstant(false);
       setScaleState(next);
     },
-    [setScaleState]
+    [setScaleState],
   );
   const setRevealed = React.useCallback(
     (next: boolean) => {
@@ -457,7 +457,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       setInstant(false);
       setRevealedState(next);
     },
-    [setRevealedState]
+    [setRevealedState],
   );
   const resetView = React.useCallback(() => {
     setCustom(null);
@@ -468,7 +468,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       setInstant(gesture);
       setCustom(clampView(next));
     },
-    [clampView]
+    [clampView],
   );
   const panBy = React.useCallback(
     (days: number) => {
@@ -477,7 +477,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       }
       moveTo({ end: view.end + days, start: view.start + days }, true);
     },
-    [pannable, moveTo, view]
+    [pannable, moveTo, view],
   );
 
   // Rows rendered.
@@ -485,7 +485,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
     const start = Math.max(0, Math.min(rows.length, rowWindowProp?.start ?? 0));
     const end = Math.max(
       start,
-      Math.min(rows.length, rowWindowProp?.end ?? rows.length)
+      Math.min(rows.length, rowWindowProp?.end ?? rows.length),
     );
     return { end, start };
   }, [rows.length, rowWindowProp?.start, rowWindowProp?.end]);
@@ -493,7 +493,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
 
   const revealProgress = useRevealProgress(
     motion.reveal,
-    animate && status === "ready" && today !== null
+    animate && status === "ready" && today !== null,
   );
   const rowProgress = React.useCallback(
     (index: number) => {
@@ -503,15 +503,15 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       const k = Math.min(10, Math.max(0, index - rowWindow.start));
       return Math.min(1, Math.max(0, (revealProgress - 0.05 * k) / 0.5));
     },
-    [revealProgress, rowWindow.start]
+    [revealProgress, rowWindow.start],
   );
 
   const formatDate = React.useCallback(
     (
       date: Date,
-      options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" }
+      options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" },
     ) => dateFormatFor(locale, options).format(date),
-    [locale]
+    [locale],
   );
 
   const segmentEdges = React.useCallback(
@@ -527,12 +527,12 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
         : Math.max(plotWidth, x(segment.startDay)) + 48;
       return { x0, x1: Math.max(x0 + 1, x1) };
     },
-    [x, plotWidth]
+    [x, plotWidth],
   );
 
   const dateAt = React.useCallback(
     (day: number) => (today ? ganttDateAt(day, today) : new Date()),
-    [today]
+    [today],
   );
 
   const context: GanttContextValue | null = today
@@ -624,7 +624,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
             end: d.view.end - dx / dayWidth,
             start: d.view.start - dx / dayWidth,
           },
-          true
+          true,
         );
       }
     }
@@ -703,7 +703,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
         const pivot =
           v.start + (event.clientX - rect.left - s.labelsWidth) / s.dayWidth;
         const factor = Math.exp(
-          Math.max(-0.5, Math.min(0.5, event.deltaY * 0.01))
+          Math.max(-0.5, Math.min(0.5, event.deltaY * 0.01)),
         );
         s.moveTo(ganttZoomRange(v, factor, pivot), true);
         return;
@@ -749,7 +749,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
           end: segment.startDay - lead + (v.end - v.start),
           start: segment.startDay - lead,
         },
-        false
+        false,
       );
     }
   };
@@ -784,8 +784,8 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
             0,
             Math.min(
               count - 1,
-              current.segment + (event.key === "ArrowRight" ? 1 : -1)
-            )
+              current.segment + (event.key === "ArrowRight" ? 1 : -1),
+            ),
           )
         : 0;
       setActive({ row: current.row, segment: Math.max(0, next) });
@@ -809,7 +809,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       event.key,
       active?.row ?? null,
       rows.length,
-      "vertical"
+      "vertical",
     );
     if (next === undefined) {
       return;
@@ -821,7 +821,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
     }
     const segment = Math.min(
       active?.segment ?? 0,
-      Math.max(0, (rows[next]?.segments.length ?? 1) - 1)
+      Math.max(0, (rows[next]?.segments.length ?? 1) - 1),
     );
     setActive({ row: next, segment });
     keepInView(next, segment);
@@ -834,7 +834,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
         maximumFractionDigits: 0,
         style: "percent",
       }),
-    [locale]
+    [locale],
   );
   const describeSegment = React.useCallback(
     (row: GanttRow, segment: GanttSegment | undefined) => {
@@ -860,13 +860,13 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
         selected: isSelected,
       });
     },
-    [today, formatDate, messages, selected, paintFor, percent]
+    [today, formatDate, messages, selected, paintFor, percent],
   );
   const announcement =
     active && rows[active.row]
       ? describeSegment(
           rows[active.row],
-          rows[active.row].segments[active.segment]
+          rows[active.row].segments[active.segment],
         )
       : "";
 
@@ -887,7 +887,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
   }, [rows]);
   const list = React.useMemo(
     () => new Intl.ListFormat(locale, { type: "conjunction" }),
-    [locale]
+    [locale],
   );
   const descriptionOf = (row: GanttRow) => {
     const before = row.dependencies
@@ -954,7 +954,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
           data-slot="gantt-body"
           className={cn(
             "relative",
-            bodyHeight !== undefined && "overflow-y-auto overscroll-contain"
+            bodyHeight !== undefined && "overflow-y-auto overscroll-contain",
           )}
           style={{ maxHeight: bodyHeight }}
         >
@@ -982,7 +982,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
             className={cn(
               "relative select-none rounded-md",
               pannable && "cursor-grab active:cursor-grabbing",
-              CHART_FOCUS_RING
+              CHART_FOCUS_RING,
             )}
             style={{
               height: Math.max(rowsHeight, rowHeight),
@@ -1032,7 +1032,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
                       aria-colindex={1}
                       className={cn(
                         "flex min-w-0 items-center",
-                        labelsWidth === 0 && "sr-only"
+                        labelsWidth === 0 && "sr-only",
                       )}
                       style={{ width: labelsWidth || undefined }}
                     >
@@ -1047,7 +1047,7 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
                         row,
                         row.segments[
                           active?.row === row.index ? active.segment : 0
-                        ]
+                        ],
                       )}
                       aria-describedby={
                         description
