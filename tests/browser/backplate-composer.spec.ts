@@ -22,10 +22,10 @@ test("the app label disappears before the project comes out of the same backplat
             async () => {
               try {
                 const project = document.querySelector<HTMLElement>(
-                  "[data-composer-project]"
+                  "[data-composer-project]",
                 );
                 const composer = document.querySelector<HTMLElement>(
-                  "[data-composer-body]"
+                  "[data-composer-body]",
                 );
                 if (!(project && composer)) {
                   throw new Error("Missing composer or project label");
@@ -46,31 +46,31 @@ test("the app label disappears before the project comes out of the same backplat
                 reject(error);
               }
             },
-            { once: true }
+            { once: true },
           );
-        }
+        },
       ),
     }));
 
   await apps.press("Enter");
   await expect(
-    page.getByRole("button", { name: "Select a project" })
+    page.getByRole("button", { name: "Select a project" }),
   ).toBeFocused();
   const states = await handle.evaluate((holder) => holder.sampled);
   await handle.dispose();
   const leaving = states.findIndex(
-    (sample) => sample.apps > 0.1 && sample.apps < 0.9 && sample.project < 0.02
+    (sample) => sample.apps > 0.1 && sample.apps < 0.9 && sample.project < 0.02,
   );
   const arriving = states.findIndex(
     (sample) =>
-      sample.project > 0.1 && sample.project < 0.9 && sample.apps < 0.02
+      sample.project > 0.1 && sample.project < 0.9 && sample.apps < 0.02,
   );
   expect(leaving).toBeGreaterThanOrEqual(0);
   expect(arriving).toBeGreaterThan(leaving);
   expect(states[arriving]?.y ?? 0).toBeGreaterThan(states[leaving]?.y ?? 0);
   expect((await body.boundingBox())?.y).toBeCloseTo(
     (startingBody?.y ?? 0) + 32,
-    0
+    0,
   );
   expect((await tray.boundingBox())?.y).toBeCloseTo(startingTray?.y ?? 0, 0);
 });
@@ -89,7 +89,7 @@ test("approval becomes a warning in the same slot and can be reversed", async ({
   await approval.press("Space");
   await expect(approval.getByText("Request approval")).toHaveCSS(
     "opacity",
-    "1"
+    "1",
   );
   await expect(warning).toHaveCount(0);
   await expect(approval).toBeFocused();

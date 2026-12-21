@@ -11,13 +11,13 @@ import { createGlStub, type GlStub } from "./gl-stub";
 const canvasWith = (getContext: (id: string) => unknown): HTMLCanvasElement => {
   const canvas = document.createElement("canvas");
   canvas.getContext = vi.fn(
-    getContext
+    getContext,
   ) as unknown as HTMLCanvasElement["getContext"];
   return canvas;
 };
 
 const uniforms = (
-  overrides: Partial<ShaderRevealUniforms> = {}
+  overrides: Partial<ShaderRevealUniforms> = {},
 ): ShaderRevealUniforms => ({
   band: 28,
   effect: "electric",
@@ -52,7 +52,7 @@ describe("packEffectParams", () => {
     const values = packEffectParams("aurora", undefined);
     expect(values).toHaveLength(8);
     expect(values.slice(0, 5)).toEqual(
-      Object.values(SHADER_REVEAL_EFFECT_PARAMS.aurora).map((p) => p.default)
+      Object.values(SHADER_REVEAL_EFFECT_PARAMS.aurora).map((p) => p.default),
     );
     expect(values.slice(5)).toEqual([0, 0, 0]);
   });
@@ -93,14 +93,14 @@ describe("ShaderRevealRenderer.create", () => {
   it("falls back to experimental-webgl", () => {
     const gl = createGlStub();
     const canvas = canvasWith((id) =>
-      id === "experimental-webgl" ? gl : null
+      id === "experimental-webgl" ? gl : null,
     );
     expect(ShaderRevealRenderer.create(canvas)).not.toBeNull();
   });
 
   it("returns null for a context that is not WebGL", () => {
     expect(
-      ShaderRevealRenderer.create(canvasWith(() => ({ createShader: 1 })))
+      ShaderRevealRenderer.create(canvasWith(() => ({ createShader: 1 }))),
     ).toBeNull();
   });
 
@@ -121,7 +121,7 @@ describe("ShaderRevealRenderer", () => {
   const build = () => {
     const gl = createGlStub();
     const renderer = ShaderRevealRenderer.create(
-      canvasWith(() => gl)
+      canvasWith(() => gl),
     ) as ShaderRevealRenderer;
     return { gl, renderer };
   };
@@ -141,7 +141,7 @@ describe("ShaderRevealRenderer", () => {
     expect(gl.texImage2D).toHaveBeenCalledTimes(3);
     expect(gl.pixelStorei).toHaveBeenCalledWith(
       gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,
-      true
+      true,
     );
   });
 
@@ -151,7 +151,7 @@ describe("ShaderRevealRenderer", () => {
     renderer.render(
       300,
       150,
-      uniforms({ blend: "screen", capture: true, distort: 2, series: true })
+      uniforms({ blend: "screen", capture: true, distort: 2, series: true }),
     );
     expect(gl.drawArrays).toHaveBeenCalledTimes(2);
     expect(gl.uniform2f).toHaveBeenCalledWith(expect.anything(), 300, 150);

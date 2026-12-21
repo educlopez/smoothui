@@ -54,7 +54,7 @@ function asDate(value: ChartXValue): Date | undefined {
 /** Plain formatters for a locale; `useChartFormat` is the hook form that resolves the locale. */
 export function createChartFormatters(
   locale: string,
-  props: ChartFormatProps = {}
+  props: ChartFormatProps = {},
 ): ChartFormatters {
   const { valueFormat, formatValue, xFormat, formatX } = props;
   const value =
@@ -74,7 +74,7 @@ export function createChartFormatters(
             : null),
           compact: true,
         },
-        locale
+        locale,
       ));
   const dateShort = new Intl.DateTimeFormat(locale, xFormat ?? DEFAULT_DATE);
   const dateLong = new Intl.DateTimeFormat(locale, xFormat ?? LONG_DATE);
@@ -124,7 +124,7 @@ export function useChartLocale(locale?: string): string {
   const detected = React.useSyncExternalStore(
     subscribeLocale,
     browserLocale,
-    serverLocale
+    serverLocale,
   );
   return locale ?? detected;
 }
@@ -143,6 +143,6 @@ export function useChartFormat(props: ChartFormatProps = {}): ChartFormatters {
         valueFormat: valueKey === "null" ? undefined : JSON.parse(valueKey),
         xFormat: xKey === "null" ? undefined : JSON.parse(xKey),
       }),
-    [locale, valueKey, xKey, formatValue, formatX]
+    [locale, valueKey, xKey, formatValue, formatX],
   );
 }

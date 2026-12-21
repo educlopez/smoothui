@@ -29,10 +29,10 @@ test("Sector Scan counts upward and removes only cache space", async ({
   await expect(panel).toHaveAttribute("data-sector-state", "ready");
   await expect(total).toHaveText("300.2 GB");
   await expect(
-    panel.getByRole("button", { name: "Clear caches" })
+    panel.getByRole("button", { name: "Clear caches" }),
   ).toHaveAttribute("aria-disabled", "true");
   await expect(panel.getByRole("button", { name: APPS })).toContainText(
-    "78.9 GB"
+    "78.9 GB",
   );
   await page.getByRole("button", { exact: true, name: "Options" }).click();
   await page.getByRole("button", { name: "Show pixels" }).click();
@@ -47,7 +47,7 @@ test("Cinder Card reveals a photo then paints source-coloured dust", async ({
   const card = page.locator("[data-cinder-state]");
   await expect(card).toHaveAttribute("data-cinder-state", "loading");
   await expect(
-    page.getByRole("progressbar", { name: "Image progress" })
+    page.getByRole("progressbar", { name: "Image progress" }),
   ).toBeVisible();
   const remove = page.getByRole("button", { name: "Delete image" });
   await expect(remove).toBeAttached();
@@ -55,7 +55,7 @@ test("Cinder Card reveals a photo then paints source-coloured dust", async ({
   await expect(image).toHaveJSProperty("complete", true);
   const surface = card.locator("[data-cinder-surface]");
   const flat = await surface.evaluate(
-    (node) => getComputedStyle(node).transform
+    (node) => getComputedStyle(node).transform,
   );
   await card.hover({ position: { x: 28, y: 60 } });
   await expect
@@ -79,16 +79,14 @@ test("Cinder Card reveals a photo then paints source-coloured dust", async ({
           colors.add(
             Math.floor(data[i] / 16) * 256 +
               Math.floor(data[i + 1] / 16) * 16 +
-              Math.floor(data[i + 2] / 16)
+              Math.floor(data[i + 2] / 16),
           );
         }
       }
       return colors.size;
     });
   expect(count).toBeGreaterThan(10);
-  await expect(
-    page.getByRole("button", { name: "Reveal another image" })
-  ).toBeFocused();
+  await expect(page.getByRole("button", { name: "Options" })).toBeFocused();
 });
 
 test("the extracted Dust Away effect dissolves and restores the image", async ({
@@ -105,6 +103,7 @@ test("the extracted Dust Away effect dissolves and restores the image", async ({
   await page.getByRole("button", { name: "Dissolve image" }).press("Enter");
   await expect(effect).toHaveAttribute("data-dust-state", "dust");
   await expect(effect).toHaveAttribute("data-dust-state", "gone");
+  await page.getByRole("button", { name: "Options" }).press("Enter");
   await page.getByRole("button", { name: "Restore image" }).press("Enter");
   await expect(effect).toHaveAttribute("data-dust-state", "photo");
   await expect(image).toBeVisible();
@@ -119,16 +118,14 @@ test("the 375px reduced-motion demos skip both animations", async ({
   await page.getByRole("button", { name: "Clear caches" }).press("Enter");
   await expect(page.locator("[data-sector-state]")).toHaveAttribute(
     "data-sector-state",
-    "ready"
+    "ready",
   );
   await expect(page.locator("[data-sector-total]")).toHaveText("300.2 GB");
   await page.goto("/preview/cinder-card?embed=1");
   await page.getByRole("button", { name: "Delete image" }).press("Enter");
   await expect(page.locator('[data-cinder-state="dust"]')).toHaveCount(0);
-  await expect(
-    page.getByRole("button", { name: "Reveal another image" })
-  ).toBeFocused();
+  await expect(page.getByRole("button", { name: "Options" })).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    375
+    375,
   );
 });

@@ -31,7 +31,7 @@ export default function StudioDial({
       className={cn(
         "relative inline-block max-w-full select-none",
         "size-56",
-        className
+        className,
       )}
     >
       <span aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -44,7 +44,7 @@ export default function StudioDial({
             <span
               className={cn(
                 "h-2 w-0.5 rounded-full",
-                k <= fraction * 30 ? "bg-brand" : "bg-muted-foreground/35"
+                k <= fraction * 30 ? "bg-brand" : "bg-muted-foreground/35",
               )}
             />
           </span>

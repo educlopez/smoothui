@@ -16,7 +16,7 @@ describe("landing background selection", () => {
       expect(landscapes).toContainEqual(asset);
       expect(asset.kind).toBe("photo");
       expect(
-        mediaCatalog.find((entry) => entry.id === asset.id)?.usage
+        mediaCatalog.find((entry) => entry.id === asset.id)?.usage,
       ).toContain("testimonials-4");
     }
   });
@@ -32,10 +32,10 @@ describe("landing background selection", () => {
         readFileSync(
           new URL(
             `../apps/docs/components/landing/${name}.tsx`,
-            import.meta.url
+            import.meta.url,
           ),
-          "utf8"
-        )
+          "utf8",
+        ),
       )
       .join("\n");
     for (const name of [

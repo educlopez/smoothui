@@ -138,7 +138,7 @@ export function UiCraftInstallSelector({
                     aria-hidden="true"
                     className={cn(
                       "size-3.5 shrink-0 text-brand",
-                      isSelected ? "opacity-100" : "opacity-0"
+                      isSelected ? "opacity-100" : "opacity-0",
                     )}
                     fill="none"
                     stroke="currentColor"

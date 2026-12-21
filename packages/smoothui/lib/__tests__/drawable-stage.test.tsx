@@ -27,14 +27,14 @@ describe("HTML Canvas fallback", () => {
           <button type="button" onClick={click}>
             Open record
           </button>
-        </Component>
+        </Component>,
       );
       const action = view.getByRole("button", { name: "Open record" });
       expect(action).toBeVisible();
       fireEvent.click(action);
       expect(click).toHaveBeenCalledOnce();
       expect(
-        view.container.querySelector("canvas")?.parentElement
+        view.container.querySelector("canvas")?.parentElement,
       ).toHaveAttribute("aria-hidden", "true");
       expect(view.container.querySelector("[drawable]")).toBeNull();
     });

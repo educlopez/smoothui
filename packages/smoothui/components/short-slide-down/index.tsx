@@ -54,7 +54,7 @@ export default function ShortSlideDown({
       buildTimers.push(
         setTimeout(() => {
           setWordCount(i + 1);
-        }, i * 500)
+        }, i * 500),
       );
     }
 
@@ -66,7 +66,7 @@ export default function ShortSlideDown({
           setPhraseIndex((prev) => (prev + 1) % phrases.length);
           setWordCount(1);
           setExiting(false);
-        }, 320 + 180)
+        }, 320 + 180),
       );
     }, totalBuild + interval);
 

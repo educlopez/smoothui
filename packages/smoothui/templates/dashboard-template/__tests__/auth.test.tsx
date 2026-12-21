@@ -10,7 +10,7 @@ import {
 import DashboardTemplate from "../index";
 
 vi.mock("motion/react", async (load) =>
-  (await import("./motion-mock")).mockMotion(load)
+  (await import("./motion-mock")).mockMotion(load),
 );
 
 const advance = async (ms: number) => {
@@ -51,7 +51,7 @@ describe("DashboardTemplate auth: sign in", () => {
       <DashboardTemplate
         defaultScreen="sign-in"
         onScreenChange={onScreenChange}
-      />
+      />,
     );
 
     expect(screen.getByText("© 2026 SmoothUI. Demo data.")).toBeInTheDocument();
@@ -64,22 +64,22 @@ describe("DashboardTemplate auth: sign in", () => {
     await advance(1100);
     expect(
       screen.getByText(
-        "That email and password don't match. Try again or reset your password."
-      )
+        "That email and password don't match. Try again or reset your password.",
+      ),
     ).toBeInTheDocument();
 
     fillCredentials("ada@example.com", "long-enough-password");
     submitForm("Email");
     await advance(1100);
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Success. You're signed in."
+      "Success. You're signed in.",
     );
     expect(onScreenChange).not.toHaveBeenCalledWith("overview");
 
     await advance(700);
     expect(onScreenChange).toHaveBeenLastCalledWith("overview");
     expect(
-      screen.getByRole("heading", { level: 1, name: "Overview" })
+      screen.getByRole("heading", { level: 1, name: "Overview" }),
     ).toBeInTheDocument();
   });
 
@@ -89,13 +89,13 @@ describe("DashboardTemplate auth: sign in", () => {
       <DashboardTemplate
         defaultScreen="sign-in"
         onScreenChange={onScreenChange}
-      />
+      />,
     );
     fireEvent.change(screen.getByLabelText("Email"), {
       target: { value: "ada@example.com" },
     });
     fireEvent.click(
-      screen.getByRole("button", { name: "Send a magic link instead" })
+      screen.getByRole("button", { name: "Send a magic link instead" }),
     );
     await advance(1800);
     expect(onScreenChange).toHaveBeenCalledWith("overview");
@@ -107,20 +107,20 @@ describe("DashboardTemplate auth: sign in", () => {
       <DashboardTemplate
         defaultScreen="sign-in"
         onScreenChange={onScreenChange}
-      />
+      />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Sign up" }));
     expect(onScreenChange).toHaveBeenLastCalledWith("sign-up");
     await advance(500);
 
     expect(
-      screen.getByText(/By creating an account you agree/)
+      screen.getByText(/By creating an account you agree/),
     ).toBeInTheDocument();
     fillCredentials("ada@example.com", "abc");
     submitForm("Email");
     await advance(1100);
     expect(
-      screen.getByText("Pick a password with at least 8 characters.")
+      screen.getByText("Pick a password with at least 8 characters."),
     ).toBeInTheDocument();
 
     // Switching mode clears the error and the pending timer.
@@ -128,7 +128,7 @@ describe("DashboardTemplate auth: sign in", () => {
     expect(onScreenChange).toHaveBeenLastCalledWith("sign-in");
     await advance(500);
     expect(
-      screen.queryByText("Pick a password with at least 8 characters.")
+      screen.queryByText("Pick a password with at least 8 characters."),
     ).not.toBeInTheDocument();
   });
 
@@ -153,15 +153,15 @@ describe("DashboardTemplate auth: forgot password", () => {
       <DashboardTemplate
         defaultScreen="sign-in"
         onScreenChange={onScreenChange}
-      />
+      />,
     );
     fireEvent.click(
-      screen.getByRole("button", { name: "Forgot your password?" })
+      screen.getByRole("button", { name: "Forgot your password?" }),
     );
     expect(onScreenChange).toHaveBeenLastCalledWith("forgot-password");
     await advance(500);
     expect(
-      screen.getByRole("heading", { name: "Reset your password" })
+      screen.getByRole("heading", { name: "Reset your password" }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Back to sign in" }));
@@ -174,13 +174,13 @@ describe("DashboardTemplate auth: forgot password", () => {
       <DashboardTemplate
         defaultScreen="forgot-password"
         onScreenChange={onScreenChange}
-      />
+      />,
     );
 
     const progress = screen.getByRole("list", { name: "Progress" });
     expect(within(progress).getAllByRole("listitem")[0]).toHaveAttribute(
       "aria-current",
-      "step"
+      "step",
     );
 
     // Step 1: email.
@@ -203,7 +203,7 @@ describe("DashboardTemplate auth: forgot password", () => {
     // Too few digits is caught before any request.
     submitForm("Six-digit code");
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Enter all 6 digits from the email."
+      "Enter all 6 digits from the email.",
     );
 
     const codeInput = screen.getByLabelText("Six-digit code");
@@ -212,7 +212,7 @@ describe("DashboardTemplate auth: forgot password", () => {
     submitForm("Six-digit code");
     await advance(1100);
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "That code is not right. Check the latest email we sent."
+      "That code is not right. Check the latest email we sent.",
     );
     expect(screen.getByLabelText("Six-digit code")).toHaveValue("");
 
@@ -229,7 +229,7 @@ describe("DashboardTemplate auth: forgot password", () => {
 
     // Step 3: new password.
     expect(
-      screen.getByRole("heading", { name: "Choose a new password" })
+      screen.getByRole("heading", { name: "Choose a new password" }),
     ).toHaveFocus();
     fireEvent.change(screen.getByLabelText("New password"), {
       target: { value: "new-password-1" },
@@ -239,7 +239,7 @@ describe("DashboardTemplate auth: forgot password", () => {
     });
     submitForm("New password");
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "The two passwords don't match."
+      "The two passwords don't match.",
     );
 
     fireEvent.change(screen.getByLabelText("Confirm new password"), {
@@ -259,7 +259,7 @@ describe("DashboardTemplate auth: forgot password", () => {
   it("has no accessibility violations on the reset form", async () => {
     vi.useRealTimers();
     const { container } = render(
-      <DashboardTemplate defaultScreen="forgot-password" />
+      <DashboardTemplate defaultScreen="forgot-password" />,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

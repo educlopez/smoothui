@@ -61,5 +61,5 @@ function SunburstBreadcrumbImpl({
 /** The trail above a SunburstChart, from the root to the focus; each earlier step zooms back out to it. */
 export const SunburstBreadcrumb = withPolarLayer(
   SunburstBreadcrumbImpl,
-  "before"
+  "before",
 );

@@ -27,8 +27,10 @@ export interface RadialCenterState {
   values: Record<string, number>;
 }
 
-export interface RadialCenterProps
-  extends Omit<React.ComponentProps<"div">, "children" | "prefix"> {
+export interface RadialCenterProps extends Omit<
+  React.ComponentProps<"div">,
+  "children" | "prefix"
+> {
   /** Full control over the content. */
   children?: (state: RadialCenterState) => React.ReactNode;
   /** Label under the value at rest. Defaults to `messages.total` ("Total"). */
@@ -77,7 +79,7 @@ function RadialCenterImpl({
   };
   const sum = Object.values(datum ? values : chart.totals).reduce(
     (a, b) => a + b,
-    0
+    0,
   );
   const text = formatOptions
     ? formatNumber(sum, formatOptions, chart.format.locale)
@@ -86,7 +88,7 @@ function RadialCenterImpl({
     ? formatNumber(
         sum,
         { ...formatOptions, compact: true },
-        chart.format.locale
+        chart.format.locale,
       )
     : chart.format.tick(sum);
   const affix = (s: string) => `${prefix ?? ""}${s}${suffix ?? ""}`;

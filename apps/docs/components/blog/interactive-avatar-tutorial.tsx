@@ -193,7 +193,7 @@ export function InteractiveAvatarTutorial({
           }
         }
       },
-      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 }
+      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 },
     );
 
     for (const ref of stepRefs.current.values()) {
@@ -258,7 +258,7 @@ export function InteractiveAvatarTutorial({
                 className={cn(
                   "state-transition relative cursor-pointer scroll-mt-32 rounded-xl p-4",
                   "hover:bg-muted/50",
-                  currentStep === step.id && "bg-muted/30"
+                  currentStep === step.id && "bg-muted/30",
                 )}
                 data-active={currentStep === step.id}
                 data-step={step.id}
@@ -384,7 +384,7 @@ export function InteractiveAvatarTutorial({
                                 "flex w-full cursor-pointer items-center gap-2 px-3 py-2.5 font-medium text-sm transition-colors",
                                 activeSection === "profile"
                                   ? "bg-primary text-primary-foreground"
-                                  : "text-foreground hover:bg-muted"
+                                  : "text-foreground hover:bg-muted",
                               )}
                               onClick={() => handleSectionClick("profile")}
                               type="button"
@@ -486,7 +486,7 @@ export function InteractiveAvatarTutorial({
                                 "flex w-full cursor-pointer items-center gap-2 px-3 py-2.5 font-medium text-sm transition-colors",
                                 activeSection === "orders"
                                   ? "bg-primary text-primary-foreground"
-                                  : "text-foreground hover:bg-muted"
+                                  : "text-foreground hover:bg-muted",
                               )}
                               onClick={() => handleSectionClick("orders")}
                               type="button"

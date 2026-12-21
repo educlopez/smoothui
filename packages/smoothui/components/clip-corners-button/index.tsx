@@ -58,7 +58,7 @@ export function ClipCornersButton({
       {...props}
       className={cn(
         "focus-ring group isolate min-h-12 rounded-lg border-none bg-transparent px-8 py-3 font-medium font-mono text-background text-sm hover:bg-transparent",
-        className
+        className,
       )}
       type={type}
       variant="ghost"
@@ -79,7 +79,7 @@ export function ClipCornersButton({
           className={cn(
             "motion-reduce:translate-none pointer-events-none absolute size-1.5 opacity-50 transition-[translate,color,opacity] group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-pressed:text-brand group-aria-pressed:opacity-100 motion-reduce:transition-none",
             position,
-            shift
+            shift,
           )}
           data-corner={id}
           key={id}
@@ -87,7 +87,7 @@ export function ClipCornersButton({
           <span
             className={cn(
               "block size-full border-current border-t border-l",
-              turn
+              turn,
             )}
           />
         </span>

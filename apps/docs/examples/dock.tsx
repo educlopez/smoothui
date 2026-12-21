@@ -57,7 +57,7 @@ export default function DockDemo() {
           label="Orientation"
           onValueChange={(selectedValue) =>
             setOrientation(
-              selectedValue === "vertical" ? "vertical" : "horizontal"
+              selectedValue === "vertical" ? "vertical" : "horizontal",
             )
           }
           options={orientations}

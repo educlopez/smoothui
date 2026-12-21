@@ -1,0 +1,36 @@
+---
+title: Ink Filters
+description: A results pill that fuses with active filter chips as the count rolls.
+icon: SlidersHorizontal
+dependencies:
+  - motion.dev
+installer: ink-filters
+---
+
+## Usage
+
+```tsx
+import InkFilters from "@/components/smoothui/ink-filters"
+
+<InkFilters
+  count={filteredItems.length}
+  onValueChange={setFilters}
+  options={[
+    { label: "Cycling", value: "cycling" },
+    { label: "Tennis", value: "tennis" },
+  ]}
+  value={filters}
+/>
+```
+
+Keep the number and the filtered items in your application. Pass `value` with `onValueChange` to control the selected chips, or supply `defaultValue` to let the component manage selection. Use `formatCount` and `resultsLabel` to display localized totals.
+
+The ink stretches into the selected chip before the seam closes. Removing a filter reverses the motion: the seam opens, the ink retracts, and the chip slides back into the row.
+
+## Accessibility
+
+Every chip is a native toggle button with `aria-pressed`. The updated total is announced separately from the animated digits. With reduced motion enabled, selected chips and the count update without the liquid transition.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ink-filters/index.tsx" name="InkFiltersProps" />

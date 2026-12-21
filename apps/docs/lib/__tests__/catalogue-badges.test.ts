@@ -56,7 +56,7 @@ describe("catalogue release badges", () => {
       [
         ["dock", "spring-dock"],
         ["spring-dock", "magnetic-dock"],
-      ]
+      ],
     );
     expect(badge("magnetic-dock")).toBe("Updated");
   });

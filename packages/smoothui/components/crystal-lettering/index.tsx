@@ -24,7 +24,7 @@ export default function CrystalLettering({
       {...props}
       className={cn(
         "relative block aspect-[2] w-full max-w-2xl overflow-hidden rounded-2xl bg-linear-to-br from-blue via-info to-brand text-on-brand",
-        className
+        className,
       )}
       onPointerMove={(e) => {
         onPointerMove?.(e);

@@ -3,7 +3,7 @@ export function advanceBelt(
   velocity: number,
   goal: number,
   elapsed: number,
-  span: number
+  span: number,
 ) {
   if (!(span > 0) || elapsed <= 0) {
     return { position, velocity };

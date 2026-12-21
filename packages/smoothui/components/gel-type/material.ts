@@ -181,7 +181,7 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
 function link(
   gl: WebGL2RenderingContext,
   vertSource: string,
-  fragSource: string
+  fragSource: string,
 ) {
   const vert = compile(gl, gl.VERTEX_SHADER, vertSource);
   const frag = compile(gl, gl.FRAGMENT_SHADER, fragSource);
@@ -212,7 +212,7 @@ function packLayer(layer: GelLayer, data: Float32Array, radius: number) {
     const flex = Math.exp(-(ox * ox + oy * oy) / 720);
     const swell = Math.max(
       -0.27,
-      Math.min(0.19, travel * flex * (lengthwise * 0.000_92 - 0.0028))
+      Math.min(0.19, travel * flex * (lengthwise * 0.000_92 - 0.0028)),
     );
     data.set([x, y, radius * (1 + swell)], i * 3);
   }
@@ -299,15 +299,15 @@ export function createMaterial(canvas: HTMLCanvasElement) {
       thickness: number,
       light: Point,
       paper: RGB,
-      transparency: number
+      transparency: number,
     ) {
       const fieldWidth = Math.min(
         780,
-        Math.max(Math.ceil(width * 1.18), canvas.width)
+        Math.max(Math.ceil(width * 1.18), canvas.width),
       );
       const fieldHeight = Math.max(
         1,
-        Math.round((fieldWidth * HEIGHT) / width)
+        Math.round((fieldWidth * HEIGHT) / width),
       );
       const count = Math.min(layers.length, LAYERS);
       const radius = RADIUS * thickness;
@@ -324,7 +324,7 @@ export function createMaterial(canvas: HTMLCanvasElement) {
           0,
           gl.RED,
           gl.UNSIGNED_BYTE,
-          null
+          null,
         );
         textureWidth = fieldWidth;
         textureHeight = fieldHeight;
@@ -355,7 +355,7 @@ export function createMaterial(canvas: HTMLCanvasElement) {
           gl.COLOR_ATTACHMENT0,
           texture,
           0,
-          i
+          i,
         );
         if (
           gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE
@@ -379,7 +379,7 @@ export function createMaterial(canvas: HTMLCanvasElement) {
               p[index + 1] + (j % 2 ? -0.6 : 1.65) * thickness,
               (0.73 + (j % 3) * 0.28) * thickness,
             ],
-            (i * BEADS + j) * 3
+            (i * BEADS + j) * 3,
           );
         }
       }

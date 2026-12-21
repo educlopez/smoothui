@@ -103,7 +103,7 @@ export function segmentDistance(
   x: number,
   y: number,
   segments: Float32Array,
-  count: number
+  count: number,
 ) {
   let nearest = Number.POSITIVE_INFINITY;
   for (let i = 0; i < count * 4; i += 4) {
@@ -115,8 +115,8 @@ export function segmentDistance(
       0,
       Math.min(
         1,
-        ((x - ax) * dx + (y - ay) * dy) / Math.max(0.001, dx * dx + dy * dy)
-      )
+        ((x - ax) * dx + (y - ay) * dy) / Math.max(0.001, dx * dx + dy * dy),
+      ),
     );
     nearest = Math.min(nearest, Math.hypot(x - ax - t * dx, y - ay - t * dy));
   }

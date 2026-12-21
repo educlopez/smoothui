@@ -8,7 +8,7 @@ describe("AnimatedStepper", () => {
     const { container } = render(
       <AnimatedStepper
         steps={[{ label: "Step 1" }, { label: "Step 2" }, { label: "Step 3" }]}
-      />
+      />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -18,7 +18,7 @@ describe("AnimatedStepper", () => {
     const { container } = render(
       <AnimatedStepper
         steps={[{ label: "Step 1" }, { label: "Step 2" }, { label: "Step 3" }]}
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -34,7 +34,7 @@ describe("AnimatedStepper", () => {
           },
           { content: <p>Packing complete</p>, label: "Packed" },
         ]}
-      />
+      />,
     );
     const first = getByRole("tab", { name: /Ordered/ });
     const second = getByRole("tab", { name: /Packed/ });
@@ -50,7 +50,7 @@ describe("AnimatedStepper", () => {
     fireEvent.keyDown(second, { key: "Home" });
     expect(first).toHaveFocus();
     expect(getByRole("textbox", { name: "Order note" })).toHaveValue(
-      "Leave at the door"
+      "Leave at the door",
     );
   });
 });

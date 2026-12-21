@@ -272,7 +272,6 @@ function ChoroplethChartPlot({
         .translate(translate ?? [plotWidth / 2, plotHeight / 2]);
     }
     return p;
-    // `centerKey` and `translateKey` stand for the tuples.
   }, [rawFeatures, plotWidth, plotHeight, scale, center, translate]);
   const path = React.useMemo(() => geoPath(projection), [projection]);
 

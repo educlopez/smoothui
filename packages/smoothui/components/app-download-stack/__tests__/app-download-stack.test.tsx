@@ -54,7 +54,7 @@ const waitForElement = async (query: () => HTMLElement | null) => {
     });
   }
   throw new Error(
-    `Element never appeared within ${MAX_TRANSITION_FRAMES} animation frames`
+    `Element never appeared within ${MAX_TRANSITION_FRAMES} animation frames`,
   );
 };
 
@@ -89,7 +89,7 @@ describe("AppDownloadStack", () => {
     render(<AppDownloadStack apps={apps} title="My Apps" />);
 
     await user.click(
-      screen.getByRole("button", { name: "Expand app selection" })
+      screen.getByRole("button", { name: "Expand app selection" }),
     );
 
     expect(screen.getByText("My Apps")).toBeInTheDocument();
@@ -102,14 +102,14 @@ describe("AppDownloadStack", () => {
     render(<AppDownloadStack apps={apps} title="My Apps" />);
 
     await user.click(
-      screen.getByRole("button", { name: "Expand app selection" })
+      screen.getByRole("button", { name: "Expand app selection" }),
     );
     await user.click(screen.getByText("My Apps"));
 
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: "Expand app selection" })
-      ).toBeInTheDocument()
+        screen.getByRole("button", { name: "Expand app selection" }),
+      ).toBeInTheDocument(),
     );
   });
 
@@ -133,17 +133,17 @@ describe("AppDownloadStack", () => {
     render(<AppDownloadStack apps={apps} />);
 
     await user.click(
-      screen.getByRole("button", { name: "Expand app selection" })
+      screen.getByRole("button", { name: "Expand app selection" }),
     );
 
     expect(
-      screen.getByRole("button", { name: "Download Selected" })
+      screen.getByRole("button", { name: "Download Selected" }),
     ).toBeDisabled();
 
     await user.click(screen.getByRole("button", { name: /GitHub/ }));
 
     expect(
-      screen.getByRole("button", { name: "Download Selected" })
+      screen.getByRole("button", { name: "Download Selected" }),
     ).toBeEnabled();
   });
 
@@ -173,26 +173,26 @@ describe("AppDownloadStack", () => {
       // with no pointer sequence worth simulating, so nothing is lost — the
       // `userEvent` paths through this component are covered by the tests above.
       fireEvent.click(
-        screen.getByRole("button", { name: "Expand app selection" })
+        screen.getByRole("button", { name: "Expand app selection" }),
       );
       await waitForElement(() =>
-        screen.queryByRole("button", { name: /GitHub/ })
+        screen.queryByRole("button", { name: /GitHub/ }),
       );
 
       fireEvent.click(screen.getByRole("button", { name: /GitHub/ }));
       fireEvent.click(
-        screen.getByRole("button", { name: "Download Selected" })
+        screen.getByRole("button", { name: "Download Selected" }),
       );
 
       expect(onDownload).toHaveBeenCalledWith([1]);
       expect(
-        await waitForElement(() => screen.queryByText("Downloading…"))
+        await waitForElement(() => screen.queryByText("Downloading…")),
       ).toBeInTheDocument();
 
       // Past the download timeout the complete label takes over...
       skipGate(DOWNLOAD_DURATION_MS);
       expect(
-        await waitForElement(() => screen.queryByText("Download complete"))
+        await waitForElement(() => screen.queryByText("Download complete")),
       ).toBeInTheDocument();
 
       // ...and past the reset delay the whole thing collapses back to its
@@ -200,8 +200,8 @@ describe("AppDownloadStack", () => {
       skipGate(RESET_DELAY_MS);
       expect(
         await waitForElement(() =>
-          screen.queryByRole("button", { name: "Expand app selection" })
-        )
+          screen.queryByRole("button", { name: "Expand app selection" }),
+        ),
       ).toBeInTheDocument();
     } finally {
       vi.useRealTimers();
@@ -216,13 +216,13 @@ describe("AppDownloadStack", () => {
         isExpanded
         onChange={vi.fn()}
         selectedApps={noSelection}
-      />
+      />,
     );
 
     expect(screen.getByRole("button", { name: /GitHub/ })).toBeInTheDocument();
     // Controlled + expanded: renders the selector panel directly, no toggle needed.
     expect(
-      screen.getByRole("button", { name: "Download Selected" })
+      screen.getByRole("button", { name: "Download Selected" }),
     ).toBeDisabled();
   });
 });

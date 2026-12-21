@@ -55,14 +55,14 @@ describe("LiveLineChart", () => {
     expect(container.querySelector('[data-mark="live-line"]')).toBeTruthy();
     expect(container.querySelector('[data-mark="live-area"]')).toBeTruthy();
     expect(container.querySelector('[data-part="badge"]')).toHaveTextContent(
-      "158"
+      "158",
     );
     const img = screen.getByRole("img", { name: "Requests per second" });
     expect(img.getAttribute("aria-describedby")).toContain("summary");
     expect(screen.getByText("Latest value: 158")).toHaveClass("sr-only");
     expect(container.querySelector('[data-slot="live-line"]')).toHaveAttribute(
       "data-momentum",
-      "up"
+      "up",
     );
   });
 
@@ -70,17 +70,17 @@ describe("LiveLineChart", () => {
     const { container, rerender } = render(<Full data={falling} value={113} />);
     expect(container.querySelector('[data-slot="live-line"]')).toHaveAttribute(
       "data-momentum",
-      "down"
+      "down",
     );
     rerender(<Full data={flat} value={50} />);
     expect(container.querySelector('[data-slot="live-line"]')).toHaveAttribute(
       "data-momentum",
-      "flat"
+      "flat",
     );
     rerender(<Full data={[{ time: NOW, value: 1 }]} value={1} />);
     expect(container.querySelector('[data-slot="live-line"]')).toHaveAttribute(
       "data-momentum",
-      "flat"
+      "flat",
     );
   });
 
@@ -91,12 +91,12 @@ describe("LiveLineChart", () => {
         defaultPaused={false}
         messages={{ livePause: "Pausar", livePlay: "Reanudar" }}
         onPausedChange={onPausedChange}
-      />
+      />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Pausar" }));
     expect(onPausedChange).toHaveBeenLastCalledWith(true);
     expect(
-      container.querySelector('[data-chart="live-line-chart"]')
+      container.querySelector('[data-chart="live-line-chart"]'),
     ).toHaveAttribute("data-live", "paused");
     fireEvent.click(screen.getByRole("button", { name: "Reanudar" }));
     expect(onPausedChange).toHaveBeenLastCalledWith(false);
@@ -106,21 +106,21 @@ describe("LiveLineChart", () => {
     const onPausedChange = vi.fn();
     render(<Full onPausedChange={onPausedChange} paused />);
     fireEvent.click(
-      screen.getByRole("button", { name: "Resume live updates" })
+      screen.getByRole("button", { name: "Resume live updates" }),
     );
     expect(onPausedChange).toHaveBeenCalledWith(false);
     expect(
-      screen.getByRole("button", { name: "Resume live updates" })
+      screen.getByRole("button", { name: "Resume live updates" }),
     ).toBeInTheDocument();
   });
 
   it("glides the tip while running and pulses", async () => {
     vi.useFakeTimers({ now: NOW * 1000 });
     const { container } = render(
-      <Full defaultPaused={false} exaggerate lerpSpeed={0.5} />
+      <Full defaultPaused={false} exaggerate lerpSpeed={0.5} />,
     );
     expect(
-      container.querySelector('[data-chart="live-line-chart"]')
+      container.querySelector('[data-chart="live-line-chart"]'),
     ).toHaveAttribute("data-live", "running");
     await act(async () => {
       await vi.advanceTimersByTimeAsync(200);
@@ -133,7 +133,7 @@ describe("LiveLineChart", () => {
     restore = mockReducedMotion(true);
     const { container } = render(<Full defaultPaused={false} />);
     expect(
-      container.querySelector('[data-chart="live-line-chart"]')
+      container.querySelector('[data-chart="live-line-chart"]'),
     ).toHaveAttribute("data-live", "still");
     expect(screen.queryByRole("button")).toBeNull();
   });
@@ -170,7 +170,7 @@ describe("LiveLineChart", () => {
         <LiveXAxis formatTime={(t) => `t${t % 100}`} />
         <LiveYAxis formatValue={(v) => `${v}v`} numTicks={2} position="right" />
         <Readout />
-      </LiveLineChart>
+      </LiveLineChart>,
     );
     expect(screen.getByTestId("readout")).toHaveTextContent("up");
     expect(container.textContent).toMatch(/t\d+/);
@@ -187,11 +187,11 @@ describe("LiveLineChart", () => {
         loadingLabel="Connecting"
         status="loading"
         value={0}
-      />
+      />,
     );
     expect(screen.getByRole("status")).toHaveTextContent("Connecting");
     rerender(
-      <LiveLineChart data={[]} onRetry={onRetry} status="error" value={0} />
+      <LiveLineChart data={[]} onRetry={onRetry} status="error" value={0} />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(onRetry).toHaveBeenCalled();

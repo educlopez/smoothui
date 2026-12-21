@@ -117,7 +117,7 @@ describe("nextSankeyItem", () => {
   it("starts at the first node, and recovers from a stale item", () => {
     const first = { index: ordered[0].index, kind: "node" };
     expect(nextSankeyItem("ArrowRight", false, null, nodes, links)).toEqual(
-      first
+      first,
     );
     expect(
       nextSankeyItem(
@@ -125,8 +125,8 @@ describe("nextSankeyItem", () => {
         false,
         { index: 99, kind: "node" },
         nodes,
-        links
-      )
+        links,
+      ),
     ).toEqual(first);
     expect(
       nextSankeyItem(
@@ -134,8 +134,8 @@ describe("nextSankeyItem", () => {
         false,
         { index: 99, kind: "link" },
         nodes,
-        links
-      )
+        links,
+      ),
     ).toEqual(first);
   });
 
@@ -156,7 +156,7 @@ describe("nextSankeyItem", () => {
       kind: "node",
     });
     expect(nextSankeyItem("ArrowLeft", false, source, nodes, links)).toBe(
-      source
+      source,
     );
   });
 
@@ -195,7 +195,7 @@ describe("nextSankeyItem", () => {
       false,
       { index: a, kind: "link" },
       nodes,
-      links
+      links,
     );
     expect(bare).toMatchObject({ direction: "out", from: home, kind: "link" });
     const incoming = nextSankeyItem(
@@ -203,7 +203,7 @@ describe("nextSankeyItem", () => {
       false,
       { direction: "in", index: nodes[home].incoming[0], kind: "link" },
       nodes,
-      links
+      links,
     );
     expect(incoming).toMatchObject({ direction: "in", from: home });
   });
@@ -239,15 +239,15 @@ describe("SankeyChart", () => {
     press("ArrowRight");
     press("ArrowRight");
     expect(live(container)).toBe(
-      "Home: 400, 2 incoming flows, 2 outgoing flows"
+      "Home: 400, 2 incoming flows, 2 outgoing flows",
     );
     expect(
-      container.querySelector('[data-slot="sankey-active-node"]')
+      container.querySelector('[data-slot="sankey-active-node"]'),
     ).toBeTruthy();
     press("ArrowRight", true);
     expect(live(container)).toMatch(/^Home to (Buy|Leave): (250|150)$/);
     expect(
-      container.querySelector('[data-slot="sankey-active-link"]')
+      container.querySelector('[data-slot="sankey-active-link"]'),
     ).toBeTruthy();
     press("ArrowRight");
     expect(live(container)).toMatch(/1 incoming flow, 0 outgoing flows$/);
@@ -264,7 +264,7 @@ describe("SankeyChart", () => {
     const faded = groups.filter((g) => g?.getAttribute("opacity") === "0.2");
     expect(faded.length).toBeGreaterThan(0);
     const fadedLinks = linkPaths(container).filter(
-      (p) => p.getAttribute("stroke-opacity") === "0.1"
+      (p) => p.getAttribute("stroke-opacity") === "0.1",
     );
     expect(fadedLinks).toHaveLength(3);
   });
@@ -273,7 +273,7 @@ describe("SankeyChart", () => {
     restore = mockReducedMotion(true);
     const onActiveItemChange = vi.fn();
     const { container } = render(
-      <Chart onActiveItemChange={onActiveItemChange} />
+      <Chart onActiveItemChange={onActiveItemChange} />,
     );
     fireEvent.pointerEnter(nodeRects(container)[3].parentElement as Element);
     expect(onActiveItemChange).toHaveBeenLastCalledWith({
@@ -303,7 +303,7 @@ describe("SankeyChart", () => {
           nodeContent: ({ node, incoming, outgoing, formatValue }) =>
             `${node.name} ${incoming.length}/${outgoing.length} ${formatValue(node.value)}`,
         }}
-      />
+      />,
     );
     expect(tooltip(container)).toHaveTextContent("Home 2/2 400 visits");
     expect(tooltip(container)).toHaveClass("custom-tip");
@@ -318,7 +318,7 @@ describe("SankeyChart", () => {
           linkContent: ({ source, target, link, formatValue }) =>
             `${source.name}-${target.name} ${formatValue(link.value)}`,
         }}
-      />
+      />,
     );
     expect(tooltip(container)?.textContent).toMatch(/-.* \d+/);
   });
@@ -329,7 +329,7 @@ describe("SankeyChart", () => {
       <Chart
         activeItem={{ index: 0, kind: "node" }}
         onActiveItemChange={onActiveItemChange}
-      />
+      />,
     );
     expect(live(container)).toContain("Search");
     press("ArrowRight");
@@ -353,16 +353,16 @@ describe("SankeyChart", () => {
 
   it("supports link colour, stroke and pattern options", () => {
     const { container, rerender } = render(
-      <Chart link={{ getLinkColor: () => "chart-3" }} />
+      <Chart link={{ getLinkColor: () => "chart-3" }} />,
     );
     expect(linkPaths(container)[0]).toHaveAttribute(
       "stroke",
-      "var(--color-chart-3)"
+      "var(--color-chart-3)",
     );
     rerender(<Chart link={{ stroke: "chart-2" }} />);
     expect(linkPaths(container)[0]).toHaveAttribute(
       "stroke",
-      "var(--color-chart-2)"
+      "var(--color-chart-2)",
     );
     rerender(<Chart link={{ stroke: "url(#dither)" }} />);
     expect(linkPaths(container)[0]).toHaveAttribute("stroke", "url(#dither)");
@@ -373,15 +373,17 @@ describe("SankeyChart", () => {
           getNodeColor: () => "chart-4",
           useGradient: false,
         }}
-      />
+      />,
     );
     expect(container.querySelectorAll("linearGradient")).toHaveLength(0);
     expect(linkPaths(container)[1]).toHaveAttribute(
       "stroke",
-      "var(--color-chart-4)"
+      "var(--color-chart-4)",
     );
     expect(
-      container.querySelectorAll('path[stroke^="url(#"][pointer-events="none"]')
+      container.querySelectorAll(
+        'path[stroke^="url(#"][pointer-events="none"]',
+      ),
     ).toHaveLength(1);
   });
 
@@ -390,10 +392,10 @@ describe("SankeyChart", () => {
       <Chart
         activeItem={{ index: 0, kind: "node" }}
         link={{ getLinkPattern: () => "dots" }}
-      />
+      />,
     );
     const faded = container.querySelectorAll(
-      'path[pointer-events="none"][stroke-opacity="0.1"]'
+      'path[pointer-events="none"][stroke-opacity="0.1"]',
     );
     expect(faded.length).toBeGreaterThan(0);
   });
@@ -406,7 +408,7 @@ describe("SankeyChart", () => {
     expect(defaults[3]).toBe("var(--color-chart-5)");
     rerender(<Chart node={{ fill: "chart-2" }} />);
     expect(new Set(fills().slice(0, 3))).toEqual(
-      new Set(["var(--color-chart-2)"])
+      new Set(["var(--color-chart-2)"]),
     );
     rerender(<Chart node={{ fill: "url(#pattern)" }} />);
     expect(fills()[0]).toBe("url(#pattern)");
@@ -416,14 +418,14 @@ describe("SankeyChart", () => {
 
   it("rotates labels and hides values on request", () => {
     const { container, rerender } = render(
-      <Chart node={{ labelOrientation: "vertical" }} />
+      <Chart node={{ labelOrientation: "vertical" }} />,
     );
     expect(
-      container.querySelectorAll('g[transform*="rotate(-90)"]')
+      container.querySelectorAll('g[transform*="rotate(-90)"]'),
     ).toHaveLength(5);
     expect(screen.getByText("400")).toBeInTheDocument();
     rerender(
-      <Chart node={{ labelOrientation: "vertical", showValueLabels: false }} />
+      <Chart node={{ labelOrientation: "vertical", showValueLabels: false }} />,
     );
     expect(screen.queryByText("400")).toBeNull();
     rerender(<Chart node={{ showValueLabels: false }} />);
@@ -455,7 +457,7 @@ describe("SankeyChart", () => {
         nodeAlign="left"
         nodePadding={4}
         nodeWidth={8}
-      />
+      />,
     );
     const svg = container.querySelector("svg") as SVGElement;
     expect(svg).toHaveAttribute("height", "240");
@@ -467,7 +469,7 @@ describe("SankeyChart", () => {
     expect(screen.getByRole("img")).not.toHaveAttribute("tabindex");
     fireEvent.pointerEnter(nodeRects(container)[0].parentElement as Element);
     expect(
-      container.querySelector('[data-slot="sankey-active-node"]')
+      container.querySelector('[data-slot="sankey-active-node"]'),
     ).toBeNull();
   });
 
@@ -495,7 +497,7 @@ describe("SankeyChart", () => {
           sankeyKeyboardHint: "Flechas",
           sankeyNode: (name, value) => `${name} = ${value}`,
         }}
-      />
+      />,
     );
     expect(screen.getByText("Flechas")).toBeInTheDocument();
     expect(screen.getByText("400 u")).toBeInTheDocument();
@@ -506,7 +508,7 @@ describe("SankeyChart", () => {
   it("throws when a part is used outside the chart", () => {
     const spy = vi.spyOn(console, "error").mockImplementation(noop);
     expect(() => renderHook(() => useSankey())).toThrow(
-      "useSankey must be used inside SankeyChart."
+      "useSankey must be used inside SankeyChart.",
     );
     spy.mockRestore();
   });

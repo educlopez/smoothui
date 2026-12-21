@@ -135,7 +135,7 @@ export interface GanttContextValue {
   segmentEdges: (
     row: GanttRow,
     segment: GanttSegment,
-    gap?: number
+    gap?: number,
   ) => { x0: number; x1: number };
   selectable: boolean;
   selected: GanttSelection | null;
@@ -208,7 +208,7 @@ export type GanttPartComponent<P> = ((props: P) => React.ReactNode) & {
 
 /** Marks a component as a Gantt part: the root renders it once per layer instead of once above the chart. */
 export function ganttPart<P>(
-  component: (props: P) => React.ReactNode
+  component: (props: P) => React.ReactNode,
 ): GanttPartComponent<P> {
   const marked = component as GanttPartComponent<P>;
   marked.ganttPart = true;

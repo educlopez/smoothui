@@ -45,7 +45,7 @@ export default function LenticularPrint({
     <span
       className={cn(
         "relative inline-block aspect-[3/2] w-72 max-w-full overflow-hidden rounded-2xl bg-muted shadow-md",
-        className
+        className,
       )}
     >
       <svg

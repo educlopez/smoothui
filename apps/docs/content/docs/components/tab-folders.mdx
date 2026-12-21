@@ -1,0 +1,24 @@
+---
+title: Tab Folders
+description: Collect selected browser tabs into collapsible groups.
+icon: PanelsTopLeft
+dependencies:
+  - motion.dev
+installer: tab-folders
+---
+
+## Usage
+
+```tsx
+import TabFolders from "@/components/smoothui/tab-folders"
+
+<TabFolders tabs={tabs} />
+```
+
+## Accessibility
+
+Command-click or Control-click tabs to select them individually, or Shift-click to select a range. Use Group tabs in the selection bar, or press Command-G or Control-G. Activate the group label to collapse its tabs.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/tab-folders/index.tsx" name="TabFoldersProps" />

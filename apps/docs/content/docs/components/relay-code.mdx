@@ -1,0 +1,33 @@
+---
+title: Relay Code
+description: An invite-code pill with a left-to-right scramble and inline copy feedback.
+icon: Ticket
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: relay-code
+---
+
+## Usage
+
+```tsx
+import RelayCode from "@/components/smoothui/relay-code"
+
+<RelayCode
+  defaultValue={invite.code}
+  onRegenerate={async () => {
+    const next = await refreshInvite()
+    return next.code
+  }}
+/>
+```
+
+Return the actual new code from `onRegenerate`, or throw to keep the current value and show an error. Relay Code does not issue or revoke invites. It writes the settled code to the clipboard and shows “Copied” only after the browser confirms the write. Clipboard access requires a secure context and may need permission when embedded.
+
+## Accessibility
+
+Both controls are native buttons. The scramble is visual only, the status announces the settled code and clipboard result, and reduced motion skips the scramble and layout animation.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/relay-code/index.tsx" name="RelayCodeProps" />

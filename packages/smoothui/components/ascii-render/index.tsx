@@ -71,7 +71,7 @@ const buildAscii = (
   columns: number,
   rows: number,
   charset: string,
-  invert: boolean
+  invert: boolean,
 ) => {
   const lastIndex = charset.length - 1;
   const glyphs: string[] = [];
@@ -150,7 +150,7 @@ const TextRender = ({
       glow.style.opacity = String(Math.sin(value * Math.PI));
       glow.style.clipPath = scanPolygon(
         value + 0.018,
-        Math.min(96, safeColumns)
+        Math.min(96, safeColumns),
       );
     };
     const target = revealed ? 1 : 0;
@@ -191,7 +191,7 @@ const TextRender = ({
           setIsVisible(entry.isIntersecting);
         }
       },
-      { rootMargin: VISIBILITY_MARGIN }
+      { rootMargin: VISIBILITY_MARGIN },
     );
     observer.observe(container);
     return () => {
@@ -236,7 +236,7 @@ const TextRender = ({
       }
       const rows = Math.max(
         1,
-        Math.round((safeColumns * mediaHeight * CHAR_ASPECT) / mediaWidth)
+        Math.round((safeColumns * mediaHeight * CHAR_ASPECT) / mediaWidth),
       );
       grid.width = safeColumns;
       grid.height = rows;
@@ -249,7 +249,7 @@ const TextRender = ({
         safeColumns,
         rows,
         safeCharset,
-        invert
+        invert,
       );
       pre.style.backgroundImage =
         color === "source" ? `url(${grid.toDataURL()})` : "";
@@ -350,14 +350,14 @@ const TextRender = ({
     "h-full w-full object-contain",
     isFallback || controlled
       ? "relative"
-      : "pointer-events-none absolute inset-0 opacity-0"
+      : "pointer-events-none absolute inset-0 opacity-0",
   );
 
   return (
     <div
       className={cn(
         "relative isolate overflow-hidden rounded-xl bg-background",
-        className
+        className,
       )}
       ref={containerRef}
     >
@@ -397,7 +397,7 @@ const TextRender = ({
         className={cn(
           controlled &&
             "absolute inset-0 bg-inherit [container-type:inline-size]",
-          controlled && status !== "ready" && "invisible"
+          controlled && status !== "ready" && "invisible",
         )}
       >
         <pre
@@ -405,7 +405,7 @@ const TextRender = ({
           className={cn(
             "m-0 select-none whitespace-pre font-mono",
             color === "mono" ? "text-foreground" : "text-transparent",
-            isFallback ? "hidden" : "block"
+            isFallback ? "hidden" : "block",
           )}
           ref={preRef}
           style={{
@@ -470,7 +470,7 @@ function Phosphor({
   const [atlas, setAtlas] = useState("");
   useEffect(() => {
     const chars = Array.from(
-      charset.length > 1 ? charset : DEFAULT_CHARSET
+      charset.length > 1 ? charset : DEFAULT_CHARSET,
     ).slice(0, 128);
     const strip = document.createElement("canvas");
     strip.width = 24 * chars.length;
@@ -500,7 +500,7 @@ function Phosphor({
       sweep: true,
     },
     source.src,
-    atlas
+    atlas,
   );
   return (
     <div className={cn("relative isolate overflow-hidden", className)}>

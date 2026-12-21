@@ -163,7 +163,7 @@ export const SplitPreviewShell = ({
       ([entry]) => {
         setVeilClear(entry?.isIntersecting ?? false);
       },
-      { rootMargin: "0px 0px 35% 0px", threshold: 0 }
+      { rootMargin: "0px 0px 35% 0px", threshold: 0 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -177,7 +177,7 @@ export const SplitPreviewShell = ({
     setActiveScene(match);
     iframeRef.current?.contentWindow?.postMessage(
       { scene: match, type: DEMO_SCENE_MESSAGE },
-      window.location.origin
+      window.location.origin,
     );
   }, []);
 
@@ -186,7 +186,7 @@ export const SplitPreviewShell = ({
       pendingHeadingRef.current = heading;
       applyScene(heading);
     },
-    [applyScene]
+    [applyScene],
   );
 
   const sync = useMemo(() => ({ showSection }), [showSection]);
@@ -194,7 +194,7 @@ export const SplitPreviewShell = ({
   const requestScenes = useCallback(() => {
     iframeRef.current?.contentWindow?.postMessage(
       { type: DEMO_SCENES_REQUEST },
-      window.location.origin
+      window.location.origin,
     );
   }, []);
 
@@ -242,7 +242,7 @@ export const SplitPreviewShell = ({
           // down to the navbar on the first scroll.
           "lg:-mt-14",
           "split-reading reading-gutters",
-          pane === "info" && "split-reading-info"
+          pane === "info" && "split-reading-info",
         )}
       >
         {/* The crumb and the pane switch follow the scroll: on a page this long
@@ -251,7 +251,7 @@ export const SplitPreviewShell = ({
         <div
           className={cn(
             "not-prose sticky top-14 z-10 flex items-center justify-start gap-3 py-3 lg:justify-between",
-            pane === "info" ? "mb-6" : "mb-3 bg-background"
+            pane === "info" ? "mb-6" : "mb-3 bg-background",
           )}
         >
           {pane === "info" && (
@@ -319,7 +319,7 @@ export const SplitPreviewShell = ({
                       "docs-inset-control focus-ring state-transition flex shrink-0 cursor-pointer items-center gap-1.5 px-3 py-1.5 font-mono text-xs outline-none focus-visible:ring-inset",
                       index === activeFile
                         ? "bg-background text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
+                        : "text-muted-foreground hover:text-foreground",
                     )}
                     key={entry.path}
                     onClick={() => setActiveFile(index)}
@@ -357,7 +357,7 @@ export const SplitPreviewShell = ({
             aria-hidden
             className={cn(
               "not-prose pointer-events-none sticky bottom-0 z-20 hidden h-10 transition-opacity duration-200 lg:block",
-              veilClear ? "opacity-0" : "opacity-100"
+              veilClear ? "opacity-0" : "opacity-100",
             )}
           >
             <BlurMagic
@@ -398,7 +398,7 @@ export const SplitPreviewShell = ({
           // has no such tail: it was releasing 24px early, exactly the article's
           // bottom padding. Reclaiming it makes both sides behave the same.
           "lg:-mb-6",
-          isInfoHidden ? "lg:w-full" : "lg:w-[46%] xl:w-[50%]"
+          isInfoHidden ? "lg:w-full" : "lg:w-[46%] xl:w-[50%]",
         )}
       >
         {/* The same dotted stage every preview in the docs uses (`frame-box`), so
@@ -471,7 +471,7 @@ export const SplitPreviewShell = ({
                 <ToggleGroupItem
                   className={cn(
                     PREVIEW_TOOL,
-                    "data-[state=on]:bg-[var(--portfolio-float-selected)] data-[state=on]:text-popover-foreground"
+                    "data-[state=on]:bg-[var(--portfolio-float-selected)] data-[state=on]:text-popover-foreground",
                   )}
                   key={value}
                   title={label}
@@ -532,7 +532,7 @@ const PaneTab = ({
       "docs-inset-control focus-ring state-transition flex min-h-7 pointer-coarse:min-h-10 cursor-pointer items-center gap-1.5 px-2 font-medium text-xs outline-none",
       isActive
         ? "text-foreground"
-        : "text-muted-foreground hover:text-foreground"
+        : "text-muted-foreground hover:text-foreground",
     )}
     onClick={onClick}
     type="button"

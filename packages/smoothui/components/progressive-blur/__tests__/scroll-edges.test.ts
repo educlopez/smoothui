@@ -30,7 +30,7 @@ it("only shows the edges that have remaining scroll, with a one-pixel tolerance"
     top: 1,
   });
   expect(
-    readScrollEdges(viewport({ ...box, scrollHeight: 200 }), false)
+    readScrollEdges(viewport({ ...box, scrollHeight: 200 }), false),
   ).toEqual(NO_EDGES);
 });
 
@@ -45,6 +45,6 @@ it("tracks physical horizontal edges, including negative scroll offsets in RTL",
     left: 1,
   });
   expect(readScrollEdges(viewport({ ...box, scrollLeft: -200 }), true)).toEqual(
-    { ...NO_EDGES, right: 1 }
+    { ...NO_EDGES, right: 1 },
   );
 });

@@ -73,7 +73,7 @@ export default function PorcelainHills({
       {...props}
       className={cn(
         "relative isolate overflow-hidden bg-linear-to-b from-smooth-100 via-card to-info",
-        className
+        className,
       )}
     >
       <div

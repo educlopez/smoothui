@@ -8,7 +8,7 @@ describe("Independently installable link effects", () => {
     const view = render(
       <SpectrumLink href="/text" detail="Text">
         Café
-      </SpectrumLink>
+      </SpectrumLink>,
     );
     const link = view.getByRole("link", { name: "Café Text" });
     expect(link.getAttribute("href")).toBe("/text");
@@ -19,7 +19,7 @@ describe("Independently installable link effects", () => {
     const view = render(
       <PreviewTrail href="/work" previews={["/coast.webp"]}>
         Selected work
-      </PreviewTrail>
+      </PreviewTrail>,
     );
     const link = view.getByRole("link", { name: "Selected work" });
     expect(link.querySelector("[data-glyph]")).toBeNull();

@@ -47,10 +47,10 @@ describe("ProfitLossLine", () => {
         <ChartTooltip />
         <ChartLegend />
         <ProfitLossLegend />
-      </LineChart>
+      </LineChart>,
     );
     expect(
-      container.querySelector('[data-slot="chart-profit-loss-line"]')
+      container.querySelector('[data-slot="chart-profit-loss-line"]'),
     ).toBeTruthy();
     expect(container.querySelector('[data-mark="profit"]')).toBeTruthy();
     expect(container.querySelector('[data-mark="loss"]')).toBeTruthy();
@@ -63,7 +63,7 @@ describe("ProfitLossLine", () => {
     pressKey(container, "ArrowRight");
     expect(liveRegionText(container)).toContain("Balance −40");
     const swatch = container.querySelector(
-      '[data-slot="chart-legend-marker"]'
+      '[data-slot="chart-legend-marker"]',
     ) as HTMLElement;
     expect(swatch.style.backgroundImage).toContain("linear-gradient");
   });
@@ -82,11 +82,11 @@ describe("ProfitLossLine", () => {
           positiveFill="none"
           strokeWidth={3}
         />
-      </LineChart>
+      </LineChart>,
     );
     expect(container.querySelector('[data-mark="loss-area"]')).toHaveAttribute(
       "fill",
-      "url(#loss)"
+      "url(#loss)",
     );
     expect(container.querySelector('[data-mark="profit-area"]')).toBeTruthy();
     expect(container.querySelector("mask")).toBeTruthy();
@@ -105,7 +105,7 @@ describe("ProfitLossLine", () => {
             profitLabel="Ganancia"
           />
         </LineChart>
-      </ProfitLossLegendHoverProvider>
+      </ProfitLossLegendHoverProvider>,
     );
     const loss = screen.getByText("Pérdida");
     fireEvent.pointerEnter(loss);
@@ -130,7 +130,7 @@ describe("ProfitLossLine", () => {
         <ChartXAxis />
         <ChartYAxis />
         <ProfitLossLegend />
-      </LineChart>
+      </LineChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

@@ -67,7 +67,7 @@ export const SHADER_REVEAL_EFFECT_PARAMS: Record<
 /** The effect settings as eight numbers, defaults filled in, clamped to their ranges. */
 export function packEffectParams(
   effect: ShaderRevealEffect,
-  fx: Record<string, number> | undefined
+  fx: Record<string, number> | undefined,
 ): number[] {
   const table = SHADER_REVEAL_EFFECT_PARAMS[effect];
   const values = Object.entries(table).map(([key, spec]) => {
@@ -329,7 +329,7 @@ export class ShaderRevealRenderer {
     program: WebGLProgram,
     texture: WebGLTexture,
     chartTexture: WebGLTexture,
-    buffer: WebGLBuffer
+    buffer: WebGLBuffer,
   ) {
     this.gl = gl;
     this.program = program;
@@ -348,7 +348,7 @@ export class ShaderRevealRenderer {
         premultipliedAlpha: true,
       }) ??
         canvas.getContext(
-          "experimental-webgl"
+          "experimental-webgl",
         )) as WebGLRenderingContext | null;
     } catch {
       gl = null;
@@ -391,7 +391,7 @@ export class ShaderRevealRenderer {
     gl.bufferData(
       gl.ARRAY_BUFFER,
       new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-      gl.STATIC_DRAW
+      gl.STATIC_DRAW,
     );
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -413,7 +413,7 @@ export class ShaderRevealRenderer {
       0,
       gl.RGBA,
       gl.UNSIGNED_BYTE,
-      new Uint8Array(4)
+      new Uint8Array(4),
     );
     return new ShaderRevealRenderer(gl, program, texture, chartTexture, buffer);
   }
@@ -429,7 +429,7 @@ export class ShaderRevealRenderer {
       gl.RGBA,
       gl.RGBA,
       gl.UNSIGNED_BYTE,
-      source as TexImageSource
+      source as TexImageSource,
     );
   }
 
@@ -479,7 +479,7 @@ export class ShaderRevealRenderer {
     gl.uniform1f(this.uniform("uHalftone"), u.halftone);
     gl.uniform1f(
       this.uniform("uEffect"),
-      SHADER_REVEAL_EFFECTS.indexOf(u.effect)
+      SHADER_REVEAL_EFFECTS.indexOf(u.effect),
     );
     gl.uniform1f(this.uniform("uSeries"), u.series ? 1 : 0);
     for (const [i, c] of u.palette.entries()) {
@@ -494,7 +494,7 @@ export class ShaderRevealRenderer {
     gl.uniform1f(this.uniform("uDistort"), u.distort ?? 1);
     gl.uniform1f(
       this.uniform("uBlendMode"),
-      BLEND_MODES.indexOf(u.blend ?? "normal")
+      BLEND_MODES.indexOf(u.blend ?? "normal"),
     );
     gl.activeTexture(gl.TEXTURE0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

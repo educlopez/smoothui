@@ -57,7 +57,7 @@ export default function FieldTrace({
               y: ey,
             },
           ];
-        })
+        }),
       );
     };
     const observer = new ResizeObserver(measure);

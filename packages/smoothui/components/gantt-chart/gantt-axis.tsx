@@ -81,12 +81,12 @@ export function ganttTickLabel(
   chart: GanttContextValue,
   date: Date,
   tier: GanttTier,
-  first: boolean
+  first: boolean,
 ): string {
   if (tier === "quarter") {
     return chart.messages.ganttQuarter(
       Math.floor(date.getMonth() / 3) + 1,
-      date.getFullYear()
+      date.getFullYear(),
     );
   }
   if (tier === "month") {
@@ -94,7 +94,7 @@ export function ganttTickLabel(
       date,
       first || date.getMonth() === 0
         ? { month: "short", year: "numeric" }
-        : { month: "short" }
+        : { month: "short" },
     );
   }
   if (tier === "week") {
@@ -155,7 +155,7 @@ function GanttAxisImpl({
           horizon.start,
           horizon.end,
           today,
-          weekStartsOn
+          weekStartsOn,
         );
         const y = AXIS_PAD + row * TIER_ROW + TIER_ROW / 2;
         const visibleTicks = ticks.filter((t) => {
@@ -181,7 +181,7 @@ function GanttAxisImpl({
                   tier === "day"),
               start,
             };
-          })
+          }),
         );
         return (
           <g

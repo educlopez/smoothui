@@ -115,7 +115,7 @@ export function PhotoTransition({
       aria-hidden={alt ? undefined : true}
       className={cn(
         "relative isolate inline-block aspect-[3/2] w-64 max-w-full overflow-hidden rounded-xl bg-muted",
-        className
+        className,
       )}
     >
       <motion.span
@@ -154,7 +154,7 @@ export function PhotoTransition({
                 effect === "pinwheel"
                 ? phase
                 : 1 - phase,
-              true
+              true,
             )}
           />
         );

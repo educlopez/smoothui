@@ -10,14 +10,14 @@ const gain = (distance: number) =>
 
 export function readScrollEdges(
   node: HTMLElement,
-  rtl: boolean
+  rtl: boolean,
 ): EdgeStrengths {
   const horizontal = Math.max(0, node.scrollWidth - node.clientWidth);
   const vertical = Math.max(0, node.scrollHeight - node.clientHeight);
   const top = Math.min(vertical, Math.max(0, node.scrollTop));
   const left = Math.min(
     horizontal,
-    Math.max(0, rtl ? horizontal + node.scrollLeft : node.scrollLeft)
+    Math.max(0, rtl ? horizontal + node.scrollLeft : node.scrollLeft),
   );
   return {
     bottom: gain(vertical - top),

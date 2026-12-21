@@ -31,7 +31,7 @@ describe("AnimatedTags with a listener but no controlled value", () => {
         initialTags={["react"]}
         onChange={onChange}
         selectedTags={[]}
-      />
+      />,
     );
 
     await user.click(screen.getByRole("button", { name: "Add react" }));

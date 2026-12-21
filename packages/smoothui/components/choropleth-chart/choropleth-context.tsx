@@ -71,7 +71,7 @@ export interface ChoroplethContextValue {
 }
 
 const ChoroplethContext = React.createContext<ChoroplethContextValue | null>(
-  null
+  null,
 );
 
 export const ChoroplethProvider = ChoroplethContext.Provider;
@@ -81,7 +81,7 @@ export function useChoropleth(): ChoroplethContextValue {
   const value = React.useContext(ChoroplethContext);
   if (!value) {
     throw new Error(
-      "Choropleth parts must be rendered inside ChoroplethChart."
+      "Choropleth parts must be rendered inside ChoroplethChart.",
     );
   }
   return value;
@@ -110,7 +110,7 @@ export type ChoroplethPart<P> = React.FC<P> & {
 
 export function withChoroplethLayer<P>(
   component: React.FC<P>,
-  layer: ChoroplethLayer
+  layer: ChoroplethLayer,
 ): ChoroplethPart<P> {
   const marked = component as ChoroplethPart<P>;
   marked.choroplethLayer = layer;
@@ -118,7 +118,7 @@ export function withChoroplethLayer<P>(
 }
 
 export function choroplethLayerOf(
-  element: React.ReactElement
+  element: React.ReactElement,
 ): ChoroplethLayer {
   const type = element.type as { choroplethLayer?: ChoroplethLayer };
   return (

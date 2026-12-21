@@ -64,7 +64,7 @@ export function computeWeekendRanges(
     weekendDays = [6, 0],
     utc = false,
     align = "calendar",
-  }: WeekendRangeOptions = {}
+  }: WeekendRangeOptions = {},
 ): { start: Date; end: Date }[] {
   const from = start.getTime();
   const to = end.getTime();
@@ -107,7 +107,7 @@ export function computeWeekendRanges(
 /** Runs of consecutive rows whose date falls on a weekend, as inclusive row indexes. */
 export function computeWeekendIndexRuns(
   dates: (Date | null)[],
-  { weekendDays = [6, 0], utc = false }: WeekendOptions = {}
+  { weekendDays = [6, 0], utc = false }: WeekendOptions = {},
 ): { start: number; end: number }[] {
   const days = new Set(weekendDays);
   const out: { start: number; end: number }[] = [];
@@ -205,7 +205,7 @@ function ChartWeekendsImpl({
             align: resolvedAlign,
             utc,
             weekendDays,
-          }
+          },
         )) {
           spans.push({
             a: p0 + (r.start.getTime() - t0) * pxPerMs,

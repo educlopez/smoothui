@@ -43,7 +43,7 @@ describe("boxPlotStats", () => {
   it("runs whiskers to the extremes with minmax and skips bad samples", () => {
     const stats = boxPlotStats(
       [1, "2", "x", null, "", undefined, 100],
-      "minmax"
+      "minmax",
     );
     expect(stats.boxCount).toBe(3);
     expect(stats.boxMin).toBe(1);
@@ -75,22 +75,22 @@ describe("BoxPlotChart", () => {
         <BarXAxis />
         <BarYAxis />
         <Rows />
-      </BoxPlotChart>
+      </BoxPlotChart>,
     );
     expect(
-      container.querySelector('[data-chart="box-plot-chart"]')
+      container.querySelector('[data-chart="box-plot-chart"]'),
     ).toBeInTheDocument();
     expect(container.querySelectorAll('[data-mark="bar"]')).toHaveLength(2);
     expect(container.querySelectorAll('[data-mark="tick"]')).toHaveLength(2);
     expect(container.querySelectorAll('[data-mark="outlier"]')).toHaveLength(1);
     pressKey(container, "Home");
     expect(liveRegionText(container)).toBe(
-      "API: Max 21, Q3 19, Median 16, Q1 15, Min 12"
+      "API: Max 21, Q3 19, Median 16, Q1 15, Min 12",
     );
     expect(container.textContent).toContain("P50");
     pressKey(container, "End");
     expect(liveRegionText(container)).toBe(
-      "Jobs: Max –, Q3 –, Median –, Q1 –, Min –"
+      "Jobs: Max –, Q3 –, Median –, Q1 –, Min –",
     );
   });
 
@@ -108,17 +108,17 @@ describe("BoxPlotChart", () => {
         <BarTick valueKey="boxMedian" />
         <BarXAxis />
         <BarYAxis />
-      </BoxPlotChart>
+      </BoxPlotChart>,
     );
     expect(liveRegionText(container)).toMatch(/^Web: Máx 41/);
   });
 
   it("passes the dither, fill and colour to the default boxes", () => {
     const { container } = render(
-      <BoxPlotChart color="chart-3" data={rows} dither />
+      <BoxPlotChart color="chart-3" data={rows} dither />,
     );
     expect(
-      container.querySelectorAll('[data-slot="chart-bar-dither"]').length
+      container.querySelectorAll('[data-slot="chart-bar-dither"]').length,
     ).toBe(2);
   });
 
@@ -127,7 +127,7 @@ describe("BoxPlotChart", () => {
       <BoxPlotChart aria-label="Latency" data={rows} summary="API is fastest">
         <BarXAxis />
         <BarYAxis />
-      </BoxPlotChart>
+      </BoxPlotChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
     expect(screen.getByRole("group", { name: "Latency" })).toBeInTheDocument();

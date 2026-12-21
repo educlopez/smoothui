@@ -12,7 +12,7 @@ export const AUTO_PLAY_LIMIT_MS = 5000;
 export function useAutoPlayLimit(
   active: boolean,
   restartKey: unknown = 0,
-  limitMs: number = AUTO_PLAY_LIMIT_MS
+  limitMs: number = AUTO_PLAY_LIMIT_MS,
 ): boolean {
   const [expired, setExpired] = React.useState(false);
   // Reset while rendering when the run changes, so a stale "expired" never reaches the screen.

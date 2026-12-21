@@ -89,7 +89,7 @@ function print(
   color: readonly number[],
   style: "cap" | "plain" | "label",
   box: ParcelBox = {},
-  index = 0
+  index = 0,
 ) {
   const canvas = document.createElement("canvas");
   canvas.width = SIZE;

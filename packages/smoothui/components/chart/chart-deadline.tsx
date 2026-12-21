@@ -86,7 +86,7 @@ const LABEL_FLIP_ROOM = 96;
 function datePixel(
   chart: CartesianChartContextValue,
   value: ChartXValue,
-  dateKey?: string
+  dateKey?: string,
 ): number {
   if (isContinuous(chart)) {
     return categoryPixelOf(chart, value);

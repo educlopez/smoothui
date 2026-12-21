@@ -60,7 +60,7 @@ const AIDiff = ({
 }: AIDiffProps) => {
   const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [decision, setDecision] = useState<"accepted" | "rejected" | null>(
-    null
+    null,
   );
 
   const accept = () => {
@@ -92,7 +92,7 @@ const AIDiff = ({
       }
       className={cn(
         "w-full overflow-hidden rounded-xl border border-border bg-background",
-        className
+        className,
       )}
       layout={!shouldReduceMotion}
       transition={
@@ -138,7 +138,7 @@ const AIDiff = ({
                   className={cn(
                     "flex gap-3 px-3",
                     line.kind === "added" && "bg-[oklch(72%_0.17_150_/_0.12)]",
-                    line.kind === "removed" && "bg-[oklch(63%_0.21_25_/_0.1)]"
+                    line.kind === "removed" && "bg-[oklch(63%_0.21_25_/_0.1)]",
                   )}
                   initial={
                     // Only the added lines wipe. Context lines were already
@@ -169,7 +169,7 @@ const AIDiff = ({
                       "w-2 shrink-0 select-none",
                       line.kind === "added" && "text-[oklch(52%_0.17_150)]",
                       line.kind === "removed" && "text-destructive",
-                      line.kind === "context" && "text-muted-foreground"
+                      line.kind === "context" && "text-muted-foreground",
                     )}
                   >
                     {PREFIX[line.kind]}

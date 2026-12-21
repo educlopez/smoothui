@@ -42,7 +42,6 @@ import { loadPreview, Preview } from "@docs/components/preview";
 import { DocsBreadcrumb } from "@docs/components/preview/docs-breadcrumb";
 import { SplitDocsChrome } from "@docs/components/preview/split-docs-chrome";
 import { SplitPreviewShell } from "@docs/components/preview/split-shell";
-import { Reference } from "@docs/components/reference";
 import { SponsorsPageContent } from "@docs/components/sponsors-page-content";
 import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { domain } from "@docs/lib/domain";
@@ -86,7 +85,7 @@ const REPO_SOURCE_IMPORT = /@repo\//g;
 
 // Keep the generated API reference in the reading flow without opening it by default.
 const AutoTypeTableWithGenerator = (
-  props: React.ComponentProps<typeof AutoTypeTable>
+  props: React.ComponentProps<typeof AutoTypeTable>,
 ) => (
   <details className="group/props my-3 min-w-0" data-props-disclosure="">
     <summary className="not-prose focus-ring state-transition flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-border bg-card px-3 text-foreground text-sm outline-none hover:bg-muted [&::-webkit-details-marker]:hidden">
@@ -162,7 +161,6 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
     : null;
 
   const { dependencies } = page.data;
-  const { references } = page.data;
   const contributorFromFrontmatter = page.data.contributor;
 
   // Get all contributors from GitHub API (automatic, similar to lastModified)
@@ -178,7 +176,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
       // This allows the page to build successfully even if GitHub API is unavailable
       console.error(
         `Failed to fetch contributors for ${type}/${componentName}:`,
-        error instanceof Error ? error.message : String(error)
+        error instanceof Error ? error.message : String(error),
       );
       allContributors = [];
     }
@@ -217,7 +215,9 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   const isTemplate = page.data.info.path.startsWith("templates/");
   const isTemplateDetail = isTemplate && page.slugs.length > 1;
   const isSplit = Boolean(
-    installer && !isTemplate && (page.data.splitPreview ?? type === "component")
+    installer &&
+    !isTemplate &&
+    (page.data.splitPreview ?? type === "component"),
   );
 
   const previewData =
@@ -234,7 +234,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         ...new Set(
           templateData.sourceComponents
             .map((component) => component.name)
-            .filter((name) => !name.includes("/") && name !== installer)
+            .filter((name) => !name.includes("/") && name !== installer),
         ),
       ].sort()
     : [];
@@ -286,17 +286,15 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 
   const hasDependencies =
     Array.isArray(dependencies) && dependencies.length > 0;
-  const hasReferences = Array.isArray(references) && references.length > 0;
   const hasContributor = creator !== null;
 
   const footerContent =
-    hasDependencies || hasReferences || hasContributor ? (
+    hasDependencies || hasContributor ? (
       <>
         {hasContributor && creator ? (
           <Contributor contributors={allContributors} creator={creator} />
         ) : null}
         {hasDependencies ? <PoweredBy packages={dependencies} /> : null}
-        {hasReferences ? <Reference sources={references} /> : null}
       </>
     ) : undefined;
 
@@ -363,7 +361,6 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
             </CodeBlock>
           );
         },
-        Reference,
         SponsorsPageContent,
         Tab,
         Tabs,
@@ -519,7 +516,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
                 </div>
               </ReadingMarker>
               {/* On a split page there is no TOC column, and this content used to
-                  live in its footer — contributors, dependencies and references
+                  live in its footer — contributors and dependencies
                   would have vanished. It ends the reading column instead. */}
               {footerContent ? (
                 <div className="not-prose mt-6 flex flex-col gap-3 border-t pt-4">
@@ -623,7 +620,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/docs/[...slug]">
+  props: PageProps<"/docs/[...slug]">,
 ): Promise<Metadata> {
   const { slug = [] } = await props.params;
   const page = source.getPage(slug);

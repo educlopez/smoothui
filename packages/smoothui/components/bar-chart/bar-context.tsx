@@ -51,7 +51,7 @@ export function barGroupKeys(chart: CartesianChartContextValue): string[] {
 /** Slot of a series in its band: leading-edge offset from the band centre and thickness. */
 export function useBarSlot(
   dataKey: string | undefined,
-  groupGap: number
+  groupGap: number,
 ): { offset: number; thickness: number } {
   const chart = useChart();
   const layout = useBarLayout();
@@ -115,7 +115,7 @@ export interface BarRectOptions {
  */
 export function useBarRects(
   dataKey: string,
-  options: BarRectOptions = {}
+  options: BarRectOptions = {},
 ): BarRect[] {
   const chart = useChart();
   const layout = useBarLayout();
@@ -268,14 +268,14 @@ export function useBarRects(
       stackGap,
       slot,
       stackEdges,
-    ]
+    ],
   );
 }
 
 /** Which way a bar's value end points: pixels grow up the screen (vertical) or to the right (horizontal). */
 function valueDirection(
   vertical: boolean,
-  positive: boolean
+  positive: boolean,
 ): { towardValue: 1 | -1; valueEnd: BarValueEnd } {
   if (vertical) {
     return positive
@@ -293,7 +293,7 @@ export function useRowOpacity(fadedOpacity: number): (index: number) => number {
   return React.useCallback(
     (index: number) =>
       activeIndex !== null && activeIndex !== index ? fadedOpacity : 1,
-    [activeIndex, fadedOpacity]
+    [activeIndex, fadedOpacity],
   );
 }
 
@@ -301,7 +301,7 @@ export function useRowOpacity(fadedOpacity: number): (index: number) => number {
  * The hover transition: the hover intent, or instant under reduced motion (the chart's own flag or `reduced`).
  */
 export function useHoverTransition(
-  reduced = false
+  reduced = false,
 ): Pick<ChartMotionValue, "duration" | "ease"> {
   const { motion } = useChart();
   return motion.reduced || reduced
@@ -340,7 +340,7 @@ export type BarExtentReader = (props: Record<string, unknown>) => string[];
  */
 export function withDefaultSeries(
   children: React.ReactNode,
-  defaults: React.ReactNode
+  defaults: React.ReactNode,
 ): React.ReactNode {
   const elements = flattenChartChildren(children);
   if (elements.some((element) => chartRoleOf(element)?.series)) {

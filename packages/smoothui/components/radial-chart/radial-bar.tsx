@@ -113,7 +113,7 @@ function RadialBarImpl({
     bin: number,
     inner: number,
     outer: number,
-    corner: number
+    corner: number,
   ) =>
     path({
       corner: Math.min(corner, Math.max(0, (outer - inner) / 2)),
@@ -160,7 +160,7 @@ function RadialBarImpl({
                 stopOpacity={1}
               />
             </radialGradient>
-          ) : null
+          ) : null,
         )}
         {series.map((s) =>
           s.pattern ? (
@@ -170,7 +170,7 @@ function RadialBarImpl({
               preset={s.pattern}
               color={s.color}
             />
-          ) : null
+          ) : null,
         )}
       </defs>
       {ghostDataKey ? (
@@ -215,7 +215,7 @@ function RadialBarImpl({
               chart,
               s.dataKey,
               s.opacity,
-              seriesFadedOpacity
+              seriesFadedOpacity,
             )}
           >
             {data.map((row, bin) => {
@@ -248,7 +248,7 @@ function RadialBarImpl({
                 bin,
                 r0 + gapIn,
                 Math.max(r0 + gapIn, r1 - gapOut),
-                corner
+                corner,
               );
               return (
                 <g

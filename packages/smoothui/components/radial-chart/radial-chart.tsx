@@ -54,7 +54,8 @@ import {
  * Use it for a cyclical pattern where the position on the circle is the message.
  */
 export interface RadialChartProps
-  extends Omit<React.ComponentProps<"div">, "children">,
+  extends
+    Omit<React.ComponentProps<"div">, "children">,
     ChartFormatProps,
     ChartStatusProps,
     PolarA11yProps {
@@ -189,7 +190,7 @@ function RadialChartRoot({
   });
   const radius = Math.max(
     0,
-    Math.min(width / boxWidth, measuredHeight / boxHeight)
+    Math.min(width / boxWidth, measuredHeight / boxHeight),
   );
   const cx = (width - boxWidth * radius) / 2 - box.minX * radius;
   const cy = (measuredHeight - boxHeight * radius) / 2 - box.minY * radius;
@@ -197,11 +198,11 @@ function RadialChartRoot({
 
   const rows = React.useMemo(
     () => (Array.isArray(data) ? (data as Record<string, unknown>[]) : []),
-    [data]
+    [data],
   );
   const series = React.useMemo(
     () => resolveRadialSeries(seriesProp ?? []),
-    [seriesProp]
+    [seriesProp],
   );
   const n = rows.length;
   const step = n > 0 ? span / n : span;
@@ -218,7 +219,7 @@ function RadialChartRoot({
   }, [rows, series]);
   const futureBins = React.useMemo(
     () => rows.map((_, i) => trackNow && i > lastWithData),
-    [rows, trackNow, lastWithData]
+    [rows, trackNow, lastWithData],
   );
   const nowIndex =
     nowIndexProp ?? (trackNow && lastWithData >= 0 ? lastWithData : null);
@@ -228,7 +229,7 @@ function RadialChartRoot({
       out[s.dataKey] = rows.reduce(
         (sum, row, i) =>
           futureBins[i] ? sum : sum + (radialNumberAt(row, s.dataKey) ?? 0),
-        0
+        0,
       );
     }
     return out;
@@ -247,13 +248,13 @@ function RadialChartRoot({
         for (const k of keys) {
           max = Math.max(
             max,
-            radialNumberAt(row, k) ?? Number.NEGATIVE_INFINITY
+            radialNumberAt(row, k) ?? Number.NEGATIVE_INFINITY,
           );
         }
       }
       return Number.isFinite(max) ? max : 1;
     },
-    [rows, series, valueKeys]
+    [rows, series, valueKeys],
   );
   const stackedMax = React.useCallback(
     (extra: (string | undefined)[] = []) => {
@@ -261,21 +262,21 @@ function RadialChartRoot({
       for (const row of rows) {
         const sum = series.reduce(
           (acc, s) => acc + Math.max(0, radialNumberAt(row, s.dataKey) ?? 0),
-          0
+          0,
         );
         max = Math.max(max, sum);
         for (const k of [...(valueKeys ?? []), ...extra]) {
           if (typeof k === "string") {
             max = Math.max(
               max,
-              radialNumberAt(row, k) ?? Number.NEGATIVE_INFINITY
+              radialNumberAt(row, k) ?? Number.NEGATIVE_INFINITY,
             );
           }
         }
       }
       return Number.isFinite(max) && max > 0 ? max : 1;
     },
-    [rows, series, valueKeys]
+    [rows, series, valueKeys],
   );
   const minValue = React.useMemo(() => {
     if (typeof minValueProp === "number") {
@@ -360,7 +361,7 @@ function RadialChartRoot({
         outerRadius,
       })(value);
     },
-    [valueDomain, minValue, valueMax, niceValues, innerRadius, outerRadius]
+    [valueDomain, minValue, valueMax, niceValues, innerRadius, outerRadius],
   );
   const valueToAngle = React.useCallback(
     (value: number, maxOverride?: number) => {
@@ -370,7 +371,7 @@ function RadialChartRoot({
         hi > lo ? Math.min(1, Math.max(0, (value - lo) / (hi - lo))) : 0;
       return startAngle + f * span;
     },
-    [minValue, valueDomain, stackedMax, startAngle, span]
+    [minValue, valueDomain, stackedMax, startAngle, span],
   );
   const ringBand = React.useCallback(
     (i: number): [number, number] => {
@@ -380,7 +381,7 @@ function RadialChartRoot({
       const inner = innerRadius + i * ringStep + gap / 2;
       return [inner, inner + ringStep - gap];
     },
-    [n, innerRadius, outerRadius, ringGap]
+    [n, innerRadius, outerRadius, ringGap],
   );
 
   const binLabel = React.useCallback(
@@ -395,7 +396,7 @@ function RadialChartRoot({
       }
       return String(raw ?? "");
     },
-    [rows, xDataKey, angleType, format]
+    [rows, xDataKey, angleType, format],
   );
 
   // Hovered bin, controlled or internal.
@@ -409,7 +410,7 @@ function RadialChartRoot({
       }
       onHoverChange?.(index);
     },
-    [hoveredIndexProp, onHoverChange]
+    [hoveredIndexProp, onHoverChange],
   );
   const [hoveredSeries, setHoveredSeries] = React.useState<string | null>(null);
 
@@ -429,10 +430,10 @@ function RadialChartRoot({
         prev.damping === spring.damping &&
         prev.mass === spring.mass
           ? prev
-          : spring
+          : spring,
       );
     },
-    []
+    [],
   );
   const reducedMotion = useReducedMotion() === true;
   React.useEffect(() => {
@@ -462,7 +463,7 @@ function RadialChartRoot({
 
   const revealProgress = useRevealProgress(
     motion.reveal,
-    animateProp && status === "ready"
+    animateProp && status === "ready",
   );
 
   const context: RadialChartContextValue = {
@@ -557,7 +558,7 @@ function RadialChartRoot({
   }, [hoveredIndex, rows, series, format, messages, binLabel]);
 
   const elements = React.Children.toArray(children).filter(
-    React.isValidElement
+    React.isValidElement,
   ) as React.ReactElement[];
   const svgChildren = elements.filter((el) => radialPartOf(el) === "svg");
   const centerChildren = elements.filter((el) => radialPartOf(el) === "center");
@@ -569,7 +570,7 @@ function RadialChartRoot({
       : radialWedgePath(
           radius * 2,
           startAngle,
-          startAngle + span * revealProgress
+          startAngle + span * revealProgress,
         );
 
   return (
@@ -582,7 +583,7 @@ function RadialChartRoot({
           data-status={status}
           className={cn(
             "relative mx-auto flex w-full flex-col items-center gap-3",
-            className
+            className,
           )}
           style={{ maxWidth, ...style }}
         >
@@ -613,7 +614,7 @@ function RadialChartRoot({
                 onBlur={interactive ? () => setHoveredIndex(null) : undefined}
                 className={cn(
                   "absolute inset-0 rounded-md",
-                  interactive && CHART_FOCUS_RING
+                  interactive && CHART_FOCUS_RING,
                 )}
               >
                 <svg

@@ -78,7 +78,7 @@ export default function ChromaVault({
       {...props}
       className={cn(
         "relative isolate overflow-hidden bg-linear-to-b from-smooth-1000 via-info to-brand",
-        className
+        className,
       )}
     >
       <div

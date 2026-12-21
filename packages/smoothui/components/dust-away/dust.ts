@@ -17,7 +17,7 @@ function coveredImage(image: HTMLImageElement, width: number, height: number) {
   }
   const scale = Math.max(
     width / image.naturalWidth,
-    height / image.naturalHeight
+    height / image.naturalHeight,
   );
   const w = image.naturalWidth * scale;
   const h = image.naturalHeight * scale;
@@ -71,7 +71,7 @@ function sample(data: Uint8ClampedArray, width: number, height: number) {
 export function releaseDust(
   canvas: HTMLCanvasElement,
   image: HTMLImageElement,
-  complete: () => void
+  complete: () => void,
 ) {
   if (!(image.naturalWidth && image.naturalHeight)) {
     return;
@@ -141,7 +141,7 @@ export function releaseDust(
         x0 + grain.x + grain.vx * drift + curl,
         y0 + grain.y + grain.vy * drift + curl * 0.6,
         dimension,
-        dimension
+        dimension,
       );
     }
     context.globalAlpha = 1;

@@ -27,7 +27,7 @@ export default function PrintDrum({ className, items }: PrintDrumProps) {
   const scene = useRef<ReturnType<typeof mountDrum>>(undefined);
   const [shown, setShown] = useState(false);
   useMotionValueEvent(angle, "change", (degrees) =>
-    scene.current?.angle(degrees)
+    scene.current?.angle(degrees),
   );
   useEffect(() => {
     const host = stage.current;
@@ -81,7 +81,7 @@ export default function PrintDrum({ className, items }: PrintDrumProps) {
       aria-label="Photographic drum"
       className={cn(
         "focus-ring relative grid min-h-72 w-full cursor-grab touch-pan-y place-items-center overflow-hidden outline-none [perspective:980px] active:cursor-grabbing",
-        className
+        className,
       )}
       data-print-drum=""
       data-drum-renderer={shown ? "webgl" : "flat-fallback"}
@@ -91,7 +91,7 @@ export default function PrintDrum({ className, items }: PrintDrumProps) {
           e.preventDefault();
           settle(
             Math.round(angle.get() / step) * step +
-              (e.key === "ArrowLeft" ? step : -step)
+              (e.key === "ArrowLeft" ? step : -step),
           );
         }
       }}
@@ -158,7 +158,7 @@ export default function PrintDrum({ className, items }: PrintDrumProps) {
       <div
         className={cn(
           "relative size-0 scale-[.72] [transform-style:preserve-3d] [transform:rotateX(22deg)] sm:scale-100",
-          shown && "opacity-0"
+          shown && "opacity-0",
         )}
       >
         <motion.div

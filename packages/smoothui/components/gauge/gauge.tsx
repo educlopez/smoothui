@@ -75,7 +75,8 @@ export type {
  * Use it for a single measure against its range or target, such as a score or a utilisation.
  */
 export interface GaugeProps
-  extends Omit<React.ComponentProps<"div">, "children" | "prefix" | "role">,
+  extends
+    Omit<React.ComponentProps<"div">, "children" | "prefix" | "role">,
     Pick<ChartFormatProps, "valueFormat" | "formatValue" | "locale">,
     ChartStatusProps,
     PolarA11yProps {
@@ -177,7 +178,7 @@ export interface GaugeProps
 function formatCenter(
   value: number,
   options: FormatNumberOptions | undefined,
-  format: ChartFormatters
+  format: ChartFormatters,
 ): string {
   return options
     ? formatNumber(value, options, format.locale)
@@ -188,7 +189,7 @@ const clamp100 = (v: number) =>
   Math.min(100, Math.max(0, Number.isFinite(v) ? v : 0));
 
 function asOptions<T extends object>(
-  value: boolean | T | undefined
+  value: boolean | T | undefined,
 ): T | undefined {
   if (!value) {
     return;
@@ -313,7 +314,7 @@ function GaugeRoot({
       ? formatNumber(
           target,
           { maximumFractionDigits: 0, style: "percent", ...formatOptions },
-          format.locale
+          format.locale,
         )
       : formatCenter(centerValue, formatOptions, format);
   const written = `${prefix ?? ""}${writtenNumber}${suffix ?? ""}`;
@@ -325,7 +326,7 @@ function GaugeRoot({
             ? formatNumber(
                 centerValue,
                 { ...formatOptions, compact: true },
-                format.locale
+                format.locale,
               )
             : format.tick(centerValue)
         }${suffix ?? ""}`;
@@ -346,7 +347,7 @@ function GaugeRoot({
   const pad = 2;
   const radius = Math.max(
     0,
-    Math.min((width - pad * 2) / boxWidth, (height - pad * 2) / boxHeight)
+    Math.min((width - pad * 2) / boxWidth, (height - pad * 2) / boxHeight),
   );
   const cx = (width - boxWidth * radius) / 2 - box.minX * radius;
   const cy = (height - boxHeight * radius) / 2 - box.minY * radius;
@@ -453,7 +454,7 @@ function GaugeRoot({
           "flex flex-col gap-0.5",
           isArc && "items-center text-center",
           !isArc && labelAlign === "center" && "items-center text-center",
-          !isArc && labelAlign === "end" && "items-end text-end"
+          !isArc && labelAlign === "end" && "items-end text-end",
         )}
         aria-hidden="true"
       >
@@ -527,7 +528,7 @@ function GaugeRoot({
     const slot = width / n;
     const notchWidth = Math.max(
       1,
-      slot * (Math.min(100, Math.max(5, notchWidthPercent)) / 100)
+      slot * (Math.min(100, Math.max(5, notchWidthPercent)) / 100),
     );
     const notchHeight =
       linearHeight * (Math.min(100, Math.max(5, notchLengthPercent)) / 100);
@@ -592,7 +593,7 @@ function GaugeRoot({
                     rx={Math.min(
                       notchCornerRadius,
                       notchWidth / 2,
-                      notchHeight / 2
+                      notchHeight / 2,
                     )}
                   />
                 ) : (
@@ -648,7 +649,7 @@ function GaugeRoot({
         className={cn(
           "relative flex w-full gap-2",
           horizontalLabel ? "flex-row items-center" : "flex-col",
-          className
+          className,
         )}
         style={{ width: widthProp, ...style }}
       >

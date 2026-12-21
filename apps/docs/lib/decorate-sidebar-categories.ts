@@ -70,7 +70,7 @@ const separatorLabel = (node: Separator): string =>
 const groupGuideReference = (children: Node[]): Node[] => {
   const start = children.findIndex(
     (child) =>
-      child.type === "separator" && separatorLabel(child) === "Reference"
+      child.type === "separator" && separatorLabel(child) === "Reference",
   );
   const separator = children[start];
   if (separator?.type !== "separator") {

@@ -50,7 +50,7 @@ afterEach(() => {
 
 function slices(container: HTMLElement) {
   return Array.from(
-    container.querySelectorAll<SVGPathElement>('[data-mark="pie-slice"]')
+    container.querySelectorAll<SVGPathElement>('[data-mark="pie-slice"]'),
   );
 }
 
@@ -84,7 +84,7 @@ describe("groupPieData", () => {
         { label: "E", value: 2 },
       ],
       3,
-      "Rest"
+      "Rest",
     );
     expect(grouped.map((d) => d.label)).toEqual(["A", "C", "Rest"]);
     expect(grouped.at(-1)).toEqual({
@@ -151,11 +151,11 @@ describe("PieChart", () => {
     const groups = container.querySelectorAll('[data-slot="chart-pie-slice"]');
     fireEvent.pointerEnter(groups[1]);
     expect(
-      container.querySelector('[data-slot="chart-pie-center"]')
+      container.querySelector('[data-slot="chart-pie-center"]'),
     ).toHaveTextContent("Search");
     fireEvent.pointerLeave(screen.getByRole("group"));
     expect(
-      container.querySelector('[data-slot="chart-pie-center"]')
+      container.querySelector('[data-slot="chart-pie-center"]'),
     ).toHaveTextContent("Total");
   });
 
@@ -178,18 +178,18 @@ describe("PieChart", () => {
         {many.map((d, i) => (
           <PieSlice index={i} key={d.label} />
         ))}
-      </PieChart>
+      </PieChart>,
     );
     expect(slices(container)).toHaveLength(5);
     expect(
-      container.querySelectorAll('[data-slot="chart-pie-slice"]')[4]
+      container.querySelectorAll('[data-slot="chart-pie-slice"]')[4],
     ).toHaveAttribute("data-series", "Otros");
     rerender(
       <PieChart data={many} groupOther={false} size={240}>
         {many.map((d, i) => (
           <PieSlice index={i} key={d.label} />
         ))}
-      </PieChart>
+      </PieChart>,
     );
     expect(slices(container)).toHaveLength(6);
   });
@@ -199,10 +199,10 @@ describe("PieChart", () => {
       <Donut
         locale="de-DE"
         valueFormat={{ currency: "EUR", style: "currency" }}
-      />
+      />,
     );
     expect(
-      container.querySelector('[data-slot="chart-pie-center"]')
+      container.querySelector('[data-slot="chart-pie-center"]'),
     ).toHaveTextContent(/1\.000,00\s€/u);
   });
 
@@ -210,10 +210,10 @@ describe("PieChart", () => {
     const { container } = render(
       <PieChart data={DATA} hoveredIndex={1} innerRadius={60} size={300}>
         <PieCenter prefix="~" suffix="!" valueDisplay="percent" />
-      </PieChart>
+      </PieChart>,
     );
     expect(
-      container.querySelector('[data-slot="chart-pie-center"]')
+      container.querySelector('[data-slot="chart-pie-center"]'),
     ).toHaveTextContent("~30%!");
   });
 
@@ -227,15 +227,15 @@ describe("PieChart", () => {
           defaultLabel="All"
           valueFormat={{ maximumFractionDigits: 1, style: "number" }}
         />
-      </PieChart>
+      </PieChart>,
     );
     expect(
-      container.querySelector('[data-slot="chart-pie-center"]')
+      container.querySelector('[data-slot="chart-pie-center"]'),
     ).toHaveTextContent("400");
     render(
       <PieChart data={DATA} innerRadius={60} size={300}>
         <PieCenter defaultLabel="All">{render1}</PieCenter>
-      </PieChart>
+      </PieChart>,
     );
     expect(screen.getByText("All=1000:false")).toBeInTheDocument();
   });
@@ -244,10 +244,10 @@ describe("PieChart", () => {
     const { container } = render(
       <PieChart data={DATA} size={300}>
         <PieCenter />
-      </PieChart>
+      </PieChart>,
     );
     expect(
-      container.querySelector('[data-slot="chart-pie-center"]')
+      container.querySelector('[data-slot="chart-pie-center"]'),
     ).toBeNull();
   });
 
@@ -262,13 +262,13 @@ describe("PieChart", () => {
           ? size * 0.6 * (this.textContent?.length ?? 0) * wide.current
           : 80;
         return { height: 20, width } as DOMRect;
-      }
+      },
     );
     wide.current = 1;
     const { container, rerender } = render(
       <PieChart data={DATA} innerRadius={60} size={300}>
         <PieCenter />
-      </PieChart>
+      </PieChart>,
     );
     const value = () =>
       container.querySelector('[data-slot="chart-center-stat-value"]');
@@ -281,10 +281,10 @@ describe("PieChart", () => {
         size={300}
       >
         <PieCenter />
-      </PieChart>
+      </PieChart>,
     );
     expect(["compact", "truncated"]).toContain(
-      value()?.getAttribute("data-fit")
+      value()?.getAttribute("data-fit"),
     );
     expect(value()).toHaveAttribute("title");
   });
@@ -297,7 +297,7 @@ describe("PieChart", () => {
         <PieSlice fill="url(#custom)" index={2} />
         <PieSlice hoverEffect="none" index={3} pattern="grid" />
         <PieSlice index={9} />
-      </PieChart>
+      </PieChart>,
     );
     const paths = slices(container);
     expect(paths).toHaveLength(4);
@@ -306,7 +306,7 @@ describe("PieChart", () => {
     expect(paths[2].getAttribute("fill")).toBe("url(#custom)");
     expect(paths[3].getAttribute("fill")).toMatch(/-pattern\)$/);
     expect(
-      container.querySelectorAll('[data-slot="polar-dither-pattern"]')
+      container.querySelectorAll('[data-slot="polar-dither-pattern"]'),
     ).toHaveLength(2);
     expect(container.querySelector("filter feGaussianBlur")).not.toBeNull();
     expect(container.querySelector("path[filter]")).not.toBeNull();
@@ -316,27 +316,27 @@ describe("PieChart", () => {
     const { container, rerender } = render(
       <PieChart data={DATA} hoveredIndex={1} size={300}>
         <PieTicks count={40} />
-      </PieChart>
+      </PieChart>,
     );
     const ticks = container.querySelectorAll('[data-mark="pie-tick"]');
     // 40 slots minus one gap per slice.
     expect(ticks).toHaveLength(36);
     const perSlice = [0, 1, 2, 3].map(
-      (i) => container.querySelectorAll(`[data-slice="${i}"]`).length
+      (i) => container.querySelectorAll(`[data-slice="${i}"]`).length,
     );
     expect(perSlice).toEqual([14, 11, 7, 4]);
     rerender(
       <PieChart data={DATA} size={300}>
         <PieTicks count={40} hoverEffect="tick" lineCap="butt" />
-      </PieChart>
+      </PieChart>,
     );
     const [, , , , , tick] = container.querySelectorAll(
-      '[data-mark="pie-tick"]'
+      '[data-mark="pie-tick"]',
     );
     fireEvent.pointerEnter(tick);
     expect(Number(tick.getAttribute("stroke-width"))).toBeCloseTo(4);
     fireEvent.pointerLeave(
-      container.querySelector('[data-slot="chart-pie-ticks"]') as Element
+      container.querySelector('[data-slot="chart-pie-ticks"]') as Element,
     );
     expect(Number(tick.getAttribute("stroke-width"))).toBeCloseTo(2.5);
   });
@@ -345,10 +345,10 @@ describe("PieChart", () => {
     const { container } = render(
       <PieChart data={[{ label: "None", value: 0 }]} size={300}>
         <PieTicks />
-      </PieChart>
+      </PieChart>,
     );
     expect(container.querySelectorAll('[data-mark="pie-tick"]')).toHaveLength(
-      0
+      0,
     );
   });
 
@@ -356,17 +356,17 @@ describe("PieChart", () => {
     const { container } = render(<Donut interactive={false} />);
     expect(screen.getByRole("img", { name: "Chart" })).toBeInTheDocument();
     fireEvent.pointerEnter(
-      container.querySelectorAll('[data-slot="chart-pie-slice"]')[0]
+      container.querySelectorAll('[data-slot="chart-pie-slice"]')[0],
     );
     expect(
-      container.querySelector('[data-slot="chart-pie-center"]')
+      container.querySelector('[data-slot="chart-pie-center"]'),
     ).toHaveTextContent("Total");
   });
 
   it("shows the loading, empty and error states", () => {
     const onRetry = vi.fn();
     const { rerender } = render(
-      <Donut loadingLabel="Loading traffic" status="loading" />
+      <Donut loadingLabel="Loading traffic" status="loading" />,
     );
     expect(screen.getByRole("status")).toHaveTextContent("Loading traffic");
     rerender(<Donut status="empty" />);
@@ -388,10 +388,10 @@ describe("PieChart", () => {
     const { container } = render(<Donut animationDuration={40} />);
     const [, , , last] = slices(container);
     expect(Number(last.dataset.drawnEndAngle)).toBeLessThan(
-      Number(last.dataset.endAngle)
+      Number(last.dataset.endAngle),
     );
     await waitFor(() =>
-      expect(Number(last.dataset.drawnEndAngle)).toBeCloseTo(2 * Math.PI)
+      expect(Number(last.dataset.drawnEndAngle)).toBeCloseTo(2 * Math.PI),
     );
   });
 
@@ -405,14 +405,14 @@ describe("PieChart", () => {
         startAngle={Math.PI}
       >
         <PieSlice index={0} />
-      </PieChart>
+      </PieChart>,
     );
     expect(slices(container)).toHaveLength(0);
     expect(screen.getByRole("group")).not.toHaveAttribute("tabindex");
     const { container: reversed } = render(
       <PieChart data={DATA} endAngle={0} size={200} startAngle={Math.PI}>
         <PieSlice index={0} />
-      </PieChart>
+      </PieChart>,
     );
     expect(Number(slices(reversed)[0].dataset.startAngle)).toBe(Math.PI);
   });
@@ -424,7 +424,7 @@ describe("PieChart", () => {
     }
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     expect(() => render(<Orphan />)).toThrow(
-      "usePie must be used inside PieChart."
+      "usePie must be used inside PieChart.",
     );
   });
 

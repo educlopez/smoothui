@@ -145,7 +145,7 @@ function tone(
   at: number,
   note: Note,
   voice: Tone,
-  partial = 1
+  partial = 1,
 ) {
   const [from, to, start, length, level] = note;
   const time = at + start;
@@ -156,12 +156,12 @@ function tone(
   oscillator.frequency.setValueAtTime(from * voice.pitch * partial, time);
   oscillator.frequency.exponentialRampToValueAtTime(
     to * voice.pitch * partial,
-    end
+    end,
   );
   gain.gain.setValueAtTime(0.0001, time);
   gain.gain.exponentialRampToValueAtTime(
     level * (partial === 1 ? 1 : voice.overtone),
-    time + 0.005
+    time + 0.005,
   );
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
   oscillator.connect(gain).connect(target);
@@ -177,7 +177,7 @@ function attack(
   context: BaseAudioContext,
   target: AudioNode,
   at: number,
-  level: number
+  level: number,
 ) {
   const length = Math.round(context.sampleRate * 0.025);
   const buffer = context.createBuffer(1, length, context.sampleRate);
@@ -209,7 +209,7 @@ function schedule(
   collection: SoundCollection,
   cue: SoundCue,
   at: number,
-  rate = 1
+  rate = 1,
 ) {
   const base = tones[collection];
   const voice = { ...base, pitch: base.pitch * rate };
@@ -243,7 +243,7 @@ export function createSoundPlayer() {
       collection: SoundCollection,
       cue: SoundCue,
       volume = 0.55,
-      take?: number
+      take?: number,
     ) {
       if (typeof AudioContext === "undefined" || volume <= 0) {
         return;
@@ -273,7 +273,7 @@ export function createSoundPlayer() {
           collection,
           cue,
           context.currentTime + 0.008,
-          SOUND_VARIATION_RATES[next]
+          SOUND_VARIATION_RATES[next],
         );
         last = time;
       } catch {
@@ -291,14 +291,14 @@ export async function renderSoundWav(
   collection: SoundCollection,
   cue: SoundCue,
   volume = 0.55,
-  take = 1
+  take = 1,
 ) {
   const sampleRate = 44_100;
   const rate = SOUND_VARIATION_RATES[take] ?? 1;
   const context = new OfflineAudioContext(
     1,
     Math.ceil((sampleRate * 0.36) / rate),
-    sampleRate
+    sampleRate,
   );
   const gain = context.createGain();
   gain.gain.value = Math.max(0, Math.min(1, volume));
@@ -324,7 +324,7 @@ export async function renderSoundWav(
     view.setInt16(
       44 + i * 2,
       Math.round(Math.max(-1, Math.min(1, sample)) * 32_767),
-      true
+      true,
     );
   }
   return new Blob([buffer], { type: "audio/wav" });

@@ -72,7 +72,7 @@ export default function FloatingNavbar({
   const { scrollY } = useScroll(
     containerRef
       ? { container: containerRef as RefObject<HTMLElement> }
-      : undefined
+      : undefined,
   );
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -115,7 +115,7 @@ export default function FloatingNavbar({
         blur && "backdrop-blur-md",
         position === "top" ? "top-4" : "bottom-4",
         isShrunk ? "px-2 py-1.5" : "px-3 py-2",
-        className
+        className,
       )}
       initial={false}
       inert={hidden}
@@ -141,7 +141,7 @@ export default function FloatingNavbar({
             "focus-ring state-transition relative z-10 flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 font-medium text-xs outline-none focus-visible:ring-inset sm:px-3 sm:text-sm",
             isActive
               ? "text-foreground"
-              : "text-muted-foreground hover:text-foreground"
+              : "text-muted-foreground hover:text-foreground",
           );
 
           return (

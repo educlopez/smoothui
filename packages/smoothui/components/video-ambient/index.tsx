@@ -152,7 +152,7 @@ const VideoAmbient = ({
       video.videoWidth,
       video.videoHeight,
       video.clientWidth || video.videoWidth,
-      video.clientHeight || video.videoHeight
+      video.clientHeight || video.videoHeight,
     );
     try {
       ctx.globalCompositeOperation = "source-over";
@@ -222,7 +222,7 @@ const VideoAmbient = ({
       return;
     }
     const observer = new IntersectionObserver(([entry]) =>
-      setIsOnScreen(entry.isIntersecting)
+      setIsOnScreen(entry.isIntersecting),
     );
     observer.observe(container);
     return () => observer.disconnect();

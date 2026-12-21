@@ -73,7 +73,7 @@ const clampUnit = (value: number) => Math.min(1, Math.max(0, value));
 const buildClipPath = (
   mask: ScrollImageRevealMask,
   direction: ScrollImageRevealDirection,
-  progress: number
+  progress: number,
 ): string => {
   const hiddenPercent = clampUnit(1 - progress) * 100;
 
@@ -99,7 +99,7 @@ const buildClipPath = (
 
 const buildBlindsMask = (
   direction: ScrollImageRevealDirection,
-  progress: number
+  progress: number,
 ): string => {
   const revealPx = clampUnit(progress) * BLIND_BAND_SIZE_PX;
   const axis = BLINDS_AXIS[direction];
@@ -126,7 +126,7 @@ export default function ScrollImageReveal({
   const hydrated = useSyncExternalStore(
     subscribeToHydration,
     clientSnapshot,
-    serverSnapshot
+    serverSnapshot,
   );
   const shouldReduceMotion = hydrated && reduced;
   const maxRevealRef = useRef(0);
@@ -149,13 +149,13 @@ export default function ScrollImageReveal({
   const clipPath = useTransform(revealProgress, (latest) =>
     shouldReduceMotion || mask === "blinds" || mask === "scale"
       ? NO_CLIP
-      : buildClipPath(mask, direction, latest)
+      : buildClipPath(mask, direction, latest),
   );
 
   const maskImage = useTransform(revealProgress, (latest) =>
     shouldReduceMotion || mask !== "blinds"
       ? "none"
-      : buildBlindsMask(direction, latest)
+      : buildBlindsMask(direction, latest),
   );
 
   // Scales *down* into place from an overscan, never up from smaller than the
@@ -163,17 +163,17 @@ export default function ScrollImageReveal({
   const scale = useTransform(revealProgress, (latest) =>
     shouldReduceMotion || mask !== "scale"
       ? FULL_SCALE
-      : SCALE_START + (FULL_SCALE - SCALE_START) * clampUnit(latest)
+      : SCALE_START + (FULL_SCALE - SCALE_START) * clampUnit(latest),
   );
 
   const revealOpacity = useTransform(revealProgress, (latest) =>
-    shouldReduceMotion || mask !== "scale" ? FULL_OPACITY : clampUnit(latest)
+    shouldReduceMotion || mask !== "scale" ? FULL_OPACITY : clampUnit(latest),
   );
 
   const overscan = shouldReduceMotion ? 0 : Math.abs(parallax);
 
   const parallaxY = useTransform(baseSpring, (latest) =>
-    shouldReduceMotion ? 0 : (1 - 2 * clampUnit(latest)) * parallax
+    shouldReduceMotion ? 0 : (1 - 2 * clampUnit(latest)) * parallax,
   );
 
   return (
@@ -181,7 +181,7 @@ export default function ScrollImageReveal({
       className={cn(
         "relative overflow-hidden motion-reduce:[clip-path:none]! motion-reduce:[mask-image:none]!",
         rounded,
-        className
+        className,
       )}
       ref={ref}
       style={{

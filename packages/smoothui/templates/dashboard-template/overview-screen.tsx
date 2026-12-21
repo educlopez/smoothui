@@ -232,7 +232,7 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
                       aria-hidden="true"
                       className={cn(
                         "size-2.5 shrink-0 rounded-full",
-                        PLAN_SWATCH[index]
+                        PLAN_SWATCH[index],
                       )}
                     />
                     <span className="font-medium">{plan.label}</span>

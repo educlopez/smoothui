@@ -36,7 +36,7 @@ import { InterfaceSoundProvider, SoundScope } from
 </InterfaceSoundProvider>`;
 
 const library = Object.fromEntries(
-  soundBanks.map((bank) => [bank, getCatalog(bank)])
+  soundBanks.map((bank) => [bank, getCatalog(bank)]),
 ) as Record<DocsSoundCollection, CatalogSound[]>;
 
 const action =
@@ -74,11 +74,11 @@ export function SoundLibrary() {
   useEffect(() => {
     try {
       const stored: unknown = JSON.parse(
-        localStorage.getItem(favoritesKey) ?? "[]"
+        localStorage.getItem(favoritesKey) ?? "[]",
       );
       if (Array.isArray(stored)) {
         setFavorites(
-          stored.filter((key): key is string => typeof key === "string")
+          stored.filter((key): key is string => typeof key === "string"),
         );
       }
     } catch {
@@ -110,7 +110,7 @@ export function SoundLibrary() {
     const id = keyOf(item);
     const take = pickSoundVariation(
       item.takes.length,
-      previous.current.get(id)
+      previous.current.get(id),
     );
     previous.current.set(id, take);
     setPlayed((existing) => ({ ...existing, [id]: take }));
@@ -138,7 +138,7 @@ export function SoundLibrary() {
       synth.current.play(item.synth, item.cue, 0.55, take);
       timer.current = setTimeout(
         () => setActive(undefined),
-        selected.wave.duration
+        selected.wave.duration,
       );
     }
   };
@@ -149,7 +149,7 @@ export function SoundLibrary() {
     }
     try {
       const url = URL.createObjectURL(
-        await renderSoundWav(item.synth, item.cue, 0.55, take)
+        await renderSoundWav(item.synth, item.cue, 0.55, take),
       );
       const link = document.createElement("a");
       link.href = url;
@@ -197,7 +197,7 @@ export function SoundLibrary() {
       (!savedOnly || favorites.includes(keyOf(item))) &&
       `${item.name} ${item.category}`
         .toLowerCase()
-        .includes(query.trim().toLowerCase())
+        .includes(query.trim().toLowerCase()),
   );
 
   return (
@@ -321,7 +321,7 @@ export function SoundLibrary() {
                     className={cn(
                       action,
                       "bg-muted text-foreground",
-                      isPlaying && "text-brand"
+                      isPlaying && "text-brand",
                     )}
                     onClick={() => play(item)}
                     type="button"
@@ -346,7 +346,7 @@ export function SoundLibrary() {
                   bins={wave.bins}
                   className={cn(
                     "hidden h-6 text-muted-foreground/65 sm:block",
-                    isPlaying && "text-brand"
+                    isPlaying && "text-brand",
                   )}
                 />
                 <span className="hidden font-mono text-muted-foreground text-xs sm:block">

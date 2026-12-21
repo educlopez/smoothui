@@ -37,7 +37,7 @@ export default function LiquidGrip({
   const [held, setHeld] = useState(false);
   const [tug, setTug] = useState(0);
   const drag = useRef<{ start: number; height: number; id: number } | null>(
-    null
+    null,
   );
   const bound = (value: number) =>
     Math.min(maxHeight, Math.max(minHeight, value));

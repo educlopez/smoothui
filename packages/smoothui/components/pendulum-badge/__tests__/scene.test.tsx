@@ -62,7 +62,7 @@ it("uses the actual joint simulation on pointer capture and releases it on cance
     translate: noop,
   };
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
-    ctx as unknown as CanvasRenderingContext2D
+    ctx as unknown as CanvasRenderingContext2D,
   );
   let elapsed = 0;
   let next = 0;
@@ -101,7 +101,7 @@ it("uses the actual joint simulation on pointer capture and releases it on cance
     },
   });
   vi.spyOn(canvas, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(0, 0, 810, 680)
+    new DOMRect(0, 0, 810, 680),
   );
   const dispose = mountBadge(
     host,
@@ -113,7 +113,7 @@ it("uses the actual joint simulation on pointer capture and releases it on cance
       lastName: "Studio",
       serial: "01",
     },
-    lost
+    lost,
   );
   function point(name: string, x: number, y: number) {
     const event = new Event(name);
@@ -168,7 +168,7 @@ it("keeps the name and pass metadata in the static reduced-motion fallback", () 
   } as unknown as MediaQueryList);
   render(<PendulumBadge firstName="Atlas" lastName="Studio" />);
   expect(
-    screen.getByRole("img", { name: /Atlas Studio, Studio pass/ })
+    screen.getByRole("img", { name: /Atlas Studio, Studio pass/ }),
   ).toBeVisible();
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
 });

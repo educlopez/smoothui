@@ -23,24 +23,24 @@ export function createRig() {
   world.timestep = STEP;
   world.numSolverIterations = 12;
   const anchor = world.createRigidBody(
-    RAPIER.RigidBodyDesc.fixed().setTranslation(ORIGIN.x, ORIGIN.y, ORIGIN.z)
+    RAPIER.RigidBodyDesc.fixed().setTranslation(ORIGIN.x, ORIGIN.y, ORIGIN.z),
   );
   const points = [anchor];
   for (let i = 1; i <= SEGMENTS; i++) {
     const node = world.createRigidBody(
       RAPIER.RigidBodyDesc.dynamic()
         .setTranslation(0, ORIGIN.y - (ROPE_REST * i) / SEGMENTS, 0)
-        .setLinearDamping(1.65)
+        .setLinearDamping(1.65),
     );
     world.createCollider(
       RAPIER.ColliderDesc.ball(0.048).setMass(0.055).setCollisionGroups(0),
-      node
+      node,
     );
     world.createImpulseJoint(
       RAPIER.JointData.rope(MAX_LINK, ZERO, ZERO),
       points[i - 1],
       node,
-      false
+      false,
     );
     points.push(node);
   }
@@ -50,19 +50,19 @@ export function createRig() {
       .setTranslation(0, ORIGIN.y - ROPE_REST - HOOK, 0)
       .setAngularDamping(1.65)
       .setLinearDamping(0.9)
-      .setAdditionalSolverIterations(6)
+      .setAdditionalSolverIterations(6),
   );
   world.createCollider(
     RAPIER.ColliderDesc.cuboid(CARD_WIDTH / 2, CARD_HEIGHT / 2, 0.055)
       .setMass(0.66)
       .setCollisionGroups(0),
-    body
+    body,
   );
   world.createImpulseJoint(
     RAPIER.JointData.spherical(ZERO, { x: 0, y: HOOK, z: 0 }),
     end,
     body,
-    false
+    false,
   );
   return { body, end, points, step: STEP, world };
 }

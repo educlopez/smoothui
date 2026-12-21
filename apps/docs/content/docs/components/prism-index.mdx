@@ -1,0 +1,35 @@
+---
+title: Prism Index
+description: A liquid-glass capsule travels between navigation items and refracts the labels underneath it.
+icon: List
+dependencies:
+  - motion.dev
+installer: prism-index
+---
+
+## Usage
+
+```tsx
+import PrismIndex from "@/components/smoothui/prism-index"
+
+<PrismIndex
+  aria-label="Documentation"
+  current="guides"
+  items={[
+    { label: "Guides", value: "guides", href: "/docs/guides" },
+    { label: "Components", value: "components", href: "/docs/components" },
+  ]}
+/>
+```
+
+Pass `href` for real navigation links, or omit it and handle selections with `onSelect`. Set `restingLens` to keep the lens on the current item between interactions. Labels are single-line strings.
+
+The lens follows the pointer continuously between rows, then settles on the closest label. Its centre magnifies the text and its curved edge bends the adjacent rows.
+
+## Accessibility
+
+Links and buttons retain their native keyboard behavior. The glass layer is decorative and does not add duplicate labels or tab stops. With reduced motion enabled, the lens changes rows without gliding or distorting the text.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/prism-index/index.tsx" name="PrismIndexProps" />

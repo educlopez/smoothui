@@ -101,7 +101,7 @@ export function computeSankeyLayout(
     nodeWidth: number;
     nodePadding: number;
     nodeAlign?: SankeyNodeAlign;
-  }
+  },
 ): SankeyLayout {
   const byName = new Map(data.nodes.map((n, i) => [n.name, i]));
   const resolve = (ref: number | string) =>
@@ -120,7 +120,7 @@ export function computeSankeyLayout(
         l.source < data.nodes.length &&
         l.target < data.nodes.length &&
         Number.isFinite(l.link.value) &&
-        l.link.value > 0
+        l.link.value > 0,
     );
   if (!data.nodes.length) {
     return { depth: 0, links: [], nodes: [] };

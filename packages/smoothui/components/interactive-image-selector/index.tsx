@@ -82,7 +82,7 @@ function Tile({
             aria-hidden="true"
             className={cn(
               "state-transition absolute inset-0 rounded-[inherit] border-2 border-transparent",
-              selected && "border-brand"
+              selected && "border-brand",
             )}
           />
           <span
@@ -91,7 +91,7 @@ function Tile({
               "state-transition absolute right-2 bottom-2 grid size-6 place-items-center rounded-full border border-card opacity-75",
               selected
                 ? "bg-brand text-on-brand opacity-100"
-                : "bg-foreground/30"
+                : "bg-foreground/30",
             )}
           >
             {selected ? <Check size={14} strokeWidth={2.5} /> : null}
@@ -120,7 +120,7 @@ export default function InteractiveImageSelector({
   const reduce = useReducedMotion();
   const visible = images.filter((image) => !removed.has(image.id));
   const selected = (controlled ?? internalSelected).filter((id) =>
-    visible.some((image) => image.id === id)
+    visible.some((image) => image.id === id),
   );
   const update = (next: number[]) => {
     setInternalSelected(next);
@@ -194,7 +194,7 @@ export default function InteractiveImageSelector({
                 update(
                   selected.includes(image.id)
                     ? selected.filter((id) => id !== image.id)
-                    : [...selected, image.id]
+                    : [...selected, image.id],
                 )
               }
               selected={selected.includes(image.id)}

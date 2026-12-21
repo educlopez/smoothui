@@ -26,7 +26,7 @@ export default function TidalGauge({
       aria-valuemax={100}
       className={cn(
         "relative isolate inline-block size-48 overflow-hidden rounded-full bg-card text-info shadow-sm ring-1 ring-border",
-        className
+        className,
       )}
     >
       <span className="absolute inset-[6%] overflow-hidden rounded-full ring-1 ring-info/20">

@@ -15,7 +15,7 @@ test("the fore-edge previews, opens two hinges, and closes without relighting", 
   const leaf = scene.locator("[data-passport-leaf]");
   const angleComponent = (part: typeof cover) =>
     part.evaluate(
-      (element) => new DOMMatrix(getComputedStyle(element).transform).m11
+      (element) => new DOMMatrix(getComputedStyle(element).transform).m11,
     );
 
   await expect(toggle).toHaveText("Open");
@@ -31,7 +31,7 @@ test("the fore-edge previews, opens two hinges, and closes without relighting", 
   const ticket = scene.locator("[data-passport-ticket]");
   const ticketInk = ticket.locator("[data-passport-ticket-ink]");
   const rest = await ticketInk.evaluate(
-    (element) => getComputedStyle(element).transform
+    (element) => getComputedStyle(element).transform,
   );
   await ticket.hover();
   await expect(ticketInk).not.toHaveCSS("transform", rest);
@@ -68,8 +68,8 @@ test("the cover never slips behind the paper while closing", async ({
   await expect
     .poll(() =>
       cover.evaluate(
-        (element) => new DOMMatrix(getComputedStyle(element).transform).m11
-      )
+        (element) => new DOMMatrix(getComputedStyle(element).transform).m11,
+      ),
     )
     .toBeLessThan(-0.9);
 
@@ -98,7 +98,7 @@ test("the cover never slips behind the paper while closing", async ({
         };
         button.click();
         requestAnimationFrame(sample);
-      }
+      },
     );
   });
   expect(frames.length).toBeGreaterThan(10);
@@ -126,7 +126,7 @@ test.describe("touch and reduced motion", () => {
     await toggle.tap();
     await expect(page.getByText(TIP, { exact: true })).toBeHidden();
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(375);
   });
 });

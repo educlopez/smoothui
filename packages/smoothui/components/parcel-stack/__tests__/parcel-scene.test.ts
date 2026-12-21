@@ -57,7 +57,7 @@ function makeScene(mark: typeof SMOOTHUI_MARK | false = SMOOTHUI_MARK) {
     translate: vi.fn(),
   };
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
-    draw as unknown as CanvasRenderingContext2D
+    draw as unknown as CanvasRenderingContext2D,
   );
   vi.spyOn(window, "matchMedia").mockReturnValue({
     matches: true,
@@ -78,14 +78,14 @@ function makeScene(mark: typeof SMOOTHUI_MARK | false = SMOOTHUI_MARK) {
       constructor(callback: IntersectionObserverCallback) {
         intersection = callback;
       }
-    }
+    },
   );
   vi.stubGlobal(
     "ResizeObserver",
     class {
       observe = vi.fn();
       disconnect = vi.fn();
-    }
+    },
   );
 
   const root = document.createElement("div");
@@ -109,7 +109,7 @@ function makeScene(mark: typeof SMOOTHUI_MARK | false = SMOOTHUI_MARK) {
     root,
     canvas,
     { cartonColor: DEFAULT_CARTON, mark, rows },
-    unavailable
+    unavailable,
   );
 
   function advance(count: number) {
@@ -140,7 +140,7 @@ function makeScene(mark: typeof SMOOTHUI_MARK | false = SMOOTHUI_MARK) {
   function view() {
     const [scene, camera] = gpu.frame.mock.lastCall as [Scene, Camera];
     const boxes = scene.children.filter(
-      (child) => child instanceof Mesh && Array.isArray(child.material)
+      (child) => child instanceof Mesh && Array.isArray(child.material),
     );
     const top = boxes.at(-1);
     if (!top) {
@@ -160,7 +160,7 @@ function makeScene(mark: typeof SMOOTHUI_MARK | false = SMOOTHUI_MARK) {
   function setVisible(visible: boolean) {
     intersection?.(
       [{ isIntersecting: visible } as IntersectionObserverEntry],
-      {} as IntersectionObserver
+      {} as IntersectionObserver,
     );
   }
 
@@ -233,12 +233,12 @@ it("blinks only while visible, releases resources and reports WebGL loss", () =>
     setVisible(true);
     advance(225);
     expect(draw.scale.mock.calls.some(([x, y]) => x === 1 && y < 0.5)).toBe(
-      true
+      true,
     );
     runtime.nudge();
     advance(12);
     expect(draw.scale.mock.calls.some(([x, y]) => x < 0.95 && y > 1.2)).toBe(
-      true
+      true,
     );
 
     const lost = new Event("webglcontextlost", { cancelable: true });

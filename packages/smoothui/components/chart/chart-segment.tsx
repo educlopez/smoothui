@@ -75,7 +75,7 @@ export function useChartSelection(): ChartSelection | null {
         store.listeners.delete(listener);
       };
     },
-    [chartId]
+    [chartId],
   );
   const get = React.useCallback(() => storeFor(chartId).selection, [chartId]);
   return React.useSyncExternalStore(subscribe, get, () => null);
@@ -112,7 +112,7 @@ function useSegmentOwner(chartId: string): boolean {
 
 function nearestIndex(
   chart: CartesianChartContextValue,
-  pixel: number
+  pixel: number,
 ): number | null {
   let best: number | null = null;
   let distance = Number.POSITIVE_INFINITY;
@@ -166,7 +166,7 @@ function SelectionLayer({ chart }: { chart: CartesianChartContextValue }) {
         event.key,
         c.activeIndex,
         c.data.length,
-        vertical ? "horizontal" : "vertical"
+        vertical ? "horizontal" : "vertical",
       );
       if (next === undefined || next === null) {
         return;
@@ -183,7 +183,7 @@ function SelectionLayer({ chart }: { chart: CartesianChartContextValue }) {
               active: true,
               endIndex: Math.max(a, next),
               startIndex: Math.min(a, next),
-            }
+            },
       );
     };
     surface.addEventListener("keydown", onKeyDown);
@@ -230,7 +230,7 @@ function SelectionLayer({ chart }: { chart: CartesianChartContextValue }) {
   const announcement = selection
     ? messages.segmentSelected(
         chart.format.xLong(chart.xValues[selection.startIndex]),
-        chart.format.xLong(chart.xValues[selection.endIndex])
+        chart.format.xLong(chart.xValues[selection.endIndex]),
       )
     : "";
 
@@ -260,7 +260,7 @@ function SelectionLayer({ chart }: { chart: CartesianChartContextValue }) {
         {announcement}
       </p>
     </>,
-    overlay
+    overlay,
   );
 }
 

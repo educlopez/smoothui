@@ -82,7 +82,7 @@ afterEach(() => {
 describe("LineSparkline", () => {
   it("draws one line with an accessible group and no violations", async () => {
     const { container } = render(
-      <LineSparkline aria-label="Revenue" data={rows} dataKey="value" />
+      <LineSparkline aria-label="Revenue" data={rows} dataKey="value" />,
     );
     const group = screen.getByRole("group", { name: "Revenue" });
     expect(group).toHaveAttribute("data-chart", "line-sparkline");
@@ -93,7 +93,7 @@ describe("LineSparkline", () => {
     expect(container.querySelector("[data-mark='area']")).toBeNull();
     expect(svgOf(group)).toHaveAttribute(
       "width",
-      String(SPARKLINE_FALLBACK_WIDTH)
+      String(SPARKLINE_FALLBACK_WIDTH),
     );
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -112,7 +112,7 @@ describe("LineSparkline", () => {
         onHoverChange={onHoverChange}
         valueFormat={{ currency: "USD", style: "currency" }}
         width={100}
-      />
+      />,
     );
     const group = screen.getByRole("group");
     fireEvent.keyDown(group, { key: "ArrowRight" });
@@ -148,7 +148,7 @@ describe("LineSparkline", () => {
         dataKey="value"
         padding={0}
         width={90}
-      />
+      />,
     );
     const group = screen.getByRole("group");
     const svg = svgOf(group);
@@ -171,13 +171,13 @@ describe("LineSparkline", () => {
         dot={false}
         hoverIndex={1}
         messages={{ point: (p, t, v) => `${p}/${t}=${v}` }}
-      />
+      />,
     );
     expect(screen.getByText("2/4=60")).toBeInTheDocument();
     const guide = container.querySelector("[data-part='crosshair'] line");
     expect(guide).not.toHaveAttribute("stroke-dasharray");
     expect(
-      container.querySelector("[data-part='crosshair'] circle")
+      container.querySelector("[data-part='crosshair'] circle"),
     ).toBeNull();
   });
 
@@ -189,7 +189,7 @@ describe("LineSparkline", () => {
         data={rows}
         dataKey="value"
         hoverIndex={0}
-      />
+      />,
     );
     const guide = container.querySelector("[data-part='crosshair'] line");
     expect(guide?.getAttribute("stroke")).toMatch(/^url\(#.*-guide\)$/);
@@ -200,7 +200,7 @@ describe("LineSparkline", () => {
         data={rows}
         dataKey="value"
         hoverIndex={0}
-      />
+      />,
     );
     expect(container.querySelector("[data-part='crosshair'] line")).toBeNull();
   });
@@ -212,7 +212,7 @@ describe("LineSparkline", () => {
         data={rows}
         dataKey="value"
         hoverIndex={9}
-      />
+      />,
     );
     const group = screen.getByRole("group");
     expect(group).not.toHaveAttribute("data-hovered-index");
@@ -223,7 +223,7 @@ describe("LineSparkline", () => {
         dataKey="value"
         hoverIndex={3}
         showHighlight={false}
-      />
+      />,
     );
     expect(group).toHaveAttribute("data-hovered-index", "3");
     expect(document.querySelector("[data-part='highlight']")).toBeNull();
@@ -231,7 +231,7 @@ describe("LineSparkline", () => {
 
   it("shows an end dot only while nothing is hovered", () => {
     const { container, rerender } = render(
-      <LineSparkline aria-label="Revenue" data={rows} dataKey="value" endDot />
+      <LineSparkline aria-label="Revenue" data={rows} dataKey="value" endDot />,
     );
     expect(container.querySelectorAll("g[clip-path] circle")).toHaveLength(1);
     rerender(
@@ -241,7 +241,7 @@ describe("LineSparkline", () => {
         dataKey="value"
         endDot
         hoverIndex={1}
-      />
+      />,
     );
     expect(container.querySelectorAll("g[clip-path] circle")).toHaveLength(0);
   });
@@ -253,7 +253,7 @@ describe("LineSparkline", () => {
         data={[...rows, { day: "Fri", value: null }]}
         dataKey="value"
         hoverIndex={4}
-      />
+      />,
     );
     expect(screen.getByText("Point 5 of 5: –")).toBeInTheDocument();
   });
@@ -265,7 +265,7 @@ describe("LineSparkline", () => {
         data={rows}
         dataKey="value"
         interactive={false}
-      />
+      />,
     );
     const img = screen.getByRole("img", { name: "Revenue" });
     expect(img).not.toHaveAttribute("tabindex");
@@ -277,7 +277,7 @@ describe("LineSparkline", () => {
 
   it("handles empty, single-point and non-array data", () => {
     const { rerender } = render(
-      <LineSparkline aria-label="Empty" data={[]} dataKey="value" />
+      <LineSparkline aria-label="Empty" data={[]} dataKey="value" />,
     );
     const group = screen.getByRole("group");
     expect(group).not.toHaveAttribute("tabindex");
@@ -291,7 +291,7 @@ describe("LineSparkline", () => {
         data={[{ day: "Mon", value: 5 }]}
         dataKey="value"
         width={50}
-      />
+      />,
     );
     fireEvent.keyDown(group, { key: "ArrowRight" });
     expect(screen.getByText("Point 1 of 1: 5")).toBeInTheDocument();
@@ -301,7 +301,7 @@ describe("LineSparkline", () => {
         aria-label="Broken"
         data={null as unknown as Row[]}
         dataKey="value"
-      />
+      />,
     );
     expect(group).not.toHaveAttribute("tabindex");
   });
@@ -318,12 +318,12 @@ describe("LineSparkline", () => {
         hoverIndex={2}
         hoverTransition={false}
         yDomain={[0, undefined]}
-      />
+      />,
     );
     expect(container.querySelector("[data-part='reveal']")).not.toBeNull();
     expect(screen.getByRole("group")).toHaveAttribute(
       "data-hovered-index",
-      "2"
+      "2",
     );
   });
 
@@ -332,7 +332,7 @@ describe("LineSparkline", () => {
       .spyOn(HTMLElement.prototype, "getBoundingClientRect")
       .mockReturnValue({ width: 200 } as DOMRect);
     const { unmount } = render(
-      <LineSparkline aria-label="Revenue" data={rows} dataKey="value" />
+      <LineSparkline aria-label="Revenue" data={rows} dataKey="value" />,
     );
     const group = screen.getByRole("group");
     expect(svgOf(group)).toHaveAttribute("width", "200");
@@ -346,7 +346,7 @@ describe("LineSparkline", () => {
             target: group,
           } as unknown as ResizeObserverEntry,
         ],
-        {} as ResizeObserver
+        {} as ResizeObserver,
       );
     });
     expect(svgOf(group)).toHaveAttribute("width", "260");
@@ -358,7 +358,7 @@ describe("LineSparkline", () => {
           { contentRect: { width: 260.2 }, target: group },
           { contentRect: { width: 0 }, target: group },
         ] as unknown as ResizeObserverEntry[],
-        {} as ResizeObserver
+        {} as ResizeObserver,
       );
     });
     expect(svgOf(group)).toHaveAttribute("width", "260");
@@ -372,11 +372,11 @@ describe("LineSparkline", () => {
 describe("AreaSparkline", () => {
   it("fills under the line with a gradient by default", () => {
     const { container } = render(
-      <AreaSparkline aria-label="Visitors" data={rows} dataKey="value" />
+      <AreaSparkline aria-label="Visitors" data={rows} dataKey="value" />,
     );
     expect(screen.getByRole("group")).toHaveAttribute(
       "data-chart",
-      "area-sparkline"
+      "area-sparkline",
     );
     const area = container.querySelector("[data-mark='area']");
     expect(area?.getAttribute("fill")).toMatch(/^url\(#.*-fill\)$/);
@@ -394,7 +394,7 @@ describe("AreaSparkline", () => {
         fillOpacity={0.5}
         inactiveOpacity={0.2}
         hoverIndex={0}
-      />
+      />,
     );
     const area = container.querySelector("[data-mark='area']");
     expect(area?.getAttribute("fill")).not.toMatch(/^url/);
@@ -417,7 +417,7 @@ describe("BarSparkline", () => {
         data={signed}
         dataKey="value"
         width={80}
-      />
+      />,
     );
     const group = screen.getByRole("group");
     expect(group).toHaveAttribute("data-chart", "bar-sparkline");
@@ -433,7 +433,7 @@ describe("BarSparkline", () => {
     expect(container.querySelector("[data-part='highlight']")).toBeNull();
     // Bars have no dot on the crosshair.
     expect(
-      container.querySelector("[data-part='crosshair'] circle")
+      container.querySelector("[data-part='crosshair'] circle"),
     ).toBeNull();
   });
 
@@ -451,7 +451,7 @@ describe("BarSparkline", () => {
         showHighlight={false}
         hoverIndex={0}
         width={40}
-      />
+      />,
     );
     const d = container.querySelector("[data-mark='bars']")?.getAttribute("d");
     expect(d?.match(/Q/g)).toHaveLength(4);
@@ -465,10 +465,10 @@ describe("BarSparkline", () => {
         data={[{ v: 0 }, { v: 0 }]}
         dataKey="v"
         width={40}
-      />
+      />,
     );
     expect(
-      container.querySelector("[data-mark='bars']")?.getAttribute("d")
+      container.querySelector("[data-mark='bars']")?.getAttribute("d"),
     ).toMatch(/^M/);
   });
 });
@@ -490,7 +490,7 @@ describe("useSparklineHover", () => {
 describe("sparklineMessages", () => {
   it("formats a point", () => {
     expect(sparklineMessages.point(3, 12, "$4,200")).toBe(
-      "Point 3 of 12: $4,200"
+      "Point 3 of 12: $4,200",
     );
   });
 });

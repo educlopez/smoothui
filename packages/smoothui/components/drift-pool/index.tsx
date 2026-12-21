@@ -19,7 +19,7 @@ const colors = [
 function createBody(i: number, w: number, h: number) {
   const r = Math.min(
     w / 8,
-    Math.min(w, h) * (0.054 + 0.027 * (1 + Math.sin(i * 17)) * 0.5)
+    Math.min(w, h) * (0.054 + 0.027 * (1 + Math.sin(i * 17)) * 0.5),
   );
   return {
     angle: i * 0.6,
@@ -37,7 +37,7 @@ function render(
   ctx: CanvasRenderingContext2D,
   b: Body,
   palette: string[],
-  eye: string
+  eye: string,
 ) {
   ctx.save();
   ctx.translate(b.x, b.y);
@@ -228,7 +228,7 @@ function mount(canvas: HTMLCanvasElement) {
     }
     point(e);
     held = bodies.find(
-      (b) => Math.hypot(b.x - cursor.x, b.y - cursor.y) < b.r * 1.25
+      (b) => Math.hypot(b.x - cursor.x, b.y - cursor.y) < b.r * 1.25,
     );
     if (held) {
       canvas.setPointerCapture(e.pointerId);

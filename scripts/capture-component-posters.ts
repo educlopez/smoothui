@@ -118,7 +118,7 @@ const wait = (ms: number) =>
 
 const importName = (slug: string, used: Set<string>): string => {
   const camel = slug.replace(/-([a-z0-9])/g, (_, char: string) =>
-    char.toUpperCase()
+    char.toUpperCase(),
   );
   const base = IDENTIFIER_START.test(camel) ? camel : `shot${camel}`;
   let name = base;
@@ -146,7 +146,7 @@ const writeManifest = (slugs: readonly string[]) => {
     "",
     ...imports.map(
       ({ name, slug }) =>
-        `import ${name} from "./covers/components/${slug}.webp";`
+        `import ${name} from "./covers/components/${slug}.webp";`,
     ),
     "",
     "/**",
@@ -155,7 +155,7 @@ const writeManifest = (slugs: readonly string[]) => {
     " */",
     "export const COMPONENT_SHOTS: Record<string, StaticImageData> = {",
     ...imports.map(({ name, slug }) =>
-      name === slug ? `  ${name},` : `  "${slug}": ${name},`
+      name === slug ? `  ${name},` : `  "${slug}": ${name},`,
     ),
     "};",
     "",
@@ -279,7 +279,7 @@ const captureSlug = async (page: Page, slug: string) => {
     {
       timeout: 90_000,
       waitUntil: "domcontentloaded",
-    }
+    },
   );
 
   for (
@@ -317,7 +317,7 @@ const captureSlug = async (page: Page, slug: string) => {
         return sheet && getComputedStyle(sheet).opacity === "1";
       },
       undefined,
-      { timeout: 4500 }
+      { timeout: 4500 },
     );
     interactiveBounds = await page
       .locator("[data-invoice-flat]")
@@ -374,7 +374,7 @@ const captureSlug = async (page: Page, slug: string) => {
         ["-q", "86", "-alpha_q", "100", "-m", "6", png, "-o", webp],
         {
           stdio: "ignore",
-        }
+        },
       );
       encoder.on("error", reject);
       encoder.on("exit", (code) => {
@@ -424,7 +424,7 @@ const main = async () => {
     : targets.filter((slug) => !existsSync(join(COVERS, `${slug}.webp`)));
 
   console.log(
-    `${slugs.length} components, ${pending.length} to capture${force ? " (--force)" : ""}.`
+    `${slugs.length} components, ${pending.length} to capture${force ? " (--force)" : ""}.`,
   );
 
   let server: ChildProcess | undefined;
@@ -456,7 +456,7 @@ const main = async () => {
       });
       const timer = setTimeout(
         () => serverProcess.process().kill("SIGKILL"),
-        Math.max(60_000, pending.length * 15_000)
+        Math.max(60_000, pending.length * 15_000),
       );
       try {
         const browser = await chromium.connect(serverProcess.wsEndpoint(), {
@@ -494,8 +494,8 @@ const main = async () => {
 
         await Promise.all(
           Array.from({ length: Math.min(CONCURRENCY, pending.length) }, () =>
-            worker()
-          )
+            worker(),
+          ),
         );
 
         await browser.close();
@@ -515,14 +515,14 @@ const main = async () => {
   }
 
   const missing = slugs.filter(
-    (slug) => !existsSync(join(COVERS, `${slug}.webp`))
+    (slug) => !existsSync(join(COVERS, `${slug}.webp`)),
   );
 
   console.log(`Manifest written to ${MANIFEST}`);
 
   if (failed.length > 0 || (only === undefined && missing.length > 0)) {
     console.error(
-      `Missing posters: ${(failed.length > 0 ? failed : missing).join(", ")}`
+      `Missing posters: ${(failed.length > 0 ? failed : missing).join(", ")}`,
     );
     process.exit(1);
   }

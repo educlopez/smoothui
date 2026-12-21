@@ -33,7 +33,7 @@ export default function PriceFlow({ value, className }: PriceFlowProps) {
     }
     const direction = value > values.previous ? 1 : -1;
     const animations = Array.from(
-      stage.current.querySelectorAll<HTMLElement>("[data-roll]")
+      stage.current.querySelectorAll<HTMLElement>("[data-roll]"),
     )
       .filter((element) => typeof element.animate === "function")
       .map((element, index) => {
@@ -50,7 +50,7 @@ export default function PriceFlow({ value, className }: PriceFlowProps) {
             duration: DURATION.default * 1000,
             easing: `cubic-bezier(${EASE_OUT.join(",")})`,
             fill: "backwards",
-          }
+          },
         );
       });
     const cancel = () => {
@@ -69,7 +69,7 @@ export default function PriceFlow({ value, className }: PriceFlowProps) {
     <span
       className={cn(
         "relative inline-flex items-center tabular-nums",
-        className
+        className,
       )}
     >
       <span className="sr-only">{current}</span>

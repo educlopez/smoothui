@@ -118,22 +118,22 @@ function RingChartRoot({
   const revealProgress = useRevealProgress(
     motion.reveal,
     status === "ready" && animate,
-    revealSignature
+    revealSignature,
   );
   const drawnProgress = progress.map(
-    (p, i) => (tweened[i] ?? p) * revealProgress
+    (p, i) => (tweened[i] ?? p) * revealProgress,
   );
   const total = rows.reduce((sum, r) => sum + (Number(r.value) || 0), 0);
   const [activeIndex, setActiveIndex] = useActiveIndex(
     hoveredIndex,
-    onHoverChange
+    onHoverChange,
   );
   const colorFor = React.useCallback(
     (index: number): ChartColor => {
       const c = rows[index]?.color;
       return isChartColor(c) ? c : paletteColor(index);
     },
-    [rows]
+    [rows],
   );
 
   const context: RingContextValue = {
@@ -160,7 +160,7 @@ function RingChartRoot({
   const announcement = active
     ? messages.activePoint(
         active.label,
-        `${format.value(Number(active.value) || 0)} / ${format.value(Number(active.maxValue) || 0)}, ${formatShare(Number(active.value) || 0, Number(active.maxValue) || 0, format.locale)}`
+        `${format.value(Number(active.value) || 0)} / ${format.value(Number(active.maxValue) || 0)}, ${formatShare(Number(active.value) || 0, Number(active.maxValue) || 0, format.locale)}`,
       )
     : "";
 

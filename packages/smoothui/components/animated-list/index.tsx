@@ -94,7 +94,7 @@ const AnimatedList = ({
 
   const activeItems = feed ? items.slice(0, feedCount) : items;
   const visibleItems = activeItems.slice(
-    Math.max(0, activeItems.length - maxVisible)
+    Math.max(0, activeItems.length - maxVisible),
   );
   const orderedItems =
     direction === "down" ? [...visibleItems].reverse() : visibleItems;
@@ -123,11 +123,11 @@ const AnimatedList = ({
         {orderedItems.map((item, index) => {
           const recedeOpacity = Math.max(
             MIN_RECEDE_OPACITY,
-            1 - index * RECEDE_OPACITY_STEP
+            1 - index * RECEDE_OPACITY_STEP,
           );
           const recedeScale = Math.max(
             MIN_RECEDE_SCALE,
-            1 - index * RECEDE_SCALE_STEP
+            1 - index * RECEDE_SCALE_STEP,
           );
           const enterY = direction === "down" ? -ENTER_OFFSET : ENTER_OFFSET;
           const delay = shouldReduceMotion

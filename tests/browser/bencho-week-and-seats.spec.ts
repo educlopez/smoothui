@@ -18,7 +18,7 @@ test("week rail previews the next week before committing its month", async ({
     .poll(() =>
       rail
         .locator(":scope > div")
-        .evaluate((el) => getComputedStyle(el).transform)
+        .evaluate((el) => getComputedStyle(el).transform),
     )
     .not.toBe("none");
   await page.mouse.up();
@@ -45,13 +45,13 @@ test("seat drag previews then commits, the camera pans and restores the map", as
   const drag = async () => {
     await page.mouse.move(
       source.x + source.width / 2,
-      source.y + source.height / 2
+      source.y + source.height / 2,
     );
     await page.mouse.down();
     await page.mouse.move(
       destination.x + destination.width / 2,
       destination.y + destination.height / 2,
-      { steps: 14 }
+      { steps: 14 },
     );
   };
   await drag();
@@ -69,7 +69,7 @@ test("seat drag previews then commits, the camera pans and restores the map", as
   await expect(page.locator("[data-cinema-frame]")).toHaveCSS("opacity", "1");
   await expect(page.locator("[data-sightline-row]")).toHaveCSS("opacity", "1");
   await expect(
-    page.getByRole("button", { exact: true, name: "Seats" })
+    page.getByRole("button", { exact: true, name: "Seats" }),
   ).toBeVisible();
   const view = page.locator("[data-auditorium-view]");
   await view.focus();
@@ -89,7 +89,7 @@ test("seat drag previews then commits, the camera pans and restores the map", as
   await page.mouse.move(
     rectangle.x + rectangle.width / 2 + 95,
     rectangle.y + 110,
-    { steps: 10 }
+    { steps: 10 },
   );
   await page.mouse.up();
   await expect
@@ -101,7 +101,7 @@ test("seat drag previews then commits, the camera pans and restores the map", as
   await expect(summary).toContainText("Row E · Seats 5–6");
   await expect(page.locator('[data-seat="E5"]')).toHaveAttribute(
     "aria-pressed",
-    "true"
+    "true",
   );
 });
 
@@ -120,7 +120,7 @@ test("mobile reduced motion changes the view without losing the selection", asyn
   await seats.click();
   await expect(page.locator("[data-cinema-frame]")).toHaveCSS("opacity", "0");
   await expect(page.locator("[data-reservation-summary]")).toContainText(
-    "Row G · Seats 9–10"
+    "Row G · Seats 9–10",
   );
   await page.goto("/preview/week-rail");
   await page.locator("[data-week-rail]").press("ArrowRight");
@@ -154,6 +154,6 @@ test("the sightline remains interactive without WebGL", async ({ page }) => {
     .toBe(false);
   await page.getByRole("button", { exact: true, name: "Seats" }).click();
   await expect(page.locator("[data-reservation-summary]")).toContainText(
-    "Row G · Seats 9–10"
+    "Row G · Seats 9–10",
   );
 });

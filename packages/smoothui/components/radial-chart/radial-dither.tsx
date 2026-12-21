@@ -27,7 +27,7 @@ export function useRadialDither(
   dither: boolean | PolarDitherOptions | undefined,
   layer: string,
   defaults: PolarDitherDefaults = RADIAL_DITHER_DEFAULTS,
-  band?: [number, number]
+  band?: [number, number],
 ): {
   defs: React.ReactNode;
   fillFor: (dataKey: string) => string | undefined;

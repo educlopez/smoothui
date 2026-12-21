@@ -21,7 +21,7 @@ type WithLiveRole<P> = React.FC<P> & { liveRole: LiveChartPartRole };
 
 function withLiveRole<P>(
   component: React.FC<P>,
-  role: LiveChartPartRole
+  role: LiveChartPartRole,
 ): WithLiveRole<P> {
   const marked = component as WithLiveRole<P>;
   marked.liveRole = role;
@@ -202,7 +202,7 @@ function LiveLineImpl({
               />
               {text}
             </span>,
-            chart.overlay
+            chart.overlay,
           )
         : null}
     </g>
@@ -238,7 +238,7 @@ function LiveXAxisImpl({ formatTime, className }: LiveXAxisProps) {
       text: formatTime ? formatTime(t) : chart.format.x(new Date(t * 1000)),
     })),
     chart.innerWidth,
-    { anchor: "middle", strideKey: (tick) => Math.round(tick.t / unit) }
+    { anchor: "middle", strideKey: (tick) => Math.round(tick.t / unit) },
   );
   return (
     <g data-slot="live-x-axis" className={className}>
@@ -283,7 +283,7 @@ function LiveYAxisImpl({
       pixel: chart.yScale(value),
       text: formatValue ? formatValue(value) : chart.format.tick(value),
       value,
-    }))
+    })),
   );
   const left = position === "left";
   return (

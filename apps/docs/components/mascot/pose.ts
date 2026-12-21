@@ -15,7 +15,7 @@ export function eyeHeight(
   eyes: XY,
   turn: number,
   small: boolean,
-  inspecting: boolean
+  inspecting: boolean,
 ) {
   const eccentricity = Math.max(0, (Math.hypot(eyes.x, eyes.y) - 0.15) / 0.85);
   const squint = inspecting

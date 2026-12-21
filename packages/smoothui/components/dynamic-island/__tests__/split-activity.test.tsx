@@ -43,7 +43,7 @@ it("keeps the confirmation visible while the badge separates and rejoins", () =>
   expect(badge?.style.transform).not.toBe("translateX(0px)");
   expect(pill?.style.transform).not.toBe("scaleX(1)");
   expect(container.querySelector("[data-split-content]")).toHaveTextContent(
-    "Review handoff"
+    "Review handoff",
   );
   act(() => advance(37));
   expect(badge?.style.transform).toBe("translateX(0px)");
@@ -62,7 +62,7 @@ it("ignores an abandoned confirmation and recovers from a rejected one", async (
       () =>
         new Promise<void>((resolve) => {
           complete = resolve;
-        })
+        }),
     )
     .mockRejectedValueOnce(new Error("Unavailable"))
     .mockResolvedValueOnce(undefined);
@@ -81,7 +81,7 @@ it("ignores an abandoned confirmation and recovers from a rejected one", async (
   fireEvent.click(screen.getByRole("button", { name: "Start review" }));
   fireEvent.click(screen.getByRole("button", { name: "Review handoff" }));
   fireEvent.click(
-    await screen.findByRole("button", { name: "Review handoff" })
+    await screen.findByRole("button", { name: "Review handoff" }),
   );
   fireEvent.click(await screen.findByRole("button", { name: "All done" }));
   expect(screen.getByRole("button", { name: "Start review" })).toBeVisible();

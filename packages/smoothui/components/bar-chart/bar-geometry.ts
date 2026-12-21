@@ -18,7 +18,7 @@ export type BarLineCap = "round" | "butt" | number;
 export function capRadius(
   cap: BarLineCap,
   thickness: number,
-  length: number
+  length: number,
 ): number {
   let raw = Math.max(0, typeof cap === "number" ? cap : 0);
   if (cap === "round") {
@@ -38,7 +38,7 @@ export function barPath(
   h: number,
   r: number,
   end: BarValueEnd,
-  baseR = 0
+  baseR = 0,
 ): string {
   if (!(w > 0 && h > 0 && [x, y, w, h].every(Number.isFinite))) {
     return "";
@@ -116,14 +116,14 @@ export function staggeredProgress(
   index: number,
   count: number,
   durationSeconds: number,
-  stagger: number
+  stagger: number,
 ): number {
   if (reveal >= 1 || durationSeconds <= 0) {
     return 1;
   }
   const own = Math.max(
     durationSeconds * 0.4,
-    durationSeconds - stagger * Math.max(0, count - 1)
+    durationSeconds - stagger * Math.max(0, count - 1),
   );
   const elapsed = reveal * durationSeconds - index * stagger;
   return Math.min(1, Math.max(0, elapsed / own));
@@ -142,7 +142,7 @@ export function fitValueLabel(
   thickness: number,
   length: number,
   wanted: "auto" | "horizontal" | "vertical",
-  barOrientation: "vertical" | "horizontal"
+  barOrientation: "vertical" | "horizontal",
 ): "horizontal" | "vertical" | null {
   const textLength = text.length * CHAR_WIDTH + LABEL_PADDING;
   const width = barOrientation === "vertical" ? thickness : length;
@@ -192,7 +192,7 @@ export interface BarDitherFrame {
 export function barDitherPath(
   frame: BarDitherFrame,
   ramp: BarDitherRamp,
-  extent: number
+  extent: number,
 ): string {
   const { x, y, width, height, valueEnd } = frame;
   if (width <= 0 || height <= 0) {
@@ -230,7 +230,7 @@ export function barDitherPath(
       const own = along / Math.max(1, length);
       const t = Math.min(
         1,
-        Math.max(0, absolute + (own - absolute) * relative)
+        Math.max(0, absolute + (own - absolute) * relative),
       );
       return ramp.from + (ramp.to - ramp.from) * t;
     },

@@ -44,8 +44,8 @@ function DetentPanel({
   const [picked, setPicked] = useState(
     Math.max(
       0,
-      modes.findIndex((entry) => entry.id === defaultMode)
-    )
+      modes.findIndex((entry) => entry.id === defaultMode),
+    ),
   );
   const [live, setLive] = useState<number | null>(null);
   const grabbed = useRef<number | null>(null);
@@ -90,7 +90,7 @@ function DetentPanel({
       aria-label={title}
       className={cn(
         "w-full max-w-[19rem] rounded-2xl border border-border bg-card p-4 text-foreground",
-        className
+        className,
       )}
       data-detent-mode={mode.id}
     >
@@ -108,7 +108,7 @@ function DetentPanel({
                 "focus-ring -translate-1/2 absolute z-10 inline-flex h-10 items-center rounded-lg px-1 text-[0.69rem] outline-none",
                 i === shown
                   ? "font-semibold text-foreground"
-                  : "text-muted-foreground"
+                  : "text-muted-foreground",
               )}
               key={item.id}
               onClick={() => pick(i)}

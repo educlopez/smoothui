@@ -57,7 +57,7 @@ const mockMatchMedia = (hoverMatches: boolean) => {
 const forceReducedMotion = () => {
   if (!reducedMotionRecord) {
     throw new Error(
-      "reducedMotionRecord was never captured; render a CursorImageTrail first"
+      "reducedMotionRecord was never captured; render a CursorImageTrail first",
     );
   }
   reducedMotionRecord.matches = true;
@@ -78,13 +78,13 @@ const stubTiming = () => {
       const id = nextFrameId++;
       scheduled.set(id, cb);
       return id;
-    })
+    }),
   );
   vi.stubGlobal(
     "cancelAnimationFrame",
     vi.fn((id: number) => {
       scheduled.delete(id);
-    })
+    }),
   );
   vi.spyOn(performance, "now").mockImplementation(() => currentTime);
 };
@@ -118,7 +118,7 @@ describe("CursorImageTrail", () => {
     const { container } = render(
       <CursorImageTrail images={images} poolSize={2}>
         <p>Hover area</p>
-      </CursorImageTrail>
+      </CursorImageTrail>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -128,7 +128,7 @@ describe("CursorImageTrail", () => {
     const { container } = render(
       <CursorImageTrail images={images}>
         <p>Hover area</p>
-      </CursorImageTrail>
+      </CursorImageTrail>,
     );
     expect(container).toBeInTheDocument();
   });
@@ -137,7 +137,7 @@ describe("CursorImageTrail", () => {
     const { container } = render(
       <CursorImageTrail distance={40} images={images} poolSize={2}>
         <p>Hover area</p>
-      </CursorImageTrail>
+      </CursorImageTrail>,
     );
     const root = container.firstChild as HTMLElement;
     const img = container.querySelector("img") as HTMLImageElement;
@@ -162,7 +162,7 @@ describe("CursorImageTrail", () => {
     const { container } = render(
       <CursorImageTrail distance={10} images={images} poolSize={3}>
         <p>Hover area</p>
-      </CursorImageTrail>
+      </CursorImageTrail>,
     );
     const root = container.firstChild as HTMLElement;
 
@@ -198,7 +198,7 @@ describe("CursorImageTrail", () => {
         velocityScale={0}
       >
         <p>Hover area</p>
-      </CursorImageTrail>
+      </CursorImageTrail>,
     );
     const root = container.firstChild as HTMLElement;
     const img = container.querySelector("img") as HTMLImageElement;
@@ -237,7 +237,7 @@ describe("CursorImageTrail", () => {
     const { container } = render(
       <CursorImageTrail images={images}>
         <p>Hover area</p>
-      </CursorImageTrail>
+      </CursorImageTrail>,
     );
     const root = container.firstChild as HTMLElement;
 

@@ -100,7 +100,7 @@ const loadImage = (src: string) => {
 const compile = (
   gl: WebGLRenderingContext,
   type: number,
-  source: string
+  source: string,
 ): WebGLShader | null => {
   const shader = gl.createShader(type);
   if (!shader) {
@@ -177,7 +177,7 @@ export const HeroDither = ({
     gl.bufferData(
       gl.ARRAY_BUFFER,
       new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-      gl.STATIC_DRAW
+      gl.STATIC_DRAW,
     );
 
     const bayer = gl.createTexture();
@@ -245,8 +245,8 @@ export const HeroDither = ({
         gl.LUMINANCE,
         gl.UNSIGNED_BYTE,
         new Uint8Array(
-          BAYER_4.map((value) => Math.round(((value + 0.5) / 16) * 255))
-        )
+          BAYER_4.map((value) => Math.round(((value + 0.5) / 16) * 255)),
+        ),
       );
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, imageTexture);
@@ -271,11 +271,11 @@ export const HeroDither = ({
     const fit = () => {
       const nextWidth = Math.max(
         1,
-        Math.round(sizeRef.current.width / CELL_CSS_PX)
+        Math.round(sizeRef.current.width / CELL_CSS_PX),
       );
       const nextHeight = Math.max(
         1,
-        Math.round(sizeRef.current.height / CELL_CSS_PX)
+        Math.round(sizeRef.current.height / CELL_CSS_PX),
       );
       const resized =
         canvas.width !== nextWidth || canvas.height !== nextHeight;
@@ -293,7 +293,7 @@ export const HeroDither = ({
             gl.RGBA,
             gl.RGBA,
             gl.UNSIGNED_BYTE,
-            source
+            source,
           );
         }
       }
@@ -358,11 +358,11 @@ export const HeroDither = ({
       const bounds = canvas.getBoundingClientRect();
       targetX = Math.max(
         0,
-        Math.min(1, (event.clientX - bounds.left) / bounds.width)
+        Math.min(1, (event.clientX - bounds.left) / bounds.width),
       );
       targetY = Math.max(
         0,
-        Math.min(1, 1 - (event.clientY - bounds.top) / bounds.height)
+        Math.min(1, 1 - (event.clientY - bounds.top) / bounds.height),
       );
     };
     const onMove = (event: PointerEvent) => {
@@ -388,7 +388,7 @@ export const HeroDither = ({
         event.pointerType === "touch" ||
         (event.target instanceof Element &&
           event.target.closest(
-            "a, button, input, [role=button], [role=tab], [role=slider]"
+            "a, button, input, [role=button], [role=tab], [role=slider]",
           ))
       ) {
         return;
@@ -455,7 +455,7 @@ export const HeroDither = ({
         gl.RGBA,
         gl.RGBA,
         gl.UNSIGNED_BYTE,
-        image
+        image,
       );
       uploaded = true;
       source = image;

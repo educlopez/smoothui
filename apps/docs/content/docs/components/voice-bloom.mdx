@@ -1,0 +1,35 @@
+---
+title: Voice Bloom
+description: A voice composer with a luminous particle field that responds to audio level.
+icon: Mic
+dependencies:
+  - motion.dev
+  - lucide.dev
+installer: voice-bloom
+---
+
+## Usage
+
+```tsx
+import VoiceBloom from "@/components/smoothui/voice-bloom"
+
+<VoiceBloom
+  level={amplitude}
+  onCancel={cancelVoice}
+  onStart={startVoice}
+  onStop={finishVoice}
+  onSubmit={sendPrompt}
+  state={voiceState}
+  transcript={transcript}
+/>
+```
+
+Connect your recording or audio playback to `level` (0–1) and control `state` as `idle`, `listening`, or `processing`. Listening uses the live level to lift the particles; processing shifts to a lower travelling wave. The component does not request microphone access or transcribe. The demo plays a local voice sample, and the attach button opens a local file picker without uploading.
+
+## Accessibility
+
+The particle field is decorative. Buttons retain labels throughout the interaction, voice state changes are announced, and reduced motion shows a static field. Press Enter to submit a typed prompt or Shift+Enter to create a line break.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/voice-bloom/index.tsx" name="VoiceBloomProps" />

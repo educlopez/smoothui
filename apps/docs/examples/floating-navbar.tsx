@@ -49,7 +49,7 @@ export default function FloatingNavbarDemo() {
         onActiveChange={(id) => {
           const scroll = scrollRef.current;
           const target = scroll?.querySelector<HTMLElement>(
-            `[data-location="${id}"]`
+            `[data-location="${id}"]`,
           );
           if (
             scroll &&
@@ -76,10 +76,10 @@ export default function FloatingNavbarDemo() {
           }
           const offset = scroller.scrollTop + scroller.clientHeight / 2;
           const sections = Array.from(
-            scroller.querySelectorAll<HTMLElement>("[data-location]")
+            scroller.querySelectorAll<HTMLElement>("[data-location]"),
           );
           const visible = sections.find(
-            (section) => section.offsetTop + section.offsetHeight > offset
+            (section) => section.offsetTop + section.offsetHeight > offset,
           );
           if (visible?.dataset.location) {
             setActiveId(visible.dataset.location);

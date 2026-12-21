@@ -37,7 +37,7 @@ const rows: Row[] = [
 
 const runFramesFor = (
   ms: number,
-  options: { maxFrames?: number; stepMs?: number } = {}
+  options: { maxFrames?: number; stepMs?: number } = {},
 ) => runFrames(ms, { stepMs: 50, ...options });
 
 let canvas2d: Canvas2DMock;
@@ -198,7 +198,7 @@ const drawCount = () =>
 
 const engineCanvas = () =>
   document.querySelector<HTMLCanvasElement>(
-    "[data-slot='chart-shader-reveal']"
+    "[data-slot='chart-shader-reveal']",
   );
 
 function setup({ reducedMotion = false }: { reducedMotion?: boolean } = {}) {
@@ -255,7 +255,7 @@ describe("exports", () => {
     expect(ChartShaderRevealDefault).toBe(ChartShaderReveal);
     expect(SHADER_REVEAL_DEFAULTS.effect).toBe("aurora");
     expect(SHADER_REVEAL_MARKS).toContain(
-      '[data-mark="notch"][data-lit="true"]'
+      '[data-mark="notch"][data-lit="true"]',
     );
     expect(SHADER_REVEAL_MARKS).toContain(':not([data-mark*="label"])');
   });
@@ -288,7 +288,7 @@ describe("ChartShaderReveal in an area chart", () => {
     const { container } = render(
       <VisitorsChart>
         <ChartShaderReveal effect="electric" fx={{ bolts: 6 }} />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     const canvas = engineCanvas();
     expect(canvas).not.toBeNull();
@@ -297,7 +297,7 @@ describe("ChartShaderReveal in an area chart", () => {
     expect(canvas).toHaveAttribute("data-mode", "overlay");
     expect(canvas?.style.mixBlendMode).toBe("plus-lighter");
     expect(
-      container.querySelector("[data-slot='chart-shader-reveal-anchor']")
+      container.querySelector("[data-slot='chart-shader-reveal-anchor']"),
     ).not.toBeNull();
 
     runFramesFor(600);
@@ -322,7 +322,7 @@ describe("ChartShaderReveal in an area chart", () => {
           palette={["chart-2", "chart-3", "chart-4", "chart-5"]}
           shape="dom"
         />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     expect(engineCanvas()?.style.mixBlendMode).toBe("normal");
     runFramesFor(400);
@@ -334,7 +334,7 @@ describe("ChartShaderReveal in an area chart", () => {
     const { container } = render(
       <VisitorsChart>
         <ChartShaderReveal palette="series" />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     runFramesFor(8000, { maxFrames: 400 });
     const rested = drawCount();
@@ -354,7 +354,7 @@ describe("ChartShaderReveal in an area chart", () => {
     const { container } = render(
       <VisitorsChart>
         <ChartShaderReveal />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     runFramesFor(8000, { maxFrames: 400 });
     const host = container.querySelector("[data-slot='chart']") as HTMLElement;
@@ -370,7 +370,7 @@ describe("ChartShaderReveal in an area chart", () => {
     const { container } = render(
       <VisitorsChart>
         <ChartShaderReveal hover={false} />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     runFramesFor(8000, { maxFrames: 400 });
     const rested = drawCount();
@@ -386,7 +386,7 @@ describe("ChartShaderReveal in an area chart", () => {
     const { container } = render(
       <VisitorsChart>
         <ChartShaderReveal />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     expect(engineCanvas()).toBeNull();
     expect(container.querySelector("[data-mark]")).not.toBeNull();
@@ -397,7 +397,7 @@ describe("ChartShaderReveal in an area chart", () => {
     render(
       <VisitorsChart>
         <ChartShaderReveal />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     expect(engineCanvas()).toBeNull();
   });
@@ -409,7 +409,7 @@ describe("ChartShaderReveal in an area chart", () => {
       render(
         <VisitorsChart>
           <ChartShaderReveal halftone={4} still={still} />
-        </VisitorsChart>
+        </VisitorsChart>,
       );
       expect(engineCanvas()).not.toBeNull();
       expect(drawCount()).toBeGreaterThan(0);
@@ -418,7 +418,7 @@ describe("ChartShaderReveal in an area chart", () => {
       const drawn = drawCount();
       runFramesFor(500);
       expect(drawCount()).toBe(drawn);
-    }
+    },
   );
 
   it("re-reads colours and redraws a still frame when the theme changes", async () => {
@@ -426,7 +426,7 @@ describe("ChartShaderReveal in an area chart", () => {
     render(
       <VisitorsChart>
         <ChartShaderReveal still />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     const drawn = drawCount();
     await act(async () => {
@@ -443,7 +443,7 @@ describe("ChartShaderReveal in an area chart", () => {
     const { unmount } = render(
       <VisitorsChart>
         <ChartShaderReveal />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     const [gl] = gls;
     unmount();
@@ -475,7 +475,7 @@ describe("capture mode", () => {
     ) {
       const ctx = (getContext as (...a: unknown[]) => unknown).apply(
         this,
-        args
+        args,
       ) as Record<string, unknown> | null;
       if (ctx && args[0] === "2d") {
         ctx.drawElementImage = drawElementImage;
@@ -496,13 +496,13 @@ describe("capture mode", () => {
     const { container } = render(
       <VisitorsChart>
         <ChartShaderReveal mode="capture" />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     expect(engineCanvas()).toHaveAttribute("data-mode", "capture");
     runFramesFor(300);
     expect(drawElementImage).toHaveBeenCalled();
     const source = container.querySelector(
-      "[data-slot='chart-shader-capture-source']"
+      "[data-slot='chart-shader-capture-source']",
     ) as HTMLCanvasElement;
     expect(source).not.toBeNull();
     expect(source.getAttribute("content")).toBe("drawable");
@@ -516,7 +516,7 @@ describe("capture mode", () => {
     // While the copy stands in, the real SVG is hidden but stays in the tree.
     expect(engineCanvas()?.dataset.capture).toBe("drawable");
     const svg = container.querySelector(
-      "[data-slot='chart'] svg"
+      "[data-slot='chart'] svg",
     ) as SVGElement;
     expect(svg.style.opacity).toBe("0");
 
@@ -535,11 +535,11 @@ describe("capture mode", () => {
     const { container } = render(
       <VisitorsChart>
         <ChartShaderReveal mode="auto" />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     runFramesFor(300);
     expect(
-      container.querySelector("[data-slot='chart-shader-capture-source']")
+      container.querySelector("[data-slot='chart-shader-capture-source']"),
     ).toBeNull();
     expect(engineCanvas()?.dataset.capture).toBeUndefined();
   });
@@ -550,22 +550,22 @@ describe("capture mode", () => {
     const { rerender } = render(
       <VisitorsChart>
         <ChartShaderReveal mode="overlay" />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     expect(engineCanvas()).toHaveAttribute("data-mode", "overlay");
     rerender(
       <VisitorsChart>
         <ChartShaderReveal mode="capture" still={0.5} />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     expect(engineCanvas()).toHaveAttribute("data-mode", "overlay");
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
-      "Mozilla/5.0 (Linux; Android 14)"
+      "Mozilla/5.0 (Linux; Android 14)",
     );
     rerender(
       <VisitorsChart>
         <ChartShaderReveal mode="auto" />
-      </VisitorsChart>
+      </VisitorsChart>,
     );
     expect(engineCanvas()).toHaveAttribute("data-mode", "overlay");
   });
@@ -627,7 +627,7 @@ describe("ShaderReveal outside a chart", () => {
       <ShaderStage className="w-96">
         <Marks />
         <ChartShaderReveal fill={false} shape="dom" />
-      </ShaderStage>
+      </ShaderStage>,
     );
     const canvas = engineCanvas();
     expect(canvas).not.toBeNull();
@@ -651,7 +651,7 @@ describe("ShaderReveal outside a chart", () => {
           <Marks />
           <ShaderReveal marks="[data-mark='bar']" />
         </ShaderStage>
-      </div>
+      </div>,
     );
     expect(engineCanvas()).not.toBeNull();
   });
@@ -667,7 +667,7 @@ describe("ShaderReveal outside a chart", () => {
           <Marks top={200} />
         </div>
         <ShaderReveal />
-      </ShaderStage>
+      </ShaderStage>,
     );
     const canvas = engineCanvas();
     expect(canvas?.style.height).toBe(`${400 + 48}px`);
@@ -681,7 +681,7 @@ describe("ShaderReveal outside a chart", () => {
       <ShaderStage>
         <Marks />
         <ShaderReveal trackChanges />
-      </ShaderStage>
+      </ShaderStage>,
     );
     runFramesFor(8000, { maxFrames: 400 });
     const rested = drawCount();
@@ -699,13 +699,13 @@ describe("ShaderReveal outside a chart", () => {
       <ShaderStage disabled>
         <Marks />
         <ShaderReveal />
-      </ShaderStage>
+      </ShaderStage>,
     );
     expect(engineCanvas()).toBeNull();
     rerender(
       <div>
         <ShaderReveal />
-      </div>
+      </div>,
     );
     expect(engineCanvas()).toBeNull();
   });

@@ -24,7 +24,7 @@ function TypedPrompt() {
   const [length, setLength] = useState(0);
   useEffect(() => {
     const timers = Array.from(PROMPT, (_, i) =>
-      setTimeout(() => setLength(i + 1), 320 + i * TYPE_MS)
+      setTimeout(() => setLength(i + 1), 320 + i * TYPE_MS),
     );
     return () => {
       for (const timer of timers) {
@@ -67,7 +67,7 @@ export function AgentConversation({
         if (time === DONE) {
           onComplete();
         }
-      }, time)
+      }, time),
     );
     return () => {
       for (const timer of timers) {

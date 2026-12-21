@@ -70,7 +70,7 @@ export default function GlyphBloom({
       speed: 0,
       sweep: true,
     },
-    src
+    src,
   );
   return (
     <div
@@ -82,7 +82,7 @@ export default function GlyphBloom({
         src={src}
         className={cn(
           "absolute inset-0 -z-10 size-full object-cover",
-          printed && "contrast-150 grayscale"
+          printed && "contrast-150 grayscale",
         )}
       />
       <div

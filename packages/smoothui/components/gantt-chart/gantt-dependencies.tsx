@@ -127,7 +127,7 @@ function useLinks(props: GanttDependenciesProps): LinkShape[] {
       const ends = ganttLinkEnds(
         dep.type,
         rowBar(chart, source, gap),
-        rowBar(chart, target, gap)
+        rowBar(chart, target, gap),
       );
       out.push({
         d: ganttLinkPath(ends, {
@@ -365,7 +365,7 @@ function DependencyControls(props: GanttDependenciesProps) {
           title={messages.ganttAddDependency}
           className={cn(
             "pointer-events-auto absolute flex size-4 -translate-x-1/2 -translate-y-1/2 cursor-crosshair items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-opacity duration-200 ease-out",
-            visible ? "opacity-100" : "opacity-0"
+            visible ? "opacity-100" : "opacity-0",
           )}
           style={{
             left: x0 - HANDLE_OFFSET,
@@ -413,7 +413,7 @@ function DependencyControls(props: GanttDependenciesProps) {
     selected &&
     links
       .filter(
-        (l) => l.source.id === selected.rowId || l.target.id === selected.rowId
+        (l) => l.source.id === selected.rowId || l.target.id === selected.rowId,
       )
       .map((l) => (
         <button
@@ -422,7 +422,7 @@ function DependencyControls(props: GanttDependenciesProps) {
           data-gantt-control=""
           aria-label={messages.ganttRemoveDependency(
             l.source.name,
-            l.target.name
+            l.target.name,
           )}
           className="pointer-events-auto absolute flex size-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-destructive outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
           style={{

@@ -21,8 +21,10 @@ import type { BarChartMessages } from "./bar-messages";
  * Bars for categories, vertical or horizontal, grouped or stacked, composed from Bar parts, axes, grid, tooltip and legend; lollipop, squares, whisker and depth variants come as parts of the family.
  * Comparing a value across categories or a few periods. Choose LineChart for a long ordered series, PieChart or RingChart for parts of one whole, WaterfallChart for how a total builds up.
  */
-export interface BarChartProps
-  extends Omit<CartesianChartProps, "xDataKey" | "messages"> {
+export interface BarChartProps extends Omit<
+  CartesianChartProps,
+  "xDataKey" | "messages"
+> {
   /** Gap between bar groups as a share of the band, 0–1. Defaults to 0.2. */
   barGap?: number;
   /** Fixed bar thickness in pixels. Unset, bars fill the band. */
@@ -106,7 +108,7 @@ export function BarChartRoot({
         extentB={keys[2]}
         extentC={keys[3]}
         hideFromTooltip
-      />
+      />,
     );
   });
 
@@ -134,7 +136,7 @@ export function BarChartRoot({
 
   const layout = React.useMemo<BarLayout>(
     () => ({ barWidth, squareSnap, stackGap }),
-    [barWidth, stackGap, squareSnap]
+    [barWidth, stackGap, squareSnap],
   );
 
   return (
@@ -160,8 +162,10 @@ export function BarChartRoot({
   );
 }
 
-export interface BarChartLoadingProps
-  extends Omit<BarChartProps, "data" | "status" | "children"> {
+export interface BarChartLoadingProps extends Omit<
+  BarChartProps,
+  "data" | "status" | "children"
+> {
   data?: BarChartProps["data"];
 }
 

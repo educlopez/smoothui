@@ -154,7 +154,7 @@ export default function UserAccountAvatar({
                   }
                   className={cn(
                     "h-full rounded-full",
-                    getStatusColor(order.status)
+                    getStatusColor(order.status),
                   )}
                   initial={shouldReduceMotion ? {} : { width: 0 }}
                   transition={
@@ -214,7 +214,7 @@ export default function UserAccountAvatar({
             "overlay-surface z-[70] w-64 rounded-xl border border-border bg-popover text-popover-foreground",
             inline
               ? "overflow-hidden"
-              : "max-h-(--radix-popover-content-available-height) max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain"
+              : "max-h-(--radix-popover-content-available-height) max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain",
           )}
           collisionPadding={12}
           onOpenAutoFocus={
@@ -234,7 +234,7 @@ export default function UserAccountAvatar({
                   "h-auto w-full justify-start rounded-lg px-3 py-2.5 font-medium",
                   activeSection === "profile"
                     ? "bg-accent text-accent-foreground hover:bg-accent"
-                    : "text-foreground"
+                    : "text-foreground",
                 )}
                 onClick={() => {
                   handleSectionClick("profile");
@@ -298,7 +298,7 @@ export default function UserAccountAvatar({
                   "h-auto w-full justify-start rounded-lg px-3 py-2.5 font-medium",
                   activeSection === "orders"
                     ? "bg-accent text-accent-foreground hover:bg-accent"
-                    : "text-foreground"
+                    : "text-foreground",
                 )}
                 onClick={() => {
                   handleSectionClick("orders");

@@ -148,10 +148,10 @@ describe("polar helpers", () => {
 
   it("maps vertical arrows to their horizontal twins around the circle", () => {
     expect(nextPolarIndex("ArrowDown", null, 3)).toBe(
-      nextPolarIndex("ArrowRight", null, 3)
+      nextPolarIndex("ArrowRight", null, 3),
     );
     expect(nextPolarIndex("ArrowUp", 1, 3)).toBe(
-      nextPolarIndex("ArrowLeft", 1, 3)
+      nextPolarIndex("ArrowLeft", 1, 3),
     );
     expect(nextPolarIndex("End", null, 4)).toBe(3);
     expect(nextPolarIndex("Escape", 2, 4)).toBeNull();
@@ -208,7 +208,7 @@ describe("polar dither", () => {
     expect(angular?.to).toBe(1);
     const custom = resolvePolarDither(
       { cell: 5, color: "positive", gamma: 2, gap: 1, matrix: 4, tint: 0 },
-      { from: 0.2, kind: "angular", to: 0.9 }
+      { from: 0.2, kind: "angular", to: 0.9 },
     );
     expect(custom).toMatchObject({
       cell: 5,
@@ -357,16 +357,16 @@ describe("polar dither", () => {
           />
           <PolarDitherPattern id="empty" index={2} options={flat} />
         </defs>
-      </svg>
+      </svg>,
     );
     const patterns = container.querySelectorAll(
-      '[data-slot="polar-dither-pattern"]'
+      '[data-slot="polar-dither-pattern"]',
     );
     expect(patterns).toHaveLength(3);
     const arc = container.querySelector("#arc");
     expect(arc?.querySelector("rect")).not.toBeNull();
     expect(arc?.querySelector("path")?.getAttribute("fill")).toBe(
-      "var(--color-success)"
+      "var(--color-success)",
     );
     expect(Number(arc?.getAttribute("data-cells"))).toBeGreaterThan(0);
     expect(container.querySelector("#rect rect")).toBeNull();
@@ -376,11 +376,11 @@ describe("polar dither", () => {
 
 const Overlay = withPolarLayer(
   () => <span data-testid="overlay">centre</span>,
-  "overlay"
+  "overlay",
 );
 const Before = withPolarLayer(
   () => <p data-testid="before">above</p>,
-  "before"
+  "before",
 );
 const After = withPolarLayer(() => <p data-testid="after">below</p>, "after");
 
@@ -442,20 +442,20 @@ describe("PolarFrame", () => {
         <Overlay />
         <Before />
         <After />
-      </TestRoot>
+      </TestRoot>,
     );
     const root = container.querySelector('[data-slot="chart"]');
     expect(root).toHaveAttribute("data-chart", "test-chart");
     expect(root).toHaveAttribute("data-status", "ready");
     expect(container.querySelector("svg g circle")).not.toBeNull();
     expect(
-      container.querySelector('[data-slot="chart-overlay"]')
+      container.querySelector('[data-slot="chart-overlay"]'),
     ).toContainElement(screen.getByTestId("overlay"));
     const plot = screen.getByRole("group");
     expect(
       // biome-ignore lint/suspicious/noBitwiseOperators: compareDocumentPosition returns a bitmask.
       screen.getByTestId("before").compareDocumentPosition(plot) &
-        Node.DOCUMENT_POSITION_FOLLOWING
+        Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(screen.getByTestId("after")).toBeInTheDocument();
     const svg = container.querySelector("svg");
@@ -471,7 +471,7 @@ describe("PolarFrame", () => {
     const { rerender } = render(
       <TestRoot onKeyDown={onKeyDown} onPointerLeave={onPointerLeave}>
         <circle r={2} />
-      </TestRoot>
+      </TestRoot>,
     );
     const plot = screen.getByRole("group");
     fireEvent.keyDown(plot, { key: "ArrowRight" });
@@ -485,7 +485,7 @@ describe("PolarFrame", () => {
         onPointerLeave={onPointerLeave}
       >
         <circle r={2} />
-      </TestRoot>
+      </TestRoot>,
     );
     const image = screen.getByRole("img", { name: "Chart" });
     expect(image).not.toHaveAttribute("tabindex");
@@ -500,7 +500,7 @@ describe("PolarFrame", () => {
         announcement="Slice: 40"
         height={160}
         messages={{ chart: "Gráfico", gauge: "Indicador" }}
-      />
+      />,
     );
     expect(screen.getByRole("group", { name: "Gráfico" })).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Slice: 40");
@@ -512,7 +512,7 @@ describe("PolarFrame", () => {
     const { rerender, container } = render(
       <TestRoot status="loading">
         <Before />
-      </TestRoot>
+      </TestRoot>,
     );
     expect(screen.getByRole("status")).toHaveTextContent("Loading test");
     expect(screen.queryByTestId("before")).toBeNull();
@@ -521,7 +521,7 @@ describe("PolarFrame", () => {
     expect(screen.getByRole("status")).toHaveTextContent("No data to show");
     rerender(<TestRoot onRetry={onRetry} status="error" />);
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "The chart could not load"
+      "The chart could not load",
     );
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
@@ -531,7 +531,7 @@ describe("PolarFrame", () => {
     const { container } = render(
       <TestRoot size={200} summary="A test chart">
         <Overlay />
-      </TestRoot>
+      </TestRoot>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

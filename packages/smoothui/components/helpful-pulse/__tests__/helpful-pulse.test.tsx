@@ -7,7 +7,7 @@ describe("HelpfulPulse", () => {
     const onResponse = vi.fn(),
       onComment = vi.fn();
     const { getByRole } = render(
-      <HelpfulPulse onResponse={onResponse} onComment={onComment} />
+      <HelpfulPulse onResponse={onResponse} onComment={onComment} />,
     );
     fireEvent.click(getByRole("button", { name: "Not helpful" }));
     expect(onResponse).toHaveBeenCalledWith(false);
@@ -27,7 +27,7 @@ describe("HelpfulPulse", () => {
   it("returns to the question on Escape without submitting", () => {
     const onComment = vi.fn();
     const { getByRole, queryByRole } = render(
-      <HelpfulPulse onComment={onComment} />
+      <HelpfulPulse onComment={onComment} />,
     );
     fireEvent.click(getByRole("button", { name: "Helpful" }));
     fireEvent.keyDown(getByRole("textbox"), { key: "Escape" });

@@ -317,7 +317,7 @@ export function KeepsakeTransition({
       {...props}
       className={cn(
         "perspective-normal relative inline-grid h-44 w-60 max-w-full place-items-center",
-        className
+        className,
       )}
       role="img"
       aria-label={alt || undefined}

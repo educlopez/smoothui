@@ -15,6 +15,8 @@ const directions = [
   { label: "Center", value: "center" },
 ] as const;
 
+export const fullCanvas = true;
+
 export default function WaveShiftDemo() {
   const [direction, setDirection] = useState<WaveShiftProps["direction"]>("up");
   const [on, setOn] = useState(false);
@@ -23,7 +25,7 @@ export default function WaveShiftDemo() {
   preload(GALLERY_ART.glacierFace.src, { as: "image" });
 
   return (
-    <div className="grid min-h-80 w-full min-w-0 grid-cols-[minmax(0,1fr)] place-items-center px-6 py-7">
+    <div className="grid min-h-[var(--demo-stage-height,20rem)] w-full min-w-0 grid-cols-[minmax(0,1fr)] place-items-center px-6 py-7">
       <button
         aria-label="Switch coastline"
         aria-pressed={on}
@@ -53,7 +55,7 @@ export default function WaveShiftDemo() {
           label="Direction"
           onValueChange={(selectedValue) => {
             const next = directions.find(
-              ({ value }) => value === selectedValue
+              ({ value }) => value === selectedValue,
             );
             if (next) {
               setDirection(next.value);

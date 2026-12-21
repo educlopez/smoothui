@@ -73,7 +73,7 @@ export default function AsciiWake({
             y <
             Math.min(
               Math.ceil(height / STEP),
-              Math.ceil((point.y + size) / STEP)
+              Math.ceil((point.y + size) / STEP),
             );
             y += 1
           ) {
@@ -90,7 +90,7 @@ export default function AsciiWake({
       for (const [at, density] of cells) {
         const noise =
           Math.floor(
-            ((at * 1_664_525 + 1_013_904_223) % 4_294_967_296) / 16_777_216
+            ((at * 1_664_525 + 1_013_904_223) % 4_294_967_296) / 16_777_216,
           ) / 255;
         const value = density * (0.86 + noise * 0.14);
         if (value < 0.04) {
@@ -101,13 +101,13 @@ export default function AsciiWake({
           characters[
             Math.min(
               characters.length - 1,
-              Math.floor(value * characters.length)
+              Math.floor(value * characters.length),
             )
           ];
         context.fillText(
           character ?? ".",
           (at % columns) * STEP,
-          Math.floor(at / columns) * STEP
+          Math.floor(at / columns) * STEP,
         );
       }
       if (stamps.length) {

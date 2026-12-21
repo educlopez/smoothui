@@ -18,11 +18,11 @@ export default async function MascotVolumePage({
   }
   const { outfit, v } = await searchParams;
   const initialOutfit = resolveOutfit(
-    typeof outfit === "string" ? outfit : null
+    typeof outfit === "string" ? outfit : null,
   );
   const initialMaterial = Math.max(
     0,
-    ["1", "2", "3"].indexOf(typeof v === "string" ? v : "")
+    ["1", "2", "3"].indexOf(typeof v === "string" ? v : ""),
   );
   return (
     <main className="mx-auto max-w-[64rem] px-4 pt-10 pb-24 sm:px-8 sm:pt-16">

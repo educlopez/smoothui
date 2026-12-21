@@ -65,19 +65,19 @@ test.describe("touch and reduced motion", () => {
     await expect(confirmation).toHaveCount(1);
     await expect(confirmation.locator(":scope > span").last()).toHaveCSS(
       "transform",
-      "none"
+      "none",
     );
     await expect(confirmation).toHaveCount(0);
     await expect(target.locator("[data-scan-beam]")).toHaveAttribute(
       "data-visible",
-      "false"
+      "false",
     );
 
     await target.press("Enter");
     await expect(confirmation).toHaveCount(1);
     await expect(confirmation).toHaveCount(0);
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(375);
   });
 });

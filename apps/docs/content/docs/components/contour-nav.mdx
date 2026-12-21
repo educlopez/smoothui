@@ -1,0 +1,32 @@
+---
+title: Contour Nav
+description: A thin elastic rail that bends beside the active and hovered sections of an index.
+icon: List
+dependencies:
+  - motion.dev
+installer: contour-nav
+---
+
+## Usage
+
+```tsx
+import ContourNav from "@/components/smoothui/contour-nav"
+
+<ContourNav
+  current={activeHeading}
+  items={[
+    { label: "Overview", value: "overview", href: "#overview" },
+    { label: "Usage", value: "usage", href: "#usage" },
+  ]}
+/>
+```
+
+Pass a section's value as `current` to connect the rail to a router or scrollspy. The active marker straightens as it leaves a row and springs outward at the next one, whether the user selects it or `current` changes. For a self-contained list of actions, omit `href` and use `defaultCurrent` and `onSelect`. Hovering another row adds a temporary bend; keeping the pointer on the active row does not deform it again.
+
+## Accessibility
+
+Items use native links or buttons. The rail is decorative; selection is exposed through `aria-current` or `aria-pressed`. Reduced motion removes hover deformation and moves the active marker instantly.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/contour-nav/index.tsx" name="ContourNavProps" />

@@ -96,14 +96,14 @@ function RadarChartRoot({
   const rows = React.useMemo(() => (Array.isArray(data) ? data : []), [data]);
   const axes = React.useMemo(
     () => (Array.isArray(metrics) ? metrics : []),
-    [metrics]
+    [metrics],
   );
   const radius = Math.max(0, Math.min(width, plotHeight) / 2 - margin);
   const max = maxValue > 0 ? maxValue : 100;
   const revealProgress = useRevealProgress(
     motion.reveal,
     status === "ready" && animate,
-    revealSignature
+    revealSignature,
   );
 
   const [innerHovered, setInnerHovered] = React.useState<number | null>(null);
@@ -115,7 +115,7 @@ function RadarChartRoot({
       }
       onHoverChange?.(index);
     },
-    [hoveredIndex, onHoverChange]
+    [hoveredIndex, onHoverChange],
   );
   const [locked, setLocked] = React.useState<number | null>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -154,7 +154,7 @@ function RadarChartRoot({
   const angleFor = React.useCallback(
     (metricIndex: number) =>
       axes.length ? (2 * Math.PI * metricIndex) / axes.length : 0,
-    [axes.length]
+    [axes.length],
   );
   const getPointPosition = (seriesIndex: number, metricKey: string) => {
     const metricIndex = axes.findIndex((mtr) => mtr.key === metricKey);
@@ -162,7 +162,7 @@ function RadarChartRoot({
     const value = Number.isFinite(raw) ? Math.min(max, Math.max(0, raw)) : 0;
     return polarPoint(
       angleFor(Math.max(0, metricIndex)),
-      (value / max) * radius * revealProgress
+      (value / max) * radius * revealProgress,
     );
   };
   const colorFor = (index: number): ChartColor => {
@@ -205,14 +205,14 @@ function RadarChartRoot({
       metric.label,
       seriesList
         .map((i) => `${rows[i].label} ${valueText(i, metric.key)}`)
-        .join(", ")
+        .join(", "),
     );
   } else if (current !== null && rows[current]) {
     announcement = messages.activePoint(
       rows[current].label,
       axes
         .map((mtr) => `${mtr.label} ${valueText(current, mtr.key)}`)
-        .join(", ")
+        .join(", "),
     );
   }
 

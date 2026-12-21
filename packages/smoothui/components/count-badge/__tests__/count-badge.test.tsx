@@ -6,11 +6,11 @@ import CountBadge from "../index";
 describe("CountBadge", () => {
   it("exposes one true count announcement when the visual count is capped", () => {
     const { getByRole, getByText } = render(
-      <CountBadge count={104} max={99} variant="count" />
+      <CountBadge count={104} max={99} variant="count" />,
     );
     expect(getByRole("status")).toHaveTextContent("104 notifications");
     expect(
-      getByText("99+", { exact: true }).closest("[aria-hidden='true']")
+      getByText("99+", { exact: true }).closest("[aria-hidden='true']"),
     ).not.toBeNull();
   });
 

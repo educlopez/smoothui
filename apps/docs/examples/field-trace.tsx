@@ -30,7 +30,7 @@ export default function FieldTraceDemo() {
             ...(terms ? [] : ["terms"]),
           ]
         : [],
-    [explains, badEmail, badName, terms]
+    [explains, badEmail, badName, terms],
   );
 
   return (
@@ -62,7 +62,7 @@ export default function FieldTraceDemo() {
                 "rounded-lg border-transparent bg-muted shadow-none",
                 explains &&
                   badName &&
-                  "bg-destructive/8 aria-invalid:border-transparent"
+                  "bg-destructive/8 aria-invalid:border-transparent",
               )}
               data-trace-target="project"
               id={`${identity}-project`}
@@ -92,7 +92,7 @@ export default function FieldTraceDemo() {
                 "rounded-lg border-transparent bg-muted shadow-none",
                 explains &&
                   badEmail &&
-                  "bg-destructive/8 aria-invalid:border-transparent"
+                  "bg-destructive/8 aria-invalid:border-transparent",
               )}
               data-trace-target="email"
               id={`${identity}-email`}
@@ -154,7 +154,7 @@ export default function FieldTraceDemo() {
               "focus-ring state-transition min-h-9 rounded-full px-3 text-xs outline-none",
               option === mode
                 ? "bg-card font-medium text-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
             key={option}
             onClick={() => setMode(option)}

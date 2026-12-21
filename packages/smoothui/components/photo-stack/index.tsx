@@ -71,7 +71,7 @@ export default function PhotoStack({
       playback.current?.stop();
       fade.current?.stop();
     },
-    []
+    [],
   );
 
   const available = new Map(photos.map((photo) => [photo.id, photo]));
@@ -113,7 +113,7 @@ export default function PhotoStack({
     playback.current = animate(
       x,
       direction * Math.max(width * 0.82, Math.abs(x.get()) + 36),
-      { ...transition, onComplete: finish }
+      { ...transition, onComplete: finish },
     );
   }
 
@@ -197,7 +197,7 @@ export default function PhotoStack({
             <motion.div
               className={cn(
                 "relative size-full overflow-hidden rounded-xl border border-border bg-card shadow-sm",
-                isFront && (held ? "shadow-xl" : "shadow-md")
+                isFront && (held ? "shadow-xl" : "shadow-md"),
               )}
               data-front-photo={isFront ? photo.id : undefined}
               style={

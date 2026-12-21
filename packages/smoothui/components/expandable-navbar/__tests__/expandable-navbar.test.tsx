@@ -22,7 +22,7 @@ describe("ExpandableNavbar", () => {
 
   it("renders with a controlled open panel without throwing", () => {
     const { container } = render(
-      <ExpandableNavbar items={items} openId="about" />
+      <ExpandableNavbar items={items} openId="about" />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -41,7 +41,7 @@ describe("ExpandableNavbar", () => {
             ),
           },
         ]}
-      />
+      />,
     );
     const trigger = getByRole("button", { name: "Home" });
     expect(queryByRole("link")).toBeNull();

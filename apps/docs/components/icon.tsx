@@ -8,6 +8,7 @@ import { HOLIDAY_BODY, STRAW } from "./mascot/silhouette";
 import { type MascotExpression, useMascotMotion } from "./mascot-motion";
 
 interface IconProps {
+  bare?: boolean;
   className?: string;
   expression?: MascotExpression;
   preview?: Preview;
@@ -15,6 +16,7 @@ interface IconProps {
 }
 
 export function Icon({
+  bare = false,
   className,
   expression,
   preview,
@@ -23,7 +25,10 @@ export function Icon({
   const mask = useId();
   const motionState = useMascotMotion(expression, reactionKey);
   const { blink, controls, eyeX, eyeY, face, ref } = motionState;
-  const wardrobe = useWardrobe(motionState, preview);
+  const wardrobe = useWardrobe(
+    bare ? { ...motionState, dressed: false } : motionState,
+    preview,
+  );
   const { progress } = wardrobe;
   const tilt = useTransform(eyeX, (x) => x * 0.06);
   const squint = 1 - 0.86 * Math.sin(Math.PI * progress) ** 4;
@@ -33,7 +38,7 @@ export function Icon({
       aria-hidden="true"
       className={cn(
         "relative inline-grid aspect-square shrink-0 place-items-center align-middle",
-        className
+        className,
       )}
     >
       <motion.svg

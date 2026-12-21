@@ -194,7 +194,7 @@ const series = (
   label: string,
   labels: string[],
   values: number[],
-  tickEvery: number
+  tickEvery: number,
 ): RevenueSeries => ({
   change: (values.at(-1) ?? 0) / (values[0] ?? 1) - 1,
   id,
@@ -212,16 +212,16 @@ export const REVENUE_SERIES: RevenueSeries[] = [
     "12 months",
     REVENUE.map((point) => point.month),
     REVENUE.map((point) => point.mrr),
-    1
+    1,
   ),
   series(
     "30d",
     "30 days",
     Array.from({ length: 30 }, (_, index) =>
-      index < 11 ? `Nov ${20 + index}` : `Dec ${index - 10}`
+      index < 11 ? `Nov ${20 + index}` : `Dec ${index - 10}`,
     ),
     walk(30, MRR_NOW, 48, 260),
-    5
+    5,
   ),
   series("7d", "7 days", DAY_LABELS, walk(7, MRR_NOW, 52, 220), 1),
   series(
@@ -229,10 +229,10 @@ export const REVENUE_SERIES: RevenueSeries[] = [
     "24 hours",
     Array.from(
       { length: 24 },
-      (_, hour) => `${String(hour).padStart(2, "0")}:00`
+      (_, hour) => `${String(hour).padStart(2, "0")}:00`,
     ),
     walk(24, MRR_NOW, 2, 60),
-    4
+    4,
   ),
 ];
 
@@ -443,7 +443,7 @@ export const CUSTOMERS: Customer[] = CAST.slice(0, COMPANIES.length).map(
       seats,
       status,
     };
-  }
+  },
 );
 
 const customer = (index: number) => CUSTOMERS[index];
@@ -526,7 +526,7 @@ export const TEAM: TeamMember[] = [
       id: person.id,
       name: person.name,
       role: (index === 0 ? "admin" : "member") as TeamRole,
-    })
+    }),
   ),
 ];
 

@@ -92,7 +92,7 @@ export default function RatioFrame({
       aria-label="Aspect ratio"
       className={cn(
         "dark w-full max-w-[17rem] rounded-2xl border border-border bg-card p-3 text-foreground",
-        className
+        className,
       )}
     >
       <h3 className="px-1 pb-1 text-muted-foreground text-xs uppercase tracking-wide">
@@ -172,7 +172,7 @@ export default function RatioFrame({
               aria-pressed={match(baseRatio, value)}
               className={cn(
                 "focus-ring state-transition flex min-h-8 items-center gap-2 rounded-md px-2 text-left font-mono text-xs outline-none hover:bg-muted",
-                match(baseRatio, value) && "bg-primary text-primary-foreground"
+                match(baseRatio, value) && "bg-primary text-primary-foreground",
               )}
               key={name}
               onClick={() =>
@@ -210,7 +210,7 @@ export default function RatioFrame({
               "flex min-w-0 items-center",
               axis === "width"
                 ? "col-start-1 row-start-1"
-                : "col-start-3 row-start-1"
+                : "col-start-3 row-start-1",
             )}
             key={axis}
           >
@@ -225,8 +225,8 @@ export default function RatioFrame({
                 commit(
                   dimensions(
                     axis,
-                    size[axis] + (event.key === "ArrowRight" ? 10 : -10)
-                  )
+                    size[axis] + (event.key === "ArrowRight" ? 10 : -10),
+                  ),
                 );
               }}
               onLostPointerCapture={() => {
@@ -252,8 +252,8 @@ export default function RatioFrame({
                       axis,
                       start.size[axis] +
                         Math.round((event.clientX - start.at) * 3),
-                      start.size
-                    )
+                      start.size,
+                    ),
                   );
                 }
               }}

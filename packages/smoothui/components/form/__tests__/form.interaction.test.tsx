@@ -23,7 +23,7 @@ describe("Form interactions", () => {
           </FormControl>
         </FormField>
         <button type="submit">Submit</button>
-      </Form>
+      </Form>,
     );
 
     await user.click(screen.getByRole("button", { name: "Submit" }));
@@ -40,7 +40,7 @@ describe("Form interactions", () => {
           </FormControl>
           <FormMessage />
         </FormField>
-      </Form>
+      </Form>,
     );
 
     expect(screen.getByRole("alert")).toHaveTextContent("Email is required");
@@ -49,7 +49,7 @@ describe("Form interactions", () => {
   it("keeps the original uncontrolled input and focus after a failed submit", async () => {
     const user = userEvent.setup();
     const onFormSubmit = vi.fn((event: React.FormEvent) =>
-      event.preventDefault()
+      event.preventDefault(),
     );
     render(
       <Form errors={{ name: "Check the name" }} onFormSubmit={onFormSubmit}>
@@ -61,7 +61,7 @@ describe("Form interactions", () => {
           <FormMessage />
         </FormField>
         <button type="submit">Submit</button>
-      </Form>
+      </Form>,
     );
 
     const input = screen.getByRole("textbox", { name: "Name" });
@@ -84,7 +84,7 @@ describe("Form interactions", () => {
           </FormControl>
           <FormDescription>Tell us about yourself.</FormDescription>
         </FormField>
-      </Form>
+      </Form>,
     );
 
     expect(screen.getByText("Tell us about yourself.")).toBeInTheDocument();
@@ -99,7 +99,7 @@ describe("Form interactions", () => {
             <input type="text" />
           </FormControl>
         </FormField>
-      </Form>
+      </Form>,
     );
 
     const label = screen.getByText("Username");
@@ -121,7 +121,7 @@ describe("Form interactions", () => {
           </FormControl>
           <FormMessage />
         </FormField>
-      </Form>
+      </Form>,
     );
 
     const input = screen.getByRole("textbox");
@@ -138,7 +138,7 @@ describe("Form interactions", () => {
           </FormControl>
           <FormMessage />
         </FormField>
-      </Form>
+      </Form>,
     );
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
@@ -155,7 +155,7 @@ describe("Form interactions", () => {
             <input type="text" />
           </FormControl>
         </FormField>
-      </Form>
+      </Form>,
     );
 
     const input = screen.getByRole("textbox");

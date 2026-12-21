@@ -59,7 +59,7 @@ export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
         aria-disabled="true"
         className={cn(
           itemClassName,
-          "w-full cursor-not-allowed opacity-55 hover:bg-transparent hover:text-fd-muted-foreground"
+          "w-full cursor-not-allowed opacity-55 hover:bg-transparent hover:text-fd-muted-foreground",
         )}
         style={style}
       >

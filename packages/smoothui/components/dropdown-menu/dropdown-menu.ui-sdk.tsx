@@ -96,7 +96,7 @@ const Shortcut = ({ children }: { children: React.ReactNode }) => (
 
 /**
  * SmoothUI DropdownMenu — UI SDK edition.
- * Same public props as the Radix twin; headless via `@base-ui/react/menu`.
+ * Same public props as the Radix twin; headless via `@ui-sdk/react/menu`.
  */
 export default function DropdownMenu({
   children,
@@ -146,7 +146,7 @@ export default function DropdownMenu({
           </MenuSubmenuTrigger>
           <MenuSubContent className={POPUP_CLASS} sideOffset={2}>
             {item.children.map((child, childIndex) =>
-              renderItem(child, childIndex)
+              renderItem(child, childIndex),
             )}
           </MenuSubContent>
         </MenuSubmenuRoot>
@@ -167,7 +167,7 @@ export default function DropdownMenu({
         <MenuItem
           className={cn(
             ITEM_CLASS,
-            item.variant === "destructive" && DESTRUCTIVE_ITEM_CLASS
+            item.variant === "destructive" && DESTRUCTIVE_ITEM_CLASS,
           )}
           data-variant={item.variant ?? "default"}
           disabled={item.disabled}

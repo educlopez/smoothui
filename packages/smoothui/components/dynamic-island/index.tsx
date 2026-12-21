@@ -64,7 +64,7 @@ const DefaultTimer = () => {
     const timer = window.setInterval(() => {
       const remaining = Math.max(
         0,
-        Math.ceil((endsAt - Date.now()) / TIMER_INTERVAL_MS)
+        Math.ceil((endsAt - Date.now()) / TIMER_INTERVAL_MS),
       );
       setTime(remaining);
       if (remaining === 0) {

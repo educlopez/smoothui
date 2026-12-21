@@ -73,7 +73,7 @@ describe("cssColorToRgb", () => {
         constructor() {
           throw new Error("no canvas");
         }
-      }
+      },
     );
     const { cssColorToRgb } = await load();
     expect(cssColorToRgb("hsl(0 100% 50%)")).toBeUndefined();
@@ -126,13 +126,13 @@ describe("rgbToCanvas", () => {
   it("writes clamped channels and alpha as color(srgb)", async () => {
     const { rgbToCanvas } = await load();
     expect(rgbToCanvas([1, 0.5, 0])).toBe(
-      "color(srgb 1.0000 0.5000 0.0000 / 1.000)"
+      "color(srgb 1.0000 0.5000 0.0000 / 1.000)",
     );
     expect(rgbToCanvas([2, -1, 0.25], 1.5)).toBe(
-      "color(srgb 1.0000 0.0000 0.2500 / 1.000)"
+      "color(srgb 1.0000 0.0000 0.2500 / 1.000)",
     );
     expect(rgbToCanvas([0, 0, 0], -1)).toBe(
-      "color(srgb 0.0000 0.0000 0.0000 / 0.000)"
+      "color(srgb 0.0000 0.0000 0.0000 / 0.000)",
     );
   });
 });

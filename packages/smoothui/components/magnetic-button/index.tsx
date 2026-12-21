@@ -35,7 +35,7 @@ const magneticButtonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 disabled:hover:bg-secondary",
       },
     },
-  }
+  },
 );
 
 export type MagneticButtonProps = {
@@ -113,7 +113,7 @@ const MagneticButton = ({
       x.set(distanceX * strength * proximity);
       y.set(distanceY * strength * proximity);
     },
-    [isEffectDisabled, reach, strength, x, y]
+    [isEffectDisabled, reach, strength, x, y],
   );
 
   const handleMouseLeave = useCallback(() => {

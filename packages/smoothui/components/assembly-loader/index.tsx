@@ -48,7 +48,7 @@ function Plate({
   const join = (points: (readonly [number, number])[]) =>
     points.map((xy) => xy.join(",")).join(" ");
   const studs = Array.from({ length: cols * rows }, (_, i) =>
-    point(u + (i % cols) + 0.5, v + Math.floor(i / cols) + 0.5)
+    point(u + (i % cols) + 0.5, v + Math.floor(i / cols) + 0.5),
   );
   return (
     <>
@@ -117,7 +117,7 @@ export default function AssemblyLoader({
     <div
       className={cn(
         "flex w-52 flex-col items-center text-foreground",
-        className
+        className,
       )}
       data-assembly-loader=""
     >

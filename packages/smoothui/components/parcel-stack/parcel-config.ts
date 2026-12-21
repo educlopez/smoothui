@@ -33,7 +33,7 @@ export const DEFAULT_ROWS: ParcelRows = [4, 3, 2, 1].map((count, row) =>
       front,
       sticker: "foil",
     };
-  })
+  }),
 );
 
 export function normalizeRows(rows: ParcelRows) {

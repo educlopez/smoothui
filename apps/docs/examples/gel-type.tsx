@@ -76,7 +76,9 @@ export default function GelTypeDemo() {
                 label={`${slot} colour`}
                 onChange={(value) =>
                   setPalette((current) =>
-                    current.map((color, index) => (index === i ? value : color))
+                    current.map((color, index) =>
+                      index === i ? value : color,
+                    ),
                   )
                 }
               />

@@ -36,7 +36,7 @@ export function useColorPickerFloatNav({
 }: FloatPanelTrigger) {
   const [candy, setCandy] = useState(THEME_PALETTES[0].primary);
   const [candySecondary, setCandySecondary] = useState(
-    THEME_PALETTES[0].secondary
+    THEME_PALETTES[0].secondary,
   );
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export function useColorPickerFloatNav({
 
   const activePalette = THEME_PALETTES.find(
     (palette) =>
-      palette.primary === candy && palette.secondary === candySecondary
+      palette.primary === candy && palette.secondary === candySecondary,
   );
 
   return {
@@ -160,7 +160,7 @@ export function useThemeFloatNav({
                   "focus-ring state-transition inline-flex min-h-9 cursor-pointer items-center justify-center gap-1 rounded px-1 font-medium text-xs outline-none",
                   selected
                     ? "bg-[var(--portfolio-float-selected,var(--accent))] text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
                 key={option.id}
                 onClick={() => setTheme(option.id)}

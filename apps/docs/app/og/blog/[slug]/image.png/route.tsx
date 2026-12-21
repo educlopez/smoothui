@@ -23,6 +23,6 @@ export async function GET(_req: Request, { params }: RouteParams) {
 export function generateStaticParams() {
   return sampleStaticParams(
     blogSource.getPages().map((page) => ({ slug: page.slugs[0] })),
-    ({ slug }) => slug
+    ({ slug }) => slug,
   );
 }

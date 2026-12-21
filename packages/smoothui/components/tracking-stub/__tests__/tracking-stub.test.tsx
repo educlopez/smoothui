@@ -39,7 +39,7 @@ function mount() {
       matrixTransform() {
         return this;
       }
-    }
+    },
   );
 
   const mounted = render(
@@ -48,7 +48,7 @@ function mount() {
       destination={["NORTH STUDIO", "12 WAREHOUSE ROAD", "MADRID, ES"]}
       message="Made it to the studio."
       onDetach={onDetach}
-    />
+    />,
   );
   const target = screen.getByRole("button", {
     name: "Peel off the tracking stub",
@@ -110,7 +110,7 @@ describe("Tracking Stub", () => {
     expect(scene?.getAttribute("data-stub")).toBe("removed");
     expect(onDetach).toHaveBeenCalledOnce();
     expect(screen.getByRole("status").textContent).toBe(
-      "Made it to the studio."
+      "Made it to the studio.",
     );
   });
 
@@ -158,7 +158,7 @@ describe("Tracking Stub", () => {
         { point: { x: 0, y: 0 }, time: 0 },
         { point: { x: -40, y: -30 }, time: 20 },
       ],
-      30
+      30,
     );
     expect(Math.hypot(velocity.x, velocity.y)).toBeCloseTo(0.75);
     expect(releaseVelocity([], 100)).toEqual({ x: 0, y: 0 });

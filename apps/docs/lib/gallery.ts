@@ -85,7 +85,7 @@ export const getPrimitiveCategories = (): string[] => [
 const getGalleryForSection = (
   sectionPrefix: "charts/" | "components/" | "primitives/",
   pages: readonly string[],
-  fallbackDescription: string
+  fallbackDescription: string,
 ): GalleryComponentMeta[] => {
   const allPages = source.getPages();
   const categoryMap = buildCategoryMap(pages);
@@ -129,7 +129,7 @@ export const getGalleryComponents = (): GalleryComponentMeta[] =>
   getGalleryForSection(
     "components/",
     componentsMeta.pages,
-    "A SmoothUI component"
+    "A SmoothUI component",
   );
 
 /**
@@ -147,12 +147,12 @@ export const getGalleryPrimitives = (): GalleryComponentMeta[] => {
   const shipped = getGalleryForSection(
     "primitives/",
     primitivesMeta.pages,
-    "A SmoothUI primitive"
+    "A SmoothUI primitive",
   );
   const shippedSlugs = new Set(shipped.map((item) => item.slug));
 
   const planned: GalleryComponentMeta[] = PRIMITIVES_INVENTORY.filter(
-    (item) => item.status === "planned" && !shippedSlugs.has(item.slug)
+    (item) => item.status === "planned" && !shippedSlugs.has(item.slug),
   ).map((item) => ({
     category: item.category,
     description: item.description,
@@ -163,7 +163,7 @@ export const getGalleryPrimitives = (): GalleryComponentMeta[] => {
   }));
 
   const inventoryBySlug = new Map(
-    PRIMITIVES_INVENTORY.map((item) => [item.slug, item])
+    PRIMITIVES_INVENTORY.map((item) => [item.slug, item]),
   );
   const merged = shipped.map((item) => {
     const inv = inventoryBySlug.get(item.slug);

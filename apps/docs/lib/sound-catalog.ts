@@ -79,7 +79,7 @@ export function getCatalog(bank: DocsSoundCollection): CatalogSound[] {
           wave: getWaveform(`switches/${sample}`),
         };
       }),
-    }))
+    })),
   );
   return [...common, ...tactile];
 }

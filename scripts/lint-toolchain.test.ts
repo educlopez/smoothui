@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -19,6 +20,34 @@ const SKIP_DIRS = new Set([
   "node_modules",
 ]);
 const SOURCE_FILE = /\.(?:[cm]?[jt]sx?)$/;
+
+// The check-weakening guard itself contains directive examples in strings.
+// Check comment tokens, not the text of fixtures or diagnostic messages.
+const hasDirective = (source: string) => {
+  if (!ESLINT_DISABLE.test(source)) {
+    return false;
+  }
+  const scanner = ts.createScanner(
+    ts.ScriptTarget.Latest,
+    false,
+    ts.LanguageVariant.Standard,
+    source,
+  );
+  for (
+    let token = scanner.scan();
+    token !== ts.SyntaxKind.EndOfFileToken;
+    token = scanner.scan()
+  ) {
+    if (
+      (token === ts.SyntaxKind.SingleLineCommentTrivia ||
+        token === ts.SyntaxKind.MultiLineCommentTrivia) &&
+      ESLINT_DISABLE.test(scanner.getTokenText())
+    ) {
+      return true;
+    }
+  }
+  return false;
+};
 
 const walk = (dir: string, files: string[]) => {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -72,9 +101,9 @@ export const findEslintResidue = ({
   }
 
   for (const file of files) {
-    if (ESLINT_DISABLE.test(file.source)) {
+    if (hasDirective(file.source)) {
       issues.push(
-        `${file.path} still has an ${DISABLE_TOKEN} comment. Replace it with biome-ignore or oxlint-disable and name the reason.`,
+        `${file.path} still has an ${DISABLE_TOKEN} comment. Use a supported lint directive and explain the reason.`,
       );
     }
   }
@@ -99,6 +128,14 @@ const liveFiles = () => {
 };
 
 describe("lint toolchain", () => {
+  it("distinguishes quoted fixtures from inline and block directives", () => {
+    expect(hasDirective(`const fixture = "// ${DISABLE_TOKEN}-line";`)).toBe(
+      false,
+    );
+    expect(hasDirective(`run(); // ${DISABLE_TOKEN}-line`)).toBe(true);
+    expect(hasDirective(`{/* ${DISABLE_TOKEN} no-console */}`)).toBe(true);
+  });
+
   it("detects leftover ESLint config, scripts and disable comments", () => {
     expect(
       findEslintResidue({
@@ -117,7 +154,7 @@ describe("lint toolchain", () => {
         "Missing .oxlintrc.json. Restore the oxlint config.",
         'package.json "lint" must run oxlint (`bun lint --flavor=oxlint`). Do not restore ESLint or Ultracite as the lint command.',
         'package.json "lint" still calls ESLint or Ultracite. Use `bun lint --no-script --flavor=oxlint . && biome lint .`.',
-        `packages/smoothui/components/gantt-chart/gantt-chart.tsx still has an ${DISABLE_TOKEN} comment. Replace it with biome-ignore or oxlint-disable and name the reason.`,
+        `packages/smoothui/components/gantt-chart/gantt-chart.tsx still has an ${DISABLE_TOKEN} comment. Use a supported lint directive and explain the reason.`,
       ]),
     );
   });

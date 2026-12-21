@@ -133,7 +133,7 @@ export default function Form({
 
   const ctxValue = useMemo(
     () => ({ errors, prevErrors, submitCount }),
-    [errors, submitCount, prevErrors]
+    [errors, submitCount, prevErrors],
   );
 
   const handleSubmit = useCallback(
@@ -144,7 +144,7 @@ export default function Form({
         onFormSubmit(e);
       }
     },
-    [onFormSubmit, errors]
+    [onFormSubmit, errors],
   );
 
   return (
@@ -182,7 +182,7 @@ export function FormField({ name, className, children }: FormFieldProps) {
       prevError,
       submitCount,
     }),
-    [name, id, error, submitCount, prevError]
+    [name, id, error, submitCount, prevError],
   );
 
   return (
@@ -240,7 +240,7 @@ export function FormLabel({ className, children, ...props }: FormLabelProps) {
       className={cn(
         "font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
         error && "text-destructive",
-        className
+        className,
       )}
       data-slot="form-label"
       htmlFor={formItemId}
@@ -280,7 +280,7 @@ export function FormControl({
 
 function cloneChildWithA11y(
   children: React.ReactNode,
-  a11yProps: Record<string, unknown>
+  a11yProps: Record<string, unknown>,
 ): React.ReactNode {
   const child = Array.isArray(children) ? children[0] : children;
   if (child && typeof child === "object" && "type" in child) {

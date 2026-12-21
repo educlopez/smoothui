@@ -13,13 +13,13 @@ function numericX(value: unknown): number | null {
 /** The smallest gap between adjacent distinct x values of time or number rows, in data units; null otherwise. */
 export function smallestXStep(
   data: ChartDatum[],
-  xDataKey: string
+  xDataKey: string,
 ): number | null {
   const values = [
     ...new Set(
       data
         .map((row) => numericX(row[xDataKey]))
-        .filter((v): v is number => v !== null)
+        .filter((v): v is number => v !== null),
     ),
   ].sort((a, b) => a - b);
   if (values.length < 2) {
@@ -39,7 +39,7 @@ export function smallestXStep(
 export function insetXDomain(
   data: ChartDatum[],
   xDataKey: string,
-  fraction: number
+  fraction: number,
 ): [ChartXValue, ChartXValue] | undefined {
   const step = smallestXStep(data, xDataKey);
   if (step === null || fraction <= 0) {
@@ -57,7 +57,7 @@ export function insetXDomain(
 /** True when the x values of the rows are dates or numbers. */
 export function hasContinuousX(data: ChartDatum[], xDataKey: string): boolean {
   const first = data.find(
-    (row) => row[xDataKey] !== null && row[xDataKey] !== undefined
+    (row) => row[xDataKey] !== null && row[xDataKey] !== undefined,
   )?.[xDataKey];
   return first instanceof Date || typeof first === "number";
 }

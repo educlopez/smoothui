@@ -65,7 +65,7 @@ function labelTransform(
   angle: number,
   x: number,
   y: number,
-  orientation: Orientation
+  orientation: Orientation,
 ): string | undefined {
   if (orientation === "horizontal") {
     return;
@@ -81,7 +81,7 @@ function labelTransform(
 
 function anchorFor(
   angle: number,
-  orientation: Orientation
+  orientation: Orientation,
 ): "start" | "middle" | "end" {
   if (orientation !== "radial") {
     return "middle";
@@ -266,13 +266,13 @@ function RadialAxisImpl({
       {ticks > 0 &&
         Array.from({ length: ticks }, (_, i) => {
           const angle = chart.fractionToAngle(
-            spreadFraction(i, ticks, fullCircle)
+            spreadFraction(i, ticks, fullCircle),
           );
           const major = i % Math.max(1, majorTickEvery) === 0;
           const a = polarToCartesian(angle, layout.tickInner * radius);
           const b = polarToCartesian(
             angle,
-            (major ? layout.tickMajorOuter : layout.tickMinorOuter) * radius
+            (major ? layout.tickMajorOuter : layout.tickMinorOuter) * radius,
           );
           return (
             <line

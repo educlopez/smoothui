@@ -52,7 +52,7 @@ export function paletteColor(index: number): ChartPaletteColor {
 /** The CSS value of a role. Unset falls back to the palette position `index`. */
 export function chartColorVar(
   color: ChartColor | undefined,
-  index = 0
+  index = 0,
 ): string {
   if (color && isChartColor(color)) {
     return ROLE_VARS[color];
@@ -64,7 +64,7 @@ export function chartColorVar(
 export function chartColorAlpha(
   color: ChartColor | undefined,
   alpha: number,
-  index = 0
+  index = 0,
 ): string {
   const percent = Math.round(Math.min(1, Math.max(0, alpha)) * 100);
   return `color-mix(in oklab, ${chartColorVar(color, index)} ${percent}%, transparent)`;
@@ -76,7 +76,7 @@ export function chartColorAlpha(
  */
 export function sequentialColor(
   t: number,
-  base: ChartColor = "chart-1"
+  base: ChartColor = "chart-1",
 ): string {
   const clamped = Math.min(1, Math.max(0, Number.isFinite(t) ? t : 0));
   const percent = Math.round(12 + clamped * 88);

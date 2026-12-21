@@ -7,7 +7,7 @@ export type Ink = readonly [number, number, number];
 
 export function readFunnelInk(
   ctx: CanvasRenderingContext2D,
-  color: string
+  color: string,
 ): Ink {
   ctx.clearRect(0, 0, 1, 1);
   ctx.fillStyle = color;
@@ -24,7 +24,7 @@ export function paintFunnel(
   pearl: Ink,
   seconds: number,
   wave: number,
-  focus: number | undefined
+  focus: number | undefined,
 ) {
   const { data, height, width } = pixels;
   const initial = Math.max(1, values[0] ?? 1);
@@ -36,7 +36,7 @@ export function paintFunnel(
     const a = clamp(stage - k);
     const amount = Math.max(
       0,
-      mix(values[k] ?? initial, values[k + 1] ?? initial, smooth(a))
+      mix(values[k] ?? initial, values[k + 1] ?? initial, smooth(a)),
     );
     const half = Math.max(2, (amount / initial) ** 1.16 * height * 0.391);
     const chroma = smooth(u);
@@ -67,7 +67,8 @@ export function paintFunnel(
           halo * (0.04 + front * 0.15));
       const coverage = Math.floor(clamp(density) * 5 + bayer) / 5;
       const highlight = clamp(
-        (0.71 * beam + tick * 0.19 + selected * 0.23) * (0.63 + filament * 0.37)
+        (0.71 * beam + tick * 0.19 + selected * 0.23) *
+          (0.63 + filament * 0.37),
       );
       const i = (y * width + x) * 4;
       data[i] = mix(red, pearl[0], highlight);

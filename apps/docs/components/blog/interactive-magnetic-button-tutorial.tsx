@@ -143,7 +143,7 @@ export function InteractiveMagneticButtonTutorial({
           }
         }
       },
-      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 }
+      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 },
     );
     for (const ref of stepRefs.current.values()) {
       observer.observe(ref);
@@ -194,7 +194,7 @@ export function InteractiveMagneticButtonTutorial({
         rawY.set(dy * strength);
       }
     },
-    [showTrack, showPull, showRadius, shouldReduceMotion, rawX, rawY]
+    [showTrack, showPull, showRadius, shouldReduceMotion, rawX, rawY],
   );
 
   const handleMouseLeave = () => {
@@ -225,7 +225,7 @@ export function InteractiveMagneticButtonTutorial({
               <section
                 className={cn(
                   "state-transition relative cursor-pointer scroll-mt-32 rounded-xl p-4 hover:bg-muted/50",
-                  currentStep === step.id && "bg-muted/30"
+                  currentStep === step.id && "bg-muted/30",
                 )}
                 data-active={currentStep === step.id}
                 data-step={step.id}

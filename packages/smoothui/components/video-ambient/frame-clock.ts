@@ -2,7 +2,7 @@
 export function sampleVideoFrames(
   video: HTMLVideoElement,
   framesPerSecond: number,
-  sample: () => void
+  sample: () => void,
 ) {
   const hz = Number.isFinite(framesPerSecond) ? framesPerSecond : 12;
   const interval = 1000 / Math.min(60, Math.max(1, hz));
@@ -60,7 +60,7 @@ export function videoCover(
   sourceWidth: number,
   sourceHeight: number,
   targetWidth: number,
-  targetHeight: number
+  targetHeight: number,
 ) {
   const aspect = targetWidth / Math.max(1, targetHeight);
   const width = Math.min(sourceWidth, sourceHeight * aspect);

@@ -83,7 +83,7 @@ export default function GooeyPopover({
       }
       onOpenChange?.(open);
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange],
   );
 
   const handleClose = useCallback(() => {
@@ -207,7 +207,7 @@ export default function GooeyPopover({
             scaleY: 1.65,
             y: side === "top" ? -triggerRadius : triggerRadius,
           },
-          0
+          0,
         );
         tl.to(
           bridge,
@@ -218,7 +218,7 @@ export default function GooeyPopover({
             scaleX: 0.25,
             scaleY: 0.8,
           },
-          speed * 0.59
+          speed * 0.59,
         );
       }
 
@@ -237,7 +237,7 @@ export default function GooeyPopover({
             x: contentLeft,
             y: translateY,
           },
-          0
+          0,
         );
       }
 
@@ -254,7 +254,7 @@ export default function GooeyPopover({
           x: contentLeft,
           y: translateY,
         },
-        0
+        0,
       );
 
       // Content text fade in (overlapping with shape morph)
@@ -266,7 +266,7 @@ export default function GooeyPopover({
           opacity: 1,
           y: 0,
         },
-        speed * 0.575
+        speed * 0.575,
       );
 
       timelineRef.current = tl;
@@ -288,7 +288,7 @@ export default function GooeyPopover({
             scaleY: 1.48,
             y: side === "top" ? -triggerRadius : triggerRadius,
           },
-          speed * 0.28
+          speed * 0.28,
         );
         tl.to(
           bridge,
@@ -300,7 +300,7 @@ export default function GooeyPopover({
             scaleY: 0.9,
             y: 0,
           },
-          speed * 0.7
+          speed * 0.7,
         );
       }
 
@@ -324,7 +324,7 @@ export default function GooeyPopover({
           x: 0,
           y: 0,
         },
-        speed * 0.2
+        speed * 0.2,
       );
 
       // Fade out at the end
@@ -335,7 +335,7 @@ export default function GooeyPopover({
           ease: "power1.in",
           opacity: 0,
         },
-        `-=${speed * 0.3}`
+        `-=${speed * 0.3}`,
       );
 
       timelineRef.current = tl;
@@ -381,7 +381,7 @@ export default function GooeyPopover({
     <div
       className={cn(
         "overlay-surface relative inline-flex rounded-full shadow-none!",
-        className
+        className,
       )}
       ref={containerRef}
     >
@@ -474,7 +474,7 @@ export default function GooeyPopover({
         aria-label={triggerLabel ?? (trigger ? undefined : "Open popover")}
         className={cn(
           "state-transition focus-ring relative z-10 flex cursor-pointer items-center justify-center rounded-full text-popover-foreground outline-none",
-          bgClassName
+          bgClassName,
         )}
         onClick={() => setIsOpen(!isOpen)}
         ref={triggerRef}
@@ -493,7 +493,7 @@ export default function GooeyPopover({
           aria-label={triggerLabel ?? "Popover"}
           className={cn(
             "overlay-surface absolute z-10 overflow-hidden text-popover-foreground",
-            bgClassName
+            bgClassName,
           )}
           id={`${filterId}-panel`}
           inert={!isOpen}

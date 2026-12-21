@@ -27,7 +27,7 @@ describe("Light stage without WebGL2", () => {
           source={{ src: "/forest.webp", type: "image" }}
         />
         <DitherImage algorithm="screen" alt="Canyon" src="/canyon.webp" />
-      </>
+      </>,
     );
     expect(view.getByRole("img", { name: "Forest" })).toBeVisible();
     expect(view.getByRole("img", { name: "Canyon" })).toBeVisible();
@@ -42,22 +42,22 @@ describe("Light stage without WebGL2", () => {
       const { container, getByRole } = render(
         <Component data-stage="surface" className="rounded-xl">
           <button type="button">Open</button>
-        </Component>
+        </Component>,
       );
       expect(container.querySelector("[data-stage=surface]")).toHaveClass(
-        "rounded-xl"
+        "rounded-xl",
       );
       expect(getByRole("button", { name: "Open" })).toBeVisible();
       expect(container.querySelector("canvas")?.parentElement).toHaveAttribute(
         "aria-hidden",
-        "true"
+        "true",
       );
       expect(await axe(container)).toHaveNoViolations();
     });
   }
   it("keeps a labelled still when toggling a print", () => {
     const view = render(
-      <GlyphBloom alt="Surf" src="/surf.webp" printed={false} />
+      <GlyphBloom alt="Surf" src="/surf.webp" printed={false} />,
     );
     const image = view.getByRole("img", { name: "Surf" });
     view.rerender(<GlyphBloom alt="Surf" src="/surf.webp" printed />);

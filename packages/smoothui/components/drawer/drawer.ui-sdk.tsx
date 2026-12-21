@@ -57,10 +57,6 @@ export interface DrawerProps {
   trigger?: ReactNode;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Thin Base UI wrappers                                              */
-/* ------------------------------------------------------------------ */
-
 const DrawerRoot = DrawerPrimitiveRoot;
 
 const DrawerTrigger = ({
@@ -82,7 +78,7 @@ const DrawerOverlay = ({
   <DrawerPrimitiveBackdrop
     className={cn(
       "fixed inset-0 z-50 bg-black/50 opacity-[var(--drawer-dim,1)] transition-opacity duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0",
-      className
+      className,
     )}
     data-slot="drawer-overlay"
     {...props}
@@ -103,7 +99,7 @@ const DrawerContent = ({
         side === "left" || side === "right"
           ? "h-full max-h-none w-sm max-w-[90vw]"
           : "w-full",
-        className
+        className,
       )}
       data-slot="drawer-content"
       {...props}
@@ -126,7 +122,7 @@ const DrawerHeader = ({ className, ...props }: ComponentProps<"div">) => (
   <div
     className={cn(
       "flex flex-col gap-0.5 p-4 md:gap-1.5 md:text-left",
-      className
+      className,
     )}
     data-slot="drawer-header"
     {...props}
@@ -244,7 +240,7 @@ export default function Drawer({
       }
       onOpenChange?.(next);
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange],
   );
 
   return (

@@ -111,13 +111,13 @@ function zoom(container: HTMLElement) {
   return Number(
     container
       .querySelector('[data-slot="choropleth-camera"]')
-      ?.getAttribute("data-zoom")
+      ?.getAttribute("data-zoom"),
   );
 }
 
 function regionPath(container: HTMLElement, key: string) {
   const node = container.querySelector(
-    `[data-mark="feature"][data-feature-key="${key}"]`
+    `[data-mark="feature"][data-feature-key="${key}"]`,
   );
   if (!node) {
     throw new Error(`no region ${key}`);
@@ -137,7 +137,7 @@ function plotSvg(container: HTMLElement) {
 
 function marker(container: HTMLElement, label: string) {
   const node = container.querySelector(
-    `[data-mark="marker"][data-label="${label}"]`
+    `[data-mark="marker"][data-label="${label}"]`,
   );
   if (!node) {
     throw new Error(`no marker ${label}`);
@@ -146,7 +146,7 @@ function marker(container: HTMLElement, label: string) {
 }
 
 function MapChart(
-  props: Partial<ChoroplethChartProps> & { children?: React.ReactNode }
+  props: Partial<ChoroplethChartProps> & { children?: React.ReactNode },
 ) {
   const { children, ...rest } = props;
   return (
@@ -202,19 +202,19 @@ describe("ChoroplethChart rendering", () => {
     expect(screen.getByText("Four regions")).toBeInTheDocument();
     expect(container.querySelectorAll('[data-mark="feature"]')).toHaveLength(4);
     expect(
-      container.querySelectorAll('[data-mark="feature-pattern"]')
+      container.querySelectorAll('[data-mark="feature-pattern"]'),
     ).toHaveLength(1);
     expect(
-      container.querySelector('[data-slot="choropleth-graticule"]')
+      container.querySelector('[data-slot="choropleth-graticule"]'),
     ).toHaveAttribute("d", expect.stringMatching(/^M/));
     expect(
-      container.querySelector('[data-slot="choropleth-background"]')
+      container.querySelector('[data-slot="choropleth-background"]'),
     ).not.toBeNull();
     expect(screen.getByText("Capital")).toBeInTheDocument();
     expect(container.querySelector("filter")).not.toBeNull();
     // Gamma has no value: muted track colour. Alpha is the lowest value.
     expect(regionPath(container, "feature-2").getAttribute("fill")).not.toBe(
-      regionPath(container, "a").getAttribute("fill")
+      regionPath(container, "a").getAttribute("fill"),
     );
     expect(zoom(container)).toBe(1);
     expect(await axe(container)).toHaveNoViolations();
@@ -222,21 +222,21 @@ describe("ChoroplethChart rendering", () => {
 
   it("is a static image when not interactive", () => {
     const { container } = render(
-      <MapChart aria-label="Sales" interactive={false} />
+      <MapChart aria-label="Sales" interactive={false} />,
     );
     const img = screen.getByRole("img", { name: "Sales" });
     expect(img).not.toHaveAttribute("tabindex");
     expect(img).not.toHaveAttribute("aria-describedby");
     expect(live(container)).toBe("");
     expect(
-      container.querySelector('[data-slot="choropleth-backdrop"]')
+      container.querySelector('[data-slot="choropleth-backdrop"]'),
     ).toBeNull();
   });
 
   it("shows loading, empty and error states", () => {
     const onRetry = vi.fn();
     const { rerender } = render(
-      <MapChart loadingLabel="Loading map" status="loading" />
+      <MapChart loadingLabel="Loading map" status="loading" />,
     );
     expect(screen.getByText("Loading map")).toBeInTheDocument();
     rerender(<MapChart status="empty" />);
@@ -251,7 +251,7 @@ describe("ChoroplethChart rendering", () => {
       <MapChart
         data={{ type: "FeatureCollection" } as ChoroplethFeatureCollection}
         messages={{ map: "Mapa" }}
-      />
+      />,
     );
     const g = group(container);
     expect(g).toHaveAttribute("aria-label", "Mapa");
@@ -271,7 +271,7 @@ describe("ChoroplethChart rendering", () => {
         translate={[100, 100]}
       >
         <ChoroplethFeature fill="chart-3" strokeWidth={1} stroke="comparison" />
-      </MapChart>
+      </MapChart>,
     );
     expect(zoom(container)).toBe(2);
     const path = regionPath(container, "a");
@@ -288,7 +288,7 @@ describe("ChoroplethChart rendering", () => {
           getFeatureFill={(_, index) => (index === 1 ? "url(#dither)" : null)}
         />
         <ChoroplethFeature fill="url(#other)" />
-      </MapChart>
+      </MapChart>,
     );
     const paths = container.querySelectorAll('[data-mark="feature"]');
     expect(paths[0]).toHaveAttribute("fill", chartColorVar("chart-2"));
@@ -301,7 +301,7 @@ describe("ChoroplethChart rendering", () => {
 describe("ChoroplethChart keyboard", () => {
   it("moves between regions and announces them", () => {
     const { container } = render(
-      <MapChart valueFormat={{ maximumFractionDigits: 0 }} />
+      <MapChart valueFormat={{ maximumFractionDigits: 0 }} />,
     );
     const g = group(container);
     fireEvent.keyDown(g, { key: "Home" });
@@ -319,7 +319,7 @@ describe("ChoroplethChart keyboard", () => {
     // Keyboard tooltip sits at the region's centroid.
     fireEvent.keyDown(g, { key: "Home" });
     expect(
-      container.querySelector('[data-slot="choropleth-tooltip"]')
+      container.querySelector('[data-slot="choropleth-tooltip"]'),
     ).toHaveTextContent("Alpha");
     fireEvent.keyDown(g, { key: "Escape" });
     expect(live(container)).toBe("");
@@ -339,7 +339,7 @@ describe("ChoroplethChart keyboard", () => {
     expect(zoom(container)).toBeGreaterThan(1);
     // Graticule hides while focused.
     expect(
-      container.querySelector('[data-slot="choropleth-graticule"]')
+      container.querySelector('[data-slot="choropleth-graticule"]'),
     ).toHaveAttribute("opacity", "0");
     fireEvent.keyDown(g, { key: " " });
     expect(zoom(container)).toBe(1);
@@ -379,7 +379,9 @@ describe("ChoroplethChart keyboard", () => {
 describe("ChoroplethChart pointer", () => {
   it("shows the tooltip for the hovered region", () => {
     const { container } = render(
-      <MapChart getFeatureName={(f) => `Region ${f.properties?.name ?? "?"}`} />
+      <MapChart
+        getFeatureName={(f) => `Region ${f.properties?.name ?? "?"}`}
+      />,
     );
     const alpha = regionPath(container, "a");
     fireEvent.pointerMove(alpha, { clientX: 40, clientY: 40 });
@@ -391,14 +393,14 @@ describe("ChoroplethChart pointer", () => {
     // Others fade.
     expect(regionPath(container, "b").parentElement).toHaveAttribute(
       "opacity",
-      "0.4"
+      "0.4",
     );
     fireEvent.pointerMove(regionPath(container, "feature-2"), {
       clientX: 590,
       clientY: 330,
     });
     expect(
-      container.querySelector('[data-slot="choropleth-tooltip"]')
+      container.querySelector('[data-slot="choropleth-tooltip"]'),
     ).toHaveTextContent("No data");
     fireEvent.pointerLeave(regionPath(container, "feature-2"));
     expect(live(container)).toBe("");
@@ -416,7 +418,7 @@ describe("ChoroplethChart pointer", () => {
           hideDelay={60}
           valueLabel="Sales"
         />
-      </MapChart>
+      </MapChart>,
     );
     const alpha = regionPath(container, "a");
     fireEvent.pointerMove(alpha, { clientX: 10, clientY: 10 });
@@ -442,7 +444,7 @@ describe("ChoroplethChart pointer", () => {
             </span>
           )}
         />
-      </MapChart>
+      </MapChart>,
     );
     fireEvent.pointerMove(regionPath(container, "b"));
     expect(screen.getByText("Beta=30")).toBeInTheDocument();
@@ -464,7 +466,7 @@ describe("ChoroplethChart pointer", () => {
     fireEvent.click(regionPath(container, "b"));
     expect(zoom(container)).toBeGreaterThan(1);
     const backdrop = container.querySelector(
-      '[data-slot="choropleth-backdrop"]'
+      '[data-slot="choropleth-backdrop"]',
     );
     if (!backdrop) {
       throw new Error("no backdrop");
@@ -487,7 +489,7 @@ describe("ChoroplethChart pointer", () => {
     const capital = marker(container, "Capital");
     fireEvent.pointerMove(capital);
     expect(
-      container.querySelector('[data-slot="choropleth-tooltip"]')
+      container.querySelector('[data-slot="choropleth-tooltip"]'),
     ).toHaveTextContent("Capital");
     fireEvent.pointerLeave(capital);
     fireEvent.click(capital);
@@ -524,7 +526,7 @@ describe("ChoroplethChart pointer", () => {
     fireEvent.pointerMove(svg, { clientX: 30, clientY: 10 });
     fireEvent.pointerCancel(svg);
     const backdrop = container.querySelector(
-      '[data-slot="choropleth-backdrop"]'
+      '[data-slot="choropleth-backdrop"]',
     );
     if (backdrop) {
       fireEvent.click(backdrop);
@@ -554,7 +556,7 @@ describe("ChoroplethChart camera flights and perspective", () => {
       <MapChart
         clickToZoom
         zoomTransition={{ duration: 30, ease: [0, 0, 1, 1] }}
-      />
+      />,
     );
     fireEvent.click(regionPath(container, "a"));
     await waitFor(() => expect(zoom(container)).toBeGreaterThan(2));
@@ -580,10 +582,10 @@ describe("ChoroplethChart camera flights and perspective", () => {
           edgeFade: 10,
           overview: { tilt: 10, view: "pointer" },
         }}
-      />
+      />,
     );
     const stage = container.querySelector<HTMLElement>(
-      '[style*="perspective"]'
+      '[style*="perspective"]',
     );
     expect(stage?.style.perspective).toBe("900px");
     const svg = plotSvg(container);
@@ -599,12 +601,12 @@ describe("ChoroplethChart camera flights and perspective", () => {
             focus: { tilt: 5, view, yaw: 10 },
             overview: { view },
           }}
-        />
+        />,
       );
       expect(zoom(container)).toBeGreaterThan(1);
     }
     rerender(
-      <MapChart clickToZoom perspective={{ focus: { view: "auto" } }} />
+      <MapChart clickToZoom perspective={{ focus: { view: "auto" } }} />,
     );
     fireEvent.click(regionPath(container, "a"));
     rerender(<MapChart clickToZoom perspective={{}} />);
@@ -618,7 +620,7 @@ describe("ChoroplethDotGrid", () => {
       <MapChart clickToZoom>
         <ChoroplethDotGrid gap={6} />
         <ChoroplethTooltip />
-      </MapChart>
+      </MapChart>,
     );
     const land = container.querySelectorAll('[data-mark="feature-dots"]');
     expect(land.length).toBeGreaterThanOrEqual(3);
@@ -631,7 +633,7 @@ describe("ChoroplethDotGrid", () => {
     expect(zoom(container)).toBeGreaterThan(1);
     expect(container.querySelector('[data-mark="ocean-dots"]')).toHaveAttribute(
       "opacity",
-      "0"
+      "0",
     );
   });
 
@@ -645,7 +647,7 @@ describe("ChoroplethDotGrid", () => {
           lattice="square"
           showOcean={false}
         />
-      </MapChart>
+      </MapChart>,
     );
     expect(container.querySelector('[data-mark="ocean-dots"]')).toBeNull();
     expect(container.querySelector("mask")).toBeNull();
@@ -657,10 +659,10 @@ describe("ChoroplethDotGrid", () => {
           getFeatureColor={() => "chart-4"}
           hideOceanOnFocus={false}
         />
-      </MapChart>
+      </MapChart>,
     );
     expect(
-      container.querySelector('[data-mark="feature-dots"]')
+      container.querySelector('[data-mark="feature-dots"]'),
     ).toHaveAttribute("fill", chartColorVar("chart-4"));
   });
 });
@@ -683,7 +685,7 @@ describe("ChoroplethMarker", () => {
         />
         <ChoroplethMarker coordinates={[0, 90]} label="Pole" />
         <ChoroplethMarker coordinates={[Number.NaN, 0]} label="Nowhere" />
-      </MapChart>
+      </MapChart>,
     );
     const markers = container.querySelectorAll('[data-mark="marker"]');
     expect([...markers].map((m) => m.getAttribute("data-label"))).toEqual([
@@ -704,7 +706,7 @@ describe("ChoroplethMarker", () => {
         <ChoroplethMarker coordinates={[5, 5]} label="Hover" />
         <ChoroplethMarker coordinates={[25, 5]} label="Always" pulse="always" />
         <ChoroplethMarker coordinates={[15, 5]} label="Never" pulse="none" />
-      </MapChart>
+      </MapChart>,
     );
     const pulses = () =>
       container.querySelectorAll('[data-slot="choropleth-marker-pulse"]')
@@ -730,7 +732,7 @@ describe("Choropleth context helpers", () => {
       <MapChart zoomEnabled>
         <ChoroplethFeature />
         <Driver />
-      </MapChart>
+      </MapChart>,
     );
     const camera = () => {
       if (!api) {
@@ -769,7 +771,7 @@ describe("Choropleth context helpers", () => {
     render(
       <MapChart>
         <Probe />
-      </MapChart>
+      </MapChart>,
     );
     expect(colors[0]).not.toContain("color-mix");
     expect(colors[1]).toContain("12%");
@@ -784,7 +786,7 @@ describe("Choropleth context helpers", () => {
     expect(choroplethLayerOf(<div />)).toBe("camera");
     expect(choroplethLayerOf(<ChoroplethBackground />)).toBe("background");
     expect(() => renderHook(() => useChoropleth())).toThrow(
-      "Choropleth parts must be rendered inside ChoroplethChart."
+      "Choropleth parts must be rendered inside ChoroplethChart.",
     );
   });
 });
@@ -794,7 +796,7 @@ describe("useAutoPlayLimit", () => {
     vi.useFakeTimers();
     const { result, rerender } = renderHook(
       ({ active, key }) => useAutoPlayLimit(active, key),
-      { initialProps: { active: true, key: "a" } }
+      { initialProps: { active: true, key: "a" } },
     );
     act(() => {
       vi.advanceTimersByTime(AUTO_PLAY_LIMIT_MS);

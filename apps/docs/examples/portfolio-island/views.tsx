@@ -323,7 +323,7 @@ export function SoundView() {
       <Tile
         className={cn(
           "size-9 transition-opacity duration-300",
-          !enabled && "opacity-60"
+          !enabled && "opacity-60",
         )}
       >
         <motion.span

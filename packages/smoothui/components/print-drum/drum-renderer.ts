@@ -25,7 +25,7 @@ export function mountDrum(
   element: HTMLCanvasElement,
   host: HTMLElement,
   items: readonly PrintDrumItem[],
-  notify: (ready: boolean) => void
+  notify: (ready: boolean) => void,
 ) {
   const renderer = new WebGLRenderer({
     alpha: true,
@@ -59,7 +59,7 @@ export function mountDrum(
       1,
       true,
       panel * i - arc / 2,
-      arc
+      arc,
     );
     const material = new MeshBasicMaterial({
       side: DoubleSide,
@@ -96,7 +96,7 @@ export function mountDrum(
         if (active) {
           notify(false);
         }
-      }
+      },
     );
     map.colorSpace = SRGBColorSpace;
     map.anisotropy = Math.min(6, renderer.capabilities.getMaxAnisotropy());

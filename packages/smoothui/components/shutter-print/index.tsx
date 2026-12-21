@@ -48,7 +48,7 @@ export default function ShutterPrint({
       className={cn(
         "focus-ring perspective-midrange relative isolate shrink-0 cursor-pointer select-none outline-none disabled:cursor-not-allowed disabled:opacity-50",
         "flex aspect-[4/3] w-72 max-w-full rounded-xl shadow-lg",
-        className
+        className,
       )}
     >
       {slats.map((k) => (
@@ -63,7 +63,7 @@ export default function ShutterPrint({
               key={side === 0 ? "front" : "back"}
               className={cn(
                 "backface-hidden absolute inset-0 overflow-hidden",
-                side === 1 && "rotate-y-180"
+                side === 1 && "rotate-y-180",
               )}
             >
               <img

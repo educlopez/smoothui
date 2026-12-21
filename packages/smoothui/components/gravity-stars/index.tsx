@@ -254,7 +254,7 @@ const paintSprite = (sprite: HTMLCanvasElement, color: Rgb) => {
     0,
     center,
     center,
-    center
+    center,
   );
   gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
   gradient.addColorStop(0.06, `rgba(${r}, ${g}, ${b}, 0.95)`);
@@ -274,20 +274,20 @@ const paintSprite = (sprite: HTMLCanvasElement, color: Rgb) => {
 const paintSprites = (
   sprites: HTMLCanvasElement[],
   palette: Palette,
-  tint: number
+  tint: number,
 ) => {
   const last = Math.max(sprites.length - 1, 1);
   for (let level = 0; level < sprites.length; level++) {
     const ramp = level / last;
     const color: Rgb = [
       Math.round(
-        mix(palette.base[0], mix(palette.cool[0], palette.warm[0], ramp), tint)
+        mix(palette.base[0], mix(palette.cool[0], palette.warm[0], ramp), tint),
       ),
       Math.round(
-        mix(palette.base[1], mix(palette.cool[1], palette.warm[1], ramp), tint)
+        mix(palette.base[1], mix(palette.cool[1], palette.warm[1], ramp), tint),
       ),
       Math.round(
-        mix(palette.base[2], mix(palette.cool[2], palette.warm[2], ramp), tint)
+        mix(palette.base[2], mix(palette.cool[2], palette.warm[2], ramp), tint),
       ),
     ];
     paintSprite(sprites[level], color);
@@ -302,7 +302,7 @@ const samePalette = (a: Palette, b: Palette) =>
   a.warm[0] === b.warm[0];
 
 const createStarController = (
-  canvas: HTMLCanvasElement
+  canvas: HTMLCanvasElement,
 ): StarController | null => {
   const context = canvas.getContext("2d");
   if (!context) {
@@ -494,7 +494,7 @@ const createStarController = (
     const strength =
       Math.min(
         (settings.gravity * POINTER_ACCEL * pull) / (softened * softened),
-        MAX_ACCEL
+        MAX_ACCEL,
       ) *
       fade *
       fade;
@@ -568,7 +568,7 @@ const createStarController = (
         LINE_DEPTH_FLOOR + ((depth[a] + depth[b]) / 2) * LINE_DEPTH_GAIN;
       const level = Math.min(
         LINE_LEVELS - 1,
-        Math.floor(closeness * depthWeight * LINE_LEVELS)
+        Math.floor(closeness * depthWeight * LINE_LEVELS),
       );
       const offset = segmentTotal * 4;
       segments[offset] = posX[a];
@@ -663,7 +663,7 @@ const createStarController = (
         posX[i] - halo,
         posY[i] - halo,
         halo * 2,
-        halo * 2
+        halo * 2,
       );
     }
     context.globalAlpha = 1;
@@ -841,7 +841,7 @@ const GravityStars = ({
     }
     const [base, cool, warm] = resolveCssColors(
       [color, TINT_COOL, TINT_WARM],
-      host
+      host,
     );
     setPalette({
       base: base ?? FALLBACK_BASE,
@@ -958,7 +958,7 @@ const GravityStars = ({
       controllerRef.current?.setPointer(
         event.clientX - rect.left,
         event.clientY - rect.top,
-        true
+        true,
       );
     };
     const handleLeave = () => {

@@ -51,7 +51,7 @@ const buildSpend = (seed: number) =>
   CATEGORIES.map((label, index) => ({
     label,
     value: Math.round(
-      BASE_SPEND[index] * (1 + Math.sin((index + 1) * 1.9 + seed * 2.7) * 0.22)
+      BASE_SPEND[index] * (1 + Math.sin((index + 1) * 1.9 + seed * 2.7) * 0.22),
     ),
   }));
 

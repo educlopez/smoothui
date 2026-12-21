@@ -144,7 +144,7 @@ export function FooterWordmark({ wide = false }: { wide?: boolean } = {}) {
         (height +
           metrics.actualBoundingBoxAscent -
           metrics.actualBoundingBoxDescent) /
-          2
+          2,
       );
 
       const { data } = mask.getImageData(0, 0, width, height);
@@ -247,7 +247,7 @@ export function FooterWordmark({ wide = false }: { wide?: boolean } = {}) {
       aria-hidden="true"
       className={cn(
         "relative z-10 mx-auto w-full select-none overflow-hidden",
-        !wide && "max-w-7xl"
+        !wide && "max-w-7xl",
       )}
       data-footer-wordmark
       ref={hostRef}
@@ -257,7 +257,7 @@ export function FooterWordmark({ wide = false }: { wide?: boolean } = {}) {
           "text-center font-allo-wordmark text-foreground/20 leading-none [[data-ready=true]>&]:text-transparent",
           wide
             ? "text-[clamp(2.8rem,20.5vw,25rem)]"
-            : "text-[clamp(2.8rem,15.2vw,12rem)]"
+            : "text-[clamp(2.8rem,15.2vw,12rem)]",
         )}
         ref={markRef}
       >

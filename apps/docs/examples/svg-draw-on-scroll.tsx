@@ -1,30 +1,36 @@
 "use client";
 
 import SvgDrawOnScroll from "@repo/smoothui/components/svg-draw-on-scroll";
-import { ArrowDown } from "lucide-react";
 import { useRef } from "react";
 
 const SIGNATURE_PATH =
   "M5,60 C20,10 35,90 50,50 C65,10 75,90 95,55 C105,40 110,60 95,60";
 
+export const fullCanvas = true;
+
 export default function SvgDrawOnScrollDemo() {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLElement>(null);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl border border-foreground/12 bg-background">
-      <div
+    <div className="relative w-full overflow-clip">
+      <section
         // `relative` is load-bearing: Motion walks `offsetParent` from the
         // target up to the scroll container, so the container has to be one.
         // Without it the offsets are shifted by the panel's distance down the
         // document and the range no longer matches what you see.
-        className="relative h-[500px] overflow-y-auto overscroll-contain"
+        className="focus-ring relative h-[var(--demo-stage-height,24rem)] overflow-y-auto overscroll-contain outline-none focus-visible:ring-inset"
+        aria-label="Scroll to draw the line"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to focus the independently scrolling demo surface.
+        tabIndex={0}
         ref={scrollRef}
       >
         {/* Lead-in sized so the stroke is still at zero when the panel is at
             rest, and tall enough that the whole ["start 0.9", "end 0.6"] range
             fits inside the available scroll — the line now finishes drawing
             while the artwork is still mid-panel, not on its way out. */}
-        <div className="flex h-[420px] items-end justify-center px-6 pb-6" />
+        <div className="flex h-[var(--demo-stage-height,24rem)] items-center justify-center px-6">
+          <span className="text-muted-foreground text-xs">Scroll to draw</span>
+        </div>
 
         <div className="px-6">
           <SvgDrawOnScroll
@@ -39,22 +45,8 @@ export default function SvgDrawOnScrollDemo() {
           />
         </div>
 
-        <div className="flex h-[340px] items-start justify-center px-6 pt-10" />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center"
-      >
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground/12 bg-background/90 px-3 py-1 font-medium text-muted-foreground text-xs shadow-black/5 shadow-sm backdrop-blur">
-          <ArrowDown className="size-3.5" />
-          Scroll inside the panel
-        </span>
-      </div>
+        <div className="h-[var(--demo-stage-height,24rem)]" />
+      </section>
     </div>
   );
 }

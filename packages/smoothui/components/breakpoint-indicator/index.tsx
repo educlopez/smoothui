@@ -64,7 +64,7 @@ const readStoredVisibility = (): boolean => {
 
 const getActiveBreakpoint = (
   breakpoints: Breakpoint[],
-  width: number
+  width: number,
 ): { active: Breakpoint; next: Breakpoint | null } => {
   let active: Breakpoint = { min: 0, name: BASE_BREAKPOINT_NAME };
   for (const candidate of breakpoints) {
@@ -97,11 +97,11 @@ export default function BreakpointIndicator({
       [...breakpoints]
         .filter(({ min }) => Number.isFinite(min) && min >= 0)
         .sort((a, b) => a.min - b.min),
-    [breakpoints]
+    [breakpoints],
   );
   const labelSize = Math.max(
     BASE_BREAKPOINT_NAME.length,
-    ...ordered.map(({ name }) => name.length)
+    ...ordered.map(({ name }) => name.length),
   );
 
   useEffect(() => {
@@ -118,7 +118,7 @@ export default function BreakpointIndicator({
       setSize((previous) =>
         previous?.height === height && previous.width === width
           ? previous
-          : { height, width }
+          : { height, width },
       );
     };
 
@@ -191,7 +191,7 @@ export default function BreakpointIndicator({
         "z-50 flex items-center gap-2 rounded-full border border-border bg-card px-2 py-1 font-mono text-foreground text-xs tabular-nums shadow-sm",
         fixed ? "fixed" : "absolute",
         POSITION_CLASSES[position],
-        className
+        className,
       )}
     >
       <span className="sr-only" role="status">

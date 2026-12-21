@@ -69,7 +69,7 @@ export function createPrismPass(gl: WebGLRenderingContext, quad: WebGLBuffer) {
         // Refraction may pull artwork in from outside the visible viewport.
         const margin = Math.max(
           0,
-          Math.min(Math.ceil(w * 0.07), Math.floor((textureLimit - w) / 2))
+          Math.min(Math.ceil(w * 0.07), Math.floor((textureLimit - w) / 2)),
         );
         paddedWidth = w + margin * 2;
         gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -82,14 +82,14 @@ export function createPrismPass(gl: WebGLRenderingContext, quad: WebGLBuffer) {
           0,
           gl.RGBA,
           gl.UNSIGNED_BYTE,
-          null
+          null,
         );
         gl.framebufferTexture2D(
           gl.FRAMEBUFFER,
           gl.COLOR_ATTACHMENT0,
           gl.TEXTURE_2D,
           texture,
-          0
+          0,
         );
         complete =
           gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;

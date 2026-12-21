@@ -218,7 +218,7 @@ function markPath(element: Element): Path2D | null {
       element.x.baseVal.value,
       element.y.baseVal.value,
       element.width.baseVal.value,
-      element.height.baseVal.value
+      element.height.baseVal.value,
     );
     return path;
   }
@@ -228,7 +228,7 @@ function markPath(element: Element): Path2D | null {
       element.cy.baseVal.value,
       element.r.baseVal.value,
       0,
-      Math.PI * 2
+      Math.PI * 2,
     );
     return path;
   }
@@ -240,7 +240,7 @@ function markPath(element: Element): Path2D | null {
       element.ry.baseVal.value,
       0,
       0,
-      Math.PI * 2
+      Math.PI * 2,
     );
     return path;
   }
@@ -303,7 +303,7 @@ function rasterizeMarks(
   selector: string,
   bleed: number,
   dpr: number,
-  colorFor: (element: Element) => string
+  colorFor: (element: Element) => string,
 ) {
   const ctx = canvas.getContext("2d");
   if (!ctx) {
@@ -322,7 +322,7 @@ function drawSourceMarks(
   selector: string,
   bleed: number,
   dpr: number,
-  colorFor: (element: Element) => string
+  colorFor: (element: Element) => string,
 ) {
   for (const element of markShapes(svg, selector)) {
     if (element.closest(KEEP_SELECTOR) || element.closest(HIDDEN_SELECTOR)) {
@@ -340,7 +340,7 @@ function drawSourceMarks(
       dpr * m.c,
       dpr * m.d,
       dpr * (m.e + bleed + dx),
-      dpr * (m.f + bleed + dy)
+      dpr * (m.f + bleed + dy),
     );
     const style = getComputedStyle(element);
     const paint = colorFor(element);
@@ -369,7 +369,7 @@ type DrawableContext = CanvasRenderingContext2D & {
     x: number,
     y: number,
     width: number,
-    height: number
+    height: number,
   ) => void;
 };
 type DrawableCanvas = HTMLCanvasElement & { requestPaint?: () => void };
@@ -412,7 +412,7 @@ function relabelCopyIds(copy: SVGSVGElement) {
       const { localName, value } = attr;
       if (value.includes("url(")) {
         attr.value = value.replace(URL_REF, (whole, id: string) =>
-          ids.has(id) ? `url(#${id}${COPY_SUFFIX})` : whole
+          ids.has(id) ? `url(#${id}${COPY_SUFFIX})` : whole,
         );
       } else if (
         localName === "href" &&
@@ -433,7 +433,7 @@ function relabelCopyIds(copy: SVGSVGElement) {
 function createCaptureSource(
   parent: HTMLElement,
   onPaint: (canvas: HTMLCanvasElement) => void,
-  onFail: () => void
+  onFail: () => void,
 ): CaptureSource | null {
   const input: DrawableCanvas = document.createElement("canvas");
   const ctx: DrawableContext | null = input.getContext("2d");
@@ -549,7 +549,7 @@ function revealFrame(
   now: number,
   front: number | null | undefined,
   bleed: number,
-  linger: number
+  linger: number,
 ): { frontPx: number; lit: number; auto: boolean } {
   let frontPx = -1;
   let lit = 0;
@@ -588,7 +588,7 @@ function sweepFront(
   now: number,
   left: number,
   width: number,
-  band: number
+  band: number,
 ): number | null | undefined {
   if (!sweep) {
     return;
@@ -689,7 +689,7 @@ function ShaderRevealEngine(props: EngineProps) {
       const [r, g, b] = rgb[i];
       map.set(
         role,
-        `color(srgb ${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)})`
+        `color(srgb ${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)})`,
       );
     });
     colorsRef.current = {
@@ -700,7 +700,7 @@ function ShaderRevealEngine(props: EngineProps) {
 
   const readSources = useCallback(
     (): MarkSource[] => (sources ? sources() : [{ dx: 0, dy: 0, svg }]),
-    [sources, svg]
+    [sources, svg],
   );
 
   /** Shows the captured chart in place of the real SVGs, or hands the screen back to them. */
@@ -722,7 +722,7 @@ function ShaderRevealEngine(props: EngineProps) {
         }
       }
     },
-    [readSources, blend]
+    [readSources, blend],
   );
 
   const rebuildMask = useCallback(() => {
@@ -743,7 +743,7 @@ function ShaderRevealEngine(props: EngineProps) {
       selector,
       bleed,
       dpr,
-      (el) => roleMap.get(seriesColorFor(el)) ?? "transparent"
+      (el) => roleMap.get(seriesColorFor(el)) ?? "transparent",
     );
     renderer.setMask(mask);
   }, [readSources, selector, bleed, dpr, cssWidth, cssHeight, seriesColorFor]);
@@ -866,7 +866,7 @@ function ShaderRevealEngine(props: EngineProps) {
       effect,
       series,
       fxKey,
-    ]
+    ],
   );
 
   const kick = useCallback(() => {
@@ -938,7 +938,7 @@ function ShaderRevealEngine(props: EngineProps) {
         readyRef.current = true;
         kickRef.current();
       },
-      release
+      release,
     );
     captureRef.current = source;
     dirtyRef.current = true;
@@ -959,7 +959,7 @@ function ShaderRevealEngine(props: EngineProps) {
             r.type === "attributes" &&
             r.attributeName === "style" &&
             svgs.includes(r.target as SVGSVGElement)
-          )
+          ),
       );
       if (changed) {
         dirtyRef.current = true;
@@ -1022,7 +1022,7 @@ function ShaderRevealEngine(props: EngineProps) {
           draw(performance.now());
         }
       }),
-    [readColors, rebuildMask, draw, still]
+    [readColors, rebuildMask, draw, still],
   );
 
   useEffect(() => {
@@ -1078,7 +1078,7 @@ function ShaderRevealEngine(props: EngineProps) {
         width: cssWidth,
       }}
     />,
-    target
+    target,
   );
 }
 
@@ -1097,7 +1097,7 @@ function selectorFor(base: string, affect: ShaderRevealSharedProps["affect"]) {
 }
 
 function frontOf(
-  chart: NonNullable<ReturnType<typeof useOptionalChart>> | null
+  chart: NonNullable<ReturnType<typeof useOptionalChart>> | null,
 ): number | null | undefined {
   if (!chart) {
     return;
@@ -1129,7 +1129,7 @@ const ANDROID = /Android/i;
 /** Whether this reveal draws through capture: requested or automatic, supported, and not a frozen `still` frame. */
 function resolveCapture(
   mode: ShaderRevealSharedProps["mode"],
-  still: number | undefined
+  still: number | undefined,
 ): boolean {
   if (mode === "overlay" || still !== undefined || !supportsHtmlInCanvas()) {
     return false;
@@ -1167,12 +1167,12 @@ function CartesianShaderReveal({
     const svg = anchorRef.current?.ownerSVGElement ?? null;
     const host =
       (anchorRef.current?.closest(
-        '[data-slot="chart"]'
+        '[data-slot="chart"]',
       ) as HTMLElement | null) ?? null;
     setNodes((prev) =>
       svg && host && (prev?.svg !== svg || prev?.host !== host)
         ? { host, svg }
-        : prev
+        : prev,
     );
   }, []);
 
@@ -1184,14 +1184,14 @@ function CartesianShaderReveal({
 
   const seriesRoles = useMemo(
     () => new Map(chart?.series.map((s) => [s.key, s.color] as const) ?? []),
-    [chart?.series]
+    [chart?.series],
   );
   const seriesColorFor = useCallback(
     (element: Element): ChartColor => {
       const key = element.closest("[data-series]")?.getAttribute("data-series");
       return (key && seriesRoles.get(key)) || "chart-1";
     },
-    [seriesRoles]
+    [seriesRoles],
   );
   const onUnavailable = useCallback(() => setUnavailable(true), []);
 
@@ -1251,7 +1251,7 @@ export function ChartShaderReveal(props: ChartShaderRevealProps) {
 export const SHADER_REVEAL_MARKS = ["[data-mark]", "[data-chart-mark]"]
   .map(
     (base) =>
-      `${base}:not([data-mark*="label"]):not([data-mark*="tick"]):not([data-mark*="axis"]):not([data-mark*="grid"]):not([data-mark*="level"]):not([data-mark*="track"]):not([data-mark^="ghost"]):not([data-mark*="legend"]):not([data-mark*="separator"]):not([data-mark*="weekend"]):not([data-mark*="deadline"]):not([data-mark*="scrubber"]):not([data-mark^="ocean"]):not([data-mark="notch"]):not([data-mark="center-disc"])`
+      `${base}:not([data-mark*="label"]):not([data-mark*="tick"]):not([data-mark*="axis"]):not([data-mark*="grid"]):not([data-mark*="level"]):not([data-mark*="track"]):not([data-mark^="ghost"]):not([data-mark*="legend"]):not([data-mark*="separator"]):not([data-mark*="weekend"]):not([data-mark*="deadline"]):not([data-mark*="scrubber"]):not([data-mark^="ocean"]):not([data-mark="notch"]):not([data-mark="center-disc"])`,
   )
   .concat('[data-mark="notch"][data-lit="true"]')
   .join(", ");
@@ -1325,7 +1325,7 @@ function containingBlock(from: HTMLElement): HTMLElement | null {
 /** Where the generic reveal draws: the chart's SVG with the most marks, its parent and the offset between them. */
 function locateNodes(
   anchor: Element,
-  selector: string
+  selector: string,
 ): ShaderRevealNodes | null {
   const host =
     (anchor.closest('[data-slot="chart"]') as HTMLElement | null) ??
@@ -1339,7 +1339,7 @@ function locateNodes(
   const svgs = [...scope.querySelectorAll("svg")].filter(
     (candidate) =>
       !candidate.parentElement?.closest("svg") &&
-      markShapes(candidate, selector).length > 0
+      markShapes(candidate, selector).length > 0,
   );
   if (svgs.length === 0 && own) {
     svgs.push(own);

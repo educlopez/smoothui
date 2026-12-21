@@ -18,7 +18,7 @@ export type RadialCurveName = "catmullRom" | "basis" | "linear";
 /** The open or closed d3 curve for a name; a factory passes through unchanged. */
 export function radialCurve(
   curve: RadialCurveName | CurveFactory | undefined,
-  closed: boolean
+  closed: boolean,
 ): CurveFactory {
   if (typeof curve === "function") {
     return curve;
@@ -35,7 +35,7 @@ export function radialCurve(
 /** True when every bin of a full circle has a value, so a line can close its loop. */
 export function everyBinHasValue(
   chart: RadialChartContextValue,
-  key: string
+  key: string,
 ): boolean {
   return (
     chart.fullCircle &&
@@ -51,7 +51,7 @@ export function everyBinHasValue(
 export function radialValueAtAngle(
   chart: RadialChartContextValue,
   key: string,
-  angle: number
+  angle: number,
 ): number | null {
   const n = chart.binCount;
   if (n === 0) {

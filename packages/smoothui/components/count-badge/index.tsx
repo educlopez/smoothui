@@ -138,7 +138,7 @@ const CountBadge = ({
             getBadgeClasses(),
             positionClasses[position],
             variant === "status" && "ring-2 ring-background",
-            className
+            className,
           )}
           exit={
             shouldReduceMotion
@@ -167,7 +167,7 @@ const CountBadge = ({
               aria-hidden="true"
               className={cn(
                 "absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping motion-reduce:hidden",
-                getBackgroundColor()
+                getBackgroundColor(),
               )}
             />
           ) : null}

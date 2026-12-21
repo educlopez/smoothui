@@ -162,14 +162,14 @@ const addPathMapping = (
   mappings: Map<string, PathMapping>,
   pattern: string,
   target: string,
-  item: string
+  item: string,
 ): void => {
   const existing = mappings.get(pattern);
   if (existing && existing.target !== target) {
     throw new Error(
       `Conflicting path mapping for "${pattern}": ` +
         `"${existing.item}" resolves to "${existing.target}", ` +
-        `but "${item}" resolves to "${target}"`
+        `but "${item}" resolves to "${target}"`,
     );
   }
   if (!existing) {
@@ -183,7 +183,7 @@ const addExportedSubpathMappings = (
   content: string,
   item: string,
   itemDir: string,
-  filePath: string
+  filePath: string,
 ): void => {
   for (const { fileName: specifier } of preProcessFile(content).importedFiles) {
     if (
@@ -202,14 +202,14 @@ const addExportedSubpathMappings = (
         module: ModuleKind.ESNext,
         moduleResolution: ModuleResolutionKind.Bundler,
       },
-      sys
+      sys,
     );
     if (resolvedModule) {
       addPathMapping(
         mappings,
         specifier,
         resolvedModule.resolvedFileName,
-        item
+        item,
       );
     }
   }
@@ -217,7 +217,7 @@ const addExportedSubpathMappings = (
 
 const mappingsAreCompatible = (
   left: Map<string, PathMapping>,
-  right: Map<string, PathMapping>
+  right: Map<string, PathMapping>,
 ): boolean => {
   for (const [pattern, mapping] of right) {
     const existing = left.get(pattern);
@@ -232,10 +232,10 @@ const assignTypecheckGroup = (
   groups: TypecheckGroup[],
   item: string,
   files: string[],
-  mappings: Map<string, PathMapping>
+  mappings: Map<string, PathMapping>,
 ): void => {
   let group = groups.find((candidate) =>
-    mappingsAreCompatible(candidate.mappings, mappings)
+    mappingsAreCompatible(candidate.mappings, mappings),
   );
   if (!group) {
     group = { files: new Set(), items: [], mappings: new Map() };
@@ -282,7 +282,7 @@ const main = async () => {
         }
         const name = packageMapping?.get(slug) ?? slug;
         return { item: result?.item ?? (await getPackage(name)), name };
-      })
+      }),
     );
 
     for (const resolved of resolvedPackages) {
@@ -345,7 +345,7 @@ const main = async () => {
             content,
             name,
             itemDir,
-            file.path
+            file.path,
           );
           itemFiles.push(join("src", file.target ?? file.path));
         }
@@ -370,24 +370,24 @@ const main = async () => {
     // making: the installer really will have them.
     writeFileSync(
       join(project, "src/ambient.d.ts"),
-      'declare module "@/components/ui/*";\n'
+      'declare module "@/components/ui/*";\n',
     );
 
     console.log(`Wrote ${written} files from ${items} items`);
     if (skipped.length > 0) {
       console.error(
-        `Skipped ${skipped.length} items whose deps are not installed in the workspace:`
+        `Skipped ${skipped.length} items whose deps are not installed in the workspace:`,
       );
       for (const entry of skipped) {
         console.error(`  ${entry}`);
       }
       throw new Error(
-        "Install verification must cover every registry item with files"
+        "Install verification must cover every registry item with files",
       );
     }
 
     console.log(
-      `Typechecking ${items} items in ${typecheckGroups.length} dependency-compatible groups`
+      `Typechecking ${items} items in ${typecheckGroups.length} dependency-compatible groups`,
     );
     const tsc = join(REPO_ROOT, "node_modules/.bin/tsc");
     let errorCount = 0;
@@ -409,7 +409,7 @@ const main = async () => {
                       ...sdkMappings,
                       ...group.mappings,
                     ]),
-                  ].map(([pattern, mapping]) => [pattern, [mapping.target]])
+                  ].map(([pattern, mapping]) => [pattern, [mapping.target]]),
                 ),
               },
             },
@@ -421,8 +421,8 @@ const main = async () => {
             ],
           },
           null,
-          2
-        )
+          2,
+        ),
       );
 
       const result = run(tsc, ["--noEmit", "-p", configName], project);
@@ -436,7 +436,7 @@ const main = async () => {
         console.log(
           (errors.length > 0 ? errors : result.output.split("\n"))
             .slice(0, 40)
-            .join("\n")
+            .join("\n"),
         );
       }
     }
@@ -444,7 +444,7 @@ const main = async () => {
     if (failedGroups > 0) {
       const groupLabel = failedGroups === 1 ? "group" : "groups";
       console.log(
-        `\nInstall typecheck FAILED: ${failedGroups} ${groupLabel} failed (${errorCount} TypeScript errors parsed)`
+        `\nInstall typecheck FAILED: ${failedGroups} ${groupLabel} failed (${errorCount} TypeScript errors parsed)`,
       );
       process.exitCode = 1;
       return;

@@ -75,7 +75,7 @@ function mount(
   initial: Settings,
   blendWithPage: boolean,
   interactionTarget: HTMLElement | null,
-  rotation: WaveRotation
+  rotation: WaveRotation,
 ) {
   let settings = initial;
   const gl = canvas.getContext("webgl2", {
@@ -179,7 +179,7 @@ function mount(
           gl.TRIANGLE_STRIP,
           0,
           4,
-          Math.round(32_000 * settings.density * Math.min(1, aspect))
+          Math.round(32_000 * settings.density * Math.min(1, aspect)),
         );
       }
     }
@@ -205,7 +205,7 @@ function mount(
       2,
       Math.max(devicePixelRatio, 1200 / h),
       Math.sqrt(4_250_000 / (w * h)),
-      4096 / Math.max(w, h)
+      4096 / Math.max(w, h),
     );
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
@@ -267,7 +267,7 @@ function mount(
       [x, y] = location;
       target = (x / aspect) * 0.17;
     },
-    options
+    options,
   );
   targetElement.addEventListener("pointerleave", leave, options);
   targetElement.addEventListener("pointercancel", leave, options);
@@ -278,7 +278,7 @@ function mount(
       (e) => {
         press = [e.clientX, e.clientY];
       },
-      options
+      options,
     );
   }
   if (!interactionTarget) {
@@ -302,7 +302,7 @@ function mount(
         }
       }
     },
-    options
+    options,
   );
   window.addEventListener("blur", leave, options);
   document.addEventListener("visibilitychange", restart, options);
@@ -393,7 +393,7 @@ export default function EmberWave({
         config.current,
         blendWithPage,
         interactionRef?.current ?? null,
-        rotation
+        rotation,
       );
       setReady(Boolean(scene.current));
     };

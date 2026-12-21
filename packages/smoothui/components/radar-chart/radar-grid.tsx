@@ -33,7 +33,7 @@ export function RadarGrid({
   const scale = radar.revealProgress;
   const levels = Array.from(
     { length: radar.levels },
-    (_, i) => (i + 1) / radar.levels
+    (_, i) => (i + 1) / radar.levels,
   );
   return (
     <g data-slot="chart-radar-grid" className={className}>

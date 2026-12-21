@@ -116,7 +116,7 @@ export const DialogFooter = ({
   <div
     className={cn(
       "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-      className
+      className,
     )}
     data-slot="dialog-footer"
     {...props}
@@ -147,7 +147,7 @@ export const DialogDescription = ({
 
 export const DialogTrigger = DialogPrimitiveTrigger;
 export const DialogClose = (
-  props: ComponentProps<typeof DialogPrimitiveClose>
+  props: ComponentProps<typeof DialogPrimitiveClose>,
 ) => <DialogPrimitiveClose {...props} />;
 
 export const AlertDialogHeader = ({
@@ -168,7 +168,7 @@ export const AlertDialogFooter = ({
   <div
     className={cn(
       "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-      className
+      className,
     )}
     data-slot="alert-dialog-footer"
     {...props}
@@ -199,7 +199,7 @@ export const AlertDialogDescription = ({
 
 export const AlertDialogTrigger = AlertDialogPrimitiveTrigger;
 
-/** Confirm action — Base UI has no Action part; maps to Close. */
+/** Confirm action — maps to Close. */
 export const AlertDialogAction = ({
   className,
   ...props
@@ -211,7 +211,7 @@ export const AlertDialogAction = ({
   />
 );
 
-/** Cancel action — Base UI has no Cancel part; maps to Close. */
+/** Cancel action — maps to Close. */
 export const AlertDialogCancel = ({
   className,
   ...props
@@ -311,7 +311,7 @@ const renderTrigger = (Trigger: TriggerComponent, trigger: ReactNode) => {
 
 const useDialogOpenState = (
   open: boolean | undefined,
-  onOpenChange?: (open: boolean) => void
+  onOpenChange?: (open: boolean) => void,
 ) => {
   const [internalOpen, setInternalOpen] = useState(false);
   const isControlled = open !== undefined;
@@ -324,7 +324,7 @@ const useDialogOpenState = (
       }
       onOpenChange?.(next);
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange],
   );
 
   const [showContent, setShowContent] = useState(false);
@@ -358,7 +358,7 @@ const useDialogOpenState = (
 
 /**
  * SmoothUI Dialog — UI SDK edition.
- * Same public props as the Radix twin; headless via `@base-ui/react/dialog`.
+ * Same public props as the Radix twin; headless via `@ui-sdk/react/dialog`.
  */
 export default function Dialog({
   open,

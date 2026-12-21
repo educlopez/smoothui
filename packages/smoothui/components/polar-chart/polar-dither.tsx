@@ -53,7 +53,7 @@ export type PolarDitherDefaults = Partial<
 /** Resolves a `dither` prop into settings, or null when the mark has none. */
 export function resolvePolarDither(
   dither: boolean | PolarDitherOptions | undefined,
-  defaults: PolarDitherDefaults = {}
+  defaults: PolarDitherDefaults = {},
 ): ResolvedPolarDither | null {
   if (!dither) {
     return null;
@@ -83,7 +83,7 @@ export function polarDitherLit(
   options: ResolvedPolarDither,
   t: number,
   col: number,
-  row: number
+  row: number,
 ): boolean {
   const m = options.matrix;
   const density =
@@ -123,7 +123,7 @@ function ramp(from: number, to: number, t: number) {
  */
 export function polarDitherTile(
   options: ResolvedPolarDither,
-  arc: PolarDitherArc
+  arc: PolarDitherArc,
 ): DitherTile {
   const pitch = Math.max(1, options.cell);
   const tile = pitch * options.matrix;
@@ -161,7 +161,7 @@ export function polarDitherTile(
           ramp(
             options.from,
             options.to,
-            (Math.hypot(px, py) - inner) / Math.max(1e-6, outer - inner)
+            (Math.hypot(px, py) - inner) / Math.max(1e-6, outer - inner),
           )
       : (px: number, py: number) => {
           const angle = (Math.atan2(px, -py) + TAU) % TAU;
@@ -205,7 +205,7 @@ export interface PolarDitherRect {
 /** Lit cells of a dither that ramps from `from` on the left of `rect` to `to` on its right. */
 export function linearDitherTile(
   options: ResolvedPolarDither,
-  rect: PolarDitherRect
+  rect: PolarDitherRect,
 ): DitherTile {
   const pitch = Math.max(1, options.cell);
   const width = Math.max(1, rect.width);

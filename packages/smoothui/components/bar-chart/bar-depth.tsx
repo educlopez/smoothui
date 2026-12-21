@@ -27,7 +27,7 @@ const AUTO_PLAY_LIMIT_MS = 5000;
 function useAutoPlayLimit(
   active: boolean,
   restartKey: unknown,
-  limitMs = AUTO_PLAY_LIMIT_MS
+  limitMs = AUTO_PLAY_LIMIT_MS,
 ): boolean {
   const [expired, setExpired] = React.useState(false);
   // Reset while rendering when the run changes, so a stale "expired" never reaches the screen.
@@ -85,7 +85,7 @@ export function BarDepthProvider({
 }: BarDepthProviderProps) {
   const value = React.useMemo(
     () => ({ groundShadow, minBarHeight, segmentsAccessor }),
-    [segmentsAccessor, groundShadow, minBarHeight]
+    [segmentsAccessor, groundShadow, minBarHeight],
   );
   return (
     <BarDepthContext.Provider value={value}>
@@ -282,14 +282,14 @@ function BarDepthFrontImpl({ dataKey }: BarDepthFrontProps) {
               rect.width,
               rect.height,
               0,
-              rect.valueEnd
+              rect.valueEnd,
             )}
             fill={`url(#${id}-sheen)`}
             initial={false}
             animate={{ opacity: opacityOf(rect.index) }}
             transition={hover}
           />
-        ) : null
+        ) : null,
       )}
     </g>
   );
@@ -343,7 +343,7 @@ function BarPulseImpl({
               rect.width,
               rect.height,
               0,
-              rect.valueEnd
+              rect.valueEnd,
             )}
           />
         </clipPath>

@@ -39,7 +39,7 @@ const letter = (
   effect: Effect,
   index: number,
   length: number,
-  sign: number
+  sign: number,
 ) => {
   const fraction = index / Math.max(1, length - 1);
   const side = fraction - 0.5;
@@ -109,7 +109,7 @@ export function TypeTransition({
       {...props}
       className={cn(
         "relative inline-grid place-items-center whitespace-pre leading-tight",
-        className
+        className,
       )}
     >
       <span className="sr-only">{[first, second][Number(active)]}</span>
@@ -127,7 +127,7 @@ export function TypeTransition({
                 effect,
                 i,
                 letters.length,
-                after ? 1 : -1
+                after ? 1 : -1,
               );
               return (
                 <motion.span
@@ -140,7 +140,7 @@ export function TypeTransition({
                   }}
                   animate={visible ? base : { ...base, ...to, opacity: 0 }}
                   transition={timing(
-                    (active ? phase : 1 - phase) * 0.65 + (visible ? 0.35 : 0)
+                    (active ? phase : 1 - phase) * 0.65 + (visible ? 0.35 : 0),
                   )}
                 >
                   {glyph}

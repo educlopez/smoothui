@@ -63,12 +63,12 @@ export function useChartReducedMotion(): boolean {
   return React.useSyncExternalStore(
     subscribeReduced,
     () => window.matchMedia(REDUCED_QUERY).matches,
-    () => false
+    () => false,
   );
 }
 
 export function useChartMotion(
-  options: { revealMs?: number; replaceMs?: number } = {}
+  options: { revealMs?: number; replaceMs?: number } = {},
 ): ChartMotion {
   const reduced = useChartReducedMotion();
   const { revealMs, replaceMs } = options;
@@ -98,7 +98,7 @@ export function useChartMotion(
 export function useRevealProgress(
   intent: ChartMotionValue,
   enabled: boolean,
-  replayKey?: unknown
+  replayKey?: unknown,
 ): number {
   const instant = !enabled || intent.duration <= 0;
   const [progress, setProgress] = React.useState(instant ? 1 : 0);
@@ -130,7 +130,7 @@ export function useRevealProgress(
  */
 export function useTweenedNumbers(
   target: readonly number[],
-  intent: ChartMotionValue
+  intent: ChartMotionValue,
 ): number[] {
   const [current, setCurrent] = React.useState<number[]>(() => [...target]);
   const fromRef = React.useRef<number[]>([...target]);
@@ -172,7 +172,7 @@ export function useTweenedNumbers(
 
 /** True while `ref` is on screen; endless effects (pulse, shimmer, live data) stop when it is not. */
 export function useInView<T extends Element>(
-  ref: React.RefObject<T | null>
+  ref: React.RefObject<T | null>,
 ): boolean {
   const [inView, setInView] = React.useState(true);
   React.useEffect(() => {
@@ -181,7 +181,7 @@ export function useInView<T extends Element>(
       return;
     }
     const observer = new IntersectionObserver(([entry]) =>
-      setInView(entry.isIntersecting)
+      setInView(entry.isIntersecting),
     );
     observer.observe(node);
     return () => observer.disconnect();

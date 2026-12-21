@@ -28,7 +28,7 @@ export default function PaperFan({
       {...props}
       className={cn(
         "relative inline-grid aspect-[4/3] w-64 max-w-full place-items-center",
-        className
+        className,
       )}
       role="img"
       aria-label={label}

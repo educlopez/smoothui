@@ -123,7 +123,7 @@ export function InteractiveNumberFlowTutorial({
           }
         }
       },
-      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 }
+      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 },
     );
     for (const ref of stepRefs.current.values()) {
       observer.observe(ref);
@@ -178,7 +178,7 @@ export function InteractiveNumberFlowTutorial({
               <section
                 className={cn(
                   "state-transition relative cursor-pointer scroll-mt-32 rounded-xl p-4 hover:bg-muted/50",
-                  currentStep === step.id && "bg-muted/30"
+                  currentStep === step.id && "bg-muted/30",
                 )}
                 data-step={step.id}
                 key={step.id}
@@ -260,7 +260,7 @@ export function InteractiveNumberFlowTutorial({
                           </span>
                         ) : (
                           <span key={`static-${slot}`}>{digit}</span>
-                        )
+                        ),
                       )}
                   </span>
                 ) : (

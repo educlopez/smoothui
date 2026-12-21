@@ -51,7 +51,7 @@ export default function MagneticFieldDemo() {
           onValueChange={(selectedValue) =>
             setMode(
               modes.find(({ value }) => value === selectedValue)?.value ??
-                "attract"
+                "attract",
             )
           }
           options={modes}

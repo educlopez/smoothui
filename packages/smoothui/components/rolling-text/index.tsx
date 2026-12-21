@@ -58,7 +58,7 @@ const buildGlyphPool = (text: string, glyphs?: string): string[] => {
     return segmentGraphemes(glyphs);
   }
   const unique = Array.from(
-    new Set(segmentGraphemes(text).filter((char) => char.trim().length > 0))
+    new Set(segmentGraphemes(text).filter((char) => char.trim().length > 0)),
   );
   return unique.length > 1 ? unique : segmentGraphemes(DEFAULT_GLYPH_POOL);
 };
@@ -68,7 +68,7 @@ const buildRamp = (
   pool: string[],
   rampLength: number,
   direction: RollingTextDirection,
-  seed: number
+  seed: number,
 ): string[] => {
   const count = Number.isFinite(rampLength)
     ? Math.min(24, Math.max(0, Math.floor(rampLength)))
@@ -86,7 +86,7 @@ const buildCharacters = (
   pool: string[],
   rampLength: number,
   direction: RollingTextDirection,
-  playCount: number
+  playCount: number,
 ): RollingCharacter[] => {
   const occurrences = new Map<string, number>();
   return segmentGraphemes(text).map((char, index) => {
@@ -100,7 +100,7 @@ const buildCharacters = (
           pool,
           rampLength,
           direction,
-          (char.codePointAt(0) ?? 0) + index * 31 + playCount * 97
+          (char.codePointAt(0) ?? 0) + index * 31 + playCount * 97,
         );
     return {
       isWhitespace,
@@ -170,7 +170,7 @@ export default function RollingText({
   const pool = useMemo(() => buildGlyphPool(text, glyphs), [text, glyphs]);
   const characters = useMemo(
     () => buildCharacters(text, pool, rampLength, direction, playCount),
-    [text, pool, rampLength, direction, playCount]
+    [text, pool, rampLength, direction, playCount],
   );
 
   const handlePointerEnter = () => {
@@ -242,7 +242,7 @@ export default function RollingText({
                 ))}
               </motion.span>
             </span>
-          )
+          ),
         )}
       </span>
     </span>

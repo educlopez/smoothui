@@ -23,7 +23,7 @@ import { choroplethMessages } from "../choropleth-messages";
 
 function feature(
   properties: Record<string, unknown> | null,
-  id?: string | number
+  id?: string | number,
 ): ChoroplethFeatureData {
   return { geometry: null, id, properties, type: "Feature" };
 }
@@ -41,7 +41,7 @@ describe("resolveChoroplethColor", () => {
   it("falls back for anything else", () => {
     expect(resolveChoroplethColor("#ff0000")).toBe(chartColorVar("chart-1"));
     expect(resolveChoroplethColor(null, "chart-3")).toBe(
-      chartColorVar("chart-3")
+      chartColorVar("chart-3"),
     );
     expect(resolveChoroplethColor(undefined)).toBe(chartColorVar("chart-1"));
   });
@@ -83,7 +83,7 @@ describe("keyboardOrder", () => {
         [1.2, 2],
         [10, 5],
         [5, Number.NaN],
-      ])
+      ]),
     ).toEqual([3, 2, 1, 4, 0, 5]);
   });
 
@@ -140,7 +140,7 @@ describe("cameras", () => {
       ],
       400,
       200,
-      10
+      10,
     );
     expect(camera.k).toBeCloseTo(3.4);
     expect(camera.x).toBeCloseTo(200 - 3.4 * 50);
@@ -153,8 +153,8 @@ describe("cameras", () => {
         ],
         400,
         200,
-        6
-      ).k
+        6,
+      ).k,
     ).toBe(6);
     expect(
       cameraForBounds(
@@ -164,8 +164,8 @@ describe("cameras", () => {
         ],
         400,
         200,
-        6
-      ).k
+        6,
+      ).k,
     ).toBe(1);
   });
 
@@ -192,13 +192,13 @@ describe("cameras", () => {
     expect(cameraFromMatrix({})).toEqual({ k: 1, x: 0, y: 0 });
     expect(cameraFromMatrix({ scaleY: 3 })).toEqual({ k: 3, x: 0, y: 0 });
     expect(
-      cameraFromMatrix({ scaleX: 2, scaleY: 5, translateX: 4, translateY: 6 })
+      cameraFromMatrix({ scaleX: 2, scaleY: 5, translateX: 4, translateY: 6 }),
     ).toEqual({ k: 2, x: 4, y: 6 });
   });
 
   it("compares cameras with a tolerance", () => {
     expect(sameCamera(IDENTITY_CAMERA, { k: 1.0001, x: 0.2, y: -0.2 })).toBe(
-      true
+      true,
     );
     expect(sameCamera(IDENTITY_CAMERA, { k: 1.1, x: 0, y: 0 })).toBe(false);
     expect(sameCamera(IDENTITY_CAMERA, { k: 1, x: 1, y: 0 })).toBe(false);
@@ -228,10 +228,10 @@ describe("drawing helpers", () => {
           [5, 5],
           [10, 0],
         ],
-        1
-      )
+        1,
+      ),
     ).toBe(
-      "M4,5a1,1 0 1,0 2,0a1,1 0 1,0 -2,0M9,0a1,1 0 1,0 2,0a1,1 0 1,0 -2,0"
+      "M4,5a1,1 0 1,0 2,0a1,1 0 1,0 -2,0M9,0a1,1 0 1,0 2,0a1,1 0 1,0 -2,0",
     );
   });
 

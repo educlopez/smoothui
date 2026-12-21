@@ -41,7 +41,7 @@ export function useWordFlight(
   source: RefObject<HTMLSpanElement | null>,
   destination: RefObject<HTMLSpanElement | null>,
   reduced: boolean,
-  onLand?: () => void
+  onLand?: () => void,
 ) {
   const [phase, setPhase] = useState<RelayPhase>("idle");
   const [returnPulse, setReturnPulse] = useState(false);
@@ -84,7 +84,7 @@ export function useWordFlight(
         clearTimeout(holdTimer.current);
       }
     },
-    []
+    [],
   );
 
   const setActivity = (next: RelayPhase) => {
@@ -175,7 +175,7 @@ export function useWordFlight(
           1 + 0.17 * stretch - 0.31 * dissolve,
           1 - 0.39 * dissolve,
           direction * -6 * stretch,
-          1 - dissolve
+          1 - dissolve,
         );
       },
     });
@@ -206,7 +206,7 @@ export function useWordFlight(
           { x: from.x * t, y: from.y * t },
           1 + feedback,
           1,
-          Math.min(8, Math.max(-8, from.x * t * 0.05))
+          Math.min(8, Math.max(-8, from.x * t * 0.05)),
         );
       },
       stiffness: 265,
@@ -218,8 +218,8 @@ export function useWordFlight(
     const measured = measure();
     return Boolean(
       measured &&
-        Math.hypot(point.x - measured.vector.x, point.y - measured.vector.y) <=
-          measured.radius
+      Math.hypot(point.x - measured.vector.x, point.y - measured.vector.y) <=
+        measured.radius,
     );
   };
 

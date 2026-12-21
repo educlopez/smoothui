@@ -21,8 +21,7 @@ import { type WaterfallOptions, waterfallData } from "./waterfall-data";
  * Explaining a change in a total through its contributions: a budget, a margin bridge, a monthly variance. Choose BarChart when the categories are independent.
  */
 export interface WaterfallChartProps
-  extends Omit<BarChartProps, "stacked" | "stackOffset">,
-    WaterfallOptions {
+  extends Omit<BarChartProps, "stacked" | "stackOffset">, WaterfallOptions {
   /** Ordered-dither cells in the default bars, with `Bar`'s `BarDitherOptions`: dense at the base, thinning toward the tip. */
   dither?: BarProps["dither"];
   /** Paint of the default bars instead of its role, such as `url(#id)` of a `ChartDitherPattern` or `PatternPreset`. */
@@ -57,7 +56,7 @@ export function WaterfallChart({
         totalKey,
         valueKey,
       }),
-    [data, valueKey, totalKey, colorsKey]
+    [data, valueKey, totalKey, colorsKey],
   );
   // The bar plots the running total; a gain or a loss is announced as its change, a total as the running total.
   const announceValues = React.useCallback(
@@ -81,7 +80,7 @@ export function WaterfallChart({
             },
           ];
     },
-    [messages]
+    [messages],
   );
   return (
     <BarChartRoot
@@ -101,7 +100,7 @@ export function WaterfallChart({
           fill={fill}
           lineCap={4}
           pattern={pattern}
-        />
+        />,
       )}
     </BarChartRoot>
   );
@@ -113,7 +112,7 @@ export function WaterfallChart({
  */
 export function useWaterfallTooltipRows(
   /** The same `messages` the chart takes, for the row labels. */
-  overrides?: Partial<BarChartMessages>
+  overrides?: Partial<BarChartMessages>,
 ): (point: ChartTooltipPoint) => ChartTooltipRow[] {
   const messages = useBarChartMessages(overrides);
   return React.useCallback(
@@ -132,7 +131,7 @@ export function useWaterfallTooltipRows(
             },
           ];
     },
-    [messages]
+    [messages],
   );
 }
 

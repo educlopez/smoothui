@@ -25,11 +25,11 @@ describe("Motion library contracts", () => {
       <>
         <LiquidCluster expanded />
         <LiquidCluster expanded={false} />
-      </>
+      </>,
     );
     const filters = Array.from(
       container.querySelectorAll("filter"),
-      (filter) => filter.id
+      (filter) => filter.id,
     );
     expect(new Set(filters).size).toBe(2);
   });
@@ -38,12 +38,12 @@ describe("Motion library contracts", () => {
     const { rerender } = render(
       <MotionSwitch scene="a">
         <button type="button">Before</button>
-      </MotionSwitch>
+      </MotionSwitch>,
     );
     rerender(
       <MotionSwitch scene="b">
         <button type="button">After</button>
-      </MotionSwitch>
+      </MotionSwitch>,
     );
     expect(screen.getByText("Before").closest("[inert]")).not.toBeNull();
     expect(screen.getByRole("button")).toHaveTextContent("After");
@@ -51,18 +51,18 @@ describe("Motion library contracts", () => {
   it("skips the wave and every exit pose for reduced motion", () => {
     preference.reduce = true;
     const { container, rerender } = render(
-      <WaveShift scene="a">Ready</WaveShift>
+      <WaveShift scene="a">Ready</WaveShift>,
     );
     expect(screen.getByText("Ready")).toHaveStyle({ clipPath: "none" });
     rerender(<WaveShift scene="b">Next</WaveShift>);
     expect(screen.getByText("Next")).toHaveStyle({ clipPath: "none" });
     for (const preset of Object.keys(
-      switchPresets
+      switchPresets,
     ) as (keyof typeof switchPresets)[]) {
       rerender(
         <MotionSwitch scene={preset} preset={preset} reverse>
           {preset}
-        </MotionSwitch>
+        </MotionSwitch>,
       );
       expect(container.textContent).toBe(preset);
       expect(container.querySelector("[inert]")).toBeNull();

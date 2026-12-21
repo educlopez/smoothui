@@ -52,7 +52,7 @@ function segmentFill(
   fill: string | undefined,
   preset: ChartPatternPreset | undefined,
   id: string,
-  paint: string
+  paint: string,
 ): string {
   if (fill) {
     return fill;

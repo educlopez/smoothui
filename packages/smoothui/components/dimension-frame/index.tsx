@@ -43,7 +43,7 @@ export function resizeFrame(
   u: number,
   v: number,
   dx: number,
-  dy: number
+  dy: number,
 ): Box {
   const right = box.x + box.width,
     bottom = box.y + box.height;
@@ -111,9 +111,9 @@ export default function DimensionFrame({
           1,
           1,
           editing === "width" ? delta : 0,
-          editing === "height" ? delta : 0
+          editing === "height" ? delta : 0,
         ),
-        true
+        true,
       );
     }
     setEditing(undefined);
@@ -150,7 +150,7 @@ export default function DimensionFrame({
             aria-label={`Edit frame ${axis}: ${box[axis]} pixels`}
             className={cn(
               "focus-ring state-transition min-h-8 rounded-full bg-brand/15 px-2 text-foreground text-xs tabular-nums outline-none hover:bg-brand/25",
-              active && "bg-brand/25"
+              active && "bg-brand/25",
             )}
             data-frame-dimension={axis}
             onClick={() => {
@@ -170,7 +170,7 @@ export default function DimensionFrame({
     <div
       className={cn(
         "relative aspect-[44/30] w-[min(calc(100%_-_5rem),29rem)]",
-        className
+        className,
       )}
       data-dimension-stage=""
       ref={stage}
@@ -205,7 +205,7 @@ export default function DimensionFrame({
               className={cn(
                 "focus-ring absolute -translate-x-1/2 -translate-y-1/2 touch-none rounded-sm border border-brand bg-card outline-none before:absolute before:inset-[-14px] before:content-['']",
                 "group size-2.5 rounded-full hover:border-transparent hover:bg-transparent focus-visible:border-transparent focus-visible:bg-transparent active:bg-transparent",
-                cursor
+                cursor,
               )}
               data-frame-handle={name}
               key={name}
@@ -264,8 +264,8 @@ export default function DimensionFrame({
                       u,
                       v,
                       (event.clientX - current.x) * current.sx,
-                      (event.clientY - current.y) * current.sy
-                    )
+                      (event.clientY - current.y) * current.sy,
+                    ),
                   );
                 }
               }}
@@ -278,9 +278,9 @@ export default function DimensionFrame({
                       u,
                       v,
                       (event.clientX - current.x) * current.sx,
-                      (event.clientY - current.y) * current.sy
+                      (event.clientY - current.y) * current.sy,
                     ),
-                    true
+                    true,
                   );
                   gesture.current = null;
                   setHeld(false);

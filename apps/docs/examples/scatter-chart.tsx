@@ -55,11 +55,11 @@ const buildRows = (seed: number): DealRow[] =>
   Array.from({ length: DEALS }, (_, deal) => {
     const enterprise = deal % 3 === 0;
     const cycle = Math.round(
-      (enterprise ? 60 : 18) + unit(deal, seed) * (enterprise ? 90 : 50)
+      (enterprise ? 60 : 18) + unit(deal, seed) * (enterprise ? 90 : 50),
     );
     const size = Math.round(
       (enterprise ? 38_000 : 6000) +
-        cycle * (enterprise ? 520 : 240) * (0.7 + unit(deal, seed + 7) * 0.6)
+        cycle * (enterprise ? 520 : 240) * (0.7 + unit(deal, seed + 7) * 0.6),
     );
     return {
       cycle,

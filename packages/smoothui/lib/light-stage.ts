@@ -7,8 +7,11 @@ interface StageOptions {
   detail?: number;
   grain: number;
   interactive: boolean;
+  origin?: { x: number; y: number };
   paused: boolean;
+  position?: { x: number; y: number };
   reduced: boolean;
+  reverse?: boolean;
   speed: number;
   sweep?: boolean;
 }
@@ -23,10 +26,14 @@ const library = `#version 300 es
 precision highp float;
 uniform vec2 size;
 uniform vec2 pointer;
+uniform vec2 originPoint;
 uniform float time;
 uniform float amount;
 uniform float detail;
 uniform float grain;
+uniform float reverse;
+uniform vec3 brandRGB;
+uniform vec3 successRGB;
 out vec4 pixel;
 float sat(float v){return clamp(v,0.,1.);}
 float hash(vec2 p){
@@ -71,7 +78,7 @@ function programFor(gl: WebGL2RenderingContext, source: string) {
     }
     gl.shaderSource(
       shader,
-      type === gl.VERTEX_SHADER ? vertex : library + source
+      type === gl.VERTEX_SHADER ? vertex : library + source,
     );
     gl.compileShader(shader);
     gl.attachShader(program, shader);
@@ -89,7 +96,7 @@ function createStage(
   canvas: HTMLCanvasElement,
   source: string,
   images: readonly string[],
-  initial: StageOptions
+  initial: StageOptions,
 ) {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
@@ -109,10 +116,14 @@ function createStage(
   const uniform = (name: string) => gl.getUniformLocation(program, name);
   const u = {
     amount: uniform("amount"),
+    brand: uniform("brandRGB"),
     detail: uniform("detail"),
     grain: uniform("grain"),
+    origin: uniform("originPoint"),
     pointer: uniform("pointer"),
+    reverse: uniform("reverse"),
     size: uniform("size"),
+    success: uniform("successRGB"),
     time: uniform("time"),
   };
   let options = initial;
@@ -123,6 +134,32 @@ function createStage(
   let last = 0;
   let elapsed = 0;
   let current = initial.amount;
+  const swatch =
+    u.brand || u.success ? document.createElement("canvas") : undefined;
+  if (swatch) {
+    swatch.width = 1;
+    swatch.height = 1;
+  }
+  const swatchContext = swatch?.getContext("2d", { willReadFrequently: true });
+  const paintTokens = () => {
+    if (!swatchContext || gl.isContextLost()) {
+      return;
+    }
+    const style = getComputedStyle(host);
+    for (const [location, token] of [
+      [u.brand, "--color-brand"],
+      [u.success, "--color-success"],
+    ] as const) {
+      if (location) {
+        swatchContext.fillStyle =
+          style.getPropertyValue(token).trim() || style.color;
+        swatchContext.fillRect(0, 0, 1, 1);
+        const [r, g, b] = swatchContext.getImageData(0, 0, 1, 1).data;
+        gl.uniform3f(location, r / 255, g / 255, b / 255);
+      }
+    }
+  };
+  paintTokens();
   const moving = () =>
     options.speed > 0 ||
     current !== options.amount ||
@@ -137,12 +174,18 @@ function createStage(
     }
     gl.uniform2f(u.size, canvas.width, canvas.height);
     gl.uniform2f(u.pointer, x, y);
+    if (u.origin) {
+      gl.uniform2f(u.origin, options.origin?.x ?? 0, options.origin?.y ?? 0);
+    }
     gl.uniform1f(u.time, elapsed);
     gl.uniform1f(u.amount, current);
     if (u.detail) {
       gl.uniform1f(u.detail, options.detail ?? 0);
     }
     gl.uniform1f(u.grain, Math.max(0, Math.min(1, options.grain)));
+    if (u.reverse) {
+      gl.uniform1f(u.reverse, Number(Boolean(options.reverse)));
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     canvas.style.opacity = "1";
   };
@@ -179,7 +222,7 @@ function createStage(
     const scale = Math.min(
       2,
       window.devicePixelRatio,
-      Math.sqrt(1_500_000 / (w * h))
+      Math.sqrt(1_500_000 / (w * h)),
     );
     canvas.width = Math.max(1, Math.round(w * scale));
     canvas.height = Math.max(1, Math.round(h * scale));
@@ -230,7 +273,7 @@ function createStage(
         gl.RGBA,
         gl.RGBA,
         gl.UNSIGNED_BYTE,
-        image
+        image,
       );
       gl.uniform1i(uniform(`photo${i}`), i);
       pending--;
@@ -244,6 +287,15 @@ function createStage(
     sync();
   });
   const bounds = new ResizeObserver(resize);
+  const theme = swatchContext
+    ? new MutationObserver(() => {
+        paintTokens();
+        sync();
+      })
+    : undefined;
+  theme?.observe(document.documentElement, {
+    attributeFilter: ["class", "data-theme", "style"],
+  });
   viewport.observe(canvas);
   bounds.observe(canvas);
   resize();
@@ -255,6 +307,7 @@ function createStage(
       disposed = true;
       cancelAnimationFrame(frame);
       bounds.disconnect();
+      theme?.disconnect();
       viewport.disconnect();
       document.removeEventListener("visibilitychange", sync);
       host.removeEventListener("pointermove", move);
@@ -271,11 +324,18 @@ function createStage(
       if (!next.sweep || next.reduced || next.paused || !visible) {
         current = next.amount;
       }
-      if (next.reduced || !next.interactive) {
+      if (next.position && !next.reduced) {
+        tx = next.position.x;
+        ty = next.position.y;
+      } else if (next.reduced || !next.interactive) {
         x = 0;
         y = 0;
         tx = 0;
         ty = 0;
+      }
+      // Input and spring updates should not reset the clock of an active sweep.
+      if (frame && !next.paused && !next.reduced && !document.hidden) {
+        return;
       }
       sync();
     },
@@ -288,26 +348,52 @@ export function useLightStage(
   source: string,
   options: StageOptions,
   first?: string,
-  second?: string
+  second?: string,
 ) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const controller = useRef<ReturnType<typeof createStage>>(undefined);
   const settings = useRef(options);
-  const { amount, detail, grain, interactive, paused, reduced, speed, sweep } =
-    options;
+  const {
+    amount,
+    detail,
+    grain,
+    interactive,
+    origin,
+    paused,
+    position,
+    reduced,
+    reverse,
+    speed,
+    sweep,
+  } = options;
   useEffect(() => {
     settings.current = {
       amount,
       detail,
       grain,
       interactive,
+      origin,
       paused,
+      position,
       reduced,
+      reverse,
       speed,
       sweep,
     };
     controller.current?.update(settings.current);
-  }, [amount, detail, grain, interactive, paused, reduced, speed, sweep]);
+  }, [
+    amount,
+    detail,
+    grain,
+    interactive,
+    origin,
+    paused,
+    position,
+    reduced,
+    reverse,
+    speed,
+    sweep,
+  ]);
   useEffect(() => {
     const node = canvas.current;
     if (!node) {
@@ -318,7 +404,7 @@ export function useLightStage(
         node,
         source,
         [first, second].filter((url): url is string => Boolean(url)),
-        settings.current
+        settings.current,
       );
     };
     const stop = () => {

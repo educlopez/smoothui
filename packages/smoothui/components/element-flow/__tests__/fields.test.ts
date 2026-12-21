@@ -22,7 +22,7 @@ it.each([
       expect(field.format).toBe(RGBAFormat);
       expect(field.minFilter).toBe(LinearFilter);
       expect([field.wrapS, field.wrapT, field.wrapR]).toEqual(
-        new Array(3).fill(RepeatWrapping)
+        new Array(3).fill(RepeatWrapping),
       );
       const { data } = image;
       if (!(data instanceof Uint8Array)) {
@@ -38,5 +38,5 @@ it.each([
     } finally {
       field.dispose();
     }
-  }
+  },
 );

@@ -40,7 +40,7 @@ function NewBadge() {
       className:
         "ml-auto inline-flex shrink-0 items-center rounded-full bg-primary px-1.5 py-0.5 font-medium text-[10px] text-primary-foreground leading-none",
     },
-    "New"
+    "New",
   );
 }
 
@@ -58,7 +58,7 @@ function decorateNode(node: Node, newUrls: Set<string>): Node {
           key: `${node.url}-name`,
         },
         node.name,
-        createElement(NewBadge, { key: "badge" })
+        createElement(NewBadge, { key: "badge" }),
       ),
     };
   }
@@ -67,7 +67,7 @@ function decorateNode(node: Node, newUrls: Set<string>): Node {
     return {
       ...node,
       children: node.children.map((child: Node) =>
-        decorateNode(child, newUrls)
+        decorateNode(child, newUrls),
       ),
     } as Folder;
   }

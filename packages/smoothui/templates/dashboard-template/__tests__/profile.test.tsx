@@ -6,7 +6,7 @@ import { VIEWER } from "../dashboard-data";
 import DashboardTemplate from "../index";
 
 vi.mock("motion/react", async (load) =>
-  (await import("./motion-mock")).mockMotion(load)
+  (await import("./motion-mock")).mockMotion(load),
 );
 
 describe("DashboardTemplate profile", () => {
@@ -14,7 +14,7 @@ describe("DashboardTemplate profile", () => {
     render(<DashboardTemplate defaultScreen="profile" />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: VIEWER.name })
+      screen.getByRole("heading", { level: 1, name: VIEWER.name }),
     ).toBeInTheDocument();
     expect(screen.getByText(`${VIEWER.role} at SmoothUI`)).toBeInTheDocument();
 
@@ -26,7 +26,7 @@ describe("DashboardTemplate profile", () => {
 
     expect(screen.getByText("Accounts owned")).toBeInTheDocument();
     const activeDays = Number(
-      screen.getByText("Days active in 2026").nextElementSibling?.textContent
+      screen.getByText("Days active in 2026").nextElementSibling?.textContent,
     );
     expect(activeDays).toBeGreaterThan(200);
     expect(activeDays).toBeLessThanOrEqual(365);
@@ -34,12 +34,12 @@ describe("DashboardTemplate profile", () => {
     const activity = screen.getByRole("region", { name: "Activity" });
     const [firstName] = VIEWER.name.split(" ");
     expect(
-      within(activity).getByText(`Days ${firstName} signed in during 2026.`)
+      within(activity).getByText(`Days ${firstName} signed in during 2026.`),
     ).toBeInTheDocument();
     expect(
       within(activity).getByText(
-        `${activeDays} active days in 2026, busier on weekdays than at weekends.`
-      )
+        `${activeDays} active days in 2026, busier on weekdays than at weekends.`,
+      ),
     ).toBeInTheDocument();
   });
 
@@ -50,7 +50,7 @@ describe("DashboardTemplate profile", () => {
       <DashboardTemplate
         defaultScreen="profile"
         onScreenChange={onScreenChange}
-      />
+      />,
     );
 
     await user.click(screen.getByRole("button", { name: "Share" }));

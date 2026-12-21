@@ -111,7 +111,7 @@ function readVelocity(samples: Sample[], time: number) {
     return { x: 0, y: 0 };
   }
   const first = samples.find(
-    (sample) => time - sample.time <= 105 && latest.time - sample.time >= 15
+    (sample) => time - sample.time <= 105 && latest.time - sample.time >= 15,
   );
   if (!first) {
     return { x: 0, y: 0 };
@@ -146,7 +146,7 @@ function PaperCrease({
         const scale = flat + (1 - flat) * amount;
         return `${SURFACE_CENTER + dx * scale},${SURFACE_CENTER + dy * scale}`;
       })
-      .join(" ")
+      .join(" "),
   );
   return (
     <motion.polygon
@@ -220,7 +220,7 @@ export default function PaperToss({
   function runFor(
     duration: number,
     update: (progress: number) => void,
-    complete: () => void
+    complete: () => void,
   ) {
     const start = performance.now();
     function tick(now: number) {
@@ -250,9 +250,9 @@ export default function PaperToss({
           px + (MOUTH.x - px) * t,
           py + (MOUTH.y + 36 - py) * t,
           1,
-          startSpin + 24 * t
+          startSpin + 24 * t,
         ),
-      discard
+      discard,
     );
   }
 
@@ -275,10 +275,10 @@ export default function PaperToss({
           px + (START.x - px) * eased,
           py + (START.y - py) * eased,
           startFold * (1 - eased),
-          startSpin * (1 - eased)
+          startSpin * (1 - eased),
         );
       },
-      reset
+      reset,
     );
   }
 
@@ -388,7 +388,7 @@ export default function PaperToss({
     }
     current.moved = true;
     current.samples = current.samples.filter(
-      (sample) => event.timeStamp - sample.time <= 120
+      (sample) => event.timeStamp - sample.time <= 120,
     );
     current.samples.push({ ...p, time: event.timeStamp });
     pose(px, py, Math.min(1, distance / 54), (px - START.x) * 0.32);
@@ -396,7 +396,7 @@ export default function PaperToss({
 
   function onRelease(
     event: PointerEvent<HTMLButtonElement>,
-    cancelled: boolean
+    cancelled: boolean,
   ) {
     const { current } = grab;
     if (!current || current.id !== event.pointerId) {
@@ -422,7 +422,7 @@ export default function PaperToss({
     <div
       className={cn(
         "relative grid min-h-[25rem] w-full max-w-[19rem] items-center justify-items-center",
-        className
+        className,
       )}
       data-paper-phase={phase}
     >
@@ -490,7 +490,7 @@ export default function PaperToss({
                 data-sui-sound-gesture="drag"
                 className={cn(
                   "focus-ring absolute top-[205px] left-[105px] z-10 grid size-[62px] cursor-grab touch-none place-items-center rounded-xl outline-none active:cursor-grabbing",
-                  phase === "sinking" && "z-0"
+                  phase === "sinking" && "z-0",
                 )}
                 onPointerDown={(event) => {
                   ignoreClick.current = false;

@@ -45,7 +45,7 @@ const PATH_LENGTH = 40;
 /** Frames of 40 ms keep the particle loops quick while still crossing every phase. */
 const runFramesFor = (
   ms: number,
-  options: { maxFrames?: number; stepMs?: number } = {}
+  options: { maxFrames?: number; stepMs?: number } = {},
 ) => runFrames(ms, { stepMs: 40, ...options });
 
 const svgProto = SVGElement.prototype as unknown as Record<string, unknown>;
@@ -108,7 +108,7 @@ describe("ParticleLine reveal", () => {
     expect(phaseOf(container)).toBe("rest");
     expect(particleCanvas()).toBeNull();
     const clip = container.querySelector(
-      "[data-slot='chart-particle-line'] clipPath rect"
+      "[data-slot='chart-particle-line'] clipPath rect",
     );
     expect(Number(clip?.getAttribute("width"))).toBeGreaterThan(0);
   });
@@ -117,7 +117,7 @@ describe("ParticleLine reveal", () => {
     "runs the %s effect to the end",
     (effect) => {
       const { container } = render(
-        <Subject delay={50} duration={400} effect={effect} spread={200} />
+        <Subject delay={50} duration={400} effect={effect} spread={200} />,
       );
       runFramesFor(250);
       const ctx = canvas.last();
@@ -129,13 +129,13 @@ describe("ParticleLine reveal", () => {
       }
       runFramesFor(2000);
       expect(phaseOf(container)).toBe("rest");
-    }
+    },
   );
 
   it("skips the burning front without Path2D or with no trail", () => {
     vi.stubGlobal("Path2D", undefined);
     const { container } = render(
-      <Subject easing={[0.2, 0, 0.2, 1]} trail={0} />
+      <Subject easing={[0.2, 0, 0.2, 1]} trail={0} />,
     );
     runFramesFor(200);
     expect(canvas.last()?.stroke).not.toHaveBeenCalled();
@@ -179,7 +179,7 @@ describe("ParticleLine reveal", () => {
   it("does not reveal while the chart is loading", () => {
     const { container } = render(<Subject chart={{ status: "loading" }} />);
     expect(
-      container.querySelector("[data-slot='chart-particle-line']")
+      container.querySelector("[data-slot='chart-particle-line']"),
     ).toBeNull();
     expect(particleCanvas()).toBeNull();
   });
@@ -203,14 +203,14 @@ describe("ParticleLine transitions", () => {
     "flies %s particles to the new line (order %s)",
     (mode, order) => {
       const { container, rerender } = settle(
-        <Subject data={rowsA} transition={{ duration: 800, mode, order }} />
+        <Subject data={rowsA} transition={{ duration: 800, mode, order }} />,
       );
       rerender(
-        <Subject data={rowsB} transition={{ duration: 800, mode, order }} />
+        <Subject data={rowsB} transition={{ duration: 800, mode, order }} />,
       );
       expect(phaseOf(container)).toBe("morph");
       const group = container.querySelector(
-        "[data-slot='chart-particle-line'] > g"
+        "[data-slot='chart-particle-line'] > g",
       ) as SVGGElement;
       expect(group.style.opacity).toBe("0");
 
@@ -221,7 +221,7 @@ describe("ParticleLine transitions", () => {
       runFramesFor(5000, { maxFrames: 1000 });
       expect(phaseOf(container)).toBe("rest");
       expect(group.style.opacity).toBe("");
-    }
+    },
   );
 
   it("uses a custom flight length and preset overrides", () => {
@@ -233,7 +233,7 @@ describe("ParticleLine transitions", () => {
       stagger: 0,
     } as const;
     const { container, rerender } = settle(
-      <Subject data={rowsA} transition={transition} />
+      <Subject data={rowsA} transition={transition} />,
     );
     rerender(<Subject data={rowsB} transition={transition} />);
     expect(phaseOf(container)).toBe("morph");
@@ -243,7 +243,7 @@ describe("ParticleLine transitions", () => {
 
   it("morphs like a plain line when transition is false", () => {
     const { container, rerender } = settle(
-      <Subject data={rowsA} transition={false} />
+      <Subject data={rowsA} transition={false} />,
     );
     rerender(<Subject data={rowsB} transition={false} />);
     expect(phaseOf(container)).toBe("rest");
@@ -267,16 +267,16 @@ describe("ParticleLine highlight and paint", () => {
 
   it("dims the line and draws a masked segment around the active point", () => {
     const { container } = render(
-      <Subject highlight={{ dimOpacity: 0.1, span: 1 }} />
+      <Subject highlight={{ dimOpacity: 0.1, span: 1 }} />,
     );
     runFramesFor(3000);
     focusFirstPoint();
     expect(
-      container.querySelector("[data-slot='chart-particle-line-highlight']")
+      container.querySelector("[data-slot='chart-particle-line-highlight']"),
     ).not.toBeNull();
     expect(container.querySelector("[data-mark='line']")).toHaveAttribute(
       "opacity",
-      "0.1"
+      "0.1",
     );
     expect(container.querySelector("mask")).not.toBeNull();
   });
@@ -286,11 +286,11 @@ describe("ParticleLine highlight and paint", () => {
     runFramesFor(3000);
     focusFirstPoint();
     expect(
-      container.querySelector("[data-slot='chart-particle-line-highlight']")
+      container.querySelector("[data-slot='chart-particle-line-highlight']"),
     ).toBeNull();
     expect(container.querySelector("[data-mark='line']")).toHaveAttribute(
       "opacity",
-      "1"
+      "1",
     );
   });
 
@@ -299,14 +299,14 @@ describe("ParticleLine highlight and paint", () => {
       <Subject
         className="hero-line"
         colors={["chart-1", "chart-2", "chart-3"]}
-      />
+      />,
     );
     const root = container.querySelector("[data-slot='chart-particle-line']");
     expect(root).toHaveClass("hero-line");
     const stops = root?.querySelectorAll("stop") ?? [];
     expect(stops).toHaveLength(3);
     expect(
-      container.querySelector("[data-mark='line']")?.getAttribute("stroke")
+      container.querySelector("[data-mark='line']")?.getAttribute("stroke"),
     ).toMatch(/^url\(#.*-gradient\)$/);
     runFramesFor(3000);
     expect(phaseOf(container)).toBe("rest");
@@ -315,7 +315,7 @@ describe("ParticleLine highlight and paint", () => {
   it("paints a single role straight from the palette", () => {
     const { container } = render(<Subject color="chart-4" />);
     expect(
-      container.querySelector("[data-mark='line']")?.getAttribute("stroke")
+      container.querySelector("[data-mark='line']")?.getAttribute("stroke"),
     ).toContain("chart-4");
   });
 
@@ -335,7 +335,7 @@ describe("ParticleLine exports", () => {
   it("registers as a line series and ships tuned presets", () => {
     expect(ParticleLineDefault).toBe(ParticleLine);
     expect(
-      (ParticleLine as unknown as { chartRole: unknown }).chartRole
+      (ParticleLine as unknown as { chartRole: unknown }).chartRole,
     ).toEqual({ series: "line", stackable: false });
     for (const preset of Object.values(PARTICLE_LINE_TRANSITIONS)) {
       expect(preset.durationScale).toBeGreaterThan(0);

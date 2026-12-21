@@ -25,7 +25,7 @@ export function DotMorphButton({
     <SmoothButton
       className={cn(
         "flex items-center gap-3 rounded-full border bg-background",
-        className
+        className,
       )}
       onClick={onClick}
       onBlur={() => setIsFocused(false)}

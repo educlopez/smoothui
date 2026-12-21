@@ -124,7 +124,7 @@ export const CustomersScreen = () => {
   const currentPage = Math.min(page, totalPages);
   const rows = filtered.slice(
     (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
+    currentPage * PAGE_SIZE,
   );
 
   const pageIds = rows.map((row) => row.id);
@@ -141,7 +141,7 @@ export const CustomersScreen = () => {
               current.direction === "ascending" ? "descending" : "ascending",
             key,
           }
-        : { direction: key === "name" ? "ascending" : "descending", key }
+        : { direction: key === "name" ? "ascending" : "descending", key },
     );
   };
 
@@ -174,8 +174,8 @@ export const CustomersScreen = () => {
   const cancel = (customer: Customer) => {
     setCustomers((current) =>
       current.map((row) =>
-        row.id === customer.id ? { ...row, mrr: 0, status: "canceled" } : row
-      )
+        row.id === customer.id ? { ...row, mrr: 0, status: "canceled" } : row,
+      ),
     );
     toast({
       description: `${customer.company} keeps access until the end of the billing period.`,
@@ -437,7 +437,7 @@ export const CustomersScreen = () => {
                     <tr
                       className={cn(
                         "state-transition hover:bg-muted/50",
-                        isSelected && "bg-muted/60"
+                        isSelected && "bg-muted/60",
                       )}
                       data-selected={isSelected || undefined}
                       key={customer.id}
@@ -566,7 +566,7 @@ const SortableHeader = ({
       <button
         className={cn(
           "state-transition focus-ring -mx-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-medium outline-none hover:text-foreground",
-          isActive && "text-foreground"
+          isActive && "text-foreground",
         )}
         onClick={() => onSort(sortKey)}
         type="button"

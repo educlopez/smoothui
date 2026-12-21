@@ -98,7 +98,7 @@ export interface CartesianChartContextValue {
   toPixel: (
     index: number,
     value: number,
-    yAxisId?: string
+    yAxisId?: string,
   ) => { x: number; y: number };
   /** Raw value of a series at a row; null when missing. */
   valueOf: (key: string, index: number) => number | null;
@@ -126,7 +126,7 @@ export function useChart(): CartesianChartContextValue {
   const value = React.useContext(CartesianChartContext);
   if (!value) {
     throw new Error(
-      "useChart must be used inside a chart root such as LineChart or AreaChart."
+      "useChart must be used inside a chart root such as LineChart or AreaChart.",
     );
   }
   return value;
@@ -163,7 +163,7 @@ export type ChartRoleComponent<P> = React.FC<P> & {
 /** Marks a component with its chart role. Returns the same component. */
 export function withChartRole<P>(
   component: React.FC<P>,
-  role: ChartChildRole
+  role: ChartChildRole,
 ): ChartRoleComponent<P> {
   const marked = component as ChartRoleComponent<P>;
   marked.chartRole = role;
@@ -172,7 +172,7 @@ export function withChartRole<P>(
 
 /** Children flattened through fragments, keeping only elements. */
 export function flattenChartChildren(
-  children: React.ReactNode
+  children: React.ReactNode,
 ): React.ReactElement[] {
   const out: React.ReactElement[] = [];
   React.Children.forEach(children, (child) => {
@@ -182,8 +182,8 @@ export function flattenChartChildren(
     if (child.type === React.Fragment) {
       out.push(
         ...flattenChartChildren(
-          (child.props as { children?: React.ReactNode }).children
-        )
+          (child.props as { children?: React.ReactNode }).children,
+        ),
       );
       return;
     }
@@ -194,7 +194,7 @@ export function flattenChartChildren(
 
 /** The role a child declared, if any. */
 export function chartRoleOf(
-  element: React.ReactElement
+  element: React.ReactElement,
 ): ChartChildRole | undefined {
   const type = element.type as { chartRole?: ChartChildRole };
   return typeof type === "function" || typeof type === "object"

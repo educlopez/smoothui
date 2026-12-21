@@ -1,16 +1,9 @@
+import { TemplatesGalleryPage } from "@docs/components/gallery/templates-gallery-page";
 import { SectionHeader } from "@docs/components/landing/section-header";
 import { FloatingCoffee } from "@docs/components/mascot/floating-coffees";
 import Image from "next/image";
 import Link from "next/link";
 import { IconArrowUpRightFill24 } from "nucleo-core-fill-24";
-
-const CHAT_TEMPLATE = {
-  detail:
-    "A complete assistant workspace, from the conversation sidebar to the composer.",
-  href: "/docs/templates/chat",
-  id: "chat-template",
-  title: "Chat Template",
-};
 
 const BLOCKS = [
   {
@@ -133,22 +126,14 @@ export function TemplateShowcase() {
       className="w-full border-border border-t py-20 md:py-28"
       id="templates"
     >
-      <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div className="max-w-lg">
-          <SectionHeader
-            align="left"
-            description="Start from a full interface, with the layout and interactions already in place."
-            title="Start with the whole experience."
-          />
-          <Link
-            className="focus-ring mt-4 inline-flex min-h-10 items-center gap-2 rounded-sm font-medium text-sm outline-none hover:underline"
-            href="/docs/templates"
-          >
-            All templates
-            <IconArrowUpRightFill24 aria-hidden className="size-4" />
-          </Link>
-        </div>
-        <ShowcaseCard {...CHAT_TEMPLATE} />
+      <CatalogueHeading
+        description="Start with a working interface. Explore the screens, try the interactions, then connect your own data."
+        href="/docs/templates"
+        label="All templates"
+        title="Start with the whole experience."
+      />
+      <div className="mt-9">
+        <TemplatesGalleryPage />
       </div>
     </section>
   );

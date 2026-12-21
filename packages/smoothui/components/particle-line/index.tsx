@@ -277,7 +277,7 @@ function pathLength(path: SVGPathElement | null) {
 /** Points evenly spaced along a rendered path, with their normals. Null where the browser cannot measure paths. */
 function samplePath(
   path: SVGPathElement | null,
-  count: number
+  count: number,
 ): Samples | null {
   const length = pathLength(path);
   if (!(path && length > 0)) {
@@ -320,7 +320,7 @@ function orderKey(order: TransitionSettings["order"], t: number, i: number) {
 }
 
 function stripUndefined(
-  transition: ParticleLineTransition | undefined
+  transition: ParticleLineTransition | undefined,
 ): Partial<TransitionSettings> {
   const out: Record<string, unknown> = {};
   if (!transition) {
@@ -340,7 +340,7 @@ function scatterTarget(
   old: Samples,
   i: number,
   centre: [number, number],
-  innerWidth: number
+  innerWidth: number,
 ): [number, number] {
   const r1 = rand(i, 1);
   const r2 = rand(i, 2);
@@ -421,7 +421,7 @@ function ParticleLineImpl({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const inView = useInView(canvasRef);
   const [phase, setPhase] = useState<Phase>(() =>
-    reduced || !settled ? "rest" : "reveal"
+    reduced || !settled ? "rest" : "reveal",
   );
   const transitionFromRef = useRef<Samples | null>(null);
   const paletteRef = useRef<{ bins: string[]; hot: string }>({
@@ -462,12 +462,12 @@ function ParticleLineImpl({
       const i = Math.min(rgb.length - 2, Math.floor(k));
       const f = k - i;
       return [0, 1, 2].map(
-        (c) => rgb[i][c] + (rgb[i + 1][c] - rgb[i][c]) * f
+        (c) => rgb[i][c] + (rgb[i + 1][c] - rgb[i][c]) * f,
       ) as ChartEffectRgb;
     };
     paletteRef.current = {
       bins: Array.from({ length: COLOR_BINS }, (_, i) =>
-        rgbToCanvas(at(i / (COLOR_BINS - 1)))
+        rgbToCanvas(at(i / (COLOR_BINS - 1))),
       ),
       hot: rgbToCanvas(hot),
     };
@@ -550,7 +550,7 @@ function ParticleLineImpl({
       paletteRef.current.bins[
         Math.min(
           COLOR_BINS - 1,
-          Math.max(0, Math.floor((x / Math.max(1, innerWidth)) * COLOR_BINS))
+          Math.max(0, Math.floor((x / Math.max(1, innerWidth)) * COLOR_BINS)),
         )
       ];
 
@@ -558,7 +558,7 @@ function ParticleLineImpl({
       samples: Samples,
       i: number,
       p: number,
-      after: number
+      after: number,
     ) => {
       const tx = samples.x[i];
       const ty = samples.y[i];
@@ -631,7 +631,7 @@ function ParticleLineImpl({
       }
       const i = Math.min(
         samples.count - 1,
-        Math.round(p * (samples.count - 1))
+        Math.round(p * (samples.count - 1)),
       );
       const glow = ctx.createRadialGradient(
         samples.x[i],
@@ -639,7 +639,7 @@ function ParticleLineImpl({
         0,
         samples.x[i],
         samples.y[i],
-        14
+        14,
       );
       glow.addColorStop(0, paletteRef.current.hot);
       glow.addColorStop(1, "transparent");
@@ -685,7 +685,7 @@ function ParticleLineImpl({
         if (to) {
           const ub = clamp01(
             ((elapsed - phaseA) / Math.max(1, t.duration) - delayShare) /
-              Math.max(0.1, 1 - t.stagger * 0.5)
+              Math.max(0.1, 1 - t.stagger * 0.5),
           );
           const e = 1 - (1 - ub) ** (1 + 1 / Math.max(0.2, t.landing));
           const arc = Math.sin(ub * Math.PI);
@@ -721,7 +721,7 @@ function ParticleLineImpl({
       if (lineGroup) {
         const fadeStart = total - t.duration * t.lineFade;
         lineGroup.style.opacity = String(
-          clamp01((elapsed - fadeStart) / Math.max(1, t.duration * t.lineFade))
+          clamp01((elapsed - fadeStart) / Math.max(1, t.duration * t.lineFade)),
         );
       }
       return elapsed < total;
@@ -761,7 +761,7 @@ function ParticleLineImpl({
     hovering && highlightOptions
       ? Math.max(
           highlightOptions.span * chart.bandWidth,
-          highlightOptions.fadeLength
+          highlightOptions.fadeLength,
         )
       : 0;
   const fadeShare =
@@ -888,7 +888,7 @@ function ParticleLineImpl({
               ref={canvasRef}
               style={{ height: chart.height, width: chart.width }}
             />,
-            chart.overlay
+            chart.overlay,
           )
         : null}
     </g>

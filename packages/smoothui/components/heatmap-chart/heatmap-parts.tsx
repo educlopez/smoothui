@@ -80,7 +80,7 @@ function HeatmapCellsImpl({
         const start = (cell.column / lastColumn) * spread;
         const reveal = Math.min(
           1,
-          Math.max(0, (revealProgress - start) / (1 - spread || 1))
+          Math.max(0, (revealProgress - start) / (1 - spread || 1)),
         );
         const isActive = active?.key === cell.key;
         const emphasised =
@@ -182,9 +182,9 @@ function HeatmapXAxisImpl({
     () =>
       new Intl.DateTimeFormat(
         format.locale,
-        monthKey === "null" ? { month: "short" } : JSON.parse(monthKey)
+        monthKey === "null" ? { month: "short" } : JSON.parse(monthKey),
       ),
-    [format.locale, monthKey]
+    [format.locale, monthKey],
   );
   const labels: { x: number; text: string; anchor: "start" | "middle" }[] = [];
   if (mode === "calendar") {
@@ -432,7 +432,7 @@ export const HeatmapSeparator = Object.assign(
   withChartRole(HeatmapSeparatorImpl, {}),
   {
     [HEATMAP_SEPARATOR_MARK]: true,
-  }
+  },
 );
 
 /* ---------------------------------------------------------------- tooltip */
@@ -445,7 +445,7 @@ export interface HeatmapTooltipProps {
   formatLabel?: (
     count: number | null,
     date: Date | undefined,
-    cell: HeatmapCellGeometry
+    cell: HeatmapCellGeometry,
   ) => string;
   /** Grace period before hiding when the pointer leaves a cell, in ms. Defaults to 120. */
   hideDelay?: number;
@@ -513,7 +513,7 @@ function HeatmapTooltipImpl({
           className={cn(
             panelClassName,
             "-translate-x-1/2 whitespace-nowrap",
-            !below && "-translate-y-full"
+            !below && "-translate-y-full",
           )}
         >
           <p className="mb-1 font-medium text-muted-foreground">{cell.label}</p>
@@ -535,7 +535,7 @@ function HeatmapTooltipImpl({
         </motion.div>
       ) : null}
     </AnimatePresence>,
-    chart.overlay
+    chart.overlay,
   );
 }
 
@@ -544,8 +544,10 @@ export const HeatmapTooltip = withChartRole(HeatmapTooltipImpl, {});
 
 /* ---------------------------------------------------------------- legend */
 
-export interface HeatmapLegendProps
-  extends Omit<React.ComponentProps<"div">, "children"> {
+export interface HeatmapLegendProps extends Omit<
+  React.ComponentProps<"div">,
+  "children"
+> {
   activeScale?: number;
   /** Horizontal alignment. Defaults to `end`. */
   align?: "start" | "center" | "end";
@@ -648,7 +650,7 @@ function HeatmapLegendImpl({
         align === "start" && "justify-start",
         align === "center" && "justify-center",
         align === "end" && "justify-end",
-        className
+        className,
       )}
     >
       <span className={labelClass} aria-hidden="true">

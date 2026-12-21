@@ -44,7 +44,7 @@ export function SeriesMarkers({
             stroke={paint}
             strokeWidth={shape === "ring" ? strokeWidth : 0}
           />
-        ) : null
+        ) : null,
       )}
     </g>
   );

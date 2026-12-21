@@ -28,8 +28,10 @@ export interface FoldTunnelItem {
   src: string;
 }
 
-export interface FoldTunnelProps
-  extends Omit<ComponentPropsWithRef<"section">, "children"> {
+export interface FoldTunnelProps extends Omit<
+  ComponentPropsWithRef<"section">,
+  "children"
+> {
   /** Allow a brief initial drift before resting. */
   autoPlay?: boolean;
   /** Height multiplier for artwork around the center (0.75–1.6). */
@@ -195,7 +197,7 @@ export default function FoldTunnel({
       dt: number,
       cruiseSpeed: number,
       held: boolean,
-      reducedMotion: boolean
+      reducedMotion: boolean,
     ) => {
       if (motion.target !== null) {
         const distance = motion.target - motion.position;
@@ -239,7 +241,7 @@ export default function FoldTunnel({
         dt,
         drift * options.speed,
         Boolean(pointer),
-        Boolean(options.reduced)
+        Boolean(options.reduced),
       );
       const animating =
         (options.optics.prism > 0 || hasMotion) && !options.reduced;
@@ -251,7 +253,7 @@ export default function FoldTunnel({
         motion.bend,
         motion.direction,
         options.optics,
-        options.reduced ? 0 : sceneTime
+        options.reduced ? 0 : sceneTime,
       );
       if (painted && !ready) {
         ready = true;
@@ -358,7 +360,7 @@ export default function FoldTunnel({
         motion.target = null;
         motion.velocity = Math.max(
           -11,
-          Math.min(11, motion.velocity + pixels / 44)
+          Math.min(11, motion.velocity + pixels / 44),
         );
       }
       invalidate.current();
@@ -375,7 +377,7 @@ export default function FoldTunnel({
     motion.velocity = reduced ? 0 : direction * 4.8;
     const next = tunnelIndex(motion.target, items.length);
     setAnnouncement(
-      `${items[next]?.label ?? ""}, ${next + 1} of ${items.length}`
+      `${items[next]?.label ?? ""}, ${next + 1} of ${items.length}`,
     );
     invalidate.current();
   };
@@ -428,8 +430,8 @@ export default function FoldTunnel({
       Math.min(
         14,
         (dx * pointer.scale) /
-          Math.max(0.012, (event.timeStamp - pointer.time) / 1000)
-      )
+          Math.max(0.012, (event.timeStamp - pointer.time) / 1000),
+      ),
     );
     pointer.lastX = event.clientX;
     pointer.time = event.timeStamp;
@@ -449,7 +451,7 @@ export default function FoldTunnel({
     if (pointer.active) {
       const index = tunnelIndex(state.current.position, items.length);
       setAnnouncement(
-        `${items[index]?.label ?? ""}, ${index + 1} of ${items.length}`
+        `${items[index]?.label ?? ""}, ${index + 1} of ${items.length}`,
       );
     }
     invalidate.current();
@@ -469,7 +471,7 @@ export default function FoldTunnel({
       aria-label={label}
       className={cn(
         "relative flex h-80 min-w-0 flex-col text-foreground",
-        className
+        className,
       )}
       {...props}
     >
@@ -487,7 +489,7 @@ export default function FoldTunnel({
             !selected?.href &&
             "focus-ring outline-none focus-visible:ring-inset",
           canvasReady &&
-            (touching ? "cursor-grabbing select-none" : "cursor-grab")
+            (touching ? "cursor-grabbing select-none" : "cursor-grab"),
         )}
         onKeyDown={canvasReady && !selected?.href ? handleArrows : undefined}
         onFocus={
@@ -525,7 +527,7 @@ export default function FoldTunnel({
           aria-hidden
           className={cn(
             "pointer-events-none absolute inset-0 size-full",
-            !canvasReady && "invisible"
+            !canvasReady && "invisible",
           )}
           ref={canvas}
         />
@@ -533,7 +535,7 @@ export default function FoldTunnel({
           className={cn(
             canvasReady || loading
               ? "sr-only"
-              : "absolute inset-x-0 top-1/2 flex -translate-y-1/2 snap-x gap-2 overflow-x-auto px-3 py-1"
+              : "absolute inset-x-0 top-1/2 flex -translate-y-1/2 snap-x gap-2 overflow-x-auto px-3 py-1",
           )}
         >
           {items.map(({ src, label: title, href }, index) => {
@@ -566,7 +568,7 @@ export default function FoldTunnel({
               <li
                 className={cn(
                   !(canvasReady || loading) &&
-                    "w-32 shrink-0 snap-center sm:w-40"
+                    "w-32 shrink-0 snap-center sm:w-40",
                 )}
                 key={`${src}-${title}`}
               >

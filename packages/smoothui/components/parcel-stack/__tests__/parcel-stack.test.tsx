@@ -22,7 +22,7 @@ vi.mock("../parcel-scene", () => ({
     root: HTMLDivElement,
     canvas: HTMLCanvasElement,
     options: unknown,
-    unavailable: () => void
+    unavailable: () => void,
   ) => {
     mocks.mount(root, canvas, options);
     mocks.lost = unavailable;
@@ -41,7 +41,7 @@ describe("Parcel Stack", () => {
     const rows = normalizeRows([[], overcrowded, [{}], [], overcrowded]);
     expect(rows.map((row) => row.length)).toEqual([6, 1, 1]);
     expect(normalizeRows(Array.from({ length: 10 }, () => [{}]))).toHaveLength(
-      6
+      6,
     );
   });
 
@@ -53,7 +53,7 @@ describe("Parcel Stack", () => {
     ];
     render(<ParcelStack label="Incoming parcels" mark={false} rows={rows} />);
     expect(screen.getByRole("img", { name: "Incoming parcels" }).tagName).toBe(
-      "svg"
+      "svg",
     );
     expect(screen.getByText("CPH").textContent).toBe("CPH");
     expect(screen.getByText("FRAGILE").textContent).toBe("FRAGILE");
@@ -70,13 +70,13 @@ describe("Parcel Stack", () => {
     expect(mocks.nudge).toHaveBeenCalledOnce();
     expect(mocks.reset).toHaveBeenCalledOnce();
     expect(container.firstElementChild?.getAttribute("aria-describedby")).toBe(
-      "hint"
+      "hint",
     );
     mocks.lost?.();
     await waitFor(() => expect(nudge.isConnected).toBe(false));
     expect(mocks.destroy).toHaveBeenCalledOnce();
     expect(
-      screen.getByRole("img", { name: "Stack of cardboard parcels" }).tagName
+      screen.getByRole("img", { name: "Stack of cardboard parcels" }).tagName,
     ).toBe("svg");
   });
 });

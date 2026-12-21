@@ -34,7 +34,7 @@ const DEFAULT_JITTER_X = 0.35;
 
 /** The jitter settings for a `jitter` prop; null when off. */
 export function resolveScatterJitter(
-  jitter: ScatterJitter | undefined
+  jitter: ScatterJitter | undefined,
 ): ResolvedJitter | null {
   if (jitter === undefined || jitter === false) {
     return null;
@@ -95,14 +95,14 @@ export function ScatterChart({
   const rows = React.useMemo(() => (Array.isArray(data) ? data : []), [data]);
   const normalized = React.useMemo(
     () => normalizeScatterFamilyChildren(children),
-    [children]
+    [children],
   );
   const paddedDomain = React.useMemo(
     () =>
       !xDomain && resolved && resolved.x > 0 && hasContinuousX(rows, xDataKey)
         ? insetXDomain(rows, xDataKey, resolved.x / 2 + 0.15)
         : undefined,
-    [xDomain, resolved, rows, xDataKey]
+    [xDomain, resolved, rows, xDataKey],
   );
   return (
     <ScatterJitterContext.Provider value={resolved}>
@@ -214,7 +214,7 @@ function ScatterImpl({
     }
     const xs = [
       ...new Set(
-        points.map((p) => Math.round(p.x * 100) / 100).filter(Number.isFinite)
+        points.map((p) => Math.round(p.x * 100) / 100).filter(Number.isFinite),
       ),
     ].sort((a, b) => a - b);
     let step = Number.POSITIVE_INFINITY;

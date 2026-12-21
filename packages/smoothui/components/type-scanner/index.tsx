@@ -52,7 +52,7 @@ export default function TypeScanner({
       {...props}
       className={cn(
         "group/drawable relative isolate overflow-hidden",
-        className
+        className,
       )}
     >
       <div

@@ -67,12 +67,12 @@ describe("catalogue effects", () => {
           <button type="button" onClick={click}>
             Open
           </button>
-        </Component>
+        </Component>,
       );
       fireEvent.click(view.getByRole("button"));
       expect(click).toHaveBeenCalledOnce();
       expect(
-        view.container.querySelector("canvas")?.parentElement
+        view.container.querySelector("canvas")?.parentElement,
       ).toHaveAttribute("aria-hidden", "true");
     });
   }
@@ -90,7 +90,7 @@ describe("catalogue effects", () => {
       const view = render(<Component alt="Ocean" src="/ocean.jpg" />);
       expect(view.getByRole("img", { name: "Ocean" })).toHaveAttribute(
         "src",
-        "/ocean.jpg"
+        "/ocean.jpg",
       );
     });
   }
@@ -107,7 +107,7 @@ describe("catalogue effects", () => {
       const view = render(
         <Component {...opts}>
           <a href="/detail">Inspect</a>
-        </Component>
+        </Component>,
       );
       expect(view.getByRole("link")).toHaveAccessibleName("Inspect");
       expect(view.queryByRole("img")).toBeNull();
@@ -148,7 +148,7 @@ describe("catalogue effects", () => {
           min={10}
           max={90}
           onValueChange={onValueChange}
-        />
+        />,
       );
       const slider = view.getByRole("slider");
       fireEvent.change(slider, { target: { value: "82" } });

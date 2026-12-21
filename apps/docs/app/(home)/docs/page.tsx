@@ -180,14 +180,14 @@ function Icon({ children }: { children: React.ReactNode }) {
 }
 
 function Item(
-  props: LinkProps & { children: React.ReactNode; className?: string }
+  props: LinkProps & { children: React.ReactNode; className?: string },
 ) {
   return (
     <Link
       {...props}
       className={cn(
         "docs-panel focus-ring state-transition p-3 outline-none hover:bg-muted",
-        props.className
+        props.className,
       )}
     >
       {props.children}

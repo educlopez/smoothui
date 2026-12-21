@@ -99,7 +99,7 @@ export function SplitActivity({ className, onConfirm }: SplitActivityProps) {
     <div
       className={cn(
         "overlay-surface relative h-12 w-72 max-w-[91%] rounded-full shadow-none",
-        className
+        className,
       )}
       data-split-activity={phase}
     >
@@ -164,7 +164,7 @@ export function SplitActivity({ className, onConfirm }: SplitActivityProps) {
           aria-hidden="true"
           className={cn(
             "absolute top-1 left-1 grid size-10 place-items-center rounded-full bg-brand text-on-brand",
-            phase === "complete" && "bg-success text-success-foreground"
+            phase === "complete" && "bg-success text-success-foreground",
           )}
           initial={false}
           transition={reveal}
@@ -179,7 +179,7 @@ export function SplitActivity({ className, onConfirm }: SplitActivityProps) {
           aria-hidden="true"
           className={cn(
             "pointer-events-none absolute inset-y-0 right-0 flex min-w-0 items-center gap-1 overflow-hidden pr-2",
-            split ? "left-[24.7%] pl-3" : "left-0 justify-center pl-2"
+            split ? "left-[24.7%] pl-3" : "left-0 justify-center pl-2",
           )}
           data-split-content=""
         >
@@ -192,7 +192,7 @@ export function SplitActivity({ className, onConfirm }: SplitActivityProps) {
               className={cn(
                 "grid size-8 shrink-0 place-items-center rounded-full",
                 phase === "confirm" &&
-                  "bg-brand/22 text-brand-ink ring-1 ring-brand/45"
+                  "bg-brand/22 text-brand-ink ring-1 ring-brand/45",
               )}
               initial={{ opacity: 0 }}
               transition={reveal}

@@ -129,7 +129,7 @@ for (const [demo, count, offset] of avatarConsumers) {
 }
 
 const testimonialPosterIds = new Set(
-  Object.values(testimonialPosterLandscapes).map((asset) => asset.id)
+  Object.values(testimonialPosterLandscapes).map((asset) => asset.id),
 );
 
 function fromCatalog(items: Scene[], category: string): MediaAsset[] {

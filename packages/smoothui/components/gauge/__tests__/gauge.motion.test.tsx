@@ -12,7 +12,7 @@ describe("Gauge with motion", () => {
         enterTransition={{ duration: 0.05, type: "tween" }}
         totalNotches={10}
         value={80}
-      />
+      />,
     );
     const lit = () =>
       container.querySelectorAll('[data-mark="notch"][data-lit="true"]').length;
@@ -23,7 +23,7 @@ describe("Gauge with motion", () => {
         enterTransition={{ duration: 0.05, type: "tween" }}
         totalNotches={10}
         value={30}
-      />
+      />,
     );
     await waitFor(() => expect(lit()).toBe(3));
   });

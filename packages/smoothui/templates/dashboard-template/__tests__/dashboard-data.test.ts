@@ -84,7 +84,7 @@ describe("dashboard-data generators", () => {
 
   it("labels each range with the right number of points", () => {
     const byId = Object.fromEntries(
-      REVENUE_SERIES.map((series) => [series.id, series])
+      REVENUE_SERIES.map((series) => [series.id, series]),
     );
     expect(byId["12m"].points).toHaveLength(12);
     expect(byId["30d"].points).toHaveLength(30);
@@ -125,7 +125,7 @@ describe("dashboard-data generators", () => {
     const companies = new Set(CUSTOMERS.map((customer) => customer.company));
     for (const item of ACTIVITY) {
       expect(
-        [...companies].some((company) => item.detail.includes(company))
+        [...companies].some((company) => item.detail.includes(company)),
       ).toBe(true);
     }
   });

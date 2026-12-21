@@ -62,7 +62,7 @@ describe("scatter helpers", () => {
     const domain = insetXDomain(dated, "date", 0.5);
     expect(domain?.[0]).toBeInstanceOf(Date);
     expect(
-      smallestXStep([{ d: new Date(Number.NaN) }, { d: new Date(0) }], "d")
+      smallestXStep([{ d: new Date(Number.NaN) }, { d: new Date(0) }], "d"),
     ).toBeNull();
     expect(hasContinuousX(rows, "cost")).toBe(true);
     expect(hasContinuousX([{ x: null }, { x: "a" }], "x")).toBe(false);
@@ -78,7 +78,7 @@ describe("scatter family", () => {
         <SeriesBar dataKey="b" fill="chart-3" />
         <Scatter color="chart-4" dataKey="c" />
       </>,
-      { candleName: "Cierre" }
+      { candleName: "Cierre" },
     );
     expect(candle.props).toMatchObject({
       closeKey: "close",
@@ -92,20 +92,20 @@ describe("scatter family", () => {
     expect((bar.props as { color?: string }).color).toBe("chart-3");
     expect((plain.props as { color?: string }).color).toBe("chart-4");
     const [custom] = normalizeScatterFamilyChildren(
-      <Candlestick closeKey="c" name="Price" />
+      <Candlestick closeKey="c" name="Price" />,
     );
     expect(custom.props).toMatchObject({ dataKey: "c", name: "Price" });
   });
 
   it("merges message overrides", () => {
     const { result } = renderHook(() =>
-      useScatterFamilyMessages({ profit: "Ganancia" })
+      useScatterFamilyMessages({ profit: "Ganancia" }),
     );
     expect(result.current.profit).toBe("Ganancia");
     expect(result.current.loss).toBe("Loss");
     expect(scatterFamilyMessages.liveLatest("3")).toBe("Latest value: 3");
     expect(scatterFamilyMessages.sparklinePoint(1, 4, "9")).toBe(
-      "Point 1 of 4: 9"
+      "Point 1 of 4: 9",
     );
   });
 });
@@ -124,16 +124,16 @@ describe("ScatterChart", () => {
         <ChartXAxis />
         <ChartYAxis />
         <ChartTooltip />
-      </ScatterChart>
+      </ScatterChart>,
     );
     expect(
-      container.querySelector('[data-chart="scatter-chart"]')
+      container.querySelector('[data-chart="scatter-chart"]'),
     ).toBeInTheDocument();
     expect(
-      container.querySelectorAll('[data-slot="chart-scatter"] circle').length
+      container.querySelectorAll('[data-slot="chart-scatter"] circle').length,
     ).toBeGreaterThanOrEqual(9);
     expect(
-      screen.getByRole("group", { name: "Revenue against cost" })
+      screen.getByRole("group", { name: "Revenue against cost" }),
     ).toBeInTheDocument();
   });
 
@@ -145,7 +145,7 @@ describe("ScatterChart", () => {
         xDataKey="cost"
       >
         <Scatter dataKey="revenue" name="Revenue" />
-      </ScatterChart>
+      </ScatterChart>,
     );
     pressKey(container, "Home");
     expect(liveRegionText(container)).toBe("$12: Revenue 40");
@@ -180,7 +180,7 @@ describe("ScatterChart", () => {
           showActiveHighlight={false}
           yGradient={{ from: "chart-1", to: "chart-2" }}
         />
-      </ScatterChart>
+      </ScatterChart>,
     );
     const offsets = [
       ...container.querySelectorAll('[data-slot="chart-scatter"] > g'),
@@ -190,7 +190,7 @@ describe("ScatterChart", () => {
     const active = container.querySelector('[data-mark="point"][data-active]');
     expect(active).toBeTruthy();
     expect(
-      container.querySelector('[data-mark="point"]:not([data-active])')
+      container.querySelector('[data-mark="point"]:not([data-active])'),
     ).toHaveStyle({ filter: "blur(2px)" });
   });
 
@@ -205,7 +205,7 @@ describe("ScatterChart", () => {
         xDataKey="team"
       >
         <Scatter dataKey="v" />
-      </ScatterChart>
+      </ScatterChart>,
     );
     expect(container.querySelectorAll("circle").length).toBeGreaterThan(0);
   });
@@ -221,7 +221,7 @@ describe("ScatterChart", () => {
         <Scatter dataKey="revenue" />
         <ChartXAxis />
         <ChartYAxis />
-      </ScatterChart>
+      </ScatterChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

@@ -526,7 +526,7 @@ const SPEEDS: Record<string, number> = {
 
 // Helper to resolve pattern to GridMatrix
 const resolvePattern = (
-  pattern: PresetPattern | GridMatrix | undefined
+  pattern: PresetPattern | GridMatrix | undefined,
 ): GridMatrix => {
   if (!pattern) {
     return PATTERNS["plus-hollow"];
@@ -547,7 +547,7 @@ const resolveColor = (color: string | undefined): string => {
 
 // Helper to resolve size
 const resolveSize = (
-  size: "sm" | "md" | "lg" | "xl" | number | undefined
+  size: "sm" | "md" | "lg" | "xl" | number | undefined,
 ): number => {
   if (size === undefined) {
     return SIZES.md;

@@ -38,7 +38,7 @@ function cover(context: CanvasRenderingContext2D, image: HTMLImageElement) {
     image.offsetLeft,
     image.offsetTop,
     w,
-    h
+    h,
   );
 }
 
@@ -105,7 +105,7 @@ export default function PrismMosaic({
       context.clearRect(0, 0, figure.clientWidth, figure.clientHeight);
       context.translate(
         pan.current.x * figure.clientWidth,
-        pan.current.y * figure.clientHeight
+        pan.current.y * figure.clientHeight,
       );
       for (const photo of photos) {
         if (photo.complete && photo.naturalWidth) {
@@ -115,7 +115,7 @@ export default function PrismMosaic({
       try {
         optical.upload(scene);
         available = photos.some(
-          (photo) => photo.complete && photo.naturalWidth > 0
+          (photo) => photo.complete && photo.naturalWidth > 0,
         );
       } catch {
         available = false;
@@ -164,7 +164,7 @@ export default function PrismMosaic({
       resolution = Math.min(
         1.7,
         window.devicePixelRatio || 1,
-        960 / Math.max(w, h)
+        960 / Math.max(w, h),
       );
       scene.width = Math.round(resolution * w);
       scene.height = Math.round(resolution * h);
@@ -222,7 +222,7 @@ export default function PrismMosaic({
       aria-description="Drag or use the arrow keys to pan the mosaic."
       className={cn(
         "focus-ring group relative isolate aspect-[1.35] w-full max-w-[43rem] cursor-grab touch-none select-none overflow-hidden outline-none data-[panning]:cursor-grabbing",
-        className
+        className,
       )}
       data-prism-mosaic=""
       onKeyDown={(event) => {
@@ -267,7 +267,7 @@ export default function PrismMosaic({
           current.startX +
             (event.clientX - current.x) / event.currentTarget.clientWidth,
           current.startY +
-            (event.clientY - current.y) / event.currentTarget.clientHeight
+            (event.clientY - current.y) / event.currentTarget.clientHeight,
         );
       }}
       onLostPointerCapture={(event) => {

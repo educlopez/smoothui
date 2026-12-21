@@ -26,6 +26,7 @@
     "actions:update": "pnpm exec tsx scripts/refresh-action-pins.ts --write",
     "lockfile:check": "ruby scripts/validate-lockfile.rb",
     "lockfile:test": "ruby scripts/validate-lockfile.test.rb",
+    "check:weakening": "node scripts/check-weakening.ts",
     "pack:cli": "pnpm --filter smoothui-cli pack:release",
     "prepare": "husky",
     "verify:capture": "tsx scripts/verify-capture.ts",

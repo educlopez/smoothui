@@ -83,7 +83,7 @@ export default function CiteDeck({ sections, className }: CiteDeckProps) {
       | React.MouseEvent<HTMLButtonElement>
       | React.PointerEvent<HTMLButtonElement>,
     i: number,
-    pin: boolean
+    pin: boolean,
   ) => {
     clearTimer();
     if (pinned && !pin) {
@@ -193,7 +193,7 @@ export default function CiteDeck({ sections, className }: CiteDeckProps) {
             <div
               className={cn(
                 "pointer-events-auto rounded-2xl border border-input bg-card p-3 text-foreground shadow-lg",
-                under ? "translate-y-4" : "-translate-y-[calc(100%+0.9rem)]"
+                under ? "translate-y-4" : "-translate-y-[calc(100%+0.9rem)]",
               )}
               onPointerEnter={clearTimer}
               onPointerLeave={maybeClose}

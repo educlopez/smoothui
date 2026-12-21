@@ -33,7 +33,7 @@ describe("GlowHoverCard", () => {
             id: "real-card",
           },
         ]}
-      />
+      />,
     );
     expect(container.querySelectorAll("button")).toHaveLength(1);
     expect(container.querySelectorAll("#real-card")).toHaveLength(1);

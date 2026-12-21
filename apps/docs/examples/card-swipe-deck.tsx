@@ -7,8 +7,9 @@ import type {
 import CardSwipeDeck from "@repo/smoothui/components/card-swipe-deck";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { sceneById } from "@smoothui/data/scenes";
-import { Heart, RotateCcw, X } from "lucide-react";
+import { Heart, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 
 const PROFILES = [
   {
@@ -157,17 +158,11 @@ export default function CardSwipeDeckDemo() {
           >
             <Heart />
           </SmoothButton>
-          <SmoothButton
-            aria-label="Reset the deck"
-            onClick={reset}
-            shape="pill"
-            size="icon-sm"
-            variant="ghost"
-          >
-            <RotateCcw />
-          </SmoothButton>
         </div>
       </div>
+      <DemoOptionsPanel>
+        <DemoOptionButton onClick={reset}>Reset deck</DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

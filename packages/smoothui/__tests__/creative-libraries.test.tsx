@@ -17,7 +17,7 @@ describe("creative library contracts", () => {
           active={false}
           material={material}
           value={Number.NaN}
-        />
+        />,
       );
       expect(ref.current).toHaveAttribute("aria-hidden", "true");
       const canvas = container.querySelector("canvas");
@@ -25,7 +25,7 @@ describe("creative library contracts", () => {
       expect(canvas?.previousElementSibling).toHaveStyle({
         clipPath: "inset(100% 0 0 0)",
       });
-    }
+    },
   );
 
   it("only exposes the current view and keeps both panel nodes across reversals", () => {
@@ -57,7 +57,7 @@ describe("creative library contracts", () => {
         ref={ref}
         onValueChange={change}
         defaultValue={-4}
-      />
+      />,
     );
     const input = screen.getByRole("slider", { name: "Seasons" });
     expect(input).toBe(ref.current);
@@ -77,7 +77,7 @@ describe("creative library contracts", () => {
         strips={1000}
         value={20}
         onValueChange={change}
-      />
+      />,
     );
     const input = screen.getByRole("slider");
     fireEvent.change(input, { target: { value: "75" } });
@@ -90,13 +90,13 @@ describe("creative library contracts", () => {
       <>
         <TidalGauge label="Left tank" value={Number.NaN} active={false} />
         <TidalGauge label="Right tank" value={120} active={false} />
-      </>
+      </>,
     );
     expect(
-      screen.getByRole("progressbar", { name: "Left tank" })
+      screen.getByRole("progressbar", { name: "Left tank" }),
     ).toHaveAttribute("aria-valuenow", "0");
     expect(
-      screen.getByRole("progressbar", { name: "Right tank" })
+      screen.getByRole("progressbar", { name: "Right tank" }),
     ).toHaveAttribute("aria-valuenow", "100");
   });
   it("labels the whole photo collection once", () => {

@@ -45,7 +45,7 @@ test.describe("Legacy mobile previews", () => {
       await material.click();
       await page.getByRole("option", { exact: true, name: option }).click();
       const image = await still.evaluate(
-        (element) => getComputedStyle(element).backgroundImage
+        (element) => getComputedStyle(element).backgroundImage,
       );
       expect(image).toContain("data:image/webp");
       finishes.add(image);

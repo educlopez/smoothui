@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/educlopez/smoothui/compare/cli-v1.2.2...cli-v1.3.0) (2026-12-14)
+
+
+### Features
+
+* add the complete opt-in UI SDK registry ([d27da13](https://github.com/educlopez/smoothui/commit/d27da13628d6f3ebee796aeaddbda0a14d327c53))
+
 ## [1.2.2](https://github.com/educlopez/smoothui/compare/cli-v1.2.1...cli-v1.2.2) (2026-12-06)
 
 
