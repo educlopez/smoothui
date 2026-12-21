@@ -12,14 +12,14 @@ test("the approval recipe is installable and the keyboard can reject and retry",
   const item = await registry.json();
   expect(item.name).toBe("ai-approval-flow");
   expect(item.files[0].target).toBe(
-    "components/smoothui/ai-approval-flow/index.tsx"
+    "components/smoothui/ai-approval-flow/index.tsx",
   );
   expect(item.files[0].content).not.toContain("@repo/");
   expect(item.registryDependencies).toEqual(
     expect.arrayContaining([
       "https://smoothui.dev/r/ai-approval.json",
       "https://smoothui.dev/r/ai-diff.json",
-    ])
+    ]),
   );
 
   await page.setViewportSize({ height: 810, width: 375 });
@@ -29,20 +29,20 @@ test("the approval recipe is installable and the keyboard can reject and retry",
   await prompt.fill("Update the dashboard announcement.");
   await prompt.press("Enter");
   await expect(
-    page.getByText("The new dashboard is ready to preview.")
+    page.getByText("The new dashboard is ready to preview."),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: "Approve" })).toBeFocused();
   await page.keyboard.press("Tab");
   await page.getByRole("button", { name: "Reject" }).press("Enter");
   await expect(
-    page.getByRole("heading", { name: "Edit rejected" })
+    page.getByRole("heading", { name: "Edit rejected" }),
   ).toBeFocused();
   await page.getByRole("button", { name: "Try again" }).press("Enter");
   await expect(prompt).toBeFocused();
   await prompt.press("Enter");
   await page.getByRole("button", { name: "Approve" }).press("Enter");
   await expect(
-    page.getByRole("heading", { name: "Edit approved" })
+    page.getByRole("heading", { name: "Edit approved" }),
   ).toBeFocused();
 });
 
@@ -58,10 +58,14 @@ test("the comparison toggles both examples with one control", async ({
   await button.click();
   const hide = page.getByRole("button", { name: "Hide notification settings" });
   await expect(hide).toHaveAttribute("aria-expanded", "true");
-  const examples = page.getByText(
-    "Send a weekly summary to workspace members."
-  );
+  const ids = (await hide.getAttribute("aria-controls"))?.split(" ") ?? [];
+  expect(new Set(ids).size).toBe(2);
+  const examples = page.locator(ids.map((id) => `p[id="${id}"]`).join(", "));
   await expect(examples).toHaveCount(2);
+  await expect(examples).toHaveText([
+    "Send a weekly summary to workspace members.",
+    "Send a weekly summary to workspace members.",
+  ]);
   await expect(examples.first()).toHaveAttribute("aria-hidden", "false");
   await expect(examples.last()).toHaveAttribute("aria-hidden", "false");
   await hide.click();
@@ -74,13 +78,13 @@ test("the upload illustration switches to indeterminate and finishes", async ({
   await page.goto("/docs/primitives/progress");
   await page.getByRole("button", { name: "Simulate upload" }).click();
   await expect(
-    page.getByRole("progressbar", { name: "Upload progress" })
+    page.getByRole("progressbar", { name: "Upload progress" }),
   ).toHaveAttribute("aria-valuenow");
   const processing = page.getByRole("progressbar", { name: "Processing file" });
   await expect(processing).toBeVisible();
   await expect(processing).not.toHaveAttribute("aria-valuenow");
   await expect(
-    page.getByText("Upload complete.", { exact: true })
+    page.getByText("Upload complete.", { exact: true }),
   ).toBeVisible();
 });
 
@@ -94,7 +98,7 @@ test("the OTP example supports paste, error and resend", async ({
   await input.pressSequentially("654321");
   await page.getByRole("button", { name: "Verify code" }).click();
   await expect(
-    page.getByText("That code is incorrect. Try again or resend it.")
+    page.getByText("That code is incorrect. Try again or resend it."),
   ).toBeVisible();
   await page.getByRole("button", { name: "Resend code" }).click();
   await expect(input).toHaveValue("");
