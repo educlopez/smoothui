@@ -22,8 +22,8 @@ for (const width of [390, 1440]) {
         .screenshot({ path: `/tmp/smoothui-blog-${slug}-${width}.png` });
       expect(
         await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth
-        )
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
       ).toBe(true);
     }
     await page.goto("/");

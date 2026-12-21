@@ -108,7 +108,7 @@ export default function OrbitalImageWheel({
       }
       onRotationChange?.(normalized);
     },
-    [isControlled, onRotationChange]
+    [isControlled, onRotationChange],
   );
 
   const cancelActiveFrame = useCallback(() => {
@@ -125,7 +125,7 @@ export default function OrbitalImageWheel({
       }
       return Math.round(value / itemAngle) * itemAngle;
     },
-    [itemAngle]
+    [itemAngle],
   );
 
   const snapTo = useCallback(
@@ -153,7 +153,7 @@ export default function OrbitalImageWheel({
       };
       activeFrameRef.current = requestAnimationFrame(tick);
     },
-    [cancelActiveFrame, commitRotation, shouldReduceMotion]
+    [cancelActiveFrame, commitRotation, shouldReduceMotion],
   );
 
   const startMomentum = useCallback(() => {
@@ -214,7 +214,7 @@ export default function OrbitalImageWheel({
       const dt = time - last;
       last = time;
       rotationRef.current = normalizeAngle(
-        rotationRef.current + (autoRotateSpeed * dt) / 1000
+        rotationRef.current + (autoRotateSpeed * dt) / 1000,
       );
       commitRotation(rotationRef.current);
       raf = requestAnimationFrame(tick);
@@ -255,7 +255,7 @@ export default function OrbitalImageWheel({
       pauseReasonsRef.current.focus = false;
       recomputePause();
     },
-    [recomputePause]
+    [recomputePause],
   );
 
   const handlePointerDown = useCallback(
@@ -269,7 +269,7 @@ export default function OrbitalImageWheel({
       };
       event.currentTarget.setPointerCapture(event.pointerId);
     },
-    [cancelActiveFrame]
+    [cancelActiveFrame],
   );
 
   const handlePointerMove = useCallback(
@@ -293,7 +293,7 @@ export default function OrbitalImageWheel({
       drag.lastX = event.clientX;
       drag.lastTime = now;
     },
-    [commitRotation]
+    [commitRotation],
   );
 
   const handlePointerUp = useCallback(
@@ -314,7 +314,7 @@ export default function OrbitalImageWheel({
       }
       startMomentum();
     },
-    [nearestItemAngleTo, shouldReduceMotion, snap, snapTo, startMomentum]
+    [nearestItemAngleTo, shouldReduceMotion, snap, snapTo, startMomentum],
   );
 
   const handleKeyDown = useCallback(
@@ -323,17 +323,17 @@ export default function OrbitalImageWheel({
         event.preventDefault();
         snapTo(
           rotationRef.current - itemAngle,
-          shouldReduceMotion ? 0 : STEP_DURATION
+          shouldReduceMotion ? 0 : STEP_DURATION,
         );
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         snapTo(
           rotationRef.current + itemAngle,
-          shouldReduceMotion ? 0 : STEP_DURATION
+          shouldReduceMotion ? 0 : STEP_DURATION,
         );
       }
     },
-    [itemAngle, shouldReduceMotion, snapTo]
+    [itemAngle, shouldReduceMotion, snapTo],
   );
 
   const handleItemActivate = useCallback(
@@ -344,7 +344,7 @@ export default function OrbitalImageWheel({
       }
       snapTo(-(position * itemAngle));
     },
-    [itemAngle, snapTo]
+    [itemAngle, snapTo],
   );
 
   const nearestTopId = useMemo(() => {
@@ -374,7 +374,7 @@ export default function OrbitalImageWheel({
       aria-label="Orbital image wheel"
       className={cn(
         "relative mx-auto aspect-square max-w-full touch-none select-none",
-        className
+        className,
       )}
       onBlur={handleBlur}
       onFocus={handleFocus}
@@ -400,7 +400,7 @@ export default function OrbitalImageWheel({
             aria-label={item.label ?? item.alt}
             className={cn(
               "absolute top-1/2 left-1/2 flex aspect-square items-center justify-center overflow-hidden rounded-full border-2 border-transparent shadow-md transition-[border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2",
-              isActive && "border-brand shadow-lg"
+              isActive && "border-brand shadow-lg",
             )}
             key={item.id}
             onClick={() => handleItemActivate(position)}

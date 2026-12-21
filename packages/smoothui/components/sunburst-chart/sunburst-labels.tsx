@@ -31,7 +31,7 @@ export interface SunburstLabelsProps {
 function segmentInk(
   role: ChartColor,
   index: number,
-  relativeDepth: number
+  relativeDepth: number,
 ): string {
   const opacity = Math.max(0.4, 1 - 0.18 * (Math.max(1, relativeDepth) - 1));
   const percent = Math.round(opacity * 100);

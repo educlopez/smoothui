@@ -86,7 +86,9 @@ function Budget(props: Partial<React.ComponentProps<typeof SunburstChart>>) {
 
 const segments = (container: HTMLElement) =>
   Array.from(
-    container.querySelectorAll<SVGPathElement>('[data-mark="sunburst-segment"]')
+    container.querySelectorAll<SVGPathElement>(
+      '[data-mark="sunburst-segment"]',
+    ),
   );
 
 const visibleIds = (container: HTMLElement) =>
@@ -144,7 +146,7 @@ describe("SunburstChart", () => {
       expect(s.getAttribute("d")).not.toBe("");
     }
     const labels = Array.from(
-      container.querySelectorAll('[data-mark="sunburst-label"]')
+      container.querySelectorAll('[data-mark="sunburst-label"]'),
     ).map((t) => t.textContent);
     expect(labels).toContain("Product");
     expect(labels).toContain("Ops");
@@ -152,10 +154,10 @@ describe("SunburstChart", () => {
     expect(hub).toHaveTextContent("Budget");
     expect(hub).toHaveTextContent("1,000");
     expect(
-      screen.getByRole("navigation", { name: "Hierarchy" })
+      screen.getByRole("navigation", { name: "Hierarchy" }),
     ).toHaveTextContent("Budget");
     expect(
-      container.querySelector('[data-slot="chart-sunburst-hint"]')
+      container.querySelector('[data-slot="chart-sunburst-hint"]'),
     ).toHaveTextContent("Select a segment to zoom in.");
     expect(segments(container)[5].getAttribute("fill")).toMatch(/-pattern\)$/);
   });
@@ -164,7 +166,7 @@ describe("SunburstChart", () => {
     const onFocusChange = vi.fn();
     const { container } = render(<Budget onFocusChange={onFocusChange} />);
     const groups = container.querySelectorAll(
-      '[data-slot="chart-sunburst-segment"]'
+      '[data-slot="chart-sunburst-segment"]',
     );
     fireEvent.click(groups[2]);
     expect(onFocusChange).not.toHaveBeenCalled();
@@ -177,10 +179,10 @@ describe("SunburstChart", () => {
     const nav = screen.getByRole("navigation");
     expect(nav).toHaveTextContent("Budget");
     expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent(
-      "Product"
+      "Product",
     );
     expect(
-      container.querySelector('[data-slot="chart-sunburst-hint"]')
+      container.querySelector('[data-slot="chart-sunburst-hint"]'),
     ).toHaveTextContent("Select the centre or press Escape to zoom out.");
     fireEvent.click(screen.getByRole("button", { name: "Budget" }));
     expect(onFocusChange).toHaveBeenLastCalledWith("Budget");
@@ -190,14 +192,14 @@ describe("SunburstChart", () => {
   it("zooms out from the hub button", () => {
     const { container } = render(<Budget />);
     fireEvent.click(
-      container.querySelectorAll('[data-slot="chart-sunburst-segment"]')[1]
+      container.querySelectorAll('[data-slot="chart-sunburst-segment"]')[1],
     );
     const hub = screen.getByRole("button", { name: "Zoom out to Budget" });
     expect(hub).toHaveTextContent("Marketing");
     expect(hub).toHaveTextContent("200");
     fireEvent.click(hub);
     expect(
-      screen.queryByRole("button", { name: /Zoom out/ })
+      screen.queryByRole("button", { name: /Zoom out/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -252,21 +254,21 @@ describe("SunburstChart", () => {
   it("highlights the hovered path and describes it in the hint", () => {
     const { container } = render(<Budget />);
     const groups = container.querySelectorAll(
-      '[data-slot="chart-sunburst-segment"]'
+      '[data-slot="chart-sunburst-segment"]',
     );
     fireEvent.pointerEnter(groups[5]);
     expect(
-      container.querySelector('[data-slot="chart-sunburst-hint"]')
+      container.querySelector('[data-slot="chart-sunburst-hint"]'),
     ).toHaveTextContent("Marketing / Ads · 150");
     fireEvent.pointerLeave(screen.getByRole("group"));
     expect(
-      container.querySelector('[data-slot="chart-sunburst-hint"]')
+      container.querySelector('[data-slot="chart-sunburst-hint"]'),
     ).toHaveTextContent("Select a segment to zoom in.");
   });
 
   it("follows controlled focus and hover", () => {
     const { container, rerender } = render(
-      <Budget focusId="Budget/Marketing" hoveredIndex={5} />
+      <Budget focusId="Budget/Marketing" hoveredIndex={5} />,
     );
     expect(visibleIds(container)).toEqual([
       "Budget/Marketing/Ads",
@@ -287,7 +289,7 @@ describe("SunburstChart", () => {
         <SunburstSegment index={42} />
         <SunburstLabels plate strokeWidth={2} stroke="muted" />
         <SunburstLabels fill="foreground" fontSize={30} />
-      </SunburstChart>
+      </SunburstChart>,
     );
     const paths = segments(container);
     expect(paths).toHaveLength(4);
@@ -296,16 +298,16 @@ describe("SunburstChart", () => {
     expect(paths[2].getAttribute("fill")).toBe("url(#own)");
     expect(paths[3].getAttribute("fill")).toMatch(/-pattern\)$/);
     expect(
-      container.querySelectorAll('[data-mark="sunburst-label-plate"]').length
+      container.querySelectorAll('[data-mark="sunburst-label-plate"]').length,
     ).toBeGreaterThan(0);
     const label = container.querySelector('[data-mark="sunburst-label"]');
     expect(label).toHaveAttribute("stroke-width", "2");
     const layers = container.querySelectorAll(
-      '[data-slot="chart-sunburst-labels"]'
+      '[data-slot="chart-sunburst-labels"]',
     );
     // At 30px only short names fit.
     expect(layers[1].querySelectorAll("text").length).toBeLessThan(
-      layers[0].querySelectorAll("text").length
+      layers[0].querySelectorAll("text").length,
     );
   });
 
@@ -327,17 +329,17 @@ describe("SunburstChart", () => {
           {({ focus, hintText }) => `${focus.name}: ${hintText}`}
         </SunburstHint>
         <SunburstHint className="x">Static hint</SunburstHint>
-      </SunburstChart>
+      </SunburstChart>,
     );
     expect(screen.getByRole("navigation", { name: "Path" })).toHaveTextContent(
-      "Budget>Product"
+      "Budget>Product",
     );
     fireEvent.click(screen.getByRole("button", { name: "Budget>Product" }));
     const hints = container.querySelectorAll(
-      '[data-slot="chart-sunburst-hint"]'
+      '[data-slot="chart-sunburst-hint"]',
     );
     expect(hints[0]).toHaveTextContent(
-      "Product: Select the centre or press Escape to zoom out."
+      "Product: Select the centre or press Escape to zoom out.",
     );
     expect(hints[1]).toHaveTextContent("Static hint");
   });
@@ -349,14 +351,14 @@ describe("SunburstChart", () => {
         focusId="Budget/Product"
         interactive={false}
         onFocusChange={onFocusChange}
-      />
+      />,
     );
     expect(screen.getByRole("img")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /Zoom out/ })
+      screen.queryByRole("button", { name: /Zoom out/ }),
     ).not.toBeInTheDocument();
     fireEvent.click(
-      container.querySelectorAll('[data-slot="chart-sunburst-segment"]')[1]
+      container.querySelectorAll('[data-slot="chart-sunburst-segment"]')[1],
     );
     expect(onFocusChange).not.toHaveBeenCalled();
   });
@@ -365,10 +367,10 @@ describe("SunburstChart", () => {
     const { container } = render(
       <SunburstChart data={{ name: "Empty" }} padding={500} size={300}>
         <SunburstCenter />
-      </SunburstChart>
+      </SunburstChart>,
     );
     expect(
-      container.querySelector('[data-slot="chart-sunburst-center"]')
+      container.querySelector('[data-slot="chart-sunburst-center"]'),
     ).toBeNull();
     expect(screen.getByRole("group")).not.toHaveAttribute("tabindex");
   });
@@ -393,30 +395,30 @@ describe("SunburstChart", () => {
           sunburstBreadcrumb: "Jerarquía",
           sunburstZoomOut: (parent) => `Volver a ${parent}`,
         }}
-      />
+      />,
     );
     expect(
-      screen.getByRole("navigation", { name: "Jerarquía" })
+      screen.getByRole("navigation", { name: "Jerarquía" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Volver a Budget" })
+      screen.getByRole("button", { name: "Volver a Budget" }),
     ).toBeInTheDocument();
   });
 
   it("renders at rest under reduced motion and reveals ring by ring otherwise", async () => {
     const { container, unmount } = render(<Budget />);
     expect(Number(segments(container)[2].dataset.drawnEndAngle)).toBeCloseTo(
-      2 * Math.PI
+      2 * Math.PI,
     );
     unmount();
     setReducedMotion(false);
     const { container: animated } = render(
-      <Budget animationDuration={40} enterStaggerScale={0} />
+      <Budget animationDuration={40} enterStaggerScale={0} />,
     );
     const [, , last] = segments(animated);
     expect(Number(last.dataset.drawnEndAngle)).toBeLessThan(2 * Math.PI);
     await waitFor(() =>
-      expect(Number(last.dataset.drawnEndAngle)).toBeCloseTo(2 * Math.PI)
+      expect(Number(last.dataset.drawnEndAngle)).toBeCloseTo(2 * Math.PI),
     );
   });
 

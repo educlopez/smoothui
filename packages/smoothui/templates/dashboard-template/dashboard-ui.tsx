@@ -16,7 +16,7 @@ export const ScreenBody = ({ className, ...props }: ComponentProps<"div">) => (
   <div
     className={cn(
       "mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pt-6 pb-12 md:px-8 md:pt-8",
-      className
+      className,
     )}
     {...props}
   />
@@ -69,7 +69,7 @@ export const SectionHeader = ({
   <div
     className={cn(
       "flex items-start justify-between gap-4 border-border border-b pb-5",
-      className
+      className,
     )}
   >
     <div className="min-w-0">
@@ -89,7 +89,7 @@ export const Card = ({ className, ...props }: ComponentProps<"section">) => (
   <section
     className={cn(
       "min-w-0 overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-black/[0.03] shadow-xs",
-      className
+      className,
     )}
     {...props}
   />
@@ -118,7 +118,7 @@ export const Trend = ({
       className={cn(
         "inline-flex items-center gap-1 font-medium text-sm tabular-nums",
         isGood ? "text-green-ink" : "text-destructive-ink",
-        className
+        className,
       )}
     >
       <Icon aria-hidden="true" size={16} />

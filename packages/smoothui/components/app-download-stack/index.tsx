@@ -102,7 +102,7 @@ export default function AppDownloadStack({
       setInternalSelected(newSelected);
       onChange?.(newSelected);
     },
-    [selected, onChange]
+    [selected, onChange],
   );
 
   const handleDownload = useCallback(() => {
@@ -198,14 +198,14 @@ export default function AppDownloadStack({
               zIndex: BASE_Z_INDEX - i * Z_INDEX_STEP,
             },
     }),
-    [shouldReduceMotion]
+    [shouldReduceMotion],
   );
 
   return (
     <div
       className={cn(
         "flex h-auto flex-col items-center justify-center",
-        className
+        className,
       )}
     >
       <motion.div
@@ -326,7 +326,7 @@ export default function AppDownloadStack({
                         "pointer-events-none absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full border border-solid",
                         selected.includes(app.id)
                           ? "border-brand bg-brand/25 text-foreground"
-                          : "border-border"
+                          : "border-border",
                       )}
                     >
                       {selected.includes(app.id) && (
@@ -356,7 +356,7 @@ export default function AppDownloadStack({
                         "focus-ring group state-transition flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent bg-card p-2 outline-none hover:border-brand",
                         selected.includes(app.id)
                           ? "border-brand bg-brand/10"
-                          : ""
+                          : "",
                       )}
                       onClick={() => toggleApp(app.id)}
                       type="button"

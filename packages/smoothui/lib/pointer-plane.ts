@@ -20,7 +20,7 @@ export function usePointerPlane(resting: boolean, reduced: boolean | null) {
       x.jump(0);
       y.jump(0);
       coords.set(
-        `${Math.round(host.clientWidth / 2)} × ${Math.round(host.clientHeight / 2)}`
+        `${Math.round(host.clientWidth / 2)} × ${Math.round(host.clientHeight / 2)}`,
       );
     };
     const bounds = new ResizeObserver(reset);

@@ -104,7 +104,7 @@ export function StatsCards({
                   ? { opacity: 1, scale: 1, y: 0 }
                   : { opacity: 0, scale: 0.9, y: 30 };
               })()}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-background to-background/50 p-6 transition-[transform,scale,border-color,box-shadow] hover:scale-105 hover:border-brand hover:shadow-xl"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-background to-background/50 p-6 transition-[transform,scale,border-color,box-shadow] hover:border-brand hover:shadow-xl motion-safe:active:scale-[0.98]"
               initial={
                 shouldReduceMotion
                   ? { opacity: 1 }
@@ -153,7 +153,7 @@ export function StatsCards({
                   iconMap[stat.icon as keyof typeof iconMap] || DollarSign,
                   {
                     className: "h-8 w-8",
-                  }
+                  },
                 )}
               </motion.div>
 
@@ -208,7 +208,7 @@ export function StatsCards({
                     "inline-flex items-center rounded-full px-2 py-1 font-medium text-xs",
                     stat.trend.direction === "up"
                       ? "bg-success/15 text-success"
-                      : "bg-destructive/15 text-destructive"
+                      : "bg-destructive/15 text-destructive",
                   )}
                   initial={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -10 }

@@ -97,7 +97,7 @@ export function DemoOptionsPanel({
         current.openHeight === openHeight &&
         current.openWidth === openWidth
           ? current
-          : { closedHeight, closedWidth, openHeight, openWidth }
+          : { closedHeight, closedWidth, openHeight, openWidth },
       );
     };
 
@@ -116,7 +116,7 @@ export function DemoOptionsPanel({
     if (open) {
       content.current
         ?.querySelector<HTMLElement>(
-          "select:not(:disabled), input:not(:disabled), button:not(:disabled)"
+          "select:not(:disabled), input:not(:disabled), button:not(:disabled)",
         )
         ?.focus({ preventScroll: true });
     }
@@ -132,7 +132,7 @@ export function DemoOptionsPanel({
           "overlay-surface portfolio-float-surface relative flex w-fit max-w-full flex-col justify-end overflow-hidden rounded-lg border border-border bg-popover p-[var(--portfolio-float-padding)] text-popover-foreground motion-reduce:transition-none",
           open
             ? "transition-[width,height] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)]"
-            : "transition-[width,height] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]"
+            : "transition-[width,height] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]",
         )}
         data-demo-options-island=""
         ref={shellRef}
@@ -141,7 +141,7 @@ export function DemoOptionsPanel({
             open &&
             event.key === "Escape" &&
             !shellRef.current?.querySelector(
-              '[role="combobox"][aria-expanded="true"]'
+              '[role="combobox"][aria-expanded="true"]',
             )
           ) {
             event.stopPropagation();
@@ -159,7 +159,7 @@ export function DemoOptionsPanel({
             "absolute right-[var(--portfolio-float-padding)] bottom-[calc(var(--portfolio-float-padding)+var(--portfolio-float-control-height))] m-0 w-[min(19rem,calc(100vw-2.75rem))] min-w-0 border-border border-b p-1 transition-opacity motion-reduce:transition-none",
             open
               ? "opacity-100 delay-50 duration-150"
-              : "opacity-0 duration-100"
+              : "opacity-0 duration-100",
           )}
           aria-hidden={!open}
           id={id}
@@ -188,7 +188,7 @@ export function DemoOptionsPanel({
             aria-hidden="true"
             className={cn(
               "size-3.5 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none",
-              open && "rotate-180"
+              open && "rotate-180",
             )}
           />
         </button>
@@ -212,7 +212,7 @@ export function DemoOptionSelect({
     <div
       className={cn(
         ROW,
-        "grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] bg-transparent px-1 hover:bg-transparent"
+        "grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] bg-transparent px-1 hover:bg-transparent",
       )}
     >
       <span aria-hidden="true" className={LABEL}>
@@ -252,7 +252,7 @@ export function DemoOptionRange({
       className={cn(
         ROW,
         INPUT_FOCUS,
-        "isolate justify-between overflow-hidden"
+        "isolate justify-between overflow-hidden",
       )}
     >
       <span
@@ -287,7 +287,7 @@ export function DemoOptionButton({
       className={cn(
         ROW,
         "focus-ring justify-center text-foreground/75 outline-none hover:text-foreground enabled:cursor-pointer disabled:opacity-60 aria-pressed:bg-foreground/12",
-        className
+        className,
       )}
       type={type}
       {...props}

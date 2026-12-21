@@ -53,10 +53,8 @@ export const sparklineMessages: SparklineMessages = {
 
 /** Props the three sparklines share. */
 export interface SparklineBaseProps<T>
-  extends Omit<
-      ComponentPropsWithRef<"div">,
-      "children" | "color" | "aria-label"
-    >,
+  extends
+    Omit<ComponentPropsWithRef<"div">, "children" | "color" | "aria-label">,
     Pick<ChartFormatProps, "valueFormat" | "formatValue"> {
   /** Play the enter wipe and morph to new data. Defaults to true. */
   animate?: boolean;
@@ -158,7 +156,7 @@ function resolvePadding(padding: SparklinePadding) {
 function readValue<T>(
   datum: T,
   index: number,
-  accessor: SparklineAccessor<T>
+  accessor: SparklineAccessor<T>,
 ): number {
   const raw =
     typeof accessor === "function"
@@ -191,7 +189,7 @@ const barsPath = (bars: Bar[], radius: number) =>
 function valueDomain(
   raw: number[],
   kind: Kind,
-  yDomain: SparklineBaseProps<unknown>["yDomain"]
+  yDomain: SparklineBaseProps<unknown>["yDomain"],
 ): [number, number] {
   const finite = raw.filter(Number.isFinite);
   let lo = yDomain?.[0] ?? (finite.length ? Math.min(...finite) : 0);
@@ -257,11 +255,11 @@ function SparklineBase<T>({
   const rows = useMemo(() => (Array.isArray(data) ? data : []), [data]);
   const raw = useMemo(
     () => rows.map((d, i) => readValue(d, i, dataKey)),
-    [rows, dataKey]
+    [rows, dataKey],
   );
   const values = useTweenedNumbers(
     raw,
-    animate ? motionValues.replace : { ...motionValues.replace, duration: 0 }
+    animate ? motionValues.replace : { ...motionValues.replace, duration: 0 },
   );
   const n = raw.length;
 
@@ -317,7 +315,7 @@ function SparklineBase<T>({
       ? chartLinePath(
           points.slice(Math.max(0, hovered - 1), Math.min(n, hovered + 2)),
           curveFn,
-          false
+          false,
         )
       : "";
   const still = shouldReduceMotion || motionValues.reduced;
@@ -355,7 +353,7 @@ function SparklineBase<T>({
       ? strings.point(
           hovered + 1,
           n,
-          Number.isFinite(raw[hovered]) ? format.value(raw[hovered]) : "–"
+          Number.isFinite(raw[hovered]) ? format.value(raw[hovered]) : "–",
         )
       : "";
   const active = hovering && hovered !== null ? points[hovered] : undefined;
@@ -373,7 +371,7 @@ function SparklineBase<T>({
           "relative block rounded-xs",
           fixedWidth === undefined && "w-full",
           interactive && CHART_FOCUS_RING,
-          className
+          className,
         )}
         data-chart={`${kind}-sparkline`}
         data-hovered-index={hovering ? (hovered ?? undefined) : undefined}
@@ -433,9 +431,9 @@ function SparklineBase<T>({
                     bars.filter(
                       (b) =>
                         b.defined &&
-                        !(hovering && showHighlight && b.i === hovered)
+                        !(hovering && showHighlight && b.i === hovered),
                     ),
-                    barRadius
+                    barRadius,
                   )}
                   data-mark="bars"
                   fill={paint}
@@ -445,7 +443,7 @@ function SparklineBase<T>({
                   <path
                     d={barsPath(
                       bars.filter((b) => b.defined && b.i === hovered),
-                      barRadius
+                      barRadius,
                     )}
                     data-mark="bar-active"
                     fill={paint}
@@ -564,7 +562,7 @@ export function useSparklineHover<T>() {
   }>({ datum: null, index: null });
   const onHoverChange = useCallback(
     (index: number | null, datum: T | null) => setState({ datum, index }),
-    []
+    [],
   );
   return {
     datum: state.datum,

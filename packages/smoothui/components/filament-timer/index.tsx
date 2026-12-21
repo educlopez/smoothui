@@ -45,7 +45,7 @@ export default function FilamentTimer({
           const light = 0.16 + 0.84 * Math.exp(-trail * trail * 0.21);
           lamps.current?.children[index]?.setAttribute(
             "opacity",
-            String(light)
+            String(light),
           );
         }
       }
@@ -58,7 +58,7 @@ export default function FilamentTimer({
     <div
       className={cn(
         "dark inline-flex h-14 items-center gap-3 rounded-full border border-foreground/10 bg-smooth-100 px-4 text-foreground shadow-lg",
-        className
+        className,
       )}
     >
       <svg

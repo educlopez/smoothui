@@ -33,5 +33,5 @@ const TOKEN_PATTERN =
  */
 export const substituteCounts = (value: string): string =>
   value.replace(TOKEN_PATTERN, (_match, token: string) =>
-    String(TOKENS[token] ?? "")
+    String(TOKENS[token] ?? ""),
   );

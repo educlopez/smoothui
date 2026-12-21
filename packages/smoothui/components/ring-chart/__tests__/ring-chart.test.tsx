@@ -63,7 +63,7 @@ function Activity(props: Partial<React.ComponentProps<typeof RingChart>>) {
 
 function rings(container: HTMLElement) {
   return Array.from(
-    container.querySelectorAll<SVGPathElement>('[data-mark="ring"]')
+    container.querySelectorAll<SVGPathElement>('[data-mark="ring"]'),
   );
 }
 
@@ -72,7 +72,7 @@ describe("ringFraction", () => {
     expect(ringFraction(undefined)).toBe(0);
     expect(ringFraction({ label: "a", maxValue: 0, value: 4 })).toBe(0);
     expect(ringFraction({ label: "a", maxValue: 10, value: Number.NaN })).toBe(
-      0
+      0,
     );
     expect(ringFraction({ label: "a", maxValue: 10, value: 25 })).toBe(1);
     expect(ringFraction({ label: "a", maxValue: 10, value: -2 })).toBe(0);
@@ -86,7 +86,7 @@ describe("RingChart", () => {
     const arcs = rings(container);
     expect(arcs).toHaveLength(3);
     expect(container.querySelectorAll('[data-mark="ring-track"]')).toHaveLength(
-      3
+      3,
     );
     expect(arcs.map((a) => Number(a.dataset.progress))).toEqual([
       0.75, 1, 0.25,
@@ -104,7 +104,7 @@ describe("RingChart", () => {
     fireEvent.keyDown(plot, { key: "ArrowDown" });
     expect(center).toHaveTextContent("Move");
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Move: 450 / 600, 75%"
+      "Move: 450 / 600, 75%",
     );
     fireEvent.keyDown(plot, { key: "End" });
     expect(screen.getByRole("status")).toHaveTextContent("Stand: 3 / 12, 25%");
@@ -132,7 +132,7 @@ describe("RingChart", () => {
     const ticks = container.querySelectorAll('[data-mark="ring-grid-tick"]');
     expect(ticks).toHaveLength(4);
     expect(
-      Array.from(ticks).map((t) => t.querySelector("text")?.textContent)
+      Array.from(ticks).map((t) => t.querySelector("text")?.textContent),
     ).toEqual(["0%", "25%", "50%", "75%"]);
   });
 
@@ -147,7 +147,7 @@ describe("RingChart", () => {
           ticks={[0, 0.5, 1]}
         />
         <RingGrid showLabels={false} stroke="comparison" ticks={2} />
-      </RingChart>
+      </RingChart>,
     );
     const grids = container.querySelectorAll('[data-slot="chart-ring-grid"]');
     expect(grids[0].querySelectorAll("text")).toHaveLength(3);
@@ -161,7 +161,7 @@ describe("RingChart", () => {
     const { container, rerender } = render(
       <RingChart data={DATA} size={320} startAngle={Math.PI / 2}>
         <RingLabels colorByRing format={(d, i) => `${i}:${d.label}`} />
-      </RingChart>
+      </RingChart>,
     );
     const labels = container.querySelectorAll('[data-mark="ring-label"]');
     expect(labels[0]).toHaveTextContent("0:Move");
@@ -170,7 +170,7 @@ describe("RingChart", () => {
     rerender(
       <RingChart data={DATA} size={320}>
         <RingLabels color="comparison" fontSize={14} offset={2} />
-      </RingChart>
+      </RingChart>,
     );
     const plain = container.querySelectorAll('[data-mark="ring-label"]');
     expect(plain[0]).not.toHaveAttribute("transform");
@@ -181,10 +181,10 @@ describe("RingChart", () => {
     const { container, rerender } = render(
       <RingChart data={DATA} hoveredIndex={0} size={320}>
         <RingCenter defaultLabel="All" formatValue={(v) => `${v} kcal`} />
-      </RingChart>
+      </RingChart>,
     );
     expect(
-      container.querySelector('[data-slot="chart-ring-center"]')
+      container.querySelector('[data-slot="chart-ring-center"]'),
     ).toHaveTextContent("450 kcal");
     rerender(
       <RingChart data={DATA} size={320}>
@@ -193,7 +193,7 @@ describe("RingChart", () => {
             <span>{`${label}|${value}|${isHovered}`}</span>
           )}
         </RingCenter>
-      </RingChart>
+      </RingChart>,
     );
     expect(screen.getByText("All|483|false")).toBeInTheDocument();
   });
@@ -208,11 +208,11 @@ describe("RingChart", () => {
           height: 20,
           width: size ? size * 0.6 * (this.textContent?.length ?? 0) : 80,
         } as DOMRect;
-      }
+      },
     );
     const { container } = render(<Activity />);
     expect(
-      container.querySelector('[data-slot="chart-center-stat-value"]')
+      container.querySelector('[data-slot="chart-center-stat-value"]'),
     ).toHaveAttribute("data-fit", "full");
   });
 
@@ -223,7 +223,7 @@ describe("RingChart", () => {
         <Ring dither={{ kind: "radial" }} index={1} lineCap="butt" />
         <Ring fill="url(#mine)" index={2} />
         <Ring index={7} />
-      </RingChart>
+      </RingChart>,
     );
     const arcs = rings(container);
     expect(arcs).toHaveLength(3);
@@ -242,14 +242,14 @@ describe("RingChart", () => {
       >
         <Ring index={0} />
         <RingLabels />
-      </RingChart>
+      </RingChart>,
     );
     expect(rings(container)[0].getAttribute("d")).toBe("");
     const { container: empty } = render(
       <RingChart data={undefined as unknown as RingDatum[]} size={200}>
         <RingGrid />
         <RingCenter />
-      </RingChart>
+      </RingChart>,
     );
     expect(empty.querySelector('[data-slot="chart-ring-grid"]')).toBeNull();
     expect(empty.querySelector('[data-slot="chart-ring-center"]')).toBeNull();
@@ -258,11 +258,11 @@ describe("RingChart", () => {
   it("is a static image when not interactive", () => {
     const onHoverChange = vi.fn();
     const { container } = render(
-      <Activity interactive={false} onHoverChange={onHoverChange} />
+      <Activity interactive={false} onHoverChange={onHoverChange} />,
     );
     expect(screen.getByRole("img", { name: "Chart" })).toBeInTheDocument();
     fireEvent.pointerEnter(
-      container.querySelector('[data-slot="chart-ring"]') as Element
+      container.querySelector('[data-slot="chart-ring"]') as Element,
     );
     expect(onHoverChange).not.toHaveBeenCalled();
   });
@@ -289,7 +289,7 @@ describe("RingChart", () => {
     const [first] = rings(animated);
     expect(Number(first.dataset.drawnProgress)).toBeLessThan(0.75);
     await waitFor(() =>
-      expect(Number(first.dataset.drawnProgress)).toBeCloseTo(0.75)
+      expect(Number(first.dataset.drawnProgress)).toBeCloseTo(0.75),
     );
   });
 
@@ -300,7 +300,7 @@ describe("RingChart", () => {
     }
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     expect(() => render(<Orphan />)).toThrow(
-      "useRing must be used inside RingChart."
+      "useRing must be used inside RingChart.",
     );
   });
 

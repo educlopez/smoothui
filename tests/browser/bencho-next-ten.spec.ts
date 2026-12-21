@@ -25,13 +25,13 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   const citeBefore = await cite.boundingBox();
   await cite.hover();
   await expect(
-    page.getByText("Image file type and format guide", { exact: true })
+    page.getByText("Image file type and format guide", { exact: true }),
   ).toBeVisible();
   expect(await cite.boundingBox()).toEqual(citeBefore);
   await cite.click();
   await page.getByRole("button", { name: "Next source" }).click();
   await expect(
-    page.getByText("Image performance", { exact: true })
+    page.getByText("Image performance", { exact: true }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(cite).toHaveAttribute("aria-expanded", "false");
@@ -42,7 +42,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await page.getByRole("button", { exact: true, name: "Month" }).click();
   await expect(page.locator("[data-phase-range]")).toHaveAttribute(
     "data-phase-range",
-    "month"
+    "month",
   );
   await chart.hover();
   await expect(chart.getByRole("status")).toContainText("asleep");
@@ -73,8 +73,8 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await expect
     .poll(async () =>
       Math.abs(
-        (await center(dock.locator("[data-soft-dock-thumb]"))).x - midway
-      )
+        (await center(dock.locator("[data-soft-dock-thumb]"))).x - midway,
+      ),
     )
     .toBeLessThan(3);
   const about = dock.getByRole("button", { name: "About" });
@@ -90,7 +90,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await page.getByRole("button", { name: "Cancel download" }).click();
   await expect(page.getByRole("progressbar")).toHaveAttribute(
     "aria-valuenow",
-    "0"
+    "0",
   );
   await page.getByRole("button", { name: "Start download" }).click();
   await expect(transfer).toHaveAttribute("data-transfer-state", "done", {
@@ -108,8 +108,8 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
           (node) =>
             node instanceof HTMLImageElement &&
             node.complete &&
-            node.naturalWidth > 0
-        )
+            node.naturalWidth > 0,
+        ),
     )
     .toBe(true);
   await rail.getByRole("button", { name: "Today" }).hover();
@@ -130,7 +130,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   const portrait = page.locator("[data-spectral-portrait]");
   await expect(portrait).toHaveAttribute(
     "src",
-    /troupe-people-v2\/zara-ndiaye\.webp$/
+    /troupe-people-v2\/zara-ndiaye\.webp$/,
   );
   await expect
     .poll(() =>
@@ -138,8 +138,8 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
         (node) =>
           node instanceof HTMLImageElement &&
           node.complete &&
-          node.naturalWidth > 0
-      )
+          node.naturalWidth > 0,
+      ),
     )
     .toBe(true);
   await page.getByRole("button", { name: "Jun" }).click();
@@ -148,7 +148,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await expect(page.locator("[data-spectral-member]")).toHaveText("Jun Park");
   await expect(portrait).toHaveAttribute(
     "src",
-    /troupe-people-v2\/jun-park\.webp$/
+    /troupe-people-v2\/jun-park\.webp$/,
   );
   await expect(card).toHaveAttribute("data-spectral-busy", "false");
 
@@ -156,7 +156,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   const remove = page.getByRole("button", { name: "Delete Contact sheet.png" });
   await remove.click();
   await expect(page.getByRole("status")).toContainText(
-    "Contact sheet.png deleted"
+    "Contact sheet.png deleted",
   );
   await page.getByRole("button", { exact: true, name: "Undo" }).click();
   await expect(remove).toBeVisible();
@@ -173,15 +173,15 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await page.mouse.move(pos.x + 19, pos.y, { steps: 16 });
   await expect(grip).toHaveAttribute("aria-valuetext", "design systems");
   await expect(
-    page.getByRole("heading", { name: "Make room for product demos" })
+    page.getByRole("heading", { name: "Make room for product demos" }),
   ).toHaveCount(1);
   await page.mouse.up();
   await expect(
-    page.getByRole("heading", { name: "Make room for design systems" })
+    page.getByRole("heading", { name: "Make room for design systems" }),
   ).toHaveCount(1);
   await expect(page.locator("[data-detent-mode]")).toHaveAttribute(
     "data-detent-mode",
-    "design"
+    "design",
   );
 
   await open("ratio-frame");
@@ -189,7 +189,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await wide.hover();
   await expect(page.locator("[data-ratio-preview]")).toHaveAttribute(
     "data-ratio-preview",
-    "1.778"
+    "1.778",
   );
   await expect(wide).toHaveAttribute("aria-pressed", "false");
   await wide.click();
@@ -201,7 +201,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await expect(page.getByRole("textbox", { name: "Width" })).toHaveValue("800");
   await expect(page.locator("[data-ratio-preview]")).toHaveAttribute(
     "data-ratio-preview",
-    "0.800"
+    "0.800",
   );
 
   await page.setViewportSize({ height: 720, width: 375 });
@@ -220,7 +220,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   ]) {
     await open(slug);
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(376);
   }
   expect(errors).toEqual([]);

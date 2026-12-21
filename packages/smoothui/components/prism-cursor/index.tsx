@@ -56,7 +56,7 @@ export default function PrismCursor({
       reduced: Boolean(reduced),
       speed: 0,
     },
-    src
+    src,
   );
   return (
     <div

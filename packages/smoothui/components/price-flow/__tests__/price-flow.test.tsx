@@ -20,7 +20,7 @@ describe("PriceFlow", () => {
     rerender(<PriceFlow value={128.5} />);
     expect(screen.getByText("128.5")).toHaveClass("sr-only");
     const incoming = Array.from(
-      document.querySelectorAll('[aria-hidden="true"] span > span:last-child')
+      document.querySelectorAll('[aria-hidden="true"] span > span:last-child'),
     );
     expect(incoming.map((digit) => digit.textContent).join("")).toBe("128.5");
   });

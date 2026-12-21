@@ -4,7 +4,7 @@ const COPY_INSTALL_COMMAND = "Copy install command";
 
 function gazeX(gaze: Locator) {
   return gaze.evaluate(
-    (element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41
+    (element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41,
   );
 }
 
@@ -31,7 +31,7 @@ test("a mascot picks up hover when visibility tracking starts under the cursor",
       window.addEventListener(
         "test:observe-mascots",
         () => observe.call(this, target),
-        { once: true }
+        { once: true },
       );
     };
   });
@@ -43,12 +43,12 @@ test("a mascot picks up hover when visibility tracking starts under the cursor",
   const mark = link.locator("[data-mascot]");
   await expect(page.locator("html")).toHaveAttribute(
     "data-mascot-observation-held",
-    "true"
+    "true",
   );
   await link.hover();
   await expect(mark).toHaveAttribute("data-expression", "neutral");
   await page.evaluate(() =>
-    window.dispatchEvent(new Event("test:observe-mascots"))
+    window.dispatchEvent(new Event("test:observe-mascots")),
   );
   await expect(mark).toHaveAttribute("data-expression", "curious");
 });
@@ -90,7 +90,7 @@ test("the linked brand mark reacts to pressure without changing navigation", asy
   await page.evaluate(() => {
     for (const type of ["pointerup", "pointercancel"]) {
       window.dispatchEvent(
-        new PointerEvent(type, { pointerId: 99, pointerType: "touch" })
+        new PointerEvent(type, { pointerId: 99, pointerType: "touch" }),
       );
     }
   });
@@ -158,7 +158,7 @@ test("footer brand mark is a static logo", async ({ page }) => {
   await expect(footer.getByRole("button", { name: "SmoothUI" })).toHaveCount(0);
   await logo.click();
   await expect(page.getByText("You made it. Now make something.")).toHaveCount(
-    0
+    0,
   );
 });
 
@@ -194,7 +194,7 @@ test("copy failure never celebrates", async ({ page }) => {
   const copy = page.getByRole("button", { name: COPY_INSTALL_COMMAND });
   await copy.click();
   await expect(copy.locator("[aria-live]")).toHaveText(
-    "Couldn’t copy. Try again."
+    "Couldn’t copy. Try again.",
   );
   await expect(copy).toBeEnabled();
   await copy.click();
@@ -270,6 +270,6 @@ test("installer and navigation use the same accessible, reduced-motion mark", as
   await tab.hover();
   await expect(tab.locator("canvas")).toHaveCount(0);
   await expect(
-    page.locator("[data-navbar-mark]:visible [data-mascot]").first()
+    page.locator("[data-navbar-mark]:visible [data-mascot]").first(),
   ).toBeVisible();
 });

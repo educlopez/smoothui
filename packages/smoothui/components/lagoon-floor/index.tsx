@@ -52,7 +52,7 @@ export default function LagoonFloor({
       {...props}
       className={cn(
         "relative isolate overflow-hidden bg-linear-to-br from-muted via-info/20 to-primary",
-        className
+        className,
       )}
     >
       <div

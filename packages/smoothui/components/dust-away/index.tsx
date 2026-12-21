@@ -26,7 +26,7 @@ export default function DustAway({
   ...props
 }: DustAwayProps) {
   const [phase, setPhase] = useState<"photo" | "dust" | "fade" | "gone">(
-    "photo"
+    "photo",
   );
   const photo = useRef<HTMLImageElement>(null);
   const surface = useRef<HTMLCanvasElement>(null);

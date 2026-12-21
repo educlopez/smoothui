@@ -6,5 +6,5 @@ import updates from "./updates.json";
 export const componentChange = createCatalogueBadges(
   baseline,
   updates,
-  COMPONENT_RENAMES
+  COMPONENT_RENAMES,
 );

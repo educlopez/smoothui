@@ -30,7 +30,7 @@ export const SPARKLINE_FALLBACK_WIDTH = 120;
  */
 export function useSparklineWidth(
   ref: RefObject<HTMLElement | null>,
-  fixed?: number
+  fixed?: number,
 ): number {
   const [width, setWidth] = useState(fixed ?? SPARKLINE_FALLBACK_WIDTH);
   useLayoutEffect(() => {

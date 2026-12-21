@@ -45,7 +45,7 @@ export interface PolarA11yProps extends Omit<ChartA11yProps, "messages"> {
  * run inside the provider, so `usePolarMessages` and `useRadialMessages` see the overrides.
  */
 export function withPolarMessages<P extends { messages?: PolarMessagesInput }>(
-  Root: React.ComponentType<P>
+  Root: React.ComponentType<P>,
 ): React.FC<P> {
   function PolarMessagesRoot(props: P) {
     return (
@@ -59,7 +59,8 @@ export function withPolarMessages<P extends { messages?: PolarMessagesInput }>(
 
 /** Props every part-to-whole and polar root (PieChart, RingChart, RadarChart, SunburstChart) shares. */
 export interface PolarRootProps
-  extends Omit<React.ComponentProps<"div">, "children">,
+  extends
+    Omit<React.ComponentProps<"div">, "children">,
     Pick<ChartFormatProps, "valueFormat" | "formatValue" | "locale">,
     ChartStatusProps,
     PolarA11yProps {
@@ -86,7 +87,7 @@ export type PolarLayerComponent<P> = React.FC<P> & { polarLayer?: PolarLayer };
 /** Marks a component with the layer it draws in. Returns the same component. */
 export function withPolarLayer<P>(
   component: React.FC<P>,
-  layer: PolarLayer
+  layer: PolarLayer,
 ): PolarLayerComponent<P> {
   const marked = component as PolarLayerComponent<P>;
   marked.polarLayer = layer;
@@ -105,7 +106,7 @@ function layerOf(element: React.ReactElement): PolarLayer {
 /** True when a child of the given component type is among `children` (through fragments). */
 export function hasPolarChild(
   children: React.ReactNode,
-  type: unknown
+  type: unknown,
 ): boolean {
   return flattenChartChildren(children).some((el) => el.type === type);
 }
@@ -134,7 +135,7 @@ export function usePolarFrame(
     locale?: string;
     valueFormat?: ChartFormatProps["valueFormat"];
     formatValue?: ChartFormatProps["formatValue"];
-  }
+  },
 ): PolarFrameState {
   const {
     size,
@@ -180,7 +181,7 @@ export function usePolarFrame(
 /** Active index that is controlled by `hoveredIndex` or kept inside, reporting every change. */
 export function useActiveIndex(
   hoveredIndex: number | null | undefined,
-  onHoverChange: ((index: number | null) => void) | undefined
+  onHoverChange: ((index: number | null) => void) | undefined,
 ): [number | null, (index: number | null) => void] {
   const [inner, setInner] = React.useState<number | null>(null);
   const active = hoveredIndex === undefined ? inner : hoveredIndex;
@@ -191,7 +192,7 @@ export function useActiveIndex(
       }
       onHoverChange?.(index);
     },
-    [hoveredIndex, onHoverChange]
+    [hoveredIndex, onHoverChange],
   );
   return [active, set];
 }
@@ -209,7 +210,7 @@ const POLAR_KEY_MAP: Record<string, string> = {
 export function nextPolarIndex(
   key: string,
   current: number | null,
-  count: number
+  count: number,
 ): number | null | undefined {
   const mapped = POLAR_KEY_MAP[key] ?? key;
   return nextIndexForKey(mapped, current, count);
@@ -279,7 +280,7 @@ export function PolarFrame({
         data-status={status}
         className={cn(
           "relative flex w-full flex-col items-center gap-3",
-          className
+          className,
         )}
         style={{ ...style }}
       >
@@ -305,7 +306,7 @@ export function PolarFrame({
               onPointerLeave={interactive ? onPointerLeave : undefined}
               className={cn(
                 "absolute inset-0 rounded-md",
-                interactive && CHART_FOCUS_RING
+                interactive && CHART_FOCUS_RING,
               )}
             >
               <svg
@@ -371,7 +372,7 @@ export function hoverTransition(motion: ChartMotion, reduced = false) {
  */
 export function polarPoint(
   angle: number,
-  radius: number
+  radius: number,
 ): { x: number; y: number } {
   return {
     x: roundCoordinate(Math.sin(angle) * radius),
@@ -385,7 +386,7 @@ export function polarPoint(
  */
 export function polarTextAnchor(
   sin: number,
-  threshold = 0.3
+  threshold = 0.3,
 ): "start" | "end" | "middle" {
   if (sin > threshold) {
     return "start";
@@ -405,7 +406,7 @@ function roundCoordinate(value: number): number {
 export function formatShare(
   value: number,
   total: number,
-  locale: string
+  locale: string,
 ): string {
   const pct = total > 0 ? (value / total) * 100 : 0;
   return new Intl.NumberFormat(locale, {

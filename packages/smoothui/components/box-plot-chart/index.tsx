@@ -24,8 +24,7 @@ import { type BoxPlotOptions, boxPlotData } from "./box-plot-data";
  * Comparing distributions, not single values, across a few categories. Choose ScatterChart to show every point, BarChart for one value per category.
  */
 export interface BoxPlotChartProps
-  extends Omit<BarChartProps, "stacked" | "stackOffset">,
-    BoxPlotOptions {
+  extends Omit<BarChartProps, "stacked" | "stackOffset">, BoxPlotOptions {
   /** Role of the default boxes. Defaults to `chart-1`. */
   color?: ChartColor;
   /** Ordered-dither cells in the default boxes, with `Bar`'s `BarDitherOptions`: dense at the base, thinning toward the tip. */
@@ -55,7 +54,7 @@ export function BoxPlotChart({
   const messages = useBarChartMessages(props.messages);
   const rows = React.useMemo(
     () => boxPlotData(Array.isArray(data) ? data : [], { valuesKey, whisker }),
-    [data, valuesKey, whisker]
+    [data, valuesKey, whisker],
   );
   // The bar spans Q1 to Q3; the live region reads the whole five-number summary.
   const announceValues = React.useCallback(
@@ -78,7 +77,7 @@ export function BoxPlotChart({
               : v,
         };
       }),
-    [messages]
+    [messages],
   );
   return (
     <BarChartRoot
@@ -106,7 +105,7 @@ export function BoxPlotChart({
             pattern={pattern}
           />
           <BarTick valueKey="boxMedian" />
-        </>
+        </>,
       )}
     </BarChartRoot>
   );
@@ -116,7 +115,7 @@ export function BoxPlotChart({
 export function useBoxPlotTooltipRows(
   color: ChartColor = "chart-1",
   /** The same `messages` the chart takes, for the row labels. */
-  overrides?: Partial<BarChartMessages>
+  overrides?: Partial<BarChartMessages>,
 ): (point: ChartTooltipPoint) => ChartTooltipRow[] {
   const messages = useBarChartMessages(overrides);
   return React.useCallback(
@@ -133,7 +132,7 @@ export function useBoxPlotTooltipRows(
         const v = Number(point.datum[key]);
         return { color, key, label, value: Number.isFinite(v) ? v : null };
       }),
-    [messages, color]
+    [messages, color],
   );
 }
 

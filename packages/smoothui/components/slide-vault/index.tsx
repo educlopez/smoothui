@@ -47,7 +47,7 @@ export default function SlideVault({
       className={cn(
         "focus-ring perspective-midrange relative isolate shrink-0 cursor-pointer select-none outline-none disabled:cursor-not-allowed disabled:opacity-50",
         "h-56 w-56",
-        className
+        className,
       )}
     >
       <span className="absolute inset-0 rotate-6 rounded-xl bg-card p-3 shadow-lg">

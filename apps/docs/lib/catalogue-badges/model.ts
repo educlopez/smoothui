@@ -10,7 +10,7 @@ export type UpdateLedger = Readonly<Record<string, readonly string[]>>;
 export function createCatalogueBadges(
   baseline: CatalogueBaseline,
   ledger: UpdateLedger,
-  renames: readonly (readonly [string, string])[] = []
+  renames: readonly (readonly [string, string])[] = [],
 ) {
   const aliases = new Map(renames);
   const canonical = (slug: string) => {
@@ -30,8 +30,8 @@ export function createCatalogueBadges(
   const publishedIds = new Set(baseline.updateIds);
   const updated = new Set(
     Object.entries(ledger).flatMap(([id, slugs]) =>
-      publishedIds.has(id) ? [] : slugs.map(canonical)
-    )
+      publishedIds.has(id) ? [] : slugs.map(canonical),
+    ),
   );
 
   return (slug: string): "New" | "Updated" | undefined => {

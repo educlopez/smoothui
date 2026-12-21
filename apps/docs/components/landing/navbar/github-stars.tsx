@@ -58,7 +58,7 @@ export function GithubStars({
       className={cn(
         "focus-ring flex min-h-10 items-center gap-2 rounded-sm font-medium text-sm outline-none transition-colors",
         compact ? "text-foreground" : "hover:text-foreground",
-        className
+        className,
       )}
       href={githubUrl}
       rel="noopener noreferrer"

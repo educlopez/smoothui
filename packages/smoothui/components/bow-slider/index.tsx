@@ -47,7 +47,7 @@ function sampleRelease(
   origin: number,
   destination: number,
   hinge: number,
-  stretch: number
+  stretch: number,
 ) {
   const duration = arcTime(stretch);
   const from = support(origin, hinge, stretch);
@@ -115,7 +115,7 @@ export default function BowSlider({
   const markerY = useTransform(() => flight.get() ?? foot.get());
   const hingeY = useTransform(() => BASE + sag.get());
   const track = useTransform(
-    () => `M${START} ${BASE} L${hingeX.get()} ${hingeY.get()} L${END} ${BASE}`
+    () => `M${START} ${BASE} L${hingeX.get()} ${hingeY.get()} L${END} ${BASE}`,
   );
   const fill = useTransform(() => {
     const base = `M${START} ${BASE}`;
@@ -124,18 +124,18 @@ export default function BowSlider({
       : `${base} L${hingeX.get()} ${hingeY.get()} L${x.get()} ${foot.get()}`;
   });
   const ghostOpacity = useTransform(() =>
-    held.get() ? Math.min(1, Math.abs(sag.get()) / 23) : 0
+    held.get() ? Math.min(1, Math.abs(sag.get()) / 23) : 0,
   );
   const ghostY = useTransform(() =>
     support(
       ghostX.get(),
       hingeX.get(),
-      sag.get() * relaxation(arcTime(sag.get()))
-    )
+      sag.get() * relaxation(arcTime(sag.get())),
+    ),
   );
   const arc = useTransform(
     () =>
-      `M${x.get()} ${foot.get()} Q${(x.get() + ghostX.get()) / 2} ${arcPeak(foot.get(), sag.get())} ${ghostX.get()} ${ghostY.get()}`
+      `M${x.get()} ${foot.get()} Q${(x.get() + ghostX.get()) / 2} ${arcPeak(foot.get(), sag.get())} ${ghostX.get()} ${ghostY.get()}`,
   );
 
   useEffect(() => () => animation.current?.stop(), []);
@@ -197,12 +197,12 @@ export default function BowSlider({
     const px = clamp(
       ((clientX - bounds.left) / bounds.width) * 400,
       START,
-      END
+      END,
     );
     const py = clamp(
       ((clientY - bounds.top) / bounds.height) * 180 - BASE,
       -67,
-      67
+      67,
     );
     const amount = Math.max(0, Math.abs(py) - 7) * Math.sign(py);
     const direction = px < anchor.current - 0.5 ? -1 : 1;
@@ -348,7 +348,7 @@ export default function BowSlider({
       <span
         className={cn(
           "focus-ring pointer-events-none absolute inset-x-1 top-[calc(50%-22px)] h-11 rounded-full",
-          !pointerMode && "peer-focus-visible:ring-2"
+          !pointerMode && "peer-focus-visible:ring-2",
         )}
       />
     </div>

@@ -115,7 +115,7 @@ const buildShadow = (
   spec: VariantSpec,
   highlight: string,
   shade: string,
-  prefix: string
+  prefix: string,
 ) => {
   const sign = spec.invert ? -1 : 1;
   const layers = [
@@ -124,10 +124,10 @@ const buildShadow = (
   ];
   if (spec.hardEdge) {
     layers.push(
-      `${prefix}${offsetLayer(sign * HARD_LAYER_SCALE, "0px", highlight)}`
+      `${prefix}${offsetLayer(sign * HARD_LAYER_SCALE, "0px", highlight)}`,
     );
     layers.push(
-      `${prefix}${offsetLayer(-sign * HARD_LAYER_SCALE, "0px", shade)}`
+      `${prefix}${offsetLayer(-sign * HARD_LAYER_SCALE, "0px", shade)}`,
     );
   }
   return layers.join(", ");
@@ -169,7 +169,7 @@ const EmbossSurface = ({
   const lightY = -Math.sin(radians) * depth;
   const blur = Math.max(
     MIN_BLUR,
-    depth * softness * SOFTNESS_SCALE * spec.blurScale
+    depth * softness * SOFTNESS_SCALE * spec.blurScale,
   );
 
   const highlight = `color-mix(in oklab, ${color}, white ${spec.highlightMix}%)`;
@@ -190,7 +190,7 @@ const EmbossSurface = ({
       element.style.setProperty("--es-dx", `${(deltaX / length) * depth}`);
       element.style.setProperty("--es-dy", `${(deltaY / length) * depth}`);
     },
-    [depth]
+    [depth],
   );
 
   const handlePointerLeave = useCallback(
@@ -199,7 +199,7 @@ const EmbossSurface = ({
       element.style.setProperty("--es-dx", `${lightX}`);
       element.style.setProperty("--es-dy", `${lightY}`);
     },
-    [lightX, lightY]
+    [lightX, lightY],
   );
 
   const dropShadow = spec.hardEdge

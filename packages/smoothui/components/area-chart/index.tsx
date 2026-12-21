@@ -136,7 +136,7 @@ const LABEL_OFFSET = 8;
 /** Evenly sampled row indexes for value labels. */
 function sampleIndexes(count: number, length: number): number[] {
   const indexes = Array.from({ length: count }, (_, i) =>
-    Math.round((i * (length - 1)) / Math.max(1, count - 1))
+    Math.round((i * (length - 1)) / Math.max(1, count - 1)),
   );
   return Array.from(new Set(indexes));
 }
@@ -165,7 +165,7 @@ function EdgeFadeGradient({
 function areaFill(
   fill: string | undefined,
   pattern: ChartPatternPreset | undefined,
-  id: string
+  id: string,
 ): string {
   if (fill) {
     return fill;
@@ -177,7 +177,7 @@ function areaFill(
 function heightAt(
   points: SeriesPoint[],
   x: number,
-  key: "y" | "y0"
+  key: "y" | "y0",
 ): number | null {
   let prev: SeriesPoint | null = null;
   for (const p of points) {
@@ -201,7 +201,7 @@ function useAreaDither(
   points: SeriesPoint[],
   options: AreaDitherOptions | null,
   plotHeight: number,
-  stacked: boolean
+  stacked: boolean,
 ): string {
   const key = options ? JSON.stringify(options) : "";
   // biome-ignore lint/correctness/useExhaustiveDependencies: `key` stands for `options`.
@@ -215,7 +215,7 @@ function useAreaDither(
     }
     const relative = Math.min(
       1,
-      Math.max(0, options.relative ?? (stacked ? 1 : 0.35))
+      Math.max(0, options.relative ?? (stacked ? 1 : 0.35)),
     );
     const left = Math.min(...defined.map((p) => p.x));
     const right = Math.max(...defined.map((p) => p.x));
@@ -289,7 +289,7 @@ function AreaImpl({
     points,
     ditherOptions,
     chart.innerHeight,
-    chart.stacked
+    chart.stacked,
   );
   const linePaint = chartColorVar(strokeColor ?? role, index);
 
@@ -315,8 +315,8 @@ function AreaImpl({
     valueLabelMinCount,
     Math.min(
       valueLabelMaxCount ?? Math.floor(chart.innerWidth / LABEL_SPACING),
-      points.length
-    )
+      points.length,
+    ),
   );
   const labelIndexes = showValue
     ? sampleIndexes(labelCount, points.length)

@@ -15,7 +15,7 @@ const SIZE = 256;
 export function parcelMascot(
   geometry: PlaneGeometry,
   shape: ParcelMark,
-  ink: string
+  ink: string,
 ) {
   const { silhouette, mouth, eyes } = shape;
   const bodyPath = new Path2D(silhouette);
@@ -124,7 +124,7 @@ export function parcelMascot(
         Math.round(eyeX),
         Math.round(eyeY),
         Math.round(opening * 50) / 50,
-        Math.round(widen * 32) / 32
+        Math.round(widen * 32) / 32,
       );
       return (
         blink < 1 ||

@@ -48,11 +48,11 @@ export function RelayRoute({
       const right = Math.max(
         endX + b.height * 0.57,
         box.width - 6,
-        startX + 28
+        startX + 28,
       );
       const bend = Math.max(
         6,
-        Math.min(16, (startY - top) / 2, (right - endX) / 2)
+        Math.min(16, (startY - top) / 2, (right - endX) / 2),
       );
       const d = [
         `M ${startX} ${startY} V ${top + bend}`,
@@ -71,7 +71,7 @@ export function RelayRoute({
               startX,
               startY,
               top,
-            }
+            },
       );
     };
     update();
@@ -102,7 +102,7 @@ export function RelayRoute({
         bead.setAttribute("cy", String(point.y));
         bead.setAttribute(
           "opacity",
-          String(Math.min(1, sample * 25, (1 - sample) * 25))
+          String(Math.min(1, sample * 25, (1 - sample) * 25)),
         );
       }
     };

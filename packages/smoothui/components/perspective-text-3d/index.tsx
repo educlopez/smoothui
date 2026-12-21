@@ -43,7 +43,7 @@ const WHITESPACE_SPLIT_REGEX = /\s+/;
 
 const splitContent = (
   content: string,
-  split: PerspectiveTextSplit
+  split: PerspectiveTextSplit,
 ): string[] => {
   if (split === "words") {
     return content

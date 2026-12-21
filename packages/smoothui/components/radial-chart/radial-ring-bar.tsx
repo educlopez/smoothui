@@ -49,14 +49,14 @@ export interface RadialRingBarProps {
 
 function customFill(
   dataKey: string,
-  fill: RadialRingBarProps["fill"]
+  fill: RadialRingBarProps["fill"],
 ): string | undefined {
   return typeof fill === "string" ? fill : fill?.[dataKey];
 }
 
 function segmentPaint(
   s: { color: ChartColor; dataKey: string; index: number; pattern?: unknown },
-  fill: RadialRingBarProps["fill"]
+  fill: RadialRingBarProps["fill"],
 ): string {
   const custom = customFill(s.dataKey, fill);
   if (custom) {
@@ -101,11 +101,11 @@ function RadialRingBarImpl({
     dither,
     "ring",
     { from: 0.15, kind: "angular", to: 1 },
-    data.length > 0 ? [bandInner, bandOuter] : undefined
+    data.length > 0 ? [bandInner, bandOuter] : undefined,
   );
   const fill: RadialRingBarProps["fill"] = dither
     ? Object.fromEntries(
-        series.map((s) => [s.dataKey, dithered.fillFor(s.dataKey) ?? ""])
+        series.map((s) => [s.dataKey, dithered.fillFor(s.dataKey) ?? ""]),
       )
     : fillProp;
   const stagger = binCount > 1 ? Math.min(0.15, 0.5 / binCount) : 0;
@@ -113,7 +113,7 @@ function RadialRingBarImpl({
     const window = 1 - stagger * Math.max(0, binCount - 1);
     return Math.min(
       1,
-      Math.max(0, (revealProgress - i * stagger) / Math.max(window, 1e-6))
+      Math.max(0, (revealProgress - i * stagger) / Math.max(window, 1e-6)),
     );
   };
   const path = d3Arc<{
@@ -145,7 +145,7 @@ function RadialRingBarImpl({
               preset={s.pattern}
               color={s.color}
             />
-          ) : null
+          ) : null,
         )}
       </defs>
       {data.map((row, ring) => {
@@ -213,7 +213,7 @@ function RadialRingBarImpl({
                     chart,
                     s.dataKey,
                     s.opacity,
-                    seriesFadedOpacity
+                    seriesFadedOpacity,
                   )}
                 >
                   <path
@@ -226,7 +226,7 @@ function RadialRingBarImpl({
                     <path
                       d={d}
                       fill={chartPatternFill(
-                        `${chart.chartId}-ring-pattern-${s.index}`
+                        `${chart.chartId}-ring-pattern-${s.index}`,
                       )}
                     />
                   ) : null}

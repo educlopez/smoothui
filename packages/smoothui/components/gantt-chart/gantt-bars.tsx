@@ -54,7 +54,7 @@ export interface GanttBarsProps<T = Record<string, unknown>> {
 /** A kind's paint with its fill swapped for a custom one (dither, pattern), or unchanged without one. */
 function withCustomFill(
   paint: GanttPaint,
-  fill: string | undefined
+  fill: string | undefined,
 ): GanttPaint {
   return fill
     ? { ...paint, fill, fillOpacity: 1, patternFill: undefined }
@@ -100,7 +100,7 @@ function BarLabel({
       <div
         className={cn(
           "flex h-full items-center text-muted-foreground text-xs",
-          anchor === "end" && "justify-end"
+          anchor === "end" && "justify-end",
         )}
       >
         {children}
@@ -160,7 +160,7 @@ function GanttBarsImpl<T = Record<string, unknown>>({
     .reverse()
     .find((s) => Number.isFinite(s.endDay));
   const allBefore = row.segments.every(
-    (s) => Number.isFinite(s.endDay) && s.endDay <= view.start
+    (s) => Number.isFinite(s.endDay) && s.endDay <= view.start,
   );
   const allAfter = row.segments.every((s) => s.startDay >= view.end);
   const notchDays = notches
@@ -190,7 +190,7 @@ function GanttBarsImpl<T = Record<string, unknown>>({
           <div
             className={cn(
               "flex h-full items-center",
-              allAfter && "justify-end"
+              allAfter && "justify-end",
             )}
           >
             <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-border bg-card px-1.5 text-muted-foreground text-xs tabular-nums">
@@ -267,7 +267,7 @@ function GanttBarsImpl<T = Record<string, unknown>>({
         const w = x1 - x0;
         const paint = withCustomFill(
           paintFor(segment.kind),
-          typeof fill === "function" ? fill(segment, typedRow) : fill
+          typeof fill === "function" ? fill(segment, typedRow) : fill,
         );
         const progress = showProgress
           ? ganttSegmentProgress(row, segment)
@@ -300,7 +300,7 @@ function GanttBarsImpl<T = Record<string, unknown>>({
             className={cn(
               selectable && "cursor-pointer",
               "transition-opacity duration-200 ease-out",
-              paint.className
+              paint.className,
             )}
           >
             <rect
@@ -407,5 +407,5 @@ function GanttBarsImpl<T = Record<string, unknown>>({
 export const GanttBars = ganttPart(GanttBarsImpl) as <
   T = Record<string, unknown>,
 >(
-  props: GanttBarsProps<T>
+  props: GanttBarsProps<T>,
 ) => React.ReactNode;

@@ -16,7 +16,7 @@ const DOC_REDIRECTS = new Map(
   docsComponentRedirects().map(({ source, destination }) => [
     source,
     destination,
-  ])
+  ]),
 );
 const LINK_SUFFIX = /[?#]/;
 

@@ -3,7 +3,7 @@ export type Direction = "center" | "right" | "up";
 export function waveFront(
   progress: number,
   direction: Direction,
-  origin: number
+  origin: number,
 ) {
   const t = Math.max(0, Math.min(1, progress));
   const pulse = Math.sin(Math.PI * t);

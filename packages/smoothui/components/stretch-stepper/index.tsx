@@ -52,7 +52,7 @@ export default function StretchStepper({
       clearTimeout(delay.current);
       clearInterval(repeat.current);
     },
-    []
+    [],
   );
   const change = (n: number) => {
     const next = Math.max(min, Math.min(max, n));
@@ -108,7 +108,7 @@ export default function StretchStepper({
     <div
       className={cn(
         "dark relative isolate inline-flex h-14 w-[9.5rem] touch-none select-none items-center justify-between rounded-full p-1.5 text-foreground",
-        className
+        className,
       )}
     >
       <motion.div

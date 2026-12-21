@@ -266,12 +266,21 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: "December 2026",
   },
   {
-    date: "Dec 11, 2026",
+    date: "Dec 12, 2026",
     description:
       "Choose animated shadcn components by task and learn how to connect microphone input and playback to Siri Orb.",
     href: "/docs/guides/changelog#animation-recipes-and-siri-orb",
     id: "animation-recipes-and-siri-orb",
     title: "Animation recipes and Siri Orb",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 8, 2026",
+    description:
+      "Keyboard focus is now visible on 6 components, disabled buttons show a not-allowed cursor, and Spotlight Hero no longer overflows narrow screens.",
+    href: "/docs/guides/changelog#keyboard-focus-and-interaction-fixes",
+    id: "keyboard-focus-and-interaction-fixes",
+    title: "Keyboard focus and interaction fixes",
     version: "December 2026",
   },
   {

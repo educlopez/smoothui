@@ -62,7 +62,7 @@ const REDIRECT_MAP = new Map(
   docsComponentRedirects().map(({ source, destination }) => [
     source,
     destination,
-  ])
+  ]),
 );
 
 const extractLineDocTargets = (line: string): string[] => {
@@ -82,7 +82,7 @@ const extractLineDocTargets = (line: string): string[] => {
 export const findInvalidDocLinks = (
   source: string,
   validRoutes: ReadonlySet<string>,
-  redirects: ReadonlyMap<string, string>
+  redirects: ReadonlyMap<string, string>,
 ): string[] => {
   const violations: string[] = [];
   let fenceChar: string | null = null;
@@ -109,18 +109,18 @@ export const findInvalidDocLinks = (
     for (const target of extractLineDocTargets(line)) {
       if (target === "/doc" || target.startsWith("/doc/")) {
         violations.push(
-          `line ${index + 1}: "${target}" uses the legacy /doc prefix — link directly to a canonical /docs/... page`
+          `line ${index + 1}: "${target}" uses the legacy /doc prefix — link directly to a canonical /docs/... page`,
         );
         continue;
       }
       const canonical = redirects.get(target);
       if (canonical) {
         violations.push(
-          `line ${index + 1}: "${target}" redirects to "${canonical}" — link directly to "${canonical}"`
+          `line ${index + 1}: "${target}" redirects to "${canonical}" — link directly to "${canonical}"`,
         );
       } else if (!validRoutes.has(target)) {
         violations.push(
-          `line ${index + 1}: "${target}" does not match any docs page in apps/docs/content/docs`
+          `line ${index + 1}: "${target}" does not match any docs page in apps/docs/content/docs`,
         );
       }
     }
@@ -138,18 +138,18 @@ describe("docs route integrity", () => {
     const duplicates = components.filter((slug) => primitives.has(slug));
     expect(
       duplicates,
-      "A primitive must only be documented under content/docs/primitives, not duplicated under content/docs/components"
+      "A primitive must only be documented under content/docs/primitives, not duplicated under content/docs/components",
     ).toEqual([]);
   });
 
   it("keeps chart and component doc slugs disjoint", () => {
     const charts = new Set(listSectionSlugs("charts"));
     const duplicates = listSectionSlugs("components").filter((slug) =>
-      charts.has(slug)
+      charts.has(slug),
     );
     expect(
       duplicates,
-      "A chart must only be documented under content/docs/charts, not duplicated under content/docs/components"
+      "A chart must only be documented under content/docs/charts, not duplicated under content/docs/components",
     ).toEqual([]);
   });
 
@@ -198,7 +198,7 @@ describe("docs route integrity", () => {
       const found = findInvalidDocLinks(
         readFileSync(file, "utf8"),
         validRoutes,
-        REDIRECT_MAP
+        REDIRECT_MAP,
       );
       for (const issue of found) {
         violations.push(`${rel}:${issue}`);

@@ -55,7 +55,7 @@ export default function DockLedger({
     if (expanded && focusFirst.current) {
       focusFirst.current = false;
       const currentLevel = Array.from(
-        panel.current?.querySelectorAll<HTMLElement>("[data-dock-level]") ?? []
+        panel.current?.querySelectorAll<HTMLElement>("[data-dock-level]") ?? [],
       ).find((element) => element.dataset.dockLevel === (sub?.id ?? "menu"));
       currentLevel?.querySelector("button")?.focus({ preventScroll: true });
     }
@@ -99,7 +99,7 @@ export default function DockLedger({
     <div
       className={cn(
         "flex min-h-60 w-full items-end justify-center px-4 pb-8",
-        className
+        className,
       )}
     >
       <div className="relative">

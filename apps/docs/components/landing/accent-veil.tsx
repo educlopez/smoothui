@@ -22,7 +22,7 @@ export function AccentVeil({
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute inset-0 isolate overflow-hidden bg-brand/5",
-        className
+        className,
       )}
       data-landing-material="apricot-veil"
     >

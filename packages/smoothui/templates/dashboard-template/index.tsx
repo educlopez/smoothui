@@ -64,7 +64,7 @@ const DashboardTemplate = ({
       <div
         className={cn(
           "relative flex h-full min-h-0 w-full overflow-hidden bg-background text-foreground",
-          className
+          className,
         )}
       >
         <AnimatePresence initial={false} mode="wait">

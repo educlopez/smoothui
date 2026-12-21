@@ -66,8 +66,8 @@ export function MascotVolumeDemo({
       normalizeAim(
         (event.clientX - rect.left - rect.width / 2) /
           Math.min(235, rect.width / 2),
-        (2 * (event.clientY - rect.top)) / rect.height - 1
-      )
+        (2 * (event.clientY - rect.top)) / rect.height - 1,
+      ),
     );
   }
 
@@ -128,7 +128,7 @@ export function MascotVolumeDemo({
         event.shiftKey ||
         (event.target instanceof HTMLElement &&
           event.target.closest(
-            "input, textarea, select, [contenteditable=true]"
+            "input, textarea, select, [contenteditable=true]",
           ))
       ) {
         return;
@@ -154,7 +154,7 @@ export function MascotVolumeDemo({
         clearTimeout(timer.current);
       }
     },
-    []
+    [],
   );
 
   return (

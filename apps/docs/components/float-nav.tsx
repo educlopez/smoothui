@@ -163,7 +163,7 @@ export function FloatNav({ hidden = false }: { hidden?: boolean }) {
       aria-label="Floating Navigation"
       className={cn(
         "fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-40 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2",
-        hidden && "hidden"
+        hidden && "hidden",
       )}
       hidden={hidden}
       ref={nav}

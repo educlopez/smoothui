@@ -68,7 +68,7 @@ export function useLogoContextMenu() {
   const context = useContext(LogoContextMenuContext);
   if (!context) {
     throw new Error(
-      "useLogoContextMenu must be used within LogoContextMenuProvider"
+      "useLogoContextMenu must be used within LogoContextMenuProvider",
     );
   }
   return context;
@@ -184,7 +184,7 @@ function LogoContextMenuPopup() {
             shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }
           }
           className={cn(
-            "fixed z-[100] min-w-[220px] rounded-lg bg-popover p-1 shadow-xl ring-1 ring-border"
+            "fixed z-[100] min-w-[220px] rounded-lg bg-popover p-1 shadow-xl ring-1 ring-border",
           )}
           exit={
             shouldReduceMotion
@@ -256,6 +256,6 @@ function LogoContextMenuPopup() {
         </motion.div>
       ) : null}
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 }

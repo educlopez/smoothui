@@ -77,7 +77,7 @@ export function usePie(): PieContextValue {
 export function groupPieData(
   data: readonly PieDatum[],
   maxSlices = 5,
-  otherLabel = "Other"
+  otherLabel = "Other",
 ): PieDatum[] {
   const rows = Array.isArray(data) ? data : [];
   const limit = Math.max(2, Math.floor(maxSlices));
@@ -92,13 +92,13 @@ export function groupPieData(
       }))
       .sort((a, b) => b.value - a.value)
       .slice(0, limit - 1)
-      .map((entry) => entry.index)
+      .map((entry) => entry.index),
   );
   const kept = rows.filter((_, index) => keep.has(index));
   const rest = rows.filter((_, index) => !keep.has(index));
   const other = rest.reduce(
     (sum, row) => sum + Math.max(0, Number(row.value) || 0),
-    0
+    0,
   );
   return [
     ...kept,

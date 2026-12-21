@@ -68,7 +68,7 @@ export function LibraryShowcase({
 }) {
   const query = useSearchParams();
   const [catalog, setCatalog] = useState(
-    query.has("category") || query.has("q")
+    query.has("category") || query.has("q"),
   );
   const [current, setCurrent] = useState<Sample | null>(null);
   return (

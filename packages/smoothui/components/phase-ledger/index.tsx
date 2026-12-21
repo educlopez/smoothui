@@ -53,8 +53,8 @@ export default function PhaseLedger({
   const averages = labels.map((_, phase) =>
     Math.round(
       nights.reduce((s, night) => s + (night.minutes[phase] ?? 0), 0) /
-        (nights.length || 1)
-    )
+        (nights.length || 1),
+    ),
   );
   const total = sum(averages);
   const asleep = sum(averages.slice(0, 3));
@@ -76,7 +76,7 @@ export default function PhaseLedger({
       aria-label="Sleep stages"
       className={cn(
         "relative w-full max-w-[31rem] rounded-2xl border border-border bg-card p-4 text-foreground sm:p-5",
-        className
+        className,
       )}
       data-phase-range={active.id}
     >
@@ -94,7 +94,7 @@ export default function PhaseLedger({
                 "focus-ring min-h-9 rounded-md px-2.5 text-xs outline-none hover:text-foreground",
                 i === picked
                   ? "bg-card font-semibold text-foreground shadow-sm"
-                  : "text-muted-foreground"
+                  : "text-muted-foreground",
               )}
               key={range.id}
               onClick={() => {
@@ -158,9 +158,9 @@ export default function PhaseLedger({
                 nights.length - 1,
                 Math.max(
                   0,
-                  (prev ?? -1) + (event.key === "ArrowRight" ? 1 : -1)
-                )
-              )
+                  (prev ?? -1) + (event.key === "ArrowRight" ? 1 : -1),
+                ),
+              ),
             );
           }
         }}
@@ -177,10 +177,10 @@ export default function PhaseLedger({
               Math.min(
                 nights.length - 1,
                 Math.floor(
-                  ((event.clientX - box.x) / box.width) * nights.length
-                )
-              )
-            )
+                  ((event.clientX - box.x) / box.width) * nights.length,
+                ),
+              ),
+            ),
           );
         }}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: A single focus stop for the whole chart.

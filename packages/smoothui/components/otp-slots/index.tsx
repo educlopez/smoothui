@@ -34,7 +34,7 @@ function InputOTP({
       className={cn("disabled:cursor-not-allowed", className)}
       containerClassName={cn(
         "group/otp flex w-fit max-w-full items-center gap-1.5 has-disabled:opacity-50 sm:gap-2",
-        containerClassName
+        containerClassName,
       )}
       data-slot="input-otp"
       maxLength={maxLength}
@@ -85,7 +85,7 @@ function InputOTPSlot({
         isActive && "z-10 border-brand ring-1 ring-brand/75",
         char && "bg-primary text-primary-foreground",
         "group-has-[[aria-invalid=true]]/otp:border-destructive",
-        className
+        className,
       )}
       data-active={isActive}
       data-slot="input-otp-slot"

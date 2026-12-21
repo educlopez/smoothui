@@ -27,7 +27,7 @@ const pointer = (
   kind: "pointerdown" | "pointerup" | "pointermove" | "pointercancel",
   element: Element,
   x: number,
-  y: number
+  y: number,
 ) =>
   fireEvent(
     element,
@@ -38,7 +38,7 @@ const pointer = (
       clientY: y,
       isPrimary: true,
       pointerId: 7,
-    })
+    }),
   );
 
 function canvasHit(element: Element | null) {
@@ -58,7 +58,11 @@ describe("the seventh interaction batch", () => {
   it("keeps a native range and does not commit a cancelled drag", () => {
     const listener = vi.fn();
     const view = render(
-      <BowSlider defaultValue={29} label="Intensity" onValueChange={listener} />
+      <BowSlider
+        defaultValue={29}
+        label="Intensity"
+        onValueChange={listener}
+      />,
     );
     const slider = view.getByRole("slider");
     capture(slider);
@@ -68,7 +72,7 @@ describe("the seventh interaction batch", () => {
       return;
     }
     vi.spyOn(svg, "getBoundingClientRect").mockReturnValue(
-      new DOMRect(0, 0, 400, 180)
+      new DOMRect(0, 0, 400, 180),
     );
     pointer("pointerdown", slider, 125, 90);
     pointer("pointermove", slider, 282, 153);
@@ -91,7 +95,7 @@ describe("the seventh interaction batch", () => {
         minHeight={80}
         maxHeight={136}
         hint="Workspace only"
-      />
+      />,
     );
     const area = view.getByRole("textbox");
     const grip = view.getByRole("button", { name: "Resize Message" });
@@ -117,7 +121,7 @@ describe("the seventh interaction batch", () => {
           name: "Projects",
         }}
         onMove={listener}
-      />
+      />,
     );
     const source = view.getByRole("button", { name: "Move December.pdf" });
     const root = view.getByRole("button", { name: "Open Projects" });
@@ -146,7 +150,7 @@ describe("the seventh interaction batch", () => {
       class {
         observe = vi.fn();
         disconnect = vi.fn();
-      }
+      },
     );
     const onChange = vi.fn();
     const view = render(
@@ -155,7 +159,7 @@ describe("the seventh interaction batch", () => {
         description="Two more years."
         price="$49"
         onChange={onChange}
-      />
+      />,
     );
     const option = view.getByRole("checkbox");
     const line = view.container.querySelector("[data-notch-outline] path");
@@ -176,7 +180,7 @@ describe("the seventh interaction batch", () => {
           { image: <span />, label: "Canyon" },
           { image: <span />, label: "Coast" },
         ]}
-      />
+      />,
     );
     const control = view.getByRole("button", { name: "Open photo" });
     const leaf =
@@ -207,7 +211,7 @@ describe("the seventh interaction batch", () => {
     const view = render(
       <HoldRingButton icon={<span />} onHoldComplete={handler}>
         Open
-      </HoldRingButton>
+      </HoldRingButton>,
     );
     const button = view.getByRole("button");
     capture(button);
@@ -235,7 +239,7 @@ describe("the seventh interaction batch", () => {
         models={["Flash", "Pro"]}
         profiles={profiles}
         onProfileChange={listener}
-      />
+      />,
     );
     fireEvent.click(view.getByRole("button", { name: "Quality" }));
     expect(listener).toHaveBeenCalledWith(profiles[1]);
@@ -245,10 +249,10 @@ describe("the seventh interaction batch", () => {
 
   it("keeps two brick sizes, a stable status, and a resettable wireframe", () => {
     const view = render(
-      <AssemblyLoader messages={["Assembling", "Finishing"]} />
+      <AssemblyLoader messages={["Assembling", "Finishing"]} />,
     );
     expect(
-      view.container.querySelectorAll('[data-stud-count="2"]')
+      view.container.querySelectorAll('[data-stud-count="2"]'),
     ).toHaveLength(2);
     expect(view.getByRole("status")).toHaveTextContent("Assembling");
     view.rerender(
@@ -256,17 +260,17 @@ describe("the seventh interaction batch", () => {
         messages={["Assembling"]}
         pieces="square"
         active={false}
-      />
+      />,
     );
     expect(
-      view.container.querySelectorAll('[data-stud-count="4"]')
+      view.container.querySelectorAll('[data-stud-count="4"]'),
     ).toHaveLength(3);
     vi.stubGlobal(
       "IntersectionObserver",
       class {
         observe = vi.fn();
         disconnect = vi.fn();
-      }
+      },
     );
     media.reduced = false;
     const callbacks: FrameRequestCallback[] = [];

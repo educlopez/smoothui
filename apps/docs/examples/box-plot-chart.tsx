@@ -62,8 +62,8 @@ const buildRows = (seed: number): ServiceRow[] =>
       return Math.max(
         8,
         Math.round(
-          service.median + noise(index, sample, seed) * service.spread + tail
-        )
+          service.median + noise(index, sample, seed) * service.spread + tail,
+        ),
       );
     }),
   }));

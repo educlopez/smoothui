@@ -12,7 +12,7 @@ import { TEAM, VIEWER } from "../dashboard-data";
 import DashboardTemplate from "../index";
 
 vi.mock("motion/react", async (load) =>
-  (await import("./motion-mock")).mockMotion(load)
+  (await import("./motion-mock")).mockMotion(load),
 );
 
 const renderSettings = () => {
@@ -22,14 +22,14 @@ const renderSettings = () => {
     <DashboardTemplate
       defaultScreen="settings"
       onScreenChange={onScreenChange}
-    />
+    />,
   );
   return { onScreenChange, user, ...view };
 };
 
 const openTab = async (
   user: ReturnType<typeof userEvent.setup>,
-  name: string | RegExp
+  name: string | RegExp,
 ) => {
   await user.click(screen.getByRole("tab", { name }));
   return screen.getByRole("tabpanel");
@@ -39,7 +39,7 @@ describe("DashboardTemplate settings: hero and details", () => {
   it("shows the viewer, shares the profile link and opens the profile", async () => {
     const { onScreenChange, user } = renderSettings();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Settings" })
+      screen.getByRole("heading", { level: 1, name: "Settings" }),
     ).toBeInTheDocument();
     expect(screen.getAllByText(VIEWER.email)[0]).toBeInTheDocument();
 
@@ -55,11 +55,11 @@ describe("DashboardTemplate settings: hero and details", () => {
     const panel = screen.getByRole("tabpanel");
 
     expect(within(panel).getByLabelText("First name")).toHaveValue(
-      VIEWER.name.split(" ")[0]
+      VIEWER.name.split(" ")[0],
     );
     const bio = within(panel).getByLabelText("Bio");
     expect(
-      within(panel).getByText(`${160 - VIEWER.bio.length} characters left`)
+      within(panel).getByText(`${160 - VIEWER.bio.length} characters left`),
     ).toBeInTheDocument();
     await user.clear(bio);
     await user.type(bio, "Hello");
@@ -73,11 +73,11 @@ describe("DashboardTemplate settings: hero and details", () => {
     await user.click(within(panel).getByRole("combobox", { name: "Timezone" }));
     await user.click(screen.getByRole("option", { name: "Tokyo (GMT+9)" }));
     expect(
-      within(panel).getByRole("combobox", { name: "Timezone" })
+      within(panel).getByRole("combobox", { name: "Timezone" }),
     ).toHaveTextContent("Tokyo (GMT+9)");
 
     await user.click(
-      within(panel).getByRole("button", { name: "Save changes" })
+      within(panel).getByRole("button", { name: "Save changes" }),
     );
     expect(await screen.findByText("Details saved")).toBeInTheDocument();
 
@@ -113,7 +113,7 @@ describe("DashboardTemplate settings: password", () => {
     expect(alert).toHaveTextContent("The two new passwords don't match.");
     expect(confirm).toHaveAttribute("aria-invalid", "true");
     expect(confirm).toHaveAccessibleDescription(
-      "The two new passwords don't match."
+      "The two new passwords don't match.",
     );
 
     // Match.
@@ -132,7 +132,7 @@ describe("DashboardTemplate settings: password", () => {
     await user.type(within(panel).getByLabelText("New password"), "abcdefgh");
     await user.type(
       within(panel).getByLabelText("Confirm new password"),
-      "abcdefgX"
+      "abcdefgX",
     );
     fireEvent.submit(panel.querySelector("form") as HTMLFormElement);
     expect(within(panel).getByRole("alert")).toBeInTheDocument();
@@ -156,26 +156,26 @@ describe("DashboardTemplate settings: password", () => {
     expect(await screen.findByText("Two-factor on")).toBeInTheDocument();
 
     expect(
-      within(panel).getAllByRole("button", { name: "Revoke" })
+      within(panel).getAllByRole("button", { name: "Revoke" }),
     ).toHaveLength(2);
     expect(within(panel).getByText("Active now")).toBeInTheDocument();
     await user.click(
-      within(panel).getAllByRole("button", { name: "Revoke" })[0]
+      within(panel).getAllByRole("button", { name: "Revoke" })[0],
     );
     expect(
-      await screen.findByText("Signed out of iPhone app")
+      await screen.findByText("Signed out of iPhone app"),
     ).toBeInTheDocument();
     expect(within(panel).queryByText("iPhone app")).not.toBeInTheDocument();
     expect(
-      within(panel).getAllByRole("button", { name: "Revoke" })
+      within(panel).getAllByRole("button", { name: "Revoke" }),
     ).toHaveLength(1);
 
     await user.click(
-      within(panel).getByRole("button", { name: "Sign out everywhere" })
+      within(panel).getByRole("button", { name: "Sign out everywhere" }),
     );
     expect(onScreenChange).toHaveBeenLastCalledWith("sign-in");
     expect(
-      await screen.findByRole("heading", { name: "Welcome back" })
+      await screen.findByRole("heading", { name: "Welcome back" }),
     ).toBeInTheDocument();
   });
 });
@@ -194,15 +194,15 @@ describe("DashboardTemplate settings: team", () => {
 
     await user.type(
       within(panel).getByLabelText("Invite by email"),
-      "new@company.com"
+      "new@company.com",
     );
     await user.click(
-      within(panel).getByRole("button", { name: "Send invite" })
+      within(panel).getByRole("button", { name: "Send invite" }),
     );
     expect(
       await screen.findByText(
-        "new@company.com can join SmoothUI for the next 7 days."
-      )
+        "new@company.com can join SmoothUI for the next 7 days.",
+      ),
     ).toBeInTheDocument();
     expect(within(panel).getByLabelText("Invite by email")).toHaveValue("");
 
@@ -218,16 +218,16 @@ describe("DashboardTemplate settings: team", () => {
     await user.click(adminRole);
     await user.click(screen.getByRole("option", { name: "Member" }));
     expect(
-      await screen.findByText(`${admin.name} is now a member`)
+      await screen.findByText(`${admin.name} is now a member`),
     ).toBeInTheDocument();
     expect(adminRole).toHaveTextContent("Member");
 
     await user.click(
-      within(panel).getByRole("combobox", { name: `Role for ${member.name}` })
+      within(panel).getByRole("combobox", { name: `Role for ${member.name}` }),
     );
     await user.click(screen.getByRole("option", { name: "Admin" }));
     expect(
-      await screen.findByText(`${member.name} is now an admin`)
+      await screen.findByText(`${member.name} is now an admin`),
     ).toBeInTheDocument();
   });
 });
@@ -240,27 +240,27 @@ describe("DashboardTemplate settings: plan, notifications and workspace", () => 
     expect(within(panel).getByText("Growth plan")).toBeInTheDocument();
     expect(within(panel).getByText("24 of 30 seats")).toBeInTheDocument();
     expect(
-      within(panel).getByText("1,284 of 2,000 customers")
+      within(panel).getByText("1,284 of 2,000 customers"),
     ).toBeInTheDocument();
     expect(
-      within(panel).getByRole("meter", { name: "Seats used" })
+      within(panel).getByRole("meter", { name: "Seats used" }),
     ).toHaveAttribute("aria-valuenow", "24");
 
     await user.click(
-      within(panel).getByRole("button", { name: "Manage billing" })
+      within(panel).getByRole("button", { name: "Manage billing" }),
     );
     expect(
-      await screen.findByText("Opening the billing portal…")
+      await screen.findByText("Opening the billing portal…"),
     ).toBeInTheDocument();
     await user.click(
-      within(panel).getByRole("button", { name: "Upgrade plan" })
+      within(panel).getByRole("button", { name: "Upgrade plan" }),
     );
     expect(await screen.findByText("Upgrade requested")).toBeInTheDocument();
     await user.click(
-      within(panel).getByRole("button", { name: "Download INV-2041" })
+      within(panel).getByRole("button", { name: "Download INV-2041" }),
     );
     expect(
-      await screen.findByText("INV-2041.pdf downloaded")
+      await screen.findByText("INV-2041.pdf downloaded"),
     ).toBeInTheDocument();
   });
 
@@ -285,7 +285,7 @@ describe("DashboardTemplate settings: plan, notifications and workspace", () => 
       name: "Email and mobile push",
     });
     expect(
-      within(panel).getByRole("radio", { name: "Email only" })
+      within(panel).getByRole("radio", { name: "Email only" }),
     ).toBeChecked();
     await user.click(push);
     expect(push).toBeChecked();
@@ -296,29 +296,29 @@ describe("DashboardTemplate settings: plan, notifications and workspace", () => 
     const panel = await openTab(user, "Workspace");
 
     expect(within(panel).getByLabelText("Workspace name")).toHaveValue(
-      "SmoothUI"
+      "SmoothUI",
     );
     await user.click(
-      within(panel).getByRole("combobox", { name: "Reporting currency" })
+      within(panel).getByRole("combobox", { name: "Reporting currency" }),
     );
     await user.click(screen.getByRole("option", { name: "Euro (EUR)" }));
     expect(
-      within(panel).getByRole("combobox", { name: "Reporting currency" })
+      within(panel).getByRole("combobox", { name: "Reporting currency" }),
     ).toHaveTextContent("Euro (EUR)");
 
     await user.click(
-      within(panel).getByRole("button", { name: "Save changes" })
+      within(panel).getByRole("button", { name: "Save changes" }),
     );
     expect(await screen.findByText("Workspace updated")).toBeInTheDocument();
 
     await user.click(
-      within(panel).getByRole("button", { name: "Delete workspace" })
+      within(panel).getByRole("button", { name: "Delete workspace" }),
     );
     const confirm = await screen.findByRole("alertdialog", {
       name: "Delete SmoothUI?",
     });
     await user.click(
-      within(confirm).getByRole("button", { name: "Delete workspace" })
+      within(confirm).getByRole("button", { name: "Delete workspace" }),
     );
     expect(await screen.findByText("Deletion scheduled")).toBeInTheDocument();
   });
@@ -327,13 +327,13 @@ describe("DashboardTemplate settings: plan, notifications and workspace", () => 
     const { user } = renderSettings();
     const panel = await openTab(user, "Workspace");
     await user.click(
-      within(panel).getByRole("button", { name: "Delete workspace" })
+      within(panel).getByRole("button", { name: "Delete workspace" }),
     );
     const confirm = await screen.findByRole("alertdialog", {
       name: "Delete SmoothUI?",
     });
     await user.click(
-      within(confirm).getByRole("button", { name: "Keep workspace" })
+      within(confirm).getByRole("button", { name: "Keep workspace" }),
     );
     await waitFor(() => {
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();

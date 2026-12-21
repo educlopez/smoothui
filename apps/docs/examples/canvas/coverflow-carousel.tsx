@@ -15,7 +15,7 @@ const STAGE_WIDTH = 560;
 const STAGE_SCALE = 0.6;
 
 const items: CoverflowCarouselItem[] = [art[0], art[8], art[4]].map(
-  ({ alt, src }) => ({ alt, id: src, image: src })
+  ({ alt, src }) => ({ alt, id: src, image: src }),
 );
 
 /**

@@ -70,7 +70,7 @@ export function createSurface(
   canvas: HTMLCanvasElement,
   material: Material,
   view: View,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   if (
     signal.aborted ||
@@ -117,7 +117,7 @@ export function createSurface(
     const scale = Math.min(
       2,
       window.devicePixelRatio,
-      Math.sqrt(300_000 / (width * height))
+      Math.sqrt(300_000 / (width * height)),
     );
     const w = Math.round(width * scale),
       h = Math.round(height * scale);
@@ -141,7 +141,7 @@ export function createSurface(
       const speed = value - (last ?? value);
       uniforms.velocity.value = Math.max(
         -1,
-        Math.min(1, uniforms.velocity.value * 0.84 + speed * 3.2)
+        Math.min(1, uniforms.velocity.value * 0.84 + speed * 3.2),
       );
       last = value;
       renderer.render(scene, camera);

@@ -52,10 +52,10 @@ describe("install edition", () => {
     const page = readFileSync(PAGE_SOURCE, "utf8");
     expect(
       SLUG_EDITION.test(page),
-      "Drive the installer edition from the registry item dependencies. A slug comparison drifts the next time an item ships only as the UI SDK edition."
+      "Drive the installer edition from the registry item dependencies. A slug comparison drifts the next time an item ships only as the UI SDK edition.",
     ).toBe(false);
     expect(
-      page.includes("requiresUiSdkInstaller(defaultItem?.dependencies)")
+      page.includes("requiresUiSdkInstaller(defaultItem?.dependencies)"),
     ).toBe(true);
   });
 
@@ -68,7 +68,7 @@ describe("install edition", () => {
       for (const file of collectMarkdown(CONTENT_ROOT)) {
         const text = readFileSync(file, "utf8");
         const slugs = [...text.matchAll(INSTALL_COMMAND)].map(
-          (match) => match[1] ?? ""
+          (match) => match[1] ?? "",
         );
         for (const slug of slugs) {
           if (!required.has(slug)) {
@@ -91,7 +91,7 @@ describe("install edition", () => {
 
     expect(
       offenders,
-      "Use `npx shadcn@latest add @smoothui-sdk/<slug>` when the default registry item depends on @ui-sdk/react."
+      "Use `npx shadcn@latest add @smoothui-sdk/<slug>` when the default registry item depends on @ui-sdk/react.",
     ).toEqual([]);
   });
 });

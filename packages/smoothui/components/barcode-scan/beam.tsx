@@ -30,7 +30,7 @@ function RedOptics({ trail }: { trail: NonNullable<ScanBeamProps["trail"]> }) {
       className={cn(
         "absolute inset-x-0 top-0 h-[min(96px,100%)]",
         EDGE_MASK,
-        trail === "above" && "origin-top -scale-y-100"
+        trail === "above" && "origin-top -scale-y-100",
       )}
       data-scan-optics="red"
     >
@@ -68,7 +68,7 @@ export function ScanBeam({
           ? "[mask-image:linear-gradient(black_calc(100%-24px),transparent)]"
           : EDGE_MASK,
         !reduced && "transition-opacity duration-200 ease-out",
-        className
+        className,
       )}
       data-scan-beam=""
       data-visible={visible}
@@ -77,7 +77,7 @@ export function ScanBeam({
       <motion.span
         className={cn(
           "absolute inset-0",
-          !reduced && "transition-transform duration-75 ease-out"
+          !reduced && "transition-transform duration-75 ease-out",
         )}
         data-scan-plane=""
         style={{ color, y: positionType ? toPercent(position) : progress }}
@@ -91,7 +91,7 @@ export function ScanBeam({
                 "absolute inset-x-0 h-[min(5.5rem,80%)]",
                 trail === "above"
                   ? "bottom-full bg-[linear-gradient(to_top,currentColor,transparent_84%)] opacity-55"
-                  : "top-0 bg-[linear-gradient(to_bottom,currentColor,transparent_84%)] opacity-65"
+                  : "top-0 bg-[linear-gradient(to_bottom,currentColor,transparent_84%)] opacity-65",
               )}
             />
             <span className="absolute inset-x-0 -top-2 h-4 bg-current opacity-65 blur-[6px]" />

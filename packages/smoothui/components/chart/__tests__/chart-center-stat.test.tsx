@@ -16,17 +16,17 @@ beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(
     function (this: HTMLElement) {
       return this.dataset.slot === "chart-center-stat" ? BOX : 0;
-    }
+    },
   );
   vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockImplementation(
     function (this: HTMLElement) {
       return this.dataset.slot === "chart-center-stat" ? BOX : 0;
-    }
+    },
   );
   vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(
     function (this: HTMLElement) {
       return this.dataset.slot === "chart-center-stat-label" ? 12 : 0;
-    }
+    },
   );
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
     function (this: HTMLElement) {
@@ -45,7 +45,7 @@ beforeEach(() => {
         x: 0,
         y: 0,
       } as DOMRect;
-    }
+    },
   );
 });
 
@@ -55,13 +55,13 @@ afterEach(() => {
 
 const valueEl = (container: HTMLElement) =>
   container.querySelector(
-    '[data-slot="chart-center-stat-value"]'
+    '[data-slot="chart-center-stat-value"]',
   ) as HTMLElement;
 
 describe("ChartCenterStat", () => {
   it("keeps a short value at full size and reads it to assistive tech", () => {
     const { container } = render(
-      <ChartCenterStat label="Visitors" radius={60} value="482" />
+      <ChartCenterStat label="Visitors" radius={60} value="482" />,
     );
     const value = valueEl(container);
     expect(value).toHaveAttribute("data-fit", "full");
@@ -79,7 +79,7 @@ describe("ChartCenterStat", () => {
         labelPosition="above"
         radius={60}
         value="$48,300.00 total"
-      />
+      />,
     );
     const value = valueEl(container);
     expect(value).toHaveAttribute("data-fit", "compact");
@@ -93,11 +93,11 @@ describe("ChartCenterStat", () => {
         compactValue="a very long compact value"
         radius={60}
         value="an even longer full value text"
-      />
+      />,
     );
     expect(valueEl(container)).toHaveAttribute("data-fit", "truncated");
     rerender(
-      <ChartCenterStat radius={60} value="an even longer full value text" />
+      <ChartCenterStat radius={60} value="an even longer full value text" />,
     );
     expect(valueEl(container)).toHaveAttribute("data-fit", "truncated");
   });
@@ -112,7 +112,7 @@ describe("ChartCenterStat", () => {
         radius={40}
         ref={ref}
         value="12"
-      />
+      />,
     );
     expect(valueEl(container)).not.toHaveAttribute("data-fit");
     expect(ref.current).toBe(container.firstChild);
@@ -120,7 +120,7 @@ describe("ChartCenterStat", () => {
     rerender(
       <ChartCenterStat radius={40} ref={callback}>
         <p>Custom</p>
-      </ChartCenterStat>
+      </ChartCenterStat>,
     );
     expect(screen.getByText("Custom")).toBeInTheDocument();
     expect(callback).toHaveBeenCalled();
@@ -129,7 +129,7 @@ describe("ChartCenterStat", () => {
 
   it("has no axe violations", async () => {
     const { container } = render(
-      <ChartCenterStat label="Visitors" radius={60} value="482" />
+      <ChartCenterStat label="Visitors" radius={60} value="482" />,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

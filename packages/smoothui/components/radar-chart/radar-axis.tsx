@@ -23,7 +23,7 @@ export function RadarAxis({ stroke, className }: RadarAxisProps) {
       {radar.metrics.map((metric, i) => {
         const end = polarPoint(
           radar.angleFor(i),
-          radar.radius * radar.revealProgress
+          radar.radius * radar.revealProgress,
         );
         const active = radar.activeMetric === i;
         return (

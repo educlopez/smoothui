@@ -36,7 +36,7 @@ const STATUS_OPTIONS = [
 
 export const FunnelChartDemo = () => {
   const [orientation, setOrientation] = useState<"horizontal" | "vertical">(
-    "horizontal"
+    "horizontal",
   );
   const [status, setStatus] = useState<ChartStatus>("ready");
   const fx = useChartEffect();

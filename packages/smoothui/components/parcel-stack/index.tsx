@@ -84,9 +84,8 @@ export default function ParcelStack({
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         return;
       }
-      const { loadParcels, mountParcels: mount } = await import(
-        "./parcel-scene"
-      );
+      const { loadParcels, mountParcels: mount } =
+        await import("./parcel-scene");
       await loadParcels();
       if (disposed || !(stage.current && target.current)) {
         return;
@@ -100,7 +99,7 @@ export default function ParcelStack({
         stage.current,
         target.current,
         { cartonColor, mark, rows: layout },
-        unavailable
+        unavailable,
       );
       setReady(true);
     };

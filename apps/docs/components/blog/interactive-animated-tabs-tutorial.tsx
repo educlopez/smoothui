@@ -131,7 +131,7 @@ export function InteractiveAnimatedTabsTutorial({
           }
         }
       },
-      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 }
+      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 },
     );
     for (const ref of stepRefs.current.values()) {
       observer.observe(ref);
@@ -176,7 +176,7 @@ export function InteractiveAnimatedTabsTutorial({
               <section
                 className={cn(
                   "state-transition relative cursor-pointer scroll-mt-32 rounded-xl p-4 hover:bg-muted/50",
-                  currentStep === step.id && "bg-muted/30"
+                  currentStep === step.id && "bg-muted/30",
                 )}
                 data-step={step.id}
                 key={step.id}
@@ -236,7 +236,7 @@ export function InteractiveAnimatedTabsTutorial({
                         "relative z-10 cursor-pointer rounded-full px-4 py-2 font-medium text-sm transition-colors",
                         isActiveStyled
                           ? "text-foreground"
-                          : "text-muted-foreground hover:text-foreground"
+                          : "text-muted-foreground hover:text-foreground",
                       )}
                       key={tab.id}
                       onClick={() => setActive(tab.id)}

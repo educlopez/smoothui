@@ -15,7 +15,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 export function createProgram(
   gl: WebGLRenderingContext,
   vertexSource: string,
-  fragmentSource: string
+  fragmentSource: string,
 ) {
   const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);

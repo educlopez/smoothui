@@ -89,7 +89,7 @@ describe("LineChart", () => {
     });
     expect(group).toHaveAttribute("tabindex", "0");
     expect(screen.getByText("Users grow through March.")).toHaveClass(
-      "sr-only"
+      "sr-only",
     );
     expect(group.getAttribute("aria-describedby")).toContain("summary");
   });
@@ -147,7 +147,7 @@ describe("LineChart", () => {
     const { container } = render(<FullChart hoveredIndex={2} />);
     expect(liveRegionText(container)).toContain("Users 1,060");
     expect(
-      container.querySelector('[data-slot="chart-overlay"]')?.textContent
+      container.querySelector('[data-slot="chart-overlay"]')?.textContent,
     ).toContain("1,060");
   });
 
@@ -157,7 +157,7 @@ describe("LineChart", () => {
         hoveredIndex={0}
         locale="de-DE"
         valueFormat={{ currency: "EUR", style: "currency" }}
-      />
+      />,
     );
     expect(liveRegionText(container)).toMatch(/900,00\s€/);
   });
@@ -168,7 +168,7 @@ describe("LineChart", () => {
         formatValue={(v) => `${v} pts`}
         hoveredIndex={0}
         messages={{ activePoint: (label, values) => `[${label}] ${values}` }}
-      />
+      />,
     );
     expect(liveRegionText(container)).toMatch(/^\[.+\] Users 900 pts/);
   });
@@ -177,14 +177,14 @@ describe("LineChart", () => {
     const { container } = render(
       <LineChart aria-label="Static" data={rows} interactive={false}>
         <Line dataKey="users" />
-      </LineChart>
+      </LineChart>,
     );
     expect(screen.getByRole("img", { name: "Static" })).toBeInTheDocument();
     expect(
-      container.querySelector('[data-slot="chart-hit-area"]')
+      container.querySelector('[data-slot="chart-hit-area"]'),
     ).not.toBeInTheDocument();
     expect(
-      container.querySelector('[data-slot="chart-live-region"]')
+      container.querySelector('[data-slot="chart-live-region"]'),
     ).not.toBeInTheDocument();
   });
 
@@ -201,18 +201,18 @@ describe("LineChart", () => {
           glow
           strokeGradient={["positive", "negative"]}
         />
-      </LineChart>
+      </LineChart>,
     );
     expect(container.querySelector('[data-mark="line-tail"]')).toBeTruthy();
     expect(container.querySelector('[data-mark="area"]')).toHaveAttribute(
       "fill",
-      "url(#pattern)"
+      "url(#pattern)",
     );
     expect(container.querySelector("linearGradient")).toBeTruthy();
     expect(container.querySelector("mask")).toBeTruthy();
     expect(container.querySelector("filter")).toBeTruthy();
     expect(
-      container.querySelector('[data-slot="chart-highlight"]')
+      container.querySelector('[data-slot="chart-highlight"]'),
     ).toBeTruthy();
   });
 
@@ -221,25 +221,25 @@ describe("LineChart", () => {
     const { rerender, container } = render(
       <LineChart data={rows} loadingLabel="Fetching" status="loading">
         <Line dataKey="users" />
-      </LineChart>
+      </LineChart>,
     );
     expect(container.querySelector('[data-status="loading"]')).toBeTruthy();
     expect(screen.getByRole("status")).toHaveTextContent("Fetching");
     expect(
-      container.querySelector('[data-slot="chart-state"]')
+      container.querySelector('[data-slot="chart-state"]'),
     ).toHaveAttribute("aria-busy", "true");
 
     rerender(
       <LineChart data={[]} status="empty">
         <Line dataKey="users" />
-      </LineChart>
+      </LineChart>,
     );
     expect(screen.getByText("No data to show")).toBeInTheDocument();
 
     rerender(
       <LineChart data={rows} onRetry={onRetry} status="error">
         <Line dataKey="users" />
-      </LineChart>
+      </LineChart>,
     );
     expect(screen.getByText("The chart could not load")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
@@ -254,7 +254,7 @@ describe("LineChart", () => {
       const { container } = render(
         <LineChart animationDuration={50} data={rows}>
           <Line dataKey="users" />
-        </LineChart>
+        </LineChart>,
       );
       const clip = container.querySelector("clipPath rect");
       expect(Number(clip?.getAttribute("width"))).toBeLessThan(10);

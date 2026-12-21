@@ -14,23 +14,23 @@ export const getSkill = cache(async (): Promise<RegistryItem> => {
     readFile(
       join(
         process.cwd(),
-        "../../.agents/skills/smoothui-effect-craft/SKILL.md"
+        "../../.agents/skills/smoothui-effect-craft/SKILL.md",
       ),
-      "utf-8"
+      "utf-8",
     ),
     readFile(
       join(
         process.cwd(),
-        "../../.agents/skills/smoothui-transition-craft/SKILL.md"
+        "../../.agents/skills/smoothui-transition-craft/SKILL.md",
       ),
-      "utf-8"
+      "utf-8",
     ),
     readFile(
       join(
         process.cwd(),
-        "../../.agents/skills/smoothui-material-lab/SKILL.md"
+        "../../.agents/skills/smoothui-material-lab/SKILL.md",
       ),
-      "utf-8"
+      "utf-8",
     ),
   ]);
 

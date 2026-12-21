@@ -29,7 +29,7 @@ function RadialLegendImpl({
       data-slot="radial-legend"
       className={cn(
         "flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs",
-        className
+        className,
       )}
       onPointerLeave={() => chart.setHoveredSeries(null)}
     >
@@ -50,7 +50,7 @@ function RadialLegendImpl({
             <span
               className={cn(
                 "font-medium tabular-nums",
-                !s.emphasize && "text-foreground"
+                !s.emphasize && "text-foreground",
               )}
               style={{
                 color: s.emphasize

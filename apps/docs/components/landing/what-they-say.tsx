@@ -25,20 +25,18 @@ const social = [
   ...TESTIMONIAL_SIDES.flatMap((slot) =>
     slot && (slot.data.id === "pete" || slot.data.id === "potato")
       ? [slot.data]
-      : []
+      : [],
   ),
   ...TESTIMONIAL_CENTERS.flatMap(({ data }) =>
-    data.id === "orcdev" ? [data] : []
+    data.id === "orcdev" ? [data] : [],
   ),
-].map(
-  ({ id, handle, name, quote, tweetUrl }): Mention => ({
-    detail: quote,
-    handle,
-    href: tweetUrl,
-    image: `/community-marks/people/${id}.webp`,
-    outlet: name,
-  })
-);
+].map(({ id, handle, name, quote, tweetUrl }): Mention => ({
+  detail: quote,
+  handle,
+  href: tweetUrl,
+  image: `/community-marks/people/${id}.webp`,
+  outlet: name,
+}));
 
 const coverage: Mention[] = [
   {

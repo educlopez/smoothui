@@ -85,7 +85,7 @@ function colorReader() {
 
 function readPaper(
   element: HTMLElement,
-  read: ReturnType<typeof colorReader>
+  read: ReturnType<typeof colorReader>,
 ): RGB {
   for (
     let node: HTMLElement | null = element;
@@ -130,7 +130,7 @@ function installGestures({
     const fallback = readColor(getComputedStyle(root).color) ?? [0, 0, 0];
     return Array.from(
       root.querySelectorAll("[data-gel-tint]"),
-      (swatch) => readColor(getComputedStyle(swatch).stopColor) ?? fallback
+      (swatch) => readColor(getComputedStyle(swatch).stopColor) ?? fallback,
     );
   };
   const colors = readPalette();
@@ -149,7 +149,7 @@ function installGestures({
         target: REST,
         tint: colors[i % colors.length],
       };
-    }
+    },
   );
   const active = new Set<GelBody>();
   const contacts = prepareContacts(layers, 2 * RADIUS * thickness);
@@ -170,7 +170,7 @@ function installGestures({
         thickness,
         light,
         paper,
-        transparency
+        transparency,
       );
     }
   };
@@ -222,7 +222,7 @@ function installGestures({
     const ratio = Math.min(
       window.devicePixelRatio || 1,
       1.65,
-      1100 / Math.max(1, bounds.width)
+      1100 / Math.max(1, bounds.width),
     );
     canvas.width = Math.max(1, Math.round(bounds.width * ratio));
     canvas.height = Math.max(1, Math.round(bounds.height * ratio));
@@ -259,7 +259,7 @@ function installGestures({
         : 0;
       const cap = Math.min(
         1,
-        215 / Math.max(1, Math.hypot(speed.x, speed.y) * impulse)
+        215 / Math.max(1, Math.hypot(speed.x, speed.y) * impulse),
       );
       kick(layer, { x: speed.x * impulse * cap, y: speed.y * impulse * cap });
       targetLight = REST_LIGHT;
@@ -470,7 +470,7 @@ export default function GelType({
         css,
         slot,
       })),
-    [palette]
+    [palette],
   );
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -503,7 +503,7 @@ export default function GelType({
       {...props}
       className={cn(
         "relative w-full data-[dragging=true]:cursor-grabbing data-[hovering=true]:cursor-grab motion-safe:[&:has(canvas:not([hidden]))]:touch-none",
-        className
+        className,
       )}
       data-gel-type=""
       ref={root}

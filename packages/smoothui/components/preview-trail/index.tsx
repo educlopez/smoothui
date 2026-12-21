@@ -113,7 +113,7 @@ export default function PreviewTrail({
       href={href}
       className={cn(
         "focus-ring state-transition relative inline-flex items-baseline gap-2 rounded-lg px-2 py-1 text-foreground outline-none hover:bg-muted",
-        className
+        className,
       )}
       onFocus={(e) => {
         onFocus?.(e);
@@ -173,7 +173,7 @@ export default function PreviewTrail({
                   className="h-20 w-full object-cover"
                 />
               </span>
-            )
+            ),
           )}
         </span>
       ) : null}

@@ -125,14 +125,14 @@ describe("visible keyboard focus", () => {
         const at = source.indexOf(tag);
         const around = source.slice(
           Math.max(0, at - 400),
-          Math.min(source.length, at + tag.length + 500)
+          Math.min(source.length, at + tag.length + 500),
         );
         if (NEARBY_REPLACEMENT.test(around)) {
           continue;
         }
         const preview = tag.replace(/\s+/g, " ").slice(0, 160);
         violations.push(
-          `${relative(file)}: focusable element removes its outline without focus-ring, focus-visible, focus-within, or focus: on the same tag (${preview})`
+          `${relative(file)}: focusable element removes its outline without focus-ring, focus-visible, focus-within, or focus: on the same tag (${preview})`,
         );
       }
     }
@@ -152,6 +152,6 @@ describe("disabled controls keep a cursor", () => {
       const source = readFileSync(path.join(LIBRARY_ROOT, file), "utf8");
       expect(source).not.toContain("disabled:pointer-events-none");
       expect(source).toContain("disabled:cursor-not-allowed");
-    }
+    },
   );
 });

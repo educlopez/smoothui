@@ -49,7 +49,7 @@ export default function PendulumBadge({
           dispose?.();
           dispose = undefined;
           setReady(false);
-        }
+        },
       );
       setReady(true);
     };
@@ -67,7 +67,7 @@ export default function PendulumBadge({
     <div
       className={cn(
         "group relative h-[clamp(23rem,54vh,35rem)] w-full overflow-hidden",
-        className
+        className,
       )}
       data-pendulum-stage=""
       data-renderer={ready && !reduced ? "rapier-webgl" : "static"}

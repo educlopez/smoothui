@@ -59,7 +59,7 @@ export interface BarDitherOptions {
 /** Resolves `dither` into a ramp, or null when the bar has none. */
 function resolveBarDither(
   dither: boolean | BarDitherOptions | undefined,
-  stacked: boolean
+  stacked: boolean,
 ): (BarDitherRamp & { color?: ChartColor; tint: number }) | null {
   if (!dither) {
     return null;
@@ -147,7 +147,7 @@ export interface BarProps {
 /** Resolves the role of each row: its `colorKey` value when it is a role, else the series role. */
 export function useRowColor(
   colorKey: string | undefined,
-  fallback: ChartColor
+  fallback: ChartColor,
 ): (index: number) => ChartColor {
   const { data } = useChart();
   return React.useCallback(
@@ -155,7 +155,7 @@ export function useRowColor(
       const value = colorKey ? data[index]?.[colorKey] : undefined;
       return isChartColor(value) ? value : fallback;
     },
-    [data, colorKey, fallback]
+    [data, colorKey, fallback],
   );
 }
 
@@ -247,7 +247,7 @@ function BarImpl({
           rect.width,
           rect.height,
           Math.max(radius, roundSegment),
-          rect.valueEnd
+          rect.valueEnd,
         );
         const fade = animationType === "fade" ? rect.progress : 1;
         const value = chart.valueOf(dataKey, rect.index);
@@ -261,7 +261,7 @@ function BarImpl({
               rect.thickness,
               rect.length,
               valueLabelOrientation,
-              chart.orientation
+              chart.orientation,
             )
           : null;
         return (
@@ -322,9 +322,9 @@ function BarImpl({
                       rect.height - insideStrokeWidth,
                       Math.max(
                         0,
-                        Math.max(radius, roundSegment) - insideStrokeWidth / 2
+                        Math.max(radius, roundSegment) - insideStrokeWidth / 2,
                       ),
-                      rect.valueEnd
+                      rect.valueEnd,
                     )}
                     fill="none"
                     stroke={chartColorVar(insideStroke ?? rowRole)}

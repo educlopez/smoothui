@@ -53,7 +53,7 @@ export default function WaveShiftDemo() {
           label="Direction"
           onValueChange={(selectedValue) => {
             const next = directions.find(
-              ({ value }) => value === selectedValue
+              ({ value }) => value === selectedValue,
             );
             if (next) {
               setDirection(next.value);

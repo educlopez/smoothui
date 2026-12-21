@@ -37,7 +37,7 @@ export default function FoldToastStackDemo() {
                     ? "Opened in this workspace."
                     : item.description,
               }
-            : item
+            : item,
         )}
         onDismiss={(id) =>
           setItems((current) => current.filter((entry) => entry.id !== id))

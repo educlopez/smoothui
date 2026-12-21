@@ -10,7 +10,7 @@ test("the dial moves the same orbiting labels, and Escape discards a drag", asyn
   const label = page.getByRole("button", { name: "Show product demos" });
   await expect(control).toHaveAttribute("aria-valuetext", "product demos");
   const transform = await label.evaluate(
-    (node) => getComputedStyle(node).transform
+    (node) => getComputedStyle(node).transform,
   );
   const bounds = await control.boundingBox();
   if (!bounds) {
@@ -31,7 +31,7 @@ test("the dial moves the same orbiting labels, and Escape discards a drag", asyn
     await page.mouse.move(
       x + Math.sin(radians) * radius,
       y - Math.cos(radians) * radius,
-      { steps: 6 }
+      { steps: 6 },
     );
     await expect
       .poll(async () => Math.abs((await needleAngle()) - start - degrees))
@@ -54,7 +54,7 @@ test("the dial moves the same orbiting labels, and Escape discards a drag", asyn
   await control.press("ArrowRight");
   await expect(control).toHaveAttribute("aria-valuetext", "release notes");
   await expect(
-    page.getByRole("heading", { name: "Make room for release notes" })
+    page.getByRole("heading", { name: "Make room for release notes" }),
   ).toHaveCount(1);
 });
 
@@ -74,10 +74,10 @@ test.describe("touch and reduced motion", () => {
     await control.tap();
     await expect(control).toHaveAttribute("aria-valuetext", "release notes");
     await expect(
-      page.getByRole("button", { name: "Show release notes" })
+      page.getByRole("button", { name: "Show release notes" }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(375);
   });
 });

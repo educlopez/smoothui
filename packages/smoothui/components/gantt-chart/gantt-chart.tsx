@@ -332,7 +332,6 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
       today
         ? (normalizeGanttRows(data, today, fieldKeys) as unknown as GanttRow[])
         : [],
-    // biome-ignore lint/correctness/useExhaustiveDependencies: `fieldKey` stands for the field names.
     [data, today, fieldKeys],
   );
   const rowById = React.useMemo(

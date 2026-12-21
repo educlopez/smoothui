@@ -56,7 +56,7 @@ export default function PhotoReflow({ className, photos }: PhotoReflowProps) {
       <div
         className={cn(
           "relative grid min-h-[min(22rem,100dvh)] w-full place-content-center px-4 py-5",
-          className
+          className,
         )}
       >
         <div
@@ -72,7 +72,7 @@ export default function PhotoReflow({ className, photos }: PhotoReflowProps) {
                 aria-pressed={item === plan}
                 className={cn(
                   "focus-ring min-h-8 rounded-full px-3 text-xs outline-none",
-                  item === plan ? "bg-card shadow-sm" : "text-muted-foreground"
+                  item === plan ? "bg-card shadow-sm" : "text-muted-foreground",
                 )}
                 key={item}
                 onClick={() => setPlan(item)}

@@ -37,8 +37,8 @@ export default function PixelCascade({
   const [selected, setSelected] = useState(() =>
     Math.max(
       0,
-      options.findIndex((option) => option.value === defaultValue)
-    )
+      options.findIndex((option) => option.value === defaultValue),
+    ),
   );
   const [highlight, setHighlight] = useState(selected);
   const [open, setOpen] = useState(false);
@@ -131,7 +131,7 @@ export default function PixelCascade({
       setHighlight(
         (value) =>
           (value + (event.key === "ArrowDown" ? 1 : -1) + options.length) %
-          options.length
+          options.length,
       );
       return;
     }
@@ -180,7 +180,7 @@ export default function PixelCascade({
             aria-selected={selected === index}
             className={cn(
               "flex min-h-8 items-center justify-between rounded-md px-2.5 text-xs",
-              highlight === index && "bg-muted"
+              highlight === index && "bg-muted",
             )}
             id={`${id}-${index}`}
             key={option.value}

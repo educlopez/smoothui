@@ -149,7 +149,7 @@ interface CardTexture {
 export function createTunnelRenderer(
   canvas: HTMLCanvasElement,
   items: readonly { src: string; motion?: TunnelMotion }[],
-  invalidate: () => void
+  invalidate: () => void,
 ) {
   const sources = items.map(({ src }) => src);
   const modes = items.map(({ motion }) => (motion ? effects[motion] : 0));
@@ -174,7 +174,7 @@ export function createTunnelRenderer(
   gl.bufferData(
     gl.ARRAY_BUFFER,
     new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]),
-    gl.STATIC_DRAW
+    gl.STATIC_DRAW,
   );
   const corner = gl.getAttribLocation(program, "corner");
   gl.enableVertexAttribArray(corner);
@@ -192,14 +192,14 @@ export function createTunnelRenderer(
       "stretch",
       "fringe",
       "haze",
-    ].map((key) => [key, gl.getUniformLocation(program, key)])
+    ].map((key) => [key, gl.getUniformLocation(program, key)]),
   );
   const animateCard = (index: number, time: number) => {
     // Bound the phase for mediump devices and stagger repeated effects.
     gl.uniform2f(
       locations.animation,
       time > 0 ? modes[index] : -modes[index],
-      ((time % 12) / 12) * Math.PI * 2 + index * 0.43
+      ((time % 12) / 12) * Math.PI * 2 + index * 0.43,
     );
   };
   gl.uniform1i(gl.getUniformLocation(program, "photo"), 0);
@@ -208,7 +208,7 @@ export function createTunnelRenderer(
     gl.SRC_ALPHA,
     gl.ONE_MINUS_SRC_ALPHA,
     gl.ONE,
-    gl.ONE_MINUS_SRC_ALPHA
+    gl.ONE_MINUS_SRC_ALPHA,
   );
   gl.clearColor(0, 0, 0, 0);
   const textures = new Map<number, CardTexture>();
@@ -238,7 +238,7 @@ export function createTunnelRenderer(
         gl.RGBA,
         gl.RGBA,
         gl.UNSIGNED_BYTE,
-        image
+        image,
       );
       const canMipmap =
         isPowerOfTwo(image.naturalWidth) && isPowerOfTwo(image.naturalHeight);
@@ -248,7 +248,7 @@ export function createTunnelRenderer(
       gl.texParameteri(
         gl.TEXTURE_2D,
         gl.TEXTURE_MIN_FILTER,
-        canMipmap ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR
+        canMipmap ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR,
       );
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -310,7 +310,7 @@ export function createTunnelRenderer(
       bend: number,
       direction: number,
       optics: TunnelOptics,
-      prismTime: number
+      prismTime: number,
     ) {
       if (!textures.size) {
         return false;
@@ -323,7 +323,7 @@ export function createTunnelRenderer(
         Math.max(window.devicePixelRatio || 1, MIN_RENDER_SCALE),
         MAX_RENDER_SCALE,
         MAX_RENDER_WIDTH / width,
-        Math.sqrt(MAX_RENDER_PIXELS / (width * height))
+        Math.sqrt(MAX_RENDER_PIXELS / (width * height)),
       );
       const w = Math.round(width * ratio);
       const h = Math.round(height * ratio);
@@ -367,7 +367,7 @@ export function createTunnelRenderer(
       const first = Math.max(center - limit, firstUniqueCard);
       const last = Math.min(
         center + limit,
-        firstUniqueCard + sources.length - 1
+        firstUniqueCard + sources.length - 1,
       );
       for (let card = first; card <= last; card += 1) {
         const index = wrap(card, sources.length);
@@ -388,7 +388,7 @@ export function createTunnelRenderer(
         const y2 = cardHeight(b);
         const bank = Math.min(
           1,
-          Math.max(0, (t * Math.sign(bend) + 0.3) / 0.85)
+          Math.max(0, (t * Math.sign(bend) + 0.3) / 0.85),
         );
         const swing =
           Math.abs(bend) *
@@ -411,13 +411,13 @@ export function createTunnelRenderer(
           locations.leftEdge,
           x1,
           y1 * foldedLeft,
-          1 / (depth(a) * foldedLeft)
+          1 / (depth(a) * foldedLeft),
         );
         gl.uniform3f(
           locations.rightEdge,
           x2,
           y2 * foldedRight,
-          1 / (depth(b) * foldedRight)
+          1 / (depth(b) * foldedRight),
         );
         gl.uniform2f(locations.crop, texture.cropX, texture.cropY);
         gl.uniform1f(locations.edge, edge);

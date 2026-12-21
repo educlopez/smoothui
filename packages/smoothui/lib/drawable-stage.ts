@@ -8,7 +8,7 @@ type DrawableContext = CanvasRenderingContext2D & {
     x: number,
     y: number,
     width: number,
-    height: number
+    height: number,
   ) => void;
 };
 type SourceCanvas = HTMLCanvasElement & { requestPaint?: () => void };
@@ -101,7 +101,7 @@ function renderer(canvas: HTMLCanvasElement, shader: string) {
   gl.texParameteri(
     gl.TEXTURE_2D,
     gl.TEXTURE_MIN_FILTER,
-    gl.LINEAR_MIPMAP_LINEAR
+    gl.LINEAR_MIPMAP_LINEAR,
   );
   const location = (name: string) => gl.getUniformLocation(program, name);
   const size = location("size"),
@@ -119,7 +119,7 @@ function renderer(canvas: HTMLCanvasElement, shader: string) {
       y: number,
       t: number,
       strength: number,
-      history: Float32Array
+      history: Float32Array,
     ) {
       gl.uniform2f(size, canvas.clientWidth, canvas.clientHeight);
       gl.uniform2f(cursor, x, y);
@@ -135,7 +135,7 @@ function renderer(canvas: HTMLCanvasElement, shader: string) {
         gl.RGBA,
         gl.RGBA,
         gl.UNSIGNED_BYTE,
-        image
+        image,
       );
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -149,11 +149,11 @@ function paintMarkedSource(
   ctx: CanvasRenderingContext2D,
   source: HTMLElement,
   width: number,
-  height: number
+  height: number,
 ) {
   const box = source.getBoundingClientRect();
   const marked = Array.from(
-    source.querySelectorAll<HTMLElement>("[data-loupe-layer]")
+    source.querySelectorAll<HTMLElement>("[data-loupe-layer]"),
   );
   if (!(box.width && box.height && marked.length)) {
     return false;
@@ -173,7 +173,7 @@ function paintMarkedSource(
     ) {
       const ratio = Math.max(
         rect.width / element.naturalWidth,
-        rect.height / element.naturalHeight
+        rect.height / element.naturalHeight,
       );
       const w = rect.width / ratio;
       const h = rect.height / ratio;
@@ -186,7 +186,7 @@ function paintMarkedSource(
         x,
         y,
         rect.width,
-        rect.height
+        rect.height,
       );
     } else if (!(element instanceof HTMLImageElement)) {
       const style = getComputedStyle(element);
@@ -197,7 +197,7 @@ function paintMarkedSource(
         element.textContent ?? "",
         x,
         y + rect.height / 2,
-        rect.width
+        rect.width,
       );
     }
   }
@@ -212,7 +212,7 @@ export function attachDrawableSource(
   output: HTMLCanvasElement,
   upload: (input: HTMLCanvasElement) => void,
   reset: () => void,
-  markFallback = false
+  markFallback = false,
 ) {
   const input: SourceCanvas = document.createElement("canvas");
   const ctx: DrawableContext | null = input.getContext("2d");
@@ -290,7 +290,7 @@ export function attachDrawableSource(
       }
       const scale = Math.max(
         width / img.naturalWidth,
-        height / img.naturalHeight
+        height / img.naturalHeight,
       );
       const iw = img.naturalWidth * scale,
         ih = img.naturalHeight * scale;
@@ -300,10 +300,10 @@ export function attachDrawableSource(
     }
     if (
       source.querySelector(
-        "iframe,script,object,embed,canvas,video,input,textarea,select,form"
+        "iframe,script,object,embed,canvas,video,input,textarea,select,form",
       ) ||
       Array.from(source.querySelectorAll("*")).some((el) =>
-        el.localName.includes("-")
+        el.localName.includes("-"),
       )
     ) {
       return;
@@ -358,7 +358,7 @@ export function useDrawableStage(
     duration = 1200,
     trigger,
     replay,
-  }: Settings
+  }: Settings,
 ) {
   const source = useRef<HTMLDivElement>(null),
     output = useRef<HTMLCanvasElement>(null);
@@ -450,7 +450,7 @@ export function useDrawableStage(
         refresh();
       },
       reset,
-      markFallback
+      markFallback,
     );
     function interact(e: PointerEvent) {
       if (!canvas || paused) {

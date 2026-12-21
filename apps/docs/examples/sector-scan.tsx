@@ -28,8 +28,8 @@ export default function SectorScanDemo() {
         onClear={(ids) => {
           setItems((current) =>
             current.map((item) =>
-              ids.includes(item.id) ? { ...item, size: 0 } : item
-            )
+              ids.includes(item.id) ? { ...item, size: 0 } : item,
+            ),
           );
         }}
       />

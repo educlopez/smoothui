@@ -236,7 +236,7 @@ interface UniformMap {
 interface ShaderController {
   capture: (
     node: HTMLDivElement,
-    reveal: () => void
+    reveal: () => void,
   ) => (() => void) | undefined;
   destroy: () => void;
   getTravel: () => number;
@@ -291,7 +291,7 @@ const easeOpacityOut = (progress: number) => {
 const compileShader = (
   gl: WebGLRenderingContext,
   type: number,
-  source: string
+  source: string,
 ) => {
   const shader = gl.createShader(type);
   if (!shader) {
@@ -371,14 +371,14 @@ const getUniforms = (gl: WebGLRenderingContext, program: WebGLProgram) => ({
 const setRgbUniform = (
   gl: WebGLRenderingContext,
   location: WebGLUniformLocation | null,
-  value: readonly [number, number, number]
+  value: readonly [number, number, number],
 ) => {
   gl.uniform3f(location, value[0], value[1], value[2]);
 };
 
 const drawShader = (
   canvas: HTMLCanvasElement,
-  state: ShaderControllerState
+  state: ShaderControllerState,
 ) => {
   const { gl, uniforms } = state;
   const directionUniforms = directionToShader(state.direction);
@@ -409,7 +409,7 @@ const drawShader = (
 const createShaderController = (
   canvas: HTMLCanvasElement,
   direction: PrismSweepDirection,
-  tone: PrismSweepTone
+  tone: PrismSweepTone,
 ) => {
   const gl = canvas.getContext("webgl", {
     alpha: true,
@@ -470,7 +470,7 @@ const createShaderController = (
       0,
       gl.RGBA,
       gl.UNSIGNED_BYTE,
-      null
+      null,
     );
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -521,14 +521,14 @@ const createShaderController = (
             gl.RGBA,
             gl.RGBA,
             gl.UNSIGNED_BYTE,
-            input
+            input,
           );
           gl.uniform1f(captured, 1);
           frozen = true;
           drawShader(canvas, state);
           reveal();
         },
-        clear
+        clear,
       );
       return () => {
         release?.();
@@ -618,7 +618,7 @@ const playFrameSweep = (
     onComplete: () => void;
     onMidpoint: () => void;
     outroMs: number;
-  }
+  },
 ): SweepPlayback => {
   let animationFrame = 0;
   let midpointReached = false;
@@ -773,7 +773,7 @@ const PrismSweepTransition = ({
     <div
       className={cn(
         "relative isolate overflow-hidden rounded-2xl bg-background text-foreground",
-        className
+        className,
       )}
       data-sweeping={isSweeping ? "true" : "false"}
     >
@@ -783,7 +783,7 @@ const PrismSweepTransition = ({
       <canvas
         className={cn(
           "pointer-events-none absolute inset-0 z-10 h-full w-full",
-          isSweeping && !shouldReduceMotion ? "opacity-100" : "opacity-0"
+          isSweeping && !shouldReduceMotion ? "opacity-100" : "opacity-0",
         )}
         ref={canvasRef}
       />

@@ -41,14 +41,14 @@ const spaces = /[\s-]+/g;
 export function searchEntries(
   items: CatalogueEntry[],
   view: string,
-  query: string
+  query: string,
 ) {
   const key = query.toLowerCase().replace(spaces, "");
   return items.filter(
     (item) =>
       matchesView(item, view) &&
       [item.title, item.slug, item.category].some((v) =>
-        v.toLowerCase().replace(spaces, "").includes(key)
-      )
+        v.toLowerCase().replace(spaces, "").includes(key),
+      ),
   );
 }

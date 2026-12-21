@@ -17,7 +17,7 @@ export function prepareUnfold(shell: Group, center: number) {
       const above = y < center;
       const t = Math.min(
         1,
-        Math.abs(y - center) / (above ? center + 60 : 540 - center)
+        Math.abs(y - center) / (above ? center + 60 : 540 - center),
       );
       const radius = above ? 162 * Math.sqrt(1 - t * t) : 159 - 50 * t;
       const u = Math.max(-radius, Math.min(radius, x));

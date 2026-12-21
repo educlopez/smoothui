@@ -17,7 +17,7 @@ it("preserves focus, reports each cycle exactly once under Strict Mode and accep
   const onCycle = vi.fn();
   const { rerender } = render(
     <PhotoStack onCycle={onCycle} photos={[first, second]} />,
-    { reactStrictMode: true }
+    { reactStrictMode: true },
   );
   const button = screen.getByRole("button", { name: /cove/i });
   button.focus();

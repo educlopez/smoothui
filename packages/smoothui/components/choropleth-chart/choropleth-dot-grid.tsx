@@ -29,7 +29,7 @@ export interface ChoroplethDotGridProps {
   /** Colour of each region's dots: a `ChartColor` or a `sequentialColor`/`divergingColor` step. */
   getFeatureColor?: (
     feature: ChoroplethFeatureData,
-    index: number
+    index: number,
   ) => ChoroplethColor | null | undefined;
   /** Fade ocean dots out while the camera is focused. Defaults to true. */
   hideOceanOnFocus?: boolean;
@@ -87,7 +87,7 @@ function ChoroplethDotGridImpl({
       return { land: landDots, ocean: oceanDots };
     }
     const boxes = features.map((entry) =>
-      path.bounds(entry.feature as GeoPermissibleObjects)
+      path.bounds(entry.feature as GeoPermissibleObjects),
     );
     const rowHeight = lattice === "hex" ? (step * Math.sqrt(3)) / 2 : step;
     for (let row = 0, y = rowHeight / 2; y < height; row += 1, y += rowHeight) {
@@ -206,7 +206,7 @@ function ChoroplethDotGridImpl({
           paint = chartColorVar(fill);
         } else if (getFeatureColor) {
           paint = resolveChoroplethColor(
-            getFeatureColor(entry.feature, entry.index)
+            getFeatureColor(entry.feature, entry.index),
           );
         }
         const faded = activeIndex !== null && activeIndex !== entry.index;
@@ -234,5 +234,5 @@ function ChoroplethDotGridImpl({
 /** The map as one dot lattice instead of filled regions; use it in place of `ChoroplethFeature`. */
 export const ChoroplethDotGrid = withChoroplethLayer(
   ChoroplethDotGridImpl,
-  "camera"
+  "camera",
 );

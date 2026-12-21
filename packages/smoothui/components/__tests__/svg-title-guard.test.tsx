@@ -61,7 +61,7 @@ const filesWithTitle = (): string[] =>
   listSourceFiles(COMPONENTS_DIR)
     .filter((file) => TITLE_TAG.test(readFileSync(file, "utf8")))
     .map((file) =>
-      path.relative(COMPONENTS_DIR, file).split(path.sep).join("/")
+      path.relative(COMPONENTS_DIR, file).split(path.sep).join("/"),
     )
     .sort((a, b) => a.localeCompare(b));
 
@@ -72,7 +72,7 @@ describe("SVG title guard", () => {
 
   it("only allowlisted files hold an SVG <title>", () => {
     const unexpected = filesWithTitle().filter(
-      (file) => !(file in ALLOWED_TITLE_FILES)
+      (file) => !(file in ALLOWED_TITLE_FILES),
     );
     expect(unexpected).toEqual([]);
   });
@@ -80,14 +80,14 @@ describe("SVG title guard", () => {
   it("keeps the allowlist honest: no stale entries", () => {
     const withTitle = new Set(filesWithTitle());
     const stale = Object.keys(ALLOWED_TITLE_FILES).filter(
-      (file) => !withTitle.has(file)
+      (file) => !withTitle.has(file),
     );
     expect(stale).toEqual([]);
   });
 
   it.each(TITLE_FREE_CONTROLS)("%s has no SVG <title> in any twin", (slug) => {
     const offenders = filesWithTitle().filter((file) =>
-      file.startsWith(`${slug}/`)
+      file.startsWith(`${slug}/`),
     );
     expect(offenders).toEqual([]);
   });

@@ -67,7 +67,7 @@ const levelOf = (feature: ChoroplethFeatureData, steps: number) => {
   }
   return Math.min(
     steps - 1,
-    Math.floor(Math.sqrt(value / MAX_ACCOUNTS) * steps)
+    Math.floor(Math.sqrt(value / MAX_ACCOUNTS) * steps),
   );
 };
 

@@ -86,7 +86,7 @@ const REPO_SOURCE_IMPORT = /@repo\//g;
 
 // Keep the generated API reference in the reading flow without opening it by default.
 const AutoTypeTableWithGenerator = (
-  props: React.ComponentProps<typeof AutoTypeTable>
+  props: React.ComponentProps<typeof AutoTypeTable>,
 ) => (
   <details className="group/props my-3 min-w-0" data-props-disclosure="">
     <summary className="not-prose focus-ring state-transition flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-border bg-card px-3 text-foreground text-sm outline-none hover:bg-muted [&::-webkit-details-marker]:hidden">
@@ -178,7 +178,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
       // This allows the page to build successfully even if GitHub API is unavailable
       console.error(
         `Failed to fetch contributors for ${type}/${componentName}:`,
-        error instanceof Error ? error.message : String(error)
+        error instanceof Error ? error.message : String(error),
       );
       allContributors = [];
     }
@@ -217,7 +217,9 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
   const isTemplate = page.data.info.path.startsWith("templates/");
   const isTemplateDetail = isTemplate && page.slugs.length > 1;
   const isSplit = Boolean(
-    installer && !isTemplate && (page.data.splitPreview ?? type === "component")
+    installer &&
+    !isTemplate &&
+    (page.data.splitPreview ?? type === "component"),
   );
 
   const previewData =
@@ -234,7 +236,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         ...new Set(
           templateData.sourceComponents
             .map((component) => component.name)
-            .filter((name) => !name.includes("/") && name !== installer)
+            .filter((name) => !name.includes("/") && name !== installer),
         ),
       ].sort()
     : [];
@@ -623,7 +625,7 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/docs/[...slug]">
+  props: PageProps<"/docs/[...slug]">,
 ): Promise<Metadata> {
   const { slug = [] } = await props.params;
   const page = source.getPage(slug);

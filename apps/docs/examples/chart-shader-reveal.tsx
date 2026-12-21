@@ -47,7 +47,7 @@ type Mode = (typeof MODE_OPTIONS)[number]["value"];
 const rows: DownloadRow[] = Array.from({ length: WEEKS }, (_, week) => ({
   date: new Date(2026, 6, 6 + week * 7),
   downloads: Math.round(
-    2400 + 21_000 * (1 - Math.exp(-week / 5)) + Math.sin(week * 1.1) * 900
+    2400 + 21_000 * (1 - Math.exp(-week / 5)) + Math.sin(week * 1.1) * 900,
   ),
 }));
 

@@ -189,7 +189,7 @@ export function InteractiveSocialSelectorTutorial({
           }
         }
       },
-      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 }
+      { rootMargin: "-20% 0px -20% 0px", threshold: 0.5 },
     );
 
     for (const ref of stepRefs.current.values()) {
@@ -220,7 +220,7 @@ export function InteractiveSocialSelectorTutorial({
   };
 
   const selectedIndex = PLATFORMS.findIndex(
-    (p) => p.name === selectedPlatform.name
+    (p) => p.name === selectedPlatform.name,
   );
 
   return (
@@ -244,7 +244,7 @@ export function InteractiveSocialSelectorTutorial({
                 className={cn(
                   "state-transition relative cursor-pointer scroll-mt-32 rounded-xl p-4",
                   "hover:bg-muted/50",
-                  currentStep === step.id && "bg-muted/30"
+                  currentStep === step.id && "bg-muted/30",
                 )}
                 data-active={currentStep === step.id}
                 data-step={step.id}
@@ -351,7 +351,7 @@ export function InteractiveSocialSelectorTutorial({
                       "relative z-10 flex size-9 cursor-pointer items-center justify-center rounded-full transition-colors",
                       selectedPlatform.name === platform.name
                         ? "text-primary-foreground"
-                        : "text-muted-foreground hover:bg-muted"
+                        : "text-muted-foreground hover:bg-muted",
                     )}
                     key={platform.name}
                     onClick={() => setSelectedPlatform(platform)}

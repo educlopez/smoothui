@@ -12,7 +12,7 @@ export function generateStaticParams() {
 }
 export async function GET(
   _req: Request,
-  { params }: { params: Promise<{ section: string }> }
+  { params }: { params: Promise<{ section: string }> },
 ) {
   const { section } = await params;
   if (section !== "docs" && section !== "blog") {

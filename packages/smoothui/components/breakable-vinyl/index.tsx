@@ -189,7 +189,7 @@ const SHARDS = CRACK_ANGLES.map((start, i) => {
   // Its middle, so a piece picked up turns about itself, not the record.
   const [cx, cy] = points.reduce(
     ([x, y], [px, py]) => [x + px / points.length, y + py / points.length],
-    [0, 0]
+    [0, 0],
   );
   return {
     centre: `${cx.toFixed(1)}% ${cy.toFixed(1)}%`,
@@ -210,7 +210,7 @@ function DiscFace({ cover, spinning }: { cover: string; spinning: boolean }) {
       <div
         className={cn(
           "absolute inset-0 rounded-full bg-[#0d0d0d]",
-          spinning && "motion-safe:animate-[spin_6s_linear_infinite]"
+          spinning && "motion-safe:animate-[spin_6s_linear_infinite]",
         )}
         style={{
           backgroundImage: [
@@ -277,7 +277,7 @@ export function VinylPreview({
       aria-hidden="true"
       className={cn(
         "pointer-events-none relative block aspect-square",
-        className
+        className,
       )}
     >
       <span className="absolute inset-y-[3%] left-[35%] aspect-square rounded-full shadow-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1.5">
@@ -348,7 +348,7 @@ export default function BreakableVinyl({
       removeDrag.current?.();
       cancelFlight();
     },
-    [cancelFlight]
+    [cancelFlight],
   );
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -410,7 +410,7 @@ export default function BreakableVinyl({
       wrap,
       boundsRef?.current,
       [wrap.offsetWidth * (0.5 + peek * 0.94), wrap.offsetHeight / 2],
-      28
+      28,
     );
 
   const onDiscDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -458,7 +458,7 @@ export default function BreakableVinyl({
       if (freeRef.current) {
         const [x, y] = limit(
           from[0] + at[0] - origin[0],
-          from[1] + at[1] - origin[1]
+          from[1] + at[1] - origin[1],
         );
         discX.set(x);
         discY.set(y);
@@ -536,7 +536,7 @@ export default function BreakableVinyl({
         const k = 1 - Math.exp(-(now - start) / THROW.timeConstant);
         const [x, y] = limit(
           launch[0] + reach[0] * k,
-          launch[1] + reach[1] * k
+          launch[1] + reach[1] * k,
         );
         discX.set(x);
         discY.set(y);
@@ -583,7 +583,7 @@ export default function BreakableVinyl({
     <div
       className={cn(
         "pointer-events-none relative aspect-square",
-        className ?? "w-[78%]"
+        className ?? "w-[78%]",
       )}
       data-vinyl-state={state}
       ref={wrapRef}
@@ -605,7 +605,7 @@ export default function BreakableVinyl({
           // on its own.
           broken
             ? "pointer-events-none"
-            : "pointer-events-auto cursor-grab shadow-[0_1px_2px_rgb(0_0_0/0.18),0_6px_14px_-6px_rgb(0_0_0/0.35)] active:cursor-grabbing"
+            : "pointer-events-auto cursor-grab shadow-[0_1px_2px_rgb(0_0_0/0.18),0_6px_14px_-6px_rgb(0_0_0/0.35)] active:cursor-grabbing",
         )}
         animate={carried ? LIFTED : RESTING}
         initial={false}

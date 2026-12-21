@@ -59,7 +59,7 @@ export const FilterBar = ({
         clearTimeout(debounceRef.current);
       }
     },
-    []
+    [],
   );
 
   const clearSearch = useCallback(() => {
@@ -88,7 +88,7 @@ export const FilterBar = ({
               "h-10 w-full rounded-lg border border-border bg-background pr-10 pl-10 text-base text-foreground md:text-sm",
               "placeholder:text-muted-foreground",
               "focus-ring outline-none",
-              "transition-colors"
+              "transition-colors",
             )}
             onChange={(e) => handleSearchInput(e.target.value)}
             placeholder="Search components..."
@@ -130,7 +130,7 @@ export const FilterBar = ({
                   "focus-ring state-transition relative min-h-10 cursor-pointer rounded-full border px-3 py-1.5 font-medium text-sm outline-none",
                   isActive
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                    : "border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground",
                 )}
                 key={label}
                 onClick={() => onCategoryChange(value)}

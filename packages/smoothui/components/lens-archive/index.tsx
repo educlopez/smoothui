@@ -63,7 +63,7 @@ export default function LensArchive({ className, items }: LensArchiveProps) {
           }
           const ratio = Math.max(
             304 / img.naturalWidth,
-            226 / img.naturalHeight
+            226 / img.naturalHeight,
           );
           c.fillStyle = getComputedStyle(card).backgroundColor;
           c.fillRect(0, 0, 304, 260);
@@ -72,7 +72,7 @@ export default function LensArchive({ className, items }: LensArchiveProps) {
             (304 - img.naturalWidth * ratio) / 2,
             (226 - img.naturalHeight * ratio) / 2,
             img.naturalWidth * ratio,
-            img.naturalHeight * ratio
+            img.naturalHeight * ratio,
           );
           c.fillStyle = getComputedStyle(card).color;
           c.font = "500 15px system-ui";
@@ -103,7 +103,7 @@ export default function LensArchive({ className, items }: LensArchiveProps) {
             (w - span) / 2,
             from,
             span,
-            line + 0.25
+            line + 0.25,
           );
           ready = true;
         }
@@ -145,7 +145,7 @@ export default function LensArchive({ className, items }: LensArchiveProps) {
     <div
       className={cn(
         "relative h-[var(--demo-stage-height,25rem)] w-full",
-        className
+        className,
       )}
       data-lens-archive=""
     >

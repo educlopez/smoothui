@@ -36,7 +36,7 @@ export default function AmbientFader({
     <figure
       className={cn(
         "w-full max-w-[420px] overflow-hidden rounded-3xl border border-border bg-card text-foreground",
-        className
+        className,
       )}
     >
       <div className="relative isolate aspect-[16/10] overflow-hidden bg-muted">

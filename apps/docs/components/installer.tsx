@@ -69,7 +69,7 @@ const CommandPre = ({
       {...props}
       className={cn(
         "m-0 py-1 font-mono text-foreground text-xs leading-5",
-        className
+        className,
       )}
     />
   </section>
@@ -142,7 +142,7 @@ export const Installer = ({ packageName, uiSdk = false }: InstallerProps) => {
               className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 cursor-pointer appearance-none rounded-md border border-border bg-background ps-7 pe-6 text-foreground text-xs outline-none hover:bg-muted"
               onChange={(event) => {
                 const id = packageManagers.find(
-                  (pm) => pm === event.target.value
+                  (pm) => pm === event.target.value,
                 );
                 if (id) {
                   setActivePm(id);
@@ -176,7 +176,7 @@ export const Installer = ({ packageName, uiSdk = false }: InstallerProps) => {
             className="docs-inset-control focus-ring state-transition min-h-8 pointer-coarse:min-h-10 max-w-27 shrink-0 rounded-md border border-border bg-background px-2 text-foreground text-xs outline-none hover:bg-muted"
             onChange={(event) =>
               setEdition(
-                event.target.value === "ui-sdk" ? "ui-sdk" : "standard"
+                event.target.value === "ui-sdk" ? "ui-sdk" : "standard",
               )
             }
             value={edition}

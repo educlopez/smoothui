@@ -179,7 +179,7 @@ export default function AnimatedFileUpload({
       messages.push(
         rejected === 1
           ? "This file type is not accepted."
-          : `${rejected} file types are not accepted.`
+          : `${rejected} file types are not accepted.`,
       );
     }
     if (oversized && maxSize !== undefined) {
@@ -187,7 +187,7 @@ export default function AnimatedFileUpload({
       messages.push(
         oversized === 1
           ? `This file exceeds the ${limit} limit.`
-          : `${oversized} files exceed the ${limit} limit.`
+          : `${oversized} files exceed the ${limit} limit.`,
       );
     }
     setErrors(messages);
@@ -202,7 +202,7 @@ export default function AnimatedFileUpload({
       return;
     }
     const unique = new Map(
-      [...files, ...valid].map((file) => [fileId(file), file])
+      [...files, ...valid].map((file) => [fileId(file), file]),
     );
     update([...unique.values()]);
   };
@@ -228,7 +228,7 @@ export default function AnimatedFileUpload({
           "focus-ring state-transition flex w-full flex-col items-center gap-1.5 rounded-xl border border-dashed px-3 py-6 outline-none enabled:cursor-pointer disabled:opacity-50",
           dragging && !disabled
             ? "border-brand bg-brand/10"
-            : "border-input bg-card enabled:hover:bg-muted/50"
+            : "border-input bg-card enabled:hover:bg-muted/50",
         )}
         disabled={disabled}
         onClick={() => input.current?.click()}

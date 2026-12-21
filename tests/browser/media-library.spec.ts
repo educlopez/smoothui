@@ -39,7 +39,7 @@ test("preview supports keyboard, copy outcomes and focus restoration", async ({
   await dialog.getByRole("button", { exact: true, name: "Copy URL" }).click();
   await expect(dialog.getByRole("status")).toHaveText("Source URL copied.");
   expect(
-    await page.evaluate(() => (window as unknown as { copied: string }).copied)
+    await page.evaluate(() => (window as unknown as { copied: string }).copied),
   ).toContain("/examples/gallery-art/summit-clouds.webp");
   await page.evaluate(() => {
     navigator.clipboard.writeText = () => Promise.reject(new Error("Denied"));
@@ -49,7 +49,7 @@ test("preview supports keyboard, copy outcomes and focus restoration", async ({
     .click();
   await expect(dialog.getByRole("status")).toContainText("Could not copy");
   await expect(
-    dialog.getByRole("button", { exact: true, name: "Copy URL" })
+    dialog.getByRole("button", { exact: true, name: "Copy URL" }),
   ).toBeEnabled();
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
@@ -65,13 +65,13 @@ for (const width of [390, 1440]) {
     await expect(cards).toHaveCount(107);
     await expect(cards.first().locator("img")).toHaveJSProperty(
       "complete",
-      true
+      true,
     );
     expect(
       await cards
         .first()
         .locator("img")
-        .evaluate((image) => (image as HTMLImageElement).naturalWidth)
+        .evaluate((image) => (image as HTMLImageElement).naturalWidth),
     ).toBeGreaterThan(0);
     await page.screenshot({ path: `/tmp/smoothui-media-${width}.png` });
     await page
@@ -83,7 +83,7 @@ for (const width of [390, 1440]) {
       .poll(() =>
         dialog
           .locator("img")
-          .evaluate((image) => (image as HTMLImageElement).naturalWidth)
+          .evaluate((image) => (image as HTMLImageElement).naturalWidth),
       )
       .toBeGreaterThan(0);
     const box = await dialog.boundingBox();
@@ -92,7 +92,7 @@ for (const width of [390, 1440]) {
       path: `/tmp/smoothui-media-preview-${width}.png`,
     });
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 }
@@ -119,7 +119,7 @@ test("nature photos are separate from the remaining collection", async ({
   await expect(
     page
       .getByRole("dialog")
-      .getByRole("link", { exact: true, name: "pin-gallery" })
+      .getByRole("link", { exact: true, name: "pin-gallery" }),
   ).toHaveAttribute("href", "/docs/components/pin-gallery");
   await page.keyboard.press("Escape");
   await page
@@ -148,7 +148,7 @@ test("people filters preserve catalog labels and animal separation", async ({
     .getByRole("button", { exact: true, name: "Preview maple-golden" })
     .click();
   await expect(page.getByRole("dialog")).toContainText(
-    "Generated dog portrait"
+    "Generated dog portrait",
   );
 });
 
@@ -172,7 +172,7 @@ for (const demo of [
     await expect(image).toBeAttached();
     await expect
       .poll(() =>
-        image.evaluate((node) => (node as HTMLImageElement).naturalWidth)
+        image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
       )
       .toBeGreaterThan(0);
   });
@@ -198,7 +198,7 @@ test("cursor-follow decodes both local landscapes and preserves their captions",
           }
           const url = new URL(image.currentSrc, location.origin);
           return url.searchParams.get("url") ?? url.pathname;
-        })
+        }),
       )
       .toBe(source);
   }
@@ -221,7 +221,7 @@ test("Photo Stack decodes local landscape art and keeps focus while cycling", as
   const next = page.getByRole("button", { name: /Rice terraces.*next photo/ });
   await expect(next).toBeFocused();
   await expect(
-    page.locator('[data-front-photo="terraces"] img')
+    page.locator('[data-front-photo="terraces"] img'),
   ).toHaveAttribute("src", /\/emerald-terraces\.webp$/);
 });
 
@@ -235,7 +235,7 @@ test("Time Machine Stack renders local landscape art and advances with the keybo
   await expect(cover).toBeVisible();
   await expect
     .poll(() =>
-      cover.evaluate((node) => (node as HTMLImageElement).naturalWidth)
+      cover.evaluate((node) => (node as HTMLImageElement).naturalWidth),
     )
     .toBeGreaterThan(0);
   await expect(async () => {
@@ -244,7 +244,7 @@ test("Time Machine Stack renders local landscape art and advances with the keybo
       await stack.press("ArrowDown");
     }
     expect(await stack.getAttribute("aria-activedescendant")).toMatch(
-      /glacial-lagoon/
+      /glacial-lagoon/,
     );
   }).toPass({ timeout: 7000 });
 });
@@ -261,7 +261,7 @@ for (const width of [390, 1440]) {
       await expect(image).toBeVisible();
       await expect
         .poll(() =>
-          image.evaluate((node) => (node as HTMLImageElement).naturalWidth)
+          image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
         )
         .toBeGreaterThan(0);
     }
@@ -275,8 +275,8 @@ for (const width of [390, 1440]) {
         cards
           .locator("img")
           .evaluateAll((images) =>
-            images.every((node) => (node as HTMLImageElement).naturalWidth > 0)
-          )
+            images.every((node) => (node as HTMLImageElement).naturalWidth > 0),
+          ),
       )
       .toBe(true);
     await page.screenshot({
@@ -287,7 +287,7 @@ for (const width of [390, 1440]) {
       .click();
     await expect(page.getByRole("dialog").locator("img")).toHaveAttribute(
       "src",
-      "/examples/products/headphones.webp"
+      "/examples/products/headphones.webp",
     );
   });
 }
@@ -306,20 +306,20 @@ for (const width of [390, 1440]) {
     await expect(image).toBeVisible();
     await expect
       .poll(() =>
-        image.evaluate((node) => (node as HTMLImageElement).naturalWidth)
+        image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
       )
       .toBe(868);
     const bounds = await image.boundingBox();
     expect((bounds?.width ?? 0) / (bounds?.height ?? 1)).toBeCloseTo(
       868 / 1212,
-      2
+      2,
     );
     const flip = page.getByRole("button", { name: "Show back of card" });
     await flip.press("Enter");
     await expect(
       page.getByRole("img", {
         name: "Back of Japanese Lugia V holographic trading card",
-      })
+      }),
     ).toBeVisible();
     await page
       .getByRole("button", { name: "Show front of card" })
@@ -359,7 +359,7 @@ for (const width of [390, 1440]) {
     await expect(thumbnail).toHaveCSS("object-fit", "contain");
     await expect
       .poll(() =>
-        thumbnail.evaluate((node) => (node as HTMLImageElement).naturalWidth)
+        thumbnail.evaluate((node) => (node as HTMLImageElement).naturalWidth),
       )
       .toBeGreaterThan(0);
     await page.screenshot({
@@ -371,7 +371,7 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole("dialog")).toContainText("Lugia V");
     await expect(page.getByRole("dialog").locator("img")).toHaveCSS(
       "object-fit",
-      "contain"
+      "contain",
     );
   });
 }

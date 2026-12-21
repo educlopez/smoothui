@@ -23,10 +23,10 @@ export interface LeastSquaresFit {
  * every `x` is the same.
  */
 export function leastSquares(
-  points: { x: number; y: number }[]
+  points: { x: number; y: number }[],
 ): LeastSquaresFit | null {
   const usable = points.filter(
-    (p) => Number.isFinite(p.x) && Number.isFinite(p.y)
+    (p) => Number.isFinite(p.x) && Number.isFinite(p.y),
   );
   const n = usable.length;
   if (n < 2) {
@@ -129,7 +129,7 @@ function ChartTrendLineImpl({
       : [Number.NaN, Number.NaN];
   const tweened = useTweenedNumbers(
     target,
-    animate ? chart.motion.replace : { ...chart.motion.replace, duration: 0 }
+    animate ? chart.motion.replace : { ...chart.motion.replace, duration: 0 },
   );
   if (!fit || first === undefined || last === undefined || first === last) {
     return null;

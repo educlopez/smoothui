@@ -28,7 +28,7 @@ function star({ plate }: Studio, x: number, y: number, z: number, r: number) {
       return [x + size * Math.sin(a), y - size * Math.cos(a)];
     }),
     z - 9,
-    z + 9
+    z + 9,
   );
 }
 
@@ -44,7 +44,7 @@ function strand({ rod, ball }: Studio, d: number, w: number, y: number) {
     path.push(
       [sign * (w + 12), y, sign * d],
       [sign * (w + 12), y + 14, 0],
-      [sign * (w + 12), y, -sign * d]
+      [sign * (w + 12), y, -sign * d],
     );
   }
   for (const [i, p] of path.entries()) {
@@ -101,7 +101,7 @@ function lights(kit: Studio, d: number) {
       [37, 96, d * 0.84],
       [18, 47, 38],
     ],
-    true
+    true,
   );
   wrap(ink, [
     [408, 138, d + 7],
@@ -140,7 +140,7 @@ function elf(kit: Studio, d: number) {
       [9, 51, 43, 69],
       [-6, 17, 17, 111],
     ],
-    true
+    true,
   );
   plate(
     fir,
@@ -154,7 +154,7 @@ function elf(kit: Studio, d: number) {
       [94, 29],
     ],
     -17,
-    17
+    17,
   );
   ball(gold, 184, 59, 0, 28);
   fittedBrim(kit, red, d);
@@ -169,7 +169,7 @@ function elf(kit: Studio, d: number) {
           [x + 28, 169],
         ],
         s * (d + 12) - 14,
-        s * (d + 12) + 14
+        s * (d + 12) + 14,
       );
     }
   }
@@ -198,7 +198,7 @@ function bauble({ wrap, plate, rod, ball }: Studio, d: number) {
       [53, 58, 43],
       [7, 54, 41],
     ],
-    true
+    true,
   );
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4,
@@ -207,7 +207,7 @@ function bauble({ wrap, plate, rod, ball }: Studio, d: number) {
       gold,
       [26 * Math.cos(a), -17 + 26 * Math.sin(a), 0],
       [26 * Math.cos(b), -17 + 26 * Math.sin(b), 0],
-      5
+      5,
     );
   }
   wrap(red, [
@@ -236,7 +236,7 @@ function bauble({ wrap, plate, rod, ball }: Studio, d: number) {
           [x - 11, y],
         ],
         s * (d + 5) - 9,
-        s * (d + 5) + 9
+        s * (d + 5) + 9,
       );
     }
     for (const x of [-59, 0, 59]) {
@@ -252,7 +252,7 @@ function snowman({ wrap, plate }: Studio, d: number) {
       [17, 123, d + 15],
       [185, 117, d + 12],
     ],
-    true
+    true,
   );
   wrap(
     red,
@@ -260,7 +260,7 @@ function snowman({ wrap, plate }: Studio, d: number) {
       [129, 122, d + 17],
       [181, 122, d + 17],
     ],
-    true
+    true,
   );
   wrap(ink, [
     [177, 188, d + 34],
@@ -273,7 +273,7 @@ function snowman({ wrap, plate }: Studio, d: number) {
       [469, 147, d + 16],
       [509, 109, d],
     ],
-    true
+    true,
   );
   wrap(red, [
     [406, 157, d + 26],
@@ -289,7 +289,7 @@ function snowman({ wrap, plate }: Studio, d: number) {
         [x - 4, 450],
       ],
       d + 25,
-      d + 28
+      d + 28,
     );
   }
   plate(
@@ -301,7 +301,7 @@ function snowman({ wrap, plate }: Studio, d: number) {
       [132, 512],
     ],
     d + 21,
-    d + 39
+    d + 39,
   );
   plate(
     snow,
@@ -312,7 +312,7 @@ function snowman({ wrap, plate }: Studio, d: number) {
       [129, 506],
     ],
     d + 39,
-    d + 41
+    d + 41,
   );
 }
 
@@ -327,7 +327,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
       [53, 106, d * 0.82],
       [33, 48, 36],
     ],
-    true
+    true,
   );
   ball(jacket, 0, 14, 0, 34);
   wrap(
@@ -336,7 +336,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
       [122, 162, d + 19],
       [146, 170, d + 22],
     ],
-    true
+    true,
   );
   wrap(ink, [
     [163, 181, d + 27],
@@ -354,7 +354,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
       [-139, 237],
     ],
     d + 23,
-    d + 36
+    d + 36,
   );
   for (const s of [-1, 1]) {
     plate(
@@ -367,7 +367,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
         [10 * s, 204],
       ],
       d + 35,
-      d + 40
+      d + 40,
     );
     plate(
       ice,
@@ -378,7 +378,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
         [58 * s, 218],
       ],
       d + 39,
-      d + 41
+      d + 41,
     );
   }
   wrap(jacket, [
@@ -400,7 +400,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
         [x - 39, 505],
       ],
       -58,
-      65
+      65,
     );
     if (ski) {
       rod(ink, [161 * s, 252, 4], [223 * s, 505, 42], 5);
@@ -416,7 +416,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
           [x - 32, 514],
         ],
         -186,
-        174
+        174,
       );
       plate(
         red,
@@ -429,7 +429,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
           [x - 32, 514],
         ],
         171,
-        197
+        197,
       );
     }
   }
@@ -447,7 +447,7 @@ function sport({ wrap, plate, ball, rod }: Studio, d: number, ski: boolean) {
         [-262, 480],
       ],
       -79,
-      79
+      79,
     );
   }
 }
@@ -456,7 +456,7 @@ export function fittedBody(
   kit: Studio,
   outfit: Outfit,
   d: number,
-  graphite: string
+  graphite: string,
 ) {
   if (
     outfit !== "santa" &&
@@ -498,7 +498,7 @@ export function fittedBody(
         [-123, 403],
       ],
       d - 8,
-      d
+      d,
     );
   } else {
     kit.wrap(graphite, [

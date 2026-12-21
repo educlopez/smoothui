@@ -13,7 +13,7 @@ export function IslandTimerRuler({
   initialMinutes = 17,
 }: IslandTimerRulerProps) {
   const [minutes, setMinutes] = useState(
-    Math.max(1, Math.min(90, Math.round(initialMinutes)))
+    Math.max(1, Math.min(90, Math.round(initialMinutes))),
   );
   const [seconds, setSeconds] = useState(0);
   const [deadline, setDeadline] = useState(0);

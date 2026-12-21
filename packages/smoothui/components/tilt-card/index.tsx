@@ -41,7 +41,7 @@ export interface TiltCardProps {
 const applyParallax = (
   container: HTMLElement,
   normalizedX: number,
-  normalizedY: number
+  normalizedY: number,
 ) => {
   const depthElements =
     container.querySelectorAll<HTMLElement>("[data-tilt-depth]");
@@ -150,11 +150,11 @@ export default function TiltCard({
     // pointer every time an angle changes. Page coordinates survive scrolling.
     const normalizedX = clampAxis(
       ((event.pageX - pointerCenter.current.x) * 2) /
-        Math.max(1, container.offsetWidth)
+        Math.max(1, container.offsetWidth),
     );
     const normalizedY = clampAxis(
       ((event.pageY - pointerCenter.current.y) * 2) /
-        Math.max(1, container.offsetHeight)
+        Math.max(1, container.offsetHeight),
     );
 
     rotateY.set(normalizedX * maxTilt);

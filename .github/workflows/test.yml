@@ -260,7 +260,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.ci-plan.outputs.shards || '{"include":[{"index":1,"total":1}]}') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read # Required by actions/checkout
@@ -324,7 +324,6 @@ jobs:
 
       - name: Upload Chromium file timings
         if: always()
-        continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: chromium-timings-${{ matrix.index }}-of-${{ matrix.total }}
@@ -360,7 +359,7 @@ jobs:
     name: Browser Smoke Repeat (docs-mobile + dropdown)
     if: github.event_name != 'push'
     needs: [lockfile-audit, ci-plan]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
       contents: read # Required by actions/checkout

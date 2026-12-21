@@ -65,7 +65,7 @@ describe("splitFlowChildren", () => {
         <After />
         {null}
         text
-      </>
+      </>,
     );
     expect(elements).toHaveLength(4);
     expect(before).toHaveLength(1);
@@ -96,7 +96,7 @@ describe("FlowChartFrame", () => {
     expect(screen.getByTestId("mark")).toBeInTheDocument();
     expect(container.querySelector("[data-chart='funnel']")).toHaveAttribute(
       "data-status",
-      "ready"
+      "ready",
     );
     expect(onOverlay).toHaveBeenCalledWith(expect.any(HTMLDivElement));
 
@@ -169,7 +169,7 @@ describe("useRetained", () => {
     vi.useFakeTimers();
     const { result, rerender } = renderHook(
       ({ value }: { value: string | null }) => useRetained(value, 100),
-      { initialProps: { value: "a" as string | null } }
+      { initialProps: { value: "a" as string | null } },
     );
     expect(result.current).toBe("a");
     rerender({ value: "b" });
@@ -189,7 +189,7 @@ describe("useRetained", () => {
   it("clears immediately with no delay", () => {
     const { result, rerender } = renderHook(
       ({ value }: { value: number | null }) => useRetained(value, 0),
-      { initialProps: { value: 1 as number | null } }
+      { initialProps: { value: 1 as number | null } },
     );
     expect(result.current).toBe(1);
     rerender({ value: null });
@@ -208,22 +208,22 @@ describe("estimateLabelWidth", () => {
 describe("flow chart messages", () => {
   it("formats every default string", () => {
     expect(flowChartMessages.funnelStage("Leads", "6,800", "55%")).toBe(
-      "Leads: 6,800, 55% of the first stage"
+      "Leads: 6,800, 55% of the first stage",
     );
     expect(flowChartMessages.heatmapCell("12 Mar", "14", "level 3 of 4")).toBe(
-      "12 Mar: 14, level 3 of 4"
+      "12 Mar: 14, level 3 of 4",
     );
     expect(flowChartMessages.heatmapLevel(0, 4)).toBe("no activity");
     expect(flowChartMessages.heatmapLevel(3, 4)).toBe("level 3 of 4");
     expect(flowChartMessages.heatmapQuarter(2)).toBe("Q2");
     expect(flowChartMessages.sankeyLink("Search", "Home", "400")).toBe(
-      "Search to Home: 400"
+      "Search to Home: 400",
     );
     expect(flowChartMessages.sankeyNode("Home", "1,200", 1, 1)).toBe(
-      "Home: 1,200, 1 incoming flow, 1 outgoing flow"
+      "Home: 1,200, 1 incoming flow, 1 outgoing flow",
     );
     expect(flowChartMessages.sankeyNode("Home", "1,200", 3, 2)).toBe(
-      "Home: 1,200, 3 incoming flows, 2 outgoing flows"
+      "Home: 1,200, 3 incoming flows, 2 outgoing flows",
     );
   });
 

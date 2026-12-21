@@ -7,7 +7,7 @@ describe("OtpSlots", () => {
   it("renders one visual slot for each allowed digit", () => {
     const { container, getByRole } = render(<OtpSlots maxLength={4} />);
     expect(
-      container.querySelectorAll('[data-slot="input-otp-slot"]')
+      container.querySelectorAll('[data-slot="input-otp-slot"]'),
     ).toHaveLength(4);
     expect(getByRole("textbox")).toHaveAttribute("maxlength", "4");
   });

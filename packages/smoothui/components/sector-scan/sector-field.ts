@@ -23,7 +23,7 @@ export const sectorSize = (value: number) =>
 export function sectorAt(
   items: readonly Sector[],
   capacity: number,
-  position: number
+  position: number,
 ) {
   const total = items.reduce((sum, item) => sum + sectorSize(item.size), 0);
   const offset = position * Math.max(1, capacity, total);
@@ -59,7 +59,7 @@ function paintIdleCells(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
-  ink: string
+  ink: string,
 ) {
   ctx.fillStyle = ink;
   ctx.globalAlpha = 0.1;
@@ -74,7 +74,7 @@ function paintHead(
   ctx: CanvasRenderingContext2D,
   head: number,
   height: number,
-  ink: string
+  ink: string,
 ) {
   const glow = ctx.createLinearGradient(Math.max(0, head - 38), 0, head, 0);
   glow.addColorStop(0, "transparent");
@@ -189,7 +189,7 @@ export function paintSectors(ctx: CanvasRenderingContext2D, frame: Frame) {
           start + 0.5,
           0.5,
           Math.max(0, end - start - 2),
-          height - 1
+          height - 1,
         );
       }
     }

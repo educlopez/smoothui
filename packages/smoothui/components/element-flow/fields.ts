@@ -48,7 +48,7 @@ function waveVolume() {
   const size = 64;
   const samples = new Float32Array(size ** 3);
   const sine = Float32Array.from({ length: size }, (_, phase) =>
-    Math.sin((phase * Math.PI * 2) / size)
+    Math.sin((phase * Math.PI * 2) / size),
   );
   const waves = [
     [2, 4, 1],

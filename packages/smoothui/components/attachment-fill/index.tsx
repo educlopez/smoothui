@@ -47,7 +47,7 @@ export default function AttachmentFill({
       aria-label="Attachments"
       className={cn(
         "focus-ring flex min-h-0 flex-wrap gap-2 rounded-xl outline-none",
-        className
+        className,
       )}
       ref={strip}
       tabIndex={-1}
@@ -101,7 +101,7 @@ export default function AttachmentFill({
                 transition={fillTransition}
                 className={cn(
                   shape,
-                  "border border-border bg-muted text-muted-foreground grayscale"
+                  "border border-border bg-muted text-muted-foreground grayscale",
                 )}
               >
                 {item.thumbnail ?? <FileText className="size-5" />}
@@ -111,7 +111,7 @@ export default function AttachmentFill({
                 className={cn(
                   shape,
                   item.thumbnail ? "bg-muted" : "bg-success/18 text-green-ink",
-                  status === "error" && "bg-destructive/15 text-destructive"
+                  status === "error" && "bg-destructive/15 text-destructive",
                 )}
                 data-attachment-color=""
                 animate={{

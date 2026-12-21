@@ -27,7 +27,7 @@ const labels = {
 async function transfer(
   url: string,
   signal: AbortSignal,
-  progress: (value: number) => void
+  progress: (value: number) => void,
 ) {
   const response = await fetch(url, { signal });
   if (!response.ok) {
@@ -151,7 +151,7 @@ export default function DownloadFold({
           aria-label={props["aria-label"] ?? `Download ${download}`}
           className={cn(
             "focus-ring state-transition relative flex h-[68px] items-center gap-4 rounded-2xl bg-card px-5 text-foreground shadow-sm outline-none ring-1 ring-border hover:bg-muted",
-            className
+            className,
           )}
           onClick={(e) => {
             onClick?.(e);
@@ -195,7 +195,7 @@ export default function DownloadFold({
                 "absolute -right-3 -bottom-1 grid size-5 place-items-center rounded-full ring-2 ring-card",
                 status === "saved"
                   ? "bg-success text-success-foreground"
-                  : "bg-primary text-primary-foreground"
+                  : "bg-primary text-primary-foreground",
               )}
             >
               {busy ? (

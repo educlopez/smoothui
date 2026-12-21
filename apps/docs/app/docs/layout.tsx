@@ -20,7 +20,7 @@ import { DocsLayout } from "fumadocs-ui/layouts/notebook";
 
 export default function Layout({ children }: LayoutProps<"/docs">) {
   const tree = decorateSidebarCategories(
-    injectPlannedPrimitives(decorateNewPages(source.pageTree, source))
+    injectPlannedPrimitives(decorateNewPages(source.pageTree, source)),
   );
   const options = baseOptions();
   const toEntry = ({

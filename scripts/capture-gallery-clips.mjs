@@ -17,7 +17,7 @@ import { recipes } from "./gallery-clip-recipes.mjs";
 const OUTPUT = new URL("../apps/docs/public/catalogue/", import.meta.url);
 const MANIFEST = new URL(
   "../apps/docs/lib/gallery-clips.json",
-  import.meta.url
+  import.meta.url,
 );
 const BASE = process.env.DOCS_URL || "http://127.0.0.1:3079";
 const SIZE = { height: 360, width: 480 };
@@ -27,10 +27,10 @@ const ASSET_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const INTERACTIVE_BLOCK = /^block-(faq|testimonials)-/;
 const primitiveMeta = new URL(
   "../apps/docs/content/docs/primitives/meta.json",
-  import.meta.url
+  import.meta.url,
 );
 const primitives = new Set(
-  JSON.parse(readFileSync(primitiveMeta, "utf8")).pages
+  JSON.parse(readFileSync(primitiveMeta, "utf8")).pages,
 );
 const args = process.argv.slice(2);
 const status = args.includes("--status");
@@ -122,7 +122,7 @@ async function act(page, recipe) {
       const stage = page.locator("[data-gallery-capture]");
       const triggers = stage
         .locator(
-          'button[aria-expanded="false"], button[aria-label="Next slide"]'
+          'button[aria-expanded="false"], button[aria-label="Next slide"]',
         )
         .filter({ visible: true });
       if (recipe.useTrigger && (await triggers.count()) > 0) {
@@ -130,7 +130,7 @@ async function act(page, recipe) {
         break;
       }
       const top = await page.evaluate(
-        () => document.documentElement.scrollHeight - innerHeight
+        () => document.documentElement.scrollHeight - innerHeight,
       );
       if (top > 60) {
         await page.mouse.move(480, 450);
@@ -141,7 +141,7 @@ async function act(page, recipe) {
     case "attachFiles": {
       const fixture = new URL(
         `../apps/docs/public/examples/gallery-art/${recipe.fixture}`,
-        import.meta.url
+        import.meta.url,
       );
       await target.setInputFiles(fileURLToPath(fixture), { timeout: 1300 });
       await clickFollowups(page, recipe);
@@ -154,7 +154,7 @@ async function act(page, recipe) {
           .locator("[data-corner-hit]");
         const { x, y } = await path.evaluate((element) => {
           const point = element.getPointAtLength(
-            element.getTotalLength() * Number(element.dataset.cornerHit)
+            element.getTotalLength() * Number(element.dataset.cornerHit),
           );
           const screen = point.matrixTransform(element.getScreenCTM());
           return { x: screen.x, y: screen.y };
@@ -210,13 +210,13 @@ async function act(page, recipe) {
       }
       await page.mouse.move(
         box.x + box.width * 0.25,
-        box.y + box.height * 0.32
+        box.y + box.height * 0.32,
       );
       await page.mouse.down();
       await page.mouse.move(
         box.x + box.width * 0.62,
         box.y + box.height * 0.64,
-        { steps: 14 }
+        { steps: 14 },
       );
       await page.mouse.up();
       break;
@@ -248,7 +248,7 @@ async function act(page, recipe) {
         await page.mouse.move(
           box.x + box.width * horizontal,
           box.y + box.height * vertical,
-          { steps: 5 }
+          { steps: 5 },
         );
         await sleep(145);
       }
@@ -259,7 +259,7 @@ async function act(page, recipe) {
       await page
         .locator(
           recipe.selector ??
-            'textarea, input[type="text"], input[type="email"], input:not([type]), [contenteditable="true"]'
+            'textarea, input[type="text"], input[type="email"], input:not([type]), [contenteditable="true"]',
         )
         .filter({ visible: true })
         .first()
@@ -275,7 +275,7 @@ async function act(page, recipe) {
             mimeType: "application/pdf",
             name: "notes.pdf",
           },
-          { timeout: 1100 }
+          { timeout: 1100 },
         );
       break;
     case "key": {
@@ -298,7 +298,7 @@ async function act(page, recipe) {
         await page.mouse.move(
           box ? box.x + (x / 480) * box.width : x,
           box ? box.y + (y / 360) * box.height : y,
-          { steps: 8 }
+          { steps: 8 },
         );
         await sleep(125);
       }
@@ -337,7 +337,7 @@ async function capture(page, slug, recipe, folder) {
     {
       timeout: 8500,
       waitUntil: "domcontentloaded",
-    }
+    },
   );
   if (!response?.ok()) {
     throw new Error(`HTTP ${response?.status()}`);
@@ -360,12 +360,12 @@ async function capture(page, slug, recipe, folder) {
             (image) =>
               image instanceof HTMLImageElement &&
               image.complete &&
-              image.naturalWidth > 0
+              image.naturalWidth > 0,
           )
         );
       },
       recipe.waitForImages,
-      { timeout: 4500 }
+      { timeout: 4500 },
     );
   }
   if (recipe.kind === "reflow") {
@@ -422,8 +422,10 @@ async function capture(page, slug, recipe, folder) {
     await sleep(
       Math.max(
         0,
-        start + frames.length * (recipe.frameMs ?? FRAME_MS) - performance.now()
-      )
+        start +
+          frames.length * (recipe.frameMs ?? FRAME_MS) -
+          performance.now(),
+      ),
     );
   }
   await interaction;
@@ -460,11 +462,11 @@ async function capture(page, slug, recipe, folder) {
   ]);
   const differences = [
     ...readFileSync(details, "utf8").matchAll(
-      /lavfi\.signalstats\.YAVG=([.\d]+)/g
+      /lavfi\.signalstats\.YAVG=([.\d]+)/g,
     ),
   ].map((match) => Number(match[1]));
   const visibleFrames = differences.filter(
-    (delta) => delta > (recipe.minDelta ?? 0.028)
+    (delta) => delta > (recipe.minDelta ?? 0.028),
   ).length;
   const mp4 = join(folder, "clip.mp4");
   const webp = join(folder, "poster.webp");
@@ -475,7 +477,7 @@ async function capture(page, slug, recipe, folder) {
       ? defaultPoster
       : Math.min(
           frames.length - 1,
-          Math.max(0, Math.round((recipe.posterAtMs * frames.length) / ms))
+          Math.max(0, Math.round((recipe.posterAtMs * frames.length) / ms)),
         );
   const hasMotion =
     !interactionError && visibleFrames >= (recipe.minFrames ?? 3);
@@ -518,13 +520,13 @@ async function capture(page, slug, recipe, folder) {
   const files = new Set(readdirSync(OUTPUT));
   const clips = [...files]
     .filter(
-      (file) => file.endsWith(".mp4") && files.has(`${file.slice(0, -4)}.webp`)
+      (file) => file.endsWith(".mp4") && files.has(`${file.slice(0, -4)}.webp`),
     )
     .map((file) => file.slice(0, -4))
     .sort((a, b) => a.localeCompare(b, "en"));
   writeFileSync(MANIFEST, `${JSON.stringify(clips, null, 2)}\n`);
   process.stdout.write(
-    `PASS ${slug} ${frames.length} frames, ${visibleFrames} moving, ${readFileSync(mp4).length} bytes\n`
+    `PASS ${slug} ${frames.length} frames, ${visibleFrames} moving, ${readFileSync(mp4).length} bytes\n`,
   );
 }
 
@@ -553,7 +555,7 @@ async function main() {
         slug.startsWith("block-") ||
         slug.startsWith("template-") ||
         recipes.get(slug)?.kind === "reflow" ||
-        recipes.get(slug)?.wide === true
+        recipes.get(slug)?.wide === true,
     );
     const page = await browser.newPage({
       colorScheme: "light",
@@ -611,7 +613,7 @@ async function main() {
         await capture(page, slug, recipe, folder);
       } catch (error) {
         process.stderr.write(
-          `SKIP ${slug}: ${String(error.message).split("\n")[0]}\n`
+          `SKIP ${slug}: ${String(error.message).split("\n")[0]}\n`,
         );
       } finally {
         rmSync(folder, { recursive: true });
@@ -639,11 +641,11 @@ if (status) {
           readFileSync(
             new URL(
               `../apps/docs/content/docs/${section}/meta.json`,
-              import.meta.url
+              import.meta.url,
             ),
-            "utf8"
-          )
-        ).pages
+            "utf8",
+          ),
+        ).pages,
     )
     .filter((slug) => slug !== "index" && !slug.startsWith("---"));
   const pending = catalogue.filter(
@@ -651,11 +653,11 @@ if (status) {
       !(
         existsSync(new URL(`${slug}.mp4`, OUTPUT)) &&
         existsSync(new URL(`${slug}.webp`, OUTPUT))
-      )
+      ),
   );
   const queued = pending.filter((slug) => recipes.has(slug));
   process.stdout.write(
-    `${catalogue.length - pending.length}/${catalogue.length} recorded\n\nRecipes awaiting a valid clip (${queued.length}):\n${queued.join(" ")}\n\nNeeds a capture recipe (${pending.length - queued.length}):\n${pending.filter((slug) => !recipes.has(slug)).join(" ")}\n`
+    `${catalogue.length - pending.length}/${catalogue.length} recorded\n\nRecipes awaiting a valid clip (${queued.length}):\n${queued.join(" ")}\n\nNeeds a capture recipe (${pending.length - queued.length}):\n${pending.filter((slug) => !recipes.has(slug)).join(" ")}\n`,
   );
 } else if (
   slugs.length > 10 ||

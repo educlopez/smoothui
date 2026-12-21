@@ -54,8 +54,8 @@ const buildGoals = (seed: number) =>
     value: Math.round(
       Math.min(
         goal.maxValue,
-        goal.value * (1 + Math.sin((index + 2) * 1.3 + seed * 2.1) * 0.15)
-      )
+        goal.value * (1 + Math.sin((index + 2) * 1.3 + seed * 2.1) * 0.15),
+      ),
     ),
   }));
 

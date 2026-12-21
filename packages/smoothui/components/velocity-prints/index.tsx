@@ -40,7 +40,7 @@ function drawPhoto(
   y: number,
   w: number,
   h: number,
-  bend: number
+  bend: number,
 ) {
   const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
   const cropW = w / scale;
@@ -64,7 +64,7 @@ function drawPhoto(
       x + dx * column,
       top,
       dx + overlap,
-      bottom - top
+      bottom - top,
     );
   }
 }
@@ -146,7 +146,7 @@ export default function VelocityPrints({
             y,
             photo.width,
             photo.height,
-            velocity * Math.min(1, photo.width / 80)
+            velocity * Math.min(1, photo.width / 80),
           );
         }
       }

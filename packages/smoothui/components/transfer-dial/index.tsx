@@ -54,7 +54,7 @@ export default function TransferDial({
 }: TransferDialProps) {
   const id = useId();
   const percent = Math.floor(
-    Math.max(0, Math.min(100, Number.isFinite(progress) ? progress : 0))
+    Math.max(0, Math.min(100, Number.isFinite(progress) ? progress : 0)),
   );
   const done = percent === 100;
   const padded = String(percent).padStart(2, "0");
@@ -68,7 +68,7 @@ export default function TransferDial({
       aria-label={label}
       className={cn(
         "dark relative w-full max-w-[17rem] overflow-hidden rounded-3xl border border-foreground/20 bg-background/45 px-4 pt-3 pb-4 text-foreground shadow-lg backdrop-blur-xl",
-        className
+        className,
       )}
       data-transfer-state={done ? "done" : state}
     >

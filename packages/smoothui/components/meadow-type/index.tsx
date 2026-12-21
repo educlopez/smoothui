@@ -48,14 +48,14 @@ export default function MeadowType({
       {...props}
       className={cn(
         "relative isolate aspect-[2.24] w-full overflow-hidden rounded-2xl",
-        className
+        className,
       )}
     >
       <span
         className={cn(
           "sr-only",
           !ready &&
-            "not-sr-only absolute inset-x-0 top-[39%] text-center font-bold text-3xl text-success-foreground"
+            "not-sr-only absolute inset-x-0 top-[39%] text-center font-bold text-3xl text-success-foreground",
         )}
       >
         {text}

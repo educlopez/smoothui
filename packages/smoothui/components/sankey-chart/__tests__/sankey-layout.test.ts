@@ -45,7 +45,7 @@ describe("computeSankeyLayout", () => {
           { name: "Leave" },
         ],
       },
-      BOX
+      BOX,
     );
     const [, , buy, leave] = layout.nodes;
     expect(leave.x0).toBe(buy.x0);
@@ -100,7 +100,7 @@ describe("computeSankeyLayout", () => {
         ],
         nodes: [{ name: "A" }, { name: "B" }, { name: "C" }],
       },
-      BOX
+      BOX,
     );
     expect(layout.links.map((l) => [l.source, l.target])).toEqual([
       [0, 1],
@@ -122,7 +122,7 @@ describe("computeSankeyLayout", () => {
         ],
         nodes: [{ name: "A" }, { name: "B" }],
       },
-      BOX
+      BOX,
     );
     expect(layout.links).toHaveLength(1);
     expect(layout.links[0].datum.value).toBe(4);
@@ -131,7 +131,7 @@ describe("computeSankeyLayout", () => {
   it("lays out isolated nodes with no links", () => {
     const layout = computeSankeyLayout(
       { links: [], nodes: [{ name: "Solo" }] },
-      BOX
+      BOX,
     );
     expect(layout.depth).toBe(1);
     expect(layout.nodes[0].incoming).toEqual([]);

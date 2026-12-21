@@ -49,7 +49,7 @@ const buildRows = (seed: number): BridgeRow[] =>
   STEPS.map((step, index) =>
     step.total || step.value === undefined
       ? step
-      : { ...step, value: Math.round(step.value * wobble(index, seed)) }
+      : { ...step, value: Math.round(step.value * wobble(index, seed)) },
   );
 
 export const WaterfallChartDemo = () => {

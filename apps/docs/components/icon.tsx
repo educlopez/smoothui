@@ -33,7 +33,7 @@ export function Icon({
       aria-hidden="true"
       className={cn(
         "relative inline-grid aspect-square shrink-0 place-items-center align-middle",
-        className
+        className,
       )}
     >
       <motion.svg

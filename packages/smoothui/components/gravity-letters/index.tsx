@@ -92,7 +92,7 @@ const GravityLetters = ({
       }
       onCollapsedChangeRef.current?.(next);
     },
-    [isControlled]
+    [isControlled],
   );
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -365,7 +365,7 @@ const GravityLetters = ({
           }
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
 
     observer.observe(container);
@@ -419,7 +419,7 @@ const GravityLetters = ({
     <div
       className={cn(
         "relative isolate min-h-24 select-none overflow-hidden",
-        className
+        className,
       )}
       aria-pressed={trigger === "click" ? collapsed : undefined}
       onBlur={isInteractive ? handleBlur : undefined}

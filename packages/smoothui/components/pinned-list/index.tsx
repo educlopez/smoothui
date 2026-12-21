@@ -78,7 +78,7 @@ interface RowProps {
   justPinned: boolean;
   onKeyDownRow: (
     event: KeyboardEvent<HTMLButtonElement>,
-    index: number
+    index: number,
   ) => void;
   onTogglePin: (id: string) => void;
   pinDisabled: boolean;
@@ -142,7 +142,7 @@ const Row = ({
             : "border-foreground/[0.08] bg-transparent",
           pinDisabled
             ? "cursor-not-allowed opacity-60"
-            : "cursor-pointer hover:border-foreground/20"
+            : "cursor-pointer hover:border-foreground/20",
         )}
         initial={false}
         onClick={() => {
@@ -186,7 +186,7 @@ const Row = ({
                   aria-hidden="true"
                   className={cn(
                     "shrink-0 transition-colors duration-200",
-                    isPinned ? "text-foreground" : "text-foreground/45"
+                    isPinned ? "text-foreground" : "text-foreground/45",
                   )}
                 >
                   {item.icon}
@@ -211,7 +211,7 @@ const Row = ({
             "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-200",
             isPinned
               ? "text-brand"
-              : "text-foreground/40 group-hover:bg-foreground/5 group-hover:text-foreground"
+              : "text-foreground/40 group-hover:bg-foreground/5 group-hover:text-foreground",
           )}
         >
           <motion.span
@@ -245,7 +245,7 @@ const PinnedList = ({
 }: PinnedListProps) => {
   const shouldReduceMotion = Boolean(useReducedMotion());
   const [internalPinned, setInternalPinned] = useState<string[]>(() =>
-    items.filter((item) => item.pinned).map((item) => item.id)
+    items.filter((item) => item.pinned).map((item) => item.id),
   );
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [justPinnedId, setJustPinnedId] = useState<string | null>(null);
@@ -271,15 +271,15 @@ const PinnedList = ({
 
   const pinnedItems = useMemo(
     () => items.filter((item) => pinned.includes(item.id)),
-    [items, pinned]
+    [items, pinned],
   );
   const unpinnedItems = useMemo(
     () => items.filter((item) => !pinned.includes(item.id)),
-    [items, pinned]
+    [items, pinned],
   );
   const orderedItems = useMemo(
     () => [...pinnedItems, ...unpinnedItems],
-    [pinnedItems, unpinnedItems]
+    [pinnedItems, unpinnedItems],
   );
 
   // Exactly one row is tabbable at a time, and it is always a row that exists.
@@ -296,7 +296,7 @@ const PinnedList = ({
         rowRefs.current.delete(id);
       }
     },
-    []
+    [],
   );
 
   const setPinned = (next: string[]) => {
@@ -346,7 +346,7 @@ const PinnedList = ({
 
   const handleKeyDownRow = (
     event: KeyboardEvent<HTMLButtonElement>,
-    index: number
+    index: number,
   ) => {
     if (event.key === "ArrowDown" || event.key === "ArrowRight") {
       event.preventDefault();

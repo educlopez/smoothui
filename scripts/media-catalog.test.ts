@@ -8,10 +8,10 @@ import { landscapes, sceneById } from "../packages/data/scenes";
 describe("curated media catalog", () => {
   it("only exposes unique canonical images, never compatibility aliases", () => {
     expect(new Set(mediaCatalog.map((asset) => asset.id)).size).toBe(
-      mediaCatalog.length
+      mediaCatalog.length,
     );
     expect(new Set(mediaCatalog.map((asset) => asset.src)).size).toBe(
-      mediaCatalog.length
+      mediaCatalog.length,
     );
     expect(mediaCatalog).toHaveLength(107);
     expect(landscapes).toHaveLength(31);
@@ -29,10 +29,10 @@ describe("curated media catalog", () => {
       expect(asset.source).toMatch(/^https:\/\/unsplash\.com\//);
       expect(asset.author).toBeTruthy();
       expect(
-        readFileSync(`apps/docs/public${asset.src}`).subarray(8, 12).toString()
+        readFileSync(`apps/docs/public${asset.src}`).subarray(8, 12).toString(),
       ).toBe("WEBP");
       expect(
-        mediaCatalog.find((entry) => entry.id === asset.id)?.category
+        mediaCatalog.find((entry) => entry.id === asset.id)?.category,
       ).toBe("Landscapes");
     }
   });
@@ -42,25 +42,25 @@ describe("curated media catalog", () => {
       readFileSync(
         new URL(
           "../docs/contributing/media-provenance/troupe-import.json",
-          import.meta.url
+          import.meta.url,
         ),
-        "utf8"
-      )
+        "utf8",
+      ),
     ) as { assets: { id: string; gender: string }[] };
     expect(castPeople).toHaveLength(50);
     expect(castAnimals).toHaveLength(18);
     expect(
-      castPeople.filter((asset) => asset.gender === "female")
+      castPeople.filter((asset) => asset.gender === "female"),
     ).toHaveLength(26);
     expect(castPeople.filter((asset) => asset.gender === "male")).toHaveLength(
-      20
+      20,
     );
     expect(
-      castPeople.filter((asset) => asset.gender === "nonbinary")
+      castPeople.filter((asset) => asset.gender === "nonbinary"),
     ).toHaveLength(4);
     for (const asset of [...castPeople, ...castAnimals]) {
       expect(asset.gender).toBe(
-        provenance.assets.find((source) => source.id === asset.id)?.gender
+        provenance.assets.find((source) => source.id === asset.id)?.gender,
       );
       expect(sceneById(asset.id)).toEqual(asset);
     }
@@ -81,21 +81,21 @@ describe("curated media catalog", () => {
       expect(mediaCatalog.some((asset) => asset.id === id)).toBe(false);
     }
     expect(
-      mediaCatalog.filter((asset) => asset.category === "Animals")
+      mediaCatalog.filter((asset) => asset.category === "Animals"),
     ).toHaveLength(18);
     expect(sceneById("moon-tarot")).toBeUndefined();
     expect(sceneById("nymara")).toBeUndefined();
     expect(sceneById("lugia-v")?.src).toBe(
-      "/examples/holographic-foil/lugia-v.webp"
+      "/examples/holographic-foil/lugia-v.webp",
     );
     expect(sceneById("pokemon-card-back")?.src).toBe(
-      "/examples/holographic-foil/reverse.webp"
+      "/examples/holographic-foil/reverse.webp",
     );
     expect(
-      mediaCatalog.filter((asset) => asset.category === "Card art")
+      mediaCatalog.filter((asset) => asset.category === "Card art"),
     ).toHaveLength(2);
     expect(mediaCatalog.find((asset) => asset.id === "sneaker")?.src).toContain(
-      "/examples/products/sneaker.webp"
+      "/examples/products/sneaker.webp",
     );
   });
   it("shares two attributed products with stable IDs and new sources", () => {

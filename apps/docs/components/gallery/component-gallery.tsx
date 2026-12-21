@@ -80,8 +80,8 @@ export const ComponentGallery = ({
       totals.set(
         view,
         components.filter((c) =>
-          matchesView({ ...c, change: changes.get(c.slug) }, view)
-        ).length
+          matchesView({ ...c, change: changes.get(c.slug) }, view),
+        ).length,
       );
     }
     return totals;
@@ -102,7 +102,7 @@ export const ComponentGallery = ({
         scroll: false,
       });
     },
-    [router, pathname]
+    [router, pathname],
   );
 
   const handleCategoryChange = useCallback(
@@ -110,7 +110,7 @@ export const ComponentGallery = ({
       setActiveCategory(category);
       syncUrl(category, searchQuery);
     },
-    [syncUrl, searchQuery]
+    [syncUrl, searchQuery],
   );
 
   const handleSearchChange = useCallback(
@@ -118,7 +118,7 @@ export const ComponentGallery = ({
       setSearchQuery(query);
       syncUrl(activeCategory, query);
     },
-    [syncUrl, activeCategory]
+    [syncUrl, activeCategory],
   );
 
   const filteredComponents = useMemo(() => {
@@ -128,7 +128,7 @@ export const ComponentGallery = ({
       result = result.filter((c) =>
         browseCategories
           ? matchesView({ ...c, change: changes.get(c.slug) }, activeCategory)
-          : c.category === activeCategory
+          : c.category === activeCategory,
       );
     }
 
@@ -139,7 +139,7 @@ export const ComponentGallery = ({
           c.title.toLowerCase().includes(lowerQuery) ||
           c.description.toLowerCase().includes(lowerQuery) ||
           c.slug.toLowerCase().includes(lowerQuery) ||
-          c.category.toLowerCase().includes(lowerQuery)
+          c.category.toLowerCase().includes(lowerQuery),
       );
     }
 
@@ -172,7 +172,7 @@ export const ComponentGallery = ({
             ),
         };
       }),
-    [filteredComponents]
+    [filteredComponents],
   );
 
   return (
@@ -206,7 +206,7 @@ export const ComponentGallery = ({
                   {label}
                 </Link>
               );
-            }
+            },
           )}
         </nav>
       ) : null}

@@ -45,7 +45,7 @@ export default function PocketCards({
       aria-label="Wallet"
       className={cn(
         "relative h-[18rem] w-full max-w-[18rem] overflow-hidden rounded-b-2xl",
-        className
+        className,
       )}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {

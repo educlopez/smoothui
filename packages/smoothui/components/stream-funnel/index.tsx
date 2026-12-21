@@ -105,7 +105,7 @@ export default function StreamFunnel({
       const style = getComputedStyle(el);
       return readFunnelInk(
         inkCtx,
-        style.getPropertyValue(token).trim() || style.color
+        style.getPropertyValue(token).trim() || style.color,
       );
     };
     let frame = 0;
@@ -156,7 +156,7 @@ export default function StreamFunnel({
         pearl,
         seconds,
         wave,
-        focus
+        focus,
       );
       ctx.putImageData(field, 0, 0);
       if (!reduced) {
@@ -191,7 +191,7 @@ export default function StreamFunnel({
     <div
       className={cn(
         "overlay-surface w-full max-w-[39rem] rounded-2xl border border-border bg-popover p-4 text-popover-foreground",
-        className
+        className,
       )}
       data-stream-funnel={group.id}
     >
@@ -218,7 +218,7 @@ export default function StreamFunnel({
             aria-label={`${stage}: ${format.format(at(display, i))}`}
             className={cn(
               "focus-ring rounded-md p-1 text-left outline-none",
-              hover === i && "bg-muted"
+              hover === i && "bg-muted",
             )}
             key={stage}
             onBlur={() => setHover(undefined)}

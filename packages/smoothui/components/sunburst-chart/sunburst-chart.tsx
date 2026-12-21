@@ -125,7 +125,7 @@ function SunburstChartRoot({
       }
       onFocusChange?.(id);
     },
-    [focusById, focusIdProp, onFocusChange]
+    [focusById, focusIdProp, onFocusChange],
   );
 
   const [innerHovered, setInnerHovered] = React.useState<number | null>(null);
@@ -137,7 +137,7 @@ function SunburstChartRoot({
       }
       onHoverChange?.(index);
     },
-    [hoveredIndex, onHoverChange]
+    [hoveredIndex, onHoverChange],
   );
 
   const levels = Math.max(1, maxDepth - (focus?.depth ?? 0));
@@ -162,13 +162,13 @@ function SunburstChartRoot({
   const revealProgress = useRevealProgress(
     motion.reveal,
     status === "ready" && animate,
-    playKey
+    playKey,
   );
 
   const hoverArc = activeIndex === null ? undefined : arcs[activeIndex];
   const hoverPath = React.useMemo(
     () => new Set(hoverArc ? [...hoverArc.ancestorIds, hoverArc.id] : []),
-    [hoverArc]
+    [hoverArc],
   );
   const hoverRel = hoverArc && focus ? hoverArc.depth - focus.depth : 0;
   const stagger = 0.5 * Math.max(0, enterStaggerScale);
@@ -194,7 +194,7 @@ function SunburstChartRoot({
     }
     const ringReveal = clamp01(
       revealProgress * (1 + stagger) -
-        (stagger * (Math.max(1, rel) - 1)) / Math.max(1, levels - 1)
+        (stagger * (Math.max(1, rel) - 1)) / Math.max(1, levels - 1),
     );
     const sweep = ringReveal * TAU;
     return {
@@ -216,7 +216,7 @@ function SunburstChartRoot({
       }
       return paletteColor(arc?.branchIndex ?? arcIndex);
     },
-    [arcs]
+    [arcs],
   );
 
   const breadcrumb: SunburstBreadcrumbItem[] = React.useMemo(() => {
@@ -353,7 +353,7 @@ function SunburstChartRoot({
       .join(" / ");
     return messages.activePoint(
       below || hoverArc.name,
-      `${format.value(hoverArc.value)}, ${formatShare(hoverArc.value, focus.value, format.locale)}`
+      `${format.value(hoverArc.value)}, ${formatShare(hoverArc.value, focus.value, format.locale)}`,
     );
   })();
 

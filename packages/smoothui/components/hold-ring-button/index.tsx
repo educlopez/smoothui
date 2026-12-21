@@ -119,7 +119,7 @@ export default function HoldRingButton({
         tone === "primary"
           ? "bg-foreground/65 text-background data-[holding=true]:bg-foreground"
           : "bg-primary text-primary-foreground data-[holding=true]:bg-foreground/20",
-        className
+        className,
       )}
       data-holding={pressed}
       disabled={disabled}

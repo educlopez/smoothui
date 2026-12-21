@@ -54,7 +54,7 @@ function GanttTodayImpl({ label, showDate = true }: GanttTodayProps) {
   const period = ganttRevealPeriod(scale, today);
   let periodLabel = messages.ganttQuarter(
     Math.floor(period.date.getMonth() / 3) + 1,
-    period.date.getFullYear()
+    period.date.getFullYear(),
   );
   if (period.unit === "week") {
     periodLabel = messages.ganttPreviousWeek;
@@ -86,7 +86,7 @@ function GanttTodayImpl({ label, showDate = true }: GanttTodayProps) {
           ? "border-foreground bg-foreground text-background"
           : "border-border bg-card text-foreground hover:bg-muted",
         pinned === "right" && "-translate-x-full",
-        pinned === null && "-translate-x-1/2"
+        pinned === null && "-translate-x-1/2",
       )}
       style={{ left }}
     >

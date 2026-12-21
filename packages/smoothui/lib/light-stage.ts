@@ -71,7 +71,7 @@ function programFor(gl: WebGL2RenderingContext, source: string) {
     }
     gl.shaderSource(
       shader,
-      type === gl.VERTEX_SHADER ? vertex : library + source
+      type === gl.VERTEX_SHADER ? vertex : library + source,
     );
     gl.compileShader(shader);
     gl.attachShader(program, shader);
@@ -89,7 +89,7 @@ function createStage(
   canvas: HTMLCanvasElement,
   source: string,
   images: readonly string[],
-  initial: StageOptions
+  initial: StageOptions,
 ) {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
@@ -179,7 +179,7 @@ function createStage(
     const scale = Math.min(
       2,
       window.devicePixelRatio,
-      Math.sqrt(1_500_000 / (w * h))
+      Math.sqrt(1_500_000 / (w * h)),
     );
     canvas.width = Math.max(1, Math.round(w * scale));
     canvas.height = Math.max(1, Math.round(h * scale));
@@ -230,7 +230,7 @@ function createStage(
         gl.RGBA,
         gl.RGBA,
         gl.UNSIGNED_BYTE,
-        image
+        image,
       );
       gl.uniform1i(uniform(`photo${i}`), i);
       pending--;
@@ -288,7 +288,7 @@ export function useLightStage(
   source: string,
   options: StageOptions,
   first?: string,
-  second?: string
+  second?: string,
 ) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const controller = useRef<ReturnType<typeof createStage>>(undefined);
@@ -318,7 +318,7 @@ export function useLightStage(
         node,
         source,
         [first, second].filter((url): url is string => Boolean(url)),
-        settings.current
+        settings.current,
       );
     };
     const stop = () => {

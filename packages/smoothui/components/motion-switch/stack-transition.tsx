@@ -76,7 +76,7 @@ export function StackTransition({
       {...props}
       className={cn(
         "perspective-dramatic relative inline-grid place-items-center",
-        className
+        className,
       )}
       role="img"
       aria-label={label}

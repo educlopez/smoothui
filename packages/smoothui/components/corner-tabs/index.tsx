@@ -47,7 +47,7 @@ export default function CornerTabs({
   const reduced = useReducedMotion();
   const selected = Math.max(
     0,
-    tabs.findIndex((tab) => tab.id === value)
+    tabs.findIndex((tab) => tab.id === value),
   );
   const active = tabs[selected];
   if (!active) {
@@ -91,7 +91,7 @@ export default function CornerTabs({
     <div
       className={cn(
         "relative isolate aspect-square w-full max-w-[25rem] overflow-hidden rounded-3xl border border-border bg-primary",
-        className
+        className,
       )}
       data-corner-tabs=""
     >
@@ -153,7 +153,7 @@ export default function CornerTabs({
               }}
               onPointerLeave={() =>
                 setHovered((current) =>
-                  current === item.id ? undefined : current
+                  current === item.id ? undefined : current,
                 )
               }
               ref={(node) => {

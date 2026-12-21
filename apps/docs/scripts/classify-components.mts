@@ -11,9 +11,9 @@ const pages = ["components", "charts"].flatMap(
   (section) =>
     (
       JSON.parse(
-        readFileSync(join(docs, `content/docs/${section}/meta.json`), "utf8")
+        readFileSync(join(docs, `content/docs/${section}/meta.json`), "utf8"),
       ) as { pages: string[] }
-    ).pages
+    ).pages,
 );
 const shader =
   /\b(?:useLightStage|createShader|ShaderMaterial|RawShaderMaterial|gl_FragColor|shaderMaterial|WebGLRenderer)\b/;
@@ -37,7 +37,7 @@ for (const slug of pages
       file,
       code,
       ts.ScriptTarget.Latest,
-      false
+      false,
     );
     if (shader.test(code)) {
       tags.add("shaders");
@@ -71,7 +71,7 @@ for (const slug of pages
           bindings.elements.some(
             (el) =>
               !el.isTypeOnly &&
-              (el.propertyName ?? el.name).text !== "useReducedMotion"
+              (el.propertyName ?? el.name).text !== "useReducedMotion",
           )
         ) {
           tags.add("motion");

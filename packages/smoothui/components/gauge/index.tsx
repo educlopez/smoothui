@@ -13,7 +13,4 @@ export type {
   GaugeSectorOptions,
   GaugeZone,
 } from "./gauge";
-export {
-  default,
-  Gauge,
-} from "./gauge";
+export { default, Gauge } from "./gauge";

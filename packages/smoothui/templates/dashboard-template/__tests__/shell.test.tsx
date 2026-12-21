@@ -11,7 +11,7 @@ import { VIEWER } from "../dashboard-data";
 import DashboardTemplate from "../index";
 
 vi.mock("motion/react", async (load) =>
-  (await import("./motion-mock")).mockMotion(load)
+  (await import("./motion-mock")).mockMotion(load),
 );
 
 const desktopSidebar = () =>
@@ -48,7 +48,7 @@ describe("DashboardTemplate shell navigation", () => {
     await user.click(navButton("Profile"));
     expect(screen.getByRole("main", { name: "Profile" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 1, name: VIEWER.name })
+      screen.getByRole("heading", { level: 1, name: VIEWER.name }),
     ).toBeInTheDocument();
 
     await user.click(navButton("Settings"));
@@ -64,18 +64,18 @@ describe("DashboardTemplate shell navigation", () => {
     const sidebar = desktopSidebar();
 
     await user.click(
-      within(sidebar).getByRole("button", { name: "Collapse sidebar" })
+      within(sidebar).getByRole("button", { name: "Collapse sidebar" }),
     );
     expect(within(sidebar).queryByText("Workspace")).not.toBeInTheDocument();
     expect(
-      within(sidebar).queryByRole("button", { name: "Search" })
+      within(sidebar).queryByRole("button", { name: "Search" }),
     ).not.toBeInTheDocument();
     expect(
-      within(sidebar).queryByText("Revenue forecasts")
+      within(sidebar).queryByText("Revenue forecasts"),
     ).not.toBeInTheDocument();
 
     await user.click(
-      within(sidebar).getByRole("button", { name: "Expand sidebar" })
+      within(sidebar).getByRole("button", { name: "Expand sidebar" }),
     );
     expect(within(sidebar).getByText("Workspace")).toBeInTheDocument();
   });
@@ -89,17 +89,17 @@ describe("DashboardTemplate shell navigation", () => {
     expect(await screen.findByText("Support is online")).toBeInTheDocument();
 
     await user.click(
-      within(sidebar).getByRole("button", { name: "What's new?" })
+      within(sidebar).getByRole("button", { name: "What's new?" }),
     );
     expect(
-      await screen.findByText("Open Overview and pick a 12-month range.")
+      await screen.findByText("Open Overview and pick a 12-month range."),
     ).toBeInTheDocument();
 
     await user.click(
-      within(sidebar).getByRole("button", { name: "Dismiss announcement" })
+      within(sidebar).getByRole("button", { name: "Dismiss announcement" }),
     );
     expect(
-      within(sidebar).queryByText("Revenue forecasts")
+      within(sidebar).queryByText("Revenue forecasts"),
     ).not.toBeInTheDocument();
   });
 
@@ -109,7 +109,7 @@ describe("DashboardTemplate shell navigation", () => {
     const sidebar = desktopSidebar();
     await user.click(within(sidebar).getByRole("button", { name: "Dismiss" }));
     expect(
-      within(sidebar).queryByText("Revenue forecasts")
+      within(sidebar).queryByText("Revenue forecasts"),
     ).not.toBeInTheDocument();
   });
 
@@ -121,31 +121,31 @@ describe("DashboardTemplate shell navigation", () => {
       await user.click(
         within(desktopSidebar()).getByRole("button", {
           name: `Account menu for ${VIEWER.name}`,
-        })
+        }),
       );
     };
 
     await openMenu();
     await user.click(
-      await screen.findByRole("menuitem", { name: "View profile" })
+      await screen.findByRole("menuitem", { name: "View profile" }),
     );
     expect(onScreenChange).toHaveBeenLastCalledWith("profile");
 
     await openMenu();
     await user.click(
-      await screen.findByRole("menuitem", { name: "Account settings" })
+      await screen.findByRole("menuitem", { name: "Account settings" }),
     );
     expect(onScreenChange).toHaveBeenLastCalledWith("settings");
 
     await openMenu();
     await user.click(
-      await screen.findByRole("menuitem", { name: "Dark mode" })
+      await screen.findByRole("menuitem", { name: "Dark mode" }),
     );
     expect(document.documentElement).toHaveClass("dark");
 
     await openMenu();
     await user.click(
-      await screen.findByRole("menuitem", { name: "Light mode" })
+      await screen.findByRole("menuitem", { name: "Light mode" }),
     );
     expect(document.documentElement).not.toHaveClass("dark");
 
@@ -153,7 +153,7 @@ describe("DashboardTemplate shell navigation", () => {
     await user.click(await screen.findByRole("menuitem", { name: "Sign out" }));
     expect(onScreenChange).toHaveBeenLastCalledWith("sign-in");
     expect(
-      await screen.findByRole("heading", { name: "Welcome back" })
+      await screen.findByRole("heading", { name: "Welcome back" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("main")).not.toBeInTheDocument();
   });
@@ -172,18 +172,18 @@ describe("DashboardTemplate command palette", () => {
     render(<DashboardTemplate onScreenChange={onScreenChange} />);
 
     await user.click(
-      within(desktopSidebar()).getByRole("button", { name: /Search/ })
+      within(desktopSidebar()).getByRole("button", { name: /Search/ }),
     );
     const palette = await screen.findByRole("dialog", {
       name: "Search SmoothUI",
     });
     await user.click(
-      within(palette).getByRole("option", { name: "Customers" })
+      within(palette).getByRole("option", { name: "Customers" }),
     );
     expect(onScreenChange).toHaveBeenLastCalledWith("customers");
     await waitFor(() => {
       expect(
-        screen.queryByRole("dialog", { name: "Search SmoothUI" })
+        screen.queryByRole("dialog", { name: "Search SmoothUI" }),
       ).not.toBeInTheDocument();
     });
   });
@@ -193,18 +193,18 @@ describe("DashboardTemplate command palette", () => {
 
     fireEvent.keyDown(window, { key: "k" });
     expect(
-      screen.queryByRole("dialog", { name: "Search SmoothUI" })
+      screen.queryByRole("dialog", { name: "Search SmoothUI" }),
     ).not.toBeInTheDocument();
 
     fireEvent.keyDown(window, { ctrlKey: true, key: "k" });
     expect(
-      await screen.findByRole("dialog", { name: "Search SmoothUI" })
+      await screen.findByRole("dialog", { name: "Search SmoothUI" }),
     ).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: "K", metaKey: true });
     await waitFor(() => {
       expect(
-        screen.queryByRole("dialog", { name: "Search SmoothUI" })
+        screen.queryByRole("dialog", { name: "Search SmoothUI" }),
       ).not.toBeInTheDocument();
     });
   });
@@ -220,19 +220,19 @@ describe("DashboardTemplate command palette", () => {
     });
     await user.type(within(palette).getByRole("combobox"), "zzzz");
     expect(
-      within(palette).getByText("Nothing matches that.")
+      within(palette).getByText("Nothing matches that."),
     ).toBeInTheDocument();
     await user.clear(within(palette).getByRole("combobox"));
 
     await user.click(
-      within(palette).getByRole("option", { name: "Switch to dark mode" })
+      within(palette).getByRole("option", { name: "Switch to dark mode" }),
     );
     expect(document.documentElement).toHaveClass("dark");
 
     fireEvent.keyDown(window, { ctrlKey: true, key: "k" });
     palette = await screen.findByRole("dialog", { name: "Search SmoothUI" });
     expect(
-      within(palette).getByRole("option", { name: "Switch to light mode" })
+      within(palette).getByRole("option", { name: "Switch to light mode" }),
     ).toBeInTheDocument();
     await user.click(within(palette).getByRole("option", { name: "Sign out" }));
     expect(onScreenChange).toHaveBeenLastCalledWith("sign-in");
@@ -254,7 +254,7 @@ describe("DashboardTemplate mobile drawer", () => {
 
     await user.keyboard("{Escape}");
     expect(
-      screen.queryByRole("dialog", { name: "Navigation" })
+      screen.queryByRole("dialog", { name: "Navigation" }),
     ).not.toBeInTheDocument();
     expect(opener).toHaveFocus();
   });
@@ -268,7 +268,7 @@ describe("DashboardTemplate mobile drawer", () => {
     await user.click(opener);
     let drawer = screen.getByRole("dialog", { name: "Navigation" });
     await user.click(
-      within(drawer).getByRole("button", { name: "Close navigation" })
+      within(drawer).getByRole("button", { name: "Close navigation" }),
     );
     expect(screen.queryByRole("dialog", { name: "Navigation" })).toBeNull();
 
@@ -295,7 +295,7 @@ describe("DashboardTemplate mobile drawer", () => {
     render(<DashboardTemplate />);
     await user.click(screen.getByRole("button", { name: "Search" }));
     expect(
-      await screen.findByRole("dialog", { name: "Search SmoothUI" })
+      await screen.findByRole("dialog", { name: "Search SmoothUI" }),
     ).toBeInTheDocument();
   });
 });

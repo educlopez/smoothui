@@ -36,7 +36,7 @@ function Sheet({
   const y = useTransform(progress, (value) => offset * (value * 43 + 3));
   const transform = useTransform(
     progress,
-    (value) => `rotateX(${12 + value * 28}deg) rotateZ(${-2 - value * 13}deg)`
+    (value) => `rotateX(${12 + value * 28}deg) rotateZ(${-2 - value * 13}deg)`,
   );
   const opacity = useTransform(progress, [0, 0.28, 0.7], [0, 0, 1]);
   return (
@@ -77,7 +77,7 @@ export default function AnatomyDeck({ parts, className }: AnatomyDeckProps) {
     <figure
       className={cn(
         "relative grid min-h-[20rem] w-full max-w-[29rem] place-items-center overflow-hidden px-3 pb-12",
-        className
+        className,
       )}
     >
       <div className="relative h-24 w-48 [perspective:690px]">

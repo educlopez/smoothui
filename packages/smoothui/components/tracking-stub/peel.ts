@@ -73,7 +73,7 @@ function area(points: Point[]) {
       points.reduce((sum, p, i) => {
         const q = points[(i + 1) % points.length];
         return sum + p.x * q.y - q.x * p.y;
-      }, 0)
+      }, 0),
     ) / 2
   );
 }
@@ -102,7 +102,7 @@ export function peel(delta: Point) {
 export function detachDistance(unit: Point) {
   return Math.max(
     ...STUB.map(
-      (p) => 2 * ((p.x - CORNER.x) * unit.x + (p.y - CORNER.y) * unit.y)
-    )
+      (p) => 2 * ((p.x - CORNER.x) * unit.x + (p.y - CORNER.y) * unit.y),
+    ),
   );
 }

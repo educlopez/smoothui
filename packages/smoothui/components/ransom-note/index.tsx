@@ -165,18 +165,18 @@ const RansomNote = ({
       const entranceOffsetX = randomInRange(
         rand,
         -entranceSpread,
-        entranceSpread
+        entranceSpread,
       );
       const entranceOffsetY = randomInRange(
         rand,
         -entranceSpread,
-        entranceSpread
+        entranceSpread,
       );
       const entranceRotation =
         randomInRange(
           rand,
           -ENTRANCE_ROTATION_VARIANCE,
-          ENTRANCE_ROTATION_VARIANCE
+          ENTRANCE_ROTATION_VARIANCE,
         ) * clampedIntensity;
       const skew = randomInRange(rand, -SKEW_MAX, SKEW_MAX) * clampedIntensity;
       const jitterRotation =
@@ -261,7 +261,7 @@ const RansomNote = ({
               className={cn(
                 "inline-block select-none whitespace-pre",
                 !scrap.isWhitespace &&
-                  "rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10"
+                  "rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10",
               )}
               initial={initial}
               // biome-ignore lint/suspicious/noArrayIndexKey: characters have no stable id

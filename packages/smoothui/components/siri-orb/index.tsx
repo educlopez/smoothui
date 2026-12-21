@@ -169,7 +169,7 @@ const OrbRenderer = ({
     if (value < SIZE_THRESHOLD_SMALL) {
       return Math.max(
         contrastAmount * CONTRAST_MULTIPLIER_FINAL,
-        CONTRAST_MIN_FINAL
+        CONTRAST_MIN_FINAL,
       ); // Reduced contrast for small sizes
     }
     return contrastAmount;
@@ -188,7 +188,7 @@ const OrbRenderer = ({
 
   const reactiveScale = useTransform(
     amplitudeValue,
-    (level) => stateMotion.scale + level * reactivity * AMPLITUDE_SCALE_GAIN
+    (level) => stateMotion.scale + level * reactivity * AMPLITUDE_SCALE_GAIN,
   );
 
   const loopDuration = shouldReduceMotion

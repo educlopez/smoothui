@@ -27,13 +27,13 @@ it("uses canonical source identities for every fictional demo avatar", () => {
   expect(somePeople(8, 60)).toHaveLength(8);
   expect(testimonialsWithPeople()).toHaveLength(10);
   expect(
-    testimonialsWithPeople().every((entry) => entry.quote !== "undefined")
+    testimonialsWithPeople().every((entry) => entry.quote !== "undefined"),
   ).toBe(true);
 });
 
 it("gives all blog posts catalog landscapes with cover variety", () => {
   const posts = readdirSync(
-    new URL("../apps/docs/content/blog", import.meta.url)
+    new URL("../apps/docs/content/blog", import.meta.url),
   ).filter((name) => name.endsWith(".mdx"));
   expect(Object.keys(blogArtworkIds)).toHaveLength(posts.length);
   expect(new Set(Object.values(blogArtworkIds)).size).toBe(8);
@@ -45,12 +45,10 @@ it("gives all blog posts catalog landscapes with cover variety", () => {
 });
 
 it("matches semantic tab and event imagery to their subjects", async () => {
-  const { PHOTO_TABS, INVITES } = await import(
-    "../apps/docs/examples/shared/demo-fixtures"
-  );
-  const { landscapes, events, sceneById } = await import(
-    "../packages/data/scenes"
-  );
+  const { PHOTO_TABS, INVITES } =
+    await import("../apps/docs/examples/shared/demo-fixtures");
+  const { landscapes, events, sceneById } =
+    await import("../packages/data/scenes");
   expect(landscapes).toHaveLength(31);
   expect(events).toHaveLength(4);
   expect(PHOTO_TABS.map((tab) => tab.name)).toEqual([
@@ -78,7 +76,7 @@ it("retired stock avatar paths cannot reappear in source consumers", async () =>
         check(path);
       } else if (entry.name.endsWith(".tsx") || entry.name.endsWith(".ts")) {
         expect(readFileSync(path, "utf8"), path).not.toContain(
-          "smoothui/people/"
+          "smoothui/people/",
         );
       }
     }
@@ -90,9 +88,8 @@ it("retired stock avatar paths cannot reappear in source consumers", async () =>
 });
 
 it("shares five new landscape subjects without relabeling real authors", async () => {
-  const { STACK_SCENES, METADATA_SCENE, METADATA_DETAILS } = await import(
-    "../apps/docs/examples/shared/demo-fixtures"
-  );
+  const { STACK_SCENES, METADATA_SCENE, METADATA_DETAILS } =
+    await import("../apps/docs/examples/shared/demo-fixtures");
   const { landscapes } = await import("../packages/data/scenes");
   expect(STACK_SCENES).toEqual([
     "volcanic-coast",

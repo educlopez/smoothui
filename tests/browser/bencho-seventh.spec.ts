@@ -98,7 +98,7 @@ test("bow slider has a separate ghost target and lands back on the rail", async 
   expect(Math.min(...clearance)).toBeGreaterThanOrEqual(-1);
   const launch = clearance.findIndex((distance) => distance > 14);
   const landing = clearance.findIndex(
-    (distance, index) => index > launch && distance < 2
+    (distance, index) => index > launch && distance < 2,
   );
   expect(launch).toBeGreaterThanOrEqual(0);
   expect(landing).toBeGreaterThan(launch);
@@ -115,7 +115,7 @@ test("the same document travels through four mounted folder levels", async ({
 }) => {
   await page.goto("/preview/folder-cascade");
   const source = await center(
-    page.getByRole("button", { name: "Move December.pdf" })
+    page.getByRole("button", { name: "Move December.pdf" }),
   );
   await page.mouse.move(source.x, source.y);
   await page.mouse.down();
@@ -128,7 +128,7 @@ test("the same document travels through four mounted folder levels", async ({
   }
   await page.mouse.up();
   await expect(
-    page.getByRole("status").filter({ hasText: "December.pdf moved" })
+    page.getByRole("status").filter({ hasText: "December.pdf moved" }),
   ).toContainText("Projects / Studio / 2026 / Invoices");
   await expect(page.locator("[data-folder-level]")).toHaveCount(0);
 });
@@ -146,14 +146,14 @@ test("route and progression previews hydrate in reduced motion", async ({
   await expect(page.locator("animateMotion")).toHaveCount(0);
   await page.goto("/preview/assembly-loader");
   await expect(
-    page.getByRole("status").filter({ hasText: "Assembling ideas" })
+    page.getByRole("status").filter({ hasText: "Assembling ideas" }),
   ).toHaveCount(1);
   await page.goto("/preview/ripple-mesh");
   await expect(page.locator("[data-ripple-mesh] output")).toHaveText("00 px");
   await page.goto("/preview/hinged-photo");
   await page.getByRole("button", { name: "Open photo" }).click();
   await expect(
-    page.getByRole("button", { name: "Close photo" })
+    page.getByRole("button", { name: "Close photo" }),
   ).toHaveAttribute("aria-expanded", "true");
   expect(errors).toEqual([]);
 });
@@ -171,7 +171,7 @@ test("the hinged leaf scrubs in both directions and returns after a cancelled cl
   await page.mouse.move(start.x - 72, start.y, { steps: 10 });
   await expect(leaf).toHaveAttribute(
     "style",
-    /rotateY\(-[56789]\d|rotateY\(-1[012]\d/
+    /rotateY\(-[56789]\d|rotateY\(-1[012]\d/,
   );
   await expect(frame).toHaveAttribute("aria-expanded", "false");
   await page.mouse.move(start.x - 122, start.y, { steps: 7 });
@@ -193,7 +193,7 @@ test("the hinged leaf scrubs in both directions and returns after a cancelled cl
   await expect(frame).toHaveAttribute("aria-expanded", "false");
   await expect(leaf).toHaveAttribute(
     "style",
-    /transform: none|rotateY\(0deg\)/
+    /transform: none|rotateY\(0deg\)/,
   );
 });
 

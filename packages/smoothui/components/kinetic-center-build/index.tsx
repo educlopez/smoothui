@@ -54,7 +54,7 @@ export default function KineticCenterBuild({
       buildTimers.push(
         setTimeout(() => {
           setWordCount(i + 1);
-        }, i * 430)
+        }, i * 430),
       );
     }
 
@@ -66,7 +66,7 @@ export default function KineticCenterBuild({
           setPhraseIndex((prev) => (prev + 1) % phrases.length);
           setWordCount(1);
           setExiting(false);
-        }, 260 + 220)
+        }, 260 + 220),
       );
     }, totalBuild + interval);
 

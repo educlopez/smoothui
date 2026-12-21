@@ -13,7 +13,7 @@ describe("CountryFlag", () => {
   it("looks up lowercase ISO codes and uses a text fallback for unknown codes", () => {
     const { container, rerender } = render(<CountryFlag code="es" />);
     expect(
-      container.querySelector('[data-country-flag="ES"] svg')
+      container.querySelector('[data-country-flag="ES"] svg'),
     ).toBeTruthy();
 
     rerender(<CountryFlag code="INVALID" />);
@@ -74,7 +74,7 @@ describe("CountryPicker", () => {
         onOpenChange={vi.fn()}
         onValueChange={vi.fn()}
         open
-      />
+      />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -87,7 +87,7 @@ describe("CountryPicker", () => {
         onOpenChange={vi.fn()}
         onValueChange={vi.fn()}
         open={false}
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -101,7 +101,7 @@ describe("CountryPicker", () => {
         onValueChange={vi.fn()}
         open
         recent={["US"]}
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -174,7 +174,7 @@ describe("CountryPicker interactions", () => {
       <CountryPickerHarness
         onOpenChange={onOpenChange}
         onValueChange={onValueChange}
-      />
+      />,
     );
 
     await user.click(screen.getByRole("button", { name: "Select country" }));

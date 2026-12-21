@@ -46,7 +46,7 @@ export default function FloatInput({
         className={cn(
           "peer focus-ring min-h-12 w-full rounded-lg border border-input bg-card px-3 text-base text-foreground outline-none placeholder:text-transparent focus:placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive md:text-sm",
           icon && "ps-10",
-          inputClassName
+          inputClassName,
         )}
         id={fieldId}
         onChange={(event) => {
@@ -70,7 +70,7 @@ export default function FloatInput({
         className={cn(
           "pointer-events-none absolute top-0 max-w-[calc(100%-1.5rem)] origin-left -translate-y-1/2 truncate rounded-sm bg-card px-1 text-muted-foreground text-xs transition-[translate,scale,color] duration-200 peer-placeholder-shown:translate-y-[calc(1.5rem-50%)] peer-placeholder-shown:scale-[1.16] peer-focus:-translate-y-1/2 peer-focus:scale-100 peer-focus:text-brand-ink peer-disabled:opacity-60 peer-aria-invalid:text-destructive motion-reduce:transition-none rtl:origin-right",
           icon ? "start-9 max-w-[calc(100%-3rem)]" : "start-2",
-          labelClassName
+          labelClassName,
         )}
         htmlFor={fieldId}
       >

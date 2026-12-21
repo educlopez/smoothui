@@ -44,13 +44,13 @@ function UnrollingCertificate({
   const [settled, setSettled] = useState(false);
   const reveal = useTransform(
     amount,
-    (value) => `inset(0 ${100 - 100 * value}% 0 0)`
+    (value) => `inset(0 ${100 - 100 * value}% 0 0)`,
   );
   const front = useTransform(amount, (value) => `${100 * value}%`);
   const rollScale = useTransform(
     amount,
     [0, 0.45, 0.85, 1],
-    [1.12, 0.98, 0.74, 0.05]
+    [1.12, 0.98, 0.74, 0.05],
   );
   const rollOpacity = useTransform(amount, [0, 0.055, 0.87, 1], [0, 1, 1, 0]);
 
@@ -73,7 +73,7 @@ function UnrollingCertificate({
     <div
       className={cn(
         "relative isolate w-full max-w-[43rem] [--certificate-paper:color-mix(in_oklch,var(--color-card)_87%,var(--color-muted))]",
-        className
+        className,
       )}
       data-certificate-state={settled ? "settled" : "unrolling"}
     >

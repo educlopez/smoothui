@@ -58,7 +58,7 @@ const REVENUE: SunburstNode = {
 
 const { arcs: ARCS } = buildArcs(REVENUE);
 const BRANCH_ROLES = (REVENUE.children ?? []).map((_, index) =>
-  paletteColor(index)
+  paletteColor(index),
 );
 const BRANCH_PATTERNS: PatternPresetName[] = [
   "diagonal-up",

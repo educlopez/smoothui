@@ -29,7 +29,7 @@ function write(path: string, value: unknown) {
 function slugsFromMeta(metas: (string | undefined)[]) {
   return metas
     .flatMap((meta) =>
-      meta ? (JSON.parse(meta) as { pages: string[] }).pages : []
+      meta ? (JSON.parse(meta) as { pages: string[] }).pages : [],
     )
     .filter((slug) => slug !== "index" && slugPattern.test(slug))
     .sort(alphabetical);
@@ -47,7 +47,7 @@ function ledger(value: string | undefined): Record<string, string[]> {
 
 function snapshot(previousMain: string): CatalogueBaseline {
   const slugs = slugsFromMeta(
-    metaPaths.map((path) => atRevision(previousMain, path))
+    metaPaths.map((path) => atRevision(previousMain, path)),
   );
   if (!slugs.length) {
     throw new Error("The published catalogue is empty; refusing to rotate.");
@@ -65,7 +65,7 @@ function rotate() {
   const baseline = snapshot(previousMain);
   write(baselineFile, baseline);
   process.stdout.write(
-    `Captured ${baseline.slugs.length} components from origin/main (${previousMain.slice(0, 8)}).\n`
+    `Captured ${baseline.slugs.length} components from origin/main (${previousMain.slice(0, 8)}).\n`,
   );
 }
 
@@ -73,7 +73,7 @@ function verify(
   base: string,
   branch: string,
   current: string[],
-  updates: Record<string, string[]>
+  updates: Record<string, string[]>,
 ) {
   const previous = ledger(atRevision(base, updatesFile));
   for (const [id, slugs] of Object.entries(previous)) {
@@ -91,7 +91,7 @@ function verify(
       )
     ) {
       throw new Error(
-        `Invalid new update entry: ${id}. Use catalogue:badges mark with current slugs.`
+        `Invalid new update entry: ${id}. Use catalogue:badges mark with current slugs.`,
       );
     }
   }
@@ -100,7 +100,7 @@ function verify(
   }
   const old = atRevision(base, baselineFile);
   const next = JSON.parse(
-    readFileSync(resolve(root, baselineFile), "utf8")
+    readFileSync(resolve(root, baselineFile), "utf8"),
   ) as CatalogueBaseline;
   if (old && JSON.stringify(JSON.parse(old)) === JSON.stringify(next)) {
     return;
@@ -108,7 +108,7 @@ function verify(
   const expected = snapshot(git("rev-parse", "--verify", `${base}^{commit}`));
   if (JSON.stringify(expected) !== JSON.stringify(next)) {
     throw new Error(
-      "Catalogue rotation is stale. Fetch origin/main, rerun catalogue:badges rotate and commit the new snapshot."
+      "Catalogue rotation is stale. Fetch origin/main, rerun catalogue:badges rotate and commit the new snapshot.",
     );
   }
 }
@@ -117,7 +117,7 @@ function mark(
   id: string | undefined,
   slugs: string[],
   current: string[],
-  updates: Record<string, string[]>
+  updates: Record<string, string[]>,
 ) {
   if (!(id && slugPattern.test(id) && slugs.length)) {
     throw new Error("Pass a unique change id and at least one component slug.");
@@ -145,7 +145,7 @@ function main() {
     return;
   }
   const current = slugsFromMeta(
-    metaPaths.map((path) => readFileSync(resolve(root, path), "utf8"))
+    metaPaths.map((path) => readFileSync(resolve(root, path), "utf8")),
   );
   const updates = ledger(readFileSync(resolve(root, updatesFile), "utf8"));
   if (command === "verify" && id && slugs.length === 1) {
@@ -158,11 +158,11 @@ function main() {
   }
   if (command !== "status" || id) {
     throw new Error(
-      "Usage: pnpm catalogue:badges mark <id> <slug...> | status | rotate"
+      "Usage: pnpm catalogue:badges mark <id> <slug...> | status | rotate",
     );
   }
   const baseline = JSON.parse(
-    readFileSync(resolve(root, baselineFile), "utf8")
+    readFileSync(resolve(root, baselineFile), "utf8"),
   ) as CatalogueBaseline;
   const badge = createCatalogueBadges(baseline, updates, COMPONENT_RENAMES);
   for (const slug of current) {

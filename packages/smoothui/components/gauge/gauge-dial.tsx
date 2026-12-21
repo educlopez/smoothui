@@ -180,7 +180,7 @@ export interface GaugeDialModel {
 /** A blend of two roles at `t` (0 → first, 1 → second), still following the theme. */
 export function gaugeGradientColor(
   [from, to]: [ChartColor, ChartColor],
-  t: number
+  t: number,
 ): string {
   const p = Math.round(Math.min(1, Math.max(0, t)) * 100);
   return `color-mix(in oklab, ${chartColorVar(to)} ${p}%, ${chartColorVar(from)})`;
@@ -189,7 +189,7 @@ export function gaugeGradientColor(
 /** The colour of the zone holding `position` (0–100); later zones win. */
 export function gaugeZoneAt(
   zones: GaugeZone[] | undefined,
-  position: number
+  position: number,
 ): GaugeZone | undefined {
   if (!zones) {
     return;
@@ -316,7 +316,7 @@ export function gaugeNotchFill(notch: {
 
 /** The ruler's label options from its `labels` shorthand. */
 function rulerLabelOptions(
-  labels: GaugeRulerOptions["labels"]
+  labels: GaugeRulerOptions["labels"],
 ): GaugeRulerLabelOptions | undefined {
   if (labels === true || labels === "majors") {
     return { show: "majors" };
@@ -412,7 +412,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
           notchArc({
             corner: Math.min(
               model.notchCornerRadius,
-              (r.trackOuter - r.trackInner) / 2
+              (r.trackOuter - r.trackInner) / 2,
             ),
             end: (center + width / 2) * DEG,
             inner: r.trackInner,
@@ -437,7 +437,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
         litNotches.push(
           <g key={`g${i}`} fill={fill}>
             {shape}
-          </g>
+          </g>,
         );
       }
     }
@@ -449,7 +449,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
     solidActiveStroke = model.fill;
   } else if (zoneFill) {
     solidActiveStroke = chartColorVar(
-      gaugeZoneAt(model.zones, shown)?.color ?? model.activeFill ?? "chart-1"
+      gaugeZoneAt(model.zones, shown)?.color ?? model.activeFill ?? "chart-1",
     );
   } else if (model.useGradient) {
     solidActiveStroke = `url(#${id}-solid-gradient)`;
@@ -478,7 +478,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
       const a = polarToCartesian(angle, base);
       const b = polarToCartesian(
         angle,
-        outside ? base + length : base - length
+        outside ? base + length : base - length,
       );
       const active =
         (ruler.highlightActive ?? true) && fraction * 100 <= shown + 1e-6;
@@ -494,7 +494,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
           strokeOpacity={rulerTickOpacity(active, major) * model.trackIn}
           strokeWidth={major ? 1.5 : 1}
           strokeLinecap="round"
-        />
+        />,
       );
       const labelled =
         labelOptions &&
@@ -522,7 +522,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
             className="text-xs tabular-nums"
           >
             {writeLabel(labelMin + fraction * (labelMax - labelMin))}
-          </text>
+          </text>,
         );
       }
     }
@@ -536,7 +536,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
     r.innerLimit - (model.arcStyle === "none" ? 0 : 0.01 * size);
   const sectorInner = Math.max(
     discRadius,
-    (sector?.innerRadius ?? 0) * sectorOuter
+    (sector?.innerRadius ?? 0) * sectorOuter,
   );
   const sectorPaint = chartColorVar(sector?.color ?? "chart-1");
   const sectorOpacity = sector?.opacity ?? 0.85;
@@ -554,11 +554,11 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
               sectorInner,
               sectorOuter,
               start + i * step,
-              start + (i + 1) * step + step * 0.02
+              start + (i + 1) * step + step * 0.02,
             )}
             fill={sectorPaint}
             fillOpacity={sectorOpacity * ((i + 1) / slices) ** 1.4}
-          />
+          />,
         );
       }
     } else {
@@ -571,11 +571,15 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
             gradient === "radial" ? `url(#${id}-sector-radial)` : sectorPaint
           }
           fillOpacity={gradient === "radial" ? 1 : sectorOpacity}
-        />
+        />,
       );
       if (sector.pattern) {
         sectorNodes.push(
-          <path key="p" d={d} fill={chartPatternFill(`${id}-sector-pattern`)} />
+          <path
+            key="p"
+            d={d}
+            fill={chartPatternFill(`${id}-sector-pattern`)}
+          />,
         );
       }
     }
@@ -597,7 +601,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
       }
       const count = Math.max(
         2,
-        Math.floor((radius * Math.abs(sweep) * DEG) / spacing)
+        Math.floor((radius * Math.abs(sweep) * DEG) / spacing),
       );
       const fade = dots.fadeInward === false ? 1 : 1 - (k / rings) * 0.6;
       for (let j = 0; j <= count; j += 1) {
@@ -616,7 +620,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
               (lit ? (dots.litOpacity ?? 0.9) : (dots.dimOpacity ?? 0.12)) *
               fade
             }
-          />
+          />,
         );
       }
     }
@@ -779,7 +783,7 @@ export function GaugeDial({ model }: { model: GaugeDialModel }) {
                 r.zoneInner,
                 r.zoneOuter,
                 angleAt(Math.min(z.from, z.to)),
-                angleAt(Math.max(z.from, z.to))
+                angleAt(Math.max(z.from, z.to)),
               )}
               fill={chartColorVar(z.color)}
               fillOpacity={0.85 * model.trackIn}

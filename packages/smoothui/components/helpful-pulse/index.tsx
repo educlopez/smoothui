@@ -72,7 +72,7 @@ export default function HelpfulPulse({
       {...props}
       className={cn(
         "flex w-full max-w-xs flex-col items-center gap-2",
-        className
+        className,
       )}
     >
       <p className="font-medium text-foreground text-sm" role="status">
@@ -150,7 +150,7 @@ export default function HelpfulPulse({
               aria-label="Change vote"
               className={cn(
                 BUTTON,
-                "bg-primary text-primary-foreground hover:bg-muted"
+                "bg-primary text-primary-foreground hover:bg-muted",
               )}
               onClick={() => choose(null)}
               type="button"
@@ -177,7 +177,7 @@ export default function HelpfulPulse({
               aria-label="Send comment"
               className={cn(
                 BUTTON,
-                "bg-brand text-on-brand disabled:bg-transparent disabled:text-muted-foreground"
+                "bg-brand text-on-brand disabled:bg-transparent disabled:text-muted-foreground",
               )}
               disabled={!text}
               type="submit"

@@ -37,7 +37,7 @@ function barPath(
   width: number,
   y: number,
   y0: number,
-  radius: number
+  radius: number,
 ): string {
   const top = Math.min(y, y0);
   const height = Math.abs(y0 - y);
@@ -111,7 +111,7 @@ function SeriesBarImpl({
   const slot = React.useMemo(() => {
     const xs = [
       ...new Set(
-        chart.data.map((_, i) => chart.categoryAt(i)).filter(Number.isFinite)
+        chart.data.map((_, i) => chart.categoryAt(i)).filter(Number.isFinite),
       ),
     ].sort((a, b) => a - b);
     let gap = Number.POSITIVE_INFINITY;
@@ -130,8 +130,8 @@ function SeriesBarImpl({
     layout.barSize ??
       Math.min(
         layout.maxBarSize ?? Number.POSITIVE_INFINITY,
-        available / slotted
-      )
+        available / slotted,
+      ),
   );
   const groupWidth = width * slotted + layout.barGap * (slotted - 1);
   const grow = animate ? chart.revealProgress : 1;

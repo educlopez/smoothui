@@ -20,7 +20,7 @@ function fixture() {
     fillStyle: "",
     getImageData: vi.fn(() => ({
       data: new Uint8ClampedArray(
-        Array.from({ length: 64 }).flatMap(() => [12, 118, 230, 255])
+        Array.from({ length: 64 }).flatMap(() => [12, 118, 230, 255]),
       ),
     })),
     globalAlpha: 1,
@@ -32,12 +32,12 @@ function fixture() {
     setTransform: vi.fn(),
   };
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
-    context as unknown as CanvasRenderingContext2D
+    context as unknown as CanvasRenderingContext2D,
   );
   const frames: FrameRequestCallback[] = [];
   vi.spyOn(performance, "now").mockReturnValue(0);
   vi.stubGlobal("requestAnimationFrame", (draw: FrameRequestCallback) =>
-    frames.push(draw)
+    frames.push(draw),
   );
   const cancel = vi.fn();
   vi.stubGlobal("cancelAnimationFrame", cancel);

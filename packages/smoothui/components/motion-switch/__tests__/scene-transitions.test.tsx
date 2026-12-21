@@ -26,11 +26,11 @@ describe("two-state transitions", () => {
             alt="Cover"
             effect={effect}
             caption="Album"
-          />
+          />,
         );
       expect(view(false)).not.toBe(view(true));
       expect(view(true)).toContain("/art.webp");
-    }
+    },
   );
   it.each(Object.keys(photoEffects) as (keyof typeof photoEffects)[])(
     "preserves the photo frame and tile count for %s",
@@ -43,13 +43,13 @@ describe("two-state transitions", () => {
           first="/dawn.webp"
           second="/dusk.webp"
           alt="Dawn"
-        />
+        />,
       );
       expect(screen.getByRole("img", { name: "Dawn" }).children).toHaveLength(
-        1 + x * y
+        1 + x * y,
       );
       expect(container.innerHTML).toContain("/dusk.webp");
-    }
+    },
   );
   it.each(typeEffects)(
     "keeps one accessible string and one glyph per grapheme for %s",
@@ -66,27 +66,27 @@ describe("two-state transitions", () => {
       const text = container.querySelector(".sr-only");
       expect(text?.textContent).toBe("e\u0301");
       expect(container.querySelector("[aria-hidden]")?.children).toHaveLength(
-        1
+        1,
       );
       rerender(view(true));
       expect(text?.textContent).toBe("OK");
       rerender(view(false));
       expect(text?.textContent).toBe("e\u0301");
-    }
+    },
   );
   it.each(symbolEffects)(
     "keeps %s decorative and does not play an accent on mount",
     (effect) => {
       const { container } = render(
-        <SymbolTransition active first="A" second="B" effect={effect} />
+        <SymbolTransition active first="A" second="B" effect={effect} />,
       );
       expect(container.firstElementChild).toHaveAttribute(
         "aria-hidden",
-        "true"
+        "true",
       );
       expect(container.firstElementChild?.children).toHaveLength(2);
       expect(screen.getByText("A")).toHaveAttribute("inert");
-    }
+    },
   );
   it.each(stackEffects)("retains layer identity when %s reverses", (effect) => {
     const view = (active: boolean) => (
@@ -103,7 +103,7 @@ describe("two-state transitions", () => {
     rerender(view(false));
     expect(screen.getByText("one")).toBe(first);
     expect(
-      screen.getByRole("img", { name: "Collection" }).children
+      screen.getByRole("img", { name: "Collection" }).children,
     ).toHaveLength(3);
   });
 });

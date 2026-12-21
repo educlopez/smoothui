@@ -59,7 +59,7 @@ export function CategoryPicker({
   const groups = [
     {
       items: categories.filter(
-        (c) => !(effects.has(c) || c.startsWith("AI ·"))
+        (c) => !(effects.has(c) || c.startsWith("AI ·")),
       ),
       title: "Product UI",
     },
@@ -101,7 +101,7 @@ export function CategoryPicker({
               type="button"
               className={cn(
                 button,
-                "ml-auto flex border border-border text-foreground data-[state=open]:bg-muted"
+                "ml-auto flex border border-border text-foreground data-[state=open]:bg-muted",
               )}
             >
               <span className="@sm:hidden">{active ?? "Categories"}</span>

@@ -12,7 +12,7 @@ const CONSTANT = /^[A-Z][A-Z0-9_]*$/;
  * of them; `overrides` replace a method's implementation (return null to make a step fail).
  */
 export function createGlStub(
-  overrides: Record<string, (...args: unknown[]) => unknown> = {}
+  overrides: Record<string, (...args: unknown[]) => unknown> = {},
 ): GlStub {
   const loseContext = vi.fn();
   const methods = new Map<string, Mock>();

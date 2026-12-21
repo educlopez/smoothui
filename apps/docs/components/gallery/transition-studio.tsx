@@ -133,7 +133,7 @@ export function TransitionStudio() {
               "focus-ring state-transition min-h-10 rounded-lg px-3 text-sm capitalize outline-none",
               preset === name
                 ? "bg-foreground text-background"
-                : "text-muted-foreground hover:bg-muted"
+                : "text-muted-foreground hover:bg-muted",
             )}
           >
             {name}

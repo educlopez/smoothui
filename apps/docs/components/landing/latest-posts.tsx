@@ -15,7 +15,7 @@ export async function LatestPosts() {
     .sort(
       (a, b) =>
         new Date(b.data.date as string).getTime() -
-        new Date(a.data.date as string).getTime()
+        new Date(a.data.date as string).getTime(),
     )
     .slice(0, 4);
 
@@ -27,7 +27,7 @@ export async function LatestPosts() {
     posts.map(async (post) => ({
       post,
       readingTime: getReadingTime(await post.data.getText("processed")),
-    }))
+    })),
   );
 
   return (

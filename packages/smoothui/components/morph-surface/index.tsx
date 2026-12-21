@@ -64,7 +64,7 @@ export function MorphSurface() {
       showFeedback,
       success,
     }),
-    [showFeedback, success, openFeedback, closeFeedback]
+    [showFeedback, success, openFeedback, closeFeedback],
   );
 
   return (
@@ -88,7 +88,7 @@ export function MorphSurface() {
               }
         }
         className={cx(
-          "relative bottom-8 z-3 flex flex-col items-center overflow-hidden border bg-background max-sm:bottom-5"
+          "relative bottom-8 z-3 flex flex-col items-center overflow-hidden border bg-background max-sm:bottom-5",
         )}
         data-footer
         initial={false}
@@ -298,7 +298,7 @@ function Kbd({
     <kbd
       className={cx(
         "flex h-6 w-fit items-center justify-center rounded-sm border bg-primary px-[6px] font-sans text-foreground",
-        className
+        className,
       )}
     >
       {children}

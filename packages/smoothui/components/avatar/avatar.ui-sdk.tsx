@@ -120,7 +120,7 @@ export const AvatarRoot = ({ className, size, ...props }: AvatarRootProps) => {
         className={cn(
           "relative inline-flex shrink-0 select-none items-center justify-center align-middle",
           SIZE_CLASS[resolved],
-          className
+          className,
         )}
         data-size={resolved}
         data-slot="avatar"
@@ -134,7 +134,7 @@ export const AvatarImage = ({ className, ...props }: AvatarImageProps) => (
   <AvatarPrimitiveImage
     className={cn(
       "aspect-square size-full rounded-full object-cover transition-opacity duration-200 ease-out data-[starting-style]:opacity-0 motion-reduce:transition-none",
-      className
+      className,
     )}
     data-slot="avatar-image"
     {...props}
@@ -148,7 +148,7 @@ export const AvatarFallback = ({
   <AvatarPrimitiveFallback
     className={cn(
       "flex size-full items-center justify-center rounded-full bg-foreground/10 font-medium text-muted-foreground uppercase ring-1 ring-foreground/10 ring-inset",
-      className
+      className,
     )}
     data-slot="avatar-fallback"
     {...props}
@@ -166,7 +166,7 @@ export const AvatarStatus = ({ className, status }: AvatarStatusProps) => {
         "absolute right-0 bottom-0 rounded-full ring-2 ring-background",
         STATUS_DOT_SIZE[size],
         STATUS_COLOR[status],
-        className
+        className,
       )}
       data-slot="avatar-status"
       data-status={status}
@@ -188,7 +188,7 @@ export const AvatarGroupOverflow = ({
       className={cn(
         "inline-flex shrink-0 select-none items-center justify-center rounded-full bg-foreground/10 font-medium text-muted-foreground tabular-nums ring-1 ring-foreground/10 ring-inset",
         SIZE_CLASS[group.size ?? "md"],
-        className
+        className,
       )}
       data-slot="avatar-group-overflow"
       role="img"
@@ -220,7 +220,7 @@ export const AvatarGroup = ({
         className={cn(
           "flex min-w-0 items-center -space-x-2",
           GROUP_RING,
-          className
+          className,
         )}
         data-slot="avatar-group"
         role="group"
@@ -234,7 +234,7 @@ export const AvatarGroup = ({
 
 /**
  * SmoothUI Avatar — UI SDK edition.
- * Same public props as the Radix twin; headless via `@base-ui/react/avatar`.
+ * Same public props as the Radix twin; headless via `@ui-sdk/react/avatar`.
  * Convenience API: `src` + `fallback` (+ optional `status`); use the compound
  * parts for custom layouts.
  */

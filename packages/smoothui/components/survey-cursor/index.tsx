@@ -16,7 +16,7 @@ export default function SurveyCursor({
 }: SurveyCursorProps) {
   const { x, y, opacity, plane, coords } = usePointerPlane(
     resting,
-    useReducedMotion()
+    useReducedMotion(),
   );
   return (
     <div

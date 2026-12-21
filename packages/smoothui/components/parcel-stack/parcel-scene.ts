@@ -47,7 +47,7 @@ export function mountParcels(
     mark: ParcelMark | false;
     rows: ParcelRows;
   },
-  unavailable: () => void
+  unavailable: () => void,
 ) {
   const { cartonColor, mark, rows } = options;
   const stackCenter = rows.length * 0.4525;
@@ -103,12 +103,12 @@ export function mountParcels(
   world.createCollider(
     RAPIER.ColliderDesc.cuboid(8, 0.18, 0.77)
       .setTranslation(0, -0.18, -0.12)
-      .setFriction(0.78)
+      .setFriction(0.78),
   );
   world.createCollider(
     RAPIER.ColliderDesc.cuboid(8, 8, 0.12)
       .setTranslation(0, 3, -0.85)
-      .setFriction(0.34)
+      .setFriction(0.34),
   );
   const art = parcelArt(cartonColor);
   const geometry = new RoundedBoxGeometry(EDGE, EDGE, EDGE, 2, 0.025);
@@ -157,14 +157,14 @@ export function mountParcels(
           .setTranslation(x, y, z)
           .setAngularDamping(0.34)
           .setLinearDamping(0.19)
-          .setCcdEnabled(true)
+          .setCcdEnabled(true),
       );
       world.createCollider(
         RAPIER.ColliderDesc.cuboid(HALF, HALF, HALF)
           .setDensity(1)
           .setFriction(0.68)
           .setRestitution(0.16),
-        body
+        body,
       );
       const pose = { x, y, z };
       return {
@@ -177,7 +177,7 @@ export function mountParcels(
         spawned: false,
         velocityY: 0,
       };
-    })
+    }),
   );
   const meshes = cubes.map(({ mesh }) => mesh);
   const lookup = new Map(cubes.map((box) => [box.mesh.id, box]));
@@ -212,7 +212,7 @@ export function mountParcels(
     blinkTimer = window.setTimeout(
       () => {
         const visible = cubes.filter(
-          ({ mascot, mesh }) => mascot && mesh.visible
+          ({ mascot, mesh }) => mascot && mesh.visible,
         );
         if (visible.length) {
           visible[blinkIndex % visible.length].mascot?.blink(performance.now());
@@ -221,7 +221,7 @@ export function mountParcels(
         }
         scheduleBlink();
       },
-      3300 + Math.random() * 1400
+      3300 + Math.random() * 1400,
     );
   }
 
@@ -268,7 +268,7 @@ export function mountParcels(
       mascotActive ||
       cubes.some(
         ({ spawned, mesh, body }) =>
-          !spawned || (mesh.visible && !body.isSleeping())
+          !spawned || (mesh.visible && !body.isSleeping()),
       )
     ) {
       previousFrame = now;
@@ -298,7 +298,7 @@ export function mountParcels(
           : (((box.column + box.row) % 3) - 1) * 0.035;
       box.body.setRotation(
         { w: Math.cos(yaw / 2), x: 0, y: Math.sin(yaw / 2), z: 0 },
-        true
+        true,
       );
     }
     queue();
@@ -309,7 +309,7 @@ export function mountParcels(
   const hit = (x: number, y: number, rect: DOMRect) => {
     ndc.set(
       ((x - rect.left) / rect.width) * 2 - 1,
-      1 - ((y - rect.top) / rect.height) * 2
+      1 - ((y - rect.top) / rect.height) * 2,
     );
     ray.setFromCamera(ndc, camera);
     return ray
@@ -331,7 +331,7 @@ export function mountParcels(
     if (gazing && point) {
       gazing.gaze(
         Math.max(-21, Math.min(21, point.x * 55)),
-        Math.max(-13, Math.min(13, -point.y * 32))
+        Math.max(-13, Math.min(13, -point.y * 32)),
       );
       queue();
     }
@@ -366,7 +366,7 @@ export function mountParcels(
       const p = hit(
         previous.x + (dx * i) / reach,
         previous.y + (dy * i) / reach,
-        rect
+        rect,
       );
       if (!p || moved.has(p.object.id)) {
         continue;
@@ -385,7 +385,7 @@ export function mountParcels(
           z: impulse * 0.66,
         },
         p.point,
-        true
+        true,
       );
       queue();
     }
@@ -420,7 +420,7 @@ export function mountParcels(
     const aspect = Math.max(0.2, rect.width / Math.max(1, rect.height));
     const height = Math.max(
       rows.length * EDGE + 1.1,
-      ((rows[0]?.length ?? 0) * EDGE + 1.27) / aspect
+      ((rows[0]?.length ?? 0) * EDGE + 1.27) / aspect,
     );
     camera.top = height / 2;
     camera.bottom = -height / 2;

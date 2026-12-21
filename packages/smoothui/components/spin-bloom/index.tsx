@@ -95,7 +95,7 @@ export default function SpinBloom({
       type="button"
       className={cn(
         "focus-ring aspect-square w-72 max-w-full cursor-grab touch-none select-none rounded-full text-brand outline-none active:cursor-grabbing",
-        className
+        className,
       )}
       onPointerDown={(e) => {
         onPointerDown?.(e);
@@ -128,8 +128,8 @@ export default function SpinBloom({
           -20,
           Math.min(
             20,
-            (Math.atan2(Math.sin(diff), Math.cos(diff)) * 180) / Math.PI
-          )
+            (Math.atan2(Math.sin(diff), Math.cos(diff)) * 180) / Math.PI,
+          ),
         );
         state.speed =
           0.55 * state.speed +

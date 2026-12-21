@@ -73,9 +73,9 @@ export const GanttLabels = Object.assign(
       typeof props.width === "number" ? props.width : DEFAULT_LABELS_WIDTH,
     ganttRegion: (props: Record<string, unknown>) =>
       props.title ? ({ height: 28, region: "axis-top" } as const) : null,
-  }
+  },
 ) as (<T = Record<string, unknown>>(
-  props: GanttLabelsProps<T>
+  props: GanttLabelsProps<T>,
 ) => React.ReactNode) & {
   ganttLabelsWidth: (props: Record<string, unknown>) => number;
 };
@@ -119,7 +119,7 @@ function GanttHeaderImpl({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="gantt-header"
       className={cn(
         "flex flex-wrap items-center justify-between gap-3",
-        className
+        className,
       )}
     />
   );
@@ -128,11 +128,10 @@ function GanttHeaderImpl({ className, ...props }: React.ComponentProps<"div">) {
 /** A toolbar row above the chart: a title, the scale toggle, a legend. */
 export const GanttHeader = ganttPart(GanttHeaderImpl);
 
-export interface GanttScaleToggleProps
-  extends Omit<
-    React.ComponentProps<"div">,
-    "defaultValue" | "onChange" | "children" | "role"
-  > {
+export interface GanttScaleToggleProps extends Omit<
+  React.ComponentProps<"div">,
+  "defaultValue" | "onChange" | "children" | "role"
+> {
   /** Text of each scale. Defaults to the default labels. */
   formatLabel?: (scale: GanttScaleName) => string;
   /** Called with the picked scale. Defaults to the chart's `setScale`. */
@@ -188,7 +187,7 @@ function GanttScaleToggleImpl({
       {...props}
       className={cn(
         "inline-flex items-center gap-0.5 rounded-full bg-muted p-0.5",
-        className
+        className,
       )}
       data-slot="gantt-scale-toggle"
       onKeyDown={onKeyDown}
@@ -203,7 +202,7 @@ function GanttScaleToggleImpl({
               "focus-ring state-transition relative inline-flex h-7 items-center rounded-full px-3 font-medium text-xs outline-none after:absolute after:inset-x-0 after:-inset-y-1.5",
               checked
                 ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
             key={scale}
             onClick={() => change?.(scale)}

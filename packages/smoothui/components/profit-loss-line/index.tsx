@@ -109,7 +109,7 @@ function ProfitLossLineImpl({
       ? areaPath(
           points.map((p) => ({ ...p, y0: baselineY })),
           curveFn,
-          true
+          true,
         )
       : "";
   const fade = resolveFadeEdges(fadeEdges);
@@ -268,8 +268,10 @@ export const ProfitLossLine = withChartRole(ProfitLossLineImpl, {
   stackable: false,
 });
 
-export interface ProfitLossLegendProps
-  extends Omit<React.ComponentProps<"ul">, "children"> {
+export interface ProfitLossLegendProps extends Omit<
+  React.ComponentProps<"ul">,
+  "children"
+> {
   /** Horizontal alignment. Defaults to `start`. */
   align?: "start" | "center" | "end";
   /** Hovered item when controlled: 0 profit, 1 loss. */
@@ -322,7 +324,7 @@ function ProfitLossLegendImpl({
       className={cn(
         "flex flex-wrap items-center gap-4 text-muted-foreground text-xs",
         ALIGN[align],
-        className
+        className,
       )}
     >
       {items.map((item, i) => (
@@ -331,7 +333,7 @@ function ProfitLossLegendImpl({
           data-hovered={current === i || undefined}
           className={cn(
             "inline-flex items-center gap-1.5 transition-opacity duration-150 ease-out motion-reduce:transition-none",
-            current !== null && current !== i && "opacity-50"
+            current !== null && current !== i && "opacity-50",
           )}
           onPointerEnter={() => set(i as 0 | 1)}
           onPointerLeave={() => set(null)}

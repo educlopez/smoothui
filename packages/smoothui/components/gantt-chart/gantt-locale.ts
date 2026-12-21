@@ -40,13 +40,13 @@ function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
 /** One callback ref that writes the node to both refs. */
 export function useMergedRefs<T>(
   a: React.Ref<T> | undefined,
-  b: React.Ref<T> | undefined
+  b: React.Ref<T> | undefined,
 ): React.RefCallback<T> {
   return useCallback(
     (node: T | null) => {
       assignRef(a, node);
       assignRef(b, node);
     },
-    [a, b]
+    [a, b],
   );
 }

@@ -30,8 +30,10 @@ const ROW_GAP = 2;
 
 const VALUE_CLASS = "font-semibold text-foreground tabular-nums leading-[1.15]";
 
-export interface ChartCenterStatProps
-  extends Omit<ComponentProps<"div">, "children" | "title"> {
+export interface ChartCenterStatProps extends Omit<
+  ComponentProps<"div">,
+  "children" | "title"
+> {
   /** Small element above the text, such as an icon. */
   adornment?: ReactNode;
   /** Custom content in place of the value and label. It gets the box and its container units, without the fit. */
@@ -107,7 +109,7 @@ export function ChartCenterStat({
         ref.current = node;
       }
     },
-    [ref]
+    [ref],
   );
   const labelRef = useRef<HTMLSpanElement>(null);
   const adornmentRef = useRef<HTMLSpanElement>(null);
@@ -144,8 +146,8 @@ export function ChartCenterStat({
       Math.min(
         maxFontSize,
         (box.clientHeight - reserved) / LINE_HEIGHT,
-        Math.max(CSS_FLOOR, (VALUE_CQW / 100) * width)
-      )
+        Math.max(CSS_FLOOR, (VALUE_CQW / 100) * width),
+      ),
     );
     const limit = width * SAFETY;
     // The hidden copy is absolutely placed, so resizing it reflows nothing else.
@@ -194,7 +196,7 @@ export function ChartCenterStat({
       prev.truncated === next.truncated &&
       prev.fontSize === fontSize
         ? prev
-        : { ...next, fontSize, key }
+        : { ...next, fontSize, key },
     );
   }, [active, floor, maxFontSize, key]);
 
@@ -250,7 +252,7 @@ export function ChartCenterStat({
         data-slot="chart-center-stat-label"
         className={cn(
           "block @max-[32px]:hidden max-w-full shrink-0 truncate text-[clamp(0.625rem,9cqw,0.75rem)] text-muted-foreground leading-tight",
-          labelClassName
+          labelClassName,
         )}
       >
         {label}
@@ -265,7 +267,7 @@ export function ChartCenterStat({
       className={cn(
         "@container relative flex shrink-0 flex-col items-center justify-center gap-0.5 text-center",
         !custom && "overflow-hidden",
-        className
+        className,
       )}
       style={{ height: side, width: side, ...style }}
     >
@@ -293,7 +295,7 @@ export function ChartCenterStat({
                   VALUE_CLASS,
                   // Below one legible line the value is left to the accessible text.
                   "block @max-[12px]:hidden max-w-full shrink-0 truncate",
-                  valueClassName
+                  valueClassName,
                 )}
                 style={{ fontSize: valueSize }}
               >
@@ -311,7 +313,7 @@ export function ChartCenterStat({
                 className={cn(
                   VALUE_CLASS,
                   valueClassName,
-                  "pointer-events-none invisible absolute top-0 left-0 w-max max-w-none whitespace-nowrap"
+                  "pointer-events-none invisible absolute top-0 left-0 w-max max-w-none whitespace-nowrap",
                 )}
                 style={{ fontSize: MEASURE_SIZE }}
               >
@@ -324,7 +326,7 @@ export function ChartCenterStat({
                   className={cn(
                     VALUE_CLASS,
                     valueClassName,
-                    "pointer-events-none invisible absolute top-0 left-0 w-max max-w-none whitespace-nowrap"
+                    "pointer-events-none invisible absolute top-0 left-0 w-max max-w-none whitespace-nowrap",
                   )}
                   style={{ fontSize: MEASURE_SIZE }}
                 >

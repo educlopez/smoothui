@@ -32,11 +32,11 @@ function renderer() {
     useProgram: vi.fn(),
   };
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(((
-    kind: string
+    kind: string,
   ) => (kind === "webgl2" ? gl : null)) as HTMLCanvasElement["getContext"]);
   vi.spyOn(
     HTMLCanvasElement.prototype,
-    "getBoundingClientRect"
+    "getBoundingClientRect",
   ).mockReturnValue(new DOMRect(10, 20, 400, 200));
   return { gl, visibility };
 }
@@ -53,7 +53,7 @@ it("keeps foreground content usable without WebGL2 and removes the wave trigger 
   render(
     <EmberWave>
       <a href="/docs">Read docs</a>
-    </EmberWave>
+    </EmberWave>,
   );
   expect(screen.getByRole("link").getAttribute("href")).toBe("/docs");
   expect(screen.queryByRole("button")).toBeNull();

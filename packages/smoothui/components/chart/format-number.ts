@@ -84,7 +84,7 @@ function secondsPerUnit(unit: string | undefined): number {
 
 function pickDuration(
   value: number,
-  unit: string | undefined
+  unit: string | undefined,
 ): { unit: string; amount: number } {
   const seconds = value * secondsPerUnit(unit);
   const magnitude = Math.abs(seconds);
@@ -115,7 +115,7 @@ function pickBytes(value: number): { unit: string; amount: number } {
 /** Fraction digits Intl would use by default for this currency in this locale. */
 function defaultCurrencyDigits(
   locale: string,
-  currency: string
+  currency: string,
 ): { min: number; max: number } {
   const resolved = new Intl.NumberFormat(locale, {
     currency,
@@ -129,7 +129,7 @@ function defaultCurrencyDigits(
 
 function fractionOptions(
   options: FormatNumberOptions,
-  defaults: { min: number; max: number }
+  defaults: { min: number; max: number },
 ): { minimumFractionDigits: number; maximumFractionDigits: number } {
   const max =
     options.maximumFractionDigits ??
@@ -147,7 +147,7 @@ function fractionOptions(
 export function formatNumberParts(
   value: number,
   options: FormatNumberOptions = {},
-  locale = "en-US"
+  locale = "en-US",
 ): FormatNumberPart[] {
   const style = options.style ?? "number";
   const common: Intl.NumberFormatOptions = {
@@ -170,7 +170,7 @@ export function formatNumberParts(
         style: "currency",
         ...fractionOptions(
           options,
-          defaultCurrencyDigits(locale, options.currency)
+          defaultCurrencyDigits(locale, options.currency),
         ),
       };
       if (options.compact && options.maximumFractionDigits === undefined) {
@@ -179,7 +179,7 @@ export function formatNumberParts(
     } else {
       warnOnceInDevelopment(
         "format-number-currency",
-        'formatNumber: style "currency" needs a `currency` code such as "EUR"; the value is shown as a plain number.'
+        'formatNumber: style "currency" needs a `currency` code such as "EUR"; the value is shown as a plain number.',
       );
       intl = { ...common, ...fractionOptions(options, { max: 2, min: 0 }) };
     }
@@ -216,12 +216,12 @@ export function formatNumberParts(
     .map((part) =>
       part.type === "minusSign"
         ? { type: "minusSign", value: MINUS }
-        : { type: part.type, value: part.value }
+        : { type: part.type, value: part.value },
     );
   if (suffix) {
     parts.push(
       { type: "literal", value: NARROW_NO_BREAK_SPACE },
-      { type: "unit", value: suffix }
+      { type: "unit", value: suffix },
     );
   }
   return parts;
@@ -235,7 +235,7 @@ export function formatNumberParts(
 export function formatNumber(
   value: number,
   options: FormatNumberOptions = {},
-  locale = "en-US"
+  locale = "en-US",
 ): string {
   return formatNumberParts(value, options, locale)
     .map((part) => part.value)
@@ -253,7 +253,7 @@ export function formatNumber(
  */
 export function useFormatNumber(
   defaults?: FormatNumberOptions,
-  localeProp?: string
+  localeProp?: string,
 ): (value: number, options?: FormatNumberOptions) => string {
   const locale = useChartLocale(localeProp);
   const key = JSON.stringify(defaults ?? null);

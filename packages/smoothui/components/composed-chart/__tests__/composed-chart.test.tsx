@@ -54,19 +54,19 @@ describe("ComposedChart", () => {
         <ChartYAxis orientation="right" yAxisId="right" />
         <ChartTooltip />
         <ChartLegend />
-      </ComposedChart>
+      </ComposedChart>,
     );
     expect(
-      container.querySelector('[data-chart="composed-chart"]')
+      container.querySelector('[data-chart="composed-chart"]'),
     ).toBeInTheDocument();
     expect(
       container.querySelectorAll(
-        '[data-slot="chart-series-bar"] [data-mark="bar"]'
-      )
+        '[data-slot="chart-series-bar"] [data-mark="bar"]',
+      ),
     ).toHaveLength(15);
     expect(container.querySelector('[data-mark="line"]')).toBeTruthy();
     expect(
-      screen.getByRole("group", { name: "Orders and conversion" })
+      screen.getByRole("group", { name: "Orders and conversion" }),
     ).toBeInTheDocument();
     pressKey(container, "Home");
     expect(liveRegionText(container)).toContain("Orders 120");
@@ -88,7 +88,7 @@ describe("ComposedChart", () => {
       >
         <SeriesBar dataKey="orders" fill="url(#p)" radius={3} />
         <SeriesBar color="chart-3" dataKey="refunds" fadedOpacity={0.2} />
-      </ComposedChart>
+      </ComposedChart>,
     );
     expect(container.querySelectorAll('[data-mark="bar"]').length).toBe(15);
     expect(liveRegionText(container)).toContain("orders 130");
@@ -100,7 +100,7 @@ describe("ComposedChart", () => {
       <ComposedChart barSize={8} data={labelled} xDataKey="label">
         <SeriesBar dataKey="orders" />
         <Line dataKey="conversion" />
-      </ComposedChart>
+      </ComposedChart>,
     );
     const bar = container.querySelector('[data-mark="bar"]');
     expect(bar).toBeTruthy();
@@ -116,7 +116,7 @@ describe("ComposedChart", () => {
       >
         <Candlestick />
         <ProfitLossLine dataKey="margin" name="Margin" />
-      </ComposedChart>
+      </ComposedChart>,
     );
     expect(liveRegionText(container)).toContain("Cierre 104");
     expect(liveRegionText(container)).toContain("Margin 12");
@@ -130,7 +130,7 @@ describe("ComposedChart", () => {
         <ChartXAxis />
         <ChartYAxis />
         <ChartLegend />
-      </ComposedChart>
+      </ComposedChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

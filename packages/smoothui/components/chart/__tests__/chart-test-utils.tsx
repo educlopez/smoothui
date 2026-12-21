@@ -49,7 +49,7 @@ export function pressKey(container: HTMLElement, key: string): void {
 export function hoverPlot(
   container: HTMLElement,
   clientX: number,
-  clientY = 10
+  clientY = 10,
 ): void {
   const hit = container.querySelector('[data-slot="chart-hit-area"]');
   if (!hit) {
@@ -71,6 +71,6 @@ export function days(count: number, start = new Date(2026, 2, 2)): Date[] {
   return Array.from(
     { length: count },
     (_, i) =>
-      new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)
+      new Date(start.getFullYear(), start.getMonth(), start.getDate() + i),
   );
 }

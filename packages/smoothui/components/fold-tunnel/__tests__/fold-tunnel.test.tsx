@@ -32,7 +32,7 @@ function setup() {
       });
       images.push(image);
       return image;
-    })
+    }),
   );
   vi.stubGlobal(
     "IntersectionObserver",
@@ -44,17 +44,17 @@ function setup() {
       observe() {
         this.callback(
           [{ isIntersecting: true } as IntersectionObserverEntry],
-          this as unknown as IntersectionObserver
+          this as unknown as IntersectionObserver,
         );
       }
       disconnect = vi.fn();
-    }
+    },
   );
   vi.spyOn(HTMLCanvasElement.prototype, "clientWidth", "get").mockReturnValue(
-    800
+    800,
   );
   vi.spyOn(HTMLCanvasElement.prototype, "clientHeight", "get").mockReturnValue(
-    240
+    240,
   );
   const api = {
     checkFramebufferStatus: () => 1,
@@ -85,7 +85,7 @@ function setup() {
     getImageData: () => ({ data: [255, 0, 0, 255] }),
   };
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(((
-    type: string
+    type: string,
   ) =>
     type === "2d" ? ctx : gl) as unknown as HTMLCanvasElement["getContext"]);
   return { api, images };
@@ -104,7 +104,7 @@ afterEach(() => {
 it("waits for the initial textures, composites one copy per item and releases both passes", () => {
   const { api, images } = setup();
   const { unmount } = render(
-    <FoldTunnel items={items} loadingPreview="Loading" prism={1} />
+    <FoldTunnel items={items} loadingPreview="Loading" prism={1} />,
   );
   const stage = screen.getByRole("group");
   advance();
@@ -168,7 +168,7 @@ it.each(["error", "timeout", "context loss"])(
   (reason) => {
     const { images } = setup();
     const { container } = render(
-      <FoldTunnel items={items} loadingPreview="Loading" />
+      <FoldTunnel items={items} loadingPreview="Loading" />,
     );
     if (reason === "timeout") {
       advance(6600);
@@ -189,9 +189,9 @@ it.each(["error", "timeout", "context loss"])(
     }
     expect(screen.getByRole("group")).toHaveAttribute(
       "data-tunnel-state",
-      "fallback"
+      "fallback",
     );
     expect(screen.getAllByRole("link")).toHaveLength(3);
     expect(screen.getByAltText("First")).toHaveAttribute("src", "/first.webp");
-  }
+  },
 );

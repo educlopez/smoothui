@@ -105,7 +105,7 @@ export default function DitherImageDemo() {
           options={methods.map((value) => ({ label: value, value }))}
           onValueChange={(selectedValue) =>
             setAlgorithm(
-              methods.find((method) => method === selectedValue) ?? "atkinson"
+              methods.find((method) => method === selectedValue) ?? "atkinson",
             )
           }
         />

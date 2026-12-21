@@ -73,8 +73,12 @@ const HoverImageList = ({
       setSize(
         Math.max(
           0,
-          Math.min(imageSize, node.clientWidth * 0.47, node.clientHeight * 0.82)
-        )
+          Math.min(
+            imageSize,
+            node.clientWidth * 0.47,
+            node.clientHeight * 0.82,
+          ),
+        ),
       );
     };
     measure();
@@ -93,7 +97,7 @@ const HoverImageList = ({
     const py = clamp(
       event.clientY - rect.top - size / 2,
       0,
-      Math.max(0, rect.height - size)
+      Math.max(0, rect.height - size),
     );
     if (snap) {
       x.jump(px);
@@ -111,9 +115,9 @@ const HoverImageList = ({
           ? clamp(
               ((localX - old.x) / Math.max(10, event.timeStamp - old.t)) * 2.4,
               -5,
-              5
+              5,
             )
-          : 0
+          : 0,
       );
     }
     last.current = { t: event.timeStamp, x: localX };
@@ -144,7 +148,7 @@ const HoverImageList = ({
   };
 
   const active = items.find(
-    (item) => item.id === (pointer ?? focused ?? pressed)
+    (item) => item.id === (pointer ?? focused ?? pressed),
   );
   const fixed = reduce || pointer === null || revealMode === "fixed";
   const positionX = follow ? springX : x;
@@ -156,7 +160,7 @@ const HoverImageList = ({
     <div
       className={cn(
         "relative grid min-h-64 w-full items-center py-4",
-        className
+        className,
       )}
       onBlur={blur}
       onPointerCancel={clearPointer}
@@ -234,7 +238,7 @@ const HoverImageList = ({
         <motion.div
           className={cn(
             "absolute top-0 left-0 overflow-hidden rounded-xl border border-border bg-card shadow-lg",
-            fixed && "top-1/2 right-5 left-auto -translate-y-1/2"
+            fixed && "top-1/2 right-5 left-auto -translate-y-1/2",
           )}
           data-hover-image-window=""
           animate={{ opacity: active ? 1 : 0 }}

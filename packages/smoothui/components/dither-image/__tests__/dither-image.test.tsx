@@ -39,7 +39,7 @@ describe("DitherImage", () => {
         alt="A photo"
         progressive
         src={SRC}
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -61,7 +61,7 @@ describe("DitherImage dither pass", () => {
   /** Renders and lets the stubbed image decode. */
   const setup = async (
     props: Partial<Parameters<typeof DitherImage>[0]> = {},
-    expectRaster = true
+    expectRaster = true,
   ) => {
     const result = render(
       <DitherImage
@@ -71,7 +71,7 @@ describe("DitherImage dither pass", () => {
         src={SRC}
         width={WIDTH}
         {...props}
-      />
+      />,
     );
     await act(async () => {
       await Promise.resolve();
@@ -113,7 +113,7 @@ describe("DitherImage dither pass", () => {
       0,
       0,
       GRID_WIDTH,
-      8
+      8,
     );
     rerender(
       <DitherImage
@@ -123,7 +123,7 @@ describe("DitherImage dither pass", () => {
         height={32}
         pixelSize={PIXEL_SIZE}
         coverage={75}
-      />
+      />,
     );
     expect(canvas2d.contexts).toHaveLength(3);
     expect(grid.drawImage).toHaveBeenCalledTimes(1);
@@ -144,13 +144,13 @@ describe("DitherImage dither pass", () => {
       0,
       0,
       GRID_WIDTH,
-      GRID_HEIGHT
+      GRID_HEIGHT,
     );
     expect(grid.getImageData).toHaveBeenCalledWith(
       0,
       0,
       GRID_WIDTH,
-      GRID_HEIGHT
+      GRID_HEIGHT,
     );
     expect(grid.putImageData).toHaveBeenCalledTimes(1);
 
@@ -161,7 +161,7 @@ describe("DitherImage dither pass", () => {
       0,
       0,
       WIDTH,
-      HEIGHT
+      HEIGHT,
     );
   });
 
@@ -181,7 +181,7 @@ describe("DitherImage dither pass", () => {
   it("clamps the tone count to the supported range", async () => {
     await setup({ levels: 99 });
     expect(distinctTones(contextsOf().grid.writes[0]).size).toBeLessThanOrEqual(
-      8
+      8,
     );
   });
 
@@ -250,7 +250,7 @@ describe("DitherImage reveal", () => {
     });
 
     const { container } = render(
-      <DitherImage alt="A photo" progressive src={SRC} />
+      <DitherImage alt="A photo" progressive src={SRC} />,
     );
     await act(async () => {
       await Promise.resolve();

@@ -85,7 +85,7 @@ const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
 const tileProgress = (
   batchProgress: number,
   index: number,
-  count: number
+  count: number,
 ): number => {
   const offset = index * TILE_FINISH_STAGGER;
   const span = Math.max(MIN_TILE_SPAN, 1 - (count - 1) * TILE_FINISH_STAGGER);
@@ -298,7 +298,7 @@ const ImageGenerationTile = ({
       animate={{ opacity: 1, transform: "scale(1)" }}
       className={cn(
         "group relative isolate overflow-hidden rounded-lg border bg-muted",
-        selected ? "border-brand" : "border-border"
+        selected ? "border-brand" : "border-border",
       )}
       initial={
         shouldReduceMotion ? false : { opacity: 0, transform: "scale(0.96)" }
@@ -445,7 +445,7 @@ const ImageGenerationTile = ({
               aria-pressed={selected}
               className={cn(
                 TILE_ACTION_CLASS,
-                selected && "bg-brand text-white hover:bg-brand"
+                selected && "bg-brand text-white hover:bg-brand",
               )}
               onClick={() => onSelect(image)}
               type="button"
@@ -510,7 +510,7 @@ const ImageGenerationPanel = ({
   const [internalStatus, setInternalStatus] =
     useState<ImageGenerationStatus>("idle");
   const [internalRatio, setInternalRatio] = useState(
-    aspectRatios[0]?.value ?? DEFAULT_ASPECT_RATIO
+    aspectRatios[0]?.value ?? DEFAULT_ASPECT_RATIO,
   );
 
   const isPromptControlled = prompt !== undefined;
@@ -544,7 +544,7 @@ const ImageGenerationPanel = ({
     }
     const marker = `, ${preset.label}`;
     setDraft(
-      draft.includes(marker) ? draft.replace(marker, "") : `${draft}${marker}`
+      draft.includes(marker) ? draft.replace(marker, "") : `${draft}${marker}`,
     );
   };
 
@@ -621,7 +621,7 @@ const ImageGenerationPanel = ({
     <div
       className={cn(
         "flex flex-col gap-2.5 border-border p-3.5",
-        isComposerFirst ? "border-b" : "border-t"
+        isComposerFirst ? "border-b" : "border-t",
       )}
     >
       {/* The composer is AIPromptInput — the library's own chat-style field, so
@@ -636,7 +636,7 @@ const ImageGenerationPanel = ({
           // invisible so the read-only pass below can draw the caret.
           className={cn(
             typing &&
-              "[&_textarea]:pointer-events-none [&_textarea]:text-transparent [&_textarea]:caret-transparent"
+              "[&_textarea]:pointer-events-none [&_textarea]:text-transparent [&_textarea]:caret-transparent",
           )}
           disabled={isBusy && !onCancel}
           onStop={onCancel}
@@ -687,7 +687,7 @@ const ImageGenerationPanel = ({
                       "cursor-pointer rounded-full border px-2.5 py-1 text-xs transition-colors duration-150 ease-out disabled:cursor-default disabled:opacity-60 motion-reduce:transition-none",
                       active
                         ? "border-foreground/25 bg-foreground/10 text-foreground"
-                        : "border-border text-muted-foreground hover:text-foreground"
+                        : "border-border text-muted-foreground hover:text-foreground",
                     )}
                     disabled={isBusy}
                     key={preset.id}
@@ -711,7 +711,7 @@ const ImageGenerationPanel = ({
                     aria-pressed={active}
                     className={cn(
                       "relative cursor-pointer rounded-sm px-2 py-1 text-xs transition-colors duration-150 ease-out disabled:cursor-default disabled:opacity-60 motion-reduce:transition-none",
-                      active ? "text-foreground" : "text-muted-foreground"
+                      active ? "text-foreground" : "text-muted-foreground",
                     )}
                     disabled={isBusy}
                     key={ratio.id}
@@ -771,7 +771,7 @@ const ImageGenerationPanel = ({
     <div
       className={cn(
         "grid gap-2.5 p-3.5",
-        count === 1 ? "grid-cols-1" : "grid-cols-2"
+        count === 1 ? "grid-cols-1" : "grid-cols-2",
       )}
     >
       {Array.from({ length: count }, (_, index) => (
@@ -807,7 +807,7 @@ const ImageGenerationPanel = ({
     <div
       className={cn(
         "flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-black/5 shadow-sm",
-        className
+        className,
       )}
     >
       {isMinimal ? null : (

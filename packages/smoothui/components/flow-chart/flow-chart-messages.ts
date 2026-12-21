@@ -35,7 +35,7 @@ export interface FlowChartMessages {
     name: string,
     value: string,
     incoming: number,
-    outgoing: number
+    outgoing: number,
   ) => string;
 }
 

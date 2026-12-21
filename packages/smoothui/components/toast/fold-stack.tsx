@@ -67,7 +67,7 @@ export function FoldToastStack({
       aria-label="Notification queue"
       className={cn(
         "focus-ring relative min-h-40 w-full max-w-[19rem] rounded-xl pt-6 outline-none [perspective:600px]",
-        className
+        className,
       )}
       ref={stack}
       role="group"
@@ -112,7 +112,7 @@ export function FoldToastStack({
                   aria-label={`Bring ${item.title} to front`}
                   className={cn(
                     "focus-ring absolute inset-x-0 top-0 z-10 cursor-pointer rounded-t-xl outline-none",
-                    revealed ? "h-9" : "h-3"
+                    revealed ? "h-9" : "h-3",
                   )}
                   data-toast-peek=""
                   onBlur={() => setPeek(undefined)}

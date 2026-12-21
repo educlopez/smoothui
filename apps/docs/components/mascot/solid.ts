@@ -66,7 +66,7 @@ export function projectSolid(
   contour: XY[],
   camera: Camera,
   amount: number,
-  material: SolidMaterial
+  material: SolidMaterial,
 ) {
   const rotate = cameraRotation(camera);
 
@@ -91,14 +91,14 @@ export function projectSolid(
       { scale: 1 + bulge, z: frontDepth - bevel },
       { scale: 1, z: frontDepth },
     ].map(({ scale, z }) =>
-      contour.map((p) => rotate({ x: p.x * scale, y: p.y * scale, z }))
+      contour.map((p) => rotate({ x: p.x * scale, y: p.y * scale, z })),
     );
 
     const winding = Math.sign(
       contour.reduce((sum, p, i) => {
         const q = contour[(i + 1) % contour.length];
         return sum + p.x * q.y - q.x * p.y;
-      }, 0)
+      }, 0),
     );
 
     for (let ring = 0; ring < rings.length - 1; ring++) {
@@ -126,7 +126,7 @@ export function projectSolid(
               56 * Math.max(0, light) +
               material.specular * specular +
               reflected * 12) /
-              4
+              4,
           );
         walls.push({
           d: `M${points.map((p) => `${fmt(p.x + CENTER)} ${fmt(p.y + CENTER)}`).join("L")}Z`,

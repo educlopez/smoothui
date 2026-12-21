@@ -104,7 +104,7 @@ describe("buildHeatmapCalendar", () => {
         { date: day(0), value: 1 },
         { date: day(1), value: 2 },
       ],
-      { weekStartDay: 1 }
+      { weekStartDay: 1 },
     );
     expect(columns).toHaveLength(2);
     expect(columns[0].bins[0].bin).toBe(0);

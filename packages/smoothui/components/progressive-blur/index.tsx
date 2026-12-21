@@ -56,7 +56,7 @@ const buildMask = (
   direction: Exclude<ProgressiveBlurDirection, "auto">,
   index: number,
   layers: number,
-  extent: number
+  extent: number,
 ) => {
   const step = extent / layers;
   const start = FULL_PERCENT - extent + index * step;
@@ -94,10 +94,10 @@ const ProgressiveBlur = ({
     const measure = () => {
       const next = readScrollEdges(
         node,
-        getComputedStyle(node).direction === "rtl"
+        getComputedStyle(node).direction === "rtl",
       );
       setEdges((current) =>
-        EDGES.every((edge) => next[edge] === current[edge]) ? current : next
+        EDGES.every((edge) => next[edge] === current[edge]) ? current : next,
       );
     };
     const resize = new ResizeObserver(measure);
@@ -128,21 +128,21 @@ const ProgressiveBlur = ({
     MIN_LAYERS,
     Math.min(
       MAX_LAYERS,
-      Math.round(Number.isFinite(layers) ? layers : DEFAULT_LAYERS)
-    )
+      Math.round(Number.isFinite(layers) ? layers : DEFAULT_LAYERS),
+    ),
   );
   const opacity = clamp01(
-    Number.isFinite(intensity) ? intensity : DEFAULT_INTENSITY
+    Number.isFinite(intensity) ? intensity : DEFAULT_INTENSITY,
   );
   const band = Math.max(
     0,
-    Math.min(100, Number.isFinite(extent) ? extent : 100)
+    Math.min(100, Number.isFinite(extent) ? extent : 100),
   );
   const radius = Math.max(0, Number.isFinite(blur) ? blur : DEFAULT_BLUR);
 
   const layerIds = Array.from(
     { length: layerCount },
-    (_, index) => `layer-${index.toString()}`
+    (_, index) => `layer-${index.toString()}`,
   );
   const sides = direction === "auto" ? EDGES : [direction];
 
@@ -163,7 +163,7 @@ const ProgressiveBlur = ({
                 "pointer-events-none absolute inset-0",
                 fadeIn &&
                   !scrollRef &&
-                  "motion-safe:starting:opacity-0 motion-safe:transition-opacity motion-safe:duration-250"
+                  "motion-safe:starting:opacity-0 motion-safe:transition-opacity motion-safe:duration-250",
               )}
               data-progressive-blur-edge={side}
               key={side}

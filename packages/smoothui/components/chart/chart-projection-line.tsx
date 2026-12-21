@@ -105,7 +105,7 @@ export function buildProjectionPath({
     const fit = leastSquares(
       sourceData
         .slice(0, anchor + 1)
-        .map((r, i) => ({ x: i, y: num(r[seriesKey]) ?? Number.NaN }))
+        .map((r, i) => ({ x: i, y: num(r[seriesKey]) ?? Number.NaN })),
     );
     perStep = fit?.slope ?? 0;
   }
@@ -124,7 +124,7 @@ export function buildProjectionPath({
 export function projectionXDomain(
   sourceData: ChartDatum[],
   projection: ProjectionPoint[],
-  xDataKey = "date"
+  xDataKey = "date",
 ): [ChartXValue, ChartXValue] | undefined {
   const values = [
     ...sourceData.map((r) => r[xDataKey] as ChartXValue),
@@ -287,7 +287,7 @@ function ChartProjectionLineImpl({
   const fadeBottom =
     Math.min(
       100,
-      Math.max(0, areaFadeBottom ?? (areaFill === "gradient" ? 100 : 0))
+      Math.max(0, areaFadeBottom ?? (areaFill === "gradient" ? 100 : 0)),
     ) / 100;
   const areaRole = areaColor ?? endRole;
   const top = Math.min(...pts.map((p) => p.y));

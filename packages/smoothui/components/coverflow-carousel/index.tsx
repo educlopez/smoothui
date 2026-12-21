@@ -81,7 +81,7 @@ const CoverflowCarousel = ({
         playback.current = animate(cursor, end, SPRING_DEFAULT);
       }
     },
-    [cursor, loop, reduce, total]
+    [cursor, loop, reduce, total],
   );
 
   const goTo = useCallback(
@@ -99,7 +99,7 @@ const CoverflowCarousel = ({
         snap(active);
       }
     },
-    [active, controlled, loop, onIndexChange, snap, total]
+    [active, controlled, loop, onIndexChange, snap, total],
   );
 
   useEffect(() => {
@@ -170,7 +170,7 @@ const CoverflowCarousel = ({
       aria-roledescription="carousel"
       className={cn(
         "focus-ring relative w-full min-w-0 select-none rounded-2xl outline-none focus-visible:ring-inset",
-        className
+        className,
       )}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -199,7 +199,7 @@ const CoverflowCarousel = ({
               baseline: cursor.get(),
               pixels: Math.max(
                 100,
-                Math.min(280, (stage.current?.clientWidth ?? spacing) * 0.46)
+                Math.min(280, (stage.current?.clientWidth ?? spacing) * 0.46),
               ),
             };
             setHeld(true);
@@ -211,7 +211,7 @@ const CoverflowCarousel = ({
             }
             const relative = Math.max(
               -1.16,
-              Math.min(1.16, -info.offset.x / drag.pixels)
+              Math.min(1.16, -info.offset.x / drag.pixels),
             );
             const candidate = drag.baseline + relative;
             const edge = clampIndex(candidate, total);
@@ -318,13 +318,13 @@ function Slide({
       spacing,
       depth,
       rotation,
-      scaleStep
-    )
+      scaleStep,
+    ),
   );
   const transform = useTransform(
     pose,
     ({ angle, scale, x, z }) =>
-      `translate3d(clamp(${-Math.abs(x)}px, ${x / 8.5}cqw, ${Math.abs(x)}px),0,${z}px) rotateY(${angle}deg) scale(${scale})`
+      `translate3d(clamp(${-Math.abs(x)}px, ${x / 8.5}cqw, ${Math.abs(x)}px),0,${z}px) rotateY(${angle}deg) scale(${scale})`,
   );
   const opacity = useTransform(pose, (value) => value.opacity);
   const zIndex = useTransform(pose, (value) => Math.round(2000 + value.z));
@@ -335,7 +335,7 @@ function Slide({
         item.image && "pointer-events-none",
         active
           ? "shadow-lg motion-reduce:opacity-100!"
-          : "shadow-sm motion-reduce:opacity-0!"
+          : "shadow-sm motion-reduce:opacity-0!",
       )}
       data-coverflow-slide={item.id}
       data-slide-active={active ? "" : undefined}

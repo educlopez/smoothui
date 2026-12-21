@@ -49,7 +49,7 @@ function rawToNumber(raw: unknown): number {
  */
 export function withBollingerBands<T extends ChartDatum>(
   data: T[],
-  options: BollingerOptions
+  options: BollingerOptions,
 ): (T & ChartDatum)[] {
   const {
     dataKey,
@@ -238,7 +238,7 @@ function ChartBandImpl({
   }, [chart.data, upperKey, lowerKey]);
   const tweened = useTweenedNumbers(
     [...target.upper, ...target.lower],
-    chart.motion.replace
+    chart.motion.replace,
   );
   const n = target.upper.length;
   const vertical = chart.orientation === "vertical";

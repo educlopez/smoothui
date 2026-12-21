@@ -52,7 +52,7 @@ export default function ReedCursor({
       reduced: Boolean(reduced),
       speed: 0,
     },
-    src
+    src,
   );
   return (
     <div

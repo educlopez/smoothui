@@ -181,6 +181,6 @@ export async function generateMetadata({
 export function generateStaticParams() {
   return sampleStaticParams(
     blogSource.getPages().map((page) => ({ slug: page.slugs[0] })),
-    ({ slug }) => slug
+    ({ slug }) => slug,
   );
 }

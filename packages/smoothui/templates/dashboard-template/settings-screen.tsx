@@ -482,7 +482,7 @@ const PasswordSettings = ({ onSignOut }: { onSignOut: () => void }) => {
                   <SmoothButton
                     onClick={() => {
                       setSessions((current) =>
-                        current.filter((item) => item.id !== session.id)
+                        current.filter((item) => item.id !== session.id),
                       );
                       toast(`Signed out of ${session.device}`);
                     }}
@@ -568,11 +568,11 @@ const TeamSettings = () => {
                       current.map((item) =>
                         item.id === member.id
                           ? { ...item, role: role as TeamRole }
-                          : item
-                      )
+                          : item,
+                      ),
                     );
                     toast(
-                      `${member.name} is now ${role === "admin" ? "an admin" : "a member"}`
+                      `${member.name} is now ${role === "admin" ? "an admin" : "a member"}`,
                     );
                   }}
                   options={ROLE_OPTIONS}
@@ -726,8 +726,8 @@ const NotificationSettings = () => {
             onCheckedChange={(on: boolean) => {
               setSettings((current) =>
                 current.map((item) =>
-                  item.id === setting.id ? { ...item, on } : item
-                )
+                  item.id === setting.id ? { ...item, on } : item,
+                ),
               );
               toast(`${setting.label} ${on ? "on" : "off"}`);
             }}

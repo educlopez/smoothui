@@ -32,7 +32,7 @@ describe("ShortSlideDown", () => {
 
   it("cycles to the next phrase after the build completes and interval elapses", () => {
     const { container } = render(
-      <ShortSlideDown interval={100} phrases={["Hi", "Bye"]} />
+      <ShortSlideDown interval={100} phrases={["Hi", "Bye"]} />,
     );
 
     expect(container.textContent).toContain("Hi");
@@ -46,7 +46,7 @@ describe("ShortSlideDown", () => {
 
   it("wraps back to the first phrase after the last one", () => {
     const { container } = render(
-      <ShortSlideDown interval={100} phrases={["Hi", "Bye"]} />
+      <ShortSlideDown interval={100} phrases={["Hi", "Bye"]} />,
     );
 
     act(() => {
@@ -61,7 +61,7 @@ describe("ShortSlideDown", () => {
 
   it("applies a custom className to the wrapper", () => {
     const { container } = render(
-      <ShortSlideDown className="custom-class" phrases={["Hi"]} />
+      <ShortSlideDown className="custom-class" phrases={["Hi"]} />,
     );
 
     expect(container.querySelector("span.custom-class")).toBeInTheDocument();
@@ -71,7 +71,7 @@ describe("ShortSlideDown", () => {
     const { container } = render(<ShortSlideDown phrases={["Hi"]} />);
 
     expect(
-      container.querySelector("span[aria-live='polite']")
+      container.querySelector("span[aria-live='polite']"),
     ).toBeInTheDocument();
   });
 });
@@ -99,7 +99,7 @@ describe("ShortSlideDown with reduced motion", () => {
       <ShortSlideDownReduced
         interval={200}
         phrases={["Hello there", "Goodbye now"]}
-      />
+      />,
     );
 
     expect(screen.getByText("Hello")).toBeInTheDocument();

@@ -73,7 +73,7 @@ export default function ExpandableNavbar({
       setUncontrolled(next);
       onOpenChange?.(next);
     },
-    [open, onOpenChange]
+    [open, onOpenChange],
   );
 
   const close = useCallback(() => {
@@ -185,7 +185,7 @@ export default function ExpandableNavbar({
       aria-label="Expandable navigation"
       className={cn(
         "relative w-full max-w-full rounded-2xl border border-border bg-card shadow-sm",
-        className
+        className,
       )}
       onBlur={(event) => {
         if (
@@ -217,7 +217,7 @@ export default function ExpandableNavbar({
               aria-expanded={item.id === active}
               className={cn(
                 "min-h-10 gap-1.5 rounded-lg px-2.5 font-medium text-sm sm:px-3",
-                item.id === active && "bg-primary text-primary-foreground"
+                item.id === active && "bg-primary text-primary-foreground",
               )}
               id={`nav-trigger-${id}-${item.id}`}
               onClick={() => toggle(item.id)}
@@ -238,7 +238,7 @@ export default function ExpandableNavbar({
                 aria-hidden="true"
                 className={cn(
                   "size-3 text-muted-foreground transition-transform motion-reduce:transition-none",
-                  item.id === active && "rotate-180"
+                  item.id === active && "rotate-180",
                 )}
                 fill="none"
                 stroke="currentColor"

@@ -188,7 +188,7 @@ const PROJECTS = [
 ] as const;
 
 const PROJECT_BY_DOMAIN = Object.fromEntries(
-  PROJECTS.map((project) => [project.domain, project])
+  PROJECTS.map((project) => [project.domain, project]),
 ) as Record<(typeof PROJECTS)[number]["domain"], (typeof PROJECTS)[number]>;
 
 const DEPLOYS = [
@@ -432,7 +432,7 @@ function EdgeRequestsChart({
                 }
                 className={cn(
                   "block w-full origin-bottom rounded-t-md bg-brand transition-[filter] duration-150",
-                  isActive && "brightness-110"
+                  isActive && "brightness-110",
                 )}
                 initial={
                   shouldReduceMotion
@@ -482,7 +482,7 @@ function ProjectLogo({
     <span
       className={cn(
         "grid size-9 shrink-0 place-items-center rounded-lg bg-foreground font-medium text-background text-xs",
-        className
+        className,
       )}
     >
       {name.slice(0, 1).toUpperCase()}
@@ -497,7 +497,7 @@ function ProjectLogo({
     <span
       className={cn(
         "grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-muted ring-1 ring-foreground/10",
-        className
+        className,
       )}
     >
       {src === "/logomark-smoothui.svg" ? (
@@ -585,7 +585,7 @@ export function HeroStage() {
   const ready = useSyncExternalStore(
     subscribeToHydration,
     clientReady,
-    serverReady
+    serverReady,
   );
   const play = useInterfaceSound();
   const [view, setView] = useState<ViewId>("landing");
@@ -648,7 +648,7 @@ export function HeroStage() {
                       "flex h-10 items-center gap-2 rounded-full px-4 text-sm ring-1 transition-[transform,background-color,color,box-shadow] duration-150 group-active:scale-[0.97] [&>svg]:size-4",
                       selected
                         ? "bg-card text-foreground shadow-md shadow-primary/10 ring-border-illustration"
-                        : "bg-background/70 text-foreground/75 ring-foreground/15 group-hover:bg-foreground/5 group-hover:text-foreground group-hover:ring-foreground/25"
+                        : "bg-background/70 text-foreground/75 ring-foreground/15 group-hover:bg-foreground/5 group-hover:text-foreground group-hover:ring-foreground/25",
                     )}
                   >
                     <Icon className="size-4" />
@@ -823,9 +823,9 @@ function DashboardView() {
   const activity = useMemo(
     () =>
       ACTIVITY.filter((item) => !dismissed.includes(item.id)).filter((item) =>
-        activeKpi ? item.kpi === activeKpi : true
+        activeKpi ? item.kpi === activeKpi : true,
       ),
-    [activeKpi, dismissed]
+    [activeKpi, dismissed],
   );
 
   useEffect(() => {
@@ -867,7 +867,7 @@ function DashboardView() {
                   "mx-1 flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs transition-colors duration-150 md:px-3",
                   active
                     ? "bg-foreground text-background"
-                    : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+                    : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground",
                 )}
                 key={item.id}
                 onClick={() => {
@@ -980,7 +980,7 @@ function DashboardView() {
                             "flex w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors duration-150",
                             "danger" in item && item.danger
                               ? "text-destructive hover:bg-destructive/10"
-                              : "text-foreground hover:bg-muted"
+                              : "text-foreground hover:bg-muted",
                           )}
                           onClick={() => {
                             if (item.id === "settings") {
@@ -1023,12 +1023,12 @@ function DashboardView() {
                         "rounded-xl p-3 text-left ring-1 transition-colors duration-150",
                         selected
                           ? "bg-foreground text-background ring-foreground"
-                          : "bg-card ring-foreground/8 hover:bg-muted"
+                          : "bg-card ring-foreground/8 hover:bg-muted",
                       )}
                       key={kpi.id}
                       onClick={() => {
                         setActiveKpi((current) =>
-                          current === kpi.id ? null : kpi.id
+                          current === kpi.id ? null : kpi.id,
                         );
                       }}
                       type="button"
@@ -1038,7 +1038,7 @@ function DashboardView() {
                           "text-xs",
                           selected
                             ? "text-background/70"
-                            : "text-muted-foreground"
+                            : "text-muted-foreground",
                         )}
                       >
                         {kpi.label}
@@ -1051,13 +1051,13 @@ function DashboardView() {
                           "mt-2 inline-flex items-center gap-1 text-[11px]",
                           selected && "text-background/80",
                           !(selected || kpi.up) && "text-muted-foreground",
-                          !(selected || !kpi.up) && "text-foreground"
+                          !(selected || !kpi.up) && "text-foreground",
                         )}
                       >
                         <IconArrowTrendUpFill24
                           className={cn(
                             "size-3",
-                            !kpi.up && "rotate-180 opacity-70"
+                            !kpi.up && "rotate-180 opacity-70",
                           )}
                         />
                         {kpi.change}
@@ -1136,7 +1136,7 @@ function DashboardView() {
                                     <span
                                       className={cn(
                                         "grid size-7 shrink-0 place-items-center rounded-full font-medium text-[11px]",
-                                        item.markClass
+                                        item.markClass,
                                       )}
                                     >
                                       {item.mark}
@@ -1207,7 +1207,7 @@ function DashboardView() {
                           project.tone === "pending" &&
                             "bg-amber-500/15 text-amber-700 dark:text-amber-400",
                           project.tone === "error" &&
-                            "bg-destructive/15 text-destructive"
+                            "bg-destructive/15 text-destructive",
                         )}
                       >
                         {project.status}
@@ -1262,7 +1262,7 @@ function DashboardView() {
                         deploy.tone === "pending" &&
                           "bg-amber-500/15 text-amber-700 dark:text-amber-400",
                         deploy.tone === "error" &&
-                          "bg-destructive/15 text-destructive"
+                          "bg-destructive/15 text-destructive",
                       )}
                     >
                       {deploy.status}

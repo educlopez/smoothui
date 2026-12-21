@@ -53,7 +53,7 @@ export const PATTERN_PRESET_GROUPS: Record<
       p.startsWith("vertical") ||
       p.startsWith("horizontal") ||
       p.startsWith("diagonal-up") ||
-      p.startsWith("diagonal-down")
+      p.startsWith("diagonal-down"),
   ),
   tiles: [
     "blocks",
@@ -96,7 +96,7 @@ function line(
   y1: number,
   x2: number,
   y2: number,
-  dash?: string
+  dash?: string,
 ): PresetShape {
   return { dash, kind: "line", x1, x2, y1, y2 };
 }
@@ -294,7 +294,7 @@ export function renderPatternPreset(
     strokeWidth = 1,
     tileBackground,
     tint = PATTERN_PRESET_TINT,
-  }: PatternPresetOptions = {}
+  }: PatternPresetOptions = {},
 ): React.ReactElement {
   const tile = patternPresetTile(preset);
   const size = tile.size * scale;
@@ -346,7 +346,8 @@ export function PatternPreset({
 }
 
 export interface PatternTileProps
-  extends PatternPresetOptions,
+  extends
+    PatternPresetOptions,
     Omit<
       React.ComponentProps<"svg">,
       "color" | "children" | "opacity" | "scale" | "strokeWidth" | "role"

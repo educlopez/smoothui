@@ -67,7 +67,7 @@ describe("ChartBrush", () => {
       <LineChart data={rows} height={56} interactive={false}>
         <Line dataKey="revenue" />
         <ChartBrush onSelectionChange={onSelectionChange} />
-      </LineChart>
+      </LineChart>,
     );
     const [start, end] = screen.getAllByRole("slider");
     expect(start).toHaveAttribute("aria-valuenow", "0");
@@ -81,7 +81,7 @@ describe("ChartBrush", () => {
       <LineChart data={rows} height={56} interactive={false}>
         <Line dataKey="revenue" />
         <ChartBrush onSelectionChange={onSelectionChange} />
-      </LineChart>
+      </LineChart>,
     );
     const [start, end] = screen.getAllByRole("slider");
     fireEvent.keyDown(start, { key: "ArrowRight" });
@@ -115,13 +115,13 @@ describe("ChartBrush", () => {
           onSelectionChange={onSelectionChange}
           selectionPattern={{ preset: "dots" }}
         />
-      </LineChart>
+      </LineChart>,
     );
     const [start, end] = screen.getAllByRole("slider");
     expect(start).toHaveAttribute("aria-valuenow", "5");
     expect(end).toHaveAttribute("aria-valuenow", "10");
     const windowEl = container.querySelector(
-      '[data-slot="chart-brush-window"]'
+      '[data-slot="chart-brush-window"]',
     ) as HTMLElement;
     expect(windowEl.querySelector("pattern")).toBeTruthy();
 
@@ -145,7 +145,7 @@ describe("ChartBrush", () => {
     expect(start).toHaveAttribute("aria-valuenow", "0");
 
     const track = container.querySelector(
-      '[data-slot="chart-brush"]'
+      '[data-slot="chart-brush"]',
     ) as HTMLElement;
     fireEvent.pointerDown(track, { clientX: 5000, pointerId: 1 });
     expect(end).toHaveAttribute("aria-valuenow", String(rows.length - 1));
@@ -162,7 +162,7 @@ describe("ChartBrush", () => {
           fadeOuterEdges={false}
           selection={{ end: DATES[2], start: DATES[8] }}
         />
-      </LineChart>
+      </LineChart>,
     );
     const [start, end] = screen.getAllByRole("slider");
     expect(start).toHaveAttribute("aria-valuenow", "2");
@@ -218,11 +218,11 @@ describe("ChartBrush", () => {
         height={40}
       >
         {(layout) => <p>{layout.xDomain ? "zoom" : "main"}</p>}
-      </ChartBrushLayout>
+      </ChartBrushLayout>,
     );
     expect(screen.getByText("main")).toBeInTheDocument();
     expect(
-      container.querySelector('[data-slot="chart-brush-strip"]')
+      container.querySelector('[data-slot="chart-brush-strip"]'),
     ).toBeNull();
   });
 });
@@ -263,7 +263,7 @@ describe("segment selection", () => {
     });
     expect(screen.getByTestId("selection")).toHaveTextContent("0-2");
     expect(
-      container.querySelector('[data-slot="chart-segment-background"]')
+      container.querySelector('[data-slot="chart-segment-background"]'),
     ).toBeTruthy();
     expect(container.textContent).toMatch(/Selected/i);
     pressKey(container, "Escape");
@@ -273,7 +273,7 @@ describe("segment selection", () => {
   it("selects a range by dragging and clears it on a click", () => {
     const { container } = render(<SegmentChart />);
     const layer = container.querySelector(
-      '[data-slot="chart-segment-layer"]'
+      '[data-slot="chart-segment-layer"]',
     ) as HTMLElement;
     const capture = vi.fn().mockReturnValue(true);
     layer.hasPointerCapture = capture;
@@ -321,10 +321,10 @@ describe("annotations and backgrounds", () => {
         />
         <ChartBand fadeEdges="left" lowerKey="low" upperKey="high" />
         <Line dataKey="revenue" name="Revenue" />
-      </LineChart>
+      </LineChart>,
     );
     expect(container.querySelectorAll('[data-slot="chart-band"]').length).toBe(
-      4
+      4,
     );
     expect(liveRegionText(container)).toMatch(/Range \d+ – \d+/);
   });
@@ -373,16 +373,16 @@ describe("annotations and backgrounds", () => {
         />
         <ChartProjectionLine areaFill="solid" data={projection} />
         <ChartProjectionLine data={[]} />
-      </LineChart>
+      </LineChart>,
     );
     expect(
-      container.querySelectorAll('[data-slot="chart-background"]').length
+      container.querySelectorAll('[data-slot="chart-background"]').length,
     ).toBe(2);
     expect(
-      container.querySelectorAll('[data-mark="weekend"]').length
+      container.querySelectorAll('[data-mark="weekend"]').length,
     ).toBeGreaterThan(0);
     expect(
-      container.querySelectorAll('[data-slot="chart-projection-line"]').length
+      container.querySelectorAll('[data-slot="chart-projection-line"]').length,
     ).toBeGreaterThan(0);
     expect(container.textContent).toContain("260!");
   });
@@ -430,12 +430,12 @@ describe("annotations and backgrounds", () => {
         <ChartXAxis hoverEffect="highlight" />
         <ChartYAxis formatLargeNumbers numTicks={3} />
         <ChartYAxis orientation="right" yAxisId="right" />
-      </LineChart>
+      </LineChart>,
     );
     expect(container.textContent).toContain("Soft");
     expect(container.textContent).toContain("down-right");
     expect(
-      container.querySelectorAll('[data-slot="chart-trend-line"]').length
+      container.querySelectorAll('[data-slot="chart-trend-line"]').length,
     ).toBeGreaterThanOrEqual(2);
   });
 
@@ -460,7 +460,7 @@ describe("annotations and backgrounds", () => {
         />
         <ChartXAxis tickMode="domain" />
         <ChartYAxis formatValue={(v) => `${v}u`} />
-      </LineChart>
+      </LineChart>,
     );
     expect(container.textContent).toContain("100u");
     expect(container.querySelector('[data-slot="chart-grid"]')).toBeTruthy();
@@ -506,7 +506,7 @@ describe("markers", () => {
         <ChartTooltip>
           <ActiveMarkers />
         </ChartTooltip>
-      </LineChart>
+      </LineChart>,
     );
     const single = screen.getByRole("button", {
       name: "Incident. Sign-in errors",
@@ -522,12 +522,12 @@ describe("markers", () => {
     expect(onClick).toHaveBeenCalled();
     expect(screen.getByRole("link", { name: "Docs" })).toHaveAttribute(
       "rel",
-      "noopener noreferrer"
+      "noopener noreferrer",
     );
     expect(container.textContent).toMatch(/\+1/);
     fireEvent.pointerLeave(group.parentElement as Element);
     expect(container.querySelectorAll('[data-mark="marker-line"]').length).toBe(
-      2
+      2,
     );
   });
 
@@ -539,7 +539,7 @@ describe("markers", () => {
           items={[{ date: new Date(2030, 0, 1), icon: null, title: "Later" }]}
           showLines={false}
         />
-      </LineChart>
+      </LineChart>,
     );
     expect(container.querySelector('[data-slot="chart-markers"]')).toBeNull();
   });
@@ -567,7 +567,7 @@ describe("legend", () => {
           <ChartLegendValue formatValue={{ style: "percent" }} showPercentage />
           <ChartLegendProgress height="md" />
         </ChartLegendItem>
-      </ChartLegend>
+      </ChartLegend>,
     );
     expect(screen.getByRole("list", { name: "Channels" })).toBeInTheDocument();
     expect(screen.getByText("60pc")).toBeInTheDocument();
@@ -579,7 +579,7 @@ describe("legend", () => {
     fireEvent.pointerLeave(items[1]);
     expect(onHoverChange).toHaveBeenLastCalledWith(null);
     const marker = items[1].querySelector(
-      '[data-slot="chart-legend-marker"]'
+      '[data-slot="chart-legend-marker"]',
     ) as HTMLElement;
     expect(marker.style.backgroundImage).toContain("linear-gradient");
   });
@@ -589,7 +589,7 @@ describe("legend", () => {
       <ChartLegend
         hoveredIndex={0}
         items={[{ label: "A", value: 0 }, { label: "B" }]}
-      />
+      />,
     );
     const items = container.querySelectorAll('[data-slot="chart-legend-item"]');
     expect(items[0]).toHaveAttribute("data-active", "true");
@@ -618,7 +618,7 @@ describe("tooltip", () => {
           ]}
           showDatePill
         />
-      </LineChart>
+      </LineChart>,
     );
     expect(container.textContent).toContain("Custom");
 
@@ -633,7 +633,7 @@ describe("tooltip", () => {
           showCrosshair={false}
           showDots={false}
         />
-      </LineChart>
+      </LineChart>,
     );
     expect(screen.getByText("Row 5")).toBeInTheDocument();
   });
@@ -643,7 +643,7 @@ describe("tooltip", () => {
       <LineChart data={rows}>
         <Line dataKey="revenue" />
         <ChartTooltip />
-      </LineChart>
+      </LineChart>,
     );
     hoverPlot(container, 300);
     expect(liveRegionText(container)).not.toBe("");
@@ -686,7 +686,7 @@ describe("chart root", () => {
       <LineChart data={numeric} hoveredIndex={1} xDataKey="x">
         <Line dataKey="y" />
         <ChartXAxis />
-      </LineChart>
+      </LineChart>,
     );
     expect(liveRegionText(container)).toBe("1: y 2");
     rerender(
@@ -698,7 +698,7 @@ describe("chart root", () => {
       >
         <Line dataKey="y" />
         <ChartXAxis />
-      </LineChart>
+      </LineChart>,
     );
     expect(liveRegionText(container)).toBe("Q1: y 2");
   });
@@ -712,7 +712,7 @@ describe("chart root", () => {
         <ChartXAxis />
         <ChartYAxis />
         <ChartLegend />
-      </LineChart>
+      </LineChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

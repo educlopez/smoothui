@@ -47,7 +47,7 @@ export default function AlloySurface({
       }}
       className={cn(
         "relative isolate overflow-hidden bg-smooth-200",
-        className
+        className,
       )}
     >
       <motion.div

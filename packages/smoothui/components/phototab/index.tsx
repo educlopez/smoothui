@@ -62,14 +62,14 @@ export default function Phototab({
   const layoutId = useId();
   const reduced = useReducedMotion();
   const [activeTab, setActiveTab] = useState(() =>
-    toTabValue(defaultTab || (tabs[0]?.name ?? ""))
+    toTabValue(defaultTab || (tabs[0]?.name ?? "")),
   );
 
   return (
     <TabsRoot
       className={cn(
         "group/phototab relative aspect-square w-auto max-w-full overflow-hidden",
-        className
+        className,
       )}
       onValueChange={(value) => {
         if (typeof value === "string") {
@@ -85,7 +85,7 @@ export default function Phototab({
           aria-label="Phototab Tabs"
           className={cn(
             "overlay-surface absolute inset-x-0 bottom-3 z-10 mx-auto flex w-max max-w-[calc(100%-1rem)] items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground transition-[translate] duration-300 ease-out group-hover/phototab:translate-y-0 group-has-[:focus-visible]/phototab:translate-y-0 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:translate-y-[calc(100%+1rem)]",
-            tabListClassName
+            tabListClassName,
           )}
         >
           {tabs.map((tab) => (
@@ -93,7 +93,7 @@ export default function Phototab({
               aria-label={tab.name}
               className={cn(
                 "focus-ring state-transition relative isolate grid size-10 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none hover:text-popover-foreground focus-visible:ring-inset aria-selected:text-popover-foreground motion-reduce:transition-none [&_svg]:size-[18px]",
-                tabTriggerClassName
+                tabTriggerClassName,
               )}
               key={tab.name}
               value={toTabValue(tab.name)}
@@ -124,7 +124,7 @@ export default function Phototab({
             alt={tab.name}
             className={cn(
               "h-full w-full rounded-2xl bg-primary object-cover",
-              imageClassName
+              imageClassName,
             )}
             draggable={false}
             height={height}

@@ -72,7 +72,7 @@ export default function WindowLight({
       {...props}
       className={cn(
         "relative isolate overflow-hidden bg-linear-to-br from-warning/30 to-muted",
-        className
+        className,
       )}
     >
       <div

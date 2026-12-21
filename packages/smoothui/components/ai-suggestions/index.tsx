@@ -54,7 +54,7 @@ const AISuggestions = ({
   const shouldReduceMotion = useHydrationSafeReducedMotion();
   const delays = useMemo(
     () => centreOutOrder(suggestions.length),
-    [suggestions.length]
+    [suggestions.length],
   );
 
   return (

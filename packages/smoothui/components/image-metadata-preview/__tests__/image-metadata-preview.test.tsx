@@ -16,7 +16,7 @@ describe("ImageMetadataPreview", () => {
       <ImageMetadataPreview
         imageSrc="https://example.com/photo.jpg"
         metadata={metadata}
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -26,7 +26,7 @@ describe("ImageMetadataPreview", () => {
       <ImageMetadataPreview
         imageSrc="https://example.com/photo.jpg"
         metadata={metadata}
-      />
+      />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -37,7 +37,7 @@ describe("ImageMetadataPreview", () => {
       <ImageMetadataPreview
         imageSrc="https://example.com/photo.jpg"
         metadata={metadata}
-      />
+      />,
     );
     const toggle = getByRole("button", { name: "Open Metadata Preview" });
     toggle.focus();

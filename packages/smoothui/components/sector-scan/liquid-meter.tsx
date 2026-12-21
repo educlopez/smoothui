@@ -61,7 +61,7 @@ function LiquidBand({
   dim: boolean;
 }) {
   const d = useTransform(() =>
-    bandPath(band.from, band.to, wave.get(), strength.get())
+    bandPath(band.from, band.to, wave.get(), strength.get()),
   );
   return (
     <motion.path
@@ -148,7 +148,7 @@ export default function LiquidMeter({
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute inset-0 size-full overflow-visible",
-          focus && "drop-shadow-sm"
+          focus && "drop-shadow-sm",
         )}
         data-liquid-meter=""
         preserveAspectRatio="none"

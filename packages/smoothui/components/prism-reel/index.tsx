@@ -49,10 +49,10 @@ function Slide({
   });
   const filter = useTransform(
     position,
-    (v) => `blur(${Math.min(4, Math.abs(index - v) * 0.8).toFixed(2)}px)`
+    (v) => `blur(${Math.min(4, Math.abs(index - v) * 0.8).toFixed(2)}px)`,
   );
   const opacity = useTransform(position, (v) =>
-    Math.max(0, Math.min(1, 6.2 - Math.abs(index - v)))
+    Math.max(0, Math.min(1, 6.2 - Math.abs(index - v))),
   );
   return (
     <motion.button
@@ -72,7 +72,7 @@ function Slide({
         requestAnimationFrame(() =>
           group
             ?.querySelector<HTMLButtonElement>("[aria-pressed=true]")
-            ?.focus({ preventScroll: true })
+            ?.focus({ preventScroll: true }),
         );
       }}
       onClick={() => choose(index)}
@@ -131,7 +131,7 @@ export default function PrismReel({
       set(next);
       onSelection?.(next);
     },
-    [last, selected, target, onSelection]
+    [last, selected, target, onSelection],
   );
   useEffect(() => {
     if (index > last) {
@@ -178,7 +178,7 @@ export default function PrismReel({
       {...props}
       className={cn(
         "group @container relative grid w-full max-w-3xl select-none place-items-center overflow-hidden rounded-3xl bg-muted/60",
-        className
+        className,
       )}
     >
       <fieldset
@@ -231,7 +231,7 @@ export default function PrismReel({
               d.pos +
                 (reduced || e.timeStamp - d.time > 80
                   ? 0
-                  : Math.min(4, Math.max(-4, d.velocity * 150)))
+                  : Math.min(4, Math.max(-4, d.velocity * 150))),
             );
           }
         }}

@@ -12,7 +12,7 @@ const renderInSvg = (ui: React.ReactNode) =>
   render(
     <svg aria-hidden="true">
       <defs>{ui}</defs>
-    </svg>
+    </svg>,
   );
 
 describe("bayerThresholds", () => {
@@ -58,11 +58,11 @@ describe("ditherPath", () => {
 
   it("treats non-finite and out of range densities as bounds", () => {
     expect(
-      ditherPath({ density: () => Number.NaN, height: 6, width: 6 }).cells
+      ditherPath({ density: () => Number.NaN, height: 6, width: 6 }).cells,
     ).toBe(0);
     expect(ditherPath({ density: () => 5, height: 6, width: 6 }).cells).toBe(4);
     expect(ditherPath({ density: () => -1, height: 6, width: 6 }).cells).toBe(
-      0
+      0,
     );
   });
 
@@ -88,10 +88,10 @@ describe("ditherPath", () => {
     expect(thinned.cells).toBe(4);
     // A cell below 1 is clamped to 1, a gap larger than the cell keeps half a pixel.
     expect(
-      ditherPath({ cell: 0, density: () => 1, gap: 5, height: 1, width: 1 }).d
+      ditherPath({ cell: 0, density: () => 1, gap: 5, height: 1, width: 1 }).d,
     ).toBe("M0 0h0.5v0.5h-0.5z");
     expect(ditherPath({ density: () => 1, height: -5, width: -5 }).cells).toBe(
-      0
+      0,
     );
   });
 });
@@ -124,7 +124,7 @@ describe("ditherPatternGeometry", () => {
     expect(g).toMatchObject({ height: 24, width: 24, x: 0, y: 0 });
     expect(g.density(5, 5)).toBe(0.5);
     expect(
-      ditherPatternGeometry({ from: 0.2, kind: "flat" }, frame).density(0, 0)
+      ditherPatternGeometry({ from: 0.2, kind: "flat" }, frame).density(0, 0),
     ).toBe(0.2);
   });
 
@@ -141,7 +141,7 @@ describe("ditherPatternGeometry", () => {
 
     const right = ditherPatternGeometry(
       { cell: 2, direction: "right", matrix: 4 },
-      frame
+      frame,
     );
     expect(right).toMatchObject({ height: 8, width: 200 });
     expect(right.density(0, 0)).toBe(1);
@@ -149,7 +149,7 @@ describe("ditherPatternGeometry", () => {
 
     const left = ditherPatternGeometry(
       { direction: "left", from: 0, to: 1 },
-      frame
+      frame,
     );
     expect(left.density(0, 0)).toBe(1);
     expect(left.density(200, 0)).toBe(0);
@@ -162,7 +162,7 @@ describe("ditherPatternGeometry", () => {
   it("ramps radially from the inner radius", () => {
     const g = ditherPatternGeometry(
       { center: [50, 50], innerRadius: 10, kind: "radial", radius: 50 },
-      frame
+      frame,
     );
     expect(g).toMatchObject({ height: 100, width: 100, x: 0, y: 0 });
     expect(g.density(50, 50)).toBe(0);
@@ -181,7 +181,7 @@ describe("ditherPatternGeometry", () => {
   it("ramps angularly clockwise from 12 o'clock and stops past the span", () => {
     const g = ditherPatternGeometry(
       { kind: "angular", radius: 10, span: Math.PI },
-      frame
+      frame,
     );
     // 12 o'clock, 3 o'clock, 9 o'clock (past the half-turn span).
     expect(g.density(0, -5)).toBe(0);
@@ -191,7 +191,7 @@ describe("ditherPatternGeometry", () => {
 
     const shifted = ditherPatternGeometry(
       { kind: "angular", radius: 10, startAngle: Math.PI / 2 },
-      frame
+      frame,
     );
     expect(shifted.density(5, 0)).toBe(0);
     expect(shifted.density(0, 5)).toBeCloseTo(0.25);
@@ -202,7 +202,7 @@ describe("ChartDitherPattern", () => {
   it("renders one pattern in the default role", () => {
     const { container } = renderInSvg(<ChartDitherPattern id="dither" />);
     const patterns = container.querySelectorAll(
-      "[data-slot='chart-dither-pattern']"
+      "[data-slot='chart-dither-pattern']",
     );
     expect(patterns).toHaveLength(1);
     const [pattern] = patterns;
@@ -211,7 +211,7 @@ describe("ChartDitherPattern", () => {
     expect(pattern).toHaveAttribute("width", "24");
     expect(Number(pattern.getAttribute("data-cells"))).toBeGreaterThan(0);
     expect(pattern.querySelector("path")?.getAttribute("fill")).toContain(
-      "chart-1"
+      "chart-1",
     );
   });
 
@@ -222,17 +222,17 @@ describe("ChartDitherPattern", () => {
         id="series"
         kind="radial"
         radius={20}
-      />
+      />,
     );
     const patterns = container.querySelectorAll("pattern");
     expect([...patterns].map((p) => p.id)).toEqual(["series-0", "series-1"]);
     expect(patterns[0]).toHaveAttribute("x", "-20");
     expect(patterns[0].querySelector("path")).toHaveAttribute(
       "transform",
-      "translate(20,20)"
+      "translate(20,20)",
     );
     expect(patterns[1].querySelector("path")?.getAttribute("fill")).toContain(
-      "chart-4"
+      "chart-4",
     );
   });
 
@@ -245,7 +245,7 @@ describe("ChartDitherPattern", () => {
         height={40}
         id="solo"
         width={80}
-      />
+      />,
     );
     const patterns = container.querySelectorAll("pattern");
     expect(patterns).toHaveLength(1);

@@ -26,7 +26,7 @@ function filmSample({
     [252, 248, 232],
     time,
     wave,
-    undefined
+    undefined,
   );
   return result;
 }

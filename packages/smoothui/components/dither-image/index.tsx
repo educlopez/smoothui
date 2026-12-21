@@ -97,7 +97,7 @@ const luminanceOf = ([r, g, b]: Rgb) =>
 
 const readCssColor = (
   scratch: CanvasRenderingContext2D,
-  value: string
+  value: string,
 ): Rgb => {
   scratch.clearRect(0, 0, 1, 1);
   scratch.fillStyle = value;
@@ -108,7 +108,7 @@ const readCssColor = (
 
 const readThemeStops = (
   scratch: CanvasRenderingContext2D,
-  element: HTMLElement
+  element: HTMLElement,
 ): Rgb[] => {
   const styles = getComputedStyle(element);
   const foreground =
@@ -161,7 +161,7 @@ const diffuse = (
   gridWidth: number,
   gridHeight: number,
   levels: number,
-  kernel: { dx: number; dy: number; weight: number }[]
+  kernel: { dx: number; dy: number; weight: number }[],
 ) => {
   const steps = levels - 1;
   const quantised = new Uint8Array(values.length);
@@ -189,7 +189,7 @@ const quantiseOrdered = (
   values: Float32Array,
   gridWidth: number,
   levels: number,
-  ordered: boolean
+  ordered: boolean,
 ) => {
   const steps = levels - 1;
   const quantised = new Uint8Array(values.length);
@@ -210,7 +210,7 @@ const quantiseOrdered = (
 const applyRamp = (
   data: Uint8ClampedArray,
   quantised: Uint8Array,
-  ramp: Rgb[]
+  ramp: Rgb[],
 ) => {
   for (let index = 0; index < quantised.length; index++) {
     const offset = index * CHANNELS;
@@ -248,7 +248,7 @@ const RasterImage = ({
   const paletteKey = palette?.join("|") ?? "";
   const resolvedPalette = useMemo(
     () => (paletteKey ? paletteKey.split("|") : undefined),
-    [paletteKey]
+    [paletteKey],
   );
 
   const safeLevels = clamp(Math.round(levels), MIN_LEVELS, MAX_LEVELS);
@@ -319,16 +319,16 @@ const RasterImage = ({
       const scaleToBudget = Math.min(
         1,
         Math.sqrt(
-          pixelBudget / Math.max(1, (width * height) / safePixelSize ** 2)
-        )
+          pixelBudget / Math.max(1, (width * height) / safePixelSize ** 2),
+        ),
       );
       const gridWidth = Math.max(
         1,
-        Math.round((width * scaleToBudget) / safePixelSize)
+        Math.round((width * scaleToBudget) / safePixelSize),
       );
       const gridHeight = Math.max(
         1,
-        Math.round((height * scaleToBudget) / safePixelSize)
+        Math.round((height * scaleToBudget) / safePixelSize),
       );
       grid.width = gridWidth;
       grid.height = gridHeight;
@@ -336,7 +336,7 @@ const RasterImage = ({
       // Sample the very same object-cover crop as the underlying photograph.
       const scale = Math.max(
         width / image.naturalWidth,
-        height / image.naturalHeight
+        height / image.naturalHeight,
       );
       const sw = width / scale;
       const sh = height / scale;
@@ -349,7 +349,7 @@ const RasterImage = ({
         0,
         0,
         gridWidth,
-        gridHeight
+        gridHeight,
       );
 
       const frame = gridContext.getImageData(0, 0, gridWidth, gridHeight);
@@ -367,7 +367,7 @@ const RasterImage = ({
           gridWidth,
           gridHeight,
           safeLevels,
-          FLOYD_STEINBERG_KERNEL
+          FLOYD_STEINBERG_KERNEL,
         );
       } else if (algorithm === "atkinson") {
         quantised = diffuse(
@@ -375,14 +375,14 @@ const RasterImage = ({
           gridWidth,
           gridHeight,
           safeLevels,
-          ATKINSON_KERNEL
+          ATKINSON_KERNEL,
         );
       } else {
         quantised = quantiseOrdered(
           values,
           gridWidth,
           safeLevels,
-          algorithm === "bayer"
+          algorithm === "bayer",
         );
       }
 
@@ -461,7 +461,7 @@ const RasterImage = ({
           }
         }
       },
-      { rootMargin: REVEAL_MARGIN }
+      { rootMargin: REVEAL_MARGIN },
     );
     observer.observe(container);
     return () => {
@@ -479,7 +479,7 @@ const RasterImage = ({
     <div
       className={cn(
         "relative isolate overflow-hidden rounded-xl bg-background",
-        className
+        className,
       )}
       ref={containerRef}
       style={{ height, width }}
@@ -558,7 +558,7 @@ function ScreenPrint({
       reduced: Boolean(reduced),
       speed: 0,
     },
-    src
+    src,
   );
   return (
     <div

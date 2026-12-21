@@ -40,10 +40,10 @@ const setRect = (
   x: number,
   y: number,
   w: number,
-  h: number
+  h: number,
 ) => {
   vi.spyOn(target, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(x, y, w, h)
+    new DOMRect(x, y, w, h),
   );
 };
 
@@ -93,7 +93,7 @@ describe("SeatSightline", () => {
   it("navigates and books with the keyboard, pans, and keeps the selected row on return", () => {
     const onBook = vi.fn();
     render(
-      <SeatSightline onBook={onBook} subtitle="Hall 3" title="Afterlight" />
+      <SeatSightline onBook={onBook} subtitle="Hall 3" title="Afterlight" />,
     );
     const start = cell("G", 9);
     fireEvent.keyDown(start, { key: "ArrowUp" });
@@ -127,7 +127,7 @@ describe("SeatSightline", () => {
 
   it("disables booking and the camera when no adjacent seats are available", () => {
     const occupied = Array.from({ length: 8 }, () =>
-      Array.from({ length: 12 }, () => true)
+      Array.from({ length: 12 }, () => true),
     );
     render(<SeatSightline occupied={occupied} title="Afterlight" />);
     expect(screen.getByText("No available pair")).toBeInTheDocument();

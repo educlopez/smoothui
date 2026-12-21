@@ -44,7 +44,7 @@ export function SoundPreview({
         clearTimeout(timer.current);
       }
     },
-    []
+    [],
   );
 
   const play = (bank: DocsSoundCollection) => {
@@ -56,7 +56,7 @@ export function SoundPreview({
     }
     const take = pickSoundVariation(
       SOUND_VARIATION_RATES.length,
-      takes.current.get(bank)
+      takes.current.get(bank),
     );
     takes.current.set(bank, take);
     setError(false);

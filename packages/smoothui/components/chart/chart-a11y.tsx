@@ -28,7 +28,7 @@ export function ChartMessagesProvider({
 }) {
   const merged = React.useMemo<ChartMessages>(
     () => (messages ? { ...chartMessages, ...messages } : chartMessages),
-    [messages]
+    [messages],
   );
   return (
     <ChartMessagesContext.Provider value={merged}>
@@ -83,7 +83,7 @@ export function nextIndexForKey(
   key: string,
   current: number | null,
   count: number,
-  orientation: "horizontal" | "vertical" = "horizontal"
+  orientation: "horizontal" | "vertical" = "horizontal",
 ): number | null | undefined {
   if (count <= 0) {
     return;

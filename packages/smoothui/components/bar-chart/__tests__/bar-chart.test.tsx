@@ -75,14 +75,14 @@ describe("BarChart", () => {
         <BarYAxis />
         <ChartTooltip />
         <ChartLegend />
-      </BarChart>
+      </BarChart>,
     );
     expect(
-      container.querySelector('[data-chart="bar-chart"]')
+      container.querySelector('[data-chart="bar-chart"]'),
     ).toBeInTheDocument();
     expect(container.querySelectorAll('[data-mark="bar"]')).toHaveLength(10);
     expect(
-      screen.getByRole("group", { name: "Sales by month" })
+      screen.getByRole("group", { name: "Sales by month" }),
     ).toBeInTheDocument();
     for (const month of ["Jan", "May"]) {
       expect(screen.getAllByText(month).length).toBeGreaterThan(0);
@@ -95,7 +95,7 @@ describe("BarChart", () => {
       <BarChart data={rows} onHoverChange={onHoverChange}>
         <Bar dataKey="sales" name="Sales" />
         <Bar dataKey="returns" name="Returns" />
-      </BarChart>
+      </BarChart>,
     );
     pressKey(container, "ArrowRight");
     expect(liveRegionText(container)).toBe("Jan: Sales 120, Returns −12");
@@ -113,7 +113,7 @@ describe("BarChart", () => {
         <Bar dataKey="sales" name="Sales" showValue />
         <BarXAxis />
         <BarYAxis />
-      </BarChart>
+      </BarChart>,
     );
     pressKey(container, "ArrowDown");
     expect(liveRegionText(container)).toContain("Jan: Sales 120");
@@ -131,7 +131,7 @@ describe("BarChart", () => {
         <Bar dataKey="profit" name="Profit" />
         <Bar dataKey="returns" name="Returns" />
         <BarYAxis />
-      </BarChart>
+      </BarChart>,
     );
     expect(liveRegionText(container)).toBe("Feb: Profit −15, Returns −8");
     expect(container.querySelectorAll('[data-mark="bar"]').length).toBe(9);
@@ -147,7 +147,7 @@ describe("BarChart", () => {
       >
         <Bar dataKey="sales" name="Ventas" />
         <BarYAxis />
-      </BarChart>
+      </BarChart>,
     );
     expect(liveRegionText(container)).toMatch(/Ventas 120,00\s€/);
   });
@@ -189,10 +189,10 @@ describe("BarChart", () => {
           lineCap={4}
           minBarHeight={3}
         />
-      </BarChart>
+      </BarChart>,
     );
     expect(
-      container.querySelectorAll('[data-slot="chart-bar-dither"]').length
+      container.querySelectorAll('[data-slot="chart-bar-dither"]').length,
     ).toBeGreaterThan(0);
     expect(container.textContent).toContain("140u");
     expect(container.querySelectorAll("pattern").length).toBeGreaterThan(0);
@@ -226,13 +226,13 @@ describe("BarChart", () => {
           dimRow={(_, i) => i === 1}
           fill="url(#x)"
         />
-      </BarChart>
+      </BarChart>,
     );
     expect(
-      container.querySelectorAll('[data-slot="chart-bar-squares"]').length
+      container.querySelectorAll('[data-slot="chart-bar-squares"]').length,
     ).toBe(2);
     expect(
-      container.querySelectorAll('[data-slot="chart-bar-lollipop"]').length
+      container.querySelectorAll('[data-slot="chart-bar-lollipop"]').length,
     ).toBe(2);
     expect(liveRegionText(container)).toContain("Profit 40");
   });
@@ -267,16 +267,16 @@ describe("BarChart", () => {
           />
           <BarTick strokeDasharray="1 1" valueKey="target" width={0.6} />
         </BarChart>
-      </BarDepthProvider>
+      </BarDepthProvider>,
     );
     expect(
-      container.querySelector('[data-slot="chart-bar-depth-front"]')
+      container.querySelector('[data-slot="chart-bar-depth-front"]'),
     ).toBeTruthy();
     expect(
-      container.querySelector('[data-slot="chart-bar-pulse"]')
+      container.querySelector('[data-slot="chart-bar-pulse"]'),
     ).toBeTruthy();
     expect(
-      container.querySelectorAll('[data-mark="whisker"]').length
+      container.querySelectorAll('[data-mark="whisker"]').length,
     ).toBeGreaterThan(0);
   });
 
@@ -287,16 +287,16 @@ describe("BarChart", () => {
         <ChartWeekends dateKey="date" />
         <Bar dataKey="v" />
         <BarXAxis maxLabels={{ base: 3 }} />
-      </BarChart>
+      </BarChart>,
     );
     expect(
-      container.querySelectorAll('[data-mark="weekend"]').length
+      container.querySelectorAll('[data-mark="weekend"]').length,
     ).toBeGreaterThan(0);
   });
 
   it("shows the bar skeleton while loading", () => {
     const { container } = render(
-      <BarChartLoading loadingLabel="Loading sales" />
+      <BarChartLoading loadingLabel="Loading sales" />,
     );
     expect(container.querySelector('[data-status="loading"]')).toBeTruthy();
     expect(screen.getByRole("status")).toHaveTextContent("Loading sales");
@@ -312,13 +312,13 @@ describe("BarChart", () => {
           <Bar dataKey="sales" staggerDelay={0.01} />
           <BarSquares dataKey="target" />
           <BarLollipop dataKey="profit" />
-        </BarChart>
+        </BarChart>,
       );
       await act(async () => {
         await vi.advanceTimersByTimeAsync(800);
       });
       expect(
-        container.querySelectorAll('[data-slot="chart-bar"] [data-mark="bar"]')
+        container.querySelectorAll('[data-slot="chart-bar"] [data-mark="bar"]'),
       ).toHaveLength(5);
       fireEvent.keyDown(container.querySelector('[role="group"]') as Element, {
         key: "Home",
@@ -339,7 +339,7 @@ describe("BarChart", () => {
         <BarXAxis />
         <BarYAxis />
         <ChartLegend />
-      </BarChart>
+      </BarChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -363,7 +363,7 @@ describe("bar geometry", () => {
       thickness: 8,
     });
     expect(
-      groupSlot({ bandWidth: 30, count: 1, fixedWidth: 12, gap: 3, slot: 4 })
+      groupSlot({ bandWidth: 30, count: 1, fixedWidth: 12, gap: 3, slot: 4 }),
     ).toEqual({ offset: -6, thickness: 12 });
     expect(autoStagger(1, 0.4)).toBe(0);
     expect(autoStagger(3, 0.4)).toBe(0.06);
@@ -371,12 +371,12 @@ describe("bar geometry", () => {
     expect(staggeredProgress(0.25, 0, 5, 0.4, 0.05)).toBeCloseTo(0.5);
     expect(staggeredProgress(0, 3, 5, 0.4, 0.05)).toBe(0);
     expect(fitValueLabel("1,000", 60, 30, "auto", "vertical")).toBe(
-      "horizontal"
+      "horizontal",
     );
     expect(fitValueLabel("1,000", 20, 60, "auto", "vertical")).toBe("vertical");
     expect(fitValueLabel("1,000", 10, 10, "auto", "vertical")).toBeNull();
     expect(fitValueLabel("1,000", 60, 30, "vertical", "horizontal")).toBe(
-      "vertical"
+      "vertical",
     );
     expect(fitValueLabel("1,000", 10, 10, "horizontal", "vertical")).toBeNull();
     expect(toFiniteNumber("12")).toBe(12);
@@ -398,7 +398,7 @@ describe("bar geometry", () => {
       const d = barDitherPath(
         { height: 30, valueEnd, width: 12, x: 4, y: 4 },
         ramp,
-        100
+        100,
       );
       expect(d).toMatch(/^M/);
     }
@@ -406,8 +406,8 @@ describe("bar geometry", () => {
       barDitherPath(
         { height: 0, valueEnd: "top", width: 5, x: 0, y: 0 },
         ramp,
-        1
-      )
+        1,
+      ),
     ).toBe("");
   });
 

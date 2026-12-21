@@ -53,7 +53,7 @@ export default function ContactCursor({
       reduced: Boolean(reduced),
       speed: 0,
     },
-    src
+    src,
   );
   return (
     <div

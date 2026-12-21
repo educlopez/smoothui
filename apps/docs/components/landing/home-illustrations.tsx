@@ -30,7 +30,7 @@ import type { ReactNode } from "react";
 
 const PEOPLE = somePeople(4, 12);
 const CHART = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
-  (day, index) => ({ day, value: [31, 44, 37, 58, 49, 74, 81][index] ?? 0 })
+  (day, index) => ({ day, value: [31, 44, 37, 58, 49, 74, 81][index] ?? 0 }),
 );
 const STUDIO_TASKS = [
   { id: "find", label: "Find the component", status: "done" },
@@ -99,7 +99,7 @@ function ActivityGraph({ active = false }: { active?: boolean }) {
     <Panel
       className={cn(
         "max-w-55 motion-safe:transition-transform motion-safe:duration-200",
-        active && "motion-safe:-translate-y-1"
+        active && "motion-safe:-translate-y-1",
       )}
     >
       <div className="flex items-center justify-between gap-2">
@@ -200,7 +200,7 @@ function MCPFlow({ active }: { active: boolean }) {
           className="border-0 shadow-none"
           label="shadcn MCP"
           tasks={STUDIO_TASKS.map((task) =>
-            task.id === "add" && active ? { ...task, status: "done" } : task
+            task.id === "add" && active ? { ...task, status: "done" } : task,
           )}
         />
       </Panel>
@@ -403,7 +403,7 @@ function SceneContent({
                 <div
                   className={cn(
                     "mb-1 h-6 rounded-md border border-border",
-                    color
+                    color,
                   )}
                 />
                 <Caption>{name}</Caption>
@@ -485,7 +485,7 @@ export function HomeIllustration({
       className={cn(
         "relative isolate flex min-h-39 w-full min-w-0 items-center justify-center overflow-hidden rounded-xl px-2.5 py-3 sm:px-3",
         !transparent && "bg-secondary/80",
-        className
+        className,
       )}
       data-active={active}
       data-home-illustration={scene}

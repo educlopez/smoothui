@@ -49,7 +49,7 @@ export interface GanttMessages {
   /** What a click on the Today chip does, after its visible text. */
   ganttTodayAction: (
     action: "show" | "hide" | "return",
-    period: string
+    period: string,
   ) => string;
 }
 

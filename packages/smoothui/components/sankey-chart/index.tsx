@@ -89,7 +89,8 @@ export function useSankey(): SankeyContextValue {
  * `FunnelChart` for a single path.
  */
 export interface SankeyChartProps
-  extends Omit<React.ComponentProps<"div">, "children">,
+  extends
+    Omit<React.ComponentProps<"div">, "children">,
     Omit<ChartFormatProps, "xFormat" | "formatX">,
     ChartStatusProps,
     Omit<ChartA11yProps, "messages"> {
@@ -186,11 +187,11 @@ function SankeyChartPlot({
     for (const link of data.links) {
       outgoing.set(
         key(link.source),
-        (outgoing.get(key(link.source)) ?? 0) + link.value
+        (outgoing.get(key(link.source)) ?? 0) + link.value,
       );
       incoming.set(
         key(link.target),
-        (incoming.get(key(link.target)) ?? 0) + link.value
+        (incoming.get(key(link.target)) ?? 0) + link.value,
       );
     }
     return { incoming, outgoing };
@@ -207,15 +208,15 @@ function SankeyChartPlot({
                   format.value(
                     Math.max(
                       totals.incoming.get(n.name) ?? 0,
-                      totals.outgoing.get(n.name) ?? 0
-                    )
-                  )
-                )
-              )
-            )
+                      totals.outgoing.get(n.name) ?? 0,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ) +
             LABEL_GAP +
-            4
+            4,
         )
       : 0;
   const sources = data.nodes.filter((n) => !totals.incoming.has(n.name));
@@ -244,7 +245,7 @@ function SankeyChartPlot({
         nodeWidth,
         width: innerWidth,
       }),
-    [data, innerWidth, innerHeight, nodeWidth, nodePadding, nodeAlign]
+    [data, innerWidth, innerHeight, nodeWidth, nodePadding, nodeAlign],
   );
   const { nodes, links } = layout;
 
@@ -271,11 +272,11 @@ function SankeyChartPlot({
       }
       return paletteColor(node.depth);
     },
-    [nodes, categories]
+    [nodes, categories],
   );
 
   const [innerActive, setInnerActive] = React.useState<SankeyActiveItem | null>(
-    null
+    null,
   );
   const active = activeItem === undefined ? innerActive : activeItem;
   const setActive = React.useCallback(
@@ -285,7 +286,7 @@ function SankeyChartPlot({
       }
       onActiveItemChange?.(item);
     },
-    [activeItem, onActiveItemChange]
+    [activeItem, onActiveItemChange],
   );
 
   const highlight = React.useMemo(() => {
@@ -321,7 +322,7 @@ function SankeyChartPlot({
       event.shiftKey,
       active,
       nodes,
-      links
+      links,
     );
     if (next === undefined) {
       return;
@@ -337,14 +338,14 @@ function SankeyChartPlot({
       node.name,
       format.value(node.value),
       node.incoming.length,
-      node.outgoing.length
+      node.outgoing.length,
     );
   } else if (active?.kind === "link" && links[active.index]) {
     const link = links[active.index];
     announcement = messages.sankeyLink(
       nodes[link.source].name,
       nodes[link.target].name,
-      format.value(link.value)
+      format.value(link.value),
     );
   }
 
@@ -415,7 +416,7 @@ export function nextSankeyItem(
   shift: boolean,
   current: SankeyActiveItem | null,
   nodes: readonly SankeyLayoutNode[],
-  links: readonly SankeyLayoutLink[]
+  links: readonly SankeyLayoutLink[],
 ): SankeyActiveItem | null | undefined {
   const navigation = [
     "ArrowRight",
@@ -462,7 +463,7 @@ export function nextSankeyItem(
         column[
           Math.min(
             column.length - 1,
-            Math.max(0, at + (key === "ArrowDown" ? 1 : -1))
+            Math.max(0, at + (key === "ArrowDown" ? 1 : -1)),
           )
         ];
       return { index: next.index, kind: "node" };
@@ -476,7 +477,7 @@ export function nextSankeyItem(
       Math.abs(nodeCenter(n) - nodeCenter(node)) <
       Math.abs(nodeCenter(best) - nodeCenter(node))
         ? n
-        : best
+        : best,
     );
     return { index: target.index, kind: "node" };
   }
@@ -500,7 +501,7 @@ export function nextSankeyItem(
     list[
       Math.min(
         list.length - 1,
-        Math.max(0, at + (key === "ArrowDown" ? 1 : -1))
+        Math.max(0, at + (key === "ArrowDown" ? 1 : -1)),
       )
     ];
   return {
@@ -515,7 +516,7 @@ function siblingLinks(
   node: SankeyLayoutNode,
   direction: "in" | "out",
   nodes: readonly SankeyLayoutNode[],
-  links: readonly SankeyLayoutLink[]
+  links: readonly SankeyLayoutLink[],
 ) {
   const list = direction === "out" ? node.outgoing : node.incoming;
   const other = (l: number) =>
@@ -692,7 +693,7 @@ export interface SankeyLinkProps {
   /** Pattern drawn over a link, or null for none. */
   getLinkPattern?: (
     link: SankeyLayoutLink,
-    index: number
+    index: number,
   ) => ChartPatternPreset | null;
   /** Node roles for the gradient; pass the same function as `SankeyNode`. */
   getNodeColor?: (node: SankeyLayoutNode, index: number) => ChartColor;
@@ -962,14 +963,14 @@ function SankeyTooltipImpl({
           className={cn(
             panelClassName,
             "-translate-y-1/2 whitespace-nowrap",
-            isLink ? "-translate-x-1/2" : flip && "-translate-x-full"
+            isLink ? "-translate-x-1/2" : flip && "-translate-x-full",
           )}
         >
           {content}
         </m.div>
       ) : null}
     </AnimatePresence>,
-    overlay
+    overlay,
   );
 }
 

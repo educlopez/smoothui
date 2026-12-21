@@ -26,6 +26,6 @@ export function generateStaticParams(): { slug: string[] }[] {
     source.getPages().map((page: InferPageType<typeof source>) => ({
       slug: getPageImage(page).segments,
     })),
-    ({ slug }) => slug
+    ({ slug }) => slug,
   );
 }

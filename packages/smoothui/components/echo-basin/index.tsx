@@ -47,7 +47,7 @@ export default function EchoBasin({
       {...props}
       className={cn(
         "group/drawable relative isolate overflow-hidden",
-        className
+        className,
       )}
     >
       <div

@@ -8,7 +8,7 @@ const readBeads = (scene: import("@playwright/test").Locator) =>
   scene
     .locator(BEADS)
     .evaluateAll((beads) =>
-      beads.map((bead) => [bead.getAttribute("cx"), bead.getAttribute("cy")])
+      beads.map((bead) => [bead.getAttribute("cx"), bead.getAttribute("cy")]),
     );
 
 test("activation transfers the word without shifting either line", async ({
@@ -26,7 +26,7 @@ test("activation transfers the word without shifting either line", async ({
   await button.press("Enter");
   await expect(scene).toHaveAttribute("data-relay-phase", "landed");
   await expect(scene.getByRole("status")).toHaveText(
-    "faster reached confidence."
+    "faster reached confidence.",
   );
   await expect(target).toHaveAttribute("data-near", "true");
   await expect(scene).toHaveAttribute("data-relay-phase", "idle");
@@ -68,10 +68,10 @@ test("a missed drag rebounds; a drag into the destination lands", async ({
         .evaluateAll((filters) =>
           Math.max(
             ...filters.map((filter) =>
-              Math.abs(Number(filter.getAttribute("scale")))
-            )
-          )
-        )
+              Math.abs(Number(filter.getAttribute("scale"))),
+            ),
+          ),
+        ),
     )
     .toBeGreaterThan(8);
   expect(await readBeads(scene)).toEqual(restingBeads);
@@ -90,7 +90,7 @@ test("a missed drag rebounds; a drag into the destination lands", async ({
   await page.mouse.move(
     x + (0.685 * dx - 0.24 * dy) / determinant,
     y + (0.8 * dy - 0.265 * dx) / determinant,
-    { steps: 12 }
+    { steps: 12 },
   );
   await expect(target).toHaveAttribute("data-near", "false");
   await page.mouse.up();
@@ -111,7 +111,7 @@ test.describe("touch and reduced motion", () => {
     await expect(scene).toHaveAttribute("data-relay-phase", "landed");
     await expect(scene).toHaveAttribute("data-relay-phase", "idle");
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
+      await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(375);
   });
 });

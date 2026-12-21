@@ -70,7 +70,8 @@ export interface FunnelGridConfig {
  * Conversion through ordered steps: visits, sign-ups, purchases. Use a bar chart when the steps are not a sequence.
  */
 export interface FunnelChartProps
-  extends Omit<React.ComponentProps<"div">, "children">,
+  extends
+    Omit<React.ComponentProps<"div">, "children">,
     Omit<ChartFormatProps, "xFormat" | "formatX">,
     ChartStatusProps,
     Omit<ChartA11yProps, "messages"> {
@@ -146,7 +147,7 @@ const GROUPED_ITEMS = {
 
 /** Share of the first stage, from 0 to 1, per stage. */
 export function funnelShares(
-  data: readonly Pick<FunnelStage, "value">[]
+  data: readonly Pick<FunnelStage, "value">[],
 ): number[] {
   const first = data[0]?.value ?? 0;
   return data.map((stage) => (first > 0 ? stage.value / first : 0));
@@ -165,7 +166,7 @@ function stagePath(
   factor: number,
   center: number,
   edges: "curved" | "straight",
-  horizontal: boolean
+  horizontal: boolean,
 ) {
   const a = (g.startThickness * factor) / 2;
   const b = (g.endThickness * factor) / 2;
@@ -249,7 +250,7 @@ function FunnelChartPlot({
         maximumFractionDigits: 0,
         style: "percent",
       }),
-    [format.locale]
+    [format.locale],
   );
   const percentText = (index: number) =>
     formatPercentage
@@ -284,7 +285,7 @@ function FunnelChartPlot({
       const nameWidth = showLabels
         ? Math.min(
             180,
-            Math.max(...data.map((s) => estimateLabelWidth(s.label)), 0) + 16
+            Math.max(...data.map((s) => estimateLabelWidth(s.label)), 0) + 16,
           )
         : 0;
       const figureWidth = showValues || showPercentage ? 104 : 0;
@@ -309,7 +310,7 @@ function FunnelChartPlot({
   const flowSize = horizontal ? innerWidth : innerHeight;
   const crossSize = Math.max(
     0,
-    (horizontal ? innerHeight : innerWidth) - crossBefore - crossAfter
+    (horizontal ? innerHeight : innerWidth) - crossBefore - crossAfter,
   );
   const center = crossBefore + crossSize / 2;
   const count = data.length;
@@ -322,7 +323,7 @@ function FunnelChartPlot({
   const thickness = data.map((s) =>
     maxValue > 0
       ? Math.max(2, (Math.max(0, s.value) / maxValue) * maxThickness)
-      : 2
+      : 2,
   );
   const stages: StageGeometry[] = data.map((_, i) => ({
     endThickness: thickness[i + 1] ?? thickness[i],
@@ -345,7 +346,7 @@ function FunnelChartPlot({
       event.key,
       active,
       count,
-      horizontal ? "horizontal" : "vertical"
+      horizontal ? "horizontal" : "vertical",
     );
     if (next === undefined) {
       return;
@@ -368,7 +369,7 @@ function FunnelChartPlot({
     u0: number,
     u1: number,
     v0: number,
-    v1: number
+    v1: number,
   ): React.CSSProperties =>
     horizontal
       ? {
@@ -396,7 +397,7 @@ function FunnelChartPlot({
         const dim = active !== null && active !== i ? "opacity-40" : undefined;
         const common = cn(
           "pointer-events-none absolute flex text-xs transition-opacity duration-200 ease-out",
-          dim
+          dim,
         );
         const name = showLabels ? (
           <span className="truncate text-muted-foreground">
@@ -424,7 +425,7 @@ function FunnelChartPlot({
                   <div
                     className={cn(
                       common,
-                      "flex-col items-center justify-center gap-0.5 text-center"
+                      "flex-col items-center justify-center gap-0.5 text-center",
                     )}
                     style={{
                       ...toBox(g.u0, g.u1, crossEnd, crossEnd + crossAfter),
@@ -479,7 +480,7 @@ function FunnelChartPlot({
               "px-2",
               stackDirection === "vertical"
                 ? cn("flex-col justify-center gap-0.5", items)
-                : cn("items-center gap-2", justify)
+                : cn("items-center gap-2", justify),
             )}
             style={{ ...box }}
           >
@@ -489,7 +490,8 @@ function FunnelChartPlot({
                 stackDirection === "vertical"
                   ? cn("flex-col", items)
                   : "items-center",
-                overShape && "rounded-md border border-border bg-card px-2 py-1"
+                overShape &&
+                  "rounded-md border border-border bg-card px-2 py-1",
               )}
             >
               {name}
@@ -522,7 +524,7 @@ function FunnelChartPlot({
               <stop offset="0" stopColor={chartColorVar(stage.gradient[0])} />
               <stop offset="1" stopColor={chartColorVar(stage.gradient[1])} />
             </linearGradient>
-          ) : null
+          ) : null,
         )}
         {data.map((stage, i) =>
           (stage.pattern ?? pattern) ? (
@@ -534,7 +536,7 @@ function FunnelChartPlot({
               color="foreground"
               opacity={0.3}
             />
-          ) : null
+          ) : null,
         )}
       </defs>
       {gridConfig ? (
@@ -559,7 +561,7 @@ function FunnelChartPlot({
                         })}
                     fill={chartColorAlpha(gridConfig.bandColor ?? "muted", 0.6)}
                   />
-                )
+                ),
               )
             : null}
           {(gridConfig.lines ?? true)
@@ -629,7 +631,7 @@ function FunnelChartPlot({
                   1 + ring * HALO_STEP,
                   center,
                   edges,
-                  horizontal
+                  horizontal,
                 );
                 // A see-through stage fill (pattern, dither) must not show the halos behind it: cut the stage out.
                 const cut = ring > 0 && stageFill !== undefined;
@@ -655,7 +657,7 @@ function FunnelChartPlot({
                     fillOpacity={gradient && ring > 0 ? alpha : undefined}
                   />
                 );
-              }
+              },
             )}
             {hasPattern ? (
               <path
@@ -696,7 +698,7 @@ function FunnelChartPlot({
           ? messages.funnelStage(
               data[active].label,
               valueText(active),
-              percentText(active)
+              percentText(active),
             )
           : ""
       }

@@ -76,7 +76,7 @@ export interface ChartTooltipProps {
 /** A row value as text: a dash when missing, formatted when numeric. */
 function rowValueText(
   value: ChartTooltipRow["value"],
-  formatValue: (value: number) => string
+  formatValue: (value: number) => string,
 ): string {
   if (value === null) {
     return "–";
@@ -221,7 +221,7 @@ function ChartTooltipImpl({
           right: r.right - origin.left + 4,
           top: r.top - origin.top - 4,
         };
-      }
+      },
     );
     setObstacles((prev) =>
       prev.length === next.length &&
@@ -230,10 +230,10 @@ function ChartTooltipImpl({
           b.left === next[i]?.left &&
           b.top === next[i]?.top &&
           b.right === next[i]?.right &&
-          b.bottom === next[i]?.bottom
+          b.bottom === next[i]?.bottom,
       )
         ? prev
-        : next
+        : next,
     );
   }, [active, overlay, innerWidth, innerHeight, data]);
 
@@ -289,7 +289,7 @@ function ChartTooltipImpl({
         s.kind !== "bar" &&
         s.kind !== "band" &&
         s.kind !== "other" &&
-        !s.hideFromTooltip
+        !s.hideFromTooltip,
     )
     .map((s) => {
       const edge =
@@ -305,7 +305,7 @@ function ChartTooltipImpl({
     })
     .filter(
       (d): d is NonNullable<typeof d> =>
-        d !== null && Number.isFinite(d.x) && Number.isFinite(d.y)
+        d !== null && Number.isFinite(d.x) && Number.isFinite(d.y),
     );
   const resolvedIndicator =
     typeof indicatorColor === "function"
@@ -428,7 +428,7 @@ function ChartTooltipImpl({
         ? dots.map((dot) => {
             const paint = chartColorVar(
               resolvedIndicator ?? dot.color,
-              dot.index
+              dot.index,
             );
             return (
               <g key={dot.key} data-slot="chart-tooltip-dot">
@@ -467,7 +467,7 @@ function ChartTooltipImpl({
                   transition={transition}
                   className={cn(
                     "overlay-surface absolute top-0 left-0 z-10 min-w-40 max-w-80 rounded-lg bg-popover px-3 py-2.5 text-popover-foreground",
-                    className
+                    className,
                   )}
                 >
                   {panel}
@@ -486,7 +486,7 @@ function ChartTooltipImpl({
                 </motion.div>
               )}
             </>,
-            overlay
+            overlay,
           )
         : null}
     </g>

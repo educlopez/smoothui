@@ -29,8 +29,10 @@ export function splitFlowChildren(children: React.ReactNode) {
   };
 }
 
-export interface FlowChartFrameProps
-  extends Omit<React.ComponentProps<"div">, "children"> {
+export interface FlowChartFrameProps extends Omit<
+  React.ComponentProps<"div">,
+  "children"
+> {
   after?: React.ReactNode;
   announcement: string;
   before?: React.ReactNode;
@@ -123,7 +125,7 @@ export function FlowChartFrame({
             aria-roledescription={interactive ? messages.chart : undefined}
             className={cn(
               "absolute inset-0 rounded-md",
-              interactive && CHART_FOCUS_RING
+              interactive && CHART_FOCUS_RING,
             )}
             onBlur={interactive ? onPlotBlur : undefined}
             onKeyDown={interactive ? onPlotKeyDown : undefined}
@@ -178,7 +180,7 @@ export function FlowChartFrame({
 export function useFlowTooltipClassName(className?: string) {
   return cn(
     "overlay-surface absolute top-0 left-0 z-10 min-w-36 max-w-64 rounded-lg bg-popover px-3 py-2 text-popover-foreground text-xs",
-    className
+    className,
   );
 }
 

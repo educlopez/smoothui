@@ -43,17 +43,17 @@ describe("AreaChart", () => {
         <ChartYAxis />
         <ChartTooltip />
         <ChartLegend />
-      </AreaChart>
+      </AreaChart>,
     );
     expect(
-      container.querySelector('[data-chart="area-chart"]')
+      container.querySelector('[data-chart="area-chart"]'),
     ).toBeInTheDocument();
     expect(container.querySelectorAll('[data-slot="chart-area"]')).toHaveLength(
-      2
+      2,
     );
     expect(container.querySelectorAll('[data-mark="area"]')).toHaveLength(2);
     expect(
-      screen.getByRole("group", { name: "Visits by device" })
+      screen.getByRole("group", { name: "Visits by device" }),
     ).toBeInTheDocument();
   });
 
@@ -62,7 +62,7 @@ describe("AreaChart", () => {
       <AreaChart data={rows} stacked>
         <Area dataKey="desktop" name="Desktop" />
         <Area dataKey="mobile" name="Mobile" />
-      </AreaChart>
+      </AreaChart>,
     );
     pressKey(container, "Home");
     expect(liveRegionText(container)).toContain("Desktop 400");
@@ -79,7 +79,7 @@ describe("AreaChart", () => {
         <Area dataKey="desktop" />
         <Area dataKey="mobile" />
         <ChartYAxis />
-      </AreaChart>
+      </AreaChart>,
     );
     expect(container.querySelectorAll('[data-mark="area"]')).toHaveLength(2);
   });
@@ -88,7 +88,7 @@ describe("AreaChart", () => {
     const { container } = render(
       <AreaChart data={rows} hoveredIndex={0}>
         <Area dataKey="refunds" name="Refunds" />
-      </AreaChart>
+      </AreaChart>,
     );
     expect(liveRegionText(container)).toContain("Refunds −20");
   });
@@ -121,7 +121,7 @@ describe("AreaChart", () => {
           pattern="grid"
         />
         <PatternArea dataKey="desktop" />
-      </AreaChart>
+      </AreaChart>,
     );
     const dither = container.querySelectorAll('[data-mark="area-dither"]');
     expect(dither).toHaveLength(2);
@@ -141,7 +141,7 @@ describe("AreaChart", () => {
         <ChartXAxis />
         <ChartYAxis />
         <ChartLegend />
-      </AreaChart>
+      </AreaChart>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

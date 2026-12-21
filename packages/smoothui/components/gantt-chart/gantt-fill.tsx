@@ -22,7 +22,7 @@ import {
 /** Kinds in order: the config keys (without `default`), then kinds found in the data. */
 export function ganttKinds(
   config: GanttConfig,
-  dataKinds: (string | undefined)[] = []
+  dataKinds: (string | undefined)[] = [],
 ): string[] {
   const kinds = Object.keys(config).filter((k) => k !== "default");
   for (const kind of dataKinds) {
@@ -58,7 +58,7 @@ export function resolveGanttPaint(
   config: GanttConfig,
   kinds: string[],
   kind: string | undefined,
-  idPrefix: string
+  idPrefix: string,
 ): GanttPaint {
   const entry = (kind ? config[kind] : undefined) ?? config.default ?? {};
   const { index, base } = defsBase(idPrefix, kinds, kind);
@@ -152,7 +152,7 @@ export function GanttFillDefs({
 
 /** Legend entries for `ChartLegend`, one per kind, with the kind on each. */
 export function ganttLegendItems(
-  config: GanttConfig
+  config: GanttConfig,
 ): { kind: string; label: string; color: ChartColor }[] {
   const kinds = ganttKinds(config);
   return kinds.map((kind) => {
@@ -161,8 +161,10 @@ export function ganttLegendItems(
   });
 }
 
-export interface GanttSwatchProps
-  extends Omit<React.ComponentProps<"svg">, "children"> {
+export interface GanttSwatchProps extends Omit<
+  React.ComponentProps<"svg">,
+  "children"
+> {
   /** Defaults to the chart's config when inside a `GanttChart`. */
   config?: GanttConfig;
   /** The kind to draw. */

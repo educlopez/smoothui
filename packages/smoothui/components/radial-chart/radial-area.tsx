@@ -302,7 +302,7 @@ function RadialAreaImpl({
               chart,
               layer.isSeries ? layer.key : "",
               layer.opacity,
-              layer.isSeries ? fadedOpacity : 1
+              layer.isSeries ? fadedOpacity : 1,
             )}
           >
             <g clipPath={`url(#${chart.revealClipId})`}>
@@ -356,7 +356,7 @@ function RadialAreaImpl({
                   {...(() => {
                     const pt = polarToCartesian(
                       chart.binAngle(hovered),
-                      layer.outer[hovered] ?? innerRadius
+                      layer.outer[hovered] ?? innerRadius,
                     );
                     return { cx: pt.x, cy: pt.y };
                   })()}

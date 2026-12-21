@@ -100,7 +100,7 @@ export default function InkStudio({
       return "0 0";
     }
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
-      matrix.inverse()
+      matrix.inverse(),
     );
     return `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
   }
@@ -112,7 +112,7 @@ export default function InkStudio({
       path.hasAttribute("data-id")
     ) {
       update((prev) =>
-        prev.filter((l) => String(l.id) !== path.getAttribute("data-id"))
+        prev.filter((l) => String(l.id) !== path.getAttribute("data-id")),
       );
     }
   }
@@ -123,7 +123,7 @@ export default function InkStudio({
       {...props}
       className={cn(
         "flex w-full max-w-xl flex-col items-center gap-3",
-        className
+        className,
       )}
     >
       <svg

@@ -110,7 +110,7 @@ export function CollectibleFoil({
       return;
     }
     const observer = new IntersectionObserver(([entry]) =>
-      setVisible(Boolean(entry?.isIntersecting))
+      setVisible(Boolean(entry?.isIntersecting)),
     );
     observer.observe(surface.current);
     return () => observer.disconnect();
@@ -167,7 +167,7 @@ export function CollectibleFoil({
       ref={surface}
       className={cn(
         "relative max-w-full [container-type:inline-size]",
-        className
+        className,
       )}
       data-foil-preset={preset}
       style={{ width: width ?? (image ? 320 : undefined), ...style }}
@@ -360,7 +360,7 @@ export function CollectibleFoil({
               };
             try {
               setOrientation(
-                (await api.requestPermission?.()) === "granted" ? "on" : "off"
+                (await api.requestPermission?.()) === "granted" ? "on" : "off",
               );
             } catch {
               setOrientation("off");

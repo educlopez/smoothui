@@ -40,7 +40,7 @@ export interface RadarContextValue {
   /** Position of a series' value on a metric, with the reveal applied. */
   getPointPosition: (
     seriesIndex: number,
-    metricKey: string
+    metricKey: string,
   ) => { x: number; y: number };
   /** The active series. */
   hoveredIndex: number | null;

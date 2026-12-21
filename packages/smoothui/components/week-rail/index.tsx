@@ -35,10 +35,10 @@ const clamp = (n: number, min: number, max: number) =>
 const formatDate = (
   date: string,
   locale: string,
-  options: Intl.DateTimeFormatOptions
+  options: Intl.DateTimeFormatOptions,
 ) =>
   new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(
-    new Date(date)
+    new Date(date),
   );
 
 interface Drag {
@@ -202,7 +202,7 @@ export default function WeekRail({
       aria-label={label}
       className={cn(
         "w-full max-w-[25rem] overflow-hidden rounded-3xl border border-border bg-card [background-image:radial-gradient(ellipse_at_68%_-25%,color-mix(in_oklab,var(--color-warning)_25%,transparent),transparent_75%)]",
-        className
+        className,
       )}
     >
       <div className="flex items-center justify-between gap-4 px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5">
@@ -260,7 +260,7 @@ export default function WeekRail({
         aria-label="Weeks. Use left and right arrow keys to change week"
         className={cn(
           "focus-ring touch-pan-y overflow-hidden pb-5 outline-none focus-visible:ring-inset",
-          last > 0 && (dragging ? "cursor-grabbing" : "cursor-grab")
+          last > 0 && (dragging ? "cursor-grabbing" : "cursor-grab"),
         )}
         data-week={active}
         data-week-rail=""

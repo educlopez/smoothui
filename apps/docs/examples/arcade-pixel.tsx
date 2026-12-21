@@ -101,11 +101,11 @@ export default function ArcadePixelDemo() {
   const pixel = (size: number) =>
     Math.max(
       2,
-      Math.floor(size * Math.min(1, screenWidth / CABINET_DISPLAY_WIDTH))
+      Math.floor(size * Math.min(1, screenWidth / CABINET_DISPLAY_WIDTH)),
     );
   const marqueeColumns = Math.min(
     MARQUEE_COLUMNS,
-    Math.max(1, Math.floor((screenWidth + PIXEL_GAP) / (pixel(8) + PIXEL_GAP)))
+    Math.max(1, Math.floor((screenWidth + PIXEL_GAP) / (pixel(8) + PIXEL_GAP))),
   );
 
   useEffect(() => {

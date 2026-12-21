@@ -120,7 +120,7 @@ export const TemplateShowcase = ({
             <figure
               className={cn(
                 "flex min-w-0 flex-col gap-3",
-                shot.narrow ? "md:shrink-0" : "md:min-w-0 md:flex-1"
+                shot.narrow ? "md:shrink-0" : "md:min-w-0 md:flex-1",
               )}
               key={shot.alt}
             >
@@ -150,7 +150,7 @@ export const TemplateShowcase = ({
           <div
             className={cn(
               "px-0 text-center sm:px-6",
-              index > 0 && "sm:border-l"
+              index > 0 && "sm:border-l",
             )}
             key={fact.title}
           >

@@ -108,7 +108,7 @@ export function MarkerTooltipContent({
       data-slot="chart-marker-tooltip"
       className={cn(
         "mt-2 flex flex-col gap-1.5 border-border border-t pt-2",
-        className
+        className,
       )}
     >
       {shown.map((m) => (
@@ -148,7 +148,7 @@ interface MarkerGroup {
 
 function groupMarkers(
   chart: CartesianChartContextValue,
-  items: ChartMarker[]
+  items: ChartMarker[],
 ): MarkerGroup[] {
   const map = new Map<string, MarkerGroup>();
   for (const m of items) {
@@ -159,7 +159,7 @@ function groupMarkers(
     } else {
       // Band scales place the column of that day; continuous scales the date itself.
       const index = chart.xValues.findIndex(
-        (value) => value instanceof Date && dayKey(value) === key
+        (value) => value instanceof Date && dayKey(value) === key,
       );
       const x =
         index === -1 ? categoryPixelOf(chart, m.date) : chart.categoryAt(index);
@@ -167,13 +167,13 @@ function groupMarkers(
     }
   }
   return [...map.values()].filter(
-    (g) => Number.isFinite(g.x) && g.x >= 0 && g.x <= chart.innerWidth
+    (g) => Number.isFinite(g.x) && g.x >= 0 && g.x <= chart.innerWidth,
   );
 }
 
 function badgeStyle(
   marker: ChartMarker | undefined,
-  size: number
+  size: number,
 ): React.CSSProperties {
   const base: React.CSSProperties = { height: size, width: size };
   if (!marker?.color) {
@@ -255,7 +255,7 @@ function MarkerGroupView({
     ? [first.title, first.description].filter(Boolean).join(". ")
     : messages.markerGroup(
         group.markers.length,
-        group.markers.map((m) => m.title).join(", ")
+        group.markers.map((m) => m.title).join(", "),
       );
   const close = (event: React.FocusEvent<HTMLDivElement>) => {
     if (!rootRef.current?.contains(event.relatedTarget as Node | null)) {
@@ -425,7 +425,7 @@ function ChartMarkersImpl({
               />
             ))}
           </div>,
-          chart.overlay
+          chart.overlay,
         )}
     </g>
   );

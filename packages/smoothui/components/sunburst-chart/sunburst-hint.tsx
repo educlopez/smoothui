@@ -43,7 +43,7 @@ function SunburstHintImpl({ children, className }: SunburstHintProps) {
       aria-hidden="true"
       className={cn(
         "min-h-5 text-center text-muted-foreground text-sm",
-        className
+        className,
       )}
     >
       {typeof children === "function"

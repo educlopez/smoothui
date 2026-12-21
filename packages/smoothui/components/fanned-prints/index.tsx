@@ -21,7 +21,7 @@ export default function FannedPrints({
   const [focus, setFocus] = useState<string | null>(null);
   const [chosen, setChosen] = useState<string | null>(null);
   const active = images.findIndex(
-    ({ src }) => src === (hover ?? focus ?? chosen)
+    ({ src }) => src === (hover ?? focus ?? chosen),
   );
   const width = Math.min(37, 92 / (1 + 0.79 * Math.max(0, images.length - 1)));
   const stride = width * 0.79;
@@ -35,7 +35,7 @@ export default function FannedPrints({
       {...props}
       className={cn(
         "relative isolate aspect-[1.93] min-h-44 w-full max-w-3xl",
-        className
+        className,
       )}
     >
       <div
@@ -61,7 +61,7 @@ export default function FannedPrints({
               className={cn(
                 "-translate-1/2 absolute top-1/2 aspect-[.8] rounded-xl border border-border bg-card p-1 shadow-md sm:p-1.5",
                 focus === image.src &&
-                  "ring-[3px] ring-ring/80 ring-offset-2 ring-offset-background"
+                  "ring-[3px] ring-ring/80 ring-offset-2 ring-offset-background",
               )}
               initial={false}
               key={image.src}

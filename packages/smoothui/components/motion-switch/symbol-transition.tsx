@@ -61,7 +61,7 @@ function Accent({ effect, rate }: { effect: Effect; rate: number }) {
         className={cn(
           "absolute inset-0 rounded-full border-2 border-current",
           effect === "ink" && "bg-current",
-          effect === "stamp" && "rounded-md border-dashed"
+          effect === "stamp" && "rounded-md border-dashed",
         )}
         initial={{ opacity: 0.45, scale: 0.96 }}
         animate={{ opacity: 0, scale: effect === "pulse" ? 2.6 : 1.8 }}
@@ -104,7 +104,7 @@ function Accent({ effect, rate }: { effect: Effect; rate: number }) {
           effect === "spark" && "h-0.5 w-2",
           confetti && "h-2 rounded-sm",
           confetti && angle % 90 === 0 && "bg-warning",
-          confetti && angle % 90 === 30 && "bg-info"
+          confetti && angle % 90 === 30 && "bg-info",
         )}
         initial={{
           opacity: 0,
@@ -134,7 +134,7 @@ export function SymbolTransition({
 }: SymbolTransitionProps) {
   const { timing, reduced, rate } = sceneTiming(
     useReducedMotion(),
-    playbackRate
+    playbackRate,
   );
   const previous = useRef(active);
   const [playing, setPlaying] = useState(false);
@@ -148,7 +148,7 @@ export function SymbolTransition({
       aria-hidden="true"
       className={cn(
         "pointer-events-none relative inline-grid size-7 place-items-center",
-        className
+        className,
       )}
     >
       {playing && active && !reduced && (

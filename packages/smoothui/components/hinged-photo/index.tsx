@@ -29,7 +29,7 @@ function PhotoHalf({ photo, left }: { photo: HingedFrame; left: boolean }) {
       <div
         className={cn(
           "absolute inset-y-0 w-[200%] [&_img]:object-cover",
-          left ? "left-0" : "right-0"
+          left ? "left-0" : "right-0",
         )}
       >
         {photo.image}
@@ -71,28 +71,28 @@ export default function HingedPhoto({
   const crease = useTransform(
     progress,
     [0, 0.13, 0.48, 0.83, 1],
-    [0, 0.18, 0.79, 0.17, 0]
+    [0, 0.18, 0.79, 0.17, 0],
   );
   const gleam = useTransform(
     progress,
     [0, 0.18, 0.52, 0.78, 1],
-    [0, 0.08, 0.56, 0.11, 0]
+    [0, 0.08, 0.56, 0.11, 0],
   );
   const transfer = useTransform(
     progress,
     [0, 0.07, 0.24, 0.47],
-    [0, 0, 0.62, 1]
+    [0, 0, 0.62, 1],
   );
   const diffusion = useTransform(
     progress,
     [0.07, 0.28, 0.47],
-    ["blur(0px)", "blur(5px)", "blur(0px)"]
+    ["blur(0px)", "blur(5px)", "blur(0px)"],
   );
   const reveal = useTransform(progress, [0.07, 0.4], ["0%", "124%"]);
   const mask = useTransform(
     reveal,
     (value) =>
-      `linear-gradient(90deg, black calc(${value} - 23%), transparent ${value})`
+      `linear-gradient(90deg, black calc(${value} - 23%), transparent ${value})`,
   );
   const task = useRef<ReturnType<typeof animate> | null>(null);
   useEffect(() => () => task.current?.stop(), []);
@@ -136,7 +136,7 @@ export default function HingedPhoto({
       className={cn(
         "relative block aspect-[1.4] w-full max-w-[28rem] touch-pan-y select-none rounded-xl outline-none",
         !pointerMode && "focus-ring",
-        className
+        className,
       )}
       disabled={!next}
       onBlur={() => setPointerMode(false)}

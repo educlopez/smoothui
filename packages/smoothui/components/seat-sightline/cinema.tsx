@@ -104,7 +104,7 @@ export function Cinema({ camera, look, title, selection }: CinemaProps) {
             look.get(),
             pair.current,
             colors,
-            artwork
+            artwork,
           );
         }
       });

@@ -45,7 +45,7 @@ export default function MailPocket({
       className={cn(
         "focus-ring perspective-midrange relative isolate shrink-0 cursor-pointer select-none outline-none disabled:cursor-not-allowed disabled:opacity-50",
         "h-64 w-64",
-        className
+        className,
       )}
     >
       <span className="absolute inset-x-0 bottom-2 h-40 rounded-xl bg-brand shadow-xl" />

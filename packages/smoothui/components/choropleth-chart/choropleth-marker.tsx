@@ -40,7 +40,7 @@ export interface ChoroplethMarkerProps {
 
 function shapePath(
   shape: NonNullable<ChoroplethMarkerProps["shape"]>,
-  s: number
+  s: number,
 ): string {
   const h = s / 2;
   switch (shape) {
@@ -204,5 +204,5 @@ function ChoroplethMarkerImpl({
 /** A point on the map; it keeps its size while the map zooms. */
 export const ChoroplethMarker = withChoroplethLayer(
   ChoroplethMarkerImpl,
-  "screen"
+  "screen",
 );

@@ -20,7 +20,7 @@ function fabric(label: string, color: string) {
   }
   ctx.scale(2, 2);
   const shirt = new Path2D(
-    "M145 30 Q190 46 235 30 L310 54 Q322 57 330 75 L376 180 L315 208 L302 181 L310 382 Q190 394 70 382 L78 181 L65 208 L4 180 L50 75 Q58 57 70 54 Z"
+    "M145 30 Q190 46 235 30 L310 54 Q322 57 330 75 L376 180 L315 208 L302 181 L310 382 Q190 394 70 382 L78 181 L65 208 L4 180 L50 75 Q58 57 70 54 Z",
   );
   ctx.fillStyle = color;
   ctx.fill(shirt);
@@ -45,7 +45,7 @@ function fabric(label: string, color: string) {
       ctx.scale(-1, 1);
     }
     ctx.stroke(
-      new Path2D("M72 55 Q55 114 78 181 M4 171 L70 199 M70 374 L190 380")
+      new Path2D("M72 55 Q55 114 78 181 M4 171 L70 199 M70 374 L190 380"),
     );
     ctx.restore();
   }
@@ -87,7 +87,7 @@ function simulate(
   canvas: HTMLCanvasElement,
   label: string,
   grab: { x: number; y: number; down: boolean; kick: boolean },
-  reduced: boolean
+  reduced: boolean,
 ) {
   const ctx = canvas.getContext("2d");
   if (!ctx) {
@@ -122,7 +122,7 @@ function simulate(
           by = (c.y - a.y) / 10;
         const slope = Math.max(
           0.56,
-          Math.min(1.38, 1 + (ax - 1) * 0.52 + bx * 0.32 - ay * 0.17)
+          Math.min(1.38, 1 + (ax - 1) * 0.52 + bx * 0.32 - ay * 0.17),
         );
         ctx?.setTransform(ax, ay, bx, by, a.x * 2, a.y * 2);
         ctx?.drawImage(texture, i * 20, j * 20, 21, 21, 0, 0, 21, 21);
@@ -177,7 +177,7 @@ function simulate(
       }
       const free = Math.min(
         1,
-        Math.max(0, (v - 32) / 48 + Math.abs(side) * 0.22)
+        Math.max(0, (v - 32) / 48 + Math.abs(side) * 0.22),
       );
       p.dx = (p.dx * 0.85 + fx) * free;
       p.dy = (p.dy * 0.85 + fy) * free;
@@ -249,7 +249,7 @@ export default function ClothDrape({
       type="button"
       className={cn(
         "focus-ring w-80 max-w-full cursor-grab touch-none text-blue outline-none active:cursor-grabbing",
-        className
+        className,
       )}
       aria-label={props["aria-label"] ?? `Tug ${print} shirt`}
       onPointerDown={(e) => {

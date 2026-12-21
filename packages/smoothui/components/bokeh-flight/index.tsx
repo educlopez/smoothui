@@ -131,7 +131,7 @@ export default function BokehFlight({
         Boolean(reduced) || paused,
         speed,
         interactive,
-        focus
+        focus,
       );
     }
   }, [focus, images.length, interactive, paused, reduced, speed]);

@@ -66,7 +66,7 @@ export function isContinuous(chart: CartesianChartContextValue): boolean {
 /** Row index whose category matches `value` (same instant for dates, same label otherwise); -1 when none. */
 export function rowIndexOf(
   chart: CartesianChartContextValue,
-  value: ChartXValue
+  value: ChartXValue,
 ): number {
   const target = xValueToNumber(value);
   return chart.xValues.findIndex((x) => {
@@ -97,7 +97,7 @@ export function categoryStep(chart: CartesianChartContextValue): number {
  */
 export function categoryPixelOf(
   chart: CartesianChartContextValue,
-  value: ChartXValue
+  value: ChartXValue,
 ): number {
   if (isContinuous(chart)) {
     if (chart.xKind === "time") {
@@ -105,7 +105,7 @@ export function categoryPixelOf(
       return Number.isFinite(n) ? chart.categoryPixel(new Date(n)) : Number.NaN;
     }
     return chart.categoryPixel(
-      typeof value === "number" ? value : Number(value)
+      typeof value === "number" ? value : Number(value),
     );
   }
   const i = rowIndexOf(chart, value);
@@ -132,7 +132,7 @@ export function valueLength(chart: CartesianChartContextValue): number {
  */
 export function rowDates(
   chart: CartesianChartContextValue,
-  dateKey?: string
+  dateKey?: string,
 ): (Date | null)[] {
   const parse = (raw: unknown): Date | null => {
     if (raw instanceof Date) {
@@ -169,7 +169,7 @@ export function rowDates(
 function fadeLine(
   direction: "horizontal" | "vertical" | "custom",
   box: { x: number; y: number; width: number; height: number },
-  custom: { x1?: number; y1?: number; x2?: number; y2?: number }
+  custom: { x1?: number; y1?: number; x2?: number; y2?: number },
 ) {
   const { x, y, width, height } = box;
   if (direction === "custom") {
@@ -194,7 +194,7 @@ export function useRevealed(chart: CartesianChartContextValue): boolean {
 /** Opacity transition style for parts that fade in after the reveal; instant under reduced motion. */
 export function fadeInStyle(
   chart: CartesianChartContextValue,
-  visible: boolean
+  visible: boolean,
 ): React.CSSProperties {
   const ms = chart.motion.reduced
     ? 0

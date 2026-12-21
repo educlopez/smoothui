@@ -48,7 +48,7 @@ export default function RouteMatrix({
       aria-label="Model routing"
       className={cn(
         "w-full max-w-md rounded-xl border border-border bg-card p-3 text-foreground shadow-sm",
-        className
+        className,
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -70,7 +70,7 @@ export default function RouteMatrix({
                 "focus-ring state-transition min-h-8 rounded-full px-2 text-[10px] outline-none",
                 profile.id === active.id
                   ? "bg-card font-semibold shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {profile.label}

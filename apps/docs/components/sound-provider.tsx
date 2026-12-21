@@ -65,7 +65,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       setSuppressed(coarse.matches);
       try {
         setCollectionState(
-          readCollection(localStorage.getItem(COLLECTION_KEY))
+          readCollection(localStorage.getItem(COLLECTION_KEY)),
         );
         setEnabledState(localStorage.getItem(STORAGE_KEY) === "on");
       } catch {
@@ -112,7 +112,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       setEnabled: updateEnabled,
       suppressed,
     }),
-    [collection, enabled, setCollection, suppressed, updateEnabled]
+    [collection, enabled, setCollection, suppressed, updateEnabled],
   );
   const sampled = collection === "classic" || collection === "foley";
   return (

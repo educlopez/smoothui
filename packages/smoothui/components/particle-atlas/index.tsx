@@ -70,7 +70,7 @@ function setup(
   el: HTMLCanvasElement,
   density: number,
   reduced: boolean,
-  initial: number
+  initial: number,
 ) {
   const ctx = el.getContext("2d");
   if (!ctx) {
@@ -218,7 +218,7 @@ export default function ParticleAtlas({
       canvas.current,
       density,
       Boolean(reduced),
-      current.current
+      current.current,
     );
     engine.current = sim;
     return () => {
@@ -237,7 +237,7 @@ export default function ParticleAtlas({
       type="button"
       className={cn(
         "focus-ring aspect-square w-96 max-w-full cursor-grab touch-none rounded-full text-foreground outline-none active:cursor-grabbing",
-        className
+        className,
       )}
       aria-label={`Change shape: ${shapes[index]}`}
       onPointerDown={(e) => {
@@ -266,7 +266,7 @@ export default function ParticleAtlas({
         } else if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
           engine.current?.push(
             (2 * (e.clientX - b.left)) / b.width - 1,
-            (2 * (e.clientY - b.top)) / b.height - 1
+            (2 * (e.clientY - b.top)) / b.height - 1,
           );
         }
       }}

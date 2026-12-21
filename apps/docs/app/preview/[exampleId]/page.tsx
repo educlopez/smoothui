@@ -84,7 +84,7 @@ export async function generateStaticParams() {
         .filter((file) => file.endsWith(".tsx"))
         .sort()
         .map((file) => ({ exampleId: file.replace(TSX_EXTENSION_REGEX, "") })),
-      ({ exampleId }) => exampleId
+      ({ exampleId }) => exampleId,
     );
   } catch {
     return [];

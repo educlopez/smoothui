@@ -113,7 +113,7 @@ export default function TextMorph({
         aria-hidden="true"
         className={cn(
           "relative inline-flex max-w-full flex-wrap motion-reduce:hidden",
-          ALIGN_CLASS[align]
+          ALIGN_CLASS[align],
         )}
         layout={shouldReduceMotion ? false : "position"}
         transition={{ bounce: 0.1, duration: duration / MS, type: "spring" }}

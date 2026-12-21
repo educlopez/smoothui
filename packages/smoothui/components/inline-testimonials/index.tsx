@@ -111,7 +111,7 @@ const QuoteCard = ({
       // Ambient + direct light rather than one flat drop, so the card reads as
       // lifted off the paragraph instead of stamped onto it.
       "shadow-[0_1px_2px_rgb(0_0_0/0.05),0_14px_32px_-14px_rgb(0_0_0/0.28)]",
-      "dark:border-foreground/15 dark:bg-smooth-100 dark:shadow-[0_1px_2px_rgb(0_0_0/0.4),0_14px_32px_-14px_rgb(0_0_0/0.7)]"
+      "dark:border-foreground/15 dark:bg-smooth-100 dark:shadow-[0_1px_2px_rgb(0_0_0/0.4),0_14px_32px_-14px_rgb(0_0_0/0.7)]",
     )}
     id={cardId}
   >
@@ -152,12 +152,12 @@ const QuoteCard = ({
                   // trigger's underline, and a row of pink stars would outrank it.
                   filled
                     ? "fill-foreground/75 text-foreground/75"
-                    : "fill-transparent text-foreground/20"
+                    : "fill-transparent text-foreground/20",
                 )}
                 key={`${cardId}-star-${position}`}
               />
             );
-          }
+          },
         )}
       </div>
     ) : null}
@@ -201,7 +201,7 @@ const InlineTestimonials = ({
       }
       onOpenChange?.(id);
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange],
   );
 
   const open = useCallback(
@@ -209,7 +209,7 @@ const InlineTestimonials = ({
       clearCloseTimer();
       commitOpenId(id);
     },
-    [clearCloseTimer, commitOpenId]
+    [clearCloseTimer, commitOpenId],
   );
 
   const close = useCallback(() => {
@@ -236,17 +236,17 @@ const InlineTestimonials = ({
     const triggerRect = trigger.getBoundingClientRect();
     const width = Math.min(
       CARD_WIDTH_PX,
-      Math.max(containerRect.width - EDGE_PADDING_PX * 2, 0)
+      Math.max(containerRect.width - EDGE_PADDING_PX * 2, 0),
     );
     const center =
       triggerRect.left - containerRect.left + triggerRect.width / 2;
     const maxLeft = Math.max(
       containerRect.width - width - EDGE_PADDING_PX,
-      EDGE_PADDING_PX
+      EDGE_PADDING_PX,
     );
     const left = Math.min(
       Math.max(center - width / 2, EDGE_PADDING_PX),
-      maxLeft
+      maxLeft,
     );
     setPosition({
       left,
@@ -319,7 +319,7 @@ const InlineTestimonials = ({
 
   const handleTriggerFocus = (
     event: FocusEvent<HTMLButtonElement>,
-    id: string
+    id: string,
   ) => {
     // Only keyboard focus opens the card; a mouse click is handled by onClick,
     // otherwise focus-then-click would open and immediately close it again.
@@ -329,7 +329,7 @@ const InlineTestimonials = ({
   };
 
   const testimonialsById = new Map(
-    testimonials.map((entry) => [entry.id, entry])
+    testimonials.map((entry) => [entry.id, entry]),
   );
   const segments = parseSegments(text);
   const activeTestimonial = activeOpenId
@@ -340,9 +340,9 @@ const InlineTestimonials = ({
   const requiredSpace = cardHeight + EDGE_PADDING_PX;
   const flipUp = Boolean(
     position &&
-      cardHeight > 0 &&
-      position.spaceBelow < requiredSpace &&
-      position.spaceAbove >= requiredSpace
+    cardHeight > 0 &&
+    position.spaceBelow < requiredSpace &&
+    position.spaceAbove >= requiredSpace,
   );
   // Enter and exit travel in the same direction, so opening and closing read
   // as one movement rather than two unrelated ones.
@@ -385,7 +385,7 @@ const InlineTestimonials = ({
                 // it. Nothing here breaks the line's rhythm.
                 className={cn(
                   "group mx-[0.12em] inline-flex cursor-pointer items-center gap-[0.32em] rounded-[0.3em] align-middle font-medium text-foreground outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 )}
                 key={segment.id}
                 onClick={() => (isOpen ? close() : open(testimonial.id))}
@@ -413,7 +413,7 @@ const InlineTestimonials = ({
                   alt=""
                   className={cn(
                     "shrink-0 rounded-full object-cover ring-1 transition-[box-shadow] duration-150 ease-out",
-                    isOpen ? "ring-brand/60" : "ring-foreground/15"
+                    isOpen ? "ring-brand/60" : "ring-foreground/15",
                   )}
                   height={avatarSize}
                   src={testimonial.avatar}
@@ -427,7 +427,7 @@ const InlineTestimonials = ({
                     "border-b-[1.5px] pb-[0.08em] leading-none transition-colors duration-150 ease-out",
                     isOpen
                       ? "border-brand"
-                      : "border-foreground/25 group-hover:border-foreground/50"
+                      : "border-foreground/25 group-hover:border-foreground/50",
                   )}
                 >
                   {testimonial.name}

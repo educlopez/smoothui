@@ -257,7 +257,7 @@ const AuthPasswordRequirements = ({
               "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors",
               passed
                 ? "border-success bg-success text-success-foreground"
-                : "border-muted-foreground/40 text-transparent"
+                : "border-muted-foreground/40 text-transparent",
             )}
           >
             <Check className="h-3 w-3" strokeWidth={3} />
@@ -265,7 +265,7 @@ const AuthPasswordRequirements = ({
           <span
             className={cn(
               "transition-colors",
-              passed ? "text-foreground" : "text-muted-foreground"
+              passed ? "text-foreground" : "text-muted-foreground",
             )}
           >
             {requirement.label}
@@ -290,7 +290,7 @@ interface AuthSubmitButtonProps {
 const getSubmitButtonContent = (
   status: AuthFormStatus,
   isSignUp: boolean,
-  shouldReduceMotion: boolean | null
+  shouldReduceMotion: boolean | null,
 ) => {
   if (status === "submitting") {
     return (

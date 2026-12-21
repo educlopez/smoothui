@@ -12,7 +12,7 @@ import type { SeriesPoint } from "./chart-series-path";
  */
 export function useSeriesPoints(
   dataKey: string,
-  options: { yAxisId?: string; baseKey?: string } = {}
+  options: { yAxisId?: string; baseKey?: string } = {},
 ): SeriesPoint[] {
   const chart = useChart();
   const { yAxisId = "left", baseKey } = options;
@@ -39,7 +39,7 @@ export function useSeriesPoints(
 
   const tweened = useTweenedNumbers(
     [...target.top, ...target.bottom],
-    chart.motion.replace
+    chart.motion.replace,
   );
   const n = target.top.length;
   return React.useMemo(
@@ -57,6 +57,6 @@ export function useSeriesPoints(
           y0: vertical ? b.y : b.x,
         };
       }),
-    [target, tweened, n, chart, yAxisId]
+    [target, tweened, n, chart, yAxisId],
   );
 }
