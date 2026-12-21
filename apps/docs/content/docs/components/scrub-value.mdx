@@ -1,0 +1,24 @@
+---
+title: Scrub Value
+description: A drag-to-adjust number with a full-width fill and a pointer-following delta.
+icon: MoveHorizontal
+dependencies:
+  - motion.dev
+installer: scrub-value
+---
+
+## Usage
+
+```tsx
+import ScrubValue from "@/components/smoothui/scrub-value"
+
+<ScrubValue label="Radius" defaultValue={32} min={0} step={0.5} unit="px" />
+```
+
+## Accessibility
+
+Drag anywhere across the field—label, value, or unit—to adjust it. The fill runs underneath the entire control; it uses the configured `min` and `max`, falling back to 0 and `fillMax` (100 by default) without limiting the value. The field stays fixed while the signed difference follows the pointer and disappears on release. Clicking or typing does not change the value. With the control focused, use the arrow keys to adjust it or press Escape mid-drag to restore the previous value.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/scrub-value/index.tsx" name="ScrubValueProps" />

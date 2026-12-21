@@ -1,6 +1,6 @@
 "use client";
 
-import { AccentVeil } from "@docs/components/landing/accent-veil";
+import { FooterControls } from "@docs/components/landing/footer-controls";
 import { FooterWordmark } from "@docs/components/landing/footer-wordmark";
 import { HeroDither } from "@docs/components/landing/hero-dither";
 import { GsapLogo } from "@docs/components/landing/logos/gsap-logo";
@@ -9,7 +9,6 @@ import { ReactLogo } from "@docs/components/landing/logos/react-logo";
 import { ShadcnLogo } from "@docs/components/landing/logos/shadcn-logo";
 import { TailwindLogo } from "@docs/components/landing/logos/tailwind-logo";
 import { MascotCompanion } from "@docs/components/mascot-companion";
-import { Button } from "@docs/components/smoothbutton";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -156,11 +155,12 @@ function PinkAtmosphere({
       ref={bandRef}
     >
       {showPhoto ? (
-        <img
+        <Image
           alt=""
           className="size-full object-cover object-center"
           height={1024}
           src={BACKGROUND_SRC}
+          unoptimized
           width={1024}
         />
       ) : null}
@@ -237,7 +237,7 @@ function LinkColumn({ column }: { column: FooterColumn }) {
 }
 
 // ---------------------------------------------------------------------------
-// Footer — pink band + links + giant mark
+// Footer
 // ---------------------------------------------------------------------------
 
 export default function Footer({
@@ -275,58 +275,21 @@ export default function Footer({
   return (
     <footer
       className={cn(
-        "relative z-30 overflow-hidden pb-20 md:pb-24",
-        landing ? "border-border border-t bg-card" : "bg-background",
+        "relative z-30 overflow-hidden",
+        landing
+          ? "border-border border-t bg-card"
+          : "bg-background pb-20 md:pb-24",
       )}
     >
       {landing ? (
-        <>
-          <div className="relative isolate overflow-hidden border-border border-b">
-            <AccentVeil
-              className="-z-10 opacity-75 dark:opacity-50"
-              grain={0.33}
-              speed={0.45}
-              warmth={0.72}
-            />
-            <div
-              className="mx-auto grid w-(--landing-measure) gap-6 py-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-end lg:py-14"
-              data-landing-rail=""
-            >
-              <h2 className="max-w-3xl text-balance font-allo-display font-medium text-4xl leading-[0.98] tracking-[-0.05em] md:text-[clamp(3.2rem,6.7vw,7.2rem)]">
-                Make the next thing move.
-              </h2>
-              <div className="w-fit rounded-2xl border border-border bg-card p-4 lg:justify-self-end">
-                <p className="mb-3 max-w-xs text-pretty text-muted-foreground text-sm">
-                  Find a component, try the interaction, and take the source
-                  with you.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <Button asChild size="sm" variant="candy">
-                    <Link href="/docs/components">Browse components</Link>
-                  </Button>
-                  <Button asChild size="sm" variant="outline">
-                    <a
-                      href="https://github.com/educlopez/smoothui"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      GitHub{" "}
-                      <IconArrowUpRightFill24 aria-hidden className="size-4" />
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="relative z-10 py-8 sm:py-10">
-            <FooterBody
-              compact
-              landing
-              showMark={false}
-              showOssBadge={showOssBadge}
-            />
-          </div>
-        </>
+        <div className="relative z-10 pt-10 pb-24 sm:pt-14">
+          <FooterBody
+            compact
+            landing
+            showMark={false}
+            showOssBadge={showOssBadge}
+          />
+        </div>
       ) : (
         <>
           <PinkAtmosphere
@@ -369,6 +332,7 @@ export function FooterBody({
       <div
         className={contentWidth}
         data-landing-footer-body={landing || undefined}
+        data-landing-rail={landing ? "" : undefined}
       >
         <div className="grid gap-12 md:grid-cols-5">
           <div className="space-y-6 md:col-span-2 md:space-y-8">
@@ -432,13 +396,17 @@ export function FooterBody({
 
       <div
         aria-hidden
-        className="mt-14 h-px w-full bg-[length:6px_1px] bg-repeat-x opacity-30 [background-image:linear-gradient(90deg,var(--color-foreground)_1px,transparent_1px)]"
+        className={cn(
+          "h-px w-full bg-[length:6px_1px] bg-repeat-x opacity-30 [background-image:linear-gradient(90deg,var(--color-foreground)_1px,transparent_1px)]",
+          landing ? "mt-10" : "mt-14",
+        )}
       />
 
       <div
         className={cn(
           contentWidth,
-          "flex flex-wrap items-center justify-between gap-4 pt-14",
+          "flex flex-wrap items-center justify-between gap-4",
+          landing ? "pt-6" : "pt-14",
         )}
       >
         <p className="text-muted-foreground text-sm">
@@ -454,19 +422,23 @@ export function FooterBody({
           .
         </p>
 
-        <div className="hidden items-center gap-3 text-smooth-800 sm:flex">
-          {techStack.map((tech) => (
-            <span
-              aria-label={tech.name}
-              className="transition-colors duration-200 hover:text-foreground hover:underline hover:decoration-brand hover:underline-offset-4"
-              key={tech.name}
-              role="img"
-              title={tech.name}
-            >
-              <tech.icon className={tech.className} />
-            </span>
-          ))}
-        </div>
+        {landing ? (
+          <FooterControls />
+        ) : (
+          <div className="hidden items-center gap-3 text-smooth-800 sm:flex">
+            {techStack.map((tech) => (
+              <span
+                aria-label={tech.name}
+                className="transition-colors duration-200 hover:text-foreground hover:underline hover:decoration-brand hover:underline-offset-4"
+                key={tech.name}
+                role="img"
+                title={tech.name}
+              >
+                <tech.icon className={tech.className} />
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {showMark ? (

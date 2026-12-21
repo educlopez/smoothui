@@ -17,12 +17,7 @@ const VIEWS = ["idle", "ring", "notification"] as const;
 const VIEW_INTERVAL_MS = 3200;
 const STAGE_OFFSET_Y = -48;
 /**
- * Two rules, both scoped to this tile by the wrapper class.
- *
- * The first hides the component's built-in view picker: on a canvas nobody is
- * operating a demo, and an inert row of buttons reads as chrome.
- *
- * The second forces the swapped-in view visible. `DynamicIsland` mounts each
+ * Force the swapped-in view visible in this tile. `DynamicIsland` mounts each
  * view at `opacity: 0, filter: blur(5px)` and never resolves the spring that is
  * meant to clear it — reproducible on `/docs/components/dynamic-island` by
  * clicking any view, so it is a component bug rather than a canvas one. Without
@@ -30,7 +25,6 @@ const STAGE_OFFSET_Y = -48;
  * fixed; the pill's own width morph is unaffected either way.
  */
 const ISLAND_CANVAS_CSS = `
-.smoothui-canvas-island button[aria-label] { display: none; }
 .smoothui-canvas-island [style*="blur"] { filter: none !important; opacity: 1 !important; }
 `;
 
@@ -52,7 +46,11 @@ const DynamicIslandCanvasDemo = () => {
     <div className="smoothui-canvas-island relative h-[104px] w-[264px] overflow-hidden">
       <style>{ISLAND_CANVAS_CSS}</style>
       <div className="absolute left-0" style={{ top: STAGE_OFFSET_Y }}>
-        <DynamicIsland className="w-[264px]" view={VIEWS[index]} />
+        <DynamicIsland
+          className="w-[264px]"
+          showControls={false}
+          view={VIEWS[index]}
+        />
       </div>
     </div>
   );

@@ -1,0 +1,24 @@
+---
+title: Ticker Drop
+description: Drag a company token into a chart and compare the resulting series.
+icon: ChartLine
+dependencies:
+  - motion.dev
+installer: ticker-drop
+---
+
+## Usage
+
+```tsx
+import TickerDrop from "@/components/smoothui/ticker-drop"
+
+<TickerDrop series={series} />
+```
+
+## Accessibility
+
+Drag an unselected token onto the plot. A preview appears only over the plot; releasing outside cancels the add. Grab an existing series by its chart marker or its logo in the legend and release outside the plot to remove it. Enter on a labelled remove button performs the same operation. Focus the chart and use the arrow keys to inspect dates.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/ticker-drop/index.tsx" name="TickerDropProps" />

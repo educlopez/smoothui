@@ -260,7 +260,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.ci-plan.outputs.shards || '{"include":[{"index":1,"total":1}]}') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read # Required by actions/checkout
@@ -359,7 +359,7 @@ jobs:
     name: Browser Smoke Repeat (docs-mobile + dropdown)
     if: github.event_name != 'push'
     needs: [lockfile-audit, ci-plan]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
       contents: read # Required by actions/checkout

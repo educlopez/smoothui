@@ -1,0 +1,24 @@
+---
+title: Letter Silt
+description: Erase readable text into a heap of falling glyphs, then restore the note.
+icon: Eraser
+dependencies:
+  - motion.dev
+installer: letter-silt
+---
+
+## Usage
+
+```tsx
+import LetterSilt from "@/components/smoothui/letter-silt"
+
+<LetterSilt text={note} />
+```
+
+## Accessibility
+
+Drag the eraser across the note. Focus it and press Enter or Space to erase the next group without a pointer. Restore brings the original note back. With reduced motion, glyphs settle without falling.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/letter-silt/index.tsx" name="LetterSiltProps" />

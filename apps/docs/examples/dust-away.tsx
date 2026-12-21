@@ -1,42 +1,46 @@
 "use client";
 
 import DustAway from "@repo/smoothui/components/dust-away";
-import { RotateCcw, Wind } from "lucide-react";
 import { useState } from "react";
+import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 import { GALLERY_ART } from "./shared/gallery-art";
+
+export const fullCanvas = true;
 
 export default function DustAwayDemo() {
   const [active, setActive] = useState(false);
   const [finished, setFinished] = useState(false);
   return (
-    <div className="grid min-h-80 w-full place-items-center overflow-clip px-6 py-8">
-      <div className="grid w-full max-w-[14rem] justify-items-center gap-4">
+    <div className="grid min-h-[var(--demo-stage-height,20rem)] w-full place-items-center overflow-clip px-6 py-5">
+      <button
+        aria-disabled={active}
+        aria-label="Dissolve image"
+        className="focus-ring block w-full max-w-56 cursor-pointer rounded-2xl outline-none aria-disabled:cursor-default"
+        onClick={() => {
+          if (!active) {
+            setActive(true);
+          }
+        }}
+        type="button"
+      >
         <DustAway
           active={active}
           className="aspect-square rounded-2xl"
           onComplete={() => setFinished(true)}
           {...GALLERY_ART.striatedDunes}
         />
-        <button
-          aria-disabled={active && !finished}
-          className="focus-ring state-transition flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 font-medium text-primary-foreground text-sm outline-none hover:bg-secondary aria-disabled:cursor-default aria-disabled:opacity-65"
+      </button>
+      <DemoOptionsPanel>
+        <DemoOptionButton
+          disabled={!finished}
           onClick={() => {
-            if (active && !finished) {
-              return;
-            }
             setFinished(false);
-            setActive(!active);
+            setActive(false);
           }}
-          type="button"
         >
-          {finished ? (
-            <RotateCcw aria-hidden="true" size={15} />
-          ) : (
-            <Wind aria-hidden="true" size={15} />
-          )}
-          {finished ? "Restore image" : "Dissolve image"}
-        </button>
-      </div>
+          Restore image
+        </DemoOptionButton>
+      </DemoOptionsPanel>
     </div>
   );
 }

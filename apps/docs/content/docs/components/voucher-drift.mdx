@@ -1,0 +1,24 @@
+---
+title: Voucher Drift
+description: Dissolve a coupon into a trail that lands on the updated price.
+icon: Ticket
+dependencies:
+  - motion.dev
+installer: voucher-drift
+---
+
+## Usage
+
+```tsx
+import VoucherDrift from "@/components/smoothui/voucher-drift"
+
+<VoucherDrift total={134} vouchers={vouchers} />
+```
+
+## Accessibility
+
+Choose a coupon with a pointer or keyboard. The total changes when the particles land; reduced motion applies it immediately. This component can report the chosen coupon but does not submit an order.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/voucher-drift/index.tsx" name="VoucherDriftProps" />

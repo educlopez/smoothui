@@ -90,14 +90,14 @@ describe("findWeakenings", () => {
     "  test.skip(browserName === 'webkit', 'no webgl');",
   ])("flags a skipped or focused test: %s", (text) => {
     expect(rulesFor("packages/x/__tests__/x.test.tsx", text)).toContain(
-      "test-skipped"
+      "test-skipped",
     );
   });
 
   it("does not flag ordinary test calls or lookalikes", () => {
     expect(rulesFor("a.test.ts", "it('renders', () => {})")).toEqual([]);
     expect(rulesFor("a.test.ts", "it.each([1, 2])('n=%s', () => {})")).toEqual(
-      []
+      [],
     );
     expect(rulesFor("a.ts", "const skipped = rows.skip(2);")).toEqual([]);
     expect(rulesFor("a.test.ts", "fit();")).toEqual([]);
@@ -113,7 +113,7 @@ describe("findWeakenings", () => {
     "// biome-ignore-all lint/style: fix",
   ])("flags a Biome suppression without a reason: %s", (text) => {
     expect(rulesFor("packages/x/index.tsx", text)).toContain(
-      "biome-ignore-without-reason"
+      "biome-ignore-without-reason",
     );
   });
 
@@ -121,34 +121,34 @@ describe("findWeakenings", () => {
     expect(
       rulesFor(
         "packages/x/index.tsx",
-        "// biome-ignore lint/suspicious/noArrayIndexKey: lines have no stable id"
-      )
+        "// biome-ignore lint/suspicious/noArrayIndexKey: lines have no stable id",
+      ),
     ).toEqual([]);
     expect(
       rulesFor(
         "app/x.css",
-        "/* biome-ignore lint/style/noImportantStyles: overrides the vendor sheet */"
-      )
+        "/* biome-ignore lint/style/noImportantStyles: overrides the vendor sheet */",
+      ),
     ).toEqual([]);
   });
 
   it("flags ESLint directives, which do not silence Biome", () => {
     expect(
-      rulesFor("a.tsx", "// eslint-disable-next-line no-explicit-any")
+      rulesFor("a.tsx", "// eslint-disable-next-line no-explicit-any"),
     ).toEqual(["eslint-disable"]);
     expect(
-      rulesFor("a.tsx", "/* eslint-disable react/no-array-index-key */")
+      rulesFor("a.tsx", "/* eslint-disable react/no-array-index-key */"),
     ).toEqual(["eslint-disable"]);
     expect(
-      rulesFor("a.tsx", "const value = 1; // eslint-disable-line")
+      rulesFor("a.tsx", "const value = 1; // eslint-disable-line"),
     ).toEqual(["eslint-disable"]);
     expect(
-      rulesFor("a.tsx", "{/* eslint-disable react/no-array-index-key */}")
+      rulesFor("a.tsx", "{/* eslint-disable react/no-array-index-key */}"),
     ).toEqual(["eslint-disable"]);
     expect(rulesFor("a.tsx", 'const text = "eslint-disable";')).toEqual([]);
     expect(rulesFor("a.tsx", 'const text = "// eslint-disable";')).toEqual([]);
     expect(
-      rulesFor("docs/guide.mdx", "Use eslint-disable-next-line sparingly.")
+      rulesFor("docs/guide.mdx", "Use eslint-disable-next-line sparingly."),
     ).toEqual([]);
   });
 
@@ -161,8 +161,8 @@ describe("findWeakenings", () => {
     expect(
       rulesFor(
         "a.ts",
-        "// @ts-expect-error the fixture passes a wrong type on purpose"
-      )
+        "// @ts-expect-error the fixture passes a wrong type on purpose",
+      ),
     ).toEqual([]);
   });
 
@@ -186,7 +186,7 @@ describe("findWeakenings", () => {
       "command-failure-swallowed",
     ]);
     expect(
-      rulesFor(".github/actions/setup/action.yml", "  continue-on-error: true")
+      rulesFor(".github/actions/setup/action.yml", "  continue-on-error: true"),
     ).toEqual(["ci-step-may-fail"]);
   });
 
@@ -204,8 +204,8 @@ describe("findWeakenings", () => {
     expect(
       rulesFor(
         ".github/workflows/test.yml",
-        "run: pnpm install --no-frozen-lockfile"
-      )
+        "run: pnpm install --no-frozen-lockfile",
+      ),
     ).toEqual(["lockfile-unfrozen"]);
     expect(rulesFor("AGENTS.md", "Never commit with --no-verify.")).toEqual([]);
   });
@@ -218,7 +218,7 @@ describe("findWeakenings", () => {
       "command-failure-swallowed",
     ]);
     expect(
-      rulesFor(".github/workflows/test.yml", "run: pnpm check || :; echo done")
+      rulesFor(".github/workflows/test.yml", "run: pnpm check || :; echo done"),
     ).toEqual(["command-failure-swallowed"]);
     expect(rulesFor("src/a.ts", "const on = flag || true;")).toEqual([]);
   });
@@ -231,32 +231,32 @@ describe("findWeakenings", () => {
       "biome-scope-widened",
     ]);
     expect(
-      rulesFor("biome.jsonc", '        "noExplicitAny": "error",')
+      rulesFor("biome.jsonc", '        "noExplicitAny": "error",'),
     ).toEqual([]);
     expect(
       rulesFor(
         "vitest.risk.config.ts",
-        '    exclude: ["scripts/flaky.test.ts"],'
-      )
+        '    exclude: ["scripts/flaky.test.ts"],',
+      ),
     ).toEqual(["test-scope-widened"]);
     expect(
-      rulesFor("vitest.risk.config.ts", "    passWithNoTests: true,")
+      rulesFor("vitest.risk.config.ts", "    passWithNoTests: true,"),
     ).toEqual(["test-scope-widened"]);
     expect(
-      rulesFor("vitest.risk.config.ts", "    passWithNoTests: false,")
+      rulesFor("vitest.risk.config.ts", "    passWithNoTests: false,"),
     ).toEqual([]);
     expect(
-      rulesFor("playwright.config.ts", "  testIgnore: /docs-mobile/,")
+      rulesFor("playwright.config.ts", "  testIgnore: /docs-mobile/,"),
     ).toEqual(["test-scope-widened"]);
     expect(rulesFor(".gitleaksignore", "abc123:src/a.ts:jwt:4")).toEqual([
       "secret-scan-allowlisted",
     ]);
     expect(rulesFor(".gitleaksignore", "# reviewed on 2026-12-12")).toEqual([]);
     expect(
-      rulesFor("packages/x/tsconfig.json", '    "strictNullChecks": false')
+      rulesFor("packages/x/tsconfig.json", '    "strictNullChecks": false'),
     ).toEqual(["typescript-strictness-lowered"]);
     expect(
-      rulesFor("packages/x/tsconfig.json", '  "exclude": ["node_modules"]')
+      rulesFor("packages/x/tsconfig.json", '  "exclude": ["node_modules"]'),
     ).toEqual([]);
   });
 
@@ -269,7 +269,7 @@ describe("findWeakenings", () => {
           line: 1,
           text: "continue-on-error: true",
         },
-      ])
+      ]),
     ).toEqual([]);
   });
 });

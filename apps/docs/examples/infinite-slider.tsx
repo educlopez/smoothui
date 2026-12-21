@@ -1,5 +1,7 @@
 "use client";
 
+export const fullCanvas = true;
+
 import InfiniteSlider from "@repo/smoothui/components/infinite-slider";
 import { useState } from "react";
 import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
@@ -42,9 +44,9 @@ export default function InfiniteSliderDemo() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div className="grid min-h-56 w-full min-w-0 content-center">
+    <div className="grid min-h-[var(--demo-stage-height,14rem)] w-full content-center">
       <InfiniteSlider
-        className="mask-x-from-83%"
+        className="mask-x-from-80%"
         gap={32}
         paused={paused}
         reverse={reverse}

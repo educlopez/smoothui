@@ -153,7 +153,7 @@ export function StatsCards({
                   iconMap[stat.icon as keyof typeof iconMap] || DollarSign,
                   {
                     className: "h-8 w-8",
-                  }
+                  },
                 )}
               </motion.div>
 
@@ -208,7 +208,7 @@ export function StatsCards({
                     "inline-flex items-center rounded-full px-2 py-1 font-medium text-xs",
                     stat.trend.direction === "up"
                       ? "bg-success/15 text-success"
-                      : "bg-destructive/15 text-destructive"
+                      : "bg-destructive/15 text-destructive",
                   )}
                   initial={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -10 }

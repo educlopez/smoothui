@@ -1,0 +1,26 @@
+---
+title: Current Card
+description: A two-image card that stirs and exchanges photos through a liquid surface.
+icon: Image
+dependencies:
+  - motion.dev
+installer: current-card
+---
+
+## Usage
+
+```tsx
+import CurrentCard from "@/components/smoothui/current-card"
+
+<CurrentCard first={firstPhoto} second={secondPhoto} />
+```
+
+## Accessibility
+
+Move the pointer across the photograph to stir its surface. Click, tap, or activate with Enter or Space to change photographs; sweeping across the card does not advance it. The two images should be same-origin or CORS-enabled for WebGL. Without WebGL, the original photographs remain available. Reduced motion switches images without distortion.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/current-card/index.tsx" name="CurrentCardProps" />
+
+The demo uses The Met’s public-domain reproductions of [Pastoral Landscape: The Roman Campagna](https://www.metmuseum.org/art/collection/search/435906) and [The Oxbow](https://www.metmuseum.org/art/collection/search/10497).
