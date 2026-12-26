@@ -1,7 +1,8 @@
 "use client";
 import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { type ComponentPropsWithRef, useState } from "react";
+import { type ComponentPropsWithRef, useRef, useState } from "react";
+import { useOutsidePress } from "../../hooks/use-outside-press";
 import { DURATION_INSTANT, SPRING_SNAPPY } from "../../lib/animation";
 export type MarkerSwipeProps = ComponentPropsWithRef<"mark"> & {
   active?: boolean;
@@ -20,6 +21,8 @@ export default function MarkerSwipe({
     [hover, set] = useState(false),
     [pin, show] = useState(false);
   const visible = active ?? (hover || pin);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useOutsidePress(trigger, pin, () => show(false));
   const transition = reduced ? DURATION_INSTANT : SPRING_SNAPPY;
   return (
     <mark
@@ -39,8 +42,9 @@ export default function MarkerSwipe({
       />
       {preview ? (
         <button
+          ref={trigger}
           type="button"
-          className="focus-ring relative cursor-pointer rounded-sm text-inherit outline-none"
+          className="focus-ring relative cursor-pointer rounded-sm text-inherit outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2"
           aria-expanded={visible}
           onPointerEnter={() => {
             if (matchMedia("(hover:hover) and (pointer:fine)").matches) {

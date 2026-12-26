@@ -225,7 +225,7 @@ export default function AnimatedFileUpload({
         aria-describedby={descriptionId}
         aria-label="File upload area. Drag and drop files or press to browse"
         className={cn(
-          "focus-ring state-transition flex w-full flex-col items-center gap-1.5 rounded-xl border border-dashed px-3 py-6 outline-none enabled:cursor-pointer disabled:opacity-50",
+          "focus-ring state-transition flex w-full flex-col items-center gap-1.5 rounded-xl border border-dashed px-3 py-6 outline-none enabled:cursor-pointer disabled:border-foreground/20 disabled:bg-muted disabled:text-muted-foreground",
           dragging && !disabled
             ? "border-brand bg-brand/10"
             : "border-input bg-card enabled:hover:bg-muted/50",
@@ -264,7 +264,10 @@ export default function AnimatedFileUpload({
             scale: dragging && !reduce ? 1.08 : 1,
             y: dragging && !reduce ? -2 : 0,
           }}
-          className="grid size-9 place-items-center rounded-lg bg-primary text-brand-ink"
+          className={cn(
+            "grid size-9 place-items-center rounded-lg bg-primary",
+            !disabled && "text-brand-ink",
+          )}
           initial={false}
           transition={reduce ? DURATION_INSTANT : SPRING_SNAPPY}
         >
@@ -283,7 +286,7 @@ export default function AnimatedFileUpload({
         </span>
       </motion.button>
       {errors.length ? (
-        <p className="text-destructive text-sm" role="alert">
+        <p className="text-destructive-ink text-sm" role="alert">
           {errors.join(" ")}
         </p>
       ) : null}

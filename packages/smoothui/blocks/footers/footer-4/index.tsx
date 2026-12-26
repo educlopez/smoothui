@@ -1,8 +1,8 @@
 "use client";
 
-import { Github, Linkedin, Twitter } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { SocialLogo } from "../../shared";
 
 const ANIMATION_DURATION = 0.25;
 const HOVER_SCALE = 1.08;
@@ -27,18 +27,18 @@ const defaultLinks = [
 
 const defaultSocialLinks = [
   {
-    href: "https://twitter.com",
-    icon: <Twitter className="h-5 w-5" />,
-    label: "Twitter",
+    href: "https://x.com",
+    icon: <SocialLogo brand="x" />,
+    label: "X",
   },
   {
     href: "https://github.com",
-    icon: <Github className="h-5 w-5" />,
+    icon: <SocialLogo brand="github" />,
     label: "GitHub",
   },
   {
     href: "https://linkedin.com",
-    icon: <Linkedin className="h-5 w-5" />,
+    icon: <SocialLogo brand="linkedin" />,
     label: "LinkedIn",
   },
 ];
@@ -115,7 +115,7 @@ export const FooterMinimal = ({
             {socialLinks.map((social) => (
               <motion.a
                 aria-label={social.label}
-                className="text-foreground/60 transition-colors hover:text-brand"
+                className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
                 href={social.href}
                 key={social.label}
                 rel="noopener noreferrer"

@@ -11,7 +11,8 @@ const SCROLL_THRESHOLD = 20;
 const TOUCH_SCROLL_THRESHOLD = 100;
 const SCALE_FACTOR = 0.08;
 const MIN_SCALE = 0.08;
-const MAX_SCALE = 2;
+// Dismissed cards remain mounted. Only the first exit step should grow.
+const MAX_SCALE = 1 + SCALE_FACTOR;
 const HOVER_SCALE_MULTIPLIER = 1.02;
 const CARD_PADDING = 100;
 
@@ -286,7 +287,10 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
       aria-atomic="true"
       aria-label="Scrollable card stack"
       aria-live="polite"
-      className={cn("relative mx-auto h-fit w-fit min-w-[300px]", className)}
+      className={cn(
+        "relative mx-auto h-fit w-fit min-w-[min(100%,300px)]",
+        className,
+      )}
     >
       {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: Interactive scrollable widget requires event handlers */}
       <div
@@ -324,7 +328,8 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
                     }
               }
               aria-hidden={!isActive}
-              className="absolute top-1/2 left-1/2 w-max max-w-[100vw] overflow-hidden rounded-2xl border bg-background shadow-lg"
+              inert={!isActive}
+              className="absolute top-1/2 left-1/2 w-max max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border bg-background shadow-lg"
               data-active={isActive}
               initial={false}
               key={`scrollable-card-${item.id}`}
@@ -447,7 +452,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
                     height={20}
                     src={item.avatar}
                     style={{
-                      boxShadow: "0 0 0 1px var(--border)",
+                      boxShadow: "0 0 0 1px var(--color-border)",
                     }}
                     width={20}
                   />
@@ -466,7 +471,7 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
         {/* Navigation indicators */}
         <div
           aria-label="Card navigation"
-          className="absolute bottom-4 left-1/2 flex -translate-x-1/2 transform space-x-2"
+          className="absolute bottom-4 left-1/2 flex -translate-x-1/2 transform"
           style={{ zIndex: items.length + 1 }}
           role="tablist"
         >
@@ -475,10 +480,10 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
               aria-label={`Go to card ${i + 1} of ${items.length}`}
               aria-selected={i === currentIndex}
               className={cn(
-                "h-2 w-2 cursor-pointer rounded-full transition-[scale,background-color,box-shadow] duration-200 focus:outline-none focus:ring-1 focus:ring-brand focus:ring-offset-1",
+                "focus-ring state-transition relative flex pointer-coarse:size-(--sui-control) size-6 cursor-pointer items-center justify-center rounded-full outline-none after:size-2 after:rounded-full",
                 i === currentIndex
-                  ? "scale-125 bg-brand"
-                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50",
+                  ? "after:scale-125 after:bg-brand"
+                  : "after:bg-muted-foreground/30 hover:after:bg-muted-foreground/50",
               )}
               key={`scrollable-indicator-${items[i]?.id || i}`}
               onClick={() => {
@@ -499,8 +504,8 @@ const ScrollableCardStack: React.FC<ScrollableCardStackProps> = ({
                 type: "spring" as const,
               }}
               type="button"
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.97 }}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.2 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
             />
           ))}
         </div>

@@ -37,7 +37,7 @@ const classesOf = (element: HTMLElement): string => element.className;
 describe.each(twins)("SmoothButton %s tokens", (_name, SmoothButton) => {
   it("renders the destructive variant from tokens, not literals", () => {
     const { getByRole } = render(
-      <SmoothButton variant="destructive">Delete</SmoothButton>
+      <SmoothButton variant="destructive">Delete</SmoothButton>,
     );
     const classes = classesOf(getByRole("button"));
     // Reference first: the tokenised classes must exist.
@@ -50,38 +50,38 @@ describe.each(twins)("SmoothButton %s tokens", (_name, SmoothButton) => {
 
   it("renders the candy variant edge from the on-brand token", () => {
     const { getByRole } = render(
-      <SmoothButton variant="candy">Go</SmoothButton>
+      <SmoothButton variant="candy">Go</SmoothButton>,
     );
     const classes = classesOf(getByRole("button"));
     expect(classes).toContain("border-on-brand/25");
-    expect(classes).toContain("var(--color-on-brand)");
+    expect(classes).toContain("var(--color-brand-action-ink)");
   });
 
   it.each(COLORS)("the %s color axis carries no literal colour", (color) => {
     const { getByRole } = render(
       <SmoothButton color={color} variant="solid">
         Go
-      </SmoothButton>
+      </SmoothButton>,
     );
     expect(classesOf(getByRole("button"))).toContain("[--btn-fg:var(");
   });
 
-  it("uses the on-brand and destructive foreground tokens for the fg axis", () => {
+  it("uses the action ink and destructive foreground tokens for the fg axis", () => {
     const accent = render(
       <SmoothButton color="accent" variant="solid">
         A
-      </SmoothButton>
+      </SmoothButton>,
     );
     expect(
-      classesOf(accent.container.querySelector("button") as HTMLElement)
-    ).toContain("[--btn-fg:var(--color-on-brand)]");
+      classesOf(accent.container.querySelector("button") as HTMLElement),
+    ).toContain("[--btn-fg:var(--color-brand-action-ink)]");
     const destructive = render(
       <SmoothButton color="destructive" variant="solid">
         D
-      </SmoothButton>
+      </SmoothButton>,
     );
     const classes = classesOf(
-      destructive.container.querySelector("button") as HTMLElement
+      destructive.container.querySelector("button") as HTMLElement,
     );
     expect(classes).toContain("[--btn-fg:var(--color-destructive-fg)]");
     expect(classes).toContain("[--btn-hover:var(--color-destructive-hover)]");
@@ -94,7 +94,7 @@ describe.each(twins)("SmoothButton %s tokens", (_name, SmoothButton) => {
         const { getByRole, unmount } = render(
           <SmoothButton color={color} variant={variant}>
             Go
-          </SmoothButton>
+          </SmoothButton>,
         );
         const classes = classesOf(getByRole("button"));
         expect(classes).not.toMatch(HEX);
@@ -102,6 +102,6 @@ describe.each(twins)("SmoothButton %s tokens", (_name, SmoothButton) => {
         expect(classes).not.toMatch(WHITE);
         unmount();
       }
-    }
+    },
   );
 });

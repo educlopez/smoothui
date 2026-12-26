@@ -45,7 +45,7 @@ export type OTPFieldRootProps = ComponentProps<"fieldset"> & {
 export type OTPFieldInputProps = ComponentProps<"input">;
 
 const SLOT_CLASS =
-  "m-0 size-10 shrink-0 rounded-md border border-foreground/25 bg-background text-center font-medium text-base md:text-sm tabular-nums outline-none state-transition placeholder:text-muted-foreground/50 focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
+  "m-0 h-(--sui-control) w-(--sui-control) min-w-0 shrink rounded-md shadow-xs border border-input bg-card text-center font-medium text-base md:pointer-fine:text-sm tabular-nums outline-none state-transition placeholder:text-muted-foreground focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
 
 const DIGIT_ONLY = /^\d*$/;
 
@@ -100,7 +100,7 @@ export default function OTPField({
       }
       onValueChange?.(next);
     },
-    [isControlled, onValueChange]
+    [isControlled, onValueChange],
   );
 
   const focusAt = (index: number) => {
@@ -110,7 +110,7 @@ export default function OTPField({
 
   const handleChange = (
     index: number,
-    event: ChangeEvent<HTMLInputElement>
+    event: ChangeEvent<HTMLInputElement>,
   ) => {
     const raw = event.target.value;
     if (!DIGIT_ONLY.test(raw)) {
@@ -136,7 +136,7 @@ export default function OTPField({
 
   const handleKeyDown = (
     index: number,
-    event: KeyboardEvent<HTMLInputElement>
+    event: KeyboardEvent<HTMLInputElement>,
   ) => {
     if (event.key === "Backspace" && !chars[index] && index > 0) {
       event.preventDefault();
@@ -194,12 +194,17 @@ export default function OTPField({
         }}
         type={mask ? "password" : "text"}
         value={chars[index] ?? ""}
-      />
+      />,
     );
   }
 
   return (
-    <div className={cn("flex flex-col items-start gap-1.5", className)}>
+    <div
+      className={cn(
+        "flex min-w-0 max-w-full flex-col items-start gap-1.5",
+        className,
+      )}
+    >
       {label ? (
         <label className="font-medium text-sm leading-none" htmlFor={id}>
           {label}

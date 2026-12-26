@@ -16,6 +16,9 @@ describe("Meter", () => {
   it("exposes meter semantics", () => {
     render(<Meter label="Storage used" showValue value={42} />);
     const meter = screen.getByRole("meter");
+    // WebKit can flatten the label inside the meter into presentation.
+    expect(meter).toHaveAttribute("aria-label", "Storage used");
+    expect(meter).toHaveAccessibleName("Storage used");
     expect(meter).toHaveAttribute("aria-valuenow", "42");
     expect(screen.getByText("Storage used")).toBeInTheDocument();
   });

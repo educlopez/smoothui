@@ -39,7 +39,7 @@ function RedOptics({ trail }: { trail: NonNullable<ScanBeamProps["trail"]> }) {
       <span className="absolute inset-x-0 top-0 h-2 -translate-y-1/2 bg-[linear-gradient(transparent,var(--color-scan-core),transparent)] blur-[1.5px]" />
       <span className="absolute inset-x-0 top-px h-1 bg-[linear-gradient(var(--color-on-brand),transparent)] opacity-75 blur-[2px]" />
       <span className="absolute inset-x-0 top-px h-px bg-on-brand/90" />
-      <span className="absolute inset-x-0 top-0 h-0.5 -translate-y-1/2 bg-scan-core shadow-[0_0_3px_var(--color-scan-core),0_0_10px_var(--color-scan-glow)]" />
+      <span className="absolute inset-x-0 top-0 h-0.5 -translate-y-1/2 bg-[var(--color-scan-core)] shadow-[0_0_3px_var(--color-scan-core),0_0_10px_var(--color-scan-glow)]" />
     </span>
   );
 }

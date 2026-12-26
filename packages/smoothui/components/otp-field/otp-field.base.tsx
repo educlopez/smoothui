@@ -40,7 +40,7 @@ export type OTPFieldInputProps = Omit<
 > & { className?: string };
 
 const SLOT_CLASS =
-  "m-0 size-10 shrink-0 rounded-md border border-foreground/25 bg-background text-center font-medium text-base md:text-sm tabular-nums outline-none state-transition placeholder:text-muted-foreground/50 focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:bg-muted";
+  "m-0 h-(--sui-control) w-(--sui-control) min-w-0 shrink rounded-md shadow-xs border border-input bg-card text-center font-medium text-base md:pointer-fine:text-sm tabular-nums outline-none state-transition placeholder:text-muted-foreground focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:bg-muted";
 
 export const OTPFieldRoot = ({ className, ...props }: OTPFieldRootProps) => (
   <OTPFieldPrimitive.Root
@@ -87,12 +87,17 @@ export default function OTPField({
         disabled={disabled}
         key={index}
         placeholder={placeholder}
-      />
+      />,
     );
   }
 
   return (
-    <div className={cn("flex flex-col items-start gap-1.5", className)}>
+    <div
+      className={cn(
+        "flex min-w-0 max-w-full flex-col items-start gap-1.5",
+        className,
+      )}
+    >
       {label ? (
         <label className="font-medium text-sm leading-none" htmlFor={id}>
           {label}

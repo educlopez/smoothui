@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { DURATION_INSTANT, spring } from "../../lib/animation";
+import { badgeStyles } from "../badge";
 
 export interface AnimatedTagsProps {
   className?: string;
@@ -35,10 +36,9 @@ function TagButton({
     <motion.button
       aria-label={`${selected ? "Remove" : "Add"} ${tag}`}
       className={cn(
-        "state-transition focus-ring flex min-h-10 max-w-full items-center gap-1.5 rounded-md border border-border px-2.5 text-sm outline-none hover:bg-muted",
-        selected
-          ? "bg-primary text-primary-foreground"
-          : "bg-card text-foreground",
+        badgeStyles("md", selected ? "default" : "outline"),
+        "state-transition focus-ring relative max-w-full outline-none hover:bg-muted [&_svg]:shrink-0",
+        "after:absolute after:inset-x-0 after:top-1/2 after:h-6 pointer-coarse:after:h-(--sui-control) after:-translate-y-1/2",
       )}
       data-selected={selected}
       data-tag={tag}
@@ -105,12 +105,23 @@ export default function AnimatedTags({
   return (
     <LayoutGroup id={layoutGroupId}>
       <div
-        className={cn("flex w-full min-w-0 max-w-80 flex-col gap-3", className)}
+        className={cn(
+          "flex w-full min-w-0 max-w-80 flex-col gap-3 pointer-coarse:gap-y-[calc(var(--sui-control)-var(--sui-badge))]",
+          className,
+        )}
         ref={rootRef}
       >
-        <div aria-label="Selected tags" className="grid gap-1.5" role="group">
+        <fieldset aria-label="Selected tags" className="grid min-w-0 gap-1.5">
           <p className="font-medium text-sm">Selected tags</p>
-          <div className="flex min-h-14 w-full flex-wrap items-center gap-1.5 rounded-xl border border-input bg-card p-1.5">
+          <div
+            className="flex min-h-(--sui-control) w-full flex-wrap items-center gap-1.5 pointer-coarse:gap-y-[calc(var(--sui-control)-var(--sui-badge))] rounded-md border border-input bg-card p-[calc((var(--sui-control)-var(--sui-badge))/2-1px)] shadow-xs"
+            data-slot="tag-field"
+          >
+            {selectedTags.length === 0 && (
+              <span className="text-muted-foreground text-sm leading-(--sui-badge)">
+                No tags selected
+              </span>
+            )}
             {selectedTags.map((tag) => (
               <TagButton
                 key={tag}
@@ -120,11 +131,10 @@ export default function AnimatedTags({
               />
             ))}
           </div>
-        </div>
-        <div
+        </fieldset>
+        <fieldset
           aria-label="Available tags"
-          className="flex flex-wrap gap-1.5"
-          role="group"
+          className="flex min-w-0 flex-wrap gap-1.5 pointer-coarse:gap-y-[calc(var(--sui-control)-var(--sui-badge))] empty:hidden"
         >
           {availableTags.map((tag) => (
             <TagButton
@@ -134,7 +144,7 @@ export default function AnimatedTags({
               tag={tag}
             />
           ))}
-        </div>
+        </fieldset>
       </div>
     </LayoutGroup>
   );

@@ -1,9 +1,8 @@
 "use client";
 
-import { Github, Linkedin, Twitter, Youtube } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import { NewsletterForm } from "../../shared";
+import { NewsletterForm, SocialLogo } from "../../shared";
 
 const ANIMATION_DURATION = 0.25;
 const DELAY_INCREMENT = 0.05;
@@ -75,23 +74,23 @@ const defaultColumns = [
 
 const defaultSocialLinks = [
   {
-    href: "https://twitter.com",
-    icon: <Twitter className="h-5 w-5" />,
-    label: "Twitter",
+    href: "https://x.com",
+    icon: <SocialLogo brand="x" />,
+    label: "X",
   },
   {
     href: "https://github.com",
-    icon: <Github className="h-5 w-5" />,
+    icon: <SocialLogo brand="github" />,
     label: "GitHub",
   },
   {
     href: "https://linkedin.com",
-    icon: <Linkedin className="h-5 w-5" />,
+    icon: <SocialLogo brand="linkedin" />,
     label: "LinkedIn",
   },
   {
     href: "https://youtube.com",
-    icon: <Youtube className="h-5 w-5" />,
+    icon: <SocialLogo brand="youtube" />,
     label: "YouTube",
   },
 ];
@@ -171,14 +170,14 @@ export const FooterMega = ({
                 key={column.title}
                 {...getAnimationProps(DELAY_INCREMENT * (columnIndex + 2))}
               >
-                <h4 className="mb-4 font-semibold text-foreground text-sm uppercase tracking-wide">
+                <h2 className="mb-4 font-semibold text-foreground text-sm uppercase tracking-wide">
                   {column.title}
-                </h4>
+                </h2>
                 <ul className="space-y-3">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <a
-                        className="text-foreground/70 text-sm transition-colors hover:text-brand"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
                         href={link.href}
                       >
                         {link.label}
@@ -195,9 +194,9 @@ export const FooterMega = ({
             {...getAnimationProps(DELAY_INCREMENT * DELAY_NEWSLETTER)}
             className="lg:col-span-4"
           >
-            <h4 className="mb-2 font-semibold text-foreground text-lg">
+            <h2 className="mb-2 font-semibold text-foreground text-lg">
               {newsletter.title}
-            </h4>
+            </h2>
             <p className="mb-4 text-foreground/70 text-sm">
               {newsletter.description}
             </p>
@@ -222,7 +221,7 @@ export const FooterMega = ({
             {socialLinks.map((social) => (
               <motion.a
                 aria-label={social.label}
-                className="text-foreground/60 transition-colors hover:text-brand"
+                className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
                 href={social.href}
                 key={social.label}
                 rel="noopener noreferrer"

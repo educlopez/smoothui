@@ -96,7 +96,7 @@ const AIReasoning = ({
     <div className={cn("w-full", className)}>
       <button
         aria-expanded={isOpen}
-        className="group flex w-full cursor-pointer items-center gap-1.5 rounded-lg py-1 text-left text-muted-foreground text-sm transition-colors hover:text-foreground"
+        className="group focus-ring state-transition flex pointer-coarse:min-h-(--sui-control) w-full cursor-pointer items-center gap-1.5 rounded-lg py-1 text-left text-muted-foreground text-sm outline-none hover:text-foreground"
         onClick={() => {
           setIsUserControlled(true);
           setIsOpen((current) => !current);
@@ -115,11 +115,11 @@ const AIReasoning = ({
             streaming. A permanently shimmering label is just decoration. */}
         {isStreaming && !shouldReduceMotion ? (
           <span
-            className="bg-[length:200%_100%] bg-clip-text text-transparent"
+            className="bg-[length:200%_100%] bg-clip-text text-transparent forced-colors:text-inherit"
             style={{
               animation: `ai-reasoning-shimmer ${SHIMMER_SECONDS}s linear infinite`,
               backgroundImage:
-                "linear-gradient(90deg, currentColor 0%, currentColor 35%, color-mix(in oklab, currentColor 25%, transparent) 50%, currentColor 65%, currentColor 100%)",
+                "linear-gradient(90deg, var(--color-muted-foreground) 35%, var(--color-foreground) 50%, var(--color-muted-foreground) 65%)",
             }}
           >
             {summary}

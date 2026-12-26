@@ -30,7 +30,7 @@ const EXIT_TRANSITION = {
 const INSTANT = { duration: 0 };
 
 const PANEL_SURFACE =
-  "rounded-2xl border border-foreground/10 bg-background/80 shadow-[0px_0px_0.5px_0px_rgba(0,0,0,0.18),0px_8px_24px_-8px_rgba(0,0,0,0.28),0px_2px_6px_-2px_rgba(0,0,0,0.12)] backdrop-blur-xl";
+  "overlay-surface rounded-(--sui-panel-radius) border border-border bg-popover text-popover-foreground";
 
 const EDITABLE_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT"]);
 
@@ -46,7 +46,7 @@ const isEditableTarget = (target: EventTarget | null): boolean => {
 
 const findOwnerTool = (
   tools: VectorTool[],
-  id: string | undefined
+  id: string | undefined,
 ): VectorTool | undefined => {
   if (!id) {
     return;
@@ -143,7 +143,7 @@ export default function VectorEditorToolbar({
       onToolChange?.(id);
       setOpenFlyoutId(null);
     },
-    [activeTool, onToolChange]
+    [activeTool, onToolChange],
   );
 
   // Keep roving tabindex in sync with the resolved active tool.
@@ -217,7 +217,7 @@ export default function VectorEditorToolbar({
         window.clearTimeout(longPressTimerRef.current);
       }
     },
-    []
+    [],
   );
 
   const clearLongPressTimer = () => {
@@ -259,7 +259,7 @@ export default function VectorEditorToolbar({
 
   const handleCornerClick = (
     tool: VectorTool,
-    event: ReactMouseEvent<HTMLButtonElement>
+    event: ReactMouseEvent<HTMLButtonElement>,
   ) => {
     event.stopPropagation();
     clearLongPressTimer();
@@ -289,7 +289,7 @@ export default function VectorEditorToolbar({
     }
     event.preventDefault();
     const currentIndex = tools.findIndex(
-      (candidate) => candidate.id === focusedToolId
+      (candidate) => candidate.id === focusedToolId,
     );
     const delta = event.key === nextKey ? 1 : -1;
     const nextIndex = (currentIndex + delta + tools.length) % tools.length;
@@ -303,7 +303,7 @@ export default function VectorEditorToolbar({
 
   const handleFlyoutKeyDown = (
     event: ReactKeyboardEvent<HTMLDivElement>,
-    tool: VectorTool
+    tool: VectorTool,
   ) => {
     const items = tool.items ?? [];
     if (event.key === "Escape") {
@@ -316,7 +316,7 @@ export default function VectorEditorToolbar({
       event.preventDefault();
       const delta = event.key === "ArrowDown" ? 1 : -1;
       setFlyoutFocusedIndex(
-        (previous) => (previous + delta + items.length) % items.length
+        (previous) => (previous + delta + items.length) % items.length,
       );
       return;
     }
@@ -336,7 +336,7 @@ export default function VectorEditorToolbar({
         "absolute z-30",
         isHorizontal
           ? "top-full left-1/2 mt-2 -translate-x-1/2"
-          : "top-0 left-full ml-2"
+          : "top-0 left-full ml-2",
       )}
     >
       <AnimatePresence>
@@ -346,7 +346,7 @@ export default function VectorEditorToolbar({
             aria-label={`${tool.label} options`}
             className={cn(
               "relative flex min-w-44 flex-col gap-0.5 p-1.5",
-              PANEL_SURFACE
+              PANEL_SURFACE,
             )}
             exit={
               shouldReduceMotion
@@ -367,10 +367,10 @@ export default function VectorEditorToolbar({
             <span
               aria-hidden="true"
               className={cn(
-                "absolute size-2 rotate-45 border-foreground/10 bg-background",
+                "absolute size-2 rotate-45 border-border bg-popover",
                 isHorizontal
                   ? "-top-1 left-1/2 -translate-x-1/2 border-t border-l"
-                  : "top-4 -left-1 border-b border-l"
+                  : "top-4 -left-1 border-b border-l",
               )}
             />
             {tool.items?.map((item, index) => {
@@ -381,9 +381,9 @@ export default function VectorEditorToolbar({
                   aria-label={item.label}
                   aria-pressed={isItemActive}
                   className={cn(
-                    "flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-foreground/70 text-sm transition-colors ease-out hover:bg-foreground/5 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-1",
+                    "focus-ring state-transition flex pointer-coarse:min-h-(--sui-control) cursor-pointer items-center gap-2.5 rounded-sm px-2 py-1.5 text-left text-popover-foreground text-sm outline-none hover:bg-muted",
                     isItemActive && "bg-foreground/10 text-foreground",
-                    flyoutFocusedIndex === index && "bg-foreground/5"
+                    flyoutFocusedIndex === index && "bg-foreground/5",
                   )}
                   key={item.id}
                   onClick={() => {
@@ -403,7 +403,7 @@ export default function VectorEditorToolbar({
                   <ItemIcon className="size-4 shrink-0" />
                   <span className="flex-1">{item.label}</span>
                   {item.shortcut ? (
-                    <span className="font-medium text-[10px] text-foreground/40 uppercase tabular-nums">
+                    <span className="font-medium text-[10px] text-muted-foreground uppercase tabular-nums">
                       {item.shortcut}
                     </span>
                   ) : null}
@@ -422,9 +422,8 @@ export default function VectorEditorToolbar({
         aria-label="Vector editor tools"
         aria-orientation={orientation}
         className={cn(
-          "flex items-center gap-1 p-1.5",
-          PANEL_SURFACE,
-          isHorizontal ? "flex-row" : "flex-col"
+          "flex items-center gap-1 rounded-(--sui-panel-radius) border border-border bg-card p-1 shadow-xs",
+          isHorizontal ? "flex-row" : "flex-col",
         )}
         onKeyDown={handleToolbarKeyDown}
         role="toolbar"
@@ -432,7 +431,7 @@ export default function VectorEditorToolbar({
         {tools.map((tool) => {
           const isActive = tool.id === activeOwnerId;
           const activeItem = tool.items?.find(
-            (item) => item.id === resolvedActiveTool
+            (item) => item.id === resolvedActiveTool,
           );
           // Figma-style: the cell adopts the icon of the variant last used.
           const Icon = (isActive && activeItem?.icon) || tool.icon;
@@ -442,10 +441,13 @@ export default function VectorEditorToolbar({
           const label = (isActive && activeItem?.label) || tool.label;
 
           return (
-            <div className="relative size-9 shrink-0" key={tool.id}>
+            <div
+              className="relative pointer-coarse:size-(--sui-control) size-[calc(var(--sui-control)-0.5rem-2px)] shrink-0"
+              key={tool.id}
+            >
               {isActive ? (
                 <motion.span
-                  className="absolute inset-0 rounded-xl bg-foreground/10"
+                  className="absolute inset-0 rounded-md bg-primary"
                   layoutId={`vector-editor-toolbar-pill-${pillId}`}
                   transition={shouldReduceMotion ? INSTANT : PILL_SPRING}
                 />
@@ -456,11 +458,11 @@ export default function VectorEditorToolbar({
                 aria-label={label}
                 aria-pressed={isActive}
                 className={cn(
-                  "absolute inset-0 flex cursor-pointer items-center justify-center rounded-xl text-foreground/60",
+                  "absolute inset-0 flex cursor-pointer items-center justify-center rounded-md text-muted-foreground",
                   "transition-[color,transform] duration-150 ease-out active:scale-[0.97]",
                   "hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2",
                   "motion-reduce:transition-none motion-reduce:active:scale-100",
-                  isActive && "text-foreground"
+                  isActive && "text-foreground",
                 )}
                 onClick={() => handleToolClick(tool)}
                 onPointerCancel={clearLongPressTimer}
@@ -488,9 +490,9 @@ export default function VectorEditorToolbar({
                 <button
                   aria-label={`${tool.label} options`}
                   className={cn(
-                    "absolute right-0 bottom-0 flex size-3.5 cursor-pointer items-end justify-end rounded-br-xl pr-[3px] pb-[3px]",
-                    "text-foreground/25 transition-colors ease-out hover:text-foreground/70",
-                    isActive && "text-foreground/45"
+                    "pointer-coarse:pointer-events-none absolute right-0 bottom-0 flex size-3.5 cursor-pointer items-end justify-end rounded-br-md pr-[3px] pb-[3px]",
+                    "text-muted-foreground transition-colors ease-out hover:text-foreground/70",
+                    isActive && "text-foreground/45",
                   )}
                   onClick={(event) => handleCornerClick(tool, event)}
                   tabIndex={-1}
@@ -512,7 +514,7 @@ export default function VectorEditorToolbar({
           // panel goes below the toolbar in both orientations.
           isHorizontal
             ? "top-full left-1/2 mt-1.5 -translate-x-1/2"
-            : "top-full left-0 mt-1.5"
+            : "top-full left-0 mt-1.5",
         )}
       >
         <AnimatePresence>

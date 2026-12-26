@@ -1,14 +1,13 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { useReducedMotion } from "motion/react";
 import {
   type ComponentPropsWithRef,
   type RefObject,
   useEffect,
   useRef,
-  useSyncExternalStore,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 interface Point {
   x: number;
@@ -32,16 +31,8 @@ export interface DotCurrentProps extends ComponentPropsWithRef<"div"> {
   waveLabel?: string;
 }
 
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const WAVE_LIFE = 880;
 
-function subscribeToMotion(listener: () => void) {
-  const media = window.matchMedia(REDUCED_MOTION);
-  media.addEventListener("change", listener);
-  return () => media.removeEventListener("change", listener);
-}
-
-const readMotionPreference = () => window.matchMedia(REDUCED_MOTION).matches;
 const bell = (v: number) => Math.exp(-v * v);
 
 function sampleWaves(
@@ -84,12 +75,7 @@ export default function DotCurrent({
 }: DotCurrentProps) {
   const surface = useRef<HTMLCanvasElement>(null);
   const activate = useRef<(point: Point | null) => void>(() => undefined);
-  const initialPreference = useReducedMotion();
-  const reduced = useSyncExternalStore(
-    subscribeToMotion,
-    readMotionPreference,
-    () => initialPreference ?? false,
-  );
+  const reduced = useHydrationSafeReducedMotion();
 
   useEffect(() => {
     const canvas = surface.current;

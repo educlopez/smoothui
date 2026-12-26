@@ -37,7 +37,7 @@ export default function AttachmentFillDemo() {
     return () => window.clearInterval(timer);
   }, [pending]);
   return (
-    <div className="w-full max-w-[25rem] rounded-2xl border border-border bg-card p-3 text-foreground">
+    <div className="w-full max-w-[25rem] rounded-md border border-input bg-card p-2 text-foreground shadow-xs">
       <AttachmentFill
         attachments={files.map((file) => ({
           id: file.id,
@@ -68,14 +68,14 @@ export default function AttachmentFillDemo() {
       />
       <textarea
         aria-label="Message"
-        className="focus-ring block min-h-14 w-full resize-none rounded-md bg-transparent p-1 text-base outline-none md:text-sm"
+        className="focus-ring block min-h-14 w-full resize-none rounded-sm bg-transparent p-1 text-base outline-none placeholder:text-muted-foreground md:pointer-fine:text-sm"
         placeholder="Ask about these files…"
       />
       <div className="flex items-center justify-between">
         <button
           aria-label="Attach files"
           type="button"
-          className="focus-ring state-transition grid size-10 place-items-center rounded-lg outline-none hover:bg-muted"
+          className="focus-ring state-transition grid size-(--sui-control) place-items-center rounded-md outline-none hover:bg-muted"
           onClick={() => picker.current?.click()}
         >
           <Paperclip aria-hidden="true" className="size-4" />

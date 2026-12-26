@@ -5,7 +5,7 @@ const HYDRATION_ERROR = /hydrat|server rendered HTML/i;
 test.describe("Legacy previews hydrate with reduced motion and a dark theme", () => {
   test.use({
     colorScheme: "dark",
-    reducedMotion: "reduce",
+    contextOptions: { reducedMotion: "reduce" },
     viewport: { height: 720, width: 375 },
   });
 
@@ -16,6 +16,16 @@ test.describe("Legacy previews hydrate with reduced motion and a dark theme", ()
     "svg-draw-on-scroll",
     "ai-message",
     "shader-tint",
+    "auth-form",
+    "product-card",
+    "choropleth-chart",
+    "funnel-chart",
+    "sparkline",
+    "morph-surface",
+    "tabs",
+    "emoji-reaction",
+    "pagination",
+    "swap-panel",
   ]) {
     test(slug, async ({ page }) => {
       const errors: string[] = [];
@@ -38,6 +48,63 @@ test.describe("Legacy previews hydrate with reduced motion and a dark theme", ()
           "darken",
         );
       }
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test("idle canvases repaint their ink when the theme changes", async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "system"));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const slug of ["particle-atlas", "pixel-flow-field"]) {
+    await page.goto(`/preview/${slug}`);
+    const canvas = page.locator("canvas").first();
+    const ink = () =>
+      canvas.evaluate((el) => {
+        const ctx =
+          el instanceof HTMLCanvasElement ? el.getContext("2d") : null;
+        if (!ctx) {
+          throw new Error("Missing canvas context");
+        }
+        const { data } = ctx.getImageData(
+          0,
+          0,
+          ctx.canvas.width,
+          ctx.canvas.height,
+        );
+        let score = 0;
+        // Ignore the translucent field. Compare the bright and dark ink.
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] >= 120) {
+            score += data[i + 1] > 128 ? 1 : -1;
+          }
+        }
+        return Math.sign(score);
+      });
+    for (const colorScheme of ["dark", "light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      await expect
+        .poll(ink, { message: slug })
+        .toBe(colorScheme === "dark" ? 1 : -1);
+    }
+  }
+});
+
+test.describe("percentage formatting across locales", () => {
+  test.use({ locale: "es-ES" });
+  for (const slug of ["meter", "progress"]) {
+    test(`${slug} hydrates with the same percentage as the server`, async ({
+      page,
+    }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.goto(`/preview/${slug}`);
+      await expect(
+        page.locator(`[data-slot="${slug}-value"]`).first(),
+      ).toHaveText(/^\d+%$/);
+      await page.waitForLoadState("networkidle");
       expect(errors).toEqual([]);
     });
   }

@@ -7,7 +7,7 @@ const FeaturesDemo = () => {
   const [value, setValue] = useState("");
 
   return (
-    <div className="flex items-center justify-center p-8">
+    <div className="flex w-full min-w-0 items-center justify-center py-8 sm:px-8">
       <OTPField
         label="Verification code"
         length={6}
@@ -19,7 +19,7 @@ const FeaturesDemo = () => {
 };
 
 const MaskedDemo = () => (
-  <div className="flex items-center justify-center p-8">
+  <div className="flex w-full min-w-0 items-center justify-center py-8 sm:px-8">
     <OTPField defaultValue="4821" label="Access code" length={4} mask />
   </div>
 );

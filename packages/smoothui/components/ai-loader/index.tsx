@@ -113,12 +113,16 @@ const Elapsed = () => {
     setSeconds((current) =>
       next.toFixed(ELAPSED_DECIMALS) === current.toFixed(ELAPSED_DECIMALS)
         ? current
-        : next
+        : next,
     );
   });
 
   return (
-    <span className="tabular-nums opacity-60">
+    <span
+      aria-label="Elapsed time"
+      className="text-muted-foreground tabular-nums"
+      role="timer"
+    >
       {seconds.toFixed(ELAPSED_DECIMALS)}s
     </span>
   );
@@ -140,19 +144,18 @@ const AILoader = ({
 
   return (
     <span
-      aria-live="polite"
       className={cn(
         "inline-flex items-center gap-2 text-muted-foreground text-sm",
-        className
+        className,
       )}
-      role="status"
     >
-      {label ? <span>{label}</span> : null}
+      <span className={label ? undefined : "sr-only"} role="status">
+        {label || "Loading"}
+      </span>
       {variant === "dots" && <Dots reduced={reduced} />}
       {variant === "bar" && <Bar reduced={reduced} />}
       {variant === "grid" && <Grid reduced={reduced} />}
       {showElapsed ? <Elapsed /> : null}
-      <span className="sr-only">{label ?? "Loading"}</span>
     </span>
   );
 };

@@ -4,13 +4,13 @@ import type { PinnedListItem } from "@repo/smoothui/components/pinned-list";
 import PinnedList from "@repo/smoothui/components/pinned-list";
 
 import {
-  Figma,
   FileText,
   GitPullRequest,
   Megaphone,
   MessageCircle,
   Rocket,
   Star,
+  SwatchBook,
   Users,
 } from "lucide-react";
 import { useState } from "react";
@@ -46,7 +46,7 @@ const ITEMS: PinnedListItem[] = [
     title: "feat: registry bundling",
   },
   {
-    icon: <Figma className="size-4" />,
+    icon: <SwatchBook aria-hidden="true" className="size-4" />,
     id: "design-tokens",
     meta: "3 new comments",
     title: "Design tokens · v4",

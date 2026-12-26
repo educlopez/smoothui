@@ -94,11 +94,14 @@ export default function SpinBloom({
       {...props}
       type="button"
       className={cn(
-        "focus-ring aspect-square w-72 max-w-full cursor-grab touch-none select-none rounded-full text-brand outline-none active:cursor-grabbing",
+        "focus-ring aspect-square w-72 max-w-full cursor-grab touch-none select-none rounded-full text-brand outline-none enabled:active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       onPointerDown={(e) => {
         onPointerDown?.(e);
+        if (e.currentTarget.disabled) {
+          return;
+        }
         if (e.defaultPrevented || !e.isPrimary || e.button !== 0) {
           return;
         }
@@ -115,6 +118,9 @@ export default function SpinBloom({
       }}
       onPointerMove={(e) => {
         onPointerMove?.(e);
+        if (e.currentTarget.disabled || e.defaultPrevented) {
+          return;
+        }
         if (!(state.active && e.currentTarget.hasPointerCapture(e.pointerId))) {
           return;
         }
@@ -170,7 +176,7 @@ export default function SpinBloom({
       }}
     >
       <svg
-        className="size-full overflow-visible"
+        className="pointer-events-none size-full overflow-visible"
         style={{
           color: "oklch(from currentColor calc(l + 0.1) c calc(h - 8))",
         }}

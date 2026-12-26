@@ -196,7 +196,7 @@ function ChoroplethTooltipImpl({
           }
           transition={transition}
           className={cn(
-            "overlay-surface absolute top-0 left-0 z-20 min-w-36 max-w-64 rounded-lg bg-popover px-3 py-2 text-popover-foreground",
+            "overlay-surface absolute top-0 left-0 z-20 min-w-36 max-w-64 rounded-md bg-popover px-3 py-2 text-popover-foreground",
             className,
           )}
         >

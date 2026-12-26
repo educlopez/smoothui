@@ -9,7 +9,7 @@ installer: badge
 ## Features
 
 - Variants: default, secondary, outline, destructive, success, warning
-- Sizes: `sm` and `md`
+- Sizes: `sm` (16 px), `md` (20 px) and `control` (40 px at the default root font size)
 - `StatusDot` for online / away / busy / offline with optional pulse
 - SmoothUI-owned — no Base UI / Radix twin required
 
@@ -21,7 +21,7 @@ Mixed variants for labels and filter chips.
 
 ### Sizes
 
-Compact `sm` next to default `md`.
+Use `sm` for dense metadata and the default `md` for inline status. Choose `size="control"` only when the label itself needs to fill a row alongside an input or button. Inside a field, keep badges compact. In [Animated Tags](/docs/components/animated-tags), the field matches the input height and the buttons use the default badge geometry.
 
 ### Status
 

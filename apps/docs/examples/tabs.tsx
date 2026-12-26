@@ -9,7 +9,7 @@ import {
 } from "@repo/smoothui/components/tabs";
 
 const FeaturesDemo = () => (
-  <div className="flex w-full items-center justify-center p-8">
+  <div className="flex w-full min-w-0 items-center justify-center py-8 sm:px-8">
     <TabsRoot className="w-full max-w-md" defaultValue="overview">
       <TabsList variant="underline">
         <TabsTab value="overview">Overview</TabsTab>
@@ -31,7 +31,7 @@ const FeaturesDemo = () => (
 );
 
 const PillDemo = () => (
-  <div className="flex w-full items-center justify-center p-8">
+  <div className="flex w-full min-w-0 items-center justify-center py-8 sm:px-8">
     <TabsRoot className="w-full max-w-sm" defaultValue="day">
       <TabsList className="mx-auto" variant="pill">
         <TabsTab value="day">Day</TabsTab>
@@ -53,7 +53,7 @@ const PillDemo = () => (
 );
 
 const SegmentDemo = () => (
-  <div className="flex w-full items-center justify-center p-8">
+  <div className="flex w-full min-w-0 items-center justify-center py-8 sm:px-8">
     <TabsRoot className="w-full max-w-xs" defaultValue="list">
       <TabsList variant="segment">
         <TabsTab value="list">List</TabsTab>
@@ -66,7 +66,7 @@ const SegmentDemo = () => (
 );
 
 const DisabledDemo = () => (
-  <div className="flex w-full items-center justify-center p-8">
+  <div className="flex w-full min-w-0 items-center justify-center py-8 sm:px-8">
     <TabsRoot className="w-full max-w-md" defaultValue="overview">
       <TabsList variant="underline">
         <TabsTab value="overview">Overview</TabsTab>

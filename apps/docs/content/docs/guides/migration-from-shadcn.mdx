@@ -24,23 +24,23 @@ Use either the SmoothUI CLI or the shadcn registry to add the component you want
   bun="bunx smoothui-cli@latest add tabs"
 />
 
-This installs the component to `components/smoothui/ui/` alongside your existing shadcn components in `components/ui/`.
+This installs Tabs in `components/smoothui/tabs/` alongside the existing `components/ui/` directory. With the SmoothUI CLI, [import the generated tokens](/docs/guides/installation#load-the-design-tokens) in your Tailwind stylesheet.
 
 ---
 
 ## Step 2: Update Imports
 
-Replace the shadcn import with the SmoothUI import:
+Replace the shadcn import:
 
 ```tsx
-// Before: shadcn/ui
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
-
-// After: SmoothUI
-import Tabs from "@/components/smoothui/ui/Tabs"
 ```
 
-SmoothUI components use a **default export** pattern rather than named exports. Each component is a single self-contained import.
+Use the SmoothUI root and its named parts instead:
+
+```tsx
+import Tabs, { TabsIndicator, TabsList, TabsPanel, TabsTab } from "@/components/smoothui/tabs"
+```
 
 ---
 
@@ -48,28 +48,20 @@ SmoothUI components use a **default export** pattern rather than named exports. 
 
 SmoothUI components have their own prop interfaces. Here are the common patterns to adjust:
 
-### Composition vs Props
+### Composition
 
-shadcn uses a **compound component** pattern with multiple named exports. SmoothUI components are **single components** that accept data as props:
+Keep the tab values and panels. Replace `TabsTrigger` with `TabsTab`, replace `TabsContent` with `TabsPanel`, and put the animated indicator inside the list.
 
 ```tsx
-// shadcn: Compound components
 <Tabs defaultValue="tab1">
-  <TabsList>
-    <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-    <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+  <TabsList aria-label="Sections">
+    <TabsTab value="tab1">Tab 1</TabsTab>
+    <TabsTab value="tab2">Tab 2</TabsTab>
+    <TabsIndicator />
   </TabsList>
-  <TabsContent value="tab1">Content 1</TabsContent>
-  <TabsContent value="tab2">Content 2</TabsContent>
+  <TabsPanel value="tab1">Content 1</TabsPanel>
+  <TabsPanel value="tab2">Content 2</TabsPanel>
 </Tabs>
-
-// SmoothUI: Data-driven props
-<Tabs
-  tabs={[
-    { label: "Tab 1", content: <div>Content 1</div> },
-    { label: "Tab 2", content: <div>Content 2</div> },
-  ]}
-/>
 ```
 
 ### Styling
@@ -78,7 +70,7 @@ Both shadcn and SmoothUI use Tailwind CSS. SmoothUI components accept a `classNa
 
 ```tsx
 // Both support className for custom styling
-<Tabs className="w-full max-w-md" tabs={tabs} />
+<Tabs className="w-full max-w-md" defaultValue="tab1">{children}</Tabs>
 ```
 
 ---
@@ -89,8 +81,8 @@ Below is a mapping of shadcn components to their SmoothUI animated equivalents:
 
 | shadcn/ui Component | SmoothUI Equivalent | Key Differences |
 |---------------------|-------------------|-----------------|
-| `Tabs` | [Tabs](/docs/primitives/tabs) | Animated sliding indicator, data-driven API |
-| `Dialog` | [Dialog](/docs/primitives/dialog) | Spring entrance animation, controlled via `isOpen`/`onClose` |
+| `Tabs` | [Tabs](/docs/primitives/tabs) | Animated sliding indicator, compound API |
+| `Dialog` | [Dialog](/docs/primitives/dialog) | Spring entrance animation, controlled via `open`/`onOpenChange` |
 | `Toast` / `Sonner` | [Toast](/docs/primitives/toast) | Animated entrance/exit with spring physics |
 | `Accordion` | [Accordion](/docs/primitives/accordion) | Smooth height animation with spring easing |
 | `Tooltip` | [Tooltip](/docs/primitives/tooltip) | Spring-based show/hide with configurable delay |
@@ -112,14 +104,14 @@ To programmatically control animation behavior, you can wrap components and use 
 ```tsx
 import { MotionConfig } from "motion/react"
 
-// Disable all animations within this subtree
+// Request reduced motion within this subtree
 <MotionConfig reducedMotion="always">
-  <Tabs tabs={tabs} />
+  <Tabs defaultValue="tab1">{children}</Tabs>
 </MotionConfig>
 
 // Respect system setting (default behavior)
 <MotionConfig reducedMotion="user">
-  <Tabs tabs={tabs} />
+  <Tabs defaultValue="tab1">{children}</Tabs>
 </MotionConfig>
 ```
 
@@ -130,8 +122,8 @@ import { MotionConfig } from "motion/react"
 For each component you migrate:
 
 - [ ] Install the SmoothUI component via CLI
-- [ ] Update the import path from `@/components/ui/` to `@/components/smoothui/ui/`
-- [ ] Adjust the JSX from compound component pattern to SmoothUI's prop-based API
+- [ ] Update the import path from `@/components/ui/` to `@/components/smoothui/`
+- [ ] Check the component's named parts and props
 - [ ] Verify the component renders correctly in development
 - [ ] Test keyboard navigation still works as expected
 - [ ] Test with `prefers-reduced-motion` enabled to verify graceful degradation

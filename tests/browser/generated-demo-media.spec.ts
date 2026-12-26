@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 
+const PORTRAIT =
+  'img[src*="/examples/avatars/"], img[src*="/examples/people/"], img[src*="%2Fexamples%2Fpeople%2F"], img[src*="%2Fexamples%2Favatars%2F"]';
+
 for (const width of [390, 1440]) {
   test(`generated blog and avatar media at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ height: 1000, width });
@@ -16,7 +19,7 @@ for (const width of [390, 1440]) {
       path: `/tmp/smoothui-blog-generated-${width}.png`,
     });
     await page.goto("/preview/animated-avatar-group");
-    const portraits = page.locator('img[src*="troupe-people"]');
+    const portraits = page.locator(PORTRAIT);
     await expect(portraits.first()).toBeVisible();
     expect(
       await page
@@ -40,7 +43,7 @@ for (const demo of [
 ]) {
   test(`${demo} renders owned Troupe portraits`, async ({ page }) => {
     await page.goto(`/preview/${demo}`);
-    const portrait = page.locator('img[src*="troupe-people"]').first();
+    const portrait = page.locator(PORTRAIT).first();
     await expect(portrait).toBeVisible();
     await expect(portrait).toHaveJSProperty("complete", true);
     expect(await page.locator('img[src*="smoothui/people/"]').count()).toBe(0);
@@ -65,7 +68,7 @@ test("animated-list starts with decoded shared portraits", async ({ page }) => {
               new URL(
                 url.searchParams.get("url") ?? url.pathname,
                 location.origin,
-              ).pathname.includes("/smoothui/troupe-people-v2/")
+              ).pathname.includes("/examples/people/")
             );
           }).length,
       ),
@@ -78,7 +81,7 @@ test("social hover reveals its generated profile portrait", async ({
 }) => {
   await page.goto("/preview/social-hover-card");
   await page.locator('[aria-haspopup="dialog"]').hover();
-  await expect(page.locator('img[src*="troupe-people"]').first()).toBeVisible();
+  await expect(page.locator(PORTRAIT).first()).toBeVisible();
 });
 
 for (const block of [
@@ -91,9 +94,7 @@ for (const block of [
 ]) {
   test(`${block} uses generated demo people`, async ({ page }) => {
     await page.goto(`/blocks/preview/${block}`);
-    await expect(
-      page.locator('img[src*="troupe-people"]').first(),
-    ).toBeVisible();
+    await expect(page.locator(PORTRAIT).first()).toBeVisible();
     expect(await page.locator('img[src*="smoothui/people/"]').count()).toBe(0);
   });
 }

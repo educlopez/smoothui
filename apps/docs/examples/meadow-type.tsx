@@ -1,10 +1,13 @@
 "use client";
+import Badge from "@repo/smoothui/components/badge";
+import Input from "@repo/smoothui/components/input";
 import MeadowType from "@repo/smoothui/components/meadow-type";
 import { ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { DemoOptionsPanel } from "./demo-options";
 
 export default function MeadowTypeDemo() {
+  const textId = useId();
   const [text, setText] = useState("Welcome");
   const [started, setStarted] = useState(false);
   return (
@@ -12,9 +15,7 @@ export default function MeadowTypeDemo() {
       <article className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
         <MeadowType text={text} className="rounded-none rounded-t-3xl" />
         <div className="grid justify-items-center gap-2 px-6 pt-3 pb-5 text-center">
-          <span className="rounded-sm bg-success/20 px-1.5 py-0.5 font-medium text-foreground text-xs">
-            Getting started
-          </span>
+          <Badge variant="success">Getting started</Badge>
           <p className="font-semibold text-foreground text-sm">
             {started ? "You're ready to grow." : "A little space to grow."}
           </p>
@@ -34,10 +35,10 @@ export default function MeadowTypeDemo() {
         </div>
       </article>
       <DemoOptionsPanel>
-        <label className="grid gap-1.5 text-sm">
+        <label htmlFor={textId} className="grid gap-1.5 text-sm">
           Lettering
-          <input
-            className="focus-ring h-10 w-full rounded-md border border-input bg-card px-2.5 text-base outline-none md:text-sm"
+          <Input
+            id={textId}
             maxLength={24}
             type="text"
             value={text}

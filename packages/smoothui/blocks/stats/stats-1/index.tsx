@@ -95,7 +95,7 @@ export function StatsGrid({
                   }
                   return isInView ? { scale: 1 } : { scale: 0.5 };
                 })()}
-                className="mb-2 font-bold text-4xl text-brand lg:text-5xl"
+                className="mb-2 font-bold text-4xl text-brand-ink lg:text-5xl"
                 initial={shouldReduceMotion ? { scale: 1 } : { scale: 0.5 }}
                 transition={
                   shouldReduceMotion

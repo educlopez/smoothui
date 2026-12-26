@@ -264,7 +264,7 @@ const rampCss = (coverage: number, colors: Rgba[]) => {
 };
 
 const createFieldController = (
-  canvas: HTMLCanvasElement
+  canvas: HTMLCanvasElement,
 ): FieldController | null => {
   const context = canvas.getContext("2d");
   if (!context) {
@@ -371,7 +371,7 @@ const createFieldController = (
     if (source && source.naturalWidth > 0) {
       const scale = Math.min(
         cols / source.naturalWidth,
-        rows / source.naturalHeight
+        rows / source.naturalHeight,
       );
       const drawWidth = source.naturalWidth * scale;
       const drawHeight = source.naturalHeight * scale;
@@ -381,7 +381,7 @@ const createFieldController = (
           (cols - drawWidth) / 2,
           (rows - drawHeight) / 2,
           drawWidth,
-          drawHeight
+          drawHeight,
         );
         drewSource = true;
       } catch {
@@ -448,7 +448,7 @@ const createFieldController = (
             hash2(col, row) * DELAY_JITTER -
             m * WORD_LEAD,
           0,
-          1
+          1,
         );
         const latX = col / LATTICE;
         const ix = Math.floor(latX);
@@ -477,7 +477,7 @@ const createFieldController = (
     }
     tiers = buckets.map((bucket) => Int32Array.from(bucket));
     tierCss = buckets.map((_, tier) =>
-      rampCss((tier + 0.5) / TIER_COUNT, settings.colors)
+      rampCss((tier + 0.5) / TIER_COUNT, settings.colors),
     );
   };
 
@@ -583,7 +583,7 @@ const createFieldController = (
         const swirl = valueNoise(gx, gy + time);
         const strength = valueNoise(
           gx + NOISE_OFFSET_X,
-          gy - time * NOISE_COUNTER_FLOW + NOISE_OFFSET_Y
+          gy - time * NOISE_COUNTER_FLOW + NOISE_OFFSET_Y,
         );
         const angle = swirl * TAU * FLOW_TURNS;
         const magnitude = MAG_FLOOR + MAG_RANGE * strength;
@@ -869,7 +869,16 @@ const PixelFlowField = ({
     if (!host) {
       return;
     }
-    setResolvedColors(resolveCssColors(colorKey.split("|"), host));
+    // Theme switches change CSS variables without changing the colors prop.
+    const readPalette = () => {
+      setResolvedColors(resolveCssColors(colorKey.split("|"), host));
+    };
+    readPalette();
+    const theme = new MutationObserver(readPalette);
+    for (let node: HTMLElement | null = host; node; node = node.parentElement) {
+      theme.observe(node, { attributeFilter: ["class", "data-theme"] });
+    }
+    return () => theme.disconnect();
   }, [colorKey]);
 
   // The sampled word should be set in the same typeface as the surrounding
@@ -1028,7 +1037,7 @@ const PixelFlowField = ({
       controllerRef.current?.setPointer(
         event.clientX - rect.left,
         event.clientY - rect.top,
-        true
+        true,
       );
     };
     const release = () => {

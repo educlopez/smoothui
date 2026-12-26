@@ -176,6 +176,7 @@ export function LiveLineChart({
   className,
   style,
   children,
+  "aria-label": ariaLabel,
   ...props
 }: LiveLineChartProps) {
   const baseMessages = useChartMessages();
@@ -417,7 +418,7 @@ export function LiveLineChart({
                 <>
                   <div
                     role="img"
-                    aria-label={props["aria-label"] ?? chartLabel}
+                    aria-label={ariaLabel ?? chartLabel}
                     aria-describedby={
                       summary ? `${summaryId} ${latestId}` : latestId
                     }

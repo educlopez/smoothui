@@ -109,7 +109,7 @@ export function RadioGroup({
       {...props}
       className={cn(
         orientation === "vertical" ? "grid gap-3" : "flex items-center gap-4",
-        className
+        className,
       )}
       data-slot="radio-group"
       defaultValue={defaultValue}
@@ -147,12 +147,16 @@ export function Radio({
 
   const wrapper = (content: React.ReactNode) => {
     if (shouldReduceMotion || _staggerIndex === undefined) {
-      return <div className="flex items-center gap-2">{content}</div>;
+      return (
+        <div className="motion-reduce:transform-none! flex items-center gap-2 motion-reduce:opacity-100!">
+          {content}
+        </div>
+      );
     }
     return (
       <motion.div
         animate={{ opacity: 1, transform: "translateY(0px)" }}
-        className="flex items-center gap-2"
+        className="motion-reduce:transform-none! flex items-center gap-2 motion-reduce:opacity-100!"
         initial={{ opacity: 0, transform: "translateY(4px)" }}
         transition={{
           ...SPRING_DEFAULT,
@@ -174,7 +178,7 @@ export function Radio({
           "disabled:cursor-not-allowed disabled:border-foreground/30 disabled:bg-muted disabled:hover:border-foreground/30",
           "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
           "data-[state=checked]:border-brand data-[state=checked]:hover:border-brand dark:bg-foreground/10",
-          className
+          className,
         )}
         data-slot="radio-group-item"
         disabled={disabled}
@@ -214,14 +218,14 @@ export function Radio({
         <label
           className={cn(
             "font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-            disabled && "cursor-not-allowed opacity-70"
+            disabled && "cursor-not-allowed opacity-70",
           )}
           htmlFor={radioId}
         >
           {children}
         </label>
       ) : null}
-    </>
+    </>,
   );
 }
 

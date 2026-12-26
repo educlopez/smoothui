@@ -24,7 +24,7 @@ export type {
 function Option({ disabled, label, value }: SelectOptionProps) {
   return (
     <SelectItem
-      className="flex min-h-10 items-center justify-between gap-3 rounded-sm px-3 text-sm data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:opacity-50"
+      className="flex min-h-(--sui-control) pointer-coarse:min-h-(--sui-control-lg) items-center justify-between gap-3 rounded-sm px-3 text-sm data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:opacity-50"
       disabled={disabled}
       label={label}
       value={value}
@@ -59,7 +59,7 @@ export default function Select({
 
   return (
     <SelectPrimitive
-      defaultValue={defaultValue}
+      defaultValue={defaultValue || undefined}
       disabled={disabled}
       form={form}
       itemToLabel={(selected) =>
@@ -71,26 +71,29 @@ export default function Select({
       placeholder={placeholder}
       presentation="auto"
       required={required}
-      value={value}
+      value={value === "" ? null : value}
     >
       <SelectTrigger
         aria-label={ariaLabel}
         aria-labelledby={labelledBy}
         className={cn(
-          "state-transition focus-ring inline-flex w-full items-center justify-between gap-2 rounded-md border border-input bg-card px-3 text-base text-foreground outline-none hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-          size === "sm" ? "min-h-9" : "min-h-11",
-          className
+          "state-transition focus-ring inline-flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-card px-3 text-foreground text-sm shadow-xs outline-none hover:bg-muted focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-muted-foreground",
+          size === "sm" ? "h-(--sui-control-sm)" : "h-(--sui-control)",
+          className,
         )}
         data-slot="select-trigger"
         render={<button {...triggerProps} type="button" />}
       >
         <SelectValue className="min-w-0 truncate text-left" />
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0" />
+        <ChevronDown
+          aria-hidden="true"
+          className="size-4 shrink-0 text-muted-foreground"
+        />
       </SelectTrigger>
       <SelectContent
         className={cn(
-          "group/sheet overlay-surface m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:var(--available-height)] data-[presentation=sheet]:flex data-[presentation=sheet]:h-[var(--visual-viewport-height,100dvh)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:flex-col data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-200",
-          contentClassName
+          "group/sheet overlay-surface m-0 w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-hidden rounded-(--sui-panel-radius) border border-border bg-popover p-1.5 text-popover-foreground outline-none [--list-height:var(--available-height)] data-[presentation=sheet]:flex data-[presentation=sheet]:h-[var(--visual-viewport-height,100dvh)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:flex-col data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-3 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-200",
+          contentClassName,
         )}
         sideOffset={6}
       >

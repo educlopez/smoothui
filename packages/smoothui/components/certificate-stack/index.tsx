@@ -72,7 +72,7 @@ function UnrollingCertificate({
   return (
     <div
       className={cn(
-        "relative isolate w-full max-w-[43rem] [--certificate-paper:color-mix(in_oklch,var(--color-card)_87%,var(--color-muted))]",
+        "relative isolate w-full max-w-[43rem] overflow-x-clip [--certificate-paper:color-mix(in_oklch,var(--color-card)_87%,var(--color-muted))] [overflow-clip-margin:0.75rem]",
         className,
       )}
       data-certificate-state={settled ? "settled" : "unrolling"}

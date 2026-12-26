@@ -69,12 +69,11 @@ Eight dots fading in sequence around a circle.
 |-----------|---------|---------|
 | `role="status"` | Loader wrapper | Marks the loader as a status region so assistive technologies observe it |
 | `aria-live="polite"` | Loader wrapper | Announces the loading state without interrupting the user |
-| `aria-label` | Loader wrapper | Names the region from the `label` prop |
-| `sr-only` text node | Inside the wrapper | Gives the live region announceable text content |
+| `sr-only` text node | Inside the wrapper | Provides the `label` once as the live region's text |
 
 ### Screen Reader
 
-- The loader is a labelled live region: mounting it announces the `label` politely, and unmounting it silences the region.
+- The status text updates politely when `label` changes. It is not repeated as a separate region name.
 - Give each loader a specific label (`"Loading results"`, `"Saving changes"`) rather than the generic default when several can appear on the same screen.
 - The loader is not focusable and adds nothing to the tab order.
 

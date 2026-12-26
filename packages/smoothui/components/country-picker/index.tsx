@@ -412,7 +412,7 @@ const CountryPicker = ({
               animate={shouldReduceMotion ? { opacity: 1 } : OVERLAY_ENTER}
               aria-label="Select a country"
               aria-modal="true"
-              className="overlay-surface pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground"
+              className="overlay-surface pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-(--sui-panel-radius) border border-border bg-popover text-popover-foreground"
               exit={
                 shouldReduceMotion
                   ? { opacity: 0, transition: { duration: 0 } }
@@ -439,7 +439,7 @@ const CountryPicker = ({
                   aria-controls={listboxId}
                   aria-expanded={open}
                   aria-label="Search countries"
-                  className="focus-ring h-10 w-full rounded-sm bg-transparent px-1.5 text-base outline-none placeholder:text-muted-foreground focus-visible:ring-inset md:text-sm"
+                  className="focus-ring h-10 w-full rounded-sm bg-transparent px-1.5 text-base outline-none placeholder:text-muted-foreground focus-visible:ring-inset md:pointer-fine:text-sm"
                   onChange={(event) => handleQueryChange(event.target.value)}
                   onKeyDown={handleInputKeyDown}
                   placeholder={placeholder}

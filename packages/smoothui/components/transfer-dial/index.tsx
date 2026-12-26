@@ -67,7 +67,7 @@ export default function TransferDial({
     <section
       aria-label={label}
       className={cn(
-        "dark relative w-full max-w-[17rem] overflow-hidden rounded-3xl border border-foreground/20 bg-background/45 px-4 pt-3 pb-4 text-foreground shadow-lg backdrop-blur-xl",
+        "dark relative w-full max-w-[17rem] overflow-hidden rounded-3xl border border-foreground/20 bg-background/90 px-4 pt-3 pb-4 text-foreground shadow-lg backdrop-blur-xl",
         className,
       )}
       data-transfer-state={done ? "done" : state}

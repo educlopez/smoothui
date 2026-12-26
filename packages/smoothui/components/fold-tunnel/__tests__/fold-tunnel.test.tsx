@@ -191,6 +191,10 @@ it.each(["error", "timeout", "context loss"])(
       "data-tunnel-state",
       "fallback",
     );
+    expect(screen.getByRole("list", { name: "Browse images" })).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
     expect(screen.getAllByRole("link")).toHaveLength(3);
     expect(screen.getByAltText("First")).toHaveAttribute("src", "/first.webp");
   },

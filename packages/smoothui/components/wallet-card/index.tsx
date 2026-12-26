@@ -15,6 +15,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const STACK_OFFSET_DEFAULT = 13;
+// Allow for the scale and perspective of the card above the touch target.
+const TOUCH_STACK_OFFSET = 54;
 const STACK_SCALE_STEP = 0.05;
 const MAX_STACK_DEPTH = 3;
 /** Cards held in a hand tip away from you — this is that tilt. */
@@ -350,10 +352,10 @@ const AccountCard = ({
     <motion.div
       animate={
         shouldReduceMotion
-          ? { rotateX: 0, scale: 1, y: 0, z: 0 }
+          ? { rotateX: 0, scale: 1, y: rank * stackOffset, z: 0 }
           : {
               rotateX: isActive ? 0 : RECEDE_ROTATE_X,
-              scale: 1 - rank * STACK_SCALE_STEP,
+              scale: 1 - Math.min(rank, MAX_STACK_DEPTH) * STACK_SCALE_STEP,
               y: rank * stackOffset,
               z: isActive ? ACTIVE_LIFT_Z : 0,
             }
@@ -401,7 +403,21 @@ const AccountCard = ({
           className="pointer-events-none absolute inset-0 rounded-[16px] ring-1 ring-white/12 ring-inset"
         />
 
-        <span className="relative flex h-full w-full flex-col justify-between p-5">
+        {!isActive && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-5 bottom-0 pointer-coarse:flex hidden h-11 items-center justify-between gap-2 font-medium text-on-brand text-xs"
+          >
+            <span className="truncate">{account.label}</span>
+            <span className="tabular-nums">{account.last4}</span>
+          </span>
+        )}
+        <span
+          className={cn(
+            "relative flex h-full w-full flex-col justify-between p-5",
+            !isActive && "pointer-coarse:opacity-0",
+          )}
+        >
           <span className="flex items-start justify-between gap-3">
             <span className="flex items-center gap-2.5">
               <EmvChip />
@@ -470,6 +486,19 @@ export default function WalletCard({
   const [internalActiveId, setInternalActiveId] = useState(accounts[0]?.id);
   const [internalHidden, setInternalHidden] = useState(false);
   const [overflowOpen, setOverflowOpen] = useState(false);
+  const [touch, setTouch] = useState(false);
+  useEffect(() => {
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const update = () => setTouch(coarse.matches);
+    update();
+    coarse.addEventListener("change", update);
+    return () => coarse.removeEventListener("change", update);
+  }, []);
+  const spacing = touch
+    ? Math.max(stackOffset, TOUCH_STACK_OFFSET)
+    : stackOffset;
+  const depth = touch ? Math.max(0, accounts.length - 1) : MAX_STACK_DEPTH;
+  const overflowId = useId();
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const activeId = controlledActiveId ?? internalActiveId;
@@ -522,7 +551,7 @@ export default function WalletCard({
         onKeyDown={handleKeyDown}
         role="listbox"
         style={{
-          marginBottom: MAX_STACK_DEPTH * stackOffset,
+          marginBottom: depth * spacing,
           perspective: shouldReduceMotion ? undefined : PERSPECTIVE,
           transformStyle: "preserve-3d",
         }}
@@ -530,7 +559,7 @@ export default function WalletCard({
         {accounts.map((account, index) => {
           const isActive = account.id === activeId;
           const rank = isActive ? 0 : ++rankCounter;
-          const cappedRank = Math.min(rank, MAX_STACK_DEPTH);
+          const cappedRank = Math.min(rank, depth);
 
           return (
             <AccountCard
@@ -545,14 +574,14 @@ export default function WalletCard({
               onSelect={() => setActiveId(account.id)}
               rank={cappedRank}
               shouldReduceMotion={shouldReduceMotion}
-              stackOffset={stackOffset}
+              stackOffset={spacing}
               zIndex={accounts.length - rank}
             />
           );
         })}
       </div>
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center">
           {visibleMembers.map((member, index) => (
             <div
@@ -579,9 +608,13 @@ export default function WalletCard({
           ))}
           {overflowMembers.length > 0 ? (
             <SmoothButton
-              aria-controls="wallet-card-overflow-list"
+              aria-controls={overflowOpen ? overflowId : undefined}
               aria-expanded={overflowOpen}
-              aria-label={`Show ${overflowMembers.length} more members`}
+              aria-label={
+                overflowOpen
+                  ? "Hide additional members"
+                  : `Show ${overflowMembers.length} more ${overflowMembers.length === 1 ? "member" : "members"}`
+              }
               className="ml-1 min-w-[32px] px-2"
               onClick={() => setOverflowOpen((open) => !open)}
               shape="pill"
@@ -607,7 +640,7 @@ export default function WalletCard({
                 ? { opacity: 0, transition: { duration: 0 } }
                 : { opacity: 0, y: -4 }
             }
-            id="wallet-card-overflow-list"
+            id={overflowId}
             initial={
               shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -4 }
             }

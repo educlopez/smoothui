@@ -84,6 +84,7 @@ export default function FieldTrace({
             <motion.g
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              initial={false}
               key={id}
               transition={transition}
             >

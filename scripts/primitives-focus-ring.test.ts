@@ -3,6 +3,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PRIMITIVES_INVENTORY } from "../apps/docs/lib/primitives-inventory";
 import { SHARED_UTILITIES } from "../apps/docs/lib/registry-tokens";
+import {
+  contrast,
+  linearRgb,
+  luminance,
+} from "../packages/smoothui/test-utils/contrast";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const COMPONENTS = path.join(ROOT, "packages/smoothui/components");
@@ -93,7 +98,7 @@ describe("shared focus ring utility", () => {
       const source = read(file);
       expect(source).toMatch(/(?<![\w-])focus-ring(?![\w-])/);
       expect(source).not.toMatch(LITERAL_RECIPE);
-    }
+    },
   );
 
   it.each(RING_WITHIN_CONSUMERS)("%s uses the within form", (file) => {
@@ -104,9 +109,7 @@ describe("shared focus ring utility", () => {
   });
 });
 
-// Ring contrast against the page background, after alpha blending. Ring and
-// page tokens are achromatic, so luminance is lightness cubed and the browser
-// composites in gamma-encoded sRGB.
+// Composite all three sRGB channels: the focus ink and canvas are tinted.
 const MIN_NON_TEXT_CONTRAST = 3;
 
 const ruleBody = (selector: string): string => {
@@ -114,14 +117,25 @@ const ruleBody = (selector: string): string => {
   return css.slice(start, css.indexOf("\n}", start));
 };
 
-const lightness = (body: string, token: string): number => {
-  const match = body.match(
-    new RegExp(`--color-${token}:\\s*oklch\\(\\s*([\\d.]+)\\s+0\\s+0\\s*\\)`)
-  );
-  if (!match?.[1]) {
-    throw new Error(`${token} is not an achromatic oklch value`);
+const ALIAS = /^var\(--color-([\w-]+)\)$/;
+const color = (body: string, token: string) => {
+  const visited = new Set<string>();
+  let name = token;
+  while (!visited.has(name)) {
+    visited.add(name);
+    const declaration = new RegExp(`--color-${name}:\\s*([^;]+);`);
+    const value = (body.match(declaration) ??
+      ruleBody(":root").match(declaration))?.[1].trim();
+    if (!value) {
+      throw new Error(`Missing color: ${name}`);
+    }
+    const alias = value.match(ALIAS)?.[1];
+    if (!alias) {
+      return linearRgb(value);
+    }
+    name = alias;
   }
-  return Number(match[1]);
+  throw new Error(`Circular color: ${name}`);
 };
 
 const encode = (linear: number): number =>
@@ -129,20 +143,13 @@ const encode = (linear: number): number =>
 const decode = (channel: number): number =>
   channel <= 0.040_45 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
 
-const blendedContrast = (
-  ringLightness: number,
-  pageLightness: number,
-  alpha: number
-): number => {
-  const ring = encode(ringLightness ** 3);
-  const page = encode(pageLightness ** 3);
-  const blended = decode(alpha * ring + (1 - alpha) * page);
-  const pageLuminance = pageLightness ** 3;
-  const [high, low] =
-    blended > pageLuminance
-      ? [blended, pageLuminance]
-      : [pageLuminance, blended];
-  return (high + 0.05) / (low + 0.05);
+const blendedContrast = (body: string, alpha: number): number => {
+  const ring = color(body, "ring");
+  const page = color(body, "background");
+  const blended = ring.map((channel, i) =>
+    decode(alpha * encode(channel) + (1 - alpha) * encode(page[i])),
+  );
+  return contrast(luminance(blended), luminance(page));
 };
 
 describe("focus ring contrast over the page background", () => {
@@ -154,27 +161,19 @@ describe("focus ring contrast over the page background", () => {
     [".dark", "dark"],
   ])("reaches 3:1 in %s (%s)", (selector) => {
     const body = ruleBody(selector);
-    const ratio = blendedContrast(
-      lightness(body, "ring"),
-      lightness(body, "smooth-50"),
-      alpha
-    );
+    const ratio = blendedContrast(body, alpha);
     expect(ratio).toBeGreaterThanOrEqual(MIN_NON_TEXT_CONTRAST);
   });
 
   it("would fail at the old 50% alpha, so the raise is what fixes it", () => {
     const light = ruleBody(":root");
-    const old = blendedContrast(
-      lightness(light, "ring"),
-      lightness(light, "smooth-50"),
-      0.5
-    );
+    const old = blendedContrast(light, 0.5);
     expect(old).toBeLessThan(MIN_NON_TEXT_CONTRAST);
   });
 
   it("applies the same alpha to the within form", () => {
     expect(utilityBlock("focus-ring-within")).toContain(
-      `ring-ring/${Math.round(alpha * 100)}`
+      `ring-ring/${Math.round(alpha * 100)}`,
     );
   });
 });

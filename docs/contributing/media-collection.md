@@ -1,5 +1,12 @@
 # Demo image collections
 
+## Serving demo assets
+
+Keep the final web exports in `apps/docs/public/examples/` and reference them
+with root-relative paths in the docs. The registry turns owned media literals
+into absolute SmoothUI URLs so installed examples do not depend on the
+consumer's public folder. See [exports and sources](media-provenance/first-party-exports.md).
+
 Current: the [Nature collection](media-provenance/nature-photographs.md) has 11 attributed photographs from Unsplash. Existing landscape IDs now point to the same local files used by demos, landing sections, and editorial covers. The 12 generated abstracts and their lookup aliases are no longer part of the active catalogue; historical source records below are retained and remote originals were not modified.
 
 Use the shared Troupe cast for fictional people and animals, and the nature collection for landscape examples. Give a retained one-off an explicit reason, such as a real person in a certificate or the subject of an effect. App marks and product imagery follow their own collections. Search runtime references (including constructed paths and collection consumers) before removing a local file.
@@ -7,8 +14,7 @@ Use the shared Troupe cast for fictional people and animals, and the nature coll
 ## Historical: approved abstract collection
 Four generated backgrounds approved on 2026-09-19. The downloaded PNG originals
 are retained locally in the gitignored media staging directory.
-The approved exports are WebP quality 88 (method 6), preserving source dimensions,
-served from `https://ik.imagekit.io/16u211libb/smoothui/scenes/`.
+The original exports were WebP quality 88 (method 6), preserving source dimensions.
 
 | Catalog ID / filename | Main uses |
 | --- | --- |
@@ -36,9 +42,8 @@ background URLs are retained in `media-provenance/` for rollback.
 Imported from the local **Troupe** project (`troupe/assets/people/` and
 `troupe/assets/animals/`), not from external avatar providers. Troupe's
 `SOURCES.md` records these generated assets as owned output approved for
-redistribution. All 68 originals remain untouched in Troupe. WebP exports retain
-1024 × 1024 dimensions at quality 88, method 6, totaling 7,692,908 bytes, and live
-in ImageKit folders `smoothui/troupe-people-v2/` and `smoothui/troupe-animals/`.
+redistribution. The 68 WebP exports live under `/examples/people/` and
+`/examples/animals/`. Use `getAvatarUrl` for the smaller square crops.
 
 `packages/data/cast.ts` contains 50 people and 18 animals. Gender is copied from
 Troupe's source catalog: 26 female, 20 male, 4 nonbinary. No label is inferred
@@ -92,7 +97,7 @@ resolves through `sceneById`; the retired ID is no longer active.
 The generated card is retained at its full **896 × 1200** source
 size (approximately 3:4), exported as `cards/nymara.webp`, quality 92, method 6,
 149,116 bytes. The full frame, border and printed text are preserved: demos use
-intrinsic image height and width-only ImageKit transforms; gallery thumbnails and
+intrinsic image height; gallery thumbnails and
 full previews use `object-contain`, with no thumbnail hover zoom for card art.
 The original foil component, interactive tilt, intensity/pattern controls and
 canvas idle sheen are unchanged.
@@ -132,7 +137,7 @@ All fictional demo/block avatar consumers now draw from the 50 canonical Troupe 
 
 ## Semantic landscape and event scenes
 
-Seven newly generated subject images complement the abstract backgrounds: `alpine-dawn`, `tidal-cove`, `emerald-forest`, `sunrise-yoga`, `supper-club`, `dawn-patrol`, `open-air-cinema`. Phototab icons and Mountains/Sea/Forest labels match the three landscapes. AppleInvites and ExpandableCards share four events and canonical generated hosts; locations describe fictional settings rather than claiming real venues. All seven are new non-overwriting ImageKit files. `media-provenance/semantic-scenes.json` records dimensions, source hashes and conversion; originals remain in the ignored media staging directory. Gallery is now 90 unique assets (Landscapes and Events are independent subject categories, not retired stock scenes).
+Seven newly generated subject images complement the abstract backgrounds: `alpine-dawn`, `tidal-cove`, `emerald-forest`, `sunrise-yoga`, `supper-club`, `dawn-patrol`, `open-air-cinema`. Phototab icons and Mountains/Sea/Forest labels match the three landscapes. AppleInvites and ExpandableCards share four events and canonical generated hosts; locations describe fictional settings rather than claiming real venues. `media-provenance/semantic-scenes.json` records dimensions, source hashes and conversion; originals remain in the ignored media staging directory. Gallery is now 90 unique assets (Landscapes and Events are independent subject categories, not retired stock scenes).
 
 ## Stack and metadata landscape expansion
 

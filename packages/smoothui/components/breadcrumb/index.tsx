@@ -15,6 +15,8 @@ export interface BreadcrumbItemProps {
 }
 
 export interface BreadcrumbProps {
+  /** Distinguish different paths when the page contains more than one trail. */
+  "aria-label"?: string;
   /** Additional CSS classes for the nav element. */
   className?: string;
   /** Ordered list of breadcrumb items. The last item is treated as the current page. */
@@ -26,6 +28,7 @@ export interface BreadcrumbProps {
 const staggerDelay = 0.04;
 
 export default function Breadcrumb({
+  "aria-label": ariaLabel = "Breadcrumb",
   items,
   separator,
   className,
@@ -33,7 +36,7 @@ export default function Breadcrumb({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <nav aria-label="Breadcrumb" className={cn("inline-flex", className)}>
+    <nav aria-label={ariaLabel} className={cn("inline-flex", className)}>
       <ol className="flex flex-wrap items-center gap-1.5 text-muted-foreground text-sm sm:gap-2.5">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
@@ -41,7 +44,7 @@ export default function Breadcrumb({
           return (
             <motion.li
               animate={{ opacity: 1, transform: "translateX(0px)" }}
-              className="inline-flex items-center gap-1.5"
+              className="motion-reduce:transform-none! inline-flex items-center gap-1.5 motion-reduce:opacity-100!"
               initial={
                 shouldReduceMotion
                   ? { opacity: 1 }
@@ -84,7 +87,7 @@ export default function Breadcrumb({
                 if (item.href) {
                   return (
                     <a
-                      className="transition-colors hover:text-foreground"
+                      className="focus-ring state-transition rounded-sm outline-none hover:text-foreground"
                       href={item.href}
                     >
                       {item.label}

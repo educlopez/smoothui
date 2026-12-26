@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
-import { render } from "../../../test-utils/render";
+import { fireEvent, render } from "../../../test-utils/render";
 import WalletCard, { type WalletAccount, type WalletMember } from "../index";
 
 const accounts: WalletAccount[] = [
@@ -25,6 +25,33 @@ const accounts: WalletAccount[] = [
 const members: WalletMember[] = [{ id: "ada", name: "Ada Lovelace" }];
 
 describe("WalletCard", () => {
+  it("keeps the expanded members and their label specific to each wallet", () => {
+    const group = Array.from({ length: 5 }, (_, index) => ({
+      id: String(index),
+      name: `Member ${index}`,
+    }));
+    const { getAllByRole } = render(
+      <>
+        <WalletCard accounts={accounts} members={group} />
+        <WalletCard accounts={accounts} members={group} />
+      </>,
+    );
+    const [first, second] = getAllByRole("button", {
+      name: "Show 1 more member",
+    });
+    fireEvent.click(first);
+    fireEvent.click(second);
+    const lists = getAllByRole("list", { name: "Additional members" });
+    expect(first).toHaveAccessibleName("Hide additional members");
+    expect(first).toHaveAttribute("aria-controls", lists[0].id);
+    expect(second).toHaveAttribute("aria-controls", lists[1].id);
+    expect(lists[0].id).not.toBe(lists[1].id);
+    fireEvent.click(first);
+    expect(first).toHaveAttribute("aria-expanded", "false");
+    expect(first).not.toHaveAttribute("aria-controls");
+    expect(second).toHaveAttribute("aria-expanded", "true");
+  });
+
   it("renders without throwing", () => {
     const { container } = render(
       <WalletCard accounts={accounts} members={members} />,

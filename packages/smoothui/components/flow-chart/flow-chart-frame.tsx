@@ -91,12 +91,13 @@ export function FlowChartFrame({
   html,
   className,
   style,
+  "aria-label": ariaLabel,
   ...props
 }: FlowChartFrameProps) {
   const messages = useChartMessages();
   const summaryId = useChartId("chart-summary");
   const hintId = useChartId("chart-hint");
-  const label = props["aria-label"] ?? messages.chart;
+  const label = ariaLabel ?? messages.chart;
   return (
     <div
       {...props}
@@ -179,7 +180,7 @@ export function FlowChartFrame({
 /** Classes of the tooltip panel of every flow chart: the SmoothUI floating surface. */
 export function useFlowTooltipClassName(className?: string) {
   return cn(
-    "overlay-surface absolute top-0 left-0 z-10 min-w-36 max-w-64 rounded-lg bg-popover px-3 py-2 text-popover-foreground text-xs",
+    "overlay-surface absolute top-0 left-0 z-10 min-w-36 max-w-64 rounded-md bg-popover px-3 py-2 text-popover-foreground text-xs",
     className,
   );
 }

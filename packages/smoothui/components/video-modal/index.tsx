@@ -94,7 +94,7 @@ interface VideoModalControlsProps {
   isMuted: boolean;
   isPlaying: boolean;
   onScrubKeyDown: (event: ReactKeyboardEvent<HTMLDivElement>) => void;
-  onScrubPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void;
+  onScrubPointer: (event: ReactPointerEvent<HTMLDivElement>) => void;
   onToggleFullscreen: () => void;
   onToggleMute: () => void;
   onTogglePlay: () => void;
@@ -108,13 +108,13 @@ const VideoModalControls = ({
   isMuted,
   isPlaying,
   onScrubKeyDown,
-  onScrubPointerDown,
+  onScrubPointer,
   onToggleFullscreen,
   onToggleMute,
   onTogglePlay,
   progress,
 }: VideoModalControlsProps) => (
-  <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/85 to-transparent px-4 py-3 text-white">
+  <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-60% from-black/85 to-transparent px-4 pt-6 pb-3 text-white">
     <SmoothButton
       aria-label={isPlaying ? "Pause" : "Play"}
       className={cn(CONTROL_BUTTON_CLASS, "[&_svg]:size-[18px]")}
@@ -136,16 +136,19 @@ const VideoModalControls = ({
       aria-valuemin={0}
       aria-valuenow={Math.round(currentTime)}
       aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
-      className="relative h-1.5 flex-1 cursor-pointer touch-none rounded-full bg-white/25"
+      className="focus-ring flex h-1.5 pointer-coarse:h-(--sui-control) flex-1 cursor-pointer touch-none items-center rounded-full outline-none"
       onKeyDown={onScrubKeyDown}
-      onPointerDown={onScrubPointerDown}
+      onPointerDown={onScrubPointer}
+      onPointerMove={onScrubPointer}
       role="slider"
       tabIndex={0}
     >
-      <div
-        className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-white"
-        style={{ width: `${progress}%` }}
-      />
+      <div className="pointer-events-none h-1.5 w-full rounded-full bg-white/25">
+        <div
+          className="h-full rounded-full bg-white"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
     </div>
 
     <span className="shrink-0 whitespace-nowrap text-xs tabular-nums">
@@ -226,6 +229,7 @@ const VideoModal = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
   const previousOverflowRef = useRef<string | null>(null);
 
   useEffect(() => setMounted(true), []);
@@ -256,12 +260,16 @@ const VideoModal = ({
 
   // Focus enters the panel on open and returns to the trigger on close.
   useEffect(() => {
+    if (!mounted) {
+      return;
+    }
     if (isOpen) {
       panelRef.current?.focus();
-    } else {
+    } else if (wasOpen.current) {
       triggerRef.current?.focus();
     }
-  }, [isOpen]);
+    wasOpen.current = isOpen;
+  }, [isOpen, mounted]);
 
   // Escape closes the modal; Tab is trapped inside the panel.
   useEffect(() => {
@@ -393,25 +401,22 @@ const VideoModal = ({
     video.currentTime = Math.min(Math.max(time, 0), duration);
   };
 
-  const handleScrubPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handleScrubPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary) {
+      return;
+    }
     const track = event.currentTarget;
-    track.setPointerCapture(event.pointerId);
-    const scrub = (clientX: number) => {
-      const rect = track.getBoundingClientRect();
-      const ratio = Math.min(
-        Math.max((clientX - rect.left) / rect.width, 0),
-        1,
-      );
-      seekTo(ratio * duration);
-    };
-    scrub(event.clientX);
-    const handleMove = (moveEvent: PointerEvent) => scrub(moveEvent.clientX);
-    const handleUp = () => {
-      track.removeEventListener("pointermove", handleMove);
-      track.removeEventListener("pointerup", handleUp);
-    };
-    track.addEventListener("pointermove", handleMove);
-    track.addEventListener("pointerup", handleUp);
+    if (event.type === "pointerdown" && event.button === 0) {
+      track.setPointerCapture(event.pointerId);
+    } else if (!track.hasPointerCapture(event.pointerId)) {
+      return;
+    }
+    const rect = track.getBoundingClientRect();
+    const ratio = Math.min(
+      Math.max((event.clientX - rect.left) / rect.width, 0),
+      1,
+    );
+    seekTo(ratio * duration);
   };
 
   const handleScrubKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -445,7 +450,7 @@ const VideoModal = ({
         aria-hidden={isOpen}
         aria-label={`Play ${title}`}
         className={cn(
-          "group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-border bg-muted text-left",
+          "group focus-ring relative block w-full cursor-pointer overflow-hidden rounded-xl border border-border bg-muted text-left outline-none",
           className,
         )}
         onClick={() => setOpen(true)}
@@ -555,7 +560,7 @@ const VideoModal = ({
                         isMuted={isMuted}
                         isPlaying={isPlaying}
                         onScrubKeyDown={handleScrubKeyDown}
-                        onScrubPointerDown={handleScrubPointerDown}
+                        onScrubPointer={handleScrubPointer}
                         onToggleFullscreen={toggleFullscreen}
                         onToggleMute={toggleMute}
                         onTogglePlay={togglePlay}

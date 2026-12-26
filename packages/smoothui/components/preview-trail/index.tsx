@@ -60,7 +60,8 @@ export default function PreviewTrail({
   function follow(show: boolean) {
     const state = trail.current,
       root = stage.current;
-    if (!root) {
+    // Touch also emits pointerleave, even when no hover trail was shown.
+    if (!root || state.visible === show) {
       return;
     }
     cancelAnimationFrame(state.frame);

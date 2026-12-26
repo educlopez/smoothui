@@ -155,7 +155,7 @@ export default function NotchedOption({
       <svg
         aria-hidden="true"
         data-notch-outline="svg"
-        className="pointer-events-none absolute inset-0 h-full w-full text-foreground/30 peer-focus-visible:text-brand"
+        className="pointer-events-none absolute inset-0 h-full w-full text-foreground/30 peer-focus-visible:text-ring peer-aria-invalid:text-destructive peer-focus-visible:[&>path]:stroke-4 peer-focus-visible:[&>path]:stroke-current peer-aria-invalid:[&>path]:stroke-current"
       >
         <motion.path
           d={path}

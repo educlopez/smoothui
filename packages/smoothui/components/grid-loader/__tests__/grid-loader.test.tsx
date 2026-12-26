@@ -8,7 +8,9 @@ describe("GridLoader", () => {
     const { getByRole } = render(
       <GridLoader gap={50} label="Searching files" size={18} static />,
     );
-    expect(getByRole("status", { name: "Searching files" })).toHaveStyle({
+    const status = getByRole("status", { name: "Searching files" });
+    expect(status.querySelectorAll('[aria-hidden="true"]')).toHaveLength(9);
+    expect(status).toHaveStyle({
       gap: "7.5px",
     });
   });

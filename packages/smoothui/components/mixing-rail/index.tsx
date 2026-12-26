@@ -29,7 +29,7 @@ export default function MixingRail({
   return (
     <span
       className={cn(
-        "relative inline-block max-w-full select-none",
+        "relative inline-block max-w-full select-none has-disabled:opacity-50",
         "h-24 w-72 max-w-full",
         className,
       )}

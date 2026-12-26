@@ -39,10 +39,10 @@ export type NavigationMenuViewportProps = Omit<
 > & { className?: string };
 
 const TRIGGER_CLASS =
-  "group inline-flex h-9 select-none items-center gap-1 rounded-md px-3 font-medium text-sm outline-none transition-colors hover:bg-muted focus:bg-muted data-[state=open]:bg-muted";
+  "group inline-flex h-9 select-none items-center gap-1 rounded-md px-3 font-medium text-sm focus-ring state-transition outline-none hover:bg-muted focus:bg-muted data-[state=open]:bg-muted";
 
 const LINK_CLASS =
-  "block select-none rounded-md p-3 text-sm outline-none transition-colors hover:bg-muted focus:bg-muted";
+  "block select-none rounded-md p-3 text-sm focus-ring state-transition outline-none hover:bg-muted focus:bg-muted";
 
 const CaretDownIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -71,7 +71,7 @@ export const NavigationMenuRoot = ({
     {children}
     <div className="absolute top-full left-0 flex w-full justify-center">
       <NavPrimitive.Viewport
-        className="data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 overlay-surface relative mt-2 h-[var(--radix-navigation-menu-viewport-height)] w-full origin-top overflow-hidden rounded-xl border bg-popover text-popover-foreground transition-[width,height] duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in motion-reduce:transition-none md:w-[var(--radix-navigation-menu-viewport-width)]"
+        className="data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 overlay-surface relative mt-2 h-[var(--radix-navigation-menu-viewport-height)] w-full origin-top overflow-hidden rounded-(--sui-panel-radius) border bg-popover text-popover-foreground transition-[width,height] duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in motion-reduce:transition-none md:w-[var(--radix-navigation-menu-viewport-width)]"
         data-slot="navigation-menu-viewport"
       />
     </div>
@@ -85,7 +85,7 @@ export const NavigationMenuList = ({
   <NavPrimitive.List
     className={cn(
       "group flex flex-1 list-none items-center justify-center gap-1",
-      className
+      className,
     )}
     data-slot="navigation-menu-list"
     {...props}
@@ -125,7 +125,7 @@ export const NavigationMenuContent = ({
   <NavPrimitive.Content
     className={cn(
       "data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out top-0 left-0 w-auto p-2 data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out md:absolute md:w-auto",
-      className
+      className,
     )}
     data-slot="navigation-menu-content"
     {...props}

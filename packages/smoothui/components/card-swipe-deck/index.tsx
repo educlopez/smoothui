@@ -143,7 +143,7 @@ const DeckCard = ({
   const rotate = useTransform(
     x,
     [-DRAG_RANGE, DRAG_RANGE],
-    [-rotationFactor, rotationFactor]
+    [-rotationFactor, rotationFactor],
   );
 
   const stampSpan = threshold * STAMP_RATIO;
@@ -185,7 +185,7 @@ const DeckCard = ({
   }, [throwVector, shouldReduceMotion, x, y]);
 
   const handleDragEnd = useCallback(
-    (_event: unknown, info: PanInfo) => {
+    (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
       if (disabled) {
         return;
       }
@@ -193,7 +193,11 @@ const DeckCard = ({
         Math.abs(info.offset.x) > threshold ||
         Math.abs(info.velocity.x) > VELOCITY_COMMIT_THRESHOLD;
 
-      if (shouldCommit) {
+      if (
+        shouldCommit &&
+        event.type !== "pointercancel" &&
+        event.type !== "touchcancel"
+      ) {
         onCommit(info.offset.x > 0 ? "right" : "left", info);
         return;
       }
@@ -201,7 +205,7 @@ const DeckCard = ({
       animate(x, 0, SNAP_BACK_TRANSITION);
       animate(y, 0, SNAP_BACK_TRANSITION);
     },
-    [disabled, onCommit, threshold, x, y]
+    [disabled, onCommit, threshold, x, y],
   );
 
   const isBuried = pos >= stackSize;
@@ -233,7 +237,10 @@ const DeckCard = ({
               }
             : { opacity: isBuried ? 0 : 1 }
         }
-        className="relative h-full w-full cursor-grab overflow-hidden rounded-[28px] bg-background shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_20px_-8px_rgba(0,0,0,0.18),0_28px_56px_-20px_rgba(0,0,0,0.32)] ring-1 ring-foreground/10 active:cursor-grabbing"
+        className={cn(
+          "relative h-full w-full overflow-hidden rounded-3xl bg-background shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_20px_-8px_rgba(0,0,0,0.18),0_28px_56px_-20px_rgba(0,0,0,0.32)] ring-1 ring-foreground/10",
+          canDrag && "cursor-grab active:cursor-grabbing",
+        )}
         drag={canDrag}
         initial={false}
         dragConstraints={{ bottom: VERTICAL_LIMIT, top: -VERTICAL_LIMIT }}
@@ -354,7 +361,7 @@ export default function CardSwipeDeck({
         onEmpty?.();
       }
     },
-    [disabled, exiting, onEmpty, onSwipe, remaining, shouldReduceMotion]
+    [disabled, exiting, onEmpty, onSwipe, remaining, shouldReduceMotion],
   );
 
   const handleExitComplete = useCallback((id: string) => {
@@ -372,7 +379,7 @@ export default function CardSwipeDeck({
       swipeLeft: () => commitSwipe("left"),
       swipeRight: () => commitSwipe("right"),
     }),
-    [commitSwipe]
+    [commitSwipe],
   );
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -396,18 +403,18 @@ export default function CardSwipeDeck({
   return (
     // biome-ignore lint/a11y/noNoninteractiveElementInteractions: Interactive swipeable widget requires event handlers
     <div
+      aria-disabled={disabled || undefined}
       aria-label="Swipeable card deck"
       className={cn(
-        "relative h-[480px] w-[340px] max-w-full touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        className
+        "focus-ring relative h-[480px] w-[340px] max-w-full touch-pan-y rounded-3xl outline-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
+        className,
       )}
       onKeyDown={handleKeyDown}
       role="application"
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: Required for keyboard navigation
-      tabIndex={0}
+      tabIndex={disabled ? -1 : 0}
     >
       {visible.length === 0 ? (
-        <div className="flex h-full w-full items-center justify-center rounded-[28px] border border-foreground/10 border-dashed">
+        <div className="flex h-full w-full items-center justify-center rounded-3xl border border-foreground/10 border-dashed">
           <p className="text-center text-muted-foreground text-sm">
             No more cards
           </p>

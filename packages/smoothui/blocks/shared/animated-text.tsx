@@ -22,12 +22,12 @@ export function AnimatedText({
     <motion.div
       animate={
         shouldReduceMotion
-          ? { opacity: 1 }
+          ? { opacity: 1, filter: "none", y: 0 }
           : { filter: "blur(0px)", opacity: 1, y: 0 }
       }
       initial={
         shouldReduceMotion
-          ? { opacity: 1 }
+          ? { opacity: 1, filter: "none", y: 0 }
           : { filter: "blur(12px)", opacity: 0, y: 12 }
       }
       transition={

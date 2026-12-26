@@ -83,7 +83,7 @@ export default function Phototab({
         <TabsList
           aria-label="Phototab Tabs"
           className={cn(
-            "overlay-surface absolute inset-x-0 bottom-3 z-10 mx-auto flex w-max max-w-[calc(100%-1rem)] items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground transition-[translate] duration-300 ease-out group-hover/phototab:translate-y-0 group-has-[:focus-visible]/phototab:translate-y-0 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:translate-y-[calc(100%+1rem)]",
+            "overlay-surface absolute inset-x-0 bottom-3 z-10 mx-auto flex w-max max-w-[calc(100%-1rem)] items-center gap-0.5 overflow-x-auto rounded-(--sui-panel-radius) border border-border bg-popover p-1 text-popover-foreground transition-[translate] duration-300 ease-out group-hover/phototab:translate-y-0 group-has-[:focus-visible]/phototab:translate-y-0 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:translate-y-[calc(100%+1rem)]",
             tabListClassName,
           )}
         >

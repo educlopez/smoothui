@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "@repo/input": "workspace:*",
     "@radix-ui/react-popover": "1.1.15",
     "@repo/smoothui-utils": "workspace:*",
     "@ui-sdk/core": "0.1.0-beta.24",

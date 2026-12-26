@@ -17,6 +17,7 @@ export interface PerCharacterRiseProps {
 
 const DURATION_S = 0.7;
 const MS = 1000;
+const TEXT_RUN = /\S+|\s+/gu;
 // Apple's clean tvOS-style ease-out.
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -36,30 +37,40 @@ export default function PerCharacterRise({
   const inView = useInView(ref, { once: true });
   const shouldReduceMotion = useHydrationSafeReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
-  const characters = Array.from(children);
+  const runs = Array.from(children.matchAll(TEXT_RUN));
 
   return (
-    <span aria-label={children} className={className} ref={ref}>
-      {characters.map((char, index) => (
-        <motion.span
-          animate={play ? { opacity: 1, y: 0 } : undefined}
+    <span className={className} ref={ref}>
+      <span className="sr-only">{children}</span>
+      {runs.map((run) => (
+        <span
           aria-hidden="true"
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 32 }}
-          // biome-ignore lint/suspicious/noArrayIndexKey: characters have no stable id
-          key={`${shouldReduceMotion ? "static" : "motion"}-${index}`}
-          style={{ display: "inline-block", whiteSpace: "pre" }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : {
-                  delay: delay / MS + (index * stagger) / MS,
-                  duration: DURATION_S,
-                  ease: EASE,
-                }
-          }
+          className="inline-block max-w-full"
+          key={run.index}
         >
-          {char === " " ? " " : String(char)}
-        </motion.span>
+          {Array.from(run[0], (char, index) => (
+            <motion.span
+              animate={play ? { opacity: 1, y: 0 } : undefined}
+              initial={
+                shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 32 }
+              }
+              // biome-ignore lint/suspicious/noArrayIndexKey: characters have no stable id
+              key={`${shouldReduceMotion ? "static" : "motion"}-${index}`}
+              style={{ display: "inline-block", whiteSpace: "pre" }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : {
+                      delay: (delay + (run.index + index) * stagger) / MS,
+                      duration: DURATION_S,
+                      ease: EASE,
+                    }
+              }
+            >
+              {char === " " ? " " : String(char)}
+            </motion.span>
+          ))}
+        </span>
       ))}
     </span>
   );

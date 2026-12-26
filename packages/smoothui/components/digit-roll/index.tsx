@@ -29,6 +29,8 @@ const SMALL_STEP_DIVISOR = 10;
 const SCRUB_THRESHOLD_PX = 4;
 const SCRUB_STEP_PX = 8;
 const ROLL_DISTANCE = 14;
+const STEPPER_CLASS =
+  "h-full w-(--sui-control) rounded-none border-input enabled:hover:bg-muted focus-visible:-outline-offset-2 disabled:bg-transparent disabled:opacity-50 disabled:ring-0";
 const SHAKE_DISTANCE = 6;
 const SHAKE_DURATION = 0.4;
 const DIGIT_SPRING = { bounce: 0.1, duration: 0.25, type: "spring" as const };
@@ -195,8 +197,10 @@ const DigitRoll = ({
   const [isScrubbing, setIsScrubbing] = useState(false);
 
   const shakeControls = useAnimation();
+  const scrubbedTouch = useRef(false);
   const scrubRef = useRef<{
     active: boolean;
+    pointerId: number;
     startValue: number;
     startX: number;
   } | null>(null);
@@ -371,23 +375,28 @@ const DigitRoll = ({
   };
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLInputElement>) => {
+    if (event.isPrimary) {
+      scrubbedTouch.current = false;
+    }
     if (
       !scrub ||
       disabled ||
       event.button !== 0 ||
-      event.pointerType === "touch"
+      !event.isPrimary ||
+      (event.pointerType === "touch" && isEditing)
     ) {
       return;
     }
     scrubRef.current = {
       active: false,
+      pointerId: event.pointerId,
       startValue: lastValueRef.current,
       startX: event.clientX,
     };
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLInputElement>) => {
-    if (!(scrub && scrubRef.current) || disabled) {
+    if (!scrub || scrubRef.current?.pointerId !== event.pointerId || disabled) {
       return;
     }
     const state = scrubRef.current;
@@ -397,8 +406,11 @@ const DigitRoll = ({
         return;
       }
       state.active = true;
+      scrubbedTouch.current = event.pointerType === "touch";
       setIsScrubbing(true);
-      event.currentTarget.setPointerCapture?.(event.pointerId);
+      if (!event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+      }
     }
     event.preventDefault();
     const steps = Math.trunc(deltaX / SCRUB_STEP_PX);
@@ -406,11 +418,25 @@ const DigitRoll = ({
   };
 
   const handlePointerUp = (event: ReactPointerEvent<HTMLInputElement>) => {
+    const gesture = scrubRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) {
+      return;
+    }
+    // Chrome can transfer implicit capture back to the same input mid-swipe.
+    if (
+      event.type === "lostpointercapture" &&
+      event.currentTarget.hasPointerCapture?.(event.pointerId)
+    ) {
+      return;
+    }
+    scrubRef.current = null;
+    if (gesture.active && event.type !== "pointerup") {
+      applyValue(gesture.startValue);
+    }
     if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
     setIsScrubbing(false);
-    scrubRef.current = null;
   };
 
   const handleStep = (delta: number) => () => {
@@ -428,6 +454,7 @@ const DigitRoll = ({
         <label
           className="font-medium text-foreground text-sm"
           htmlFor={inputId}
+          id={`${inputId}-label`}
         >
           {label}
         </label>
@@ -435,16 +462,35 @@ const DigitRoll = ({
       <motion.div
         animate={shakeControls}
         className={cn(
-          "relative flex h-10 items-center overflow-hidden rounded-lg border border-border bg-background",
+          "state-transition relative h-(--sui-control) items-center overflow-hidden rounded-md border border-input bg-card text-foreground shadow-xs has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/80",
+          stepper ? "grid grid-cols-[auto_1fr_auto]" : "flex",
           isInvalid && "border-destructive",
-          disabled && "cursor-not-allowed opacity-50",
+          disabled &&
+            "cursor-not-allowed border-foreground/20 bg-muted text-muted-foreground",
           scrub && !disabled && !isScrubbing && "cursor-ew-resize",
           isScrubbing && "cursor-ew-resize",
         )}
       >
+        {stepper ? (
+          <SmoothButton
+            aria-describedby={label ? `${inputId}-label` : undefined}
+            aria-label="Decrease value"
+            className={cn(STEPPER_CLASS, "border-e")}
+            disabled={disabled || value <= min}
+            onClick={handleStep(-step)}
+            size="icon-sm"
+            type="button"
+            variant="ghost"
+          >
+            <Minus aria-hidden="true" />
+          </SmoothButton>
+        ) : null}
         <div
           aria-hidden="true"
-          className="pointer-events-none flex flex-1 select-none items-center px-3 font-medium text-foreground text-sm"
+          className={cn(
+            "pointer-events-none flex select-none items-center font-medium text-sm",
+            stepper ? "min-w-[7ch] justify-center px-1" : "flex-1 px-3",
+          )}
         >
           {prefix ? (
             <FadeBlock
@@ -476,8 +522,14 @@ const DigitRoll = ({
           aria-valuemax={Number.isFinite(max) ? max : undefined}
           aria-valuemin={Number.isFinite(min) ? min : undefined}
           aria-valuenow={value}
-          aria-valuetext={formattedText}
-          className="focus-ring absolute inset-0 h-full w-full bg-transparent px-3 text-base text-transparent outline-none focus-visible:ring-inset md:text-sm"
+          aria-valuetext={`${prefix}${formattedText}${suffix}`}
+          className={cn(
+            "absolute inset-0 h-full w-full bg-transparent text-base text-transparent outline-none disabled:cursor-not-allowed md:pointer-fine:text-sm forced-colors:focus-visible:outline-auto",
+            scrub && !disabled && !isEditing && "touch-pan-y",
+            stepper
+              ? "col-start-2 col-end-3 px-1 text-center tabular-nums"
+              : "px-3",
+          )}
           disabled={disabled}
           id={inputId}
           inputMode="decimal"
@@ -490,32 +542,31 @@ const DigitRoll = ({
           onPointerCancel={handlePointerUp}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onTouchEnd={(event) => {
+            // Safari can synthesize a tap after pointerup and open the keyboard.
+            if (scrubbedTouch.current) {
+              event.preventDefault();
+              scrubbedTouch.current = false;
+            }
+          }}
           role="spinbutton"
           style={{ caretColor: "var(--color-foreground)" }}
           type="text"
           value={currentText}
         />
         {stepper ? (
-          <div className="relative z-10 mr-1 flex items-center gap-0.5">
-            <SmoothButton
-              aria-label="Decrease value"
-              disabled={disabled || value <= min}
-              onClick={handleStep(-step)}
-              size="icon-sm"
-              variant="ghost"
-            >
-              <Minus />
-            </SmoothButton>
-            <SmoothButton
-              aria-label="Increase value"
-              disabled={disabled || value >= max}
-              onClick={handleStep(step)}
-              size="icon-sm"
-              variant="ghost"
-            >
-              <Plus />
-            </SmoothButton>
-          </div>
+          <SmoothButton
+            aria-describedby={label ? `${inputId}-label` : undefined}
+            aria-label="Increase value"
+            className={cn(STEPPER_CLASS, "border-s")}
+            disabled={disabled || value >= max}
+            onClick={handleStep(step)}
+            size="icon-sm"
+            type="button"
+            variant="ghost"
+          >
+            <Plus aria-hidden="true" />
+          </SmoothButton>
         ) : null}
       </motion.div>
     </div>

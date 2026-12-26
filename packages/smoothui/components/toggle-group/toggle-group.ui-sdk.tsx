@@ -45,7 +45,7 @@ const ToggleGroupRoot = ({
       className={cn(
         "inline-flex items-center justify-center gap-0.5 rounded-lg bg-foreground/10 p-1",
         "data-orientation-vertical:flex-col",
-        className
+        className,
       )}
       data-slot="toggle-group"
       multiple={isMultiple}
@@ -63,11 +63,11 @@ const ToggleGroupItem = ({
 }: ToggleGroupItemProps) => (
   <Toggle
     className={cn(
-      "h-8 shrink-0 rounded-md border-transparent bg-transparent px-2.5 shadow-none",
+      "h-[calc(var(--sui-control)-0.5rem)] shrink-0 rounded-md border-transparent bg-transparent px-2.5 shadow-none",
       "hover:bg-muted/80",
       // Dark: lift the chip with foreground tint; `bg-background`/`bg-input` look sunken on stage
       "data-pressed:bg-background data-pressed:text-foreground data-pressed:shadow-sm dark:data-pressed:bg-foreground/15",
-      className
+      className,
     )}
     {...props}
   >

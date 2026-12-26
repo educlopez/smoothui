@@ -2,6 +2,7 @@
 import Checkbox from "@repo/smoothui/components/checkbox";
 import FieldTrace from "@repo/smoothui/components/field-trace";
 import Input from "@repo/smoothui/components/input";
+import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
 import { useId, useMemo, useState } from "react";
 
@@ -46,9 +47,9 @@ export default function FieldTraceDemo() {
             }
           }}
         >
-          <div className="grid gap-1">
+          <div className="grid gap-1.5">
             <label
-              className="text-muted-foreground text-xs"
+              className="font-medium text-sm leading-none"
               htmlFor={`${identity}-project`}
             >
               Project name
@@ -58,12 +59,6 @@ export default function FieldTraceDemo() {
                 explains && badName ? `${identity}-project-error` : undefined
               }
               aria-invalid={explains && badName}
-              className={cn(
-                "rounded-lg border-transparent bg-muted shadow-none",
-                explains &&
-                  badName &&
-                  "bg-destructive/8 aria-invalid:border-transparent",
-              )}
               data-trace-target="project"
               id={`${identity}-project`}
               name="project"
@@ -75,9 +70,9 @@ export default function FieldTraceDemo() {
               Enter a project name.
             </span>
           </div>
-          <div className="grid gap-1">
+          <div className="grid gap-1.5">
             <label
-              className="text-muted-foreground text-xs"
+              className="font-medium text-sm leading-none"
               htmlFor={`${identity}-email`}
             >
               Email
@@ -88,12 +83,6 @@ export default function FieldTraceDemo() {
               }
               aria-invalid={explains && badEmail}
               autoComplete="email"
-              className={cn(
-                "rounded-lg border-transparent bg-muted shadow-none",
-                explains &&
-                  badEmail &&
-                  "bg-destructive/8 aria-invalid:border-transparent",
-              )}
               data-trace-target="email"
               id={`${identity}-email`}
               name="email"
@@ -108,7 +97,7 @@ export default function FieldTraceDemo() {
             </span>
           </div>
           <label
-            className="flex min-h-10 items-center gap-2 text-foreground text-xs"
+            className="flex min-h-(--sui-control) items-center gap-2 text-foreground text-sm"
             htmlFor={`${identity}-terms`}
           >
             <Checkbox
@@ -133,13 +122,13 @@ export default function FieldTraceDemo() {
             data-trace-attempt=""
             data-trace-origin=""
           >
-            <button
-              className="focus-ring state-transition min-h-10 w-full rounded-xl bg-primary px-4 font-medium text-primary-foreground text-sm outline-none hover:bg-muted disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground/65"
+            <SmoothButton
+              className="w-full"
               disabled={blocked || created}
               type="submit"
             >
               {created ? "Project created" : "Create project"}
-            </button>
+            </SmoothButton>
           </div>
         </form>
       </FieldTrace>
@@ -151,7 +140,7 @@ export default function FieldTraceDemo() {
           <button
             aria-pressed={option === mode}
             className={cn(
-              "focus-ring state-transition min-h-9 rounded-full px-3 text-xs outline-none",
+              "focus-ring state-transition min-h-9 pointer-coarse:min-h-(--sui-control) rounded-full px-3 text-xs outline-none",
               option === mode
                 ? "bg-card font-medium text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",

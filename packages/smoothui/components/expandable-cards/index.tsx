@@ -59,7 +59,9 @@ export default function ExpandableCards({
       setInternalSelected(id);
       onSelect?.(id);
       // Center the clicked card in view
-      const cardElement = document.querySelector(`[data-card-id="${id}"]`);
+      const cardElement = scrollRef.current?.querySelector(
+        `[data-card-id="${id}"]`,
+      );
       if (cardElement) {
         cardElement.scrollIntoView({
           behavior: "smooth",
@@ -73,17 +75,13 @@ export default function ExpandableCards({
   return (
     <div
       className={cn(
-        "flex w-full flex-col gap-4 overflow-scroll p-4",
-        className
+        "@container flex w-full flex-col gap-4 overflow-hidden p-4",
+        className,
       )}
     >
       <div
-        className="scrollbar-hide mx-auto flex overflow-x-auto pt-4 pb-8"
+        className="scrollbar-hide mx-auto flex max-w-full snap-x snap-mandatory overflow-x-auto pt-4 pb-8"
         ref={scrollRef}
-        style={{
-          scrollPaddingLeft: "20%",
-          scrollSnapType: "x mandatory",
-        }}
       >
         {cards.map((card) => (
           <motion.div
@@ -91,15 +89,12 @@ export default function ExpandableCards({
               width: selectedCard === card.id ? "500px" : "200px",
             }}
             className={cn(
-              "relative mr-4 h-[300px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border bg-background shadow-lg",
-              cardClassName
+              "group/story relative mr-4 h-[300px] max-w-full shrink-0 cursor-pointer snap-start overflow-hidden rounded-2xl border bg-background shadow-lg @max-[501px]:has-aria-expanded:snap-center",
+              cardClassName,
             )}
             data-card-id={card.id}
             key={card.id}
             layout
-            style={{
-              scrollSnapAlign: "start",
-            }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
@@ -109,7 +104,7 @@ export default function ExpandableCards({
                   }
             }
           >
-            <div className="relative h-full w-[200px]">
+            <div className="relative h-full w-[200px] @max-[501px]:group-has-aria-expanded/story:h-28 @max-[501px]:group-has-aria-expanded/story:w-full">
               <img
                 alt={card.title}
                 className="h-full w-full object-cover"
@@ -122,8 +117,8 @@ export default function ExpandableCards({
                 aria-hidden="true"
                 className="absolute inset-0 bg-linear-to-b from-35% from-black/65 via-50% via-black/20 to-75% to-black/65"
               />
-              <div className="absolute inset-0 flex flex-col justify-between p-6 text-white">
-                <h2 className="font-bold text-2xl">
+              <div className="absolute inset-0 flex flex-col justify-between p-6 text-white @max-[501px]:group-has-aria-expanded/story:flex-row @max-[501px]:group-has-aria-expanded/story:items-center @max-[501px]:group-has-aria-expanded/story:p-4">
+                <h2 className="font-bold text-2xl @max-[501px]:group-has-aria-expanded/story:text-lg">
                   {/* The `after` overlay makes the whole card face clickable
                       without nesting the play button inside another control. */}
                   <button
@@ -147,7 +142,9 @@ export default function ExpandableCards({
                   >
                     <Play className="h-6 w-6 text-white" />
                   </button>
-                  <span className="font-medium text-sm">Play video</span>
+                  <span className="font-medium text-sm @max-[501px]:group-has-aria-expanded/story:hidden">
+                    Play video
+                  </span>
                 </div>
               </div>
             </div>
@@ -159,7 +156,7 @@ export default function ExpandableCards({
                       ? { opacity: 1, width: "300px" }
                       : { filter: "blur(0px)", opacity: 1, width: "300px" }
                   }
-                  className="absolute top-0 right-0 h-full bg-background"
+                  className="absolute @max-[501px]:top-28 top-0 right-0 @max-[501px]:h-[calc(100%-7rem)] h-full @max-[501px]:w-full! @max-[501px]:overflow-y-auto bg-background"
                   exit={
                     shouldReduceMotion
                       ? { opacity: 0, width: 0 }
@@ -186,7 +183,7 @@ export default function ExpandableCards({
                         ? { opacity: 1, x: 0 }
                         : { filter: "blur(0px)", opacity: 1, x: 0 }
                     }
-                    className="flex h-full flex-col justify-between p-8"
+                    className="flex min-h-full flex-col justify-between @max-[501px]:p-4 p-8"
                     exit={
                       shouldReduceMotion
                         ? { opacity: 0, x: 20 }

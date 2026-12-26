@@ -21,7 +21,9 @@ const items: DockItem[] = dockIcons.map((app, index) => ({
       alt=""
       className="size-full rounded-[22%]"
       draggable={false}
-      src={`${app.src}?tr=w-128`}
+      height={128}
+      src={app.src}
+      width={128}
     />
   ),
   id: app.id,
@@ -64,7 +66,7 @@ const DockCanvasDemo = () => {
               rect.left + SWEEP_INSET + phase * (rect.width - SWEEP_INSET * 2),
             clientY: rect.top + rect.height * HALF,
             pointerType: "mouse",
-          })
+          }),
         );
       }
       frame = requestAnimationFrame(tick);

@@ -197,13 +197,13 @@ const AIToolCall = ({
   return (
     <div
       className={cn(
-        "w-full overflow-hidden rounded-xl border border-border bg-background",
-        className
+        "w-full overflow-hidden rounded-(--sui-panel-radius) border border-border bg-card",
+        className,
       )}
     >
       <button
         aria-expanded={hasDetail ? isOpen : undefined}
-        className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left"
+        className="focus-ring state-transition flex min-h-(--sui-control) w-full items-center gap-2.5 px-3 py-2 text-left outline-none focus-visible:ring-inset enabled:cursor-pointer enabled:active:bg-primary enabled:hover:bg-muted disabled:cursor-default"
         disabled={!hasDetail}
         onClick={() => setIsOpen((current) => !current)}
         type="button"

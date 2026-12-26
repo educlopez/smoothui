@@ -23,10 +23,7 @@ export function DotMorphButton({
 
   return (
     <SmoothButton
-      className={cn(
-        "flex items-center gap-3 rounded-full border bg-background",
-        className,
-      )}
+      className={cn("gap-2", className)}
       onClick={onClick}
       onBlur={() => setIsFocused(false)}
       onFocus={(event) =>
@@ -41,6 +38,8 @@ export function DotMorphButton({
         }
       }}
       onPointerLeave={() => setIsHovered(false)}
+      shape="pill"
+      variant="outline"
       type="button"
     >
       <motion.span
@@ -54,9 +53,7 @@ export function DotMorphButton({
         initial={false}
         transition={shouldReduceMotion ? DURATION_INSTANT : SPRING_SNAPPY}
       />
-      <span className="select-none font-medium text-2xl text-foreground">
-        {label}
-      </span>
+      <span className="select-none">{label}</span>
     </SmoothButton>
   );
 }

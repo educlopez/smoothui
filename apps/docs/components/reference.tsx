@@ -63,7 +63,7 @@ export const Reference = ({ sources }: ReferenceProps) => (
             )}
             {isValidUrl ? (
               <a
-                className="transition-colors hover:text-foreground"
+                className="focus-ring state-transition rounded-sm outline-none hover:text-foreground"
                 href={url}
                 rel="noopener"
                 target="_blank"

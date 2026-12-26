@@ -2,22 +2,19 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { SmilePlus } from "lucide-react";
-import {
-  AnimatePresence,
-  motion,
-  useAnimate,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, motion, useAnimate } from "motion/react";
 import {
   type KeyboardEvent,
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
 import { useHoverCapable } from "../../hooks/use-hover-capable";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type EmojiReactionSize = "sm" | "md" | "lg";
 
@@ -83,9 +80,9 @@ const POP_SPRING = { bounce: 0.3, duration: 0.4, type: "spring" } as const;
 const INSTANT = { duration: 0 } as const;
 
 const SIZE_CLASSES: Record<EmojiReactionSize, string> = {
-  lg: "h-11 gap-2 px-4 text-base",
-  md: "h-9 gap-1.5 px-3 text-sm",
-  sm: "h-7 gap-1 px-2 text-xs",
+  lg: "h-(--sui-control-lg) gap-2 px-4 text-base",
+  md: "h-(--sui-control) gap-1.5 px-3 text-sm",
+  sm: "h-(--sui-control-sm) gap-1 px-2 text-xs",
 };
 
 const EMOJI_CLASSES: Record<EmojiReactionSize, string> = {
@@ -95,9 +92,9 @@ const EMOJI_CLASSES: Record<EmojiReactionSize, string> = {
 };
 
 const TRIGGER_CLASSES: Record<EmojiReactionSize, string> = {
-  lg: "size-11",
-  md: "size-9",
-  sm: "size-7",
+  lg: "size-(--sui-control-lg)",
+  md: "size-(--sui-control)",
+  sm: "size-(--sui-control-sm)",
 };
 
 const MENU_VARIANTS = {
@@ -186,7 +183,7 @@ const BurstLayer = ({
 }) => {
   const particles = useMemo(
     () => createBurstParticles(count, seed),
-    [count, seed]
+    [count, seed],
   );
 
   return (
@@ -290,7 +287,7 @@ const ReactionButton = ({
       animateEmoji(
         emojiScope.current,
         { scale: [POP_SCALE, 1], y: [POP_OFFSET_PX, 0] },
-        POP_SPRING
+        POP_SPRING,
       );
     }
     if (burst && !shouldReduceMotion) {
@@ -320,7 +317,7 @@ const ReactionButton = ({
         // Brand shows up only in the burst, at the moment of the press.
         reacted
           ? "border-foreground/20 bg-foreground/[0.06] text-foreground shadow-[inset_0_1px_2px_rgb(0_0_0/0.10)] dark:border-foreground/25 dark:bg-foreground/[0.10] dark:shadow-[inset_0_1px_2px_rgb(0_0_0/0.45)]"
-          : "border-foreground/12 bg-background text-muted-foreground shadow-[0_1px_1px_rgb(0_0_0/0.04)] hover:border-foreground/25 hover:bg-foreground/[0.03] hover:text-foreground dark:shadow-none"
+          : "border-input bg-card text-muted-foreground shadow-xs hover:bg-muted hover:text-foreground",
       )}
       onClick={handleClick}
       type="button"
@@ -372,6 +369,34 @@ const EmojiPicker = ({
   const closeTimerRef = useRef<number | null>(null);
   const shouldFocusRef = useRef(false);
   const menuId = useId();
+  const pickerRef = useRef<HTMLSpanElement>(null);
+
+  // Keep the unscaled menu inside the viewport even when the last pill wraps.
+  useLayoutEffect(() => {
+    const anchor = containerRef.current;
+    const picker = pickerRef.current;
+    if (!(isOpen && anchor && picker)) {
+      return;
+    }
+    const place = () => {
+      const { left, width } = anchor.getBoundingClientRect();
+      const center = left + width / 2;
+      const margin = picker.offsetWidth / 2 + 8;
+      const clamped = Math.max(
+        margin,
+        Math.min(center, document.documentElement.clientWidth - margin),
+      );
+      picker.style.marginLeft = `${clamped - center}px`;
+    };
+    place();
+    const resize = new ResizeObserver(place);
+    resize.observe(picker);
+    window.addEventListener("resize", place);
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, [isOpen]);
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current !== null) {
@@ -386,7 +411,7 @@ const EmojiPicker = ({
       shouldFocusRef.current = withFocus;
       setIsOpen(true);
     },
-    [clearCloseTimer]
+    [clearCloseTimer],
   );
 
   const close = useCallback(
@@ -397,7 +422,7 @@ const EmojiPicker = ({
         triggerRef.current?.focus();
       }
     },
-    [clearCloseTimer]
+    [clearCloseTimer],
   );
 
   // A delayed close keeps the popover alive while the pointer crosses the
@@ -456,7 +481,7 @@ const EmojiPicker = ({
 
   const handleItemKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
-    index: number
+    index: number,
   ) => {
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
@@ -498,10 +523,10 @@ const EmojiPicker = ({
         aria-haspopup="menu"
         aria-label="More reactions"
         className={cn(
-          "inline-flex cursor-pointer items-center justify-center rounded-full border border-foreground/12 bg-background text-muted-foreground",
+          "inline-flex cursor-pointer items-center justify-center rounded-full border border-input bg-card text-muted-foreground shadow-xs",
           "transition-[background-color,border-color,color] duration-150 ease-out hover:border-foreground/25 hover:bg-foreground/5 hover:text-foreground",
           "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          TRIGGER_CLASSES[size]
+          TRIGGER_CLASSES[size],
         )}
         onClick={() => (isOpen ? close(false) : open(true))}
         onKeyDown={handleTriggerKeyDown}
@@ -517,12 +542,13 @@ const EmojiPicker = ({
           // The wrapper carries the offset as padding, not margin, so the
           // pointer never leaves the hover region on its way to the card.
           <span
-            className="absolute bottom-full left-1/2 z-20 block -translate-x-1/2 pb-2"
+            className="absolute bottom-full left-1/2 z-20 block w-max max-w-[calc(100vw-1rem)] -translate-x-1/2 pb-2"
             key="picker"
+            ref={pickerRef}
           >
             <motion.div
               animate="open"
-              className="flex gap-1 rounded-2xl border border-foreground/10 bg-background p-1.5 shadow-black/5 shadow-lg"
+              className="overlay-surface flex flex-wrap gap-1 rounded-(--sui-panel-radius) border border-border bg-popover p-1 text-popover-foreground"
               exit="closed"
               id={menuId}
               initial="closed"
@@ -535,7 +561,7 @@ const EmojiPicker = ({
               {emojis.map((emoji, index) => (
                 <motion.button
                   aria-label={`React with ${emoji}`}
-                  className="flex size-9 cursor-pointer items-center justify-center rounded-xl text-lg outline-none transition-colors duration-150 ease-out hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex size-(--sui-control) cursor-pointer items-center justify-center rounded-md text-lg outline-none transition-colors duration-150 ease-out hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring"
                   key={emoji}
                   onClick={() => {
                     onSelect(emoji);
@@ -577,7 +603,7 @@ const EmojiReaction = ({
   showPicker = false,
   size = "md",
 }: EmojiReactionProps) => {
-  const shouldReduceMotion = Boolean(useReducedMotion());
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
 
   const handleReact = useCallback(
     (id: string) => {
@@ -595,7 +621,7 @@ const EmojiReaction = ({
       }
       onReact?.(id, nextReacted);
     },
-    [allowMultiple, onReact, reactions]
+    [allowMultiple, onReact, reactions],
   );
 
   // A picked emoji that already exists in the bar toggles that reaction so
@@ -603,7 +629,7 @@ const EmojiReaction = ({
   const handlePickerSelect = useCallback(
     (emoji: string) => {
       const existing = reactions.find(
-        (reaction) => reaction.id === emoji || reaction.emoji === emoji
+        (reaction) => reaction.id === emoji || reaction.emoji === emoji,
       );
       if (existing) {
         if (!existing.reacted) {
@@ -613,7 +639,7 @@ const EmojiReaction = ({
       }
       onReact?.(emoji, true);
     },
-    [handleReact, onReact, reactions]
+    [handleReact, onReact, reactions],
   );
 
   return (

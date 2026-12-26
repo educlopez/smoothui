@@ -266,6 +266,9 @@ export function DemoOptionRange({
         <span className="text-foreground/55">{unit}</span>
       </span>
       <input
+        aria-valuetext={
+          unit || !Number.isInteger(value) ? `${value}${unit ?? ""}` : undefined
+        }
         className={INPUT_AREA}
         max={max}
         min={min}

@@ -19,8 +19,7 @@ export const metadata: Metadata = createMetadata({
   twitter: { images: ["/og/edition/blog"] },
 });
 
-const AUTHOR_AVATAR =
-  "https://ik.imagekit.io/16u211libb/avatar-educalvolpz.jpeg?updatedAt=1765524159631&tr=w-48,h-48,q-85,f-auto";
+const AUTHOR_AVATAR = "/examples/portraits/edu-calvo.webp";
 
 function AuthorBadge({ name }: { name: string }) {
   return (
@@ -39,11 +38,11 @@ function AuthorBadge({ name }: { name: string }) {
   );
 }
 
-function ReadLink({ title }: { title: string }) {
+function ReadLink() {
   return (
     <span
-      aria-label={`Read ${title}`}
-      className="flex items-center gap-1 font-medium text-brand text-sm transition-colors duration-200 group-hover:text-foreground"
+      aria-hidden="true"
+      className="state-transition flex items-center gap-1 font-medium text-brand-ink text-sm group-hover:text-foreground"
     >
       Read
       <IconChevronRightFill24
@@ -89,7 +88,7 @@ export default async function BlogPage() {
           {/* Featured post */}
           <article className="group relative grid divide-x divide-border md:grid-cols-2">
             <Link
-              className="block bg-card p-6 lg:p-10"
+              className="focus-ring block bg-card p-6 outline-none focus-visible:ring-inset lg:p-10"
               href={featured.url}
               transitionTypes={["nav-forward"]}
             >
@@ -103,7 +102,7 @@ export default async function BlogPage() {
             </Link>
             <div>
               <Link
-                className="flex h-full flex-col gap-4 bg-card p-6 lg:p-10"
+                className="focus-ring flex h-full flex-col gap-4 bg-card p-6 outline-none focus-visible:ring-inset lg:p-10"
                 href={featured.url}
                 transitionTypes={["nav-forward"]}
               >
@@ -114,7 +113,7 @@ export default async function BlogPage() {
                   <span aria-hidden="true">·</span>
                   <span>{featuredReadingTime} min read</span>
                 </div>
-                <h2 className="text-balance font-semibold text-foreground text-lg transition-colors group-hover:text-brand md:text-xl">
+                <h2 className="state-transition text-balance font-semibold text-foreground text-lg group-hover:text-brand-ink md:text-xl">
                   {featured.data.title}
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed">
@@ -124,7 +123,7 @@ export default async function BlogPage() {
                   {featured.data.author ? (
                     <AuthorBadge name={featured.data.author as string} />
                   ) : null}
-                  <ReadLink title={featured.data.title} />
+                  <ReadLink />
                 </div>
               </Link>
             </div>
@@ -136,7 +135,7 @@ export default async function BlogPage() {
               {rest.map((post) => (
                 <article className="group relative" key={post.url}>
                   <Link
-                    className="flex h-full flex-col bg-card p-6 transition-colors duration-200 hover:bg-card/80 lg:p-10"
+                    className="focus-ring state-transition flex h-full flex-col bg-card p-6 outline-none hover:bg-card/80 focus-visible:ring-inset lg:p-10"
                     href={post.url}
                     transitionTypes={["nav-forward"]}
                   >
@@ -153,7 +152,7 @@ export default async function BlogPage() {
                       >
                         {formatDate(post.data.date as string)}
                       </time>
-                      <h2 className="font-semibold text-foreground transition-colors group-hover:text-brand">
+                      <h2 className="state-transition font-semibold text-foreground group-hover:text-brand-ink">
                         {post.data.title}
                       </h2>
                       <p className="text-muted-foreground text-sm">
@@ -164,7 +163,7 @@ export default async function BlogPage() {
                       {post.data.author ? (
                         <AuthorBadge name={post.data.author as string} />
                       ) : null}
-                      <ReadLink title={post.data.title} />
+                      <ReadLink />
                     </div>
                   </Link>
                 </article>

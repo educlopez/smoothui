@@ -27,7 +27,7 @@ export default function DockDemo() {
         className="size-full rounded-[22%]"
         draggable={false}
         height={128}
-        src={`${app.src}?tr=w-128`}
+        src={app.src}
         unoptimized
         width={128}
       />
@@ -38,12 +38,12 @@ export default function DockDemo() {
   }));
 
   return (
-    <div className="relative grid min-h-64 w-full place-items-center">
-      <div className="grid justify-items-center gap-3">
+    <div className="relative grid min-h-64 w-full grid-cols-1 place-items-center">
+      <div className="grid min-w-0 justify-items-center gap-3">
         <Dock
           baseSize={42}
           distance={104}
-          gap={9}
+          gap={8}
           items={items}
           magnification={1.42}
           orientation={orientation}

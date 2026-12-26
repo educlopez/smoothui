@@ -79,7 +79,6 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
       >
         {children}
         <DocsSidebarFluidHover />
-        <DocsFloatNav key="float-nav" />
         {/* SEO footer inside the scroll flow, spanning the full grid width so it
           lands at the bottom without breaking the 100dvh layout. DocsFooter
           constrains its content to the main column band.
@@ -93,6 +92,7 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
           data-docs-seo-footer
           key="docs-footer"
         >
+          <DocsFloatNav />
           <DocsFooter />
         </div>
       </DocsLayout>

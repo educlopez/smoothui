@@ -33,7 +33,7 @@ export default function ContentSkeleton({
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-0 rounded-[inherit] bg-muted-foreground/15 transition-opacity motion-reduce:transition-none",
+          "pointer-events-none absolute inset-0 rounded-[inherit] bg-foreground/10 transition-opacity motion-reduce:transition-none",
           loading ? "motion-safe:animate-pulse" : "opacity-0",
         )}
       />

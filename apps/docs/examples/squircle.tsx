@@ -50,7 +50,11 @@ const APP_ICONS = [
 ];
 
 const TileDemo = () => (
-  <div className="flex items-center justify-center p-8">
+  <div
+    aria-label="Square tile with continuously curved corners"
+    className="flex items-center justify-center p-8"
+    role="img"
+  >
     <Squircle
       className="size-[176px] bg-brand/25"
       radius={TILE_RADIUS}
@@ -60,7 +64,11 @@ const TileDemo = () => (
 );
 
 const ComparisonDemo = () => (
-  <div className="flex items-center justify-center gap-5 p-8">
+  <div
+    aria-label="A rounded square with the squircle outline overlaid, beside the filled squircle"
+    className="flex items-center justify-center gap-5 p-8"
+    role="img"
+  >
     <div className="relative" style={{ height: TILE, width: TILE }}>
       <div
         className="h-full w-full bg-foreground/10"
@@ -101,7 +109,7 @@ const SmoothingDemo = () => {
       />
       <input
         aria-label="Smoothing"
-        className="h-1.5 w-40 cursor-pointer appearance-none rounded-full bg-foreground/15"
+        className="focus-ring h-1.5 w-40 cursor-pointer appearance-none rounded-full bg-foreground/15 outline-none"
         max={1}
         min={0}
         onChange={(event) => setSmoothing(Number(event.target.value))}
@@ -127,7 +135,12 @@ const AppIconsDemo = () => (
           className="flex size-full items-center justify-center"
           style={{ backgroundColor: bg, color: fg }}
         >
-          <Icon className="size-6" strokeWidth={1.75} />
+          <Icon
+            aria-label={label}
+            className="size-6"
+            role="img"
+            strokeWidth={1.75}
+          />
         </span>
       </Squircle>
     ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import AIReasoning from "@repo/smoothui/components/ai-reasoning";
+import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { useEffect, useState } from "react";
 
 const THINK_MS = 2800;
@@ -35,13 +36,16 @@ const Example = () => {
         rather than scaffolding.
       </AIReasoning>
 
-      <button
-        className="w-fit rounded-full border border-border px-3 py-1.5 text-muted-foreground text-xs transition-colors hover:text-foreground"
+      <SmoothButton
+        className="w-fit"
+        shape="pill"
+        size="xs"
+        variant="outline"
         onClick={() => setRunId((current) => current + 1)}
         type="button"
       >
         Think again
-      </button>
+      </SmoothButton>
     </div>
   );
 };

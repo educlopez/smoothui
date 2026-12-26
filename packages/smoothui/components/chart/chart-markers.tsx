@@ -188,7 +188,7 @@ function badgeStyle(
 }
 
 const BADGE_CLASS =
-  "state-transition flex shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-xs outline-none [&_svg]:size-3.5";
+  "state-transition relative flex shrink-0 pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:-translate-1/2 pointer-coarse:after:size-(--sui-control) items-center justify-center rounded-full border border-border bg-card text-foreground shadow-xs outline-none [&_svg]:size-3.5";
 
 /** One badge as a link, a button, or a focusable element that only shows its tooltip. */
 function MarkerBadge({
@@ -362,7 +362,7 @@ function MarkerGroupView({
       {single && open ? (
         <div
           role="presentation"
-          className="overlay-surface absolute top-full left-1/2 z-10 mt-2 w-max max-w-56 -translate-x-1/2 rounded-lg bg-popover px-3 py-2 text-popover-foreground"
+          className="overlay-surface absolute top-full left-1/2 z-10 mt-2 w-max max-w-56 -translate-x-1/2 rounded-md bg-popover px-3 py-2 text-popover-foreground"
         >
           <MarkerTooltipContent
             markers={group.markers}

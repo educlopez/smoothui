@@ -1,4 +1,5 @@
 import { ArticleSchema } from "@docs/components/article-schema";
+import { blogHeadings } from "@docs/components/brand-mdx";
 import { PostCover } from "@docs/components/post-cover";
 import { RelatedPosts } from "@docs/components/related-posts";
 import { ShareButtons } from "@docs/components/share-buttons";
@@ -71,7 +72,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       />
       <main className="mx-auto w-full max-w-7xl px-8 py-12">
         <Link
-          className="mb-8 inline-flex items-center gap-2 text-foreground/60 text-sm hover:text-foreground"
+          className="focus-ring state-transition mb-8 inline-flex items-center gap-2 rounded-sm text-muted-foreground text-sm outline-none hover:text-foreground"
           href="/blog"
           transitionTypes={["nav-back"]}
         >
@@ -92,7 +93,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <p className="mb-4 text-foreground/70 text-lg">
               {post.data.description}
             </p>
-            <div className="flex items-center gap-3 text-foreground/60 text-sm">
+            <div className="flex flex-wrap items-center gap-3 text-muted-foreground text-sm">
               {post.data.author ? (
                 <div className="flex items-center gap-2">
                   <img
@@ -101,7 +102,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     draggable={false}
                     height={32}
                     loading="lazy"
-                    src="https://ik.imagekit.io/16u211libb/avatar-educalvolpz.jpeg?updatedAt=1765524159631&tr=w-64,h-64,q-85,f-auto"
+                    src="/examples/portraits/edu-calvo.webp"
                     width={32}
                   />
                   <span className="font-medium text-foreground">
@@ -122,10 +123,18 @@ export default async function BlogPostPage({ params }: PageProps) {
             <MDX
               components={{
                 ...defaultMdxComponents,
+                ...blogHeadings,
                 pre: (preProps) => {
-                  const { ref: _ref, ...restProps } = preProps;
+                  const {
+                    ref: _ref,
+                    "aria-label": label,
+                    ...restProps
+                  } = preProps;
                   return (
-                    <CodeBlock {...restProps}>
+                    <CodeBlock
+                      {...restProps}
+                      viewportProps={{ "aria-label": restProps.title || label }}
+                    >
                       <Pre>{restProps.children}</Pre>
                     </CodeBlock>
                   );

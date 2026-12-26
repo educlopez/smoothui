@@ -16,7 +16,7 @@ export default function TweetCardAvatarsDemo() {
         <ClientTweetCard
           avatarRounded="rounded-full"
           fallback={<TweetSkeleton />}
-          id="2010439383795810775"
+          id="1944804313156419771"
         />
         {/* Large rounded */}
         <ClientTweetCard
@@ -28,7 +28,7 @@ export default function TweetCardAvatarsDemo() {
         <ClientTweetCard
           avatarRounded="rounded-md"
           fallback={<TweetSkeleton />}
-          id="2010439383795810775"
+          id="1944804313156419771"
         />
       </div>
     </div>

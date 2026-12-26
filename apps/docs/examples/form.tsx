@@ -114,7 +114,6 @@ const FormDemo = () => {
             <FormControl>
               <Input
                 autoComplete="name"
-                className="h-11 bg-card"
                 name="name"
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, name: e.target.value }))
@@ -132,7 +131,6 @@ const FormDemo = () => {
             <FormControl>
               <Input
                 autoComplete="email"
-                className="h-11 bg-card"
                 name="email"
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, email: e.target.value }))

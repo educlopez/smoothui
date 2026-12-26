@@ -27,6 +27,41 @@ describe("DigitRoll", () => {
 });
 
 describe("DigitRoll interactions", () => {
+  it("names the field on stepper buttons and preserves units in the spoken value", () => {
+    render(<DigitRoll defaultValue={68} label="Volume" stepper suffix="%" />);
+    expect(screen.getByRole("spinbutton")).toHaveAttribute(
+      "aria-valuetext",
+      "68%",
+    );
+    expect(
+      screen.getByRole("button", { name: "Decrease value" }),
+    ).toHaveAccessibleDescription("Volume");
+    expect(
+      screen.getByRole("button", { name: "Increase value" }),
+    ).toHaveAccessibleDescription("Volume");
+  });
+
+  it("prevents a keyboard-opening tap after a touch scrub but not on the next tap", () => {
+    render(<DigitRoll defaultValue={3} label="Quantity" scrub />);
+    const input = screen.getByRole("spinbutton", { name: "Quantity" });
+    const pointer = {
+      button: 0,
+      clientX: 48,
+      isPrimary: true,
+      pointerId: 1,
+      pointerType: "touch",
+    };
+    fireEvent.pointerDown(input, pointer);
+    fireEvent.pointerMove(input, { ...pointer, clientX: 72 });
+    fireEvent.pointerUp(input, { ...pointer, clientX: 72 });
+    expect(input).toHaveAttribute("aria-valuenow", "6");
+    expect(fireEvent.touchEnd(input, { cancelable: true })).toBe(false);
+
+    fireEvent.pointerDown(input, pointer);
+    fireEvent.pointerUp(input, pointer);
+    expect(fireEvent.touchEnd(input, { cancelable: true })).toBe(true);
+  });
+
   it("commits localized decimals once when Enter is followed by blur", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();

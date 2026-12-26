@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { type ComponentProps, useCallback, useRef } from "react";
 import {
   EASE_IN_OUT,
@@ -10,6 +10,7 @@ import {
   loopTransition,
   useLoopInView,
 } from "../../lib/animation";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 export type SkeletonProps = ComponentProps<"div"> & {
   /** Animate a subtle shimmer across the block */
@@ -25,7 +26,7 @@ export default function Skeleton({
   shimmer = true,
   ...props
 }: SkeletonProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const hostRef = useRef<HTMLDivElement>(null);
   const inView = useLoopInView(hostRef);
   const setRef = useCallback(
@@ -37,7 +38,7 @@ export default function Skeleton({
         ref.current = node;
       }
     },
-    [ref]
+    [ref],
   );
   const animate = shimmer && !shouldReduceMotion && inView;
 
@@ -46,7 +47,7 @@ export default function Skeleton({
       aria-hidden
       className={cn(
         "relative overflow-hidden rounded-md bg-foreground/10",
-        className
+        className,
       )}
       data-slot="skeleton"
       ref={setRef}
@@ -58,13 +59,13 @@ export default function Skeleton({
           aria-hidden
           className={cn(
             "pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-foreground/10 to-transparent",
-            LOOP_CLASS
+            LOOP_CLASS,
           )}
           data-slot="skeleton-shimmer"
           initial={{ transform: "translateX(-100%)" }}
           transition={loopTransition(
             { duration: 1.2, ease: EASE_IN_OUT },
-            LOOP_REPEAT_DELAY.shimmer
+            LOOP_REPEAT_DELAY.shimmer,
           )}
         />
       ) : null}

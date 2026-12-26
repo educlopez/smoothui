@@ -15,6 +15,7 @@ export {
   ChartLiveRegion,
   ChartMessagesProvider,
   ChartSummary,
+  chartPointerExit,
   nextIndexForKey,
   useChartMessages,
 } from "./chart-a11y";

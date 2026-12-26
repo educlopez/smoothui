@@ -110,7 +110,7 @@ export function StatusIsland({
       restoreFocus.current = false;
       shell.current
         ?.querySelector<HTMLButtonElement>(
-          `[data-status-trigger="${open}"]:not([inert] *)`
+          `[data-status-trigger="${open}"]:not([inert] *)`,
         )
         ?.focus({ preventScroll: true });
     });
@@ -170,7 +170,7 @@ export function StatusIsland({
         <motion.button
           aria-expanded={open}
           aria-label={label}
-          className="focus-ring block w-full touch-none rounded-lg outline-none focus-visible:ring-inset"
+          className="focus-ring block pointer-coarse:min-h-(--sui-control) w-full touch-manipulation rounded-lg outline-none focus-visible:ring-inset"
           onClick={(event) => change(!open, event.detail === 0)}
           data-status-trigger={open}
           type="button"

@@ -216,7 +216,12 @@ export const PreviewContent = ({
             children
           )}
         </ResizablePanel>
-        <ResizableHandle withHandle />
+        <ResizableHandle
+          aria-label={
+            blockPath ? `Resize ${blockPath} preview` : "Resize preview"
+          }
+          withHandle
+        />
         <ResizablePanel
           className={cn("bg-background", "border-none")}
           defaultSize="0%"

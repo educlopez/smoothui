@@ -42,7 +42,7 @@ function ReviewCard({
   const opacity = activeIndex > index ? 0 : 1;
   const scale = shouldReduceMotion
     ? 1
-    : clamp(1 - offsetIndex * 0.08, [0.08, 2]);
+    : clamp(1 - offsetIndex * 0.08, [0.08, 1.08]);
   const y = shouldReduceMotion
     ? 0
     : clamp(offsetIndex * FRAME_OFFSET, [
@@ -95,7 +95,7 @@ function ReviewCard({
           <span className="font-semibold text-foreground text-xs">
             {review.author}
           </span>
-          <span className="text-foreground/50 text-xs">{review.title}</span>
+          <span className="text-muted-foreground text-xs">{review.title}</span>
         </div>
       </figcaption>
     </motion.figure>
@@ -238,7 +238,7 @@ export default function ReviewsCarousel({
       style={{ height }}
     >
       {/* Stack of cards - using grid-stack pattern */}
-      <div className="relative h-full w-full py-8">
+      <div className="relative h-full w-full py-8 pointer-coarse:pb-16">
         <div className="grid h-full w-full place-items-center">
           {filteredReviews.map((review: Review, index: number) => (
             <ReviewCard
@@ -254,7 +254,7 @@ export default function ReviewsCarousel({
 
       {/* Navigation buttons */}
       {showNavigation || showIndicators ? (
-        <div className="absolute bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2">
+        <div className="absolute bottom-4 pointer-coarse:bottom-1.5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2">
           {showNavigation ? (
             <NavigationButton
               direction="prev"
@@ -263,15 +263,16 @@ export default function ReviewsCarousel({
             />
           ) : null}
           {showIndicators ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               {filteredReviews.map((review: Review, index: number) => (
                 <button
-                  aria-label={`Ir al testimonio ${index + 1}`}
+                  aria-current={index === activeIndex ? "true" : undefined}
+                  aria-label={`Go to review ${index + 1}`}
                   className={cn(
-                    "h-2 rounded-full transition-[width,background-color] duration-200",
+                    "focus-ring relative flex pointer-coarse:size-(--sui-control) size-6 shrink-0 items-center justify-center rounded-full outline-none after:h-2 after:rounded-full after:transition-[width,background-color] after:duration-200 motion-reduce:after:transition-none",
                     index === activeIndex
-                      ? "w-8 bg-brand"
-                      : "w-2 bg-brand/30 hover:bg-brand/50",
+                      ? "w-10 after:w-8 after:bg-brand"
+                      : "after:w-2 after:bg-brand/30 hover:after:bg-brand/50",
                   )}
                   key={review.id}
                   onClick={() => {

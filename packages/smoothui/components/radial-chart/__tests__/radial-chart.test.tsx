@@ -537,6 +537,11 @@ describe("RadialChart", () => {
     );
     fireEvent.pointerMove(hit, { clientX: cx, clientY: cy - 140 });
     expect(onHoverChange).toHaveBeenLastCalledWith(0);
+    fireEvent.pointerOut(hit, { pointerType: "touch" });
+    expect(onHoverChange).toHaveBeenLastCalledWith(0);
+    fireEvent.pointerCancel(hit, { pointerType: "touch" });
+    expect(onHoverChange).toHaveBeenLastCalledWith(null);
+    fireEvent.pointerMove(hit, { clientX: cx, clientY: cy - 140 });
     fireEvent.pointerMove(hit, { clientX: cx, clientY: cy - 5 });
     expect(onHoverChange).toHaveBeenLastCalledWith(null);
     expect(

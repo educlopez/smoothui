@@ -57,6 +57,7 @@ export const MeterRoot = ({ className, ...props }: MeterRootProps) => (
   <MeterPrimitive.Root
     className={cn("flex w-full min-w-0 flex-col gap-2", className)}
     data-slot="meter"
+    locale="en-US"
     {...props}
   />
 );
@@ -70,7 +71,7 @@ export const MeterTrack = ({
     className={cn(
       "relative w-full min-w-0 overflow-hidden rounded-full bg-foreground/40",
       TRACK_SIZE[size],
-      className
+      className,
     )}
     data-slot="meter-track"
     {...props}
@@ -90,7 +91,7 @@ export const MeterIndicator = ({
         shouldReduceMotion
           ? null
           : "transition-[width] duration-[250ms] ease-out motion-reduce:transition-none",
-        className
+        className,
       )}
       data-slot="meter-indicator"
       {...props}
@@ -132,7 +133,7 @@ export default function Meter({
 
   return (
     <MeterRoot
-      aria-label={label ? undefined : ariaLabel}
+      aria-label={label || ariaLabel}
       className={className}
       max={max}
       min={min}

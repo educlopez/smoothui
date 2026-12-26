@@ -703,6 +703,22 @@ describe("chart root", () => {
     expect(liveRegionText(container)).toBe("Q1: y 2");
   });
 
+  it("names the plot without also naming its layout wrapper", () => {
+    const { container } = render(
+      <LineChart aria-label="Revenue" data={rows} summary="Revenue grows">
+        <Line dataKey="revenue" />
+      </LineChart>,
+    );
+    const plot = container.querySelector('[aria-label="Revenue"]');
+    expect(container.querySelectorAll('[aria-label="Revenue"]')).toHaveLength(
+      1,
+    );
+    expect(plot).toHaveAttribute("aria-describedby");
+    expect(container.querySelector('[data-slot="chart"]')).not.toHaveAttribute(
+      "aria-label",
+    );
+  });
+
   it("has no axe violations with annotations", async () => {
     const { container } = render(
       <LineChart aria-label="Revenue" data={rows} summary="Revenue grows">

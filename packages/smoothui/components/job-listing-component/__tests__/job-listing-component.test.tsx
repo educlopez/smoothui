@@ -17,9 +17,11 @@ const jobs: Job[] = [
 ];
 
 describe("JobListingComponent", () => {
-  it("renders without throwing", () => {
-    const { container } = render(<JobListingComponent jobs={jobs} />);
-    expect(container).toBeInTheDocument();
+  it("names the company once without reading its logo", () => {
+    const { getByRole } = render(<JobListingComponent jobs={jobs} />);
+    expect(getByRole("button")).toHaveAccessibleName(
+      "SmoothUI Frontend Engineer / 100k Remote | Full-time",
+    );
   });
 
   it("has no accessibility violations", async () => {

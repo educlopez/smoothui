@@ -45,8 +45,7 @@ export { parseSmoothUIMeta } from "./smoothui-schema";
  * `./people` so nothing can quietly present an invented user as a real one.
  */
 export const founder = {
-  avatar:
-    "https://ik.imagekit.io/16u211libb/avatar-educalvolpz.jpeg?updatedAt=1765524159631",
+  avatar: "/examples/portraits/edu-calvo.webp",
   company: "SmoothUI",
   location: "Spain",
   name: "Eduardo Calvo",
@@ -85,127 +84,21 @@ export {
 export type QuotedPerson = Person & { content: string; stars: number };
 
 export const testimonialsData: QuotedPerson[] = testimonialsWithPeople().map(
-  (entry) => ({ ...entry.person, content: entry.quote, stars: entry.stars })
+  (entry) => ({ ...entry.person, content: entry.quote, stars: entry.stars }),
 );
 
-interface ImageKitOptions {
-  format?: "auto" | "webp" | "jpg" | "jpeg" | "png" | "avif";
-  height?: number;
-  quality?: number;
-  transformations?: string;
-  width?: number;
-}
-
-/**
- * Build transformation string from options
- */
-function buildTransformations(options?: ImageKitOptions): string {
-  if (options?.transformations) {
-    return options.transformations;
-  }
-
-  const parts: string[] = [];
-
-  if (options?.width) {
-    parts.push(`w-${options.width}`);
-  }
-  if (options?.height) {
-    parts.push(`h-${options.height}`);
-  }
-
-  const quality = options?.quality ?? 80;
-  parts.push(`q-${quality}`);
-
-  const format = options?.format ?? "auto";
-  parts.push(`f-${format}`);
-
-  return parts.join(",");
-}
-
-/**
- * Process full URL and add transformations
- */
-function processFullUrl(imagePath: string, transformations: string): string {
-  const url = new URL(imagePath);
-  url.searchParams.delete("updatedAt");
-  const baseUrl = url.origin + url.pathname;
-
-  if (!transformations) {
-    return baseUrl;
-  }
-  return `${baseUrl}?tr=${transformations}`;
-}
-
-/**
- * Build local path URL
- */
-function buildLocalPathUrl(imagePath: string, transformations: string): string {
-  const endpoint =
-    process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT ||
-    process.env.IMAGEKIT_URL_ENDPOINT ||
-    "https://ik.imagekit.io/16u211libb";
-
-  const cleanPath = imagePath.startsWith("/") ? imagePath.slice(1) : imagePath;
-
-  const imageKitPath = cleanPath.startsWith("images/")
-    ? `smoothui/${cleanPath.replace("images/", "")}`
-    : `smoothui/${cleanPath}`;
-
-  const baseUrl = `${endpoint}/${imageKitPath}`;
-
-  if (transformations) {
-    return `${baseUrl}?tr=${transformations}`;
-  }
-
-  return baseUrl;
-}
-
-/**
- * Get ImageKit URL for an image with optimized transformations
- * Converts local image paths (/images/...) to ImageKit URLs with bandwidth optimization
- * @param imagePath - Local image path (e.g., "/images/avatar.jpg") or already full URL
- * @param options - Optional transformation options
- * @param options.width - Image width in pixels
- * @param options.height - Image height in pixels
- * @param options.quality - Image quality (1-100, default: 80)
- * @param options.format - Image format (auto, webp, jpg, png, etc.)
- * @param options.transformations - Raw transformation string (overrides other options)
- * @returns Full ImageKit URL with optimized transformations
- */
-export function getImageKitUrl(
-  imagePath: string,
-  options?: ImageKitOptions
-): string {
-  const transformations = buildTransformations(options);
-
-  if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
-    return processFullUrl(imagePath, transformations);
-  }
-
-  return buildLocalPathUrl(imagePath, transformations);
-}
-
-/**
- * Helper function to get avatar URL with optimized size and quality
- * @param avatar - Avatar image path or URL
- * @param size - Avatar size in pixels (default: 40, will be doubled for retina)
- * @returns Optimized ImageKit URL for avatar
- */
+/** Use the square crop at up to 2x density. Leave consumer URLs untouched. */
 export function getAvatarUrl(avatar: string, size = 40): string {
-  // Double the size for retina displays, use higher quality for avatars
-  const retinaSize = size * 2;
-  return getImageKitUrl(avatar, {
-    format: "auto",
-    height: retinaSize,
-    quality: 85, // Higher quality for faces
-    width: retinaSize,
-  });
+  const portraits = "/examples/people/";
+  return size <= 96 && avatar.startsWith(portraits)
+    ? avatar.replace(portraits, "/examples/avatars/")
+    : avatar;
 }
 
 // Helper function to get team member data (people without testimonials or all people)
 export function getTeamMembers(
   count = 4,
-  includeTestimonials = false
+  includeTestimonials = false,
 ): Person[] {
   if (includeTestimonials) {
     return somePeople(count);
@@ -229,7 +122,7 @@ export function getAllPeople(): Person[] {
 // Helper function to get people by role
 export function getPeopleByRole(role: string): Person[] {
   return people.filter((person) =>
-    person.role.toLowerCase().includes(role.toLowerCase())
+    person.role.toLowerCase().includes(role.toLowerCase()),
   );
 }
 

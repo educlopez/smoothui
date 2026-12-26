@@ -56,10 +56,10 @@ export type NumberFieldScrubAreaProps = Omit<
 > & { className?: string };
 
 const STEPPER_CLASS =
-  "flex size-8 shrink-0 items-center justify-center border border-foreground/25 bg-background text-foreground outline-none state-transition hover:bg-muted focus-visible:z-10 focus-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50";
+  "flex h-full w-(--sui-control) shrink-0 items-center justify-center border border-input bg-card text-foreground outline-none state-transition hover:bg-muted focus-visible:z-10 focus-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50";
 
 const INPUT_CLASS =
-  "h-8 w-[7ch] min-w-0 border border-foreground/25 bg-background px-2 text-center font-medium text-base md:text-sm tabular-nums outline-none state-transition focus-visible:z-10 focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
+  "h-full w-[7ch] min-w-0 border border-input bg-card px-2 text-center font-medium text-base md:pointer-fine:text-sm tabular-nums outline-none state-transition focus-visible:z-10 focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
 
 const MinusIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -111,7 +111,10 @@ export const NumberFieldGroup = ({
   ...props
 }: NumberFieldGroupProps) => (
   <NumberFieldPrimitive.Group
-    className={cn("flex h-8 items-stretch", className)}
+    className={cn(
+      "flex h-(--sui-control) items-stretch rounded-md shadow-xs",
+      className,
+    )}
     data-slot="number-field-group"
     {...props}
   />
@@ -208,15 +211,20 @@ export default function NumberField({
           <label
             className="cursor-ew-resize font-medium text-sm leading-none"
             htmlFor={id}
+            id={`${id}-label`}
           >
             {label}
           </label>
         </NumberFieldScrubArea>
       ) : null}
       <NumberFieldGroup>
-        <NumberFieldDecrement />
+        <NumberFieldDecrement
+          aria-describedby={label ? `${id}-label` : undefined}
+        />
         <NumberFieldInput aria-label={label ? undefined : ariaLabel} />
-        <NumberFieldIncrement />
+        <NumberFieldIncrement
+          aria-describedby={label ? `${id}-label` : undefined}
+        />
       </NumberFieldGroup>
     </NumberFieldRoot>
   );

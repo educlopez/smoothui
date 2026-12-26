@@ -9,6 +9,13 @@ const items: CardSwipeDeckItem[] = [
 ];
 
 describe("CardSwipeDeck", () => {
+  it("removes the disabled deck from tab order and exposes its state", () => {
+    const { getByRole } = render(<CardSwipeDeck disabled items={items} />);
+    const deck = getByRole("application");
+    expect(deck).toHaveAttribute("aria-disabled", "true");
+    expect(deck.tabIndex).toBe(-1);
+  });
+
   it("has no accessibility violations", async () => {
     const { container } = render(<CardSwipeDeck items={items} />);
     const results = await axe(container);
@@ -22,7 +29,7 @@ describe("CardSwipeDeck", () => {
 
   it("renders with custom labels without throwing", () => {
     const { container } = render(
-      <CardSwipeDeck items={items} labels={{ left: "Skip", right: "Save" }} />
+      <CardSwipeDeck items={items} labels={{ left: "Skip", right: "Save" }} />,
     );
     expect(container).toBeInTheDocument();
   });

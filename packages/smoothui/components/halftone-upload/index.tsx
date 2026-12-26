@@ -317,7 +317,7 @@ export default function HalftoneUpload({
         </button>
       )}
       {Boolean(error) && (
-        <p className="px-2 pt-2 text-destructive text-sm" role="alert">
+        <p className="px-2 pt-2 text-destructive-ink text-sm" role="alert">
           {error}
         </p>
       )}

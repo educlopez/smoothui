@@ -171,7 +171,7 @@ export default function RatioFrame({
             <button
               aria-pressed={match(baseRatio, value)}
               className={cn(
-                "focus-ring state-transition flex min-h-8 items-center gap-2 rounded-md px-2 text-left font-mono text-xs outline-none hover:bg-muted",
+                "focus-ring state-transition flex min-h-8 pointer-coarse:min-h-(--sui-control) items-center gap-2 rounded-md px-2 text-left font-mono text-xs outline-none hover:bg-muted",
                 match(baseRatio, value) && "bg-primary text-primary-foreground",
               )}
               key={name}
@@ -216,7 +216,7 @@ export default function RatioFrame({
           >
             <button
               aria-label={`Scrub ${axis}`}
-              className="focus-ring size-9 shrink-0 cursor-ew-resize touch-none rounded-lg text-muted-foreground text-xs outline-none"
+              className="focus-ring pointer-coarse:size-(--sui-control) size-9 shrink-0 cursor-ew-resize touch-none rounded-lg text-muted-foreground text-xs outline-none"
               onKeyDown={(event) => {
                 if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
                   return;
@@ -229,8 +229,17 @@ export default function RatioFrame({
                   ),
                 );
               }}
-              onLostPointerCapture={() => {
-                drag.current = null;
+              onLostPointerCapture={(event) => {
+                if (drag.current?.pointer === event.pointerId) {
+                  drag.current = null;
+                }
+              }}
+              onPointerCancel={(event) => {
+                const start = drag.current;
+                if (start?.pointer === event.pointerId) {
+                  drag.current = null;
+                  commit(start.size);
+                }
               }}
               onPointerDown={(event) => {
                 if (event.button !== 0 || !event.isPrimary) {
@@ -263,7 +272,7 @@ export default function RatioFrame({
             </button>
             <input
               aria-label={axis === "width" ? "Width" : "Height"}
-              className="focus-ring min-h-10 w-full min-w-0 rounded-lg font-mono text-base tabular-nums outline-none md:text-xs"
+              className="focus-ring min-h-10 w-full min-w-0 rounded-lg font-mono text-base tabular-nums outline-none md:pointer-fine:text-xs"
               inputMode="numeric"
               onBlur={() => {
                 if (

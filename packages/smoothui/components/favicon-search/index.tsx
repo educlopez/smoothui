@@ -6,12 +6,13 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { SPRING_DEFAULT } from "../../lib/animation";
+import Input from "../input";
 
 const DEFAULT_SKELETON_ROWS = 4;
 const STAGGER_DELAY_S = 0.03;
 const SKELETON_ROW_IDS = Array.from(
   { length: DEFAULT_SKELETON_ROWS },
-  (_, index) => `skeleton-${index}`
+  (_, index) => `skeleton-${index}`,
 );
 
 export interface FaviconSearchResult {
@@ -23,6 +24,8 @@ export interface FaviconSearchResult {
 }
 
 export interface FaviconSearchProps {
+  /** Accessible name of the search field, independent of the results group. */
+  "aria-label"?: string;
   className?: string;
   emptyMessage?: string;
   groupLabel?: string;
@@ -99,6 +102,7 @@ const FaviconTile = ({ result }: FaviconTileProps) => {
 };
 
 export default function FaviconSearch({
+  "aria-label": ariaLabel = "Search websites",
   results,
   value: valueProp,
   onValueChange,
@@ -197,7 +201,8 @@ export default function FaviconSearch({
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setActiveIndex(
-        (prev) => (prev - 1 + displayedResults.length) % displayedResults.length
+        (prev) =>
+          (prev - 1 + displayedResults.length) % displayedResults.length,
       );
     } else if (event.key === "Enter" && activeIndex >= 0) {
       event.preventDefault();
@@ -221,20 +226,20 @@ export default function FaviconSearch({
         <span
           className={cn(
             "h-6 w-6 shrink-0 rounded bg-muted",
-            !shouldReduceMotion && "animate-pulse"
+            !shouldReduceMotion && "animate-pulse",
           )}
         />
         <span className="flex-1 space-y-1.5">
           <span
             className={cn(
               "block h-3 w-2/3 rounded bg-muted",
-              !shouldReduceMotion && "animate-pulse"
+              !shouldReduceMotion && "animate-pulse",
             )}
           />
           <span
             className={cn(
               "block h-2.5 w-1/3 rounded bg-muted",
-              !shouldReduceMotion && "animate-pulse"
+              !shouldReduceMotion && "animate-pulse",
             )}
           />
         </span>
@@ -266,7 +271,7 @@ export default function FaviconSearch({
           className={cn(
             "relative flex min-h-[44px] w-full items-center gap-3 px-4 text-left text-sm",
             !shouldReduceMotion && isActive && "text-foreground",
-            shouldReduceMotion && isActive && "bg-muted"
+            shouldReduceMotion && isActive && "bg-muted",
           )}
           onClick={() => handleSelect(result)}
           onMouseEnter={() => setActiveIndex(index)}
@@ -305,7 +310,7 @@ export default function FaviconSearch({
       return (
         <AnimatePresence mode="popLayout">
           {displayedResults.map((result, index) =>
-            renderResultRow(result, index)
+            renderResultRow(result, index),
           )}
         </AnimatePresence>
       );
@@ -324,14 +329,14 @@ export default function FaviconSearch({
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
         />
-        <input
+        <Input
           aria-activedescendant={activeId}
           aria-autocomplete="list"
           aria-controls={listboxId}
           aria-expanded={isOpen}
           aria-haspopup="listbox"
-          aria-label="Search"
-          className="min-h-[44px] w-full rounded-lg border bg-background pr-16 pl-9 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:text-sm"
+          aria-label={ariaLabel}
+          className="pr-16 pl-9"
           onChange={(event) => handleChange(event.target.value)}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
@@ -356,7 +361,7 @@ export default function FaviconSearch({
         {showPanel ? (
           <motion.div
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            className="absolute z-50 mt-2 w-full overflow-hidden rounded-lg border bg-background shadow-lg"
+            className="overlay-surface absolute z-50 mt-2 w-full overflow-hidden rounded-(--sui-panel-radius) border border-border bg-popover text-popover-foreground"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }

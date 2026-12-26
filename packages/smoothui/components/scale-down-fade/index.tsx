@@ -39,7 +39,6 @@ export default function ScaleDownFade({
       <motion.span
         key={shouldReduceMotion ? "static" : "motion"}
         animate={play ? { opacity: 1, scale: 1, y: 0 } : undefined}
-        aria-label={children}
         initial={
           shouldReduceMotion
             ? { opacity: 1 }

@@ -7,7 +7,7 @@ import {
   sceneSrc,
 } from "@docs/examples/shared/demo-fixtures";
 import ScrollableCardStack from "@repo/smoothui/components/scrollable-card-stack";
-import { founder } from "@smoothui/data";
+import { founder, getAvatarUrl } from "@smoothui/data";
 
 /**
  * The same cards as the landing-canvas demo, one card longer. Both read their
@@ -18,13 +18,13 @@ import { founder } from "@smoothui/data";
  */
 const cards = [
   {
-    avatar: `${founder.avatar}&tr=w-80,h-80,f-auto`,
+    avatar: founder.avatar,
     handle: "@educalvolpz",
     href: founder.social.twitter,
     name: founder.name,
   },
   ...STACK_CAST.map((person) => ({
-    avatar: `${person.avatar}?tr=w-80,h-80,f-auto`,
+    avatar: getAvatarUrl(person.avatar),
     handle: person.handle,
     href: "https://x.com/educalvolpz",
     name: person.name,
@@ -34,7 +34,7 @@ const cards = [
 const items = cards.map((card, index) => ({
   ...card,
   id: STACK_SCENES[index],
-  image: sceneSrc(STACK_SCENES[index], "w-600,h-380"),
+  image: sceneSrc(STACK_SCENES[index]),
   imageAlt: sceneAlt(STACK_SCENES[index]),
 }));
 

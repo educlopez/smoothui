@@ -144,6 +144,8 @@ test("the certificate roll travels right and reduced motion starts fully open", 
   ).toBeAttached();
   const roll = page.locator("[data-certificate-roll]");
   const sheet = page.locator("[data-certificate-paper]");
+  const horizontalOverflow = () =>
+    page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   await expect(
     page.locator('[data-certificate-state="settled"]'),
   ).toBeAttached();
@@ -158,8 +160,10 @@ test("the certificate roll travels right and reduced motion starts fully open", 
     .poll(async () => (await center(roll)).x - first.x)
     .toBeGreaterThan(80);
   expect(await center(sheet)).toEqual(fixed);
+  expect(await horizontalOverflow()).toBe(0);
   await expect(sheet).toHaveCSS("clip-path", "none");
   await expect(roll).toHaveCSS("opacity", "0");
+  expect(await horizontalOverflow()).toBe(0);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();

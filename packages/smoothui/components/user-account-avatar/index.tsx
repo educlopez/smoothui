@@ -12,6 +12,10 @@ import { Eye, Package, User } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Fragment, useState } from "react";
 import { EASE_OUT } from "../../lib/animation";
+import Input from "../input";
+
+// A literal asChild attribute is rewritten to render by the shadcn Base installer.
+const slotProps = { asChild: true };
 
 export interface UserData {
   avatar: string;
@@ -75,14 +79,11 @@ export default function UserAccountAvatar({
   const renderEditProfile = () => (
     <form className="flex flex-col gap-3 p-4" onSubmit={handleProfileSave}>
       <div className="flex flex-col gap-1.5">
-        <label
-          className="font-medium text-muted-foreground text-xs"
-          htmlFor="name"
-        >
+        <label className="font-medium text-sm" htmlFor="name">
           Name
         </label>
-        <input
-          className="focus-ring rounded-md border border-input bg-muted px-3 py-2 text-base text-foreground outline-none placeholder:text-muted-foreground md:text-sm"
+        <Input
+          autoComplete="name"
           defaultValue={userData.name}
           id="name"
           name="name"
@@ -91,18 +92,16 @@ export default function UserAccountAvatar({
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <label
-          className="font-medium text-muted-foreground text-xs"
-          htmlFor="email"
-        >
+        <label className="font-medium text-sm" htmlFor="email">
           Email
         </label>
-        <input
-          className="focus-ring rounded-md border border-input bg-muted px-3 py-2 text-base text-foreground outline-none placeholder:text-muted-foreground md:text-sm"
+        <Input
+          autoComplete="email"
           defaultValue={userData.email}
           id="email"
           name="email"
           placeholder="Enter your email"
+          required
           type="email"
         />
       </div>
@@ -191,7 +190,7 @@ export default function UserAccountAvatar({
   const Portal = inline ? Fragment : PopoverPortal;
   return (
     <PopoverRoot>
-      <PopoverTrigger asChild>
+      <PopoverTrigger {...slotProps}>
         <SmoothButton
           className={cn("h-auto gap-2 p-0", className)}
           shape="pill"
@@ -200,7 +199,7 @@ export default function UserAccountAvatar({
         >
           <img
             alt="User Avatar"
-            className="rounded-full"
+            className="size-12 rounded-full object-cover"
             draggable={false}
             height={48}
             src={userData.avatar}
@@ -211,7 +210,7 @@ export default function UserAccountAvatar({
       <Portal>
         <PopoverContent
           className={cn(
-            "overlay-surface z-[70] w-64 rounded-xl border border-border bg-popover text-popover-foreground",
+            "overlay-surface z-[70] w-64 rounded-(--sui-panel-radius) border border-border bg-popover text-popover-foreground",
             inline
               ? "overflow-hidden"
               : "max-h-(--radix-popover-content-available-height) max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain",

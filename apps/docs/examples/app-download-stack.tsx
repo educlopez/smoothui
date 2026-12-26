@@ -16,9 +16,7 @@ const demoApps: AppData[] = [
 ]
   .map((id, index) => {
     const app = appIconById(id);
-    return app
-      ? { icon: `${app.src}?tr=w-128`, id: index + 1, name: app.name }
-      : null;
+    return app ? { icon: app.src, id: index + 1, name: app.name } : null;
   })
   .filter((app): app is AppData => app !== null);
 

@@ -40,7 +40,8 @@ export default function StaggerFromCenter({
   const center = (characters.length - 1) / 2;
 
   return (
-    <span aria-label={children} className={className} ref={ref}>
+    <span className={className} ref={ref}>
+      <span className="sr-only">{children}</span>
       {characters.map((char, index) => {
         const distance = Math.abs(index - center);
         return (

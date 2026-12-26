@@ -3,6 +3,7 @@
 import SiriOrb from "@repo/smoothui/components/siri-orb";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import {
   LogOut,
@@ -19,7 +20,7 @@ import type { ChatConversation } from "./chat-data";
 
 /** Fictional generated demo identity, shared with the other examples. */
 const [USER] = somePeople(1, 0);
-const USER_AVATAR = `${USER.avatar}?tr=w-64,h-64,f-auto`;
+const USER_AVATAR = getAvatarUrl(USER.avatar);
 
 export interface ChatSidebarProps {
   activeId: string;
@@ -50,7 +51,7 @@ export const ChatSidebar = ({
     const needle = query.trim().toLowerCase();
     const matching = needle
       ? conversations.filter((conversation) =>
-          conversation.title.toLowerCase().includes(needle)
+          conversation.title.toLowerCase().includes(needle),
         )
       : conversations;
 
@@ -68,7 +69,7 @@ export const ChatSidebar = ({
       <aside
         className={cn(
           "flex h-full w-[4.5rem] shrink-0 flex-col items-center gap-2 border-border/60 border-r bg-muted/60 py-3",
-          className
+          className,
         )}
       >
         <SiriOrb size="22px" state="idle" />
@@ -103,7 +104,7 @@ export const ChatSidebar = ({
     <aside
       className={cn(
         "flex h-full w-[17rem] shrink-0 flex-col gap-3 border-border/60 border-r bg-muted/60 p-3",
-        className
+        className,
       )}
     >
       <div className="flex items-center justify-between gap-2 px-1">
@@ -163,7 +164,7 @@ export const ChatSidebar = ({
 
         {groups.map(([group, items]) => (
           <div className="mb-3" key={group}>
-            <p className="px-2 pt-1 pb-1.5 font-medium text-[0.7rem] text-muted-foreground/80 uppercase tracking-wide">
+            <p className="px-2 pt-1 pb-1.5 font-medium text-[0.7rem] text-muted-foreground uppercase tracking-wide">
               {group}
             </p>
             <ul className="flex flex-col gap-0.5">
@@ -177,7 +178,7 @@ export const ChatSidebar = ({
                       "h-auto w-full justify-start truncate rounded-lg px-2 py-2 text-left font-normal text-sm",
                       conversation.id === activeId
                         ? "bg-background text-foreground shadow-black/5 shadow-xs"
-                        : "text-muted-foreground"
+                        : "text-muted-foreground",
                     )}
                     onClick={() => onSelect(conversation.id)}
                     type="button"
@@ -274,7 +275,7 @@ const AccountMenu = ({ align }: { align: "pane" | "rail" }) => {
         aria-haspopup="menu"
         className={cn(
           "h-auto w-full gap-2 rounded-xl text-left font-normal",
-          align === "pane" ? "justify-start p-1.5" : "justify-center p-1"
+          align === "pane" ? "justify-start p-1.5" : "justify-center p-1",
         )}
         onClick={() => setIsOpen((open) => !open)}
         type="button"

@@ -79,7 +79,7 @@ const Book = ({
         {/* Front cover */}
         <div
           className={cn(
-            "absolute flex flex-col",
+            "absolute z-10 flex flex-col",
             "overflow-hidden",
             "[transform:translateZ(0px)]",
             "shadow-[rgba(0,0,0,0.02)_0px_1px_1px,rgba(0,0,0,0.1)_0px_4px_8px_-4px,rgba(0,0,0,0.03)_0px_16px_24px_-8px]",

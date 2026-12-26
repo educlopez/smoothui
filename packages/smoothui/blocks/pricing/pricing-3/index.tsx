@@ -67,7 +67,7 @@ function PriceFlow({ value, className = "" }: PriceFlowProps) {
             nextOnes.classList.remove("slide-in-up", "slide-in-down");
             prevOnes.removeEventListener(
               "animationend",
-              handleOnesAnimationEnd
+              handleOnesAnimationEnd,
             );
           };
 
@@ -152,13 +152,13 @@ export function PricingCreative() {
                 value={[isAnnual ? "annually" : "monthly"]}
               >
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-brand-action-ink dark:data-pressed:bg-brand"
                   value="monthly"
                 >
                   Monthly
                 </ToggleGroupItem>
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-brand-action-ink dark:data-pressed:bg-brand"
                   value="annually"
                 >
                   Annually
@@ -174,7 +174,7 @@ export function PricingCreative() {
                   animate={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                   }
-                  className="group relative flex h-[650px] flex-col overflow-hidden rounded-2xl border bg-background p-8"
+                  className="group relative flex min-h-[650px] flex-col overflow-hidden rounded-2xl border bg-background p-8"
                   data-animate-card
                   initial={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 40 }
@@ -185,7 +185,7 @@ export function PricingCreative() {
                       : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
                   }
                 >
-                  <div className="card-content relative z-10 flex h-full flex-col">
+                  <div className="card-content relative z-10 flex flex-1 flex-col">
                     {/* Title */}
                     <h3 className="mb-4 font-bold text-2xl text-foreground">
                       Hobby
@@ -258,7 +258,7 @@ export function PricingCreative() {
                   animate={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                   }
-                  className="group relative flex h-[650px] flex-col overflow-hidden rounded-2xl border bg-primary p-8"
+                  className="group relative flex min-h-[650px] flex-col overflow-hidden rounded-2xl border bg-primary p-8"
                   data-animate-card
                   initial={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 40 }
@@ -276,7 +276,7 @@ export function PricingCreative() {
                   {/* Gradient Accent */}
                   <div className="gradient-accent absolute top-0 right-0 h-4 w-32 rounded-bl-2xl bg-gradient-to-r from-brand via-warning to-destructive" />
 
-                  <div className="card-content relative z-10 flex h-full flex-col">
+                  <div className="card-content relative z-10 flex flex-1 flex-col">
                     {/* Title */}
                     <h3 className="mb-4 font-bold text-2xl text-foreground">
                       Pro

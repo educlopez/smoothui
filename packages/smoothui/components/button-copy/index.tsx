@@ -129,7 +129,7 @@ export default function ButtonCopy({
         aria-disabled={state === "loading" || blocked || undefined}
         aria-label={state === "idle" ? accessibleName : labels[state]}
         className={cn(
-          "focus-ring grid size-11 shrink-0 place-items-center overflow-hidden bg-card p-0",
+          "focus-ring grid shrink-0 place-items-center overflow-hidden bg-card p-0",
           state === "success" && "text-green-ink",
           state === "error" && "text-destructive-ink",
           className,

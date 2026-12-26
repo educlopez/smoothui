@@ -201,7 +201,7 @@ export default function WeekRail({
     <section
       aria-label={label}
       className={cn(
-        "w-full max-w-[25rem] overflow-hidden rounded-3xl border border-border bg-card [background-image:radial-gradient(ellipse_at_68%_-25%,color-mix(in_oklab,var(--color-warning)_25%,transparent),transparent_75%)]",
+        "focus-ring-within w-full max-w-[25rem] overflow-hidden rounded-3xl border border-border bg-card [background-image:radial-gradient(ellipse_at_68%_-25%,color-mix(in_oklab,var(--color-warning)_25%,transparent),transparent_75%)]",
         className,
       )}
     >
@@ -259,7 +259,7 @@ export default function WeekRail({
       <section
         aria-label="Weeks. Use left and right arrow keys to change week"
         className={cn(
-          "focus-ring touch-pan-y overflow-hidden pb-5 outline-none focus-visible:ring-inset",
+          "touch-pan-y overflow-hidden pb-5 outline-none",
           last > 0 && (dragging ? "cursor-grabbing" : "cursor-grab"),
         )}
         data-week={active}

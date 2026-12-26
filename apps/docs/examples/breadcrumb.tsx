@@ -12,9 +12,10 @@ const items = [
 export default function BreadcrumbDemo() {
   return (
     <div className="flex flex-col gap-6">
-      <Breadcrumb items={items} />
+      <Breadcrumb aria-label="Documentation" items={items} />
 
       <Breadcrumb
+        aria-label="Account"
         items={[
           { href: "#", label: "Dashboard" },
           { href: "#", label: "Settings" },
@@ -23,6 +24,7 @@ export default function BreadcrumbDemo() {
       />
 
       <Breadcrumb
+        aria-label="Product catalogue"
         items={[
           { href: "#", label: "Products" },
           { href: "#", label: "Electronics" },

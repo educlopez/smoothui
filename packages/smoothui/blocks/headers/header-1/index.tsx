@@ -28,7 +28,7 @@ function SubGrid() {
     null,
   ]);
   // Add refs for leave timeouts
-  const leaveTimeouts = useRef<(NodeJS.Timeout | null)[]>([
+  const leaveTimeouts = useRef<(ReturnType<typeof setTimeout> | null)[]>([
     null,
     null,
     null,
@@ -43,7 +43,7 @@ function SubGrid() {
       leaveTimeouts.current[cellIdx] = null;
     }
     setCellColors((prev) =>
-      prev.map((c, i) => (i === cellIdx ? getRandomColor() : c))
+      prev.map((c, i) => (i === cellIdx ? getRandomColor() : c)),
     );
   }
   function handleLeave(cellIdx: number) {
@@ -62,7 +62,7 @@ function SubGrid() {
         }
       }
     },
-    []
+    [],
   );
 
   return (
@@ -72,7 +72,7 @@ function SubGrid() {
           aria-hidden
           className={cn(
             styles.cell,
-            "!h-full !min-h-0 !w-full !p-0 hover:!bg-transparent active:!scale-100 shadow-none"
+            "!h-full !min-h-0 !w-full !p-0 hover:!bg-transparent active:!scale-100 shadow-none",
           )}
           key={cellIdx}
           onMouseEnter={() => handleHover(cellIdx)}
@@ -159,7 +159,7 @@ export function HeroGrid() {
                 className="mb-6 text-pretty font-bold text-2xl tracking-tight lg:text-5xl"
               >
                 Build your next project with{" "}
-                <span className="text-brand">SmoothUI</span>
+                <span className="text-brand-ink">SmoothUI</span>
               </AnimatedText>
               <AnimatedText
                 as="p"

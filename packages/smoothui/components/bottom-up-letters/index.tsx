@@ -39,7 +39,8 @@ export default function BottomUpLetters({
   const characters = Array.from(children);
 
   return (
-    <span aria-label={children} className={className} ref={ref}>
+    <span className={className} ref={ref}>
+      <span className="sr-only">{children}</span>
       {characters.map((char, index) => (
         <motion.span
           animate={play ? { opacity: 1, y: 0 } : undefined}

@@ -1,5 +1,25 @@
 /* Docs floats mirror the portfolio without recolouring the menus and toasts
    that also use overlay-surface. The safe-area offsets live on each dock. */
+/* At high zoom, let the example scroll above its controls, not behind them. */
+@media (max-height: 28rem) {
+  [data-live-demo-preview]:has([data-demo-options]) {
+    --demo-control-inset: max(0.5rem, env(safe-area-inset-bottom));
+    height: calc(100dvh - 3.25rem - var(--demo-control-inset));
+    min-height: 0;
+    align-items: safe center;
+    overflow: auto;
+  }
+
+  [data-live-demo-preview] [data-demo-options] {
+    bottom: var(--demo-control-inset);
+  }
+
+  [data-live-demo-preview] > .grid:has([data-slot="chart"]) {
+    --demo-stage-height: 100%;
+    padding-block: 0.75rem;
+  }
+}
+
 .portfolio-float-surface {
   --portfolio-float-padding: 4px;
   --portfolio-float-control-height: 2rem;

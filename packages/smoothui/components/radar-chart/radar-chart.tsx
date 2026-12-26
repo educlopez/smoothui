@@ -190,6 +190,7 @@ function RadarChartRoot({
     revealProgress,
     setActiveMetric,
     setHoveredIndex: requestHover,
+    width,
   };
 
   const valueText = (seriesIndex: number, key: string) => {

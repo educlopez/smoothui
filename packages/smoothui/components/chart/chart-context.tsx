@@ -149,6 +149,8 @@ export interface ChartChildRole {
   colors?: (props: Record<string, unknown>) => ChartColor[];
   /** Extra prop names whose data keys widen the value domain (e.g. `["upperKey", "lowerKey"]`). */
   extentProps?: string[];
+  /** Includes keyboard controls in the plot even when point inspection is off. */
+  hasControls?: boolean;
   layer?: "svg" | "html-before" | "html-after";
   series?: ChartSeriesKind;
   /** Is it stacked when the root stacks? Defaults to true for areas and bars. */

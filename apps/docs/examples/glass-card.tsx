@@ -14,6 +14,8 @@ import {
 import { useState } from "react";
 
 const PROGRESS = 42;
+const PLAYER_TINT =
+  "color-mix(in oklab, var(--color-brand-action-ink) 60%, transparent)";
 
 const PHOTO = `url(${natureScene("tidal-cove").src}) center/cover no-repeat`;
 const COVER = `url(${natureScene("glacial-lagoon").src})`;
@@ -57,8 +59,8 @@ const GlassCardDemo = () => {
       />
 
       <div className="relative flex size-full flex-col justify-center gap-4 p-5">
-        <GlassCard className="w-full" radius={28}>
-          <div className="flex items-center gap-3">
+        <GlassCard className="w-full" radius={28} tint={PLAYER_TINT}>
+          <div className="flex flex-wrap items-center gap-3 min-[460px]:flex-nowrap">
             <div
               aria-hidden="true"
               className="size-14 shrink-0 rounded-lg bg-center bg-cover ring-1 ring-white/25 ring-inset"
@@ -74,7 +76,7 @@ const GlassCardDemo = () => {
                 Liquid Glass — Side A
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-0.5">
+            <div className="flex shrink-0 items-center justify-center gap-0.5 max-[460px]:basis-full">
               <SmoothButton
                 aria-label="Shuffle"
                 className="hidden text-white hover:bg-white/15 sm:inline-flex"
@@ -149,6 +151,7 @@ const GlassCardDemo = () => {
             radius={22}
             refraction={30}
             rimWidth={18}
+            tint={PLAYER_TINT}
           >
             <p
               className={`font-medium text-[0.8125rem] text-white ${SHADOWED}`}
@@ -161,6 +164,7 @@ const GlassCardDemo = () => {
             radius={22}
             refraction={0}
             rimWidth={18}
+            tint={PLAYER_TINT}
           >
             <p
               className={`font-medium text-[0.8125rem] text-white ${SHADOWED}`}

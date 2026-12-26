@@ -11,7 +11,7 @@ const HUNDREDS_PLACE = 100;
 const animateDigit = (
   previous: HTMLElement | null,
   next: HTMLElement | null,
-  increasing: boolean
+  increasing: boolean,
 ): Animation[] => {
   if (!(previous?.animate && next?.animate)) {
     return [];
@@ -23,14 +23,14 @@ const animateDigit = (
         { opacity: 1, transform: "translateY(0%)" },
         { opacity: 0, transform: `translateY(${increasing ? -100 : 100}%)` },
       ],
-      options
+      options,
     ),
     next.animate(
       [
         { opacity: 0, transform: `translateY(${increasing ? 100 : -100}%)` },
         { opacity: 1, transform: "translateY(0%)" },
       ],
-      options
+      options,
     ),
   ];
 };
@@ -141,7 +141,7 @@ export default function NumberFlow({
         Math.floor(prevValue / digit.place) % TENS_PLACE
       ) {
         animations.push(
-          ...animateDigit(digit.previous, digit.next, value > prevValue)
+          ...animateDigit(digit.previous, digit.next, value > prevValue),
         );
       }
     }
@@ -156,10 +156,10 @@ export default function NumberFlow({
     <div
       className={cn(
         "flex flex-col items-center justify-center gap-8",
-        className
+        className,
       )}
     >
-      <div className="flex items-center gap-2 rounded-xl border bg-background p-4">
+      <div className="flex items-center gap-2 rounded-(--sui-panel-radius) border border-border bg-card p-4">
         <output aria-label="Current value" className="sr-only">
           {value}
         </output>
@@ -169,7 +169,7 @@ export default function NumberFlow({
         >
           <div
             className={cn(
-              "relative h-16 w-12 overflow-hidden rounded-lg border bg-primary"
+              "relative h-16 pointer-coarse:h-[calc(2*var(--sui-control)+0.25rem)] w-12 overflow-hidden rounded-lg border bg-primary",
             )}
           >
             <span
@@ -189,7 +189,7 @@ export default function NumberFlow({
           </div>
           <div
             className={cn(
-              "relative h-16 w-12 overflow-hidden rounded-lg border bg-primary"
+              "relative h-16 pointer-coarse:h-[calc(2*var(--sui-control)+0.25rem)] w-12 overflow-hidden rounded-lg border bg-primary",
             )}
           >
             <span
@@ -209,7 +209,7 @@ export default function NumberFlow({
           </div>
           <div
             className={cn(
-              "relative h-16 w-12 overflow-hidden rounded-lg border bg-primary"
+              "relative h-16 pointer-coarse:h-[calc(2*var(--sui-control)+0.25rem)] w-12 overflow-hidden rounded-lg border bg-primary",
             )}
           >
             <span
@@ -233,8 +233,8 @@ export default function NumberFlow({
           <SmoothButton
             aria-label="Increase number"
             className={cn(
-              "h-auto min-h-0 flex-1 overflow-hidden",
-              buttonClassName
+              "h-auto min-h-0 pointer-coarse:min-h-(--sui-control) pointer-coarse:w-(--sui-control) flex-1 overflow-hidden",
+              buttonClassName,
             )}
             disabled={value >= max}
             onClick={add}
@@ -247,8 +247,8 @@ export default function NumberFlow({
           <SmoothButton
             aria-label="Decrease number"
             className={cn(
-              "h-auto min-h-0 flex-1 overflow-hidden",
-              buttonClassName
+              "h-auto min-h-0 pointer-coarse:min-h-(--sui-control) pointer-coarse:w-(--sui-control) flex-1 overflow-hidden",
+              buttonClassName,
             )}
             disabled={value <= min}
             onClick={subtract}

@@ -25,7 +25,7 @@ describe("UI SDK edition", () => {
     expect(base.dependencies.join(" ")).not.toContain("@ui-sdk/");
     expect(radix.dependencies.join(" ")).not.toContain("@ui-sdk/");
     expect(
-      sdk.dependencies.filter((dep) => dep.startsWith("@ui-sdk/"))
+      sdk.dependencies.filter((dep) => dep.startsWith("@ui-sdk/")),
     ).toEqual(["@ui-sdk/core@0.1.0-beta.24", "@ui-sdk/react@0.1.0-beta.24"]);
     expect(sdk.dependencies).not.toContain("@base-ui/react");
     expect(sdk.dependencies).not.toContain("radix-ui");
@@ -38,6 +38,17 @@ describe("UI SDK edition", () => {
     expect(sdk.css).toHaveProperty('@import "@ui-sdk/core/layer.css"');
   });
 
+  it("includes the SDK layer on every route that ships its combobox", async () => {
+    for (const style of [null, "radix-nova", "ui-sdk"]) {
+      const item = await getPackage(
+        "smoothui/components/responsive-combobox",
+        style,
+      );
+      expect(item.css).toHaveProperty('@import "@ui-sdk/core/layer.css"');
+      expect(item.css).toHaveProperty("@layer ui-sdk");
+    }
+  });
+
   it("propagates the edition transitively and excludes unresolved backends", async () => {
     const graph = await createUiSdkRegistry();
     const [group, faq, missing, direct] = await Promise.all([
@@ -48,7 +59,10 @@ describe("UI SDK edition", () => {
     ]);
     expect(group).toMatchObject({
       item: {
-        registryDependencies: ["https://smoothui.dev/r/ui-sdk/toggle.json"],
+        registryDependencies: [
+          "https://smoothui.dev/r/ui-sdk/toggle.json",
+          "https://smoothui.dev/r/tokens.json",
+        ],
       },
       status: "ui-sdk",
     });
@@ -71,10 +85,10 @@ describe("UI SDK edition", () => {
     const catalogue = await getUiSdkCatalogue();
     expect(registrySchema.safeParse(catalogue.registry).success).toBe(true);
     expect(catalogue.registry.items.some(({ name }) => name === "dialog")).toBe(
-      true
+      true,
     );
     expect(
-      catalogue.coverage.items.filter((item) => item.status === "unavailable")
+      catalogue.coverage.items.filter((item) => item.status === "unavailable"),
     ).toEqual([]);
     const route = (component: string) =>
       GET(new NextRequest(`https://smoothui.dev/r/ui-sdk/${component}`), {
@@ -88,7 +102,7 @@ describe("UI SDK edition", () => {
     ]);
     expect(supported.status).toBe(200);
     expect(registryItemSchema.safeParse(await supported.json()).success).toBe(
-      true
+      true,
     );
     expect(excluded.status).toBe(404);
     expect(coverage.status).toBe(200);

@@ -42,7 +42,11 @@ const PRESETS: Record<string, OrbProps> = {
 };
 
 const PresetScene = ({ preset }: { preset: keyof typeof PRESETS }) => (
-  <div className="flex items-center justify-center">
+  <div
+    aria-label={`Orb, ${preset} preset`}
+    className="flex items-center justify-center"
+    role="img"
+  >
     <Orb {...PRESETS[preset]} size="min(280px, 86vw)" />
   </div>
 );

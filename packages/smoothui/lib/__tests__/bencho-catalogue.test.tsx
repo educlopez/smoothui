@@ -42,17 +42,29 @@ test("inline citations can be held, paged, and dismissed without replacing the s
     />,
   );
   expect(screen.getByText("Design builds on evidence.")).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: /Atlas/ }));
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: "Atlas: First study, and 1 more source",
+    }),
+  );
   expect(
     screen.getByRole("link", { name: /example.com\/first/ }),
   ).toHaveAttribute("href", "https://example.com/first");
   fireEvent.click(screen.getByRole("button", { name: "Next source" }));
   expect(screen.getByText("Second study")).toBeInTheDocument();
+  expect(
+    screen.getByText("Source 2 of 2: Field notes, Second study"),
+  ).toBeInTheDocument();
   fireEvent.keyDown(document, { key: "Escape" });
   expect(screen.getByRole("button", { name: /Atlas/ })).toHaveAttribute(
     "aria-expanded",
     "false",
   );
+});
+
+test("a paragraph without citations has no empty source control", () => {
+  render(<CiteDeck sections={[{ text: "No citations." }]} />);
+  expect(screen.queryByRole("button")).toBeNull();
 });
 
 test("phase-range changes replace the underlying plot data", () => {

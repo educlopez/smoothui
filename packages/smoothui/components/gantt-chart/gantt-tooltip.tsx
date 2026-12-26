@@ -164,7 +164,7 @@ function GanttTooltipImpl<T = Record<string, unknown>>({
     point.x ?? (segmentEdges ? Math.max(0, segmentEdges.x0) : x(row.startDay));
   const left = Math.min(
     Math.max(0, anchorX + 12),
-    Math.max(0, plotWidth - PANEL_WIDTH),
+    Math.max(-chart.labelsWidth, plotWidth - PANEL_WIDTH),
   );
   const below = (row.index + 1) * rowHeight;
   const top =
@@ -215,12 +215,13 @@ function GanttTooltipImpl<T = Record<string, unknown>>({
   return (
     <m.div
       data-slot="gantt-tooltip-panel"
+      style={{ maxWidth: plotWidth + chart.labelsWidth }}
       aria-hidden="true"
       initial={false}
       animate={{ opacity: 1, x: left, y: top }}
       transition={transition}
       className={cn(
-        "overlay-surface pointer-events-none absolute top-0 left-0 z-10 w-52 rounded-lg bg-popover px-3 py-2 text-popover-foreground",
+        "overlay-surface pointer-events-none absolute top-0 left-0 z-10 w-52 rounded-md bg-popover px-3 py-2 text-popover-foreground",
         above && "-translate-y-full",
         className,
       )}

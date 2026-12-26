@@ -108,6 +108,19 @@ export default defineConfig({
       },
       transformers: [
         ...(rehypeCodeDefaultOptions.transformers ?? []),
+        {
+          name: "smoothui:code-region-label",
+          pre(node) {
+            // Fumadocs makes each scrollable snippet a keyboard-accessible region.
+            const firstLine = this.source
+              .trim()
+              .split("\n", 1)[0]
+              ?.slice(0, 72);
+            if (firstLine) {
+              node.properties.ariaLabel ??= `Code: ${firstLine}`;
+            }
+          },
+        },
         transformerTwoslash({
           typesCache:
             process.env.NODE_ENV === "production"

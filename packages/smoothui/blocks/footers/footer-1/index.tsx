@@ -99,9 +99,9 @@ export function FooterSimple({
                 shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
               }
             >
-              <h3 className="mb-4 font-bold text-2xl text-foreground">
+              <h2 className="mb-4 font-bold text-2xl text-foreground">
                 {companyName}
-              </h3>
+              </h2>
               <p className="mb-6 max-w-md text-foreground/70 text-sm">
                 {description}
               </p>
@@ -110,7 +110,7 @@ export function FooterSimple({
               <div className="flex gap-4">
                 {social.twitter ? (
                   <motion.a
-                    className="text-foreground/60 transition-colors hover:text-brand"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
                     href={social.twitter}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -132,7 +132,7 @@ export function FooterSimple({
                 ) : null}
                 {social.linkedin ? (
                   <motion.a
-                    className="text-foreground/60 transition-colors hover:text-brand"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
                     href={social.linkedin}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -154,7 +154,7 @@ export function FooterSimple({
                 ) : null}
                 {social.github ? (
                   <motion.a
-                    className="text-foreground/60 transition-colors hover:text-brand"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
                     href={social.github}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -176,7 +176,7 @@ export function FooterSimple({
                 ) : null}
                 {social.discord ? (
                   <motion.a
-                    className="text-foreground/60 transition-colors hover:text-brand"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
                     href={social.discord}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -220,14 +220,14 @@ export function FooterSimple({
                   shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                 }
               >
-                <h4 className="mb-4 font-semibold text-foreground text-sm uppercase tracking-wide">
+                <h2 className="mb-4 font-semibold text-foreground text-sm uppercase tracking-wide">
                   Product
-                </h4>
+                </h2>
                 <ul className="space-y-3">
                   {links.product.map((link) => (
                     <li key={link.name}>
                       <a
-                        className="text-foreground/70 text-sm transition-colors hover:text-brand"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
                         href={link.url}
                       >
                         {link.name}
@@ -256,14 +256,14 @@ export function FooterSimple({
                   shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                 }
               >
-                <h4 className="mb-4 font-semibold text-foreground text-sm uppercase tracking-wide">
+                <h2 className="mb-4 font-semibold text-foreground text-sm uppercase tracking-wide">
                   Company
-                </h4>
+                </h2>
                 <ul className="space-y-3">
                   {links.company.map((link) => (
                     <li key={link.name}>
                       <a
-                        className="text-foreground/70 text-sm transition-colors hover:text-brand"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
                         href={link.url}
                       >
                         {link.name}
@@ -292,14 +292,14 @@ export function FooterSimple({
                   shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                 }
               >
-                <h4 className="mb-4 font-semibold text-foreground text-sm uppercase tracking-wide">
+                <h2 className="mb-4 font-semibold text-foreground text-sm uppercase tracking-wide">
                   Support
-                </h4>
+                </h2>
                 <ul className="space-y-3">
                   {links.support.map((link) => (
                     <li key={link.name}>
                       <a
-                        className="text-foreground/70 text-sm transition-colors hover:text-brand"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
                         href={link.url}
                       >
                         {link.name}

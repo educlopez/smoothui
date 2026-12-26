@@ -45,12 +45,8 @@ export default function LineByLineSlide({
   const label = lines.join(" ");
 
   return (
-    <span
-      aria-label={label}
-      className={className}
-      ref={ref}
-      style={{ display: "block" }}
-    >
+    <span className={className} ref={ref} style={{ display: "block" }}>
+      <span className="sr-only">{label}</span>
       {lines.map((line, index) => (
         <motion.span
           animate={play ? { opacity: 1, x: 0 } : undefined}

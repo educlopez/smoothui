@@ -1,8 +1,8 @@
 "use client";
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
-import { getImageKitUrl } from "@smoothui/data";
 import { motion, useReducedMotion } from "motion/react";
+import { ProductPreview } from "../../shared";
 
 const SPRING = {
   bounce: 0.1,
@@ -58,17 +58,8 @@ export function CtaSplit() {
               shouldReduceMotion ? { opacity: 1 } : { opacity: 1, x: 0 }
             }
           >
-            <div className="overflow-hidden rounded-2xl border shadow-lg">
-              <img
-                alt="Product preview showing animated UI components"
-                className="h-auto w-full object-cover"
-                draggable={false}
-                src={getImageKitUrl("/images/hero-smoothui.png", {
-                  format: "auto",
-                  quality: 85,
-                  width: 800,
-                })}
-              />
+            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lg">
+              <ProductPreview screen="catalogue" />
             </div>
           </motion.div>
         </div>

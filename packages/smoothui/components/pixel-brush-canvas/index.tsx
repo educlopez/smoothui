@@ -320,10 +320,10 @@ const ToolPalette = ({
   const brushIndicatorId = `pixel-brush-tool-${useId()}`;
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center pointer-coarse:justify-center gap-3">
       <fieldset
         aria-label="Color palette"
-        className="m-0 flex items-center gap-1.5 border-0 p-0"
+        className="m-0 flex min-w-0 flex-wrap items-center pointer-coarse:justify-center gap-1.5 pointer-coarse:gap-3 border-0 p-0 pointer-coarse:p-1.5 pointer-coarse:max-sm:max-w-50"
       >
         {palette.map((hex, index) => {
           const isSelected = index === colorIndex;
@@ -332,7 +332,7 @@ const ToolPalette = ({
               aria-label={`Select color ${index + 1}: ${hex}`}
               aria-pressed={isSelected}
               className={cn(
-                "relative flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full",
+                "pointer-coarse:after:-translate-1/2 relative flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control)",
                 "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)]",
                 "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               )}
@@ -385,7 +385,7 @@ const ToolPalette = ({
               }
               aria-pressed={isActive}
               className={cn(
-                "relative cursor-pointer rounded-md px-2.5 py-1.5 font-medium text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+                "relative pointer-coarse:min-h-(--sui-control) cursor-pointer rounded-md px-2.5 py-1.5 font-medium text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
                 "transition-colors duration-150 ease-out",
                 "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
                 isActive
@@ -435,6 +435,7 @@ const PixelBrushCanvas = ({
 }: PixelBrushCanvasProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const instructionsId = useId();
   const pixelsRef = useRef<Uint8Array>(
     createInitialPixels(width, height, initial),
   );
@@ -476,7 +477,7 @@ const PixelBrushCanvas = ({
     const cssWidth = width * pixelSize;
     const cssHeight = height * pixelSize;
     canvas.style.width = `${cssWidth}px`;
-    canvas.style.height = `${cssHeight}px`;
+
     canvas.width = Math.round(cssWidth * dpr);
     canvas.height = Math.round(cssHeight * dpr);
     const ctx = canvas.getContext("2d");
@@ -811,20 +812,23 @@ const PixelBrushCanvas = ({
   };
 
   return (
-    <div className={cn("inline-flex flex-col gap-3", className)}>
+    <div className={cn("inline-flex max-w-full flex-col gap-3", className)}>
       <div className="inline-block rounded-lg border border-border bg-muted/40 p-2">
         {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: role="application" is the keyboard-operable pixel grid; no semantic element models 2D arrow-key navigation */}
         <div
+          aria-describedby={instructionsId}
           aria-label="Pixel art drawing canvas"
-          className="relative inline-block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="focus-ring relative inline-block max-w-full rounded-sm outline-none"
           onKeyDown={handleKeyDown}
           ref={wrapperRef}
           role="application"
           // biome-ignore lint/a11y/noNoninteractiveTabindex: role="application" must be focusable to be keyboard-operable
           tabIndex={0}
         >
+          {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: The canvas has no tab stop. Its parent owns focus, keyboard controls and announcements. */}
           <canvas
-            className="block touch-none rounded-sm"
+            aria-hidden="true"
+            className="block h-auto max-w-full touch-none rounded-sm"
             onPointerDown={handlePointerDown}
             onPointerLeave={handlePointerUp}
             onPointerMove={handlePointerMove}
@@ -835,12 +839,15 @@ const PixelBrushCanvas = ({
             aria-hidden="true"
             className="pointer-events-none absolute border-2 border-brand"
             style={{
-              height: pixelSize,
-              left: cursor.x * pixelSize,
-              top: cursor.y * pixelSize,
-              width: pixelSize,
+              height: `${100 / height}%`,
+              left: `${(cursor.x / width) * 100}%`,
+              top: `${(cursor.y / height) * 100}%`,
+              width: `${100 / width}%`,
             }}
           />
+          <span className="sr-only" id={instructionsId}>
+            Use the arrow keys to move and Space to apply the selected tool.
+          </span>
           <span aria-live="polite" className="sr-only">
             {announcement}
           </span>

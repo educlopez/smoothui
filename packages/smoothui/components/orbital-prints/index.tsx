@@ -21,7 +21,7 @@ export default function OrbitalPrints({
 }: OrbitalPrintsProps) {
   const reduced = useReducedMotion(),
     [yaw, set] = useState(0),
-    start = useRef(0),
+    drag = useRef<{ pointerId: number; x: number; yaw: number } | null>(null),
     moved = useRef(false);
   if (!images.length) {
     return null;
@@ -36,14 +36,33 @@ export default function OrbitalPrints({
         type="button"
         aria-label="Rotate image sphere"
         onPointerDown={(e) => {
+          if (!e.isPrimary || e.button !== 0) {
+            return;
+          }
           moved.current = false;
-          start.current = e.clientX - yaw;
+          drag.current = { pointerId: e.pointerId, x: e.clientX, yaw };
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          const start = drag.current;
+          if (
+            start?.pointerId === e.pointerId &&
+            e.currentTarget.hasPointerCapture(e.pointerId)
+          ) {
             moved.current = true;
-            set(e.clientX - start.current);
+            set(start.yaw + e.clientX - start.x);
+          }
+        }}
+        onPointerCancel={(e) => {
+          const start = drag.current;
+          if (start?.pointerId === e.pointerId) {
+            set(start.yaw);
+            drag.current = null;
+          }
+        }}
+        onLostPointerCapture={(e) => {
+          if (drag.current?.pointerId === e.pointerId) {
+            drag.current = null;
           }
         }}
         onClick={(e) => {
@@ -54,21 +73,23 @@ export default function OrbitalPrints({
       >
         <motion.span
           className="transform-3d absolute inset-0"
-          animate={{ rotateX: -12, rotateY: yaw }}
+          animate={{ "--orbit-yaw": `${yaw}deg` }}
+          initial={false}
           transition={reduced ? DURATION_INSTANT : SPRING_SNAPPY}
         >
           {coords.map(({ yaw: angle, pitch }, i) => (
             <span
               key={angle}
-              className="transform-3d absolute inset-0"
+              className="backface-hidden absolute inset-0"
               style={{
-                transform: `rotateY(${angle}deg) rotateX(${pitch}deg) translateZ(0px)`,
+                // Keep the entire projection on one HTML plane. WebKit
+                // flattens nested SVG layers when their parent turns edge-on.
+                transform: `rotateX(-12deg) rotateY(calc(var(--orbit-yaw, 0deg) + ${angle}deg)) rotateX(${pitch}deg) translateZ(42cqi)`,
               }}
             >
               <svg
                 aria-hidden="true"
-                className="backface-hidden absolute top-[42%] left-[40%] h-[16%] w-1/5 overflow-hidden rounded-lg"
-                style={{ transform: "translateZ(42cqi)" }}
+                className="absolute top-[42%] left-[40%] h-[16%] w-1/5 overflow-hidden rounded-lg"
               >
                 <image
                   href={images[i % images.length].src}
