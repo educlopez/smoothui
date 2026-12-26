@@ -86,6 +86,24 @@ for (const theme of ["light", "dark"] as const) {
       }
     });
 
+    test("blog theme switch hydrates and shows one icon before and after toggling", async ({
+      page,
+    }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.goto("/blog/introducing-ui-craft");
+      const toggle = page.getByRole("button", { name: "Theme Switcher" });
+      const icon = toggle.locator("svg:visible");
+      await expect(page.locator("html")).toContainClass(theme);
+      await expect(icon).toHaveCount(1);
+      await toggle.click();
+      await expect(page.locator("html")).toContainClass(
+        theme === "dark" ? "light" : "dark",
+      );
+      await expect(icon).toHaveCount(1);
+      expect(errors).toEqual([]);
+    });
+
     test("theme demo starts in the page theme and switches locally", async ({
       page,
     }) => {
