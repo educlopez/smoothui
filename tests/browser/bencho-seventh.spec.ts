@@ -149,7 +149,9 @@ test("route and progression previews hydrate in reduced motion", async ({
     page.getByRole("status").filter({ hasText: "Assembling ideas" }),
   ).toHaveCount(1);
   await page.goto("/preview/ripple-mesh");
-  await expect(page.locator("[data-ripple-mesh] output")).toHaveText("00 px");
+  const mesh = page.locator("[data-ripple-mesh]");
+  await expect(mesh.locator("figcaption")).toHaveText("Wave height 00 px");
+  await expect(mesh.getByRole("status")).toHaveCount(0);
   await page.goto("/preview/hinged-photo");
   await page.getByRole("button", { name: "Open photo" }).click();
   await expect(

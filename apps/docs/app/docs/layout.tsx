@@ -89,11 +89,13 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
           narrow screens the whole footer rendered before the page content. */}
         <div
           className="[grid-column:1/-1] [grid-row-start:-1]"
-          data-docs-seo-footer
           key="docs-footer"
         >
           <DocsFloatNav />
-          <DocsFooter />
+          {/* Split pages replace the footer, not the floating controls. */}
+          <div data-docs-seo-footer>
+            <DocsFooter />
+          </div>
         </div>
       </DocsLayout>
     </ComponentBrowser>

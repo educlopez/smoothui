@@ -31,7 +31,7 @@ test.describe("docs mobile", () => {
     // live node before screenshot.
     await expect(async () => {
       await iframe.screenshot({
-        path: "/opt/cursor/artifacts/screenshots/dock-iframe-390.png",
+        path: test.info().outputPath("dock-iframe-390.png"),
       });
     }).toPass();
   });
@@ -62,7 +62,7 @@ test.describe("docs mobile", () => {
       .scrollIntoViewIfNeeded();
     await expect(floatNav).toBeHidden();
     await page.screenshot({
-      path: "/opt/cursor/artifacts/screenshots/docs-sidebar-390.png",
+      path: test.info().outputPath("docs-sidebar-390.png"),
     });
   });
 });

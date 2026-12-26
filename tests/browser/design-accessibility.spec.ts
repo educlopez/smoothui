@@ -80,8 +80,7 @@ for (const theme of ["light", "dark"] as const) {
           (await link.innerText()).trim(),
         );
         const copy = heading.getByRole("button", { name: "Copy Anchor Link" });
-        await link.focus();
-        await page.keyboard.press("Tab");
+        await link.press("Tab");
         await expect(copy).toBeFocused();
         await expect(copy).toHaveCSS("opacity", "1");
       }
