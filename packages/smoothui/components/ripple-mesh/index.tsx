@@ -69,7 +69,7 @@ export default function RippleMesh({
 }: RippleMeshProps) {
   const reduced = useReducedMotion();
   const mesh = useRef<SVGGElement>(null);
-  const count = useRef<HTMLOutputElement>(null);
+  const count = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const host = mesh.current;
     const paths = host ? Array.from(host.children) : [];
@@ -142,13 +142,9 @@ export default function RippleMesh({
       </svg>
       <figcaption className="flex items-center justify-center gap-2 font-mono text-[10px] text-muted-foreground tracking-wide">
         Wave height{" "}
-        <output
-          ref={count}
-          aria-live="off"
-          className="min-w-[4ch] text-foreground tabular-nums"
-        >
+        <span ref={count} className="min-w-[4ch] text-foreground tabular-nums">
           00 px
-        </output>
+        </span>
       </figcaption>
     </figure>
   );

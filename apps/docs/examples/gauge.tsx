@@ -60,11 +60,11 @@ export const GaugeDemo = () => {
   );
 
   return (
-    <div className="relative grid min-h-[var(--demo-stage-height,26rem)] w-full place-items-center px-4 py-10">
-      <div className="w-full max-w-xs">
+    <div className="relative grid min-h-[var(--demo-stage-height,26rem)] w-full grid-cols-1 place-items-center px-4 py-10">
+      <div className="w-full min-w-0 max-w-xs">
         {style === "notches" ? (
           <Gauge
-            aria-label={`Cluster load, ${value}%`}
+            aria-label="Cluster load"
             centerValue={value}
             defaultLabel="Cluster load"
             dither={dither}
@@ -82,7 +82,7 @@ export const GaugeDemo = () => {
         {style === "zones" ? (
           <Gauge
             arcStyle="solid"
-            aria-label={`Cluster load, ${value}%`}
+            aria-label="Cluster load"
             centerValue={value}
             defaultLabel="Cluster load"
             dither={dither}
@@ -101,7 +101,7 @@ export const GaugeDemo = () => {
         {style === "needle" ? (
           <Gauge
             arcStyle="solid"
-            aria-label={`Cluster load, ${value}%`}
+            aria-label="Cluster load"
             dither={dither}
             fill={fill}
             key={fx.key}

@@ -72,7 +72,7 @@ export default function AmbientFader({
             {display}
           </output>
         </div>
-        <div className="relative grid h-10 items-center rounded-md has-focus-visible:ring-3 has-focus-visible:ring-ring">
+        <div className="focus-ring-within relative grid h-10 items-center rounded-md has-disabled:opacity-50">
           <div
             aria-hidden="true"
             className="pointer-events-none relative mx-1.5 h-2.5 overflow-hidden bg-muted [mask-image:repeating-linear-gradient(to_right,black_0%,black_2.1%,transparent_2.1%,transparent_3.3333%)]"
@@ -91,7 +91,7 @@ export default function AmbientFader({
             min={0}
             max={100}
             type="range"
-            className="focus-ring absolute inset-0 size-full cursor-ew-resize appearance-none opacity-0 outline-none [&::-moz-range-thumb]:size-3 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none"
+            className="focus-ring absolute inset-0 size-full cursor-ew-resize appearance-none opacity-0 outline-none disabled:cursor-not-allowed [&::-moz-range-thumb]:size-3 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none"
             value={amount}
             onChange={(e) => {
               set(e.currentTarget.valueAsNumber);

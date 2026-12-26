@@ -62,7 +62,7 @@ function OrbitLabel({
   });
   const opacity = useTransform(position, (value) => {
     const distance = Math.abs(index - value);
-    return Math.max(0, 1 - distance * 0.6 + Math.max(0, distance - 1) * 0.34);
+    return Math.max(0, Math.min(1 - distance * 0.14, 3 - distance));
   });
 
   return (

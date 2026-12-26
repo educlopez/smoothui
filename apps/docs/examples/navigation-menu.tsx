@@ -10,7 +10,7 @@ import NavigationMenu, {
 } from "@repo/smoothui/components/navigation-menu";
 
 const FeaturesDemo = () => (
-  <div className="flex items-center justify-center p-8">
+  <div className="flex w-full min-w-0 items-center justify-center py-8 sm:px-8">
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>

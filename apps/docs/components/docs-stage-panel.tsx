@@ -23,7 +23,7 @@ function landscapeSrc(id: string) {
   if (!(asset && landscapes.some((entry) => entry.id === id))) {
     throw new Error(`DocsStagePanel requires a catalog landscape: ${id}`);
   }
-  return sceneSrc(asset.id, "w-1280");
+  return sceneSrc(asset.id);
 }
 
 /**
@@ -42,7 +42,7 @@ export function DocsStagePanel({
     <div
       className={cn(
         "docs-panel docs-media-inset not-prose relative my-6 overflow-hidden",
-        className
+        className,
       )}
     >
       <Image

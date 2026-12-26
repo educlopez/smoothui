@@ -16,7 +16,10 @@ import { useEffect, useState } from "react";
 const FeaturesDemo = () => (
   <div className="w-full max-w-md overflow-hidden rounded-lg border shadow-sm">
     <Command>
-      <CommandInput aria-label="Type a command" placeholder="Type a command…" />
+      <CommandInput
+        aria-label="Command palette"
+        placeholder="Type a command…"
+      />
       <CommandList>
         <CommandEmpty>No results.</CommandEmpty>
         <CommandGroup heading="Suggestions">
@@ -70,7 +73,7 @@ const DialogDemo = () => {
         }
       >
         <CommandInput
-          aria-label="Search commands"
+          aria-label="Project actions"
           placeholder="Search commands…"
         />
         <CommandList>

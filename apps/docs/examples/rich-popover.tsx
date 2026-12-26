@@ -1,6 +1,7 @@
 "use client";
 
 import RichPopover from "@repo/smoothui/components/rich-popover";
+import SmoothButton from "@repo/smoothui/components/smooth-button";
 import Image from "next/image";
 
 export default function RichPopoverDemo() {
@@ -19,12 +20,9 @@ export default function RichPopoverDemo() {
         side="bottom"
         title="SmoothUI"
         trigger={
-          <button
-            className="focus-ring state-transition h-fit cursor-pointer rounded-lg border border-border px-3 py-2 text-sm outline-none hover:bg-muted"
-            type="button"
-          >
+          <SmoothButton variant="outline" color="neutral" type="button">
             smoothui.dev
-          </button>
+          </SmoothButton>
         }
       />
     </div>

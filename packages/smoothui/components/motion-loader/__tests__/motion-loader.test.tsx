@@ -4,6 +4,15 @@ import { render } from "../../../test-utils/render";
 import MotionLoader from "../index";
 
 describe("MotionLoader", () => {
+  it("updates the live text without repeating it as a region name", () => {
+    const view = render(<MotionLoader label="Saving" />);
+    const status = view.getByRole("status");
+    expect(status).toHaveTextContent(/^Saving$/);
+    view.rerender(<MotionLoader label="Uploading" />);
+    expect(status).not.toHaveAccessibleName();
+    expect(status).toHaveTextContent(/^Uploading$/);
+  });
+
   it("renders without throwing", () => {
     const { container } = render(<MotionLoader />);
     expect(container).toBeInTheDocument();
@@ -16,7 +25,7 @@ describe("MotionLoader", () => {
 
   it("renders the wave-bars variant with a custom size and color", () => {
     const { container } = render(
-      <MotionLoader color="tomato" size={64} variant="wave-bars" />
+      <MotionLoader color="tomato" size={64} variant="wave-bars" />,
     );
     expect(container).toBeInTheDocument();
   });

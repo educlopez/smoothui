@@ -20,13 +20,13 @@ const twins = [
 ] as const;
 
 describe.each(twins)("Toggle %s hit area", (_name, Toggle) => {
-  it("is 36px tall and carries the coarse-pointer hit area", () => {
+  it("uses the shared control height and carries the coarse-pointer hit area", () => {
     const { container } = render(<Toggle aria-label="Bold">B</Toggle>);
     const toggle = container.querySelector(
-      '[data-slot="toggle"]'
+      '[data-slot="toggle"]',
     ) as HTMLElement;
     expect(toggle).not.toBeNull();
-    expect(toggle.classList.contains("h-9")).toBe(true);
+    expect(toggle.classList.contains("h-(--sui-control)")).toBe(true);
     for (const token of HIT_AREA) {
       expect(toggle.classList.contains(token)).toBe(true);
     }

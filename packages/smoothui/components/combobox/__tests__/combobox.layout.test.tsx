@@ -14,23 +14,23 @@ const heightTokens = (el: Element) =>
   el.className.split(" ").filter((token) => HEIGHT_TOKEN.test(token));
 
 describe("Combobox search row layout", () => {
-  it("gives the wrapper and the input the same height token", async () => {
+  it("fills the standard row without adding the bottom border twice", async () => {
     const user = userEvent.setup();
     render(
       <Combobox
         aria-label="Pick"
         options={[{ label: "Option A", value: "a" }]}
-      />
+      />,
     );
     await user.click(screen.getByRole("combobox", { name: "Pick" }));
     const wrapper = document.querySelector(
-      '[data-slot="command-input-wrapper"]'
+      '[data-slot="command-input-wrapper"]',
     );
     const input = document.querySelector('[data-slot="command-input"]');
     expect(wrapper).not.toBeNull();
     expect(input).not.toBeNull();
     const wrapperHeights = heightTokens(wrapper as Element);
-    expect(wrapperHeights.length).toBe(1);
-    expect(heightTokens(input as Element)).toEqual(wrapperHeights);
+    expect(wrapperHeights).toEqual(["h-(--sui-control)"]);
+    expect(heightTokens(input as Element)).toEqual(["h-full"]);
   });
 });

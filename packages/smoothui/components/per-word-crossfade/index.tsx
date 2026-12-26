@@ -39,7 +39,8 @@ export default function PerWordCrossfade({
   const words = children.split(" ");
 
   return (
-    <span aria-label={children} className={className} ref={ref}>
+    <span className={className} ref={ref}>
+      <span className="sr-only">{children}</span>
       {words.map((word, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: words have no stable id
         <span key={index} style={{ display: "inline-block" }}>

@@ -4,7 +4,12 @@ import type { ThemeToggleValue } from "@repo/smoothui/components/theme-toggle";
 import ThemeToggle, {
   type ThemeToggleVariant,
 } from "@repo/smoothui/components/theme-toggle";
-import { useState } from "react";
+import { useTheme } from "next-themes";
+import { useState, useSyncExternalStore } from "react";
+
+const subscribeToMount = () => () => undefined;
+const isMounted = () => true;
+const isServer = () => false;
 
 /**
  * One control, centred on the stage. Captions and "Appearance" chrome live in
@@ -17,13 +22,17 @@ const VariantScene = ({
   variant: ThemeToggleVariant;
   showSystem?: boolean;
 }) => {
-  const [theme, setTheme] = useState<ThemeToggleValue>("light");
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(subscribeToMount, isMounted, isServer);
+  const [selection, setSelection] = useState<ThemeToggleValue>();
+  const theme =
+    selection ?? (mounted && resolvedTheme === "dark" ? "dark" : "light");
   const binaryTheme: ThemeToggleValue = theme === "system" ? "light" : theme;
 
   return (
     <div className="flex items-center justify-center p-8">
       <ThemeToggle
-        onThemeChange={setTheme}
+        onThemeChange={setSelection}
         showSystem={showSystem}
         size="md"
         theme={showSystem ? theme : binaryTheme}

@@ -79,8 +79,6 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "White media overlay controls over generated photography canvas",
   "components/job-listing-component/index.tsx":
     "Sample employer brand SVG logos (Supabase, etc.) in demo listing data",
-  "components/mac-terminal/index.tsx":
-    "Authentic macOS terminal dark chrome and ANSI syntax palette",
   "components/orb/index.tsx":
     "Default shader palette prop passed to WebGL orb shader",
   "components/parcel-stack/parcel-art.ts":

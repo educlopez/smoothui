@@ -98,12 +98,21 @@ const AISources = ({
     <div className={cn("w-full", className)}>
       <button
         aria-expanded={isOpen}
-        className="flex cursor-pointer items-center gap-2 rounded-lg py-1 text-muted-foreground text-sm transition-colors hover:text-foreground"
+        className="focus-ring state-transition flex pointer-coarse:min-h-(--sui-control) cursor-pointer items-center gap-2 rounded-lg py-1 text-muted-foreground text-sm outline-none hover:text-foreground"
         onBlur={() => setIsHovered(false)}
         onClick={() => setIsOpen((current) => !current)}
-        onFocus={() => setIsHovered(true)}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        onFocus={(event) =>
+          setIsHovered(event.currentTarget.matches(":focus-visible"))
+        }
+        onPointerEnter={(event) => {
+          if (
+            event.pointerType === "mouse" &&
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches
+          ) {
+            setIsHovered(true);
+          }
+        }}
+        onPointerLeave={() => setIsHovered(false)}
         type="button"
       >
         <span className="flex items-center">
@@ -186,7 +195,7 @@ const AISources = ({
                     }
                   >
                     <a
-                      className="flex items-start gap-2.5 rounded-lg px-1 py-1.5 no-underline transition-colors hover:bg-muted"
+                      className="focus-ring state-transition flex items-start gap-2.5 rounded-lg px-1 py-1.5 no-underline outline-none hover:bg-muted focus-visible:ring-inset"
                       href={source.url}
                       rel="noopener noreferrer"
                       target="_blank"

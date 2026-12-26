@@ -6,10 +6,14 @@ import {
   getTokensItem,
   SHARED_UTILITIES,
 } from "../apps/docs/lib/registry-tokens";
+import {
+  contrast,
+  linearLuminance,
+} from "../packages/smoothui/test-utils/contrast";
 
 const THEME_CSS = path.resolve(
   import.meta.dirname,
-  "../apps/docs/app/smoothui.css"
+  "../apps/docs/app/smoothui.css",
 );
 const css = readFileSync(THEME_CSS, "utf8");
 
@@ -54,7 +58,7 @@ const ROOT = ruleBody(":root");
 const DARK = ruleBody(".dark");
 const THEME_BLOCK = css.slice(
   css.indexOf("@theme inline"),
-  css.indexOf(":root {")
+  css.indexOf(":root {"),
 );
 
 const declares = (body: string, token: string): boolean =>
@@ -128,7 +132,7 @@ describe("primitive tokens in the registry tokens item", () => {
   it("derives the destructive hover with color-mix", () => {
     expect(theme["color-destructive-hover"]).toContain("color-mix(");
     expect(theme["color-destructive-hover"]).toContain(
-      "var(--color-destructive)"
+      "var(--color-destructive)",
     );
   });
 
@@ -140,15 +144,15 @@ describe("primitive tokens in the registry tokens item", () => {
   });
 
   it("keeps the destructive hover and fill resolving at the same level", () => {
-    // `--color-destructive-hover` is mixed from `--color-destructive` at :root.
-    // The fill (`--btn: var(--color-destructive)`) resolves at the same level,
-    // so hover and fill always agree, in the root theme and in a nested
-    // `.dark` subtree alike. Redeclaring either one only in `.dark` would
-    // split them.
-    expect(ROOT).toContain("--color-destructive-hover: color-mix(");
-    expect(ROOT).toContain("var(--color-destructive)");
-    expect(DARK).not.toContain("--color-destructive:");
-    expect(DARK).not.toContain("--color-destructive-hover");
+    // Both must re-resolve together inside a dark panel on a light page.
+    expect(tokenValue(DARK, "destructive-hover")).toBe(
+      tokenValue(ROOT, "destructive-hover"),
+    );
+    expect(DARK).toContain("--color-destructive: var(--destructive);");
+    expect(item.css?.[":where(.dark:not(:root))"]).toMatchObject({
+      "--color-destructive": "var(--destructive)",
+      "--color-destructive-hover": theme["color-destructive-hover"],
+    });
   });
 
   it("ships exactly the four shared utilities", () => {
@@ -165,7 +169,7 @@ describe("primitive tokens in the registry tokens item", () => {
       // Sorted: Biome orders the registry object's keys, the css keeps
       // reading order. The lines themselves must match one for one.
       expect(
-        flattenRules(SHARED_UTILITIES[name] ?? {}).toSorted(byText)
+        flattenRules(SHARED_UTILITIES[name] ?? {}).toSorted(byText),
       ).toEqual(cssUtilityRules(name).toSorted(byText));
     }
   });
@@ -184,43 +188,6 @@ describe("primitive tokens in the registry tokens item", () => {
 // is a deliberate brand decision: the ratios are PINNED, not held to
 // AA, so a silent change of either side fails here until the decision is
 // revisited. The destructive pair is pinned for the same reason.
-const OKLCH = /oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)/;
-
-const linearLuminance = (value: string): number => {
-  if (value === "#fff") {
-    return 1;
-  }
-  const match = value.match(OKLCH);
-  if (!match) {
-    throw new Error(`unsupported colour ${value}`);
-  }
-  const [lightness, chroma, hue] = match.slice(1).map(Number) as [
-    number,
-    number,
-    number,
-  ];
-  const a = chroma * Math.cos((hue * Math.PI) / 180);
-  const b = chroma * Math.sin((hue * Math.PI) / 180);
-  const l = (lightness + 0.396_337_777_4 * a + 0.215_803_757_3 * b) ** 3;
-  const m = (lightness - 0.105_561_345_8 * a - 0.063_854_172_8 * b) ** 3;
-  const s = (lightness - 0.089_484_177_5 * a - 1.291_485_548 * b) ** 3;
-  const clamp = (x: number) => Math.min(1, Math.max(0, x));
-  const r = clamp(
-    4.076_741_662_1 * l - 3.307_711_591_3 * m + 0.230_969_929_2 * s
-  );
-  const g = clamp(
-    -1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s
-  );
-  const bl = clamp(
-    -0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701 * s
-  );
-  return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
-};
-
-const contrast = (a: number, b: number): number => {
-  const [light, dark] = a > b ? [a, b] : [b, a];
-  return (light + 0.05) / (dark + 0.05);
-};
 
 const PIN_TOLERANCE = 0.05;
 
@@ -248,9 +215,18 @@ describe("foreground over fill (pinned by the brand decision, not an AA target)"
   ])("%s stays at the accepted ratio", (_label, body, fgToken, fill, ratio) => {
     const measured = contrast(
       linearLuminance(fg(body, fgToken)),
-      linearLuminance(fg(body, fill))
+      linearLuminance(fg(body, fill)),
     );
     expect(Math.abs(measured - ratio)).toBeLessThan(PIN_TOLERANCE);
+  });
+
+  it("keeps small action labels readable across both candy stops", () => {
+    const ink = linearLuminance(fg(ROOT, "brand-action-ink"));
+    for (const fill of ["brand", "brand-secondary"]) {
+      expect(
+        contrast(ink, linearLuminance(fg(ROOT, fill))),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   // Dark mode lifts the destructive fill for `text-destructive`, so the fill
@@ -258,11 +234,11 @@ describe("foreground over fill (pinned by the brand decision, not an AA target)"
   it("destructive-fg over destructive clears AA in both modes", () => {
     const light = contrast(
       linearLuminance(fg(ROOT, "destructive-fg")),
-      linearLuminance(tokenValueRaw(ROOT, "--destructive"))
+      linearLuminance(tokenValueRaw(ROOT, "--destructive")),
     );
     const dark = contrast(
       linearLuminance(fg(DARK, "destructive-fg")),
-      linearLuminance(tokenValueRaw(DARK, "--destructive"))
+      linearLuminance(tokenValueRaw(DARK, "--destructive")),
     );
     expect(Math.abs(light - 4.76)).toBeLessThan(PIN_TOLERANCE);
     expect(dark).toBeGreaterThanOrEqual(4.5);

@@ -2,9 +2,10 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useCallback, useId, useMemo } from "react";
 import { SPRING_DEFAULT } from "../../lib/animation";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 import SmoothButton from "../smooth-button";
 
 export interface PaginationProps {
@@ -37,7 +38,7 @@ const STAGGER_DELAY = 0.03;
 const buildPageRange = (
   page: number,
   totalPages: number,
-  siblings: number
+  siblings: number,
 ): PageItem[] => {
   const totalSlots = siblings * 2 + 5; // siblings + current + 2 boundary + 2 potential ellipsis
 
@@ -85,13 +86,13 @@ export default function Pagination({
   siblings = 1,
   className,
 }: PaginationProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const generatedId = useId();
   const layoutId = `pagination-active-${generatedId}`;
 
   const pageItems = useMemo(
     () => buildPageRange(page, totalPages, siblings),
-    [page, totalPages, siblings]
+    [page, totalPages, siblings],
   );
 
   const handlePrev = useCallback(() => {
@@ -109,9 +110,9 @@ export default function Pagination({
   return (
     <nav
       aria-label="Pagination"
-      className={cn("mx-auto flex w-full justify-center", className)}
+      className={cn("@container mx-auto flex w-full justify-center", className)}
     >
-      <ul className="flex flex-row items-center gap-1">
+      <ul className="flex min-w-0 flex-wrap items-center justify-center gap-1 @max-[23rem]:gap-x-0">
         {/* Previous button */}
         <li>
           <SmoothButton
@@ -124,7 +125,7 @@ export default function Pagination({
             variant="ghost"
           >
             <ChevronLeft className="size-4" />
-            <span className="hidden sm:block">Previous</span>
+            <span className="@lg:block hidden">Previous</span>
           </SmoothButton>
         </li>
 
@@ -134,7 +135,7 @@ export default function Pagination({
             return (
               <li
                 aria-hidden="true"
-                className="flex size-9 items-center justify-center"
+                className="flex size-(--sui-control-sm) @max-[23rem]:w-3 items-center justify-center"
                 key={`ellipsis-${String(index)}`}
               >
                 <motion.span
@@ -192,17 +193,17 @@ export default function Pagination({
                 aria-current={isActive ? "page" : undefined}
                 aria-label={`Go to page ${String(item)}`}
                 className={cn(
-                  "relative size-9",
-                  isActive ? "text-foreground" : "text-muted-foreground"
+                  "relative",
+                  isActive ? "text-foreground" : "text-muted-foreground",
                 )}
                 onClick={() => onPageChange(item)}
-                size="icon"
+                size="icon-sm"
                 type="button"
                 variant="ghost"
               >
                 {isActive && (
                   <motion.span
-                    className="absolute inset-0 rounded-md border bg-background shadow-sm"
+                    className="absolute inset-0 rounded-md border border-input bg-card shadow-xs"
                     layout
                     layoutId={layoutId}
                     style={{ originY: "0px" }}
@@ -228,7 +229,7 @@ export default function Pagination({
             type="button"
             variant="ghost"
           >
-            <span className="hidden sm:block">Next</span>
+            <span className="@lg:block hidden">Next</span>
             <ChevronRight className="size-4" />
           </SmoothButton>
         </li>

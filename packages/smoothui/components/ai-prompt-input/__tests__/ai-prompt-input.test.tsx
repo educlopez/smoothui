@@ -50,6 +50,45 @@ describe("AIPromptInput", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it("leaves Enter to the input method while composing a character", () => {
+    const onSubmit = vi.fn();
+    render(<AIPromptInput onSubmit={onSubmit} value="draft" />);
+    fireEvent.keyDown(screen.getByRole("textbox"), {
+      isComposing: true,
+      key: "Enter",
+    });
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("disables attachments, toolbar actions and stop while streaming", () => {
+    const onAction = vi.fn();
+    render(
+      <AIPromptInput
+        attachments={[{ id: "1", name: "notes.txt" }]}
+        disabled
+        onAttach={onAction}
+        onRemoveAttachment={onAction}
+        onStop={onAction}
+        state="streaming"
+        value="draft"
+      >
+        <button type="button">Model</button>
+      </AIPromptInput>,
+    );
+    expect(screen.getByRole("textbox")).toBeDisabled();
+    expect(screen.getByText("Model").closest("[inert]")).not.toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Remove notes.txt" }),
+    ).toBeDisabled();
+    for (const button of screen.getAllByRole("button")) {
+      if (!button.closest("[inert]")) {
+        expect(button).toBeDisabled();
+        fireEvent.click(button);
+      }
+    }
+    expect(onAction).not.toHaveBeenCalled();
+  });
+
   it("turns submit into stop while streaming", () => {
     const onStop = vi.fn();
     render(<AIPromptInput onStop={onStop} state="streaming" />);
@@ -78,7 +117,7 @@ describe("AIPromptInput", () => {
       <AIPromptInput
         attachments={[{ id: "a", name: "notes.pdf", size: 2048 }]}
         onRemoveAttachment={onRemoveAttachment}
-      />
+      />,
     );
 
     expect(screen.getByText("notes.pdf")).toBeInTheDocument();

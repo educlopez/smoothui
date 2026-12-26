@@ -11,14 +11,11 @@
 @source "../../../packages/smoothui/templates";
 @source "../../../packages/smoothui-utils/**/*.{js,jsx,ts,tsx}";
 
-@theme {
-  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.06);
-  --shadow-md:
-    0 2px 4px -2px rgb(0 0 0 / 0.08), 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 8px 16px -6px rgb(0 0 0 / 0.12);
-}
-
 @theme inline {
+  /* Resolve elevation at the control, including aria-pressed: and dark: variants. */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
   --font-sans: var(--font-allo), system-ui, sans-serif;
   --font-body: var(--font-allo), system-ui, sans-serif;
   --font-title: var(--font-allo), system-ui, sans-serif;
@@ -101,16 +98,6 @@
   --lines-page: url("/lines-w.png");
   /* fd-primary is the light brand pink in dark mode: pair it with dark ink. */
   --color-fd-primary-foreground: var(--color-background);
-}
-
-.shadow-sm {
-  --tw-shadow: var(--shadow-sm);
-}
-.shadow-md {
-  --tw-shadow: var(--shadow-md);
-}
-.shadow-lg {
-  --tw-shadow: var(--shadow-lg);
 }
 
 /* Site chrome. */
@@ -237,7 +224,8 @@ h1 .text-muted-foreground {
   color: var(--color-foreground);
 }
 
-article.group p {
+/* Site cards must not override a component's own text and metadata sizes. */
+article.group:not(:where([data-live-demo-preview] *, #poster-root *)) p {
   font-size: 1rem;
   line-height: 1.5rem;
 }

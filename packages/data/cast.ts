@@ -16,7 +16,7 @@ export const castPeople: CastImage[] = [
     name: "Maya Solis",
     role: "Product designer",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/maya-solis.webp",
+    src: "/examples/people/maya-solis.webp",
     tone: "light",
   },
   {
@@ -27,7 +27,7 @@ export const castPeople: CastImage[] = [
     name: "Hana Park",
     role: "Researcher",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/hana-park.webp",
+    src: "/examples/people/hana-park.webp",
     tone: "light",
   },
   {
@@ -38,7 +38,7 @@ export const castPeople: CastImage[] = [
     name: "Zara Ndiaye",
     role: "Marketing",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/zara-ndiaye.webp",
+    src: "/examples/people/zara-ndiaye.webp",
     tone: "light",
   },
   {
@@ -49,7 +49,7 @@ export const castPeople: CastImage[] = [
     name: "Luca Moretti",
     role: "Support lead",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/luca-moretti.webp",
+    src: "/examples/people/luca-moretti.webp",
     tone: "light",
   },
   {
@@ -60,7 +60,7 @@ export const castPeople: CastImage[] = [
     name: "Jun Park",
     role: "Data",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/jun-park.webp",
+    src: "/examples/people/jun-park.webp",
     tone: "light",
   },
   {
@@ -71,7 +71,7 @@ export const castPeople: CastImage[] = [
     name: "Marcus Hale",
     role: "Founder",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/marcus-hale.webp",
+    src: "/examples/people/marcus-hale.webp",
     tone: "light",
   },
   {
@@ -82,7 +82,7 @@ export const castPeople: CastImage[] = [
     name: "Meera Kapoor",
     role: "Counsel",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/meera-kapoor.webp",
+    src: "/examples/people/meera-kapoor.webp",
     tone: "light",
   },
   {
@@ -93,7 +93,7 @@ export const castPeople: CastImage[] = [
     name: "Niels Holm",
     role: "Advisor",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/niels-holm.webp",
+    src: "/examples/people/niels-holm.webp",
     tone: "light",
   },
   {
@@ -104,7 +104,7 @@ export const castPeople: CastImage[] = [
     name: "Leila Hassan",
     role: "Researcher",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/leila-hassan.webp",
+    src: "/examples/people/leila-hassan.webp",
     tone: "light",
   },
   {
@@ -115,7 +115,7 @@ export const castPeople: CastImage[] = [
     name: "Diego Ramos",
     role: "Intern",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/diego-ramos.webp",
+    src: "/examples/people/diego-ramos.webp",
     tone: "light",
   },
   {
@@ -126,7 +126,7 @@ export const castPeople: CastImage[] = [
     name: "In\u00e8s Moreau",
     role: "Ops",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/ines-moreau.webp",
+    src: "/examples/people/ines-moreau.webp",
     tone: "light",
   },
   {
@@ -137,7 +137,7 @@ export const castPeople: CastImage[] = [
     name: "Arjun Mehta",
     role: "PM",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/arjun-mehta.webp",
+    src: "/examples/people/arjun-mehta.webp",
     tone: "light",
   },
   {
@@ -148,7 +148,7 @@ export const castPeople: CastImage[] = [
     name: "Camila Duarte",
     role: "Marketing",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/camila-duarte.webp",
+    src: "/examples/people/camila-duarte.webp",
     tone: "light",
   },
   {
@@ -159,7 +159,7 @@ export const castPeople: CastImage[] = [
     name: "Sasha Kim",
     role: "Staff engineer",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/sasha-kim.webp",
+    src: "/examples/people/sasha-kim.webp",
     tone: "light",
   },
   {
@@ -170,7 +170,7 @@ export const castPeople: CastImage[] = [
     name: "Freya Lund",
     role: "Product designer",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/freya-lund.webp",
+    src: "/examples/people/freya-lund.webp",
     tone: "light",
   },
   {
@@ -181,7 +181,7 @@ export const castPeople: CastImage[] = [
     name: "Saoirse Flynn",
     role: "Marketing",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/saoirse-flynn.webp",
+    src: "/examples/people/saoirse-flynn.webp",
     tone: "light",
   },
   {
@@ -192,7 +192,7 @@ export const castPeople: CastImage[] = [
     name: "Rowan O'Brien",
     role: "Support lead",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/rowan-obrien.webp",
+    src: "/examples/people/rowan-obrien.webp",
     tone: "light",
   },
   {
@@ -203,7 +203,7 @@ export const castPeople: CastImage[] = [
     name: "Erik Lindqvist",
     role: "Sales",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/erik-lindqvist.webp",
+    src: "/examples/people/erik-lindqvist.webp",
     tone: "light",
   },
   {
@@ -214,7 +214,7 @@ export const castPeople: CastImage[] = [
     name: "Chloe Bennett",
     role: "Intern",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/chloe-bennett.webp",
+    src: "/examples/people/chloe-bennett.webp",
     tone: "light",
   },
   {
@@ -225,7 +225,7 @@ export const castPeople: CastImage[] = [
     name: "Isla Reid",
     role: "Ops",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/isla-reid.webp",
+    src: "/examples/people/isla-reid.webp",
     tone: "light",
   },
   {
@@ -236,7 +236,7 @@ export const castPeople: CastImage[] = [
     name: "Lars Bergman",
     role: "Data",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/lars-bergman.webp",
+    src: "/examples/people/lars-bergman.webp",
     tone: "light",
   },
   {
@@ -247,7 +247,7 @@ export const castPeople: CastImage[] = [
     name: "Morgan Reed",
     role: "Researcher",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/morgan-reed.webp",
+    src: "/examples/people/morgan-reed.webp",
     tone: "light",
   },
   {
@@ -258,7 +258,7 @@ export const castPeople: CastImage[] = [
     name: "Amina Osei",
     role: "Ops",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/amina-osei.webp",
+    src: "/examples/people/amina-osei.webp",
     tone: "light",
   },
   {
@@ -269,7 +269,7 @@ export const castPeople: CastImage[] = [
     name: "Malik Johnson",
     role: "PM",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/malik-johnson.webp",
+    src: "/examples/people/malik-johnson.webp",
     tone: "light",
   },
   {
@@ -280,7 +280,7 @@ export const castPeople: CastImage[] = [
     name: "Yuki Tanaka",
     role: "Advisor",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/yuki-tanaka.webp",
+    src: "/examples/people/yuki-tanaka.webp",
     tone: "light",
   },
   {
@@ -291,7 +291,7 @@ export const castPeople: CastImage[] = [
     name: "Helen Frost",
     role: "Counsel",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/helen-frost.webp",
+    src: "/examples/people/helen-frost.webp",
     tone: "light",
   },
   {
@@ -302,7 +302,7 @@ export const castPeople: CastImage[] = [
     name: "Bridget Cairns",
     role: "Founder",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/bridget-cairns.webp",
+    src: "/examples/people/bridget-cairns.webp",
     tone: "light",
   },
   {
@@ -313,7 +313,7 @@ export const castPeople: CastImage[] = [
     name: "Omar Khalil",
     role: "Sales",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/omar-khalil.webp",
+    src: "/examples/people/omar-khalil.webp",
     tone: "light",
   },
   {
@@ -324,7 +324,7 @@ export const castPeople: CastImage[] = [
     name: "Sofia Reyes",
     role: "Marketing",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/sofia-reyes.webp",
+    src: "/examples/people/sofia-reyes.webp",
     tone: "light",
   },
   {
@@ -335,7 +335,7 @@ export const castPeople: CastImage[] = [
     name: "Kai Thompson",
     role: "Support lead",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/kai-thompson.webp",
+    src: "/examples/people/kai-thompson.webp",
     tone: "light",
   },
   {
@@ -346,7 +346,7 @@ export const castPeople: CastImage[] = [
     name: "Ananya Sharma",
     role: "Intern",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/ananya-sharma.webp",
+    src: "/examples/people/ananya-sharma.webp",
     tone: "light",
   },
   {
@@ -357,7 +357,7 @@ export const castPeople: CastImage[] = [
     name: "Hiro Sato",
     role: "Advisor",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/hiro-sato.webp",
+    src: "/examples/people/hiro-sato.webp",
     tone: "light",
   },
   {
@@ -368,7 +368,7 @@ export const castPeople: CastImage[] = [
     name: "Theo Miller",
     role: "Product designer",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/theo-miller.webp",
+    src: "/examples/people/theo-miller.webp",
     tone: "light",
   },
   {
@@ -379,7 +379,7 @@ export const castPeople: CastImage[] = [
     name: "Nia Brooks",
     role: "Marketing",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/nia-brooks.webp",
+    src: "/examples/people/nia-brooks.webp",
     tone: "light",
   },
   {
@@ -390,7 +390,7 @@ export const castPeople: CastImage[] = [
     name: "Elise Carter",
     role: "PM",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/elise-carter.webp",
+    src: "/examples/people/elise-carter.webp",
     tone: "light",
   },
   {
@@ -401,7 +401,7 @@ export const castPeople: CastImage[] = [
     name: "Jordan Wells",
     role: "Staff engineer",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/jordan-wells.webp",
+    src: "/examples/people/jordan-wells.webp",
     tone: "light",
   },
   {
@@ -412,7 +412,7 @@ export const castPeople: CastImage[] = [
     name: "Graham Price",
     role: "Counsel",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/graham-price.webp",
+    src: "/examples/people/graham-price.webp",
     tone: "light",
   },
   {
@@ -423,7 +423,7 @@ export const castPeople: CastImage[] = [
     name: "Linh Nguyen",
     role: "Researcher",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/linh-nguyen.webp",
+    src: "/examples/people/linh-nguyen.webp",
     tone: "light",
   },
   {
@@ -434,7 +434,7 @@ export const castPeople: CastImage[] = [
     name: "Miguel Santos",
     role: "Intern",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/miguel-santos.webp",
+    src: "/examples/people/miguel-santos.webp",
     tone: "light",
   },
   {
@@ -445,7 +445,7 @@ export const castPeople: CastImage[] = [
     name: "Amara Cole",
     role: "Product designer",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/amara-cole.webp",
+    src: "/examples/people/amara-cole.webp",
     tone: "light",
   },
   {
@@ -456,7 +456,7 @@ export const castPeople: CastImage[] = [
     name: "Ezra Cohen",
     role: "Founder",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/ezra-cohen.webp",
+    src: "/examples/people/ezra-cohen.webp",
     tone: "light",
   },
   {
@@ -467,7 +467,7 @@ export const castPeople: CastImage[] = [
     name: "Rosa M\u00e9ndez",
     role: "Advisor",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/rosa-mendez.webp",
+    src: "/examples/people/rosa-mendez.webp",
     tone: "light",
   },
   {
@@ -478,7 +478,7 @@ export const castPeople: CastImage[] = [
     name: "Ren Okada",
     role: "Staff engineer",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/ren-okada.webp",
+    src: "/examples/people/ren-okada.webp",
     tone: "light",
   },
   {
@@ -489,7 +489,7 @@ export const castPeople: CastImage[] = [
     name: "Connor Hayes",
     role: "Sales",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/connor-hayes.webp",
+    src: "/examples/people/connor-hayes.webp",
     tone: "light",
   },
   {
@@ -500,7 +500,7 @@ export const castPeople: CastImage[] = [
     name: "Fatima Rahman",
     role: "Researcher",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/fatima-rahman.webp",
+    src: "/examples/people/fatima-rahman.webp",
     tone: "light",
   },
   {
@@ -511,7 +511,7 @@ export const castPeople: CastImage[] = [
     name: "Derrick Hayes",
     role: "Support lead",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/derrick-hayes.webp",
+    src: "/examples/people/derrick-hayes.webp",
     tone: "light",
   },
   {
@@ -522,7 +522,7 @@ export const castPeople: CastImage[] = [
     name: "Nora Blake",
     role: "Ops",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/nora-blake.webp",
+    src: "/examples/people/nora-blake.webp",
     tone: "light",
   },
   {
@@ -533,7 +533,7 @@ export const castPeople: CastImage[] = [
     name: "Tasha Greene",
     role: "Marketing",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/tasha-greene.webp",
+    src: "/examples/people/tasha-greene.webp",
     tone: "light",
   },
   {
@@ -544,7 +544,7 @@ export const castPeople: CastImage[] = [
     name: "Noah Petrov",
     role: "Intern",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/noah-petrov.webp",
+    src: "/examples/people/noah-petrov.webp",
     tone: "light",
   },
   {
@@ -555,7 +555,7 @@ export const castPeople: CastImage[] = [
     name: "Valeria Cruz",
     role: "PM",
     species: "human",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-people-v2/valeria-cruz.webp",
+    src: "/examples/people/valeria-cruz.webp",
     tone: "light",
   },
 ];
@@ -569,7 +569,7 @@ export const castAnimals: CastImage[] = [
     name: "Maple",
     role: "Support mascot",
     species: "dog",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/maple-golden.webp",
+    src: "/examples/animals/maple-golden.webp",
     tone: "light",
   },
   {
@@ -580,7 +580,7 @@ export const castAnimals: CastImage[] = [
     name: "Ink",
     role: "Ops buddy",
     species: "dog",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/ink-lab.webp",
+    src: "/examples/animals/ink-lab.webp",
     tone: "light",
   },
   {
@@ -591,7 +591,7 @@ export const castAnimals: CastImage[] = [
     name: "Biscuit",
     role: "Office pup",
     species: "dog",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/biscuit-corgi.webp",
+    src: "/examples/animals/biscuit-corgi.webp",
     tone: "light",
   },
   {
@@ -602,7 +602,7 @@ export const castAnimals: CastImage[] = [
     name: "Mango",
     role: "Product cat",
     species: "cat",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/mango-tabby.webp",
+    src: "/examples/animals/mango-tabby.webp",
     tone: "light",
   },
   {
@@ -613,7 +613,7 @@ export const castAnimals: CastImage[] = [
     name: "Mist",
     role: "Design critter",
     species: "cat",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/mist-shorthair.webp",
+    src: "/examples/animals/mist-shorthair.webp",
     tone: "light",
   },
   {
@@ -624,7 +624,7 @@ export const castAnimals: CastImage[] = [
     name: "Jack",
     role: "Office cat",
     species: "cat",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/tuxedo-jack.webp",
+    src: "/examples/animals/tuxedo-jack.webp",
     tone: "light",
   },
   {
@@ -635,7 +635,7 @@ export const castAnimals: CastImage[] = [
     name: "Bay",
     role: "Brand mare",
     species: "horse",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/bay-star.webp",
+    src: "/examples/animals/bay-star.webp",
     tone: "light",
   },
   {
@@ -646,7 +646,7 @@ export const castAnimals: CastImage[] = [
     name: "Cloud",
     role: "Pasture lead",
     species: "horse",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/cloud-mare.webp",
+    src: "/examples/animals/cloud-mare.webp",
     tone: "light",
   },
   {
@@ -657,7 +657,7 @@ export const castAnimals: CastImage[] = [
     name: "Onyx",
     role: "Studio horse",
     species: "horse",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/onyx-stallion.webp",
+    src: "/examples/animals/onyx-stallion.webp",
     tone: "light",
   },
   {
@@ -668,7 +668,7 @@ export const castAnimals: CastImage[] = [
     name: "Leaf",
     role: "Garden scout",
     species: "chameleon",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/leaf-veiled.webp",
+    src: "/examples/animals/leaf-veiled.webp",
     tone: "light",
   },
   {
@@ -679,7 +679,7 @@ export const castAnimals: CastImage[] = [
     name: "Reef",
     role: "Color QA",
     species: "chameleon",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/reef-panther.webp",
+    src: "/examples/animals/reef-panther.webp",
     tone: "light",
   },
   {
@@ -690,7 +690,7 @@ export const castAnimals: CastImage[] = [
     name: "Sun",
     role: "Habitat mascot",
     species: "chameleon",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/sun-chameleon.webp",
+    src: "/examples/animals/sun-chameleon.webp",
     tone: "light",
   },
   {
@@ -701,7 +701,7 @@ export const castAnimals: CastImage[] = [
     name: "Azure",
     role: "Aquarium lead",
     species: "fish",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/azure-betta.webp",
+    src: "/examples/animals/azure-betta.webp",
     tone: "light",
   },
   {
@@ -712,7 +712,7 @@ export const castAnimals: CastImage[] = [
     name: "Coin",
     role: "Lucky fish",
     species: "fish",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/coin-goldfish.webp",
+    src: "/examples/animals/coin-goldfish.webp",
     tone: "light",
   },
   {
@@ -723,7 +723,7 @@ export const castAnimals: CastImage[] = [
     name: "Flash",
     role: "Pond mascot",
     species: "fish",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/koi-flash.webp",
+    src: "/examples/animals/koi-flash.webp",
     tone: "light",
   },
   {
@@ -734,7 +734,7 @@ export const castAnimals: CastImage[] = [
     name: "Rio",
     role: "Community bird",
     species: "bird",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/rio-macaw.webp",
+    src: "/examples/animals/rio-macaw.webp",
     tone: "light",
   },
   {
@@ -745,7 +745,7 @@ export const castAnimals: CastImage[] = [
     name: "Pip",
     role: "Studio songbird",
     species: "bird",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/pip-canary.webp",
+    src: "/examples/animals/pip-canary.webp",
     tone: "light",
   },
   {
@@ -756,7 +756,7 @@ export const castAnimals: CastImage[] = [
     name: "Luna",
     role: "Night docs",
     species: "bird",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/troupe-animals/luna-barn.webp",
+    src: "/examples/animals/luna-barn.webp",
     tone: "light",
   },
 ];

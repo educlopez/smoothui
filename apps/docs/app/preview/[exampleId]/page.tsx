@@ -41,6 +41,8 @@ export default async function ExamplePreviewPage({
   const { exampleId } = await params;
   const { embed } = await searchParams;
   const isEmbedded = embed === "1";
+  // The dashboard brings its own main landmark and screen heading.
+  const Frame = exampleId === "dashboard-template" ? "div" : "main";
 
   try {
     const { default: Example, fullCanvas } = await import(
@@ -54,7 +56,12 @@ export default async function ExamplePreviewPage({
     }
 
     return (
-      <div
+      <Frame
+        aria-label={
+          Frame === "main"
+            ? `${exampleId.replaceAll("-", " ")} preview`
+            : undefined
+        }
         className={`flex min-h-dvh w-full items-center justify-center text-foreground ${fullCanvas ? "" : "p-4"} ${
           isEmbedded ? "bg-transparent" : "bg-background"
         }`}
@@ -65,10 +72,13 @@ export default async function ExamplePreviewPage({
           <style dangerouslySetInnerHTML={{ __html: TRANSPARENT_PAGE_CSS }} />
         )}
         <ColorSync />
+        {exampleId === "chat-template" && (
+          <h1 className="sr-only">Chat template preview</h1>
+        )}
         <ExampleStage exampleId={exampleId}>
           <Example />
         </ExampleStage>
-      </div>
+      </Frame>
     );
   } catch {
     notFound();

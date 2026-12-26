@@ -3,7 +3,7 @@
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
 import { Check, Eye, EyeOff } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { FormEvent, ReactNode, RefObject } from "react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -12,6 +12,8 @@ import {
   SPRING_DEFAULT,
   SPRING_SNAPPY,
 } from "../../lib/animation";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
+import Input from "../input";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UPPERCASE_PATTERN = /[A-Z]/;
@@ -144,7 +146,6 @@ const AuthProviderList = ({ providers }: AuthProviderListProps) => {
               {provider.icon}
             </span>
           }
-          size="lg"
           variant="outline"
         >
           Continue with {provider.label}
@@ -210,7 +211,7 @@ const AuthErrorSummary = ({
       >
         <div className="min-h-0 overflow-hidden">
           <div
-            className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-destructive text-sm"
+            className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-destructive-ink text-sm"
             ref={errorRef}
             role="alert"
             tabIndex={-1}
@@ -347,7 +348,6 @@ const AuthSubmitButton = ({
     className="mt-1 w-full overflow-hidden font-semibold text-sm"
     disabled={disabled}
     loading={status === "submitting"}
-    size="lg"
     type="submit"
     // `candy` is the house primary — it is what every CTA and footer block
     // uses. Its gradient, hairline border and text shadow also give the white
@@ -377,7 +377,7 @@ export default function AuthForm({
   footer,
   className,
 }: AuthFormProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const uid = useId();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -460,11 +460,10 @@ export default function AuthForm({
           >
             Email
           </label>
-          <input
+          <Input
             aria-describedby={fieldErrors?.email ? emailErrorId : undefined}
             aria-invalid={Boolean(fieldErrors?.email)}
             autoComplete="email"
-            className="state-transition focus-ring min-h-11 w-full rounded-lg border border-input bg-card px-3 text-base outline-none aria-invalid:border-destructive md:text-sm"
             disabled={isSubmitting || isSuccess}
             id={emailId}
             inputMode="email"
@@ -476,7 +475,7 @@ export default function AuthForm({
           />
           {fieldErrors?.email ? (
             <p
-              className="text-destructive text-sm"
+              className="text-destructive-ink text-sm"
               id={emailErrorId}
               role="alert"
             >
@@ -509,11 +508,11 @@ export default function AuthForm({
               Password
             </label>
             <div className="relative">
-              <input
+              <Input
                 aria-describedby={passwordDescribedBy}
                 aria-invalid={Boolean(fieldErrors?.password)}
                 autoComplete={isSignUp ? "new-password" : "current-password"}
-                className="state-transition focus-ring min-h-11 w-full rounded-lg border border-input bg-card px-3 pr-11 text-base outline-none focus-visible:ring-inset aria-invalid:border-destructive md:text-sm"
+                className="pr-11 focus-visible:ring-inset"
                 disabled={isSubmitting || isSuccess}
                 id={passwordId}
                 minLength={isSignUp ? 8 : undefined}
@@ -527,7 +526,7 @@ export default function AuthForm({
               <SmoothButton
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 aria-pressed={showPassword}
-                className="absolute top-1/2 right-1 -translate-y-1/2 text-muted-foreground hover:text-foreground [&_svg]:size-4"
+                className="absolute top-1/2 right-0 -translate-y-1/2 text-muted-foreground hover:text-foreground [&_svg]:size-4"
                 onClick={() => setShowPassword((value) => !value)}
                 shape="pill"
                 size="icon"
@@ -543,7 +542,7 @@ export default function AuthForm({
             </div>
             {fieldErrors?.password ? (
               <p
-                className="text-destructive text-sm"
+                className="text-destructive-ink text-sm"
                 id={passwordErrorId}
                 role="alert"
               >
@@ -589,7 +588,7 @@ export default function AuthForm({
       <p className="mt-5 text-center text-muted-foreground text-sm">
         {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
         <SmoothButton
-          className="h-auto p-0 font-medium text-brand"
+          className="h-auto p-0 font-medium text-brand-ink pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2"
           color="accent"
           onClick={() => onModeChange?.(isSignUp ? "sign-in" : "sign-up")}
           type="button"

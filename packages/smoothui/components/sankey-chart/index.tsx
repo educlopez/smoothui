@@ -13,6 +13,7 @@ import {
   type ChartPatternPreset,
   type ChartStatusProps,
   chartColorVar,
+  chartPointerExit,
   isChartColor,
   paletteColor,
   parseAspectRatio,
@@ -396,7 +397,9 @@ function SankeyChartPlot({
         svg={
           <g
             transform={`translate(${margin.left},${margin.top})`}
-            onPointerLeave={interactive ? () => setActive(null) : undefined}
+            {...chartPointerExit(
+              interactive ? () => setActive(null) : undefined,
+            )}
           >
             {svg}
           </g>
@@ -545,6 +548,19 @@ export interface SankeyNodeProps {
   showValueLabels?: boolean;
 }
 
+// In a narrow plot the middle labels can overlap an adjacent column.
+// The same details are still available in the interactive tooltip.
+function nodeLabelFits(node: SankeyLayoutNode, room: number, value: string) {
+  if (!(node.incoming.length && node.outgoing.length)) {
+    return true;
+  }
+  const width = Math.max(
+    estimateLabelWidth(node.name),
+    estimateLabelWidth(value),
+  );
+  return room >= width + (node.x1 - node.x0) + LABEL_GAP;
+}
+
 function SankeyNodeImpl({
   fill,
   lineCap = 4,
@@ -570,6 +586,11 @@ function SankeyNodeImpl({
           chart.active?.kind === "node" && chart.active.index === node.index;
         const left = node.x0 < innerWidth / 2;
         const labelX = left ? node.x0 - LABEL_GAP : node.x1 + LABEL_GAP;
+        const fitsLabel = nodeLabelFits(
+          node,
+          left ? labelX : innerWidth - labelX,
+          showValueLabels ? format.value(node.value) : "",
+        );
         const cy = nodeCenter(node);
         const h = Math.max(1, node.y1 - node.y0);
         return (
@@ -639,7 +660,7 @@ function SankeyNodeImpl({
                 ) : null}
               </g>
             ) : null}
-            {showLabels && labelOrientation !== "vertical" ? (
+            {showLabels && fitsLabel && labelOrientation !== "vertical" ? (
               <g className="text-xs">
                 <text
                   x={labelX}
@@ -945,6 +966,11 @@ function SankeyTooltipImpl({
     ? { duration: 0 }
     : { duration: motion.tooltip.duration, ease: motion.tooltip.ease };
   const isLink = active?.kind === "link";
+  // When neither side can fit the 9rem panel, center it over the plot.
+  const centerPanel = chart.width < 2 * (144 + 12);
+  if (centerPanel) {
+    left = chart.width / 2;
+  }
   return createPortal(
     <AnimatePresence>
       {content ? (
@@ -962,8 +988,13 @@ function SankeyTooltipImpl({
           transition={transition}
           className={cn(
             panelClassName,
-            "-translate-y-1/2 whitespace-nowrap",
-            isLink ? "-translate-x-1/2" : flip && "-translate-x-full",
+            "-translate-y-1/2",
+            centerPanel
+              ? "wrap-anywhere min-w-[min(9rem,100%)] max-w-[min(16rem,100%)]"
+              : "whitespace-nowrap",
+            isLink || centerPanel
+              ? "-translate-x-1/2"
+              : flip && "-translate-x-full",
           )}
         >
           {content}

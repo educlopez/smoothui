@@ -1,9 +1,14 @@
 "use client";
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
-import { getImageKitUrl } from "@smoothui/data";
 import { motion, useReducedMotion } from "motion/react";
-import { AnimatedGroup, AnimatedText, HeroHeader } from "../../shared";
+import {
+  AnimatedGroup,
+  AnimatedText,
+  HeroHeader,
+  linkButtonProps,
+  ProductPreview,
+} from "../../shared";
 
 interface HeroProductProps {
   badgeText?: string;
@@ -33,18 +38,14 @@ export function HeroProduct({
     text: "Watch Video",
     url: "#link",
   },
-  imageSrc = getImageKitUrl("/images/hero-smoothui.png", {
-    format: "auto",
-    quality: 85,
-    width: 1200,
-  }),
-  imageAlt = "SmoothUI desktop application interface",
+  imageSrc,
+  imageAlt,
 }: HeroProductProps) {
   const shouldReduceMotion = useReducedMotion();
   return (
     <div className="relative">
       <HeroHeader />
-      <main>
+      <main className="overflow-x-clip">
         <motion.section
           animate={
             shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
@@ -88,7 +89,7 @@ export function HeroProduct({
                   }
                 >
                   <a
-                    className="mx-auto flex w-fit items-center justify-center gap-2 rounded-md py-0.5 pr-3 pl-1 transition-colors duration-200 ease-out hover:bg-foreground/5"
+                    className="focus-ring state-transition mx-auto flex min-h-10 w-fit items-center justify-center gap-2 rounded-md px-3 outline-none hover:bg-muted"
                     href="/"
                   >
                     <svg
@@ -144,7 +145,7 @@ export function HeroProduct({
                   animate={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                   }
-                  className="flex items-center justify-center gap-3"
+                  className="flex flex-wrap items-center justify-center gap-3"
                   initial={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }
                   }
@@ -167,7 +168,11 @@ export function HeroProduct({
                     whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
                     whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
                   >
-                    <SmoothButton asChild size="lg" variant="candy">
+                    <SmoothButton
+                      {...linkButtonProps}
+                      size="lg"
+                      variant="candy"
+                    >
                       <a href={primaryButton.url}>
                         <span className="text-nowrap">
                           {primaryButton.text}
@@ -185,7 +190,11 @@ export function HeroProduct({
                     whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
                     whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
                   >
-                    <SmoothButton asChild size="lg" variant="outline">
+                    <SmoothButton
+                      {...linkButtonProps}
+                      size="lg"
+                      variant="outline"
+                    >
                       <a href={secondaryButton.url}>
                         <span className="text-nowrap">
                           {secondaryButton.text}
@@ -197,81 +206,15 @@ export function HeroProduct({
               </AnimatedGroup>
             </div>
 
-            {/* Image section with parallax-like animation */}
-            <motion.div
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              className="relative"
-              initial={{ opacity: 0, scale: 0.95, y: 40 }}
-              transition={{
-                delay: 0.6,
-                duration: 0.8,
-                ease: [0.25, 0.46, 0.45, 0.94],
-              }}
-            >
-              <div className="relative z-10 mx-auto max-w-5xl px-6">
-                <motion.div
-                  className="mt-12 md:mt-16"
-                  transition={{
-                    damping: 20,
-                    stiffness: 300,
-                    type: "spring" as const,
-                  }}
-                  whileHover={
-                    shouldReduceMotion
-                      ? {}
-                      : {
-                          rotateY: 2,
-                          scale: 1.02,
-                        }
-                  }
-                >
-                  <motion.div
-                    className="relative mx-auto overflow-hidden rounded-(--radius) border border-transparent bg-background shadow-black/10 shadow-lg ring-1 ring-black/10"
-                    initial={{
-                      boxShadow:
-                        "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.1)",
-                    }}
-                    transition={{
-                      duration: 0.3,
-                      ease: [0.25, 0.46, 0.45, 0.94],
-                    }}
-                    whileHover={
-                      shouldReduceMotion
-                        ? {}
-                        : {
-                            boxShadow:
-                              "0 20px 40px -10px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.1)",
-                          }
-                    }
-                  >
-                    <motion.div
-                      animate={{ scale: 1 }}
-                      initial={
-                        shouldReduceMotion ? { scale: 1 } : { scale: 1.05 }
-                      }
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0 }
-                          : {
-                              delay: 0.8,
-                              duration: 1.2,
-                              ease: [0.25, 0.46, 0.45, 0.94],
-                            }
-                      }
-                    >
-                      <img
-                        alt={imageAlt}
-                        className="h-auto w-full"
-                        draggable={false}
-                        height="1842"
-                        src={imageSrc}
-                        width="2880"
-                      />
-                    </motion.div>
-                  </motion.div>
-                </motion.div>
+            <div className="relative z-10 mx-auto mt-12 max-w-5xl px-6 md:mt-16">
+              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lg motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:pointer-fine:hover:scale-[1.02]">
+                <ProductPreview
+                  alt={imageAlt}
+                  screen="catalogue"
+                  src={imageSrc}
+                />
               </div>
-            </motion.div>
+            </div>
           </div>
         </motion.section>
       </main>

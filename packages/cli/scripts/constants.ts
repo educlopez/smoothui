@@ -59,18 +59,13 @@ export const CATEGORIES: Record<string, string[]> = {
   ],
 };
 
-export const PATH_PATTERNS = [
-  "src/components/ui",
-  "components/ui",
-  "src/components",
-  "components",
-  "app/components/ui",
-];
+export const PATH_PATTERNS = ["src/components", "components", "app/components"];
 
 export const LOCKFILES: {
   file: string;
   cmd: "bun" | "pnpm" | "yarn" | "npm";
 }[] = [
+  { cmd: "bun", file: "bun.lock" },
   { cmd: "bun", file: "bun.lockb" },
   { cmd: "pnpm", file: "pnpm-lock.yaml" },
   { cmd: "yarn", file: "yarn.lock" },

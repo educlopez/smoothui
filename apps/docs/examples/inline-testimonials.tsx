@@ -2,6 +2,7 @@
 
 import type { Testimonial } from "@repo/smoothui/components/inline-testimonials";
 import InlineTestimonials from "@repo/smoothui/components/inline-testimonials";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 
 // Three of the shared cast, so these faces and job titles match wherever else
@@ -28,7 +29,7 @@ const QUOTES = [
 const CAST = somePeople(QUOTES.length, 20);
 
 const TESTIMONIALS: Testimonial[] = CAST.map((person, index) => ({
-  avatar: `${person.avatar}?tr=w-128,h-128,f-auto`,
+  avatar: getAvatarUrl(person.avatar),
   id: person.id,
   name: person.name,
   quote: QUOTES[index].quote,

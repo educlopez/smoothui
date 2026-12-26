@@ -206,6 +206,7 @@ function ChartBrushImpl({
   ];
   const dragRef = React.useRef<{
     kind: "start" | "end" | "pan";
+    pointerId: number;
     origin: number;
     range: Range;
   } | null>(null);
@@ -259,12 +260,20 @@ function ChartBrushImpl({
     event: React.PointerEvent<HTMLElement>,
   ) => {
     event.stopPropagation();
+    if (dragRef.current || event.button !== 0) {
+      return;
+    }
     event.currentTarget.setPointerCapture?.(event.pointerId);
-    dragRef.current = { kind, origin: localX(event), range: [i0, i1] };
+    dragRef.current = {
+      kind,
+      pointerId: event.pointerId,
+      origin: localX(event),
+      range: [i0, i1],
+    };
   };
   const moveDrag = (event: React.PointerEvent<HTMLElement>) => {
     const drag = dragRef.current;
-    if (!drag) {
+    if (!drag || drag.pointerId !== event.pointerId) {
       return;
     }
     const shift = Math.round((localX(event) - drag.origin) / (pxPerRow || 1));
@@ -279,8 +288,17 @@ function ChartBrushImpl({
     }
   };
   const endDrag = (event: React.PointerEvent<HTMLElement>) => {
-    event.currentTarget.releasePointerCapture?.(event.pointerId);
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) {
+      return;
+    }
     dragRef.current = null;
+    if (event.type !== "pointerup") {
+      commit(drag.range);
+    }
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
   };
   const onTrackDown = (event: React.PointerEvent<HTMLDivElement>) => {
     // A press on the dimmed track centres the window there.
@@ -336,7 +354,7 @@ function ChartBrushImpl({
         aria-valuetext={chart.format.xLong(chart.xValues[index])}
         data-slot={`chart-brush-handle-${edge}`}
         className={cn(
-          "absolute top-1/2 flex h-6 w-3 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full border border-border bg-background shadow-sm",
+          "pointer-coarse:after:-translate-1/2 absolute top-1/2 flex h-6 w-3 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full border border-border bg-background shadow-sm pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control)",
           CHART_FOCUS_RING,
         )}
         style={{ left: x }}
@@ -345,6 +363,7 @@ function ChartBrushImpl({
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
       >
         <span
           aria-hidden="true"
@@ -389,6 +408,7 @@ function ChartBrushImpl({
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
       >
         {selectionPattern ? (
           <svg aria-hidden="true" className="absolute inset-0 size-full">
@@ -419,4 +439,4 @@ function ChartBrushImpl({
  * The brush window over a mini chart: drag the window to pan, drag a handle to resize, or focus a handle (a slider)
  * and use the arrow keys, Page Up/Down, Home and End. Usually the strip of a `ChartBrushLayout`.
  */
-export const ChartBrush = withChartRole(ChartBrushImpl, {});
+export const ChartBrush = withChartRole(ChartBrushImpl, { hasControls: true });

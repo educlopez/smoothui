@@ -1,6 +1,5 @@
-import { fireEvent } from "@testing-library/react";
 import type { Tweet } from "react-tweet/api";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { render } from "../../../test-utils/render";
 import {
@@ -80,11 +79,14 @@ describe("SmoothTweet", () => {
     expect(getByText("Ada Lovelace")).toBeInTheDocument();
     expect(getByText("@adalovelace")).toBeInTheDocument();
     expect(getByText("Hello world!")).toBeInTheDocument();
+    expect(getByText("A").closest("a")).toHaveAccessibleName(
+      "View @adalovelace profile",
+    );
   });
 
   it("positions the user info at the top when requested", () => {
     const { container } = render(
-      <SmoothTweet tweet={baseTweet} userInfoPosition="top" />
+      <SmoothTweet tweet={baseTweet} userInfoPosition="top" />,
     );
     const article = container.querySelector("article");
     expect(article?.firstElementChild).toHaveTextContent("Ada Lovelace");
@@ -99,18 +101,15 @@ describe("SmoothTweet", () => {
     expect(getByText("Hello world!")).toBeInTheDocument();
   });
 
-  it("opens the tweet URL when the external link button is clicked", () => {
-    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
-    const { getByLabelText } = render(<SmoothTweet tweet={baseTweet} />);
-
-    fireEvent.click(getByLabelText("Open tweet in new tab"));
-
-    expect(openSpy).toHaveBeenCalledWith(
+  it("offers a native external link for keyboard and touch users", () => {
+    const { getByRole } = render(<SmoothTweet tweet={baseTweet} />);
+    const link = getByRole("link", { name: "Open tweet in new tab" });
+    expect(link).toHaveAttribute(
+      "href",
       "https://x.com/adalovelace/status/1234567890",
-      "_blank",
-      "noopener,noreferrer"
     );
-    openSpy.mockRestore();
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("has no accessibility violations", async () => {

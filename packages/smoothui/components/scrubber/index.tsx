@@ -47,6 +47,7 @@ const Scrubber = ({
 }: ScrubberProps) => {
   const shouldReduceMotion = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ pointerId: number; value: number } | null>(null);
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
@@ -74,7 +75,7 @@ const Scrubber = ({
       }
       onValueChange?.(clamped);
     },
-    [step, min, max, isControlled, onValueChange]
+    [step, min, max, isControlled, onValueChange],
   );
 
   const getValueFromPointer = useCallback(
@@ -87,32 +88,44 @@ const Scrubber = ({
       const ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
       return min + ratio * range;
     },
-    [min, range, value]
+    [min, range, value],
   );
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
+      if (e.button !== 0 || !e.isPrimary || drag.current) {
+        return;
+      }
       e.preventDefault();
       trackRef.current?.setPointerCapture(e.pointerId);
+      drag.current = { pointerId: e.pointerId, value };
       setIsDragging(true);
       setValue(getValueFromPointer(e.clientX));
     },
-    [getValueFromPointer, setValue]
+    [getValueFromPointer, setValue, value],
   );
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!isDragging) {
+      if (drag.current?.pointerId !== e.pointerId) {
         return;
       }
       setValue(getValueFromPointer(e.clientX));
     },
-    [isDragging, getValueFromPointer, setValue]
+    [getValueFromPointer, setValue],
   );
 
-  const handlePointerUp = useCallback(() => {
+  const finishDrag = (event: React.PointerEvent) => {
+    const start = drag.current;
+    if (start?.pointerId !== event.pointerId) {
+      return;
+    }
+    drag.current = null;
     setIsDragging(false);
-  }, []);
+    if (event.type !== "pointerup") {
+      setValue(start.value);
+    }
+  };
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -138,7 +151,7 @@ const Scrubber = ({
       e.preventDefault();
       setValue(next);
     },
-    [value, step, min, max, setValue]
+    [value, step, min, max, setValue],
   );
 
   const springConfig = shouldReduceMotion
@@ -152,27 +165,23 @@ const Scrubber = ({
         aria-valuemax={max}
         aria-valuemin={min}
         aria-valuenow={Number(value.toFixed(decimals))}
-        className="relative cursor-pointer overflow-hidden bg-muted outline-offset-2"
+        className="focus-ring relative h-(--sui-control) cursor-pointer touch-none overflow-hidden rounded-md border border-input bg-card shadow-xs outline-none"
         onKeyDown={handleKeyDown}
+        onLostPointerCapture={finishDrag}
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
+        onPointerCancel={finishDrag}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
+        onPointerUp={finishDrag}
         ref={trackRef}
         role="slider"
-        style={{
-          borderRadius: 8,
-          height: 36,
-          touchAction: "none",
-        }}
         tabIndex={0}
       >
         {/* Fill indicator */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 bg-foreground/14"
+          className="pointer-events-none absolute inset-y-0 left-0 rounded-md bg-foreground/14"
           style={{
-            borderRadius: 8,
             transition: isDragging
               ? "none"
               : "width 150ms cubic-bezier(0.23, 1, 0.32, 1)",

@@ -116,8 +116,8 @@ const DropdownMenuContent = ({
         <motion.div
           animate={motionProps.animate}
           className={cn(
-            "overlay-surface z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-[8rem] origin-(--radix-dropdown-menu-content-transform-origin) overflow-y-auto overflow-x-hidden rounded-md border bg-popover p-1 text-popover-foreground",
-            className
+            "overlay-surface z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-[8rem] origin-(--radix-dropdown-menu-content-transform-origin) overflow-y-auto overflow-x-hidden rounded-(--sui-panel-radius) border bg-popover p-1 text-popover-foreground",
+            className,
           )}
           exit={motionProps.exit}
           initial={motionProps.initial}
@@ -145,8 +145,8 @@ const DropdownMenuItem = ({
 }) => (
   <DropdownMenuPrimitive.Item
     className={cn(
-      "data-[variant=destructive]:*:[svg]:!text-destructive relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[inset]:pl-8 data-[variant=destructive]:text-destructive data-[disabled]:opacity-50 data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
-      className
+      "data-[variant=destructive]:*:[svg]:!text-destructive relative flex pointer-coarse:min-h-(--sui-control-lg) cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[inset]:pl-8 data-[variant=destructive]:text-destructive data-[disabled]:opacity-50 data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+      className,
     )}
     data-slot="dropdown-menu-item"
     data-variant={variant}
@@ -183,7 +183,7 @@ const DropdownMenuShortcut = ({
   <span
     className={cn(
       "ml-auto text-muted-foreground text-xs tracking-widest",
-      className
+      className,
     )}
     data-slot="dropdown-menu-shortcut"
     {...props}
@@ -221,8 +221,8 @@ const DropdownMenuSubTrigger = ({
 }: ComponentProps<typeof DropdownMenuPrimitive.SubTrigger>) => (
   <DropdownMenuPrimitive.SubTrigger
     className={cn(
-      "flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[inset]:pl-8 data-[state=open]:text-accent-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
-      className
+      "flex pointer-coarse:min-h-(--sui-control-lg) cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[inset]:pl-8 data-[state=open]:text-accent-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+      className,
     )}
     data-slot="dropdown-menu-sub-trigger"
     {...props}
@@ -254,8 +254,8 @@ const DropdownMenuSubContent = ({
           <motion.div
             animate={motionProps.animate}
             className={cn(
-              "overlay-surface z-50 min-w-[8rem] origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground",
-              className
+              "overlay-surface z-50 min-w-[8rem] origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-(--sui-panel-radius) border bg-popover p-1 text-popover-foreground",
+              className,
             )}
             exit={motionProps.exit}
             initial={motionProps.initial}
@@ -311,7 +311,7 @@ export default function DropdownMenu({
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             {item.children.map((child, childIndex) =>
-              renderItem(child, childIndex)
+              renderItem(child, childIndex),
             )}
           </DropdownMenuSubContent>
         </DropdownMenuSub>

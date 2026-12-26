@@ -184,7 +184,10 @@ const TemplateContents = ({
 }: {
   registryDependencies: string[];
 }) => (
-  <aside className="mt-12 rounded-xl border bg-card p-5">
+  <aside
+    aria-label="Included components"
+    className="mt-12 rounded-xl border bg-card p-5"
+  >
     <p className="text-muted-foreground text-xs">
       Installed with it — {registryDependencies.length} components
     </p>
@@ -197,7 +200,7 @@ const TemplateContents = ({
           <li key={dependency}>
             {href ? (
               <Link
-                className={`${className} transition-colors hover:text-foreground`}
+                className={`${className} focus-ring state-transition outline-none hover:text-foreground`}
                 href={href}
               >
                 {dependency}

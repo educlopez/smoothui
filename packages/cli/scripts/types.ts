@@ -1,3 +1,7 @@
+export interface RegistryCss {
+  [selector: string]: string | RegistryCss;
+}
+
 export interface RegistryFile {
   content: string;
   path: string;
@@ -7,15 +11,22 @@ export interface RegistryFile {
 
 export interface RegistryItem {
   $schema?: string;
-  css?: Record<string, string>;
+  css?: RegistryCss;
+  cssVars?: Partial<Record<"dark" | "light" | "theme", Record<string, string>>>;
   dependencies?: string[];
   description?: string;
   devDependencies?: string[];
-  files: RegistryFile[];
+  files?: RegistryFile[];
   name: string;
   registryDependencies?: string[];
   title?: string;
-  type: "registry:ui" | "registry:style";
+  type:
+    | "registry:ui"
+    | "registry:style"
+    | "registry:theme"
+    | "registry:lib"
+    | "registry:block"
+    | "registry:component";
 }
 
 export interface Registry {
@@ -31,6 +42,7 @@ export interface TreeNode {
 
 export interface ProjectConfig {
   alias: string;
+  aliasRoot?: string;
   componentPath: string;
   packageManager: "npm" | "pnpm" | "yarn" | "bun";
 }

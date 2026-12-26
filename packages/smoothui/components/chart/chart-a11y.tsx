@@ -42,6 +42,21 @@ export function useChartMessages(): ChartMessages {
   return React.useContext(ChartMessagesContext);
 }
 
+/** A lifted finger also leaves the plot. Keep a tapped value until blur. */
+export function chartPointerExit(clear?: () => void) {
+  if (!clear) {
+    return {};
+  }
+  return {
+    onPointerCancel: clear,
+    onPointerLeave(event: React.PointerEvent) {
+      if (event.pointerType !== "touch") {
+        clear();
+      }
+    },
+  };
+}
+
 /** Visually hidden text that says what a chart shows. */
 export function ChartSummary({
   id,

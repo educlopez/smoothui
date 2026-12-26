@@ -221,7 +221,10 @@ export default function BowSlider({
   }
   return (
     <div
-      className={cn("relative w-full max-w-lg text-foreground", className)}
+      className={cn(
+        "relative w-full max-w-lg text-foreground has-disabled:opacity-50",
+        className,
+      )}
       data-bow-slider=""
     >
       <svg
@@ -284,7 +287,7 @@ export default function BowSlider({
       <input
         {...props}
         aria-label={label}
-        className="peer absolute inset-x-0 top-[calc(50%-22px)] z-10 m-0 h-11 w-full cursor-grab touch-none opacity-0 active:cursor-grabbing"
+        className="peer absolute inset-x-0 top-[calc(50%-22px)] z-10 m-0 h-11 w-full cursor-grab touch-none opacity-0 enabled:active:cursor-grabbing disabled:cursor-not-allowed"
         disabled={disabled}
         min="0"
         max="100"
@@ -315,6 +318,7 @@ export default function BowSlider({
         onPointerDown={(event) => {
           props.onPointerDown?.(event);
           if (
+            disabled ||
             event.defaultPrevented ||
             event.button !== 0 ||
             !event.isPrimary
@@ -334,21 +338,22 @@ export default function BowSlider({
         }}
         onPointerMove={(event) => {
           props.onPointerMove?.(event);
-          if (pointer.current === event.pointerId) {
+          if (!disabled && pointer.current === event.pointerId) {
             move(event.clientX, event.clientY);
           }
         }}
         onPointerUp={(event) => {
           props.onPointerUp?.(event);
           if (pointer.current === event.pointerId) {
-            settle(false);
+            settle(Boolean(disabled || event.defaultPrevented));
           }
         }}
       />
       <span
         className={cn(
           "focus-ring pointer-events-none absolute inset-x-1 top-[calc(50%-22px)] h-11 rounded-full",
-          !pointerMode && "peer-focus-visible:ring-2",
+          !pointerMode &&
+            "peer-focus-visible:ring-3 peer-focus-visible:ring-ring/80",
         )}
       />
     </div>

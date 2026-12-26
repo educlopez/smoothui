@@ -1,5 +1,8 @@
 # Media audit — what gets pulled into the repo
 
+> Historical audit. The hosting decision below was superseded on 2026-12-26.
+> Use [the current export guide](docs/contributing/media-provenance/first-party-exports.md).
+
 Every external URL referenced from demos, components and blocks, grouped by what
 it *is* and what I propose doing with it. **Review the "Proposal" column before I
 touch anything.** Written 2026-08-13.
@@ -65,7 +68,7 @@ section E that predate the `people` dictionary.
 - **Hosting: ImageKit, not the repo.** Everything goes under `smoothui/` on the
   existing account, so demos request the size they render (`?tr=w-128,f-auto`)
   and a 144-avatar library never lands in a `git clone`. Staged in
-  `.media-staging/` (gitignored); `pnpm media:upload` pushes it.
+  `.media-staging/` (gitignored). The upload command has since been retired.
 - **App icons: real macOS icons** from macosicongallery.com, reused everywhere a
   demo shows apps — the dock especially. 60 downloaded at 512px.
 - **Backgrounds and decoration:** the Super Visuals backgrounds library in Figma,
@@ -112,16 +115,15 @@ Unsplash licence permits use; hotlinking is the problem. Download and localise.
 A component library that 404s when a personal ImageKit account lapses is the
 concern here, more than the images themselves.
 
-## F — Video · 2 URLs · 2 files · **ask before localising**
+## F — Video · 1 external URL · **ask before localising**
 
 | File | URL | Note |
 |---|---|---|
 | `examples/video-ambient.tsx` | `videos.pexels.com/…/1920_1080_30fps.mp4` | 1080p30 — likely 10–20 MB |
-| `examples/video-modal.tsx` | `commondatastorage.googleapis.com/gtv-videos-bucket/…ForBiggerBlazes.mp4` | Google's public sample bucket |
 
-Localising both adds real weight to the repo and to every `git clone`. Options:
-re-encode short, small loops (say 4s, 720p, ~1 MB each); or keep these two as the
-only sanctioned remote assets. **Your call — I have not assumed either.**
+`examples/video-modal.tsx` reuses the existing `/social/cosmos-home.mp4` and
+`/social/cosmos-plate.jpg`. The Google sample returned HTTP 403. No video was
+downloaded or added to the repository.
 
 ## G — `example.com` in tests · 23 URLs · 17 files · **leave alone**
 

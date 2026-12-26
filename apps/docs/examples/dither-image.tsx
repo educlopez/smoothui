@@ -52,7 +52,7 @@ export default function DitherImageDemo() {
   return (
     <div className="relative w-full">
       <div
-        className="relative in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl overflow-hidden has-focus-visible:ring-2 has-focus-visible:ring-ring"
+        className="group/dither relative in-[#poster-root]:mx-auto in-[#poster-root]:aspect-[4/3] h-dvh in-[#poster-root]:h-auto w-full in-[#poster-root]:max-w-2xl overflow-hidden"
         ref={stage}
       >
         <DitherImage
@@ -73,7 +73,7 @@ export default function DitherImageDemo() {
         <span
           aria-hidden="true"
           style={{ left: `clamp(22px, ${split}%, 100% - 22px)` }}
-          className="pointer-events-none absolute top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-foreground shadow-sm"
+          className="pointer-events-none absolute top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-foreground shadow-sm group-has-focus-visible/dither:ring-[3px] group-has-focus-visible/dither:ring-ring/80"
         >
           <ChevronsLeftRight size={17} />
         </span>

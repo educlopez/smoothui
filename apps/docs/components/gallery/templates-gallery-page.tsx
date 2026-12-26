@@ -37,7 +37,7 @@ export const TemplatesGalleryPage = () => (
             </picture>
           ) : null}
           <div className="mx-3 mt-3 flex flex-wrap items-center justify-between gap-x-2 sm:mx-4">
-            <h3 className="font-medium text-lg tracking-tight">
+            <h2 className="font-medium text-lg tracking-tight">
               <Link
                 className="focus-ring rounded-sm outline-none after:absolute after:inset-0 hover:underline"
                 href={href}
@@ -45,7 +45,7 @@ export const TemplatesGalleryPage = () => (
               >
                 {title}
               </Link>
-            </h3>
+            </h2>
             <a
               aria-label={`Open live preview of ${title} (new tab)`}
               className="focus-ring state-transition relative inline-flex h-10 items-center gap-1.5 rounded-md px-2 font-medium text-muted-foreground text-sm outline-none hover:bg-muted hover:text-foreground"

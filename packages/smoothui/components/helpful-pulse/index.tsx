@@ -78,7 +78,7 @@ export default function HelpfulPulse({
       <p className="font-medium text-foreground text-sm" role="status">
         {sent ? "Thanks for your feedback" : "Was this helpful?"}
       </p>
-      <div className="grid min-h-12 w-full place-items-center">
+      <div className="grid min-h-12 w-full grid-cols-1 place-items-center">
         {vote === null ? (
           <motion.div
             animate={{ opacity: 1, scale: 1 }}
@@ -133,7 +133,7 @@ export default function HelpfulPulse({
         {vote !== null && !sent ? (
           <motion.form
             animate={{ opacity: 1, scale: 1 }}
-            className="flex w-full items-center gap-1 rounded-full border border-border bg-card p-0.5"
+            className="flex w-full min-w-0 items-center gap-1 rounded-full border border-border bg-card p-0.5"
             initial={reduce ? false : { opacity: 0, scale: 0.97 }}
             onSubmit={(event) => {
               event.preventDefault();
@@ -159,7 +159,7 @@ export default function HelpfulPulse({
             </button>
             <input
               aria-label="Comment"
-              className="focus-ring h-9 min-w-0 flex-1 rounded-md bg-transparent px-1 text-base outline-none md:text-sm"
+              className="focus-ring h-9 pointer-coarse:h-(--sui-control) min-w-0 flex-1 rounded-md bg-transparent px-1 text-base outline-none md:pointer-fine:text-sm"
               maxLength={500}
               onChange={(event) => setDraft(event.currentTarget.value)}
               onKeyDown={(event) => {

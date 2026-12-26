@@ -12,7 +12,7 @@ export interface ScrambleHoverProps {
 
 const CHARACTERS =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=<>?".split(
-    ""
+    "",
   );
 
 function scrambleText(original: string) {
@@ -21,7 +21,7 @@ function scrambleText(original: string) {
     .map((char) =>
       char === " "
         ? " "
-        : CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)]
+        : CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)],
     )
     .join("");
 }
@@ -35,8 +35,8 @@ const ScrambleHover: React.FC<ScrambleHoverProps> = ({
   const [display, setDisplay] = useState(children);
   const [shouldReduceMotion, setShouldReduceMotion] = useState(false);
   const [isHoverDevice, setIsHoverDevice] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");

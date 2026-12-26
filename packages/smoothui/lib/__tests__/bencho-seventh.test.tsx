@@ -279,6 +279,10 @@ describe("the seventh interaction batch", () => {
       return callbacks.length;
     });
     const mesh = render(<RippleMesh />);
+    expect(mesh.container.querySelector("output, [aria-live]")).toBeNull();
+    expect(mesh.container.querySelector("figcaption")).toHaveTextContent(
+      "Wave height 00 px",
+    );
     const line = mesh.container.querySelector("path");
     const flat = line?.getAttribute("d");
     const frame = callbacks.at(-1);

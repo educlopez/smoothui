@@ -50,14 +50,20 @@ const corners = [
 export function ClipCornersButton({
   children,
   className,
+  disabled,
+  loading,
+  style,
   type = "button",
   ...props
 }: ClipCornersButtonProps) {
   return (
     <SmoothButton
       {...props}
+      disabled={disabled}
+      loading={loading}
+      style={disabled || loading ? { clipPath: CUT, ...style } : style}
       className={cn(
-        "focus-ring group isolate min-h-12 rounded-lg border-none bg-transparent px-8 py-3 font-medium font-mono text-background text-sm hover:bg-transparent",
+        "focus-ring group isolate border-none bg-transparent px-8 font-medium font-mono text-background text-sm hover:bg-transparent disabled:bg-muted-foreground disabled:text-background disabled:ring-0",
         className,
       )}
       type={type}

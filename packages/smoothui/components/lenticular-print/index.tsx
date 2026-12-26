@@ -44,7 +44,7 @@ export default function LenticularPrint({
   return (
     <span
       className={cn(
-        "relative inline-block aspect-[3/2] w-72 max-w-full overflow-hidden rounded-2xl bg-muted shadow-md",
+        "relative inline-block aspect-[3/2] w-72 max-w-full overflow-hidden rounded-2xl bg-muted shadow-md has-disabled:opacity-50",
         className,
       )}
     >

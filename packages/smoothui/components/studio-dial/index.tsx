@@ -29,7 +29,7 @@ export default function StudioDial({
   return (
     <span
       className={cn(
-        "relative inline-block max-w-full select-none",
+        "relative inline-block max-w-full select-none has-disabled:opacity-50",
         "size-56",
         className,
       )}

@@ -176,7 +176,7 @@ export default function SocialSelector({
           <span className="font-medium text-foreground">
             <AnimatePresence initial={false}>
               <motion.a
-                className="focus-ring inline-block rounded-sm outline-none"
+                className="focus-ring inline-block rounded-sm pointer-coarse:leading-10 outline-none"
                 animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
                 href={selectedPlatform.url}
                 initial={
@@ -197,7 +197,7 @@ export default function SocialSelector({
           </span>
           <br />
           <a
-            className="focus-ring rounded-sm font-medium text-foreground outline-none"
+            className="focus-ring pointer-coarse:inline-block rounded-sm font-medium text-foreground pointer-coarse:leading-10 outline-none"
             href={selectedPlatform.url}
             rel="noopener noreferrer"
             target="_blank"

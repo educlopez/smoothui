@@ -50,7 +50,7 @@ describe("PixelBrushCanvas draw pass", () => {
   });
 
   const setup = (
-    props: Partial<Parameters<typeof PixelBrushCanvas>[0]> = {}
+    props: Partial<Parameters<typeof PixelBrushCanvas>[0]> = {},
   ) => {
     const result = render(
       <PixelBrushCanvas
@@ -58,7 +58,7 @@ describe("PixelBrushCanvas draw pass", () => {
         pixelSize={PIXEL_SIZE}
         width={GRID}
         {...props}
-      />
+      />,
     );
     const canvas = result.container.querySelector("canvas");
     if (!canvas) {
@@ -192,6 +192,9 @@ describe("PixelBrushCanvas draw pass", () => {
     const onChange = vi.fn();
     setup({ onChange });
     const surface = screen.getByRole("application");
+    expect(surface).toHaveAccessibleDescription(
+      "Use the arrow keys to move and Space to apply the selected tool.",
+    );
 
     fireEvent.keyDown(surface, { key: "ArrowRight" });
     fireEvent.keyDown(surface, { key: "ArrowDown" });
@@ -230,7 +233,7 @@ describe("PixelBrushCanvas draw pass", () => {
 
     fireEvent.keyDown(surface, { key: " " });
     expect(
-      screen.getByText(/Anchor set at column 1, row 1/)
+      screen.getByText(/Anchor set at column 1, row 1/),
     ).toBeInTheDocument();
 
     fireEvent.keyDown(surface, { key: "ArrowRight" });
@@ -292,7 +295,7 @@ describe("PixelBrushCanvas draw pass", () => {
         onChange={onChange}
         pixelSize={PIXEL_SIZE}
         width={GRID}
-      />
+      />,
     );
     fireEvent.pointerDown(canvas, at(0, 0));
 
@@ -315,7 +318,11 @@ describe("PixelBrushCanvas draw pass", () => {
   it("reallocates the buffer when the grid size changes", () => {
     const { rerender } = setup();
     rerender(
-      <PixelBrushCanvas height={GRID * 2} pixelSize={PIXEL_SIZE} width={GRID} />
+      <PixelBrushCanvas
+        height={GRID * 2}
+        pixelSize={PIXEL_SIZE}
+        width={GRID}
+      />,
     );
     expect(canvas2d.paintCount()).toBeGreaterThan(GRID * GRID);
   });

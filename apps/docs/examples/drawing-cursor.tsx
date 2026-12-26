@@ -23,7 +23,7 @@ export default function DrawingCursorDemo() {
         smoothing={0.6}
         taper
       >
-        <span className="select-none font-light text-5xl text-foreground/30 tracking-tight sm:text-7xl">
+        <span className="select-none font-light text-5xl text-muted-foreground tracking-tight sm:text-7xl">
           Ink study
         </span>
       </DrawingCursor>

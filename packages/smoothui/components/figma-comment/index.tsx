@@ -2,10 +2,10 @@
 
 import { Avatar } from "@repo/avatar";
 import { cn } from "@repo/smoothui-utils";
-import { getImageKitUrl } from "@smoothui/data";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useClickOutside } from "./use-click-outside";
 
 const [DEFAULT_AUTHOR] = somePeople(1, 11);
@@ -43,12 +43,7 @@ export interface FigmaCommentProps {
 }
 
 export default function FigmaComment({
-  avatarUrl = getImageKitUrl(DEFAULT_AUTHOR.avatar, {
-    format: "auto",
-    height: 48,
-    quality: 85,
-    width: 48,
-  }),
+  avatarUrl = getAvatarUrl(DEFAULT_AUTHOR.avatar),
   avatarAlt = DEFAULT_AUTHOR.name,
   className,
   authorName = DEFAULT_AUTHOR.name,
@@ -59,10 +54,27 @@ export default function FigmaComment({
 }: FigmaCommentProps) {
   const [isOpen, setIsOpen] = useState(false);
   const commentId = useId();
+  const anchor = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState(0);
   const contentRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [contentHeight, setContentHeight] = useState(CLOSED_SIZE);
   const shouldReduceMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    const node = anchor.current;
+    if (!(isOpen && node)) {
+      return;
+    }
+    const fit = () => {
+      const { left } = node.getBoundingClientRect();
+      const space = document.documentElement.clientWidth - left - 12;
+      setOffset(Math.max(12 - left, Math.min(0, space - width)));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [isOpen, width]);
 
   // Close comment when clicking outside
   useClickOutside(containerRef, () => {
@@ -95,13 +107,14 @@ export default function FigmaComment({
   };
 
   return (
-    <div className={cn("relative", className)}>
+    <div className={cn("relative", className)} ref={anchor}>
       <motion.div
         animate={{
           height: isOpen ? contentHeight : CLOSED_SIZE,
           width: isOpen ? width : CLOSED_SIZE,
+          x: isOpen ? offset : 0,
         }}
-        className="absolute bottom-0 left-0 overflow-hidden rounded-2xl rounded-bl-none bg-card shadow-sm ring-1 ring-border ring-inset"
+        className="absolute bottom-0 left-0 pointer-coarse:min-h-(--sui-control) pointer-coarse:min-w-(--sui-control) max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl rounded-bl-none bg-card shadow-sm ring-1 ring-border ring-inset"
         ref={containerRef}
         initial={false}
         transition={
@@ -126,7 +139,10 @@ export default function FigmaComment({
           aria-controls={isOpen ? commentId : undefined}
           aria-expanded={isOpen}
           aria-label={`Comment by ${authorName}`}
-          className="focus-ring absolute z-10 grid size-6 cursor-pointer place-items-center rounded-full outline-none"
+          className={cn(
+            "focus-ring absolute z-10 grid size-6 cursor-pointer place-items-center rounded-full outline-none pointer-coarse:after:absolute pointer-coarse:after:size-(--sui-control)",
+            !isOpen && "pointer-coarse:m-1",
+          )}
           initial={false}
           onClick={handleToggle}
           onKeyDown={(event) => {
@@ -159,7 +175,7 @@ export default function FigmaComment({
         {/* Content - always rendered but hidden when closed for measurement */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute"
+          className="pointer-events-none absolute max-w-[calc(100vw-24px)]"
           ref={contentRef}
           style={{
             left: 0,
@@ -197,7 +213,7 @@ export default function FigmaComment({
                       opacity: 1,
                     }
               }
-              className="absolute inset-0 flex flex-col items-start gap-0.5 py-3 pr-4 pl-11"
+              className="absolute inset-0 flex max-w-[calc(100vw-24px)] flex-col items-start gap-0.5 py-3 pr-4 pl-11"
               id={commentId}
               exit={
                 shouldReduceMotion

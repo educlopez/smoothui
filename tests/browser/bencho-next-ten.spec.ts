@@ -130,7 +130,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   const portrait = page.locator("[data-spectral-portrait]");
   await expect(portrait).toHaveAttribute(
     "src",
-    /troupe-people-v2\/zara-ndiaye\.webp$/,
+    /examples\/people\/zara-ndiaye\.webp$/,
   );
   await expect
     .poll(() =>
@@ -148,7 +148,7 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
   await expect(page.locator("[data-spectral-member]")).toHaveText("Jun Park");
   await expect(portrait).toHaveAttribute(
     "src",
-    /troupe-people-v2\/jun-park\.webp$/,
+    /examples\/people\/jun-park\.webp$/,
   );
   await expect(card).toHaveAttribute("data-spectral-busy", "false");
 

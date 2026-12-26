@@ -239,7 +239,7 @@ export function FormLabel({ className, children, ...props }: FormLabelProps) {
     <label
       className={cn(
         "font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-        error && "text-destructive",
+        error && "text-destructive-ink",
         className,
       )}
       data-slot="form-label"
@@ -337,7 +337,7 @@ export function FormMessage({ className, children }: FormMessageProps) {
                 animate={
                   shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                 }
-                className={cn("text-destructive text-sm", className)}
+                className={cn("text-destructive-ink text-sm", className)}
                 data-slot="form-message"
                 exit={
                   shouldReduceMotion
@@ -389,9 +389,9 @@ export function FormMessage({ className, children }: FormMessageProps) {
                     shouldReduceMotion ? DURATION_INSTANT : spring.moderate
                   }
                 >
-                  <Check className="size-3.5 text-success" />
+                  <Check className="size-3.5 text-green-ink" />
                 </motion.span>
-                <span className="text-success">Looks good</span>
+                <span className="text-green-ink">Looks good</span>
               </motion.div>
             );
           }

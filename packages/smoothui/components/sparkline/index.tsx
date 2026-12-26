@@ -10,6 +10,8 @@ import {
   chartColorAlpha,
   chartColorVar,
   linePath as chartLinePath,
+  chartMessages,
+  chartPointerExit,
   nextIndexForKey,
   resolveCurve,
   type SeriesPoint,
@@ -43,11 +45,14 @@ export type SparklinePadding =
 
 /** Strings a sparkline announces. Override any of them through `messages`. */
 export interface SparklineMessages {
+  /** Keyboard exploration instructions for a non-empty interactive chart. */
+  keyboardHint?: string;
   /** Announced as the hovered point changes, e.g. "Point 3 of 12: $4,200". */
   point: (position: number, total: number, value: string) => string;
 }
 
 export const sparklineMessages: SparklineMessages = {
+  keyboardHint: chartMessages.keyboardHint,
   point: (position, total, value) => `Point ${position} of ${total}: ${value}`,
 };
 
@@ -243,7 +248,6 @@ function SparklineBase<T>({
   const containerRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => containerRef.current as HTMLDivElement);
   const width = useSparklineWidth(containerRef, fixedWidth);
-  const shouldReduceMotion = useReducedMotion() === true;
   const motionValues = useChartMotion({
     replaceMs: dataTransitionDuration,
     revealMs: animationDuration,
@@ -318,12 +322,13 @@ function SparklineBase<T>({
           false,
         )
       : "";
-  const still = shouldReduceMotion || motionValues.reduced;
+  const still = useReducedMotion() || motionValues.reduced;
   const glide = {
     duration: hoverTransition && !still ? motionValues.tooltip.duration : 0,
     ease: motionValues.tooltip.ease,
   };
-  const reveal = animate && !still;
+  // Only the chart's hydration-safe preference may change the initial SVG.
+  const reveal = animate && !motionValues.reduced;
 
   const onPointer = (event: ReactPointerEvent<SVGSVGElement>) => {
     if (!n) {
@@ -358,6 +363,8 @@ function SparklineBase<T>({
       : "";
   const active = hovering && hovered !== null ? points[hovered] : undefined;
   const last = points.at(-1);
+  const hint = interactive && n > 0 ? strings.keyboardHint : undefined;
+  const hintId = `${id}-hint`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -366,6 +373,11 @@ function SparklineBase<T>({
       {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: role is group or img, both take aria-label. */}
       <div
         {...props}
+        aria-describedby={
+          [props["aria-describedby"], hint && hintId]
+            .filter(Boolean)
+            .join(" ") || undefined
+        }
         aria-label={props["aria-label"]}
         className={cn(
           "relative block rounded-xs",
@@ -388,7 +400,9 @@ function SparklineBase<T>({
           className="block overflow-visible"
           height={height}
           onPointerDown={interactive ? onPointer : undefined}
-          onPointerLeave={interactive ? () => setHovered(null) : undefined}
+          {...chartPointerExit(
+            interactive ? () => setHovered(null) : undefined,
+          )}
           onPointerMove={interactive ? onPointer : undefined}
           width={width}
         >
@@ -530,6 +544,11 @@ function SparklineBase<T>({
             </motion.g>
           ) : null}
         </svg>
+        {hint ? (
+          <span className="sr-only" id={hintId}>
+            {hint}
+          </span>
+        ) : null}
         {interactive ? <ChartLiveRegion>{announcement}</ChartLiveRegion> : null}
       </div>
     </MotionConfig>

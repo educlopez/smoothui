@@ -41,7 +41,7 @@ export function ExploreSections() {
         description="Primitives, components, blocks and templates. Pick where to start."
         title={
           <>
-            Browse Smooth<span className="text-brand">UI</span>
+            Browse Smooth<span className="text-brand-ink">UI</span>
           </>
         }
       />

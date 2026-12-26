@@ -65,12 +65,12 @@ import { add } from "./add.js";
 
 const item = (
   name: string,
-  options: Partial<RegistryItem> = {}
+  options: Partial<RegistryItem> = {},
 ): RegistryItem => ({ files: [], name, type: "registry:ui", ...options });
 
 const tree = (
   component: RegistryItem,
-  children: TreeNode[] = []
+  children: TreeNode[] = [],
 ): TreeNode => ({
   children,
   component,
@@ -130,23 +130,22 @@ describe("add command", () => {
       dialog,
       expect.objectContaining({ componentPath: "src/ui" }),
       false,
-      expect.any(Function)
+      expect.any(Function),
     );
     expect(mocks.installDependencies).toHaveBeenCalledWith(
       ["motion"],
       ["vitest"],
-      "pnpm"
+      "pnpm",
     );
   });
 
   it("does not confirm, write, or install after dependency resolution fails", async () => {
     mocks.resolveTree.mockRejectedValue(new Error("registry unavailable"));
 
-    await add(["dialog"], {});
-
-    expect(mocks.error).toHaveBeenCalledWith(
-      "Failed to resolve dialog: registry unavailable"
+    await expect(add(["dialog"], {})).rejects.toThrow(
+      "Failed to resolve dialog: registry unavailable",
     );
+    expect(mocks.success).not.toHaveBeenCalled();
     expect(mocks.confirm).not.toHaveBeenCalled();
     expect(mocks.writeComponent).not.toHaveBeenCalled();
     expect(mocks.installDependencies).not.toHaveBeenCalled();
@@ -162,7 +161,7 @@ describe("add command", () => {
 
       expect(mocks.done).toHaveBeenCalledWith("Installation cancelled.");
       expect(mocks.writeComponent).not.toHaveBeenCalled();
-    }
+    },
   );
 
   it("passes overwrite-all across components", async () => {
@@ -177,13 +176,13 @@ describe("add command", () => {
         _item: RegistryItem,
         _config: unknown,
         _overwriteAll: boolean,
-        promptOverwrite: (name: string) => Promise<string>
+        promptOverwrite: (name: string) => Promise<string>,
       ) => {
         if (_item.name === "first") {
           await promptOverwrite("index.tsx");
         }
         return { skipped: [], written: [] };
-      }
+      },
     );
 
     await add(["first", "second"], {});
@@ -193,7 +192,7 @@ describe("add command", () => {
       second,
       expect.any(Object),
       true,
-      expect.any(Function)
+      expect.any(Function),
     );
   });
 
@@ -227,18 +226,21 @@ describe("add command", () => {
           item("dialog", {
             dependencies: ["motion"],
             devDependencies: ["vitest"],
-          })
-        )
+          }),
+        ),
       );
       mocks.installDependencies.mockReturnValue(false);
 
-      await add(["dialog"], {});
+      await expect(add(["dialog"], {})).rejects.toThrow(
+        "dependency installation failed",
+      );
+      expect(mocks.success).not.toHaveBeenCalled();
 
       expect(mocks.bar).toHaveBeenCalledWith(runtimeCommand);
       expect(mocks.bar).toHaveBeenCalledWith(developmentCommand);
       expect(mocks.spinnerStop).toHaveBeenCalledWith(
-        "Failed to install dependencies"
+        "Failed to install dependencies",
       );
-    }
+    },
   );
 });

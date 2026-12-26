@@ -13,6 +13,7 @@ import {
   staggerDelay as cappedStagger,
   chartColorAlpha,
   chartColorVar,
+  chartPointerExit,
   nextIndexForKey,
   parseAspectRatio,
   useChartDimensions,
@@ -27,8 +28,9 @@ import {
   useFlowChartMessages,
 } from "@repo/smoothui/components/flow-chart";
 import { cn } from "@repo/smoothui-utils";
-import { motion as m, useReducedMotion } from "motion/react";
+import { motion as m } from "motion/react";
 import * as React from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 
 const FUNNEL_START = 0;
 
@@ -235,7 +237,7 @@ function FunnelChartPlot({
   const messages = useFlowChartMessages();
   const format = useChartFormat({ formatValue, locale, valueFormat });
   const motion = useChartMotion();
-  const reducedMotion = useReducedMotion() === true;
+  const reducedMotion = useHydrationSafeReducedMotion();
   const horizontal = orientation === "horizontal";
   const ratioText = aspectRatio ?? (horizontal ? "2 / 1" : "4 / 3");
   const { width, height: measuredHeight } = useChartDimensions(containerRef, {
@@ -308,15 +310,23 @@ function FunnelChartPlot({
   const innerWidth = Math.max(0, width - margin.left - margin.right);
   const innerHeight = Math.max(0, measuredHeight - margin.top - margin.bottom);
   const flowSize = horizontal ? innerWidth : innerHeight;
+  const count = data.length;
+  const segment = count
+    ? Math.max(0, (flowSize - gap * (count - 1)) / count)
+    : 0;
+  const wrapLabels =
+    horizontal &&
+    showLabels &&
+    labelLayout === "spread" &&
+    data.some(({ label }) => estimateLabelWidth(label) + 4 > segment);
+  if (wrapLabels) {
+    crossAfter += 16;
+  }
   const crossSize = Math.max(
     0,
     (horizontal ? innerHeight : innerWidth) - crossBefore - crossAfter,
   );
   const center = crossBefore + crossSize / 2;
-  const count = data.length;
-  const segment = count
-    ? Math.max(0, (flowSize - gap * (count - 1)) / count)
-    : 0;
   const maxValue = Math.max(0, ...data.map((s) => s.value));
   const ringCount = Math.max(1, Math.round(layers));
   const maxThickness = crossSize / (1 + (ringCount - 1) * HALO_STEP);
@@ -400,7 +410,14 @@ function FunnelChartPlot({
           dim,
         );
         const name = showLabels ? (
-          <span className="truncate text-muted-foreground">
+          <span
+            className={cn(
+              "text-muted-foreground",
+              wrapLabels
+                ? "wrap-anywhere line-clamp-2 max-w-full text-balance"
+                : "truncate",
+            )}
+          >
             {data[i].label}
           </span>
         ) : null;
@@ -426,6 +443,7 @@ function FunnelChartPlot({
                     className={cn(
                       common,
                       "flex-col items-center justify-center gap-0.5 text-center",
+                      wrapLabels && "justify-start pt-1",
                     )}
                     style={{
                       ...toBox(g.u0, g.u1, crossEnd, crossEnd + crossAfter),
@@ -506,7 +524,7 @@ function FunnelChartPlot({
   const svg = (
     <g
       transform={`translate(${margin.left},${margin.top})`}
-      onPointerLeave={interactive ? () => setActive(null) : undefined}
+      {...chartPointerExit(interactive ? () => setActive(null) : undefined)}
     >
       <defs>
         {data.map((stage, i) =>

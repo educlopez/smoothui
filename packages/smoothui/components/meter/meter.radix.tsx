@@ -250,7 +250,7 @@ export default function Meter({
 
   return (
     <MeterRoot
-      aria-label={label ? undefined : ariaLabel}
+      aria-label={label || ariaLabel}
       className={className}
       max={max}
       min={min}

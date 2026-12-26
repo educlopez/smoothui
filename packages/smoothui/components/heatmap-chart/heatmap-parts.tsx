@@ -189,7 +189,7 @@ function HeatmapXAxisImpl({
   const labels: { x: number; text: string; anchor: "start" | "middle" }[] = [];
   if (mode === "calendar") {
     let previousMonth: number | null = null;
-    let previousColumn = Number.NEGATIVE_INFINITY;
+    let nextLabelX = Number.NEGATIVE_INFINITY;
     columns.forEach((column, i) => {
       const dates = column.bins
         .map((b) => b.date)
@@ -199,13 +199,15 @@ function HeatmapXAxisImpl({
         return;
       }
       const month = first.getFullYear() * 12 + first.getMonth();
-      if (month !== previousMonth && i - previousColumn >= 3) {
+      if (month !== previousMonth && columnX(i) >= nextLabelX) {
+        const text = formatter.format(first);
         labels.push({
           anchor: "start",
-          text: formatter.format(first),
+          text,
           x: columnX(i),
         });
-        previousColumn = i;
+        // A three-column gap can shrink to only a few pixels on a phone.
+        nextLabelX = columnX(i) + text.length * 7 + 8;
       }
       previousMonth = month;
     });

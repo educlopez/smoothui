@@ -116,6 +116,25 @@ describe("LineChart", () => {
     expect(liveRegionText(container)).toBe("");
   });
 
+  it("keeps a tapped point readable until blur and clears a cancelled touch", () => {
+    const { container } = render(<FullChart />);
+    const plot = container.querySelector(
+      '[data-slot="chart-hit-area"]',
+    ) as Element;
+    const touch = { clientX: 0, pointerType: "touch" };
+    fireEvent.pointerDown(plot, touch);
+    fireEvent.pointerUp(plot, touch);
+    fireEvent.pointerOut(plot, touch);
+    expect(liveRegionText(container)).toContain("Users 900");
+    fireEvent.blur(
+      screen.getByRole("group", { name: "Daily users against goal" }),
+    );
+    expect(liveRegionText(container)).toBe("");
+    fireEvent.pointerDown(plot, touch);
+    fireEvent.pointerCancel(plot, touch);
+    expect(liveRegionText(container)).toBe("");
+  });
+
   it("reads a missing value as a dash", () => {
     const { container } = render(<FullChart />);
     pressKey(container, "Home");

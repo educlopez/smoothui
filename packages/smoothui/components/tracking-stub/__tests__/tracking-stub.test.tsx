@@ -114,6 +114,17 @@ describe("Tracking Stub", () => {
     );
   });
 
+  it("restores even a fully peeled stub when the system cancels the gesture", () => {
+    const { advance, onDetach, point, scene } = mount();
+    point("pointerdown", 0, 0);
+    point("pointermove", 0, -184);
+    expect(scene?.getAttribute("data-stub")).toBe("detached");
+    point("pointercancel", 0, -184);
+    advance(22);
+    expect(scene?.getAttribute("data-stub")).toBe("rest");
+    expect(onDetach).not.toHaveBeenCalled();
+  });
+
   it("falls after a pause when removed from the box while held", () => {
     const { advance, point, scene } = mount();
     point("pointerdown", 0, 0);

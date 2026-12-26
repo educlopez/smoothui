@@ -273,6 +273,19 @@ const MEASURE_BOUNDS = `(() => {
 const measure = (page: Page): Promise<PosterBounds> =>
   page.evaluate(MEASURE_BOUNDS);
 
+const measureSurface = (page: Page, selector: string): Promise<PosterBounds> =>
+  page.locator(selector).evaluate((surface) => {
+    const rect = surface.getBoundingClientRect();
+    return {
+      bottom: rect.bottom,
+      left: rect.left,
+      right: rect.right,
+      top: rect.top,
+      viewportHeight: innerHeight,
+      viewportWidth: innerWidth,
+    };
+  });
+
 const captureSlug = async (page: Page, slug: string) => {
   let response = await page.goto(
     `${BASE_URL}/blocks/preview/${slug}?poster=1`,
@@ -319,19 +332,12 @@ const captureSlug = async (page: Page, slug: string) => {
       undefined,
       { timeout: 4500 },
     );
-    interactiveBounds = await page
-      .locator("[data-invoice-flat]")
-      .evaluate((sheet) => {
-        const rect = sheet.getBoundingClientRect();
-        return {
-          bottom: rect.bottom,
-          left: rect.left,
-          right: rect.right,
-          top: rect.top,
-          viewportHeight: innerHeight,
-          viewportWidth: innerWidth,
-        };
-      });
+    interactiveBounds = await measureSurface(page, "[data-invoice-flat]");
+  }
+  if (rooted && slug === "pixel-flow-field") {
+    // The full-width canvas reforms over 1750ms; normal bounds see only the toolbar.
+    await wait(1000);
+    interactiveBounds = await measureSurface(page, "#poster-root canvas");
   }
   if (rooted && slug === "certificate-stack") {
     await page.locator('[data-certificate-state="settled"]').waitFor();

@@ -2,6 +2,7 @@
 
 import type { SocialProfile } from "@repo/smoothui/components/social-hover-card";
 import SocialHoverCard from "@repo/smoothui/components/social-hover-card";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import { useState } from "react";
 import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
@@ -9,7 +10,7 @@ import { DemoOptionButton, DemoOptionsPanel } from "./demo-options";
 const [person] = somePeople(1, 47);
 
 const PROFILE: SocialProfile = {
-  avatar: `${person.avatar}?tr=w-128,h-128,f-auto`,
+  avatar: getAvatarUrl(person.avatar),
   bio: "Building playful, accessible interfaces. Currently obsessed with spring physics and tiny delightful details.",
   handle: person.handle.replace("@", ""),
   id: person.id,

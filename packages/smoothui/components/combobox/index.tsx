@@ -19,6 +19,9 @@ import {
 } from "react";
 import SmoothButton from "../smooth-button";
 
+// A literal asChild attribute is rewritten to render by the shadcn Base installer.
+const slotProps = { asChild: true };
+
 export interface ComboboxOption {
   /** Whether the option is disabled */
   disabled?: boolean;
@@ -85,8 +88,8 @@ const PopoverContent = ({
     <PopoverPrimitive.Content
       align={align}
       className={cn(
-        "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 overlay-surface z-50 w-72 origin-(--radix-popover-content-transform-origin) rounded-md border bg-popover p-4 text-popover-foreground outline-hidden data-[state=closed]:animate-out data-[state=open]:animate-in",
-        className
+        "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 overlay-surface z-50 w-72 origin-(--radix-popover-content-transform-origin) rounded-(--sui-panel-radius) border bg-popover p-4 text-popover-foreground outline-hidden data-[state=closed]:animate-out data-[state=open]:animate-in",
+        className,
       )}
       data-slot="popover-content"
       sideOffset={sideOffset}
@@ -102,7 +105,7 @@ const Command = ({
   <CommandPrimitive
     className={cn(
       "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
-      className
+      className,
     )}
     data-slot="command"
     {...props}
@@ -114,14 +117,14 @@ const CommandInput = ({
   ...props
 }: ComponentProps<typeof CommandPrimitive.Input>) => (
   <div
-    className="flex h-9 items-center gap-2 border-b px-3"
+    className="flex h-(--sui-control) items-center gap-2 border-b px-3"
     data-slot="command-input-wrapper"
   >
     <SearchIcon className="size-4 shrink-0 opacity-50" />
     <CommandPrimitive.Input
       className={cn(
-        "flex h-9 w-full rounded-md bg-transparent py-3 text-base outline-hidden placeholder:text-muted-foreground/70 disabled:cursor-not-allowed disabled:text-muted-foreground/60 md:text-sm",
-        className
+        "flex h-full w-full rounded-md bg-transparent text-base outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:text-muted-foreground/60 md:pointer-fine:text-sm",
+        className,
       )}
       data-slot="command-input"
       {...props}
@@ -136,7 +139,7 @@ const CommandList = ({
   <CommandPrimitive.List
     className={cn(
       "max-h-[300px] min-h-[7.5rem] scroll-py-1 overflow-y-auto overflow-x-hidden",
-      className
+      className,
     )}
     data-slot="command-list"
     {...props}
@@ -160,7 +163,7 @@ const CommandGroup = ({
   <CommandPrimitive.Group
     className={cn(
       "overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:text-xs",
-      className
+      className,
     )}
     data-slot="command-group"
     {...props}
@@ -173,8 +176,8 @@ const CommandItem = ({
 }: ComponentProps<typeof CommandPrimitive.Item>) => (
   <CommandPrimitive.Item
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden data-[disabled=true]:pointer-events-none data-[selected=true]:bg-foreground/10 data-[disabled=true]:text-muted-foreground/60 data-[selected=true]:text-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
-      className
+      "relative flex pointer-coarse:min-h-(--sui-control-lg) cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden data-[disabled=true]:pointer-events-none data-[selected=true]:bg-foreground/10 data-[disabled=true]:text-muted-foreground/60 data-[selected=true]:text-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+      className,
     )}
     data-slot="command-item"
     {...props}
@@ -213,7 +216,7 @@ export default function Combobox({
   /** Prefer full option lists so a filtered/async view cannot blank the trigger. */
   const selectedLabel = (() => {
     const pools = [staticOptions, asyncOptions, displayOptions].filter(
-      (list): list is ComboboxOption[] => Boolean(list?.length)
+      (list): list is ComboboxOption[] => Boolean(list?.length),
     );
     for (const pool of pools) {
       const match = pool.find((opt) => opt.value === value);
@@ -245,7 +248,7 @@ export default function Combobox({
         }
       }, searchDebounce);
     },
-    [onSearch, searchDebounce]
+    [onSearch, searchDebounce],
   );
 
   // Load initial async options once when the popover first opens
@@ -271,7 +274,7 @@ export default function Combobox({
         clearTimeout(debounceRef.current);
       }
     },
-    []
+    [],
   );
 
   const handleSelect = (selectedValue: string) => {
@@ -291,18 +294,18 @@ export default function Combobox({
 
   return (
     <Popover onOpenChange={handleOpenChange} open={open}>
-      <PopoverTrigger asChild>
+      <PopoverTrigger {...slotProps}>
         <SmoothButton
           aria-expanded={open}
           aria-haspopup="listbox"
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
           className={cn(
-            "h-9 w-full justify-between px-3 py-2 text-left font-normal hover:text-primary-foreground",
+            "h-(--sui-control) w-full justify-between border-input bg-card px-3 text-left font-normal shadow-xs hover:text-primary-foreground [&>span]:min-w-0 [&>span]:flex-1 [&>span]:justify-between",
             !selectedLabel &&
               "text-muted-foreground hover:text-primary-foreground",
             shouldReduceMotion && "!transition-none !duration-0",
-            className
+            className,
           )}
           disabled={disabled}
           role="combobox"
@@ -312,7 +315,7 @@ export default function Combobox({
           <span
             className={cn(
               "truncate transition-colors",
-              !selectedLabel && "text-muted-foreground/70"
+              !selectedLabel && "text-muted-foreground",
             )}
           >
             {selectedLabel ?? placeholder}
@@ -325,7 +328,7 @@ export default function Combobox({
         className={cn(
           "w-[var(--radix-popover-trigger-width)] p-0",
           shouldReduceMotion && "!animate-none !transition-none !duration-0",
-          contentClassName
+          contentClassName,
         )}
       >
         <Command shouldFilter={!onSearch}>
@@ -363,7 +366,7 @@ export default function Combobox({
                     <CheckIcon
                       className={cn(
                         "size-4 shrink-0",
-                        value === option.value ? "opacity-100" : "opacity-0"
+                        value === option.value ? "opacity-100" : "opacity-0",
                       )}
                     />
                     {option.label}

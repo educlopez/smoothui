@@ -32,6 +32,9 @@ interface Line {
 }
 function serialize(svg: SVGSVGElement) {
   const clone = svg.cloneNode(true) as SVGSVGElement;
+  for (const target of clone.querySelectorAll("[data-erase-id]")) {
+    target.remove();
+  }
   clone.removeAttribute("class");
   clone.setAttribute("width", "1200");
   clone.setAttribute("height", "720");
@@ -81,7 +84,7 @@ export default function InkStudio({
     [lines, update] = useState<Line[]>([]),
     drawing = useRef(-1),
     id = useRef(0),
-    pen = useRef<HTMLSpanElement>(null);
+    penTips = useRef<(HTMLSpanElement | null)[]>([]);
   const undo = useRef<Line[][]>([]),
     redo = useRef<Line[][]>([]);
   const notify = useEffectEvent(() => {
@@ -106,18 +109,17 @@ export default function InkStudio({
   }
   function erase(e: PointerEvent<SVGSVGElement>) {
     const path = document.elementFromPoint(e.clientX, e.clientY);
-    if (
-      path &&
-      e.currentTarget.contains(path) &&
-      path.hasAttribute("data-id")
-    ) {
-      update((prev) =>
-        prev.filter((l) => String(l.id) !== path.getAttribute("data-id")),
-      );
+    if (!(path && e.currentTarget.contains(path))) {
+      return;
+    }
+    const strokeId =
+      path.getAttribute("data-id") ?? path.getAttribute("data-erase-id");
+    if (strokeId !== null) {
+      update((prev) => prev.filter((line) => String(line.id) !== strokeId));
     }
   }
   const control =
-    "focus-ring state-transition grid size-10 place-items-center rounded-lg text-foreground outline-none hover:bg-muted disabled:opacity-40 aria-pressed:bg-primary";
+    "focus-ring state-transition grid size-10 place-items-center rounded-lg text-foreground outline-none enabled:hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 aria-pressed:bg-primary";
   return (
     <div
       {...props}
@@ -130,7 +132,7 @@ export default function InkStudio({
         ref={svg}
         aria-label="Drawing area"
         role="img"
-        className="aspect-[5/3] w-full cursor-crosshair touch-none rounded-2xl border border-border bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-card bg-size-[16px_16px]"
+        className="aspect-[5/3] w-full cursor-crosshair touch-none rounded-2xl border border-border bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-card bg-size-[16px_16px]"
         viewBox="0 0 600 360"
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) {
@@ -144,8 +146,9 @@ export default function InkStudio({
             erase(e);
             return;
           }
-          const color = pen.current
-            ? getComputedStyle(pen.current).backgroundColor
+          const tip = penTips.current[ink];
+          const color = tip
+            ? getComputedStyle(tip).backgroundColor
             : "currentColor";
           update([
             ...lines,
@@ -191,6 +194,22 @@ export default function InkStudio({
             strokeOpacity={line.opacity}
           />
         ))}
+        {/* Fast touch drags can skip a fine line between pointer samples. */}
+        {ink < 0 &&
+          lines.map((line) => (
+            <path
+              key={line.id}
+              className="pointer-coarse:block hidden"
+              data-erase-id={line.id}
+              d={line.d}
+              fill="none"
+              stroke="transparent"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={18}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
       </svg>
       <div className="relative -mt-8 flex max-w-full flex-wrap justify-center rounded-3xl border border-border bg-card/95 p-1.5 shadow-lg backdrop-blur-md">
         {pens.map((token, i) => (
@@ -203,7 +222,9 @@ export default function InkStudio({
             onClick={() => set(i)}
           >
             <motion.span
-              ref={ink === i ? pen : null}
+              ref={(node) => {
+                penTips.current[i] = node;
+              }}
               className="relative block h-8 w-3.5 rounded-b-sm shadow-sm"
               style={{
                 backgroundColor: `var(--color-${token})`,

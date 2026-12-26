@@ -1,3 +1,4 @@
+import { PackageManagerIcon } from "@docs/components/package-manager-icons";
 import Image from "next/image";
 import { IconBooksFill24 } from "nucleo-core-fill-24";
 
@@ -60,18 +61,11 @@ export const PoweredBy = ({ packages }: PoweredByProps) => (
                 width={14}
               />
             ) : (
-              <Image
-                alt=""
-                className="h-3.5 w-3.5 overflow-hidden rounded-sm object-cover"
-                draggable={false}
-                height={14}
-                src={`https://img.logo.dev/npmjs.com?token=${process.env.NEXT_PUBLIC_LOGO_DEV_TOKEN}&size=14&retina=true`}
-                width={14}
-              />
+              <PackageManagerIcon id="npm" />
             )}
             {isValidUrl ? (
               <a
-                className="transition-colors hover:text-primary"
+                className="focus-ring state-transition rounded-sm outline-none hover:text-foreground"
                 href={url}
                 rel="noopener"
                 target="_blank"

@@ -20,7 +20,7 @@ describe("AICitation", () => {
 
   it("renders the pill as a real link", () => {
     render(<AICitation {...PROPS} />);
-    const link = screen.getByRole("link", { name: "1" });
+    const link = screen.getByRole("link", { name: "1: Scaling Laws" });
     expect(link).toHaveAttribute("href", PROPS.url);
     expect(link).toHaveAttribute("target", "_blank");
   });

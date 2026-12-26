@@ -52,7 +52,7 @@ const TiltCardCanvasDemo = () => {
               rect.top +
               rect.height * (CENTRE + Math.sin(turn * CROSS_RATE) * REACH),
             pointerType: "mouse",
-          })
+          }),
         );
       }
       frame = requestAnimationFrame(tick);
@@ -79,7 +79,7 @@ const TiltCardCanvasDemo = () => {
             data-tilt-depth="0.18"
             draggable={false}
             height={320}
-            src={sceneSrc(TILT_SCENE, "w-480,h-320")}
+            src={sceneSrc(TILT_SCENE)}
             width={480}
           />
           <div

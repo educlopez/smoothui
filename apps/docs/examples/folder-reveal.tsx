@@ -24,7 +24,7 @@ const FileCard = ({ lines, name, size, tint }: Omit<FileSpec, "id">) => (
         .map((width, pos) => ({ id: `${name}-line-${pos}`, width }))
         .map(({ id, width }) => (
           <div
-            className="h-[3px] rounded-full bg-foreground/15"
+            className="h-[3px] rounded-full bg-foreground/15 dark:bg-background/15"
             key={id}
             style={{ width: `${width}%` }}
           />

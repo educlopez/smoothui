@@ -14,11 +14,22 @@ SmoothUI ships complete color themes you can install in **any shadcn project** w
 
 ## Quick start
 
-Pick a palette and install it. The CLI writes every CSS variable into your global stylesheet:
+Adding a component keeps your project's theme. To match the docs' surfaces, borders, radii and shadows in both modes, install the default theme in your shadcn project:
+
+```bash
+npx shadcn@latest add https://smoothui.dev/r/theme.json
+```
+
+This changes shared variables across the application, not just SmoothUI components. It does not download the docs' font. For a different accent, install a palette instead:
 
 ```bash
 npx shadcn@latest add https://smoothui.dev/r/theme-candy.json
 ```
+
+Palettes change the accent, focus ring, charts and sidebar. The SmoothUI brand
+stays pink by default. To use the palette on brand controls too, set
+`--brand: var(--accent)` and `--on-brand: var(--accent-foreground)` in both
+`:root` and `.dark`.
 
 Available themes: `theme-candy`, `theme-indigo`, `theme-blue`, `theme-red`, `theme-orange`, `theme-green`.
 

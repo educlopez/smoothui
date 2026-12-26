@@ -130,7 +130,9 @@ export default function PixelCascade({
       setOpen(true);
       setHighlight(
         (value) =>
-          (value + (event.key === "ArrowDown" ? 1 : -1) + options.length) %
+          ((open ? value : selected) +
+            (event.key === "ArrowDown" ? 1 : -1) +
+            options.length) %
           options.length,
       );
       return;
@@ -150,14 +152,23 @@ export default function PixelCascade({
         aria-controls={id}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className="focus-ring relative z-10 flex min-h-10 w-full items-center gap-2 rounded-full border border-border bg-card px-3 text-left text-xs outline-none"
-        onClick={() => setOpen(!open)}
+        aria-label={label}
+        className="focus-ring state-transition relative z-10 flex min-h-(--sui-control) w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-card px-3 text-left text-foreground text-sm shadow-xs outline-none hover:bg-muted aria-expanded:bg-muted"
+        onBlur={() => setOpen(false)}
+        onClick={() => {
+          setHighlight(selected);
+          setOpen(!open);
+        }}
         onKeyDown={key}
         ref={trigger}
         role="combobox"
         type="button"
       >
-        <span className="text-muted-foreground">{label}</span>
+        <span
+          aria-hidden="true"
+          className="text-muted-foreground before:content-[attr(data-label)]"
+          data-label={label}
+        />
         <b className="min-w-0 flex-1 truncate font-medium">
           {options[selected]?.label}
         </b>
@@ -167,8 +178,9 @@ export default function PixelCascade({
         />
       </button>
       <div
+        aria-hidden={!open}
         aria-label={label}
-        className="absolute inset-x-0 top-[calc(100%+0.25rem)] grid rounded-lg border border-border bg-card p-1 text-card-foreground shadow-sm"
+        className="overlay-surface absolute inset-x-0 top-[calc(100%+0.25rem)] grid rounded-(--sui-panel-radius) border border-border bg-popover p-1 text-popover-foreground"
         id={id}
         inert={!open}
         ref={menu}
@@ -179,11 +191,12 @@ export default function PixelCascade({
           <div
             aria-selected={selected === index}
             className={cn(
-              "flex min-h-8 items-center justify-between rounded-md px-2.5 text-xs",
+              "flex min-h-(--sui-control) pointer-coarse:min-h-(--sui-control-lg) cursor-pointer items-center justify-between rounded-sm px-2.5 text-sm",
               highlight === index && "bg-muted",
             )}
             id={`${id}-${index}`}
             key={option.value}
+            onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
               choose(index);
               trigger.current?.focus();

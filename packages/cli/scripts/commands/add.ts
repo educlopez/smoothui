@@ -1,8 +1,8 @@
 import { confirm, isCancel, select, spinner } from "@clack/prompts";
 import { CATEGORIES } from "../constants.js";
 import { searchMultiselect } from "../prompts/search-multiselect.js";
-import type { RegistryItem } from "../types.js";
-import { active, bar, done, error, header, success } from "../utils/colors.js";
+import type { ProjectConfig, RegistryItem } from "../types.js";
+import { active, bar, done, header, success } from "../utils/colors.js";
 import { detectConfig } from "../utils/detect.js";
 import {
   buildInstallCommand,
@@ -22,9 +22,45 @@ interface AddOptions {
   path?: string;
 }
 
+const installPackages = (
+  { dependencies, devDependencies }: ReturnType<typeof collectNpmDeps>,
+  packageManager: ProjectConfig["packageManager"],
+) => {
+  const allDeps = [...dependencies, ...devDependencies];
+  if (dependencies.length > 0 || devDependencies.length > 0) {
+    const loadingSpinner = spinner();
+    loadingSpinner.start(`Installing ${allDeps.join(", ")}`);
+
+    const installed = installDependencies(
+      dependencies,
+      devDependencies,
+      packageManager,
+    );
+
+    if (installed) {
+      loadingSpinner.stop(`Installed: ${allDeps.join(", ")}`);
+    } else {
+      loadingSpinner.stop("Failed to install dependencies");
+      if (dependencies.length > 0) {
+        bar(
+          `Run manually: ${buildInstallCommand(dependencies, packageManager).join(" ")}`,
+        );
+      }
+      if (devDependencies.length > 0) {
+        bar(
+          `Run manually: ${buildInstallCommand(devDependencies, packageManager, true).join(" ")}`,
+        );
+      }
+      throw new Error(
+        "Component files written, but dependency installation failed.",
+      );
+    }
+  }
+};
+
 export async function add(
   componentNames: string[],
-  options: AddOptions
+  options: AddOptions,
 ): Promise<void> {
   header();
 
@@ -98,20 +134,21 @@ export async function add(
 
       printTree(tree);
     } catch (err) {
-      error(`Failed to resolve ${name}: ${(err as Error).message}`);
-      return;
+      throw new Error(`Failed to resolve ${name}: ${(err as Error).message}`, {
+        cause: err,
+      });
     }
   }
 
   bar();
 
   // Collect npm dependencies
-  const { dependencies, devDependencies } = collectNpmDeps(allComponents);
-  const allDeps = [...dependencies, ...devDependencies];
+  const packages = collectNpmDeps(allComponents);
 
   // Confirm installation
   const totalComponents = allComponents.length;
-  const totalDeps = dependencies.length + devDependencies.length;
+  const totalDeps =
+    packages.dependencies.length + packages.devDependencies.length;
 
   const confirmMessage =
     totalDeps > 0
@@ -156,7 +193,7 @@ export async function add(
         }
 
         return action as "overwrite" | "skip" | "all";
-      }
+      },
     );
 
     for (const file of written) {
@@ -166,38 +203,22 @@ export async function add(
     for (const file of skipped) {
       done(`Skipped: ${file}`);
     }
-  }
-
-  // Install npm dependencies
-  if (dependencies.length > 0 || devDependencies.length > 0) {
-    const loadingSpinner = spinner();
-    loadingSpinner.start(`Installing ${allDeps.join(", ")}`);
-
-    const installed = installDependencies(
-      dependencies,
-      devDependencies,
-      config.packageManager
-    );
-
-    if (installed) {
-      loadingSpinner.stop(`Installed: ${allDeps.join(", ")}`);
-    } else {
-      loadingSpinner.stop("Failed to install dependencies");
-      if (dependencies.length > 0) {
+    if (item.type === "registry:theme") {
+      for (const file of [...written, ...skipped]) {
         bar(
-          `Run manually: ${buildInstallCommand(dependencies, config.packageManager).join(" ")}`
-        );
-      }
-      if (devDependencies.length > 0) {
-        bar(
-          `Run manually: ${buildInstallCommand(devDependencies, config.packageManager, true).join(" ")}`
+          `Import ${config.componentPath}/${file} once in your Tailwind stylesheet.`,
         );
       }
     }
+    if (item.css?.['@import "@ui-sdk/core/layer.css"']) {
+      bar('Add @import "@ui-sdk/core/layer.css"; to your Tailwind stylesheet.');
+    }
   }
+
+  installPackages(packages, config.packageManager);
 
   console.log();
   success(
-    `Done! ${totalComponents} component${totalComponents > 1 ? "s" : ""} installed.`
+    `Done! ${totalComponents} component${totalComponents > 1 ? "s" : ""} installed.`,
   );
 }

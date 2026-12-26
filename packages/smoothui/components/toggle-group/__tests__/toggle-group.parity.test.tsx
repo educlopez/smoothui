@@ -46,10 +46,10 @@ describe.each(twins)("ToggleGroup (%s) parity", (_name, Root, Item) => {
         <Item disabled value="right">
           Right
         </Item>
-      </Root>
+      </Root>,
     );
     return Array.from(
-      document.querySelectorAll<HTMLElement>("[data-slot]")
+      document.querySelectorAll<HTMLElement>("[data-slot]"),
     ).filter((el) => el.tagName === "BUTTON");
   };
 
@@ -74,7 +74,7 @@ describe.each(twins)("ToggleGroup (%s) parity", (_name, Root, Item) => {
       expect(disabledTokens).toContain(token);
     }
     const classes = (on as HTMLElement).className.split(" ");
-    expect(classes).toContain("h-8");
+    expect(classes).toContain("h-[calc(var(--sui-control)-0.5rem)]");
     expect(classes).toContain("hover:bg-muted/80");
   });
 
@@ -102,7 +102,7 @@ describe.each(twins)("ToggleGroup (%s) parity", (_name, Root, Item) => {
       pointerType: "mouse",
     });
     await waitFor(() =>
-      expect((on as HTMLElement).style.transform).toContain("scale")
+      expect((on as HTMLElement).style.transform).toContain("scale"),
     );
   });
 });

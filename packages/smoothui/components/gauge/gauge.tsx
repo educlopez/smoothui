@@ -660,7 +660,7 @@ function GaugeRoot({
           labelBlock}
         <div
           ref={containerRef}
-          className={cn("relative w-full", horizontalLabel && "flex-1")}
+          className={cn("relative min-h-0 w-full", horizontalLabel && "flex-1")}
           style={{
             aspectRatio:
               isArc && heightProp === undefined

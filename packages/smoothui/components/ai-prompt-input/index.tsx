@@ -15,6 +15,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
   useCallback,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -24,6 +25,7 @@ import {
   getAIStateAccentColor,
   getAIStateMotion,
 } from "../ai-core";
+import { badgeStyles } from "../badge";
 
 const SUBMIT_ICON_SIZE = 17;
 const STOP_ICON_SIZE = 13;
@@ -53,9 +55,8 @@ export interface AIPromptAttachment {
 
 export interface AIPromptInputProps {
   /**
-   * Accessible name for the field. Without it the placeholder is the only thing
-   * naming the textarea, which is fine on its own but not when the composer is
-   * embedded in a larger surface that needs to say what the prompt is *for*.
+   * Persistent accessible name, independent of placeholder visibility.
+   * Defaults to "Prompt". Use a specific label when composing a larger surface.
    */
   "aria-label"?: string;
   /** Files already attached to the draft. */
@@ -100,7 +101,7 @@ const formatSize = (bytes: number): string => {
  * reflows mid-keystroke.
  */
 const AIPromptInput = ({
-  "aria-label": ariaLabel,
+  "aria-label": ariaLabel = "Prompt",
   attachments = [],
   children,
   className,
@@ -122,6 +123,7 @@ const AIPromptInput = ({
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const [internalValue, setInternalValue] = useState("");
   const [isFocused, setIsFocused] = useState(false);
+  const counterId = useId();
 
   const isControlled = value !== undefined;
   const draft = isControlled ? value : internalValue;
@@ -136,7 +138,7 @@ const AIPromptInput = ({
     // Collapse first, otherwise scrollHeight only ever grows.
     textarea.style.height = "auto";
     const lineHeight = Number.parseFloat(
-      getComputedStyle(textarea).lineHeight || "20"
+      getComputedStyle(textarea).lineHeight || "20",
     );
     const maxHeight = lineHeight * MAX_ROWS;
     textarea.style.height = `${Math.min(textarea.scrollHeight, maxHeight)}px`;
@@ -162,6 +164,9 @@ const AIPromptInput = ({
   };
 
   const submit = () => {
+    if (disabled) {
+      return;
+    }
     if (isStreaming) {
       onStop?.();
       return;
@@ -178,7 +183,11 @@ const AIPromptInput = ({
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     // Enter sends, Shift+Enter breaks the line — the convention every chat UI
     // has trained users on.
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey &&
+      !event.nativeEvent.isComposing
+    ) {
       event.preventDefault();
       submit();
     }
@@ -192,10 +201,11 @@ const AIPromptInput = ({
   return (
     <motion.div
       className={cn(
-        "relative w-full rounded-2xl border bg-background",
-        isFocused ? "border-foreground/40" : "border-border",
-        disabled && "opacity-60",
-        className
+        "state-transition relative w-full rounded-md border bg-card shadow-xs",
+        isFocused ? "focus-ring-within border-ring" : "border-input",
+        disabled &&
+          "cursor-not-allowed border-foreground/20 bg-muted text-muted-foreground",
+        className,
       )}
       layout={shouldReduceMotion ? false : "position"}
       style={
@@ -203,7 +213,7 @@ const AIPromptInput = ({
           // The accent ring is the only place status shows here: a composer that
           // changes shape per state would fight the text the user is writing.
           boxShadow:
-            state === "error" || state === "done"
+            !isFocused && (state === "error" || state === "done")
               ? `0 0 0 1px ${accentColor}`
               : undefined,
         } as MotionStyle
@@ -235,11 +245,15 @@ const AIPromptInput = ({
             }
           >
             <div className="min-h-0 overflow-hidden">
-              <ul className="flex list-none flex-wrap gap-2 px-3 pt-3">
+              <ul className="flex list-none flex-wrap gap-1.5 pointer-coarse:gap-y-[calc(var(--sui-control)-var(--sui-badge))] px-3 pt-3 pointer-coarse:pb-2.5">
                 {attachments.map((attachment, index) => (
                   <motion.li
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/50 py-1 pr-1 pl-2 text-xs"
+                    className={cn(
+                      badgeStyles(),
+                      "max-w-full",
+                      onRemoveAttachment && "pr-0",
+                    )}
                     exit={
                       shouldReduceMotion
                         ? { opacity: 0, transition: { duration: 0 } }
@@ -261,7 +275,9 @@ const AIPromptInput = ({
                           }
                     }
                   >
-                    <span className="max-w-40 truncate">{attachment.name}</span>
+                    <span className="min-w-0 max-w-40 truncate">
+                      {attachment.name}
+                    </span>
                     {attachment.size !== undefined && (
                       <span className="text-muted-foreground">
                         {formatSize(attachment.size)}
@@ -270,7 +286,8 @@ const AIPromptInput = ({
                     {onRemoveAttachment ? (
                       <SmoothButton
                         aria-label={`Remove ${attachment.name}`}
-                        className="size-6 text-muted-foreground"
+                        disabled={disabled}
+                        className="after:-translate-1/2 relative -my-1 size-6 rounded-full text-muted-foreground after:absolute after:top-1/2 after:left-1/2 after:size-6 pointer-coarse:after:size-(--sui-control)"
                         onClick={() => onRemoveAttachment(attachment.id)}
                         size="icon-sm"
                         type="button"
@@ -288,8 +305,10 @@ const AIPromptInput = ({
       </AnimatePresence>
 
       <textarea
+        aria-describedby={counterVisible ? counterId : undefined}
+        aria-invalid={overLimit || undefined}
         aria-label={ariaLabel}
-        className="max-h-64 w-full resize-none bg-transparent px-4 pt-3 pb-2 text-base placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:text-sm"
+        className="max-h-64 w-full resize-none rounded-md bg-transparent px-3 pt-2 pb-2 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:placeholder:text-muted-foreground/70 md:pointer-fine:text-sm forced-colors:focus-visible:outline-auto"
         disabled={disabled}
         onBlur={() => setIsFocused(false)}
         onChange={handleChange}
@@ -316,17 +335,22 @@ const AIPromptInput = ({
               <Paperclip aria-hidden="true" size={16} />
             </SmoothButton>
           ) : null}
-          {children}
+          {children ? (
+            <div className="contents" inert={disabled}>
+              {children}
+            </div>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-2">
           <AnimatePresence initial={false}>
             {counterVisible ? (
               <motion.span
+                id={counterId}
                 animate={{ opacity: 1, y: 0 }}
                 className={cn(
                   "text-xs tabular-nums",
-                  overLimit ? "text-destructive" : "text-muted-foreground"
+                  overLimit ? "text-destructive-ink" : "text-muted-foreground",
                 )}
                 exit={
                   shouldReduceMotion
@@ -342,7 +366,13 @@ const AIPromptInput = ({
                   shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
                 }
               >
-                {draft.length}/{maxLength}
+                <span aria-hidden="true">
+                  {draft.length}/{maxLength}
+                </span>
+                <span className="sr-only">
+                  {draft.length} of {maxLength} characters
+                  {overLimit ? ", over limit" : ""}
+                </span>
               </motion.span>
             ) : null}
           </AnimatePresence>
@@ -378,10 +408,10 @@ const AIPromptSubmit = ({
   <motion.button
     aria-label={isStreaming ? "Stop generating" : "Send message"}
     className={cn(
-      "flex size-9 items-center justify-center rounded-xl",
+      "focus-ring state-transition relative flex size-(--sui-control-sm) items-center justify-center rounded-md outline-none pointer-coarse:after:absolute pointer-coarse:after:size-(--sui-control)",
       disabled
-        ? "bg-muted text-muted-foreground"
-        : "bg-foreground text-background"
+        ? "cursor-not-allowed bg-muted text-muted-foreground"
+        : "cursor-pointer bg-foreground text-background",
     )}
     disabled={disabled}
     onClick={onClick}

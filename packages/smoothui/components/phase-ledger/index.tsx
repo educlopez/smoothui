@@ -283,7 +283,7 @@ export default function PhaseLedger({
         </svg>
         {item ? (
           <div
-            className="overlay-surface pointer-events-none absolute top-0 z-10 rounded-lg bg-popover p-2 text-popover-foreground text-xs"
+            className="overlay-surface pointer-events-none absolute top-0 z-10 rounded-md bg-popover p-2 text-popover-foreground text-xs"
             role="status"
             style={{
               left: `${(tooltipX / chartWidth) * 100}%`,

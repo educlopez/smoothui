@@ -63,16 +63,26 @@ export default function StretchStepper({
     }
   };
   const down = (event: PointerEvent<HTMLButtonElement>, dir: number) => {
-    if (event.button !== 0) {
+    if (event.currentTarget.disabled || event.button !== 0) {
       return;
     }
     event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     setSide(dir);
     moveX(dir * 42);
-    change(current.current + dir);
+    const step = () => {
+      change(current.current + dir);
+      if (dir < 0 ? current.current <= min : current.current >= max) {
+        stop();
+        return false;
+      }
+      return true;
+    };
+    if (!step()) {
+      return;
+    }
     delay.current = setTimeout(() => {
-      repeat.current = setInterval(() => change(current.current + dir), 94);
+      repeat.current = setInterval(step, 94);
     }, 340);
   };
   const up = () => {
@@ -123,7 +133,8 @@ export default function StretchStepper({
         return (
           <button
             aria-label={dir < 0 ? "Decrease" : "Increase"}
-            className="focus-ring relative grid size-11 touch-none place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground"
+            className="focus-ring state-transition relative grid size-11 cursor-pointer touch-none place-items-center rounded-full text-muted-foreground outline-none enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={dir < 0 ? value <= min : value >= max}
             key={dir}
             onClick={(event) => {
               if (event.detail === 0) {

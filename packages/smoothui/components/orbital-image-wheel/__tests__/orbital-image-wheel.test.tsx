@@ -36,13 +36,13 @@ const stubTiming = () => {
       const id = nextFrameId++;
       scheduled.set(id, cb);
       return id;
-    })
+    }),
   );
   vi.stubGlobal(
     "cancelAnimationFrame",
     vi.fn((id: number) => {
       scheduled.delete(id);
-    })
+    }),
   );
   vi.spyOn(performance, "now").mockImplementation(() => currentTime);
 };
@@ -88,7 +88,7 @@ describe("OrbitalImageWheel", () => {
 
   it("renders with auto-rotate disabled and face-outward enabled", () => {
     const { container } = render(
-      <OrbitalImageWheel autoRotate={false} faceOutward items={items} />
+      <OrbitalImageWheel autoRotate={false} faceOutward items={items} />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -96,7 +96,7 @@ describe("OrbitalImageWheel", () => {
   it("steps one item at a time with the Arrow keys", () => {
     const onRotationChange = vi.fn();
     render(
-      <OrbitalImageWheel items={items} onRotationChange={onRotationChange} />
+      <OrbitalImageWheel items={items} onRotationChange={onRotationChange} />,
     );
     const wheel = screen.getByRole("application");
 
@@ -116,11 +116,16 @@ describe("OrbitalImageWheel", () => {
   it("rotates immediately while dragging and keeps moving via momentum after release", () => {
     const onRotationChange = vi.fn();
     render(
-      <OrbitalImageWheel items={items} onRotationChange={onRotationChange} />
+      <OrbitalImageWheel items={items} onRotationChange={onRotationChange} />,
     );
     const wheel = screen.getByRole("application");
 
-    fireEvent.pointerDown(wheel, { clientX: 100, pointerId: 1 });
+    fireEvent.pointerDown(wheel, {
+      button: 0,
+      clientX: 100,
+      isPrimary: true,
+      pointerId: 1,
+    });
     currentTime = 16;
     fireEvent.pointerMove(wheel, { clientX: 140, pointerId: 1 });
 
@@ -144,11 +149,16 @@ describe("OrbitalImageWheel", () => {
         items={items}
         onRotationChange={onRotationChange}
         snap
-      />
+      />,
     );
     const wheel = screen.getByRole("application");
 
-    fireEvent.pointerDown(wheel, { clientX: 0, pointerId: 1 });
+    fireEvent.pointerDown(wheel, {
+      button: 0,
+      clientX: 0,
+      isPrimary: true,
+      pointerId: 1,
+    });
     currentTime = 16;
     fireEvent.pointerMove(wheel, { clientX: 50, pointerId: 1 });
     fireEvent.pointerUp(wheel, { pointerId: 1 });
@@ -171,7 +181,7 @@ describe("OrbitalImageWheel", () => {
         autoRotateSpeed={360}
         items={items}
         onRotationChange={onRotationChange}
-      />
+      />,
     );
     const wheel = screen.getByRole("application");
 
@@ -190,7 +200,7 @@ describe("OrbitalImageWheel", () => {
     fireEvent.pointerLeave(wheel);
     advanceFrames(3);
     expect(onRotationChange.mock.calls.length).toBeGreaterThan(
-      callsWhilePaused
+      callsWhilePaused,
     );
   });
 
@@ -202,7 +212,7 @@ describe("OrbitalImageWheel", () => {
         autoRotateSpeed={360}
         items={items}
         onRotationChange={onRotationChange}
-      />
+      />,
     );
     const wheel = screen.getByRole("application");
 
@@ -214,7 +224,7 @@ describe("OrbitalImageWheel", () => {
     fireEvent.blur(wheel);
     advanceFrames(3);
     expect(onRotationChange.mock.calls.length).toBeGreaterThan(
-      callsWhilePaused
+      callsWhilePaused,
     );
   });
 
@@ -226,7 +236,7 @@ describe("OrbitalImageWheel", () => {
         autoRotateSpeed={360}
         items={items}
         onRotationChange={onRotationChange}
-      />
+      />,
     );
 
     advanceFrames(2);
@@ -252,7 +262,7 @@ describe("OrbitalImageWheel", () => {
     });
     advanceFrames(3);
     expect(onRotationChange.mock.calls.length).toBeGreaterThan(
-      callsWhilePaused
+      callsWhilePaused,
     );
   });
 
@@ -263,7 +273,7 @@ describe("OrbitalImageWheel", () => {
         items={items}
         onRotationChange={onRotationChange}
         rotation={0}
-      />
+      />,
     );
     const wheel = screen.getByRole("application");
 
@@ -275,7 +285,7 @@ describe("OrbitalImageWheel", () => {
     expect(onRotationChange).toHaveBeenLastCalledWith(240);
     expect(screen.getByLabelText("First")).toHaveAttribute(
       "aria-current",
-      "true"
+      "true",
     );
 
     rerender(
@@ -283,12 +293,12 @@ describe("OrbitalImageWheel", () => {
         items={items}
         onRotationChange={onRotationChange}
         rotation={240}
-      />
+      />,
     );
     // At 240deg, item position 1 ("Second") sits at the top of the circle.
     expect(screen.getByLabelText("Second")).toHaveAttribute(
       "aria-current",
-      "true"
+      "true",
     );
   });
 });
@@ -296,7 +306,7 @@ describe("OrbitalImageWheel", () => {
 describe("OrbitalImageWheel accessibility", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <OrbitalImageWheel autoRotate={false} items={items} />
+      <OrbitalImageWheel autoRotate={false} items={items} />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

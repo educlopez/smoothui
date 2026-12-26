@@ -1,6 +1,7 @@
 "use client";
 
 import AIApproval from "@repo/smoothui/components/ai-approval";
+import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { useState } from "react";
 
 const Example = () => {
@@ -32,13 +33,16 @@ const Example = () => {
         question="Clear the staging table before the import?"
       />
 
-      <button
-        className="w-fit rounded-full border border-border px-3 py-1.5 text-muted-foreground text-xs transition-colors hover:text-foreground"
+      <SmoothButton
+        className="w-fit"
+        shape="pill"
+        size="xs"
+        variant="outline"
         onClick={() => setRunId((current) => current + 1)}
         type="button"
       >
         Ask again
-      </button>
+      </SmoothButton>
     </div>
   );
 };

@@ -245,7 +245,13 @@ export default function SoftDock({
           transition={transition}
           type="button"
         >
-          <span aria-hidden="true" className="relative">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "state-transition relative grid size-8 place-items-center rounded-full",
+              picked === item.id && at !== i && "bg-foreground text-background",
+            )}
+          >
             {item.icon}
           </span>
         </motion.button>

@@ -17,8 +17,8 @@ const SizesDemo = () => (
   <div className="flex flex-wrap items-center gap-3 p-8">
     <Badge size="sm">Small</Badge>
     <Badge>Medium</Badge>
-    <Badge size="sm" variant="outline">
-      v2.1
+    <Badge size="control" variant="outline">
+      Control
     </Badge>
   </div>
 );

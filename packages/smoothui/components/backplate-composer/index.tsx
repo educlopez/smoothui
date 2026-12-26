@@ -6,6 +6,7 @@ import {
   AnimatePresence,
   animate,
   motion,
+  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useTransform,
@@ -23,7 +24,6 @@ export interface BackplateComposerProps {
   providers?: ReactNode;
 }
 
-const TRAY_DEPTH = 32;
 const HANDOFF = { duration: 0.4, ease: EASE_IN_OUT };
 const LABEL = {
   enter: { filter: "blur(2.5px)", opacity: 0, y: 1.5 },
@@ -44,7 +44,8 @@ export default function BackplateComposer({
   const [connected, setConnected] = useState(false);
   const [approval, setApproval] = useState(true);
   const progress = useMotionValue(0);
-  const composerY = useTransform(progress, [0.2, 0.82], [0, TRAY_DEPTH]);
+  const reveal = useTransform(progress, [0.2, 0.82], [0, 1]);
+  const composerY = useMotionTemplate`translateY(calc(var(--tray-depth) * ${reveal}))`;
   const trayOpacity = useTransform(progress, [0, 0.5, 1], [1, 0.84, 1]);
   const appsOpacity = useTransform(progress, [0, 0.42], [1, 0]);
   const appsY = useTransform(progress, [0, 0.45], [0, -6]);
@@ -92,7 +93,10 @@ export default function BackplateComposer({
 
   return (
     <div
-      className={cn("relative isolate w-full max-w-[25rem] pb-8", className)}
+      className={cn(
+        "relative isolate w-full max-w-[25rem] pb-(--tray-depth) [--tray-depth:2rem] pointer-coarse:[--tray-depth:var(--sui-control)]",
+        className,
+      )}
       data-backplate-composer=""
     >
       <motion.div
@@ -102,7 +106,7 @@ export default function BackplateComposer({
         style={{ opacity: trayOpacity }}
       />
       <motion.button
-        className="focus-ring group absolute inset-x-1 top-0 flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-left text-muted-foreground text-xs outline-none enabled:hover:text-foreground"
+        className="focus-ring group absolute inset-x-1 top-0 flex h-(--tray-depth) items-center gap-1.5 rounded-xl px-2.5 text-left text-muted-foreground text-xs outline-none focus-visible:ring-inset enabled:hover:text-foreground"
         data-composer-project=""
         disabled={!(connected && onPickProject)}
         inert={!connected}
@@ -134,7 +138,7 @@ export default function BackplateComposer({
         </span>
       </motion.button>
       <motion.button
-        className="focus-ring state-transition absolute inset-x-1 bottom-0 flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-left text-muted-foreground text-xs outline-none hover:text-foreground"
+        className="focus-ring state-transition absolute inset-x-1 bottom-0 flex h-(--tray-depth) items-center gap-1.5 rounded-xl px-2.5 text-left text-muted-foreground text-xs outline-none hover:text-foreground focus-visible:ring-inset"
         data-composer-apps=""
         inert={connected}
         onClick={(event) => connect(event.detail === 0)}
@@ -145,13 +149,13 @@ export default function BackplateComposer({
         <span data-composer-label="">Connect apps</span>
       </motion.button>
       <motion.div
-        className="relative z-10 rounded-2xl border border-border bg-card p-2 text-foreground"
+        className="relative z-10 rounded-md border border-input bg-card p-2 text-foreground shadow-xs"
         data-composer-body=""
-        style={{ y: composerY }}
+        style={{ transform: composerY }}
       >
         <textarea
           aria-label="Message"
-          className="focus-ring block min-h-14 w-full resize-none rounded-md bg-transparent px-2 py-1 text-base outline-none md:text-sm"
+          className="focus-ring block min-h-14 w-full resize-none rounded-sm bg-transparent px-1 py-0 text-base outline-none placeholder:text-muted-foreground md:pointer-fine:text-sm"
           placeholder="Start by typing…"
           ref={input}
         />
@@ -160,7 +164,7 @@ export default function BackplateComposer({
             <button
               type="button"
               aria-label="Add attachments"
-              className="focus-ring state-transition grid size-8 place-items-center rounded-lg outline-none hover:bg-muted"
+              className="focus-ring state-transition grid pointer-coarse:size-(--sui-control) size-8 place-items-center rounded-lg outline-none hover:bg-muted"
               onClick={onAttach}
             >
               <Plus aria-hidden="true" className="size-4" />
@@ -174,7 +178,7 @@ export default function BackplateComposer({
               setApproval(!approval);
               onApprovalChange?.(!approval);
             }}
-            className="focus-ring state-transition relative grid min-h-8 max-w-full items-center rounded-lg px-2 text-left text-xs outline-none"
+            className="focus-ring state-transition relative grid min-h-8 pointer-coarse:min-h-(--sui-control) max-w-full items-center rounded-lg px-2 text-left text-xs outline-none"
           >
             <motion.span
               aria-hidden="true"
@@ -194,7 +198,7 @@ export default function BackplateComposer({
                   animate={LABEL.rest}
                   className={cn(
                     "col-start-1 row-start-1 flex items-center gap-1.5 whitespace-nowrap",
-                    approval ? "text-muted-foreground" : "text-destructive",
+                    approval ? "text-muted-foreground" : "text-destructive-ink",
                   )}
                   data-composer-label=""
                   exit={reduced ? LABEL.rest : LABEL.exit}

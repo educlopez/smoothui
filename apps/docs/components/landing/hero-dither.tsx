@@ -88,7 +88,7 @@ const loadImage = (src: string) => {
   }
   const image = new Image();
   image.decoding = "async";
-  // Remote scenes (ImageKit) need CORS for WebGL texImage2D.
+  // Remote scenes need CORS for WebGL texImage2D.
   if (REMOTE_URL_REGEX.test(src)) {
     image.crossOrigin = "anonymous";
   }

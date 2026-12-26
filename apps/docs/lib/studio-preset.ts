@@ -63,7 +63,7 @@ export const shiftLightness = (color: string, delta: number): string => {
   }
   const lightness = Math.min(
     1,
-    Math.max(0, Number.parseFloat(match[1]) + delta / 100)
+    Math.max(0, Number.parseFloat(match[1]) + delta / 100),
   );
   return `oklch(${Number(lightness.toFixed(3))} ${match[2]} ${match[3]})`;
 };
@@ -83,7 +83,7 @@ const tintColor = (color: string, tint: TintId): string => {
 
 export const tintScale = (
   scale: Record<string, string>,
-  tint: TintId
+  tint: TintId,
 ): Record<string, string> => {
   const next: Record<string, string> = {};
   for (const [stop, value] of Object.entries(scale)) {
@@ -111,7 +111,7 @@ export const encodeStudioPreset = (state: StudioPresetState): string =>
   ].join(".");
 
 export const decodeStudioPreset = (
-  code: string
+  code: string,
 ): StudioPresetState | undefined => {
   const [version, palette, radius, accent, font, tint] = code.split(".");
   if (version !== CODE_VERSION) {
@@ -164,7 +164,7 @@ const SECONDARY_KEYS = ["chart-2"];
 
 export const applyAccent = (
   vars: Record<string, string>,
-  delta: number
+  delta: number,
 ): Record<string, string> => {
   if (delta === 0) {
     return vars;
@@ -181,10 +181,10 @@ export const applyAccent = (
 const applyTintToVars = (
   vars: Record<string, string>,
   scale: Record<string, string>,
-  tinted: Record<string, string>
+  tinted: Record<string, string>,
 ): Record<string, string> => {
   const byValue = new Map(
-    Object.entries(scale).map(([stop, value]) => [value, tinted[stop]])
+    Object.entries(scale).map(([stop, value]) => [value, tinted[stop]]),
   );
   const next: Record<string, string> = {};
   for (const [key, value] of Object.entries(vars)) {
@@ -194,7 +194,7 @@ const applyTintToVars = (
 };
 
 export const buildStudioCssVars = (
-  state: StudioPresetState
+  state: StudioPresetState,
 ): RegistryItem["cssVars"] | undefined => {
   const theme = getTheme(`theme-${state.palette}`);
   if (!(theme?.cssVars?.light && theme.cssVars.dark)) {
@@ -204,16 +204,16 @@ export const buildStudioCssVars = (
   const darkTinted = tintScale(DARK_SCALE, state.tint);
   const light = applyAccent(
     applyTintToVars(theme.cssVars.light, LIGHT_SCALE, lightTinted),
-    state.accent
+    state.accent,
   );
   const dark = applyAccent(
     applyTintToVars(theme.cssVars.dark, DARK_SCALE, darkTinted),
-    state.accent
+    state.accent,
   );
   return {
     dark,
     light: { ...light, radius: `${state.radius / PX_PER_REM}rem` },
-    theme: { "font-sans": fontStack(state.font) },
+    theme: { ...theme.cssVars.theme, "font-sans": fontStack(state.font) },
   };
 };
 

@@ -10,7 +10,7 @@ export default function BlogLayout({
 }) {
   return (
     <div className="relative isolate bg-background transition">
-      <main className="relative min-h-screen w-full overflow-y-auto">
+      <div className="relative min-h-screen w-full overflow-y-auto">
         <BlurMagic
           background="var(--color-background)"
           blur="4px"
@@ -28,7 +28,7 @@ export default function BlogLayout({
           side="bottom"
         />
         <BlogFloatNav />
-      </main>
+      </div>
       <Footer />
     </div>
   );

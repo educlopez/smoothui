@@ -2,8 +2,10 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useState } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
+import Badge, { badgeStyles } from "../badge";
 
 export interface ProductCardProps {
   badge?: string;
@@ -181,7 +183,7 @@ export default function ProductCard({
   onWishlist,
   className,
 }: ProductCardProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const [isHoverDevice, setIsHoverDevice] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -266,7 +268,8 @@ export default function ProductCard({
                 : { opacity: 1, transform: "scale(1)" }
             }
             className={cn(
-              "absolute top-3 left-3 rounded-full px-2.5 py-1 font-semibold text-xs shadow-sm",
+              badgeStyles(),
+              "absolute top-3 left-3 max-w-[calc(100%-1.5rem)] overflow-hidden",
               (() => {
                 const normalized = badge.toLowerCase();
                 if (normalized === "sale") {
@@ -334,9 +337,9 @@ export default function ProductCard({
                 {currency}
                 {originalPrice}
               </span>
-              <span className="rounded-md bg-destructive/10 px-1.5 py-0.5 font-semibold text-destructive text-xs">
+              <Badge className="bg-destructive/10 text-destructive-ink">
                 -{discountPercent}%
-              </span>
+              </Badge>
             </>
           ) : null}
         </div>

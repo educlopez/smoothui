@@ -198,6 +198,7 @@ const DurationPicker = ({
   const segmentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const dragStateRef = useRef<{
     index: number;
+    pointerId: number;
     startX: number;
     startValue: number;
   } | null>(null);
@@ -356,6 +357,7 @@ const DurationPicker = ({
       event.currentTarget.setPointerCapture(event.pointerId);
       dragStateRef.current = {
         index,
+        pointerId: event.pointerId,
         startValue: value,
         startX: event.clientX,
       };
@@ -367,7 +369,7 @@ const DurationPicker = ({
   const handlePointerMove = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       const drag = dragStateRef.current;
-      if (!drag) {
+      if (!drag || drag.pointerId !== event.pointerId) {
         return;
       }
       const divisor = UNIT_DIVISOR[sortedUnits[drag.index]];
@@ -379,18 +381,22 @@ const DurationPicker = ({
     [sortedUnits, step, setTotal],
   );
 
-  const handlePointerUp = useCallback(() => {
+  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) {
+      return;
+    }
+    if (event.type !== "pointerup" && value !== drag.startValue) {
+      setTotal(drag.startValue);
+    }
     dragStateRef.current = null;
     setDraggingIndex(null);
-  }, []);
+  };
 
   return (
-    <div className={cn("inline-flex flex-col gap-2", className)}>
+    <div className={cn("inline-flex flex-col gap-1.5", className)}>
       {label ? (
-        <span
-          className="font-medium text-muted-foreground text-xs"
-          id={labelId}
-        >
+        <span className="font-medium text-sm" id={labelId}>
           {label}
         </span>
       ) : null}
@@ -398,8 +404,9 @@ const DurationPicker = ({
         aria-label={label ? undefined : "Duration"}
         aria-labelledby={label ? labelId : undefined}
         className={cn(
-          "inline-flex items-center gap-0.5 rounded-lg border border-input bg-card p-1",
-          disabled && "opacity-50",
+          "inline-flex h-(--sui-control) items-stretch gap-0.5 rounded-md border border-input bg-card px-1 text-foreground shadow-xs",
+          disabled &&
+            "cursor-not-allowed border-foreground/20 bg-muted text-muted-foreground",
         )}
         role="group"
       >
@@ -409,7 +416,10 @@ const DurationPicker = ({
           return (
             <span className="flex items-center" key={unit}>
               {index > 0 && (
-                <span aria-hidden="true" className="mx-0.5 text-foreground/40">
+                <span
+                  aria-hidden="true"
+                  className="mx-0.5 text-muted-foreground"
+                >
                   :
                 </span>
               )}
@@ -421,7 +431,7 @@ const DurationPicker = ({
                 aria-valuenow={values[index]}
                 aria-valuetext={pluralize(values[index], unit)}
                 className={cn(
-                  "state-transition focus-ring relative flex min-h-10 min-w-10 select-none items-center justify-center rounded-md px-1 font-medium text-foreground text-lg tabular-nums outline-none focus-visible:ring-inset",
+                  "state-transition focus-ring relative flex h-full min-w-(--sui-control) select-none items-center justify-center rounded-sm px-1 font-medium text-sm tabular-nums outline-none after:absolute after:inset-x-0 after:top-1/2 after:h-(--sui-control) after:-translate-y-1/2 focus-visible:ring-inset",
                   scrub &&
                     !disabled &&
                     "cursor-ew-resize touch-pan-y hover:bg-muted",

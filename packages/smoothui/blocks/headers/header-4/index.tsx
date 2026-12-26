@@ -93,7 +93,7 @@ export function HeroGrid({ hoverColors }: HeroGridProps) {
                 className="mb-6 text-pretty font-bold text-2xl tracking-tight lg:text-5xl"
               >
                 Build your next project with{" "}
-                <span className="text-brand">SmoothUI</span>
+                <span className="text-brand-ink">SmoothUI</span>
               </AnimatedText>
               <AnimatedText
                 as="p"

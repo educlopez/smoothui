@@ -32,7 +32,7 @@ function landscapeSrc(id: string) {
   if (!(asset && landscapes.some((entry) => entry.id === id))) {
     throw new Error(`FeatureCardHover requires a catalog landscape: ${id}`);
   }
-  return sceneSrc(asset.id, "w-800");
+  return sceneSrc(asset.id);
 }
 
 export function FeatureCardHover({

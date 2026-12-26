@@ -199,6 +199,7 @@ export default function JobListingComponent({
             >
               <div className="relative flex w-full items-center gap-4">
                 <motion.div
+                  aria-hidden="true"
                   layoutId={
                     shouldReduceMotion
                       ? undefined
@@ -312,6 +313,7 @@ export default function JobListingComponent({
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
             >
               <motion.span
+                aria-hidden="true"
                 layoutId={
                   shouldReduceMotion
                     ? undefined
@@ -327,11 +329,10 @@ export default function JobListingComponent({
               <span className="flex w-full min-w-0 flex-col items-start justify-between gap-0.5">
                 <span className="font-medium text-foreground">
                   {role.company}
-                </span>
+                </span>{" "}
                 <span className="text-muted-foreground text-xs">
                   {role.title} / {role.salary}
-                </span>
-
+                </span>{" "}
                 <span className="flex min-w-0 flex-row flex-wrap gap-2 text-muted-foreground text-xs">
                   {role.remote === "Yes" && ` ${role.location} `}
                   {role.remote === "No" && ` ${role.location} `}

@@ -26,7 +26,7 @@ const demoCards: Card[] = INVITES.map((invite, index) => ({
   },
   content: EVENT_DESCRIPTIONS[index],
   id: invite.id,
-  image: inviteImage(invite.scene, 600, 800),
+  image: inviteImage(invite.scene),
   title: invite.title,
 }));
 

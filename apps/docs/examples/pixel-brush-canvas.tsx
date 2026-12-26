@@ -2,6 +2,7 @@
 
 import type { PixelBrushCanvasHandle } from "@repo/smoothui/components/pixel-brush-canvas";
 import PixelBrushCanvas from "@repo/smoothui/components/pixel-brush-canvas";
+import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { useRef } from "react";
 
 export default function PixelBrushCanvasDemo() {
@@ -17,20 +18,20 @@ export default function PixelBrushCanvasDemo() {
         width={16}
       />
       <div className="flex gap-2">
-        <button
-          className="rounded-md border border-border px-3 py-1.5 font-medium text-sm hover:bg-muted"
+        <SmoothButton
+          variant="outline"
           onClick={() => canvasRef.current?.undo()}
           type="button"
         >
           Undo
-        </button>
-        <button
-          className="rounded-md border border-border px-3 py-1.5 font-medium text-sm hover:bg-muted"
+        </SmoothButton>
+        <SmoothButton
+          variant="outline"
           onClick={() => canvasRef.current?.clear()}
           type="button"
         >
           Clear
-        </button>
+        </SmoothButton>
       </div>
     </div>
   );

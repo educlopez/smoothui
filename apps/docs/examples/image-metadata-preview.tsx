@@ -13,7 +13,7 @@ const Example = () => (
       alt={METADATA_SCENE.alt}
       description={METADATA_DESCRIPTION}
       filename={`${METADATA_SCENE.id}.webp`}
-      imageSrc={`${METADATA_SCENE.src}?tr=w-800,f-auto`}
+      imageSrc={METADATA_SCENE.src}
       metadata={METADATA_DETAILS}
     />
   </div>

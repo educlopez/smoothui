@@ -281,6 +281,7 @@ describe("LineSparkline", () => {
     );
     const group = screen.getByRole("group");
     expect(group).not.toHaveAttribute("tabindex");
+    expect(group).not.toHaveAttribute("aria-describedby");
     fireEvent.keyDown(group, { key: "ArrowRight" });
     pointerAt(svgOf(group), 10);
     expect(group).not.toHaveAttribute("data-hovered-index");
@@ -288,13 +289,20 @@ describe("LineSparkline", () => {
     rerender(
       <LineSparkline
         aria-label="One"
+        aria-describedby="sales-summary"
         data={[{ day: "Mon", value: 5 }]}
         dataKey="value"
+        messages={{ keyboardHint: "Explore points with the arrow keys." }}
         width={50}
       />,
     );
     fireEvent.keyDown(group, { key: "ArrowRight" });
     expect(screen.getByText("Point 1 of 1: 5")).toBeInTheDocument();
+    const hint = screen.getByText("Explore points with the arrow keys.");
+    expect(group).toHaveAttribute(
+      "aria-describedby",
+      `sales-summary ${hint.id}`,
+    );
 
     rerender(
       <LineSparkline

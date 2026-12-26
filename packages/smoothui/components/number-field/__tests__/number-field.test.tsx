@@ -7,7 +7,7 @@ import RadixNumberField from "../number-field.radix";
 describe("NumberField", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <NumberField defaultValue={4} label="Quantity" />
+      <NumberField defaultValue={4} label="Quantity" />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -16,13 +16,19 @@ describe("NumberField", () => {
   it("renders labelled input", () => {
     render(<NumberField defaultValue={2} label="Seats" />);
     expect(screen.getByLabelText("Seats")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Increment" }),
+    ).toHaveAccessibleDescription("Seats");
+    expect(
+      screen.getByRole("button", { name: "Decrement" }),
+    ).toHaveAccessibleDescription("Seats");
   });
 });
 
 describe("NumberField (Radix-parity twin)", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <RadixNumberField defaultValue={4} label="Quantity" />
+      <RadixNumberField defaultValue={4} label="Quantity" />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

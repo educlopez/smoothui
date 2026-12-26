@@ -266,7 +266,7 @@ const UnlockFaceId = ({
         clearTimeout(timeoutRef.current);
       }
     },
-    []
+    [],
   );
 
   const beginScan = useCallback(() => {
@@ -364,10 +364,10 @@ const UnlockFaceId = ({
         aria-live="polite"
         className={cn(
           "text-center font-medium text-sm transition-colors duration-200",
-          status === "error" && "text-destructive",
-          status === "success" && "text-green",
+          status === "error" && "text-destructive-ink",
+          status === "success" && "text-green-ink",
           (status === "idle" || status === "scanning") &&
-            "text-muted-foreground"
+            "text-muted-foreground",
         )}
         id={statusMessageId}
         role="status"

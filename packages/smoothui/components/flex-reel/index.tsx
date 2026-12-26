@@ -10,11 +10,12 @@ export type FlexReelProps = ComponentPropsWithRef<"div"> & {
   onSelection?: (index: number) => void;
 };
 const wrap = (n: number, count: number) => ((n % count) + count) % count;
+const FLAT = 0.32;
 // The whole strip shares one projection. The same horizontal coordinate
 // always maps to the same height, even at the seam between two posters.
 export function ribbonHeight(x: number, width: number, height: number) {
   const edge = Math.min(1, Math.abs((x / Math.max(1, width)) * 2 - 1));
-  const bend = Math.max(0, (edge - 0.32) / 0.68);
+  const bend = Math.max(0, (edge - FLAT) / (1 - FLAT));
   return height * (0.46 + 0.51 * bend ** 2.45);
 }
 
@@ -24,7 +25,7 @@ export function ribbonSourceX(x: number, width: number) {
   const half = width / 2;
   const normalized = (x - half) / Math.max(1, half);
   const side = Math.abs(normalized);
-  const bend = Math.max(0, (side - 0.32) / 0.68);
+  const bend = Math.max(0, (side - FLAT) / (1 - FLAT));
   return x + Math.sign(normalized) * half * 0.19 * bend ** 2.7;
 }
 
@@ -69,9 +70,14 @@ function paintRibbon(
   const sourceY = (image.naturalHeight - cropHeight) / 2;
   const start = ribbonDisplayX(left, width);
   const stop = ribbonDisplayX(left + span, width);
-  for (let x = Math.floor(start); x < stop; x += 1) {
+  // Both projections are constant-scale in the center. Sample it in one
+  // draw instead of submitting hundreds of identical slices to Safari.
+  const flatStart = Math.ceil((width * (1 - FLAT)) / 2);
+  const flatEnd = width - flatStart;
+  for (let x = Math.floor(start); x < stop;) {
     const from = Math.max(x, start);
-    const to = Math.min(x + 1.25, stop);
+    x = x >= flatStart && x < flatEnd ? flatEnd : x + 1;
+    const to = Math.min(x + 0.25, stop);
     if (to <= from) {
       continue;
     }
@@ -147,7 +153,16 @@ export default function FlexReel({
     const context = reduced ? null : surface?.getContext("2d");
     let width = 0;
     let height = 0;
+    let ratio = 0;
+    let pending: number | undefined;
+    const cancelPaint = () => {
+      if (pending !== undefined) {
+        cancelAnimationFrame(pending);
+        pending = undefined;
+      }
+    };
     const paint = () => {
+      cancelPaint();
       if (!width) {
         return;
       }
@@ -186,19 +201,35 @@ export default function FlexReel({
       }
       root.toggleAttribute("data-ribbon-ready", painted);
     };
+    // Load and pointer events can arrive faster than Safari can paint.
+    const schedulePaint = () => {
+      pending ??= requestAnimationFrame(paint);
+    };
     const measure = () => {
-      width = root.clientWidth;
-      height = root.clientHeight;
-      moved.step = cards[0].offsetWidth;
+      const nextWidth = root.clientWidth;
+      const nextHeight = root.clientHeight;
+      const step = cards[0].offsetWidth;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (
+        width === nextWidth &&
+        height === nextHeight &&
+        moved.step === step &&
+        ratio === dpr
+      ) {
+        return;
+      }
+      width = nextWidth;
+      height = nextHeight;
+      moved.step = step;
+      ratio = dpr;
       if (surface && context) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         surface.width = width * dpr;
         surface.height = height * dpr;
         context.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       paint();
     };
-    repaint.current = paint;
+    repaint.current = reduced ? paint : schedulePaint;
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(root);
@@ -214,7 +245,7 @@ export default function FlexReel({
       gsap.killTweensOf(moved);
       moved.position += event.deltaX / moved.step;
       if (!reduced) {
-        paint();
+        schedulePaint();
       }
       clearTimeout(wheel.current);
       wheel.current = window.setTimeout(
@@ -223,13 +254,14 @@ export default function FlexReel({
       );
     }
     root.addEventListener("wheel", scroll, { passive: false });
-    root.addEventListener("load", paint, true);
+    root.addEventListener("load", schedulePaint, true);
     return () => {
+      cancelPaint();
       clearTimeout(wheel.current);
       observer.disconnect();
       root.removeEventListener("wheel", scroll);
       gsap.killTweensOf(moved);
-      root.removeEventListener("load", paint, true);
+      root.removeEventListener("load", schedulePaint, true);
       root.removeAttribute("data-ribbon-ready");
     };
   }, [n, total, reduced, moved]);

@@ -178,7 +178,7 @@ div.reading-veil {
 
 .docs-type {
   --docs-panel-inset: 0.25rem;
-  --docs-panel-radius: var(--radius);
+  --docs-panel-radius: var(--sui-panel-radius);
   --docs-control-radius: calc(
     var(--docs-panel-radius) - var(--docs-panel-inset)
   );
@@ -300,6 +300,9 @@ div.reading-veil {
   background: var(--docs-panel-fill, var(--color-card));
   border: 1px solid var(--color-border);
   border-radius: var(--docs-panel-radius, var(--radius));
+}
+
+.docs-panel:not(:focus-visible, :focus-within) {
   box-shadow: none;
 }
 
@@ -465,15 +468,19 @@ div.reading-veil {
   outline-offset: -1px;
 }
 
-.docs-type
-  .prose
-  :where(h2, h3):focus-within
+.prose
+  :where(h2, h3, h4, h5, h6):focus-within
   > button[aria-label="Copy Anchor Link"] {
   opacity: 1;
 }
 
 .docs-type
-  :where(.docs-layout-search, #nd-toc a, .docs-sidebar a):focus-visible {
+  :where(
+    .docs-layout-search,
+    #nd-toc a,
+    [data-toc-popover] button,
+    .docs-sidebar a
+  ):focus-visible {
   outline: 2px solid var(--color-ring);
   outline-offset: -2px;
 }

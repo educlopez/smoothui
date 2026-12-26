@@ -11,6 +11,7 @@ import { Eye, Package, User } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { EASE_OUT } from "../../lib/animation";
+import Input from "../input/input.ui-sdk";
 
 export interface UserData {
   avatar: string;
@@ -74,14 +75,11 @@ export default function UserAccountAvatar({
   const renderEditProfile = () => (
     <form className="flex flex-col gap-3 p-4" onSubmit={handleProfileSave}>
       <div className="flex flex-col gap-1.5">
-        <label
-          className="font-medium text-muted-foreground text-xs"
-          htmlFor="name"
-        >
+        <label className="font-medium text-sm" htmlFor="name">
           Name
         </label>
-        <input
-          className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+        <Input
+          autoComplete="name"
           defaultValue={userData.name}
           id="name"
           name="name"
@@ -90,18 +88,16 @@ export default function UserAccountAvatar({
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <label
-          className="font-medium text-muted-foreground text-xs"
-          htmlFor="email"
-        >
+        <label className="font-medium text-sm" htmlFor="email">
           Email
         </label>
-        <input
-          className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+        <Input
+          autoComplete="email"
           defaultValue={userData.email}
           id="email"
           name="email"
           placeholder="Enter your email"
+          required
           type="email"
         />
       </div>
@@ -153,7 +149,7 @@ export default function UserAccountAvatar({
                   }}
                   className={cn(
                     "h-full origin-left rounded-full",
-                    getStatusColor(order.status)
+                    getStatusColor(order.status),
                   )}
                   initial={shouldReduceMotion ? false : { scaleX: 0 }}
                   transition={
@@ -199,7 +195,7 @@ export default function UserAccountAvatar({
           >
             <img
               alt="User Avatar"
-              className="rounded-full"
+              className="size-12 rounded-full object-cover"
               draggable={false}
               height={48}
               src={userData.avatar}
@@ -209,7 +205,7 @@ export default function UserAccountAvatar({
         }
       />
       <PopoverContent
-        className="overlay-surface z-50 w-64 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground"
+        className="overlay-surface z-50 w-64 overflow-hidden rounded-(--sui-panel-radius) border border-border bg-popover text-popover-foreground"
         initialFocus="none"
         inline={inline}
         sideOffset={8}
@@ -225,7 +221,7 @@ export default function UserAccountAvatar({
                 "h-auto w-full justify-start rounded-lg px-3 py-2.5 font-medium",
                 activeSection === "profile"
                   ? "bg-primary text-primary-foreground hover:bg-primary"
-                  : "text-foreground"
+                  : "text-foreground",
               )}
               onClick={() => {
                 handleSectionClick("profile");
@@ -288,7 +284,7 @@ export default function UserAccountAvatar({
                 "h-auto w-full justify-start rounded-lg px-3 py-2.5 font-medium",
                 activeSection === "orders"
                   ? "bg-primary text-primary-foreground hover:bg-primary"
-                  : "text-foreground"
+                  : "text-foreground",
               )}
               onClick={() => {
                 handleSectionClick("orders");

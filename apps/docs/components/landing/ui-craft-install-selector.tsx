@@ -71,6 +71,8 @@ export function UiCraftInstallSelector({
   const play = useInterfaceSound();
   const [methodId, setMethodId] = useState<InstallMethodId>(defaultMethod);
   const [copied, setCopied] = useState(false);
+  const [scrollable, setScrollable] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const ghostRef = useRef<HTMLSpanElement>(null);
   const wrapRef = useRef<HTMLSpanElement>(null);
 
@@ -85,20 +87,25 @@ export function UiCraftInstallSelector({
     }
     const sizeToCommand = () => {
       wrapper.style.width = `${ghost.offsetWidth}px`;
+      setScrollable(ghost.offsetWidth > wrapper.clientWidth);
     };
     const observer = new ResizeObserver(sizeToCommand);
     observer.observe(ghost);
+    observer.observe(wrapper);
     sizeToCommand();
     return () => observer.disconnect();
   }, []);
 
   const copy = async () => {
+    setCopyFailed(false);
     try {
       await navigator.clipboard.writeText(method.command);
       setCopied(true);
       play("success");
       setTimeout(() => setCopied(false), 1600);
     } catch {
+      setCopied(false);
+      setCopyFailed(true);
       play("error");
     }
   };
@@ -107,7 +114,7 @@ export function UiCraftInstallSelector({
     <div className={cn("flex flex-col items-center gap-2", className)}>
       <div className="inline-flex max-w-full items-center gap-1 rounded-xl border border-border bg-muted/60 py-1.5 pr-1 pl-1.5 shadow-[0_1px_2px_oklch(0%_0_0/0.08)] backdrop-blur-md">
         <DropdownMenu>
-          <DropdownMenuTrigger className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1 font-medium text-foreground text-sm transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <DropdownMenuTrigger className="focus-ring state-transition inline-flex pointer-coarse:min-h-10 pointer-coarse:min-w-10 shrink-0 items-center gap-1.5 rounded-lg px-2 py-1 font-medium text-foreground text-sm outline-none hover:bg-muted/60">
             <MethodIcon className="text-muted-foreground" icon={method.Icon} />
             <span className="max-sm:sr-only">{method.label}</span>
             <IconChevronDownFill24
@@ -127,7 +134,11 @@ export function UiCraftInstallSelector({
                 <DropdownMenuItem
                   className="gap-2 rounded-lg px-2 py-1.5 font-medium text-[13px]"
                   key={item.id}
-                  onSelect={() => setMethodId(item.id)}
+                  onSelect={() => {
+                    setMethodId(item.id);
+                    setCopied(false);
+                    setCopyFailed(false);
+                  }}
                 >
                   <MethodIcon
                     className="text-muted-foreground"
@@ -182,14 +193,18 @@ export function UiCraftInstallSelector({
           >
             {method.command}
           </span>
-          <code className="block max-w-full overflow-x-auto whitespace-nowrap font-mono text-foreground text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <code
+            className="focus-ring block max-w-full overflow-x-auto whitespace-nowrap rounded-sm font-mono text-foreground text-sm outline-none [scrollbar-width:none] focus-visible:ring-inset [&::-webkit-scrollbar]:hidden"
+            key={method.id}
+            tabIndex={scrollable ? 0 : undefined}
+          >
             {method.command}
           </code>
         </span>
 
         <button
           aria-label="Copy install command"
-          className="group relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group focus-ring state-transition relative flex pointer-coarse:size-10 size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-muted/60 hover:text-foreground"
           data-sui-sound="off"
           onClick={copy}
           type="button"
@@ -212,7 +227,10 @@ export function UiCraftInstallSelector({
                     : { damping: 28, stiffness: 500, type: "spring" }
                 }
               >
-                <IconCheckFill24 className="size-4 text-brand-lighter" />
+                <IconCheckFill24
+                  aria-hidden
+                  className="size-4 text-brand-ink"
+                />
               </motion.span>
             ) : (
               <motion.span
@@ -229,12 +247,18 @@ export function UiCraftInstallSelector({
               </motion.span>
             )}
           </AnimatePresence>
-          <span aria-live="polite" className="sr-only">
-            {copied ? "Copied to clipboard" : ""}
-          </span>
         </button>
       </div>
 
+      <span
+        className={copyFailed ? "text-destructive text-sm" : "sr-only"}
+        role="status"
+      >
+        {copyFailed
+          ? "Copy failed. Select the command to copy it manually."
+          : null}
+        {copied ? "Copied to clipboard" : null}
+      </span>
       {"followUp" in method && method.followUp ? (
         <p className="font-mono text-muted-foreground text-xs">
           {method.followUp}

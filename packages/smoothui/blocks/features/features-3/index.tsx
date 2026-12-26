@@ -1,8 +1,8 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { getImageKitUrl } from "@smoothui/data";
 import { motion, useReducedMotion } from "motion/react";
+import { ProductPreview } from "../../shared";
 
 const SPRING = {
   bounce: 0.1,
@@ -14,34 +14,20 @@ const features = [
   {
     description:
       "Every component is designed with usability in mind. Clean interfaces that your users will love from the first interaction.",
-    image: getImageKitUrl("/troupe-people-v2/maya-solis.webp", {
-      format: "auto",
-      quality: 85,
-      width: 800,
-    }),
+    image: "/examples/people/maya-solis.webp",
     imageAlt: "Generated portrait of Maya Solis",
     title: "Intuitive Design",
   },
   {
     description:
       "Optimized animations that only use transform and opacity. Hardware-accelerated rendering for butter-smooth 60fps experiences.",
-    image: getImageKitUrl("/images/hero-smoothui.png", {
-      format: "auto",
-      quality: 85,
-      width: 800,
-    }),
-    imageAlt: "SmoothUI component showcase",
+    screen: "dashboard" as const,
     title: "Blazing Performance",
   },
   {
     description:
       "Full TypeScript support, comprehensive documentation, and one-command installation via the shadcn registry.",
-    image: getImageKitUrl("/images/hero-example_xertaz.png", {
-      format: "auto",
-      quality: 85,
-      width: 800,
-    }),
-    imageAlt: "Code example with TypeScript support",
+    screen: "catalogue" as const,
     title: "Developer Experience",
   },
 ];
@@ -73,7 +59,7 @@ export function FeaturesAlternating() {
                 <div
                   className={cn(
                     "grid items-center gap-12 md:grid-cols-2",
-                    isReversed && "md:[direction:rtl]"
+                    isReversed && "md:[direction:rtl]",
                   )}
                   key={feature.title}
                 >
@@ -109,13 +95,17 @@ export function FeaturesAlternating() {
                       shouldReduceMotion ? { opacity: 1 } : { opacity: 1, x: 0 }
                     }
                   >
-                    <div className="overflow-hidden rounded-xl border shadow-md">
-                      <img
-                        alt={feature.imageAlt}
-                        className="aspect-video h-auto w-full object-cover"
-                        draggable={false}
-                        src={feature.image}
-                      />
+                    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-md">
+                      {feature.screen ? (
+                        <ProductPreview screen={feature.screen} />
+                      ) : (
+                        <img
+                          alt={feature.imageAlt}
+                          className="aspect-[1440/920] w-full object-cover object-[center_18%]"
+                          draggable={false}
+                          src={feature.image}
+                        />
+                      )}
                     </div>
                   </motion.div>
                 </div>

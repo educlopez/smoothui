@@ -55,7 +55,7 @@ const AIArtifact = ({
   const indicatorId = useId();
 
   const available = PANES.filter((candidate) =>
-    candidate === "preview" ? Boolean(preview) : Boolean(code)
+    candidate === "preview" ? Boolean(preview) : Boolean(code),
   );
 
   useEffect(() => {
@@ -83,8 +83,8 @@ const AIArtifact = ({
   return (
     <div
       className={cn(
-        "w-full overflow-hidden rounded-xl border border-border bg-background",
-        className
+        "w-full overflow-hidden rounded-(--sui-panel-radius) border border-border bg-card",
+        className,
       )}
     >
       <div className="flex items-center gap-2 border-border border-b px-2 py-1.5">
@@ -102,10 +102,10 @@ const AIArtifact = ({
               <button
                 aria-selected={pane === candidate}
                 className={cn(
-                  "relative cursor-pointer rounded-md px-2 py-1 text-xs capitalize transition-colors",
+                  "focus-ring state-transition relative min-h-(--sui-control-xs) pointer-coarse:min-h-(--sui-control) cursor-pointer rounded-sm px-2 text-xs capitalize outline-none",
                   pane === candidate
                     ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
                 key={candidate}
                 onClick={() => setPane(candidate)}
@@ -117,7 +117,7 @@ const AIArtifact = ({
                   // separately styled tabs would just swap colour, which reads
                   // as two states rather than one selection moving.
                   <motion.span
-                    className="absolute inset-0 rounded-md bg-background shadow-sm"
+                    className="absolute inset-0 rounded-sm bg-card shadow-xs"
                     layoutId={`${indicatorId}-indicator`}
                     transition={
                       shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
@@ -135,7 +135,7 @@ const AIArtifact = ({
             aria-label={hasCopied ? "Copied" : "Copy"}
             className={cn(
               available.length > 1 ? "" : "ml-auto",
-              hasCopied ? "text-foreground" : "text-muted-foreground"
+              hasCopied ? "text-foreground" : "text-muted-foreground",
             )}
             onClick={copy}
             size="icon-sm"

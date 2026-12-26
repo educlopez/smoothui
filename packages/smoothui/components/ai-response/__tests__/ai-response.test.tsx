@@ -22,7 +22,7 @@ const CITATIONS = [
 describe("AIResponse", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <AIResponse citations={CITATIONS} text="Scales with compute [1]." />
+      <AIResponse citations={CITATIONS} text="Scales with compute [1]." />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -39,9 +39,11 @@ describe("AIResponse", () => {
       <AIResponse
         citations={CITATIONS}
         text="Scales with compute [1], though."
-      />
+      />,
     );
-    const link = screen.getByRole("link", { name: "1" });
+    const link = screen.getByRole("link", {
+      name: "1: Attention Is All You Need",
+    });
     expect(link).toHaveAttribute("href", "https://a.example");
     expect(link).toHaveAttribute("title", "Attention Is All You Need");
   });
@@ -54,7 +56,9 @@ describe("AIResponse", () => {
 
   it("opens citations safely in a new tab", () => {
     render(<AIResponse citations={CITATIONS} text="See [2]." />);
-    const link = screen.getByRole("link", { name: "2" });
+    const link = screen.getByRole("link", {
+      name: "2: Efficient Transformers",
+    });
     expect(link).toHaveAttribute("target", "_blank");
     expect(link.getAttribute("rel")).toContain("noopener");
   });

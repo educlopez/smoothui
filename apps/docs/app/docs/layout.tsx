@@ -79,7 +79,6 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
       >
         {children}
         <DocsSidebarFluidHover />
-        <DocsFloatNav key="float-nav" />
         {/* SEO footer inside the scroll flow, spanning the full grid width so it
           lands at the bottom without breaking the 100dvh layout. DocsFooter
           constrains its content to the main column band.
@@ -90,10 +89,13 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
           narrow screens the whole footer rendered before the page content. */}
         <div
           className="[grid-column:1/-1] [grid-row-start:-1]"
-          data-docs-seo-footer
           key="docs-footer"
         >
-          <DocsFooter />
+          <DocsFloatNav />
+          {/* Split pages replace the footer, not the floating controls. */}
+          <div data-docs-seo-footer>
+            <DocsFooter />
+          </div>
         </div>
       </DocsLayout>
     </ComponentBrowser>

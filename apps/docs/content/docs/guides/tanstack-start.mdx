@@ -9,11 +9,11 @@ import { COMPONENT_COUNT } from "@docs/lib/generated/counts";
 ## Overview
 
 <BodyText>
-[TanStack Start](https://tanstack.com/start/latest) is a modern full-stack React framework built on [Vinxi](https://vinxi.vercel.app) (a Vite-based server toolkit) and [TanStack Router](https://tanstack.com/router/latest). It provides type-safe routing, streaming SSR, and server functions out of the box. SmoothUI components integrate smoothly with TanStack Start's architecture.
+[TanStack Start](https://tanstack.com/start/latest) is a full-stack React framework built on [TanStack Router](https://tanstack.com/router/latest). This guide uses its Vite plugin and the `src/` directory.
 </BodyText>
 
 <FeatureCard title="How It Works" variant="info">
-TanStack Start uses Vite under the hood via Vinxi, so SmoothUI components work the same way as in any Vite-based project. Components are server-rendered and hydrated on the client. The `"use client"{:tsx}` directive ensures animations activate after hydration.
+Components render on the server and hydrate on the client. Keep browser-only APIs in effects or event handlers.
 </FeatureCard>
 
 <FeatureCard title="Newer Framework" variant="warning">
@@ -67,7 +67,7 @@ Then install dependencies:
 ### 2. Set Up Tailwind CSS 4
 
 <BodyText>
-TanStack Start uses Vinxi, which is built on Vite. Install Tailwind CSS and the Vite plugin:
+Install Tailwind CSS and its Vite plugin:
 </BodyText>
 
 <PackageManagerTabs
@@ -81,14 +81,18 @@ TanStack Start uses Vinxi, which is built on Vite. Install Tailwind CSS and the 
 Add the Tailwind CSS Vite plugin to your app config:
 </BodyText>
 
-```ts title="app.config.ts"
-import { defineConfig } from "@tanstack/react-start/config";
+```ts title="vite.config.ts"
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
 export default defineConfig({
-  vite: {
-    plugins: () => [tailwindcss()],
+  resolve: {
+    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
+  plugins: [tailwindcss(), tanstackStart(), react()],
 });
 ```
 
@@ -96,16 +100,16 @@ export default defineConfig({
 Create or update your main CSS file with the Tailwind import:
 </BodyText>
 
-```css title="app/styles/app.css"
+```css title="src/styles/app.css"
 @import "tailwindcss";
 ```
 
 <BodyText>
-Import the stylesheet in your root route (typically `app/routes/__root.tsx{:tsx}`):
+Import the stylesheet in your root route:
 </BodyText>
 
-```tsx title="app/routes/__root.tsx"
-import { createRootRoute, Outlet } from "@tanstack/react-router";
+```tsx title="src/routes/__root.tsx"
+import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import appCss from "@/styles/app.css?url";
 
 export const Route = createRootRoute({
@@ -121,9 +125,11 @@ function RootComponent() {
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <HeadContent />
       </head>
       <body>
         <Outlet />
+        <Scripts />
       </body>
     </html>
   );
@@ -154,48 +160,40 @@ SmoothUI components use the `@/{:ts}` path alias. Configure it in your `tsconfig
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./app/*"]
+      "@/*": ["./src/*"]
     }
   }
 }
 ```
 
 <BodyText>
-TanStack Start resolves TypeScript paths automatically via Vinxi's Vite integration. If path aliases don't resolve at runtime, add `vite-tsconfig-paths{:ts}` to your app config:
+Keep this path in sync with the Vite alias above. If you use a custom source directory, update both paths.
 </BodyText>
-
-```ts title="app.config.ts"
-import { defineConfig } from "@tanstack/react-start/config";
-import tailwindcss from "@tailwindcss/vite";
-import tsconfigPaths from "vite-tsconfig-paths";
-
-export default defineConfig({
-  vite: {
-    plugins: () => [tailwindcss(), tsconfigPaths()],
-  },
-});
-```
 
 <Divider orientation="horizontal" className="relative" />
 
 ## Installing SmoothUI Components
 
+If you don't have a `components.json` yet, run `npx shadcn@latest init` first. The examples use the generated theme and `cn` helper.
+
 ### Using the SmoothUI CLI
 
 <PackageManagerTabs
-  pnpm="pnpm dlx smoothui-cli@latest add siri-orb"
-  npm="npx smoothui-cli@latest add siri-orb"
-  yarn="yarn dlx smoothui-cli@latest add siri-orb"
-  bun="bunx smoothui-cli@latest add siri-orb"
+  pnpm="pnpm dlx smoothui-cli@latest add siri-orb magnetic-button"
+  npm="npx smoothui-cli@latest add siri-orb magnetic-button"
+  yarn="yarn dlx smoothui-cli@latest add siri-orb magnetic-button"
+  bun="bunx smoothui-cli@latest add siri-orb magnetic-button"
 />
+
+With the SmoothUI CLI, [import the generated tokens](/docs/guides/installation#load-the-design-tokens) in your Tailwind stylesheet.
 
 ### Using the shadcn CLI
 
 <PackageManagerTabs
-  pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb"
-  npm="npx shadcn@latest add @smoothui/siri-orb"
-  yarn="yarn dlx shadcn@latest add @smoothui/siri-orb"
-  bun="bunx shadcn@latest add @smoothui/siri-orb"
+  pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  npm="npx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  yarn="yarn dlx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  bun="bunx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
 />
 
 <FeatureCard title="shadcn Configuration" variant="info">
@@ -223,7 +221,7 @@ TanStack Start supports streaming SSR by default, which means components render 
 For the rare component that needs browser APIs during initial render, use a mounted check:
 </BodyText>
 
-```tsx title="app/components/client-only.tsx"
+```tsx title="src/components/client-only.tsx"
 "use client";
 
 import { type ReactNode, useEffect, useState } from "react";
@@ -254,10 +252,10 @@ export default ClientOnly;
 Here is a complete example of using SmoothUI components in a TanStack Start route:
 </BodyText>
 
-```tsx title="app/routes/index.tsx"
+```tsx title="src/routes/index.tsx"
 import { createFileRoute } from "@tanstack/react-router";
-import { SiriOrb } from "@/components/smoothui/ui/SiriOrb";
-import { MagneticButton } from "@/components/smoothui/ui/MagneticButton";
+import SiriOrb from "@/components/smoothui/siri-orb";
+import MagneticButton from "@/components/smoothui/magnetic-button";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -280,7 +278,7 @@ function Home() {
 If you create custom animated components alongside SmoothUI, follow the same pattern:
 </BodyText>
 
-```tsx title="app/components/FadeIn.tsx"
+```tsx title="src/components/FadeIn.tsx"
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
@@ -317,10 +315,10 @@ export default FadeIn;
 
 <Accordions>
 <Accordion id="tailwind-not-working" title="Tailwind classes are not applied">
-  Verify that `@tailwindcss/vite{:ts}` is included in your `app.config.ts{:ts}` Vite plugins, and that your CSS file contains `@import "tailwindcss"{:css}`. Also check that the stylesheet is linked in your root route's `head{:tsx}` function.
+  Verify that `@tailwindcss/vite{:ts}` is included in your `vite.config.ts{:ts}` plugins and that your CSS file contains `@import "tailwindcss"{:css}`. Also check that the stylesheet is linked in your root route's `head{:tsx}` function.
 </Accordion>
 <Accordion id="path-aliases" title="Path aliases not resolving at runtime">
-  TanStack Start uses Vinxi (Vite-based), which should resolve TypeScript paths. If aliases don't work, add `vite-tsconfig-paths{:ts}` to your `app.config.ts{:ts}` Vite plugins as shown in the setup section.
+  Check that the alias in `vite.config.ts{:ts}` points to the same directory as the path in `tsconfig.json{:json}`.
 </Accordion>
 <Accordion id="hydration-mismatch" title="Hydration mismatch errors">
   Hydration mismatches occur when server-rendered HTML differs from client output. Avoid using `Math.random(){:ts}`, `Date.now(){:ts}`, or browser APIs during render. For components that depend on client-only values, use the `ClientOnly` wrapper pattern.

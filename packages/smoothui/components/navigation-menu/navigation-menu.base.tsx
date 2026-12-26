@@ -39,10 +39,10 @@ export type NavigationMenuViewportProps = Omit<
 > & { className?: string };
 
 const TRIGGER_CLASS =
-  "inline-flex h-9 select-none items-center gap-1 rounded-md px-3 font-medium text-sm outline-none transition-colors hover:bg-muted focus-visible:bg-muted data-popup-open:bg-muted";
+  "inline-flex h-9 select-none items-center gap-1 rounded-md px-3 font-medium text-sm focus-ring state-transition outline-none hover:bg-muted focus-visible:bg-muted data-popup-open:bg-muted";
 
 const LINK_CLASS =
-  "block select-none rounded-md p-3 text-sm outline-none transition-colors hover:bg-muted focus-visible:bg-muted";
+  "block select-none rounded-md p-3 text-sm focus-ring state-transition outline-none hover:bg-muted focus-visible:bg-muted";
 
 const CaretDownIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -75,8 +75,8 @@ export const NavigationMenuList = ({
 }: NavigationMenuListProps) => (
   <NavPrimitive.List
     className={cn(
-      "group flex flex-1 list-none items-center justify-center gap-1",
-      className
+      "group flex flex-1 list-none flex-wrap items-center justify-center gap-1",
+      className,
     )}
     data-slot="navigation-menu-list"
     {...props}
@@ -118,7 +118,7 @@ export const NavigationMenuContent = ({
   <NavPrimitive.Content
     className={cn(
       "w-auto p-2 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
-      className
+      className,
     )}
     data-slot="navigation-menu-content"
     {...props}
@@ -146,11 +146,11 @@ export const NavigationMenuViewport = ({
       sideOffset={8}
       collisionPadding={16}
     >
-      <NavPrimitive.Popup className="overlay-surface origin-[var(--transform-origin)] overflow-hidden rounded-xl border bg-popover text-popover-foreground transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-[0.98] data-starting-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none">
+      <NavPrimitive.Popup className="overlay-surface origin-[var(--transform-origin)] overflow-hidden rounded-(--sui-panel-radius) border bg-popover text-popover-foreground transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-[0.98] data-starting-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none">
         <NavPrimitive.Viewport
           className={cn(
             "relative h-[var(--popup-height)] w-[var(--popup-width)] overflow-hidden transition-[width,height] duration-200 ease-out motion-reduce:transition-none",
-            className
+            className,
           )}
           data-slot="navigation-menu-viewport"
           {...props}

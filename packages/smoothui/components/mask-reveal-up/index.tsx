@@ -45,12 +45,8 @@ export default function MaskRevealUp({
   const label = lines.join(" ");
 
   return (
-    <span
-      aria-label={label}
-      className={className}
-      ref={ref}
-      style={{ display: "block" }}
-    >
+    <span className={className} ref={ref} style={{ display: "block" }}>
+      <span className="sr-only">{label}</span>
       {lines.map((line, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: lines have no stable id
         <span key={index} style={{ display: "block", overflow: "hidden" }}>

@@ -69,7 +69,7 @@ function FloatingPanel({
       tabIndex={-1}
       transition={reduce ? DURATION_INSTANT : { duration: 0.2, ease: EASE_OUT }}
     >
-      <div className="max-h-[min(65dvh,36rem)] overflow-y-auto overscroll-contain rounded-[4px]">
+      <div className="max-h-[min(65dvh,36rem,calc(100dvh-6rem))] overflow-y-auto overscroll-contain rounded-[4px]">
         {children}
       </div>
     </motion.section>
@@ -163,6 +163,7 @@ export function FloatNav({ hidden = false }: { hidden?: boolean }) {
       aria-label="Floating Navigation"
       className={cn(
         "fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-40 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2",
+        "[@media(max-height:28rem)]:relative [@media(max-height:28rem)]:bottom-auto [@media(max-height:28rem)]:my-4",
         hidden && "hidden",
       )}
       hidden={hidden}

@@ -63,7 +63,7 @@ interface FluidHoverListContextValue {
 }
 
 const FluidHoverListContext = createContext<FluidHoverListContextValue | null>(
-  null
+  null,
 );
 
 /**
@@ -73,8 +73,8 @@ export default function Command({ className, ...props }: CommandProps) {
   return (
     <CommandPrimitive
       className={cn(
-        "overlay-surface flex w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
-        className
+        "overlay-surface flex w-full flex-col overflow-hidden rounded-(--sui-panel-radius) bg-popover text-popover-foreground",
+        className,
       )}
       data-slot="command"
       {...props}
@@ -112,14 +112,14 @@ export const CommandDialog = ({
 
 export const CommandInput = ({ className, ...props }: CommandInputProps) => (
   <div
-    className="flex h-10 items-center gap-2 border-foreground/10 border-b px-3"
+    className="focus-ring-within state-transition flex h-(--sui-control) items-center gap-2 rounded-t-md border-border border-b px-3 has-focus-visible:ring-inset"
     data-slot="command-input-wrapper"
   >
     <SearchIcon aria-hidden className="size-4 shrink-0 opacity-50" />
     <CommandPrimitiveInput
       className={cn(
         "flex h-full w-full rounded-md bg-transparent text-base outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-        className
+        className,
       )}
       data-slot="command-input"
       {...props}
@@ -153,7 +153,7 @@ export const CommandList = ({
       claimIndex,
       registerItem: hover.registerItem,
     }),
-    [claimIndex, hover.registerItem]
+    [claimIndex, hover.registerItem],
   );
 
   return (
@@ -171,7 +171,7 @@ export const CommandList = ({
         <CommandPrimitiveList
           className={cn(
             "scroll-fade z-10 max-h-72 scroll-py-1 overflow-y-auto overflow-x-hidden",
-            className
+            className,
           )}
           data-slot="command-list"
           {...props}
@@ -185,7 +185,7 @@ export const CommandList = ({
 
 export const CommandEmpty = ({ className, ...props }: CommandEmptyProps) => (
   <CommandPrimitiveEmpty
-    className={cn("py-6 text-center text-sm", className)}
+    className={cn("py-6 text-center text-sm empty:hidden", className)}
     data-slot="command-empty"
     {...props}
   />
@@ -246,8 +246,8 @@ export const CommandItem = ({ className, ...props }: CommandItemProps) => {
   return (
     <CommandPrimitiveItem
       className={cn(
-        "relative z-10 flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden data-disabled:pointer-events-none data-highlighted:bg-foreground/10 data-disabled:text-muted-foreground/60 data-highlighted:text-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        className
+        "relative z-10 flex pointer-coarse:min-h-(--sui-control-lg) cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden data-disabled:pointer-events-none data-highlighted:bg-foreground/10 data-disabled:text-muted-foreground/60 data-highlighted:text-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        className,
       )}
       data-slot="command-item"
       ref={itemRef}
@@ -263,7 +263,7 @@ export const CommandShortcut = ({
   <span
     className={cn(
       "ml-auto text-muted-foreground text-xs tracking-widest",
-      className
+      className,
     )}
     data-slot="command-shortcut"
     {...props}

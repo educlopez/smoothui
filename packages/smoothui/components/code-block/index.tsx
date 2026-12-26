@@ -167,14 +167,14 @@ const LANGUAGE_RULES: Record<CodeBlockLanguage, TokenRule[]> = {
 };
 
 const TOKEN_CLASS: Record<TokenType, string> = {
-  attr: "text-blue-hover",
+  attr: "text-blue-ink",
   comment: "text-muted-foreground italic",
-  keyword: "text-blue",
-  number: "text-amber-hover",
+  keyword: "text-blue-ink",
+  number: "text-amber-ink",
   plain: "text-foreground",
   punctuation: "text-foreground/70",
-  string: "text-green",
-  tag: "text-brand",
+  string: "text-green-ink",
+  tag: "text-brand-ink",
 };
 
 const getRules = (language: CodeBlockLanguage): TokenRule[] =>
@@ -261,58 +261,79 @@ const splitTokensIntoLines = (tokens: Token[]): Token[][] => {
 
 interface CopyButtonProps {
   code: string;
+  filename?: string;
   reduceMotion: boolean;
 }
 
-const CopyButton = ({ code, reduceMotion }: CopyButtonProps) => {
-  const [copied, setCopied] = useState(false);
+const CopyButton = ({ code, filename, reduceMotion }: CopyButtonProps) => {
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+  const request = useRef(0);
+  const copied = result === "copied";
 
-  const handleCopy = useCallback(() => {
-    navigator.clipboard
-      .writeText(code)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), COPY_RESET_MS);
-      })
-      .catch(() => {
-        // Clipboard API unavailable; the code remains manually selectable.
-      });
+  useEffect(() => {
+    if (!result) {
+      return;
+    }
+    const timer = setTimeout(() => setResult(null), COPY_RESET_MS);
+    return () => clearTimeout(timer);
+  }, [result]);
+
+  const handleCopy = useCallback(async () => {
+    request.current += 1;
+    const id = request.current;
+    setResult(null);
+    try {
+      await navigator.clipboard.writeText(code);
+      if (request.current === id) {
+        setResult("copied");
+      }
+    } catch {
+      if (request.current === id) {
+        setResult("failed");
+      }
+    }
   }, [code]);
 
   return (
-    <SmoothButton
-      aria-label={copied ? "Copied to clipboard" : "Copy code"}
-      className="shrink-0 text-muted-foreground hover:text-foreground"
-      onClick={handleCopy}
-      size="icon-sm"
-      variant="ghost"
-    >
-      <AnimatePresence initial={false} mode="popLayout">
-        <motion.span
-          animate={{ opacity: 1, scale: 1 }}
-          className="flex"
-          exit={
-            reduceMotion
-              ? { opacity: 0, transition: { duration: 0 } }
-              : { opacity: 0, scale: 0.6 }
-          }
-          initial={
-            reduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }
-          }
-          key={copied ? "copied" : "idle"}
-          transition={
-            reduceMotion
-              ? { duration: 0 }
-              : { bounce: 0.1, duration: 0.25, type: "spring" }
-          }
-        >
-          {copied ? <Check size={16} /> : <Copy size={16} />}
-        </motion.span>
-      </AnimatePresence>
-      <span aria-live="polite" className="sr-only">
-        {copied ? "Copied to clipboard" : ""}
+    <>
+      <SmoothButton
+        aria-label={filename ? `Copy code from ${filename}` : "Copy code"}
+        className="shrink-0 text-muted-foreground hover:text-foreground"
+        onClick={handleCopy}
+        size="icon-sm"
+        variant="ghost"
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span
+            animate={{ opacity: 1, scale: 1 }}
+            className="flex"
+            exit={
+              reduceMotion
+                ? { opacity: 0, transition: { duration: 0 } }
+                : { opacity: 0, scale: 0.6 }
+            }
+            initial={
+              reduceMotion
+                ? { opacity: 1, scale: 1 }
+                : { opacity: 0, scale: 0.6 }
+            }
+            key={copied ? "copied" : "idle"}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { bounce: 0.1, duration: 0.25, type: "spring" }
+            }
+          >
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+          </motion.span>
+        </AnimatePresence>
+      </SmoothButton>
+      <span className="sr-only" role="status">
+        {copied && "Copied to clipboard"}
+        {result === "failed" &&
+          "Could not copy. Select the code and copy it manually."}
       </span>
-    </SmoothButton>
+    </>
   );
 };
 
@@ -335,18 +356,18 @@ const CodeBlock = ({
 
   const normalizedCode = useMemo(
     () => (code.endsWith("\n") ? code.slice(0, -1) : code),
-    [code]
+    [code],
   );
   const highlightSet = useMemo(
     () => new Set(highlightLines ?? []),
-    [highlightLines]
+    [highlightLines],
   );
   const fullTokens = useMemo(
     () => tokenize(normalizedCode, getRules(language)),
-    [normalizedCode, language]
+    [normalizedCode, language],
   );
   const [revealedCount, setRevealedCount] = useState(
-    typing ? 0 : normalizedCode.length
+    typing ? 0 : normalizedCode.length,
   );
 
   useEffect(() => {
@@ -367,7 +388,7 @@ const CodeBlock = ({
           }
         }
       },
-      { threshold: VIEW_THRESHOLD }
+      { threshold: VIEW_THRESHOLD },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -394,7 +415,7 @@ const CodeBlock = ({
       const elapsed = time - startTime;
       const next = Math.min(
         normalizedCode.length,
-        Math.floor(elapsed * charsPerMs)
+        Math.floor(elapsed * charsPerMs),
       );
       setRevealedCount(next);
       if (next < normalizedCode.length) {
@@ -411,7 +432,7 @@ const CodeBlock = ({
     : fullTokens;
   const lines = useMemo(
     () => splitTokensIntoLines(visibleTokens),
-    [visibleTokens]
+    [visibleTokens],
   );
 
   const isScrollable = !wrap || Boolean(maxHeight);
@@ -420,7 +441,7 @@ const CodeBlock = ({
     <div
       className={cn(
         "overflow-hidden rounded-xl border border-border bg-muted/30",
-        className
+        className,
       )}
       ref={containerRef}
     >
@@ -435,7 +456,11 @@ const CodeBlock = ({
             <span className="shrink-0 uppercase tracking-wide">{language}</span>
           </div>
           {copyable ? (
-            <CopyButton code={code} reduceMotion={shouldReduceMotion} />
+            <CopyButton
+              code={code}
+              filename={filename}
+              reduceMotion={shouldReduceMotion}
+            />
           ) : null}
         </div>
       ) : null}
@@ -452,7 +477,7 @@ const CodeBlock = ({
         <pre
           className={cn(
             "m-0 py-3 text-[13px] leading-relaxed",
-            wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre"
+            wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre",
           )}
         >
           <code>
@@ -471,7 +496,7 @@ const CodeBlock = ({
                     // and the accent lives entirely in the gutter rail plus a
                     // line number promoted to full strength.
                     isHighlighted &&
-                      "border-brand bg-foreground/[0.045] dark:bg-foreground/[0.07]"
+                      "border-brand bg-foreground/[0.045] dark:bg-foreground/[0.07]",
                   )}
                   // biome-ignore lint/suspicious/noArrayIndexKey: lines map 1:1 to their position
                   key={lineIndex}
@@ -482,7 +507,7 @@ const CodeBlock = ({
                         "w-6 shrink-0 select-none text-right tabular-nums",
                         isHighlighted
                           ? "text-foreground/80"
-                          : "text-muted-foreground/60"
+                          : "text-muted-foreground",
                       )}
                     >
                       {lineNumber}

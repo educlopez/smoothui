@@ -1,6 +1,9 @@
 "use client";
 
-import { CHART_CHROME } from "@repo/smoothui/components/chart";
+import {
+  CHART_CHROME,
+  estimateLabelWidth,
+} from "@repo/smoothui/components/chart";
 import {
   polarPoint,
   polarTextAnchor,
@@ -36,12 +39,19 @@ export function RadarLabels({
         const p = polarPoint(angle, radar.radius + offset);
         const sin = Math.sin(angle);
         const anchor = polarTextAnchor(sin, 0.2);
+        const halfWidth = (radar.width ?? Number.POSITIVE_INFINITY) / 2;
+        const labelWidth = estimateLabelWidth(metric.label, fontSize) + 4;
+        const edge = Math.max(0, halfWidth - labelWidth);
+        const x =
+          anchor === "middle"
+            ? p.x
+            : Math.sign(p.x) * Math.min(Math.abs(p.x), edge);
         const active = radar.activeMetric === i;
         return (
           <text
             key={metric.key}
             data-mark="radar-label"
-            x={p.x}
+            x={x}
             y={p.y}
             textAnchor={anchor}
             dominantBaseline="middle"

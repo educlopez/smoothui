@@ -16,7 +16,7 @@ const FRAME = 240;
 
 const tabs: PhototabTab[] = PHOTO_TABS.map((tab, index) => ({
   icon: ICONS[index],
-  image: sceneSrc(tab.scene, "w-600,h-600"),
+  image: sceneSrc(tab.scene),
   name: tab.name,
 }));
 

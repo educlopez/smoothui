@@ -51,7 +51,7 @@ scraps.
 
 **Hard rule: download into the repo. Never reference an external URL.**
 
-Current state — **30 demo files hotlink images**:
+Historical inventory before the [first-party migration](docs/contributing/media-provenance/first-party-exports.md):
 
 | Host | Problem |
 |---|---|

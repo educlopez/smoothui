@@ -22,12 +22,12 @@ const sampleReviews: Review[] = somePeople(BODIES.length, 55).map(
     body: BODIES[index],
     id: index + 1,
     title: `${person.role} at ${person.company}`,
-  })
+  }),
 );
 
 export default function ReviewsCarouselDemo() {
   return (
-    <div className="flex min-h-[600px] w-full items-center justify-center overflow-visible p-8">
+    <div className="flex min-h-[min(600px,calc(100dvh-2rem))] w-full items-center justify-center overflow-visible p-4 sm:p-8">
       <div className="w-full max-w-4xl overflow-visible">
         <ReviewsCarousel height="300px" reviews={sampleReviews} />
       </div>

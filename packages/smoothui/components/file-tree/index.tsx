@@ -13,8 +13,8 @@ import {
   useRef,
   useState,
 } from "react";
-
 import { DURATION_INSTANT, SPRING_SNAPPY } from "../../lib/animation";
+import Badge from "../badge";
 
 export interface FileTreeItem {
   badge?: ReactNode;
@@ -196,11 +196,7 @@ const FileTreeRow = ({
           {node.icon ?? defaultIcon}
         </span>
         <span className="min-w-0 flex-1 truncate text-sm">{node.name}</span>
-        {node.badge ? (
-          <span className="ms-auto shrink-0 rounded-full bg-card px-2 py-0.5 text-muted-foreground text-xs">
-            {node.badge}
-          </span>
-        ) : null}
+        {node.badge ? <Badge className="ms-auto">{node.badge}</Badge> : null}
       </div>
       {hasChildren ? (
         <div

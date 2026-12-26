@@ -157,6 +157,11 @@ function setup(
   for (const d of dots) {
     d.point = [...d.positions[initial]];
   }
+  // The idle canvas retains pixels, not the inherited CSS color.
+  const theme = new MutationObserver(wake);
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    theme.observe(node, { attributeFilter: ["class", "data-theme"] });
+  }
   wake();
   return {
     change(next: number) {
@@ -168,6 +173,7 @@ function setup(
       wake();
     },
     dispose() {
+      theme.disconnect();
       cancelAnimationFrame(frame);
     },
     drag(x: number, y: number) {
@@ -236,12 +242,15 @@ export default function ParticleAtlas({
       {...props}
       type="button"
       className={cn(
-        "focus-ring aspect-square w-96 max-w-full cursor-grab touch-none rounded-full text-foreground outline-none active:cursor-grabbing",
+        "focus-ring aspect-square w-96 max-w-full cursor-grab touch-none rounded-full text-foreground outline-none enabled:active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       aria-label={`Change shape: ${shapes[index]}`}
       onPointerDown={(e) => {
         onPointerDown?.(e);
+        if (e.currentTarget.disabled) {
+          return;
+        }
         if (!e.isPrimary || e.button !== 0 || e.defaultPrevented) {
           return;
         }
@@ -250,6 +259,9 @@ export default function ParticleAtlas({
       }}
       onPointerMove={(e) => {
         onPointerMove?.(e);
+        if (e.currentTarget.disabled || e.defaultPrevented) {
+          return;
+        }
         const b = e.currentTarget.getBoundingClientRect();
         if (e.currentTarget.hasPointerCapture(e.pointerId)) {
           const p = pointer.current,

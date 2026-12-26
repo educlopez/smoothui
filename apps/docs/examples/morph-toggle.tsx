@@ -12,7 +12,6 @@ const DefaultDemo = () => {
       checked={checked}
       label="Toggle"
       onChange={setChecked}
-      size="lg"
       variant="default"
     />
   );
@@ -26,7 +25,6 @@ const MorphDemo = () => {
       checked={checked}
       label="Morph toggle"
       onChange={setChecked}
-      size="lg"
       variant="morph"
     />
   );
@@ -109,7 +107,6 @@ export default function MorphToggleDemo() {
         aria-labelledby="morph-toggle-quiet"
         checked={quiet}
         onChange={setQuiet}
-        size="lg"
         variant="morph"
       />
     </div>

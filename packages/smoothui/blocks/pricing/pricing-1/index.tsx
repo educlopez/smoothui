@@ -65,7 +65,7 @@ function PriceFlow({ value, className = "" }: PriceFlowProps) {
             nextOnes.classList.remove("slide-in-up", "slide-in-down");
             prevOnes.removeEventListener(
               "animationend",
-              handleOnesAnimationEnd
+              handleOnesAnimationEnd,
             );
           };
 
@@ -149,20 +149,20 @@ export function PricingSimple() {
                 value={[isAnnual ? "annually" : "monthly"]}
               >
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-brand-action-ink dark:data-pressed:bg-brand"
                   value="monthly"
                 >
                   Monthly
                 </ToggleGroupItem>
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-brand-action-ink dark:data-pressed:bg-brand"
                   value="annually"
                 >
                   Annually
                 </ToggleGroupItem>
               </ToggleGroupRoot>
               <div className="mt-3 text-center text-xs">
-                <span className="font-medium text-brand">Save 20%</span> On
+                <span className="font-medium text-brand-ink">Save 20%</span> On
                 Annual Billing
               </div>
             </div>

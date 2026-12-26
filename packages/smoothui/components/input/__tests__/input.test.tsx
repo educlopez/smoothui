@@ -18,15 +18,15 @@ describe("Input", () => {
     rerender(<Input aria-label="Password" type="password" />);
     expect(screen.getByLabelText("Password")).toHaveAttribute(
       "type",
-      "password"
+      "password",
     );
   });
 
   it("matches FieldControl sizing and focus styles", () => {
     render(<Input aria-label="Name" />);
     const el = screen.getByRole("textbox");
-    expect(el.className).toContain("h-9");
-    expect(el.className).toContain("border-foreground/25");
+    expect(el.className).toContain("h-(--sui-control)");
+    expect(el.className).toContain("border-input");
     // Exact token: `toContain` would also match `focus-ring-within`.
     expect(el.classList.contains("focus-ring")).toBe(true);
     expect(el.classList.contains("focus-ring-within")).toBe(false);
@@ -60,7 +60,7 @@ describe("Input", () => {
         <FieldLabel>Email</FieldLabel>
         <Input placeholder="you@example.com" />
         <FieldError match>Required</FieldError>
-      </Field>
+      </Field>,
     );
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     const results = await axe(container);

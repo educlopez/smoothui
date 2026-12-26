@@ -54,7 +54,7 @@ export function PostCover({
   sizes?: string;
 }) {
   const artwork = blogArtwork(seed);
-  const cover = artwork ? `${artwork.src}?tr=w-1280,f-auto` : image;
+  const cover = artwork ? artwork.src : image;
 
   return (
     <ViewTransition

@@ -115,7 +115,7 @@ export default function HoldRingButton({
     <button
       {...props}
       className={cn(
-        "focus-ring state-transition inline-flex min-h-11 touch-manipulation select-none items-center gap-1.5 whitespace-nowrap rounded-full pr-3 pl-1.5 font-medium text-sm outline-none disabled:opacity-50",
+        "focus-ring state-transition inline-flex min-h-(--sui-control) touch-manipulation select-none items-center gap-1.5 whitespace-nowrap rounded-full pr-3 pl-1.5 font-medium text-sm outline-none disabled:opacity-50",
         tone === "primary"
           ? "bg-foreground/65 text-background data-[holding=true]:bg-foreground"
           : "bg-primary text-primary-foreground data-[holding=true]:bg-foreground/20",

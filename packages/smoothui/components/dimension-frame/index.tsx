@@ -203,7 +203,7 @@ export default function DimensionFrame({
             <button
               aria-label={`Resize ${name}`}
               className={cn(
-                "focus-ring absolute -translate-x-1/2 -translate-y-1/2 touch-none rounded-sm border border-brand bg-card outline-none before:absolute before:inset-[-14px] before:content-['']",
+                "focus-ring absolute -translate-x-1/2 -translate-y-1/2 touch-none rounded-sm border border-brand bg-card outline-none before:absolute before:inset-[-14px] pointer-coarse:before:-inset-4 before:content-['']",
                 "group size-2.5 rounded-full hover:border-transparent hover:bg-transparent focus-visible:border-transparent focus-visible:bg-transparent active:bg-transparent",
                 cursor,
               )}

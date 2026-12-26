@@ -6,6 +6,7 @@ import type {
   WalletMember,
 } from "@repo/smoothui/components/wallet-card";
 import WalletCard from "@repo/smoothui/components/wallet-card";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { useState } from "react";
@@ -65,7 +66,7 @@ const accounts: WalletAccount[] = [
 ];
 
 const members: WalletMember[] = SHARED.map((person) => ({
-  avatar: `${person.avatar}?tr=w-64,h-64,f-auto`,
+  avatar: getAvatarUrl(person.avatar),
   id: person.id,
   name: person.name,
 }));
@@ -100,7 +101,7 @@ export default function WalletCardDemo() {
           </div>
         }
         activeId={activeId}
-        className="w-[280px] shrink-0 sm:w-[320px]"
+        className="w-full max-w-[320px] sm:w-[320px] sm:shrink-0"
         hidden={hidden}
         members={members}
         onActiveChange={setActiveId}

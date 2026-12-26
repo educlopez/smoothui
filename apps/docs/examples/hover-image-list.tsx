@@ -7,7 +7,7 @@ import { castPeople } from "@smoothui/data/cast";
 const items = castPeople.slice(0, 4).map((image) => ({
   alt: image.alt,
   id: image.id,
-  image: `${image.src}?tr=w-640,h-480,f-auto`,
+  image: image.src,
   meta: image.role,
   title: image.name,
 }));

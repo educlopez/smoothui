@@ -11,11 +11,13 @@ import {
 } from "motion/react";
 import {
   type KeyboardEvent,
+  type PointerEvent,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from "react";
+import { DURATION_INSTANT } from "../../lib/animation";
 
 const DEFAULT_SIZE = 96;
 const DEFAULT_BARS = 24;
@@ -73,6 +75,50 @@ const hashUnit = (seed: number) => {
 
 const clampUnit = (value: number) => Math.min(1, Math.max(0, value));
 
+// The SVG starts at twelve o'clock and advances clockwise.
+const ringPosition = (event: PointerEvent<HTMLDivElement>) => {
+  const { left, top, width, height } =
+    event.currentTarget.getBoundingClientRect();
+  const x = event.clientX - left - width / 2;
+  const y = event.clientY - top - height / 2;
+  if (Math.hypot(x, y) < width / 5) {
+    return null;
+  }
+  return (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1;
+};
+
+const useRingSeek = (onSeek: MusicToggleProps["onSeek"]) => {
+  const [preview, setPreview] = useState<number | null>(null);
+  const cancel = () => setPreview(null);
+  const handlers = {
+    onLostPointerCapture: cancel,
+    onPointerCancel: cancel,
+    onPointerDown(event: PointerEvent<HTMLDivElement>) {
+      if (!event.isPrimary || event.button !== 0) {
+        return;
+      }
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setPreview(ringPosition(event));
+    },
+    onPointerMove(event: PointerEvent<HTMLDivElement>) {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        setPreview(ringPosition(event));
+      }
+    },
+    onPointerUp(event: PointerEvent<HTMLDivElement>) {
+      if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+        return;
+      }
+      const position = ringPosition(event);
+      cancel();
+      if (position !== null) {
+        onSeek?.(position);
+      }
+    },
+  };
+  return { handlers: onSeek ? handlers : undefined, preview };
+};
+
 const MusicToggle = ({
   playing: controlledPlaying,
   defaultPlaying = false,
@@ -91,6 +137,9 @@ const MusicToggle = ({
   const audioRef = useRef<HTMLAudioElement>(null);
   const mountedRef = useRef(false);
   const rotation = useMotionValue(0);
+  const { handlers, preview } = useRingSeek(onSeek);
+  const position = clampUnit(preview ?? progress);
+  const percentage = Math.round(position * 100);
 
   const [internalPlaying, setInternalPlaying] = useState(defaultPlaying);
   const isControlled = controlledPlaying !== undefined;
@@ -159,20 +208,30 @@ const MusicToggle = ({
 
   const circumference = 2 * Math.PI * RING_RADIUS;
   const label = [title, artist].filter(Boolean).join(" — ");
+  const positionLabel = onSeek
+    ? `Seek ${label || "track"}`
+    : `Playback progress${label ? `: ${label}` : ""}`;
   const toggleLabel = `${playing ? "Pause" : "Play"}${label ? ` ${label}` : ""}`;
 
   return (
     <div className={cn("inline-flex items-center gap-3", className)}>
       <div className="relative shrink-0" style={{ height: size, width: size }}>
         <div
-          aria-label={label ? `Seek ${label}` : "Seek track"}
+          aria-label={positionLabel}
           aria-valuemax={100}
           aria-valuemin={0}
-          aria-valuenow={Math.round(progress * 100)}
-          className="pointer-events-none absolute inset-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          onKeyDown={handleSeekKeyDown}
-          role="slider"
-          tabIndex={onSeek ? 0 : -1}
+          aria-valuenow={percentage}
+          aria-valuetext={`${percentage}%`}
+          className={cn(
+            "absolute inset-0 rounded-full",
+            onSeek
+              ? "focus-ring z-10 cursor-pointer touch-none select-none outline-none"
+              : "pointer-events-none",
+          )}
+          onKeyDown={onSeek ? handleSeekKeyDown : undefined}
+          role={onSeek ? "slider" : "progressbar"}
+          tabIndex={onSeek ? 0 : undefined}
+          {...handlers}
         >
           <svg
             aria-hidden="true"
@@ -190,20 +249,21 @@ const MusicToggle = ({
             />
             <motion.circle
               animate={{
-                strokeDashoffset: circumference * (1 - progress),
+                strokeDashoffset: circumference * (1 - position),
               }}
               className="text-brand"
               cx="50"
               cy="50"
               fill="none"
+              initial={false}
               r={RING_RADIUS}
               stroke="currentColor"
               strokeDasharray={circumference}
               strokeLinecap="round"
               strokeWidth={RING_STROKE_WIDTH}
               transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
+                shouldReduceMotion || preview !== null
+                  ? DURATION_INSTANT
                   : { duration: 0.25, ease: MOVEMENT_EASE }
               }
             />
@@ -226,7 +286,7 @@ const MusicToggle = ({
         <button
           aria-label={toggleLabel}
           aria-pressed={playing}
-          className="absolute inset-[38%] z-10 flex items-center justify-center rounded-full bg-background text-foreground shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="focus-ring -translate-1/2 absolute top-1/2 left-1/2 z-10 flex size-[max(1.5rem,24%)] items-center justify-center rounded-full bg-background text-foreground shadow-md outline-none pointer-coarse:after:absolute pointer-coarse:after:size-(--sui-control) focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onClick={handleToggle}
           type="button"
         >

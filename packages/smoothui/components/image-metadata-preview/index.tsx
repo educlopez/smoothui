@@ -76,7 +76,7 @@ export default function ImageMetadataPreview({
         {open ? (
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="overlay-surface absolute inset-x-1 bottom-14 z-10 rounded-2xl border border-border bg-popover px-4 py-3 text-popover-foreground"
+            className="overlay-surface absolute inset-x-1 bottom-14 z-10 rounded-(--sui-panel-radius) border border-border bg-popover px-4 py-3 text-popover-foreground"
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
             id={panelId}
             initial={reduce ? false : { opacity: 0, y: 8 }}

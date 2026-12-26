@@ -40,7 +40,7 @@ const CalendarDayButton = ({
         "data-[range-end=true]:rounded-r-md data-[range-end=true]:bg-foreground data-[range-end=true]:text-background",
         "data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-foreground/15 data-[range-middle=true]:text-foreground",
         defaultClassNames.day_button,
-        className
+        className,
       )}
       data-day={`${day.date.getFullYear()}-${day.date.getMonth() + 1}-${day.date.getDate()}`}
       data-range-end={modifiers.range_end || undefined}
@@ -90,62 +90,62 @@ export default function Calendar({
       classNames={{
         button_next: cn(
           "inline-flex size-(--cell-size) select-none items-center justify-center rounded-md p-0 text-muted-foreground hover:bg-foreground/10 hover:text-foreground disabled:opacity-50",
-          defaultClassNames.button_next
+          defaultClassNames.button_next,
         ),
         button_previous: cn(
           "inline-flex size-(--cell-size) select-none items-center justify-center rounded-md p-0 text-muted-foreground hover:bg-foreground/10 hover:text-foreground disabled:opacity-50",
-          defaultClassNames.button_previous
+          defaultClassNames.button_previous,
         ),
         caption_label: cn(
           "select-none font-medium text-sm",
-          defaultClassNames.caption_label
+          defaultClassNames.caption_label,
         ),
         day: cn(
           "group/day relative aspect-square h-full w-full select-none p-0 text-center",
           "[&:first-child[data-selected=true]_button]:rounded-l-md",
           "[&:last-child[data-selected=true]_button]:rounded-r-md",
-          defaultClassNames.day
+          defaultClassNames.day,
         ),
         disabled: cn(
           "text-muted-foreground/40 opacity-50",
-          defaultClassNames.disabled
+          defaultClassNames.disabled,
         ),
         hidden: cn("invisible", defaultClassNames.hidden),
         month: cn("flex w-full flex-col gap-4", defaultClassNames.month),
         month_caption: cn(
           "flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)",
-          defaultClassNames.month_caption
+          defaultClassNames.month_caption,
         ),
         months: cn(
           "relative flex flex-col gap-4 md:flex-row",
-          defaultClassNames.months
+          defaultClassNames.months,
         ),
         nav: cn(
           "absolute inset-x-0 top-0 flex w-full items-center justify-between",
-          defaultClassNames.nav
+          defaultClassNames.nav,
         ),
-        outside: cn("text-muted-foreground/50", defaultClassNames.outside),
+        outside: cn("text-muted-foreground", defaultClassNames.outside),
         range_end: cn(
           "rounded-r-md bg-primary/15",
-          defaultClassNames.range_end
+          defaultClassNames.range_end,
         ),
         range_middle: cn(
           "rounded-none bg-primary/15",
-          defaultClassNames.range_middle
+          defaultClassNames.range_middle,
         ),
         range_start: cn(
           "rounded-l-md bg-primary/15",
-          defaultClassNames.range_start
+          defaultClassNames.range_start,
         ),
         root: cn("w-fit", defaultClassNames.root),
         today: cn(
           "rounded-md bg-foreground/10 font-medium text-foreground data-[selected=true]:rounded-none",
-          defaultClassNames.today
+          defaultClassNames.today,
         ),
         week: cn("mt-2 flex w-full", defaultClassNames.week),
         weekday: cn(
           "flex-1 select-none rounded-md font-normal text-[0.8rem] text-muted-foreground",
-          defaultClassNames.weekday
+          defaultClassNames.weekday,
         ),
         weekdays: cn("flex", defaultClassNames.weekdays),
         ...classNames,

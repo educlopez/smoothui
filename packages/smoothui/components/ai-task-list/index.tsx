@@ -197,7 +197,7 @@ const AITaskList = ({ className, label = "Plan", tasks }: AITaskListProps) => {
   return (
     <div
       className={cn(
-        "w-full rounded-xl border border-border bg-background p-3",
+        "w-full rounded-(--sui-panel-radius) border border-border bg-card p-3",
         className,
       )}
     >

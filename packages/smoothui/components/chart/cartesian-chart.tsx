@@ -23,6 +23,7 @@ import {
   ChartLiveRegion,
   ChartMessagesProvider,
   ChartSummary,
+  chartPointerExit,
   nextIndexForKey,
   useChartMessages,
 } from "./chart-a11y";
@@ -321,6 +322,7 @@ function CartesianChartShell({
   className,
   style,
   children,
+  "aria-label": ariaLabel,
   ...props
 }: CartesianChartProps & { options: CartesianChartShellOptions }) {
   const {
@@ -845,7 +847,7 @@ function CartesianChartShell({
 
   const sizeStyle: React.CSSProperties =
     height === undefined ? { aspectRatio } : { height };
-  const label = props["aria-label"] ?? messages.chart;
+  const label = ariaLabel ?? messages.chart;
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
@@ -867,7 +869,12 @@ function CartesianChartShell({
           >
             {status === "ready" ? (
               <div
-                role={interactive ? "group" : "img"}
+                role={
+                  interactive ||
+                  elements.some((el) => chartRoleOf(el)?.hasControls)
+                    ? "group"
+                    : "img"
+                }
                 aria-label={label}
                 aria-describedby={
                   [summary ? summaryId : null, interactive ? hintId : null]
@@ -930,7 +937,7 @@ function CartesianChartShell({
                         fill="transparent"
                         onPointerMove={onPointerMove}
                         onPointerDown={onPointerMove}
-                        onPointerLeave={() => setActiveIndex(null)}
+                        {...chartPointerExit(() => setActiveIndex(null))}
                       />
                     )}
                   </g>

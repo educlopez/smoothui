@@ -36,7 +36,10 @@ vec3 well(vec3 c, vec2 p, float y, float unit) {
   float contact=mix(-center, center, detail);
   float body=capsule(p-vec2((contact-center)*.42,y),center*(.30+.7*detail),(.050+.009*swell)*unit);
   float fill=1.-smoothstep(-.004,.004,body);
-  vec3 panel=mix(c,successRGB,fill*smoothstep(.03,.78,detail));
+  // Keep the unfilled well visible on both bright and dark photographs.
+  float lightness=dot(c,vec3(.2126,.7152,.0722));
+  vec3 recessed=mix(c,vec3(1.-smoothstep(.15,.55,lightness)),.32);
+  vec3 panel=mix(recessed,successRGB,fill*smoothstep(.03,.78,detail));
   panel=mix(panel,vec3(1.),.22*exp(-abs(rim+.005)*115.));
   return mix(c,panel,shell*.88);
 }
@@ -54,6 +57,7 @@ vec3 glass(vec3 under, vec2 uv, vec2 local, float radius, float stretch, float s
   vec3 c=vec3(scene(uv+shift+fringe).r,scene(uv+shift).g,scene(uv+shift-fringe).b);
   vec2 sampled=(uv+shift-.5)*size/size.y;
   c=hasRail ? rail(c,sampled,spot,y,unit) : well(c,sampled,y,unit);
+  if(!hasRail) c=mix(c,scene(uv+shift),.88);
   float facing=dot(n,normalize(vec2(-.73,.65)));
   float edge=exp(-abs(r-.94)*28.);
   float bright=pow(abs(facing),6.)*edge;
@@ -146,25 +150,25 @@ export default function RefractionControls({
         src={background}
       />
       <div aria-hidden="true" className="absolute inset-0">
-        <div className="absolute inset-x-[20%] top-[32%] h-2 -translate-y-1/2 rounded-full bg-card/60">
+        <div className="absolute inset-x-[20%] top-[32%] h-2 -translate-y-1/2 rounded-full bg-foreground/30 dark:bg-background/30">
           <div
             className="absolute inset-0 origin-left rounded-full bg-brand"
             style={{ transform: `scaleX(${value / 100})` }}
           />
           <div
-            className="absolute top-1/2 h-8 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-card/70 bg-card/35 shadow-sm backdrop-blur-md"
+            className="absolute top-1/2 h-8 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-input bg-card/60 shadow-sm backdrop-blur-md"
             style={{ left: `${value}%` }}
           />
         </div>
         <div
           className={cn(
-            "absolute top-[68%] left-1/2 h-9 w-[6.25rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-card/60 bg-card/45 backdrop-blur-md",
-            checked && "bg-success/75",
+            "absolute top-[68%] left-1/2 h-9 w-[6.25rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-input bg-foreground/30 backdrop-blur-md dark:bg-background/30",
+            checked && "bg-success/75 dark:bg-success/75",
           )}
         >
           <div
             className={cn(
-              "absolute top-1 left-1 h-6 w-11 rounded-full border border-card/75 bg-card/60 motion-safe:transition-transform",
+              "absolute top-1 left-1 h-6 w-11 rounded-full border border-card/75 bg-card/80 shadow-sm motion-safe:transition-transform",
               checked && "translate-x-11",
             )}
           />

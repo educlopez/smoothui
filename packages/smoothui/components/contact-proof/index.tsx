@@ -138,7 +138,7 @@ export default function ContactProof({
       <div className="mb-3 font-semibold text-sm tracking-tight">
         {articleTitle}
       </div>
-      <div className="grid gap-3 sm:grid-cols-[6rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[6rem_minmax(0,1fr)]">
         <div className="flex max-h-56 flex-wrap content-start gap-1.5 overflow-auto">
           {sheet.map((image, index) => (
             <button
@@ -175,7 +175,7 @@ export default function ContactProof({
           {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: Drag is supplementary to the native picker. */}
           <div
             className={cn(
-              "relative isolate aspect-[2/1] min-h-40 rounded-xl border border-border bg-muted/70",
+              "relative isolate aspect-[2/1] min-h-40 w-full min-w-0 rounded-xl border border-border bg-muted/70",
               over && "ring-2 ring-ring/60",
             )}
             data-contact-drop=""

@@ -2,7 +2,8 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useOutsidePress } from "../../hooks/use-outside-press";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -76,6 +77,9 @@ const AIContextMeter = ({
 }: AIContextMeterProps) => {
   const shouldReduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+
+  useOutsidePress(root, isOpen, () => setIsOpen(false));
 
   const fraction = limit > 0 ? Math.min(1, Math.max(0, used / limit)) : 0;
   const percent = Math.round(fraction * 100);
@@ -93,11 +97,11 @@ const AIContextMeter = ({
   const hasBreakdown = Boolean(breakdown?.length);
 
   return (
-    <div className={cn("relative inline-block", className)}>
+    <div className={cn("relative inline-block", className)} ref={root}>
       <button
         aria-expanded={hasBreakdown ? isOpen : undefined}
         aria-label={`Context window ${percent}% used, ${formatTokens(used)} of ${formatTokens(limit)} tokens`}
-        className="flex cursor-pointer items-center gap-1.5 rounded-lg px-1 py-0.5 text-muted-foreground text-xs transition-colors hover:text-foreground"
+        className="focus-ring state-transition flex pointer-coarse:min-h-(--sui-control) cursor-pointer items-center gap-1.5 rounded-lg px-1 py-0.5 text-muted-foreground text-xs outline-none enabled:hover:text-foreground disabled:cursor-default"
         disabled={!hasBreakdown}
         onBlur={() => setIsOpen(false)}
         onClick={() => setIsOpen((current) => !current)}
@@ -168,7 +172,7 @@ const AIContextMeter = ({
         {isOpen && hasBreakdown ? (
           <motion.div
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="absolute bottom-full left-0 z-50 mb-1.5 w-56 rounded-xl border border-border bg-background p-2.5 shadow-lg"
+            className="overlay-surface absolute bottom-full left-1/2 z-50 mb-1.5 w-56 origin-bottom -translate-x-1/2 rounded-(--sui-panel-radius) border border-border bg-popover p-2.5 text-popover-foreground sm:left-0 sm:origin-bottom-left sm:translate-x-0"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
@@ -179,7 +183,7 @@ const AIContextMeter = ({
                 ? { opacity: 1, scale: 1, y: 0 }
                 : { opacity: 0, scale: 0.96, y: 4 }
             }
-            style={{ transformOrigin: "bottom left" }}
+
             transition={
               shouldReduceMotion
                 ? { duration: 0 }

@@ -5,6 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { DURATION_INSTANT, SPRING_SNAPPY } from "../../lib/animation";
 
+// The bundler replaces NODE_ENV; browser-only consumers need no Node types.
+declare const process: { env: { NODE_ENV?: string } };
+
 const STORAGE_KEY = "smoothui:breakpoint-indicator:visible";
 const DEFAULT_HOTKEY = "b";
 const DEFAULT_POSITION: BreakpointIndicatorPosition = "bottom-left";

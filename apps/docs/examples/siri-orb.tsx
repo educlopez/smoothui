@@ -12,6 +12,9 @@ const StateScene = ({ state }: { state: AIState }) => {
   return (
     <div className="flex items-center justify-center p-8">
       <SiriOrb amplitude={amplitude} size="120px" state={state} />
+      <span className="sr-only" role="status">
+        Assistant: {state}
+      </span>
     </div>
   );
 };

@@ -585,6 +585,7 @@ const GridCell = ({
   if (!active) {
     return (
       <div
+        aria-hidden="true"
         style={{
           height: cellSize,
           width: cellSize,
@@ -597,6 +598,7 @@ const GridCell = ({
   if (shouldReduceMotion) {
     return (
       <div
+        aria-hidden="true"
         style={{
           backgroundColor: color,
           borderRadius,
@@ -621,6 +623,7 @@ const GridCell = ({
   return (
     <motion.div
       animate={mode === "stagger" ? staggerAnimation : pulseAnimation}
+      aria-hidden="true"
       style={{
         backgroundColor: color,
         borderRadius,
@@ -654,7 +657,7 @@ const GridLoader = ({
   className,
 }: GridLoaderProps) => {
   const shouldReduceMotion = useReducedMotion();
-  const root = useRef<HTMLOutputElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const [sequenceIndex, setSequenceIndex] = useState(0);
   const [visible, setVisible] = useState(true);
 
@@ -733,10 +736,11 @@ const GridLoader = ({
   const cellKeys = ["tl", "tm", "tr", "ml", "mm", "mr", "bl", "bm", "br"];
 
   return (
-    <output
+    <div
       aria-label={label}
       className={cn("grid grid-cols-3", className)}
       ref={root}
+      role="status"
       style={{
         filter: blur ? `blur(${blur}px)` : undefined,
         gap: gapSize,
@@ -757,7 +761,7 @@ const GridLoader = ({
           shouldReduceMotion={disableAnimation}
         />
       ))}
-    </output>
+    </div>
   );
 };
 

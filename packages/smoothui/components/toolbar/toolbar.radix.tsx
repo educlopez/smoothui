@@ -46,7 +46,7 @@ export type ToolbarSeparatorProps = Omit<
 export type ToolbarInputProps = ComponentProps<"input">;
 
 const BUTTON_CLASS =
-  "inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md px-2.5 font-medium text-sm outline-none transition-colors hover:bg-muted focus-ring disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-background data-[state=on]:shadow-sm dark:data-[state=on]:bg-foreground/15";
+  "inline-flex h-[calc(var(--sui-control)-0.5rem-2px)] shrink-0 select-none items-center justify-center gap-1.5 rounded-md px-2.5 font-medium text-sm outline-none transition-colors hover:bg-muted focus-ring disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-background data-[state=on]:shadow-sm dark:data-[state=on]:bg-foreground/15";
 
 /** Radix Toolbar has no `disabled`; the root shares it with its controls. */
 const ToolbarDisabledContext = createContext(false);
@@ -59,9 +59,9 @@ export const ToolbarRoot = ({
   <ToolbarDisabledContext.Provider value={disabled}>
     <ToolbarPrimitive.Root
       className={cn(
-        "inline-flex items-center gap-1 rounded-xl border border-border bg-background/60 p-1 shadow-xs",
+        "inline-flex items-center gap-1 rounded-(--sui-panel-radius) border border-border bg-card p-1 shadow-xs",
         "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
-        className
+        className,
       )}
       data-disabled={disabled ? "" : undefined}
       data-slot="toolbar"
@@ -101,7 +101,7 @@ export const ToolbarLink = ({ className, ...props }: ToolbarLinkProps) => (
   <ToolbarPrimitive.Link
     className={cn(
       "focus-ring px-2.5 font-medium text-muted-foreground text-xs outline-none transition-colors hover:text-foreground",
-      className
+      className,
     )}
     data-slot="toolbar-link"
     {...props}
@@ -115,7 +115,7 @@ export const ToolbarSeparator = ({
   <ToolbarPrimitive.Separator
     className={cn(
       "mx-0.5 w-px self-stretch bg-foreground/25 data-[orientation=horizontal]:my-0.5 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",
-      className
+      className,
     )}
     data-slot="toolbar-separator"
     {...props}
@@ -137,8 +137,8 @@ export const ToolbarInput = ({
   return (
     <input
       className={cn(
-        "focus-ring h-8 min-w-24 rounded-md border border-foreground/25 bg-background px-2 text-base outline-none focus-visible:border-ring disabled:opacity-50 md:text-sm",
-        className
+        "focus-ring h-[calc(var(--sui-control)-0.5rem-2px)] min-w-24 rounded-md border border-input bg-card px-2 text-base outline-none focus-visible:border-ring disabled:opacity-50 md:text-sm",
+        className,
       )}
       data-slot="toolbar-input"
       disabled={disabled ?? rootDisabled}

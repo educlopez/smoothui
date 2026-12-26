@@ -45,7 +45,9 @@ export const PRERENDERED_REGISTRY_STYLES = [
   "new-york",
 ] as const;
 
-const RADIX_STYLE_ALIASES = new Set(["default", "new-york"]);
+// shadcn expands {style} to new-york-v4 for Tailwind 4 projects whose
+// components.json still says new-york. It uses the same Radix primitives.
+const RADIX_STYLE_ALIASES = new Set(["default", "new-york", "new-york-v4"]);
 export const UI_SDK_REGISTRY_STYLE = "ui-sdk";
 
 export const isUiSdkStyle = (style: string | null | undefined): boolean => {
@@ -81,7 +83,7 @@ export const isBaseStyle = (style: string | null | undefined): boolean =>
  * - `radix-*`, `default`, `new-york` → radix
  */
 export const resolvePrimitiveStyle = (
-  style: string | null | undefined
+  style: string | null | undefined,
 ): RegistryPrimitiveStyle => {
   if (style === null || style === undefined || style === "") {
     return "base";
@@ -101,7 +103,7 @@ const STYLELESS_REGISTRY_ITEMS = new Set(["data", "tokens"]);
  */
 export const registryDependencyUrl = (
   name: string,
-  style?: string | null
+  style?: string | null,
 ): string => {
   if (
     STYLELESS_REGISTRY_ITEMS.has(name) ||
@@ -118,7 +120,7 @@ export const registryDependencyUrl = (
 /** Twin source file for a package slug, e.g. checkbox.base.tsx */
 export const twinFileName = (
   slug: string,
-  primitiveStyle: RegistryPrimitiveStyle
+  primitiveStyle: RegistryPrimitiveStyle,
 ): string => `${slug}.${primitiveStyle}.tsx`;
 
 /** Detect whether a package dir uses the dual-primitive layout. */

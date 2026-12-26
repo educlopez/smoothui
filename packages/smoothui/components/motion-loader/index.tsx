@@ -86,7 +86,7 @@ const loop = (duration: number, ease: [number, number, number, number]) => ({
 const delayedLoop = (
   duration: number,
   ease: [number, number, number, number],
-  delay: number
+  delay: number,
 ) => ({ ...loop(duration, ease), delay });
 
 interface LoaderVariantProps {
@@ -527,11 +527,10 @@ const MotionLoader = ({
 
   return (
     <span
-      aria-label={label}
       aria-live="polite"
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center",
-        className
+        className,
       )}
       role="status"
       style={{
