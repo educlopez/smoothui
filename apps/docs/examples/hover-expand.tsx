@@ -14,7 +14,7 @@ const items: HoverExpandItem[] = [
   alt: image.alt,
   description: image.role,
   id: image.id,
-  image: `${image.src}?tr=w-500,h-700,f-auto`,
+  image: image.src,
   title: image.name,
 }));
 

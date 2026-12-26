@@ -348,7 +348,7 @@ const FolderReveal = ({
         }
         aria-expanded={open}
         aria-label={label}
-        className="absolute inset-x-0 bottom-0 cursor-pointer rounded-t-[8px] rounded-b-[14px] outline-none ring-offset-2 ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
+        className="absolute inset-x-0 bottom-0 cursor-pointer rounded-t-[8px] rounded-b-[14px] outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
         initial={false}
         onBlur={handleBlur}
         onClick={handleClick}

@@ -15,8 +15,6 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const LINE_STAGGER = 0.02;
 const WIPE_DURATION = 0.28;
 const FLASH_DURATION = 0.35;
-const SUCCESS_TINT = "oklch(72% 0.17 150 / 0.14)";
-const DANGER_TINT = "oklch(63% 0.21 25 / 0.12)";
 
 export type AIDiffLineKind = "added" | "removed" | "context";
 
@@ -78,32 +76,26 @@ const AIDiff = ({
 
   return (
     <motion.div
-      // One flash on accept, then it settles. Anything more celebratory turns an
-      // ordinary code review into an event.
-      animate={
-        decision && !shouldReduceMotion
-          ? {
-              backgroundColor: [
-                decision === "accepted" ? SUCCESS_TINT : DANGER_TINT,
-                "transparent",
-              ],
-            }
-          : undefined
-      }
       className={cn(
-        "w-full overflow-hidden rounded-xl border border-border bg-background",
+        "relative w-full overflow-hidden rounded-(--sui-panel-radius) border border-border bg-card",
         className,
       )}
       layout={!shouldReduceMotion}
-      transition={
-        shouldReduceMotion
-          ? { duration: 0 }
-          : {
-              backgroundColor: { duration: FLASH_DURATION, ease: EASE_OUT },
-              layout: SPRING_DEFAULT,
-            }
-      }
+      transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
     >
+      {decision && !shouldReduceMotion ? (
+        <motion.div
+          animate={{ opacity: 0 }}
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0",
+            decision === "accepted" ? "bg-success/10" : "bg-destructive/10",
+          )}
+          initial={{ opacity: 1 }}
+          key={decision}
+          transition={{ duration: FLASH_DURATION, ease: EASE_OUT }}
+        />
+      ) : null}
       <div className="flex items-center gap-2 border-border border-b px-3 py-2">
         {title ? (
           <span className="min-w-0 truncate font-mono text-foreground text-xs">
@@ -111,8 +103,8 @@ const AIDiff = ({
           </span>
         ) : null}
         <span className="ml-auto flex shrink-0 items-center gap-1.5 text-xs tabular-nums">
-          <span className="text-[oklch(58%_0.17_150)]">+{added}</span>
-          <span className="text-destructive">-{removed}</span>
+          <span className="text-green-ink">+{added}</span>
+          <span className="text-destructive-ink">-{removed}</span>
         </span>
       </div>
 
@@ -137,8 +129,8 @@ const AIDiff = ({
                   }
                   className={cn(
                     "flex gap-3 px-3",
-                    line.kind === "added" && "bg-[oklch(72%_0.17_150_/_0.12)]",
-                    line.kind === "removed" && "bg-[oklch(63%_0.21_25_/_0.1)]",
+                    line.kind === "added" && "bg-success/10",
+                    line.kind === "removed" && "bg-destructive/10",
                   )}
                   initial={
                     // Only the added lines wipe. Context lines were already
@@ -167,8 +159,8 @@ const AIDiff = ({
                   <span
                     className={cn(
                       "w-2 shrink-0 select-none",
-                      line.kind === "added" && "text-[oklch(52%_0.17_150)]",
-                      line.kind === "removed" && "text-destructive",
+                      line.kind === "added" && "text-green-ink",
+                      line.kind === "removed" && "text-destructive-ink",
                       line.kind === "context" && "text-muted-foreground",
                     )}
                   >

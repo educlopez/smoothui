@@ -52,11 +52,12 @@ function ThemeSwitch() {
       onClick={toggleTheme}
       type="button"
     >
-      {resolvedTheme === "dark" ? (
-        <IconSunFill24 size={16} />
-      ) : (
-        <IconMoonFill24 size={16} />
-      )}
+      <IconSunFill24
+        aria-hidden="true"
+        className="hidden dark:block"
+        size={16}
+      />
+      <IconMoonFill24 aria-hidden="true" className="dark:hidden" size={16} />
     </button>
   );
 }
@@ -80,7 +81,7 @@ export function BlogFloatNav() {
   return (
     <nav
       aria-label="Floating Navigation"
-      className="fixed bottom-4 left-1/2 z-50 flex w-fit -translate-x-1/2 flex-row items-center justify-center whitespace-nowrap rounded-full border border-foreground/10 bg-background/75 px-1 py-1 text-foreground shadow-sm backdrop-blur-xl"
+      className="fixed bottom-4 left-1/2 z-50 flex w-fit -translate-x-1/2 flex-row items-center justify-center whitespace-nowrap rounded-full border border-foreground/10 bg-background/75 px-1 py-1 text-foreground shadow-sm backdrop-blur-xl [@media(max-height:28rem)]:relative [@media(max-height:28rem)]:bottom-auto [@media(max-height:28rem)]:my-4"
     >
       <div className="flex items-center gap-0.5">
         <SearchButton />

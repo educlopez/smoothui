@@ -8,6 +8,7 @@
   --color-brand-light: var(--color-brand-light);
   --color-brand-lighter: var(--color-brand-lighter);
   --color-on-brand: var(--color-on-brand);
+  --color-brand-action-ink: var(--color-brand-action-ink);
   --color-brand-ink: var(--color-brand-ink);
   --color-amber-ink: var(--color-amber-ink);
   --color-green-ink: var(--color-green-ink);
@@ -100,6 +101,19 @@
 }
 
 :root {
+  /* The border box is the unit, including any border. Keep nested controls
+     at h-full and compact metadata independent of the surrounding heading. */
+  --sui-control-xs: 1.75rem;
+  --sui-control-sm: 2.25rem;
+  --sui-control: 2.5rem;
+  --sui-control-lg: 2.75rem;
+  --sui-badge-sm: 1rem;
+  --sui-badge: 1.25rem;
+  --sui-panel-radius: calc(var(--radius, 0.625rem) + 2px);
+  --sui-action-shadow:
+    inset 0 1px 0 var(--color-btn-sheen), 0 1px 1px oklch(0 0 0 / 0.06),
+    0 2px 4px oklch(0 0 0 / 0.05);
+  --color-brand-action-ink: oklch(0.16 0 0);
   /* Self-referencing so a surface (the overlay scope) can re-point it. */
   --color-accent: var(--color-brand);
   --color-accent-foreground: var(--color-on-brand);
@@ -187,31 +201,29 @@
   --shimmer-highlight: var(--color-smooth-200);
   --shimmer-base: var(--color-smooth-1000);
   --radius: 0.625rem;
-  /* Dividers are decorative and stay subtle. Control boundaries (`input`)
-     match the `border-foreground/25` edge that input, textarea, otp-field and
-     the other form primitives already draw, so every control reads the same. */
-  --color-border: oklch(0.91 0 0);
-  --color-input: color-mix(in oklch, var(--color-foreground) 25%, transparent);
-  --color-sidebar-border: oklch(0.91 0 0);
-  --color-ring: oklch(0.56 0 0);
+  /* Dividers sit one step below the edge of an interactive control. */
+  --color-border: oklch(0.924 0.003 255);
+  --color-input: oklch(0.84 0.005 255);
+  --color-sidebar-border: var(--color-border);
+  --color-ring: var(--color-brand-ink);
   --destructive: oklch(0.577 0.245 27.325);
   --sidebar-accent: var(--color-smooth-200);
   /* Semantic roles, one value each (see the @theme inline note above).
      `primary` is SmoothUI's soft neutral surface, not shadcn's ink: the
      library uses `bg-primary` as a light wash. `card` and `popover` are white
-     so they lift off the 0.985 canvas. */
-  --color-background: var(--color-smooth-50);
-  --color-foreground: var(--color-smooth-1000);
+     so they lift off the canvas. */
+  --color-background: oklch(0.98 0.0015 255);
+  --color-foreground: oklch(0.194 0.004 255);
   --color-card: oklch(1 0 0);
-  --color-card-foreground: var(--color-smooth-1000);
+  --color-card-foreground: var(--color-foreground);
   --color-popover: oklch(1 0 0);
-  --color-popover-foreground: var(--color-smooth-1000);
+  --color-popover-foreground: var(--color-foreground);
   --color-primary: var(--color-smooth-100);
   --color-primary-foreground: var(--color-smooth-950);
   --color-secondary: var(--color-smooth-200);
   --color-secondary-foreground: var(--color-smooth-900);
   --color-muted: var(--color-smooth-200);
-  --color-muted-foreground: var(--color-smooth-950);
+  --color-muted-foreground: oklch(0.472 0.008 255);
   --color-sidebar: var(--color-smooth-100);
   --color-sidebar-foreground: var(--color-smooth-1000);
   --color-fd-card: oklch(1 0 0);
@@ -223,16 +235,18 @@
 }
 
 .dark {
-  --color-border: color-mix(in oklch, var(--color-foreground) 10%, transparent);
-  --color-input: color-mix(in oklch, var(--color-foreground) 25%, transparent);
-  --color-sidebar-border: color-mix(
-    in oklch,
-    var(--color-foreground) 10%,
-    transparent
-  );
+  --color-border: oklch(0.278 0.004 255);
+  --color-input: oklch(0.37 0.006 255);
+  --color-sidebar-border: var(--color-border);
   /* Lifted so `text-destructive` reads on dark surfaces; the fill then needs
      dark text (6.3:1) instead of white (2.9:1). */
   --destructive: oklch(0.704 0.191 22.216);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: color-mix(
+    in oklab,
+    var(--color-destructive) 85%,
+    black
+  );
   --color-destructive-fg: oklch(0.2 0 0);
   --color-thumb: #fff;
   /* DS Button color families — dark mode. Blue keeps white text, so it keeps
@@ -280,22 +294,22 @@
   --color-smooth-1000: oklch(0.96 0 0);
   --shimmer-highlight: var(--color-smooth-200);
   --shimmer-base: var(--color-smooth-1000);
-  --color-background: var(--color-smooth-50);
-  --color-foreground: var(--color-smooth-1000);
-  --color-card: var(--color-smooth-100);
-  --color-card-foreground: var(--color-smooth-1000);
-  --color-popover: var(--color-smooth-100);
-  --color-popover-foreground: var(--color-smooth-1000);
+  --color-background: oklch(0.148 0.002 255);
+  --color-foreground: oklch(0.965 0.002 255);
+  --color-card: oklch(0.19 0.003 255);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-card);
+  --color-popover-foreground: var(--color-foreground);
   --color-primary: var(--color-smooth-100);
   --color-primary-foreground: var(--color-smooth-950);
   --color-secondary: var(--color-smooth-200);
   --color-secondary-foreground: var(--color-smooth-900);
   --color-muted: var(--color-smooth-200);
-  --color-muted-foreground: var(--color-smooth-950);
-  --color-ring: oklch(0.66 0 0);
+  --color-muted-foreground: oklch(0.7 0.009 255);
+  --color-ring: var(--color-brand-ink);
   --color-sidebar: var(--color-smooth-100);
   --color-sidebar-foreground: var(--color-smooth-1000);
-  --color-fd-card: oklch(0.21 0 0);
+  --color-fd-card: var(--color-card);
   --border-illustration: color-mix(
     in oklch,
     var(--color-foreground) 7.5%,
@@ -306,9 +320,7 @@
 /* Shared primitive utilities. Mirrored in apps/docs/lib/registry-tokens.ts so
    installs get the same definitions. */
 
-/* Focus indicator for form controls: a 3px ring at 80% of the ring token. At
-   50% the ring over the page background measured 1.9:1 in light and 2.4:1 in
-   dark, under the 3:1 non-text floor; 80% gives 3.1:1 and 4.4:1. */
+/* Use the text-safe brand ink for focus rather than the lighter fill. */
 @utility focus-ring {
   &:focus-visible {
     @apply ring-[3px] ring-ring/80;
@@ -337,7 +349,7 @@
    it works in this site and in an installer's project. Mirrored in
    apps/docs/lib/registry-tokens.ts. */
 @utility overlay-surface {
-  --overlay: oklch(0.4 0 0);
+  --overlay: var(--color-smooth-950);
   --overlay-raised: oklch(0.47 0 0);
   --overlay-fg: oklch(0.97 0 0);
   --popover: var(--overlay);
@@ -390,9 +402,10 @@
     0 0 0 1px oklch(0 0 0 / 0.18),
     0 4px 8px -4px oklch(0 0 0 / 0.2),
     0 16px 32px -8px oklch(0 0 0 / 0.32);
-  @variant dark {
-    --overlay: oklch(0.29 0 0);
-    --overlay-raised: oklch(0.36 0 0);
+  /* Match the dark variant with a selector the installer can merge on repeat adds. */
+  &:is(.dark *) {
+    --overlay: var(--color-smooth-200);
+    --overlay-raised: var(--color-smooth-300);
     box-shadow:
       inset 0 1px 0 oklch(1 0 0 / 0.08),
       0 0 0 1px oklch(0 0 0 / 0.5),

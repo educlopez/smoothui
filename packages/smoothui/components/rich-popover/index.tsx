@@ -11,8 +11,11 @@ import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
 import { Clock, ExternalLink, Play } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-
 import type * as React from "react";
+import Badge from "../badge";
+
+// A literal asChild attribute is rewritten to render by the shadcn Base installer.
+const slotProps = { asChild: true };
 
 export interface RichTooltipProps {
   actionHref?: string;
@@ -97,7 +100,7 @@ export default function RichTooltip({
     if (actionHref) {
       return (
         <SmoothButton
-          asChild
+          {...slotProps}
           className={actionClassName}
           shape="pill"
           size="xs"
@@ -128,11 +131,11 @@ export default function RichTooltip({
 
   return (
     <PopoverRoot>
-      <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+      <PopoverTrigger {...slotProps}>{trigger}</PopoverTrigger>
       <PopoverPortal>
         <PopoverContent
           align={align}
-          asChild
+          {...slotProps}
           className={cn("z-50", className)}
           side={side}
           sideOffset={8}
@@ -143,7 +146,7 @@ export default function RichTooltip({
                 ? { opacity: 1 }
                 : { filter: "blur(0px)", opacity: 1, scale: 1, y: 0 }
             }
-            className="overlay-surface relative max-w-[min(22rem,var(--radix-popover-content-available-width))] rounded-2xl border border-border bg-popover px-4 py-3 text-popover-foreground"
+            className="overlay-surface relative max-w-[min(22rem,var(--radix-popover-content-available-width))] rounded-(--sui-panel-radius) border border-border bg-popover px-4 py-3 text-popover-foreground"
             exit={
               shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0 } }
@@ -179,9 +182,9 @@ export default function RichTooltip({
             {meta || Action ? (
               <div className="mt-4 flex items-center justify-between gap-3">
                 {meta ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-xs">
-                    <Clock aria-hidden="true" className="h-3.5 w-3.5" /> {meta}
-                  </span>
+                  <Badge variant="secondary">
+                    <Clock aria-hidden="true" /> {meta}
+                  </Badge>
                 ) : (
                   <span />
                 )}

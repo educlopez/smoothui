@@ -260,14 +260,22 @@ export default function OrbitalImageWheel({
 
   const handlePointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (!event.isPrimary || event.button !== 0 || dragRef.current) {
+        return;
+      }
       cancelActiveFrame();
+      justDraggedRef.current = false;
+      velocityRef.current = 0;
       dragRef.current = {
         lastTime: performance.now(),
         lastX: event.clientX,
         moved: false,
         pointerId: event.pointerId,
       };
-      event.currentTarget.setPointerCapture(event.pointerId);
+      // Capture on the item so a tap still dispatches its native button click.
+      const item =
+        event.target instanceof Element ? event.target.closest("button") : null;
+      (item ?? event.currentTarget).setPointerCapture(event.pointerId);
     },
     [cancelActiveFrame],
   );
@@ -275,14 +283,15 @@ export default function OrbitalImageWheel({
   const handlePointerMove = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       const drag = dragRef.current;
-      if (!drag) {
+      if (!drag || drag.pointerId !== event.pointerId) {
         return;
       }
       const now = performance.now();
       const dx = event.clientX - drag.lastX;
-      if (Math.abs(dx) > DRAG_MOVE_THRESHOLD) {
-        drag.moved = true;
+      if (!drag.moved && Math.abs(dx) <= DRAG_MOVE_THRESHOLD) {
+        return;
       }
+      drag.moved = true;
       const dt = Math.max(now - drag.lastTime, 1);
       const delta = dx * ROTATE_SENSITIVITY;
       velocityRef.current =
@@ -299,12 +308,14 @@ export default function OrbitalImageWheel({
   const handlePointerUp = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       const drag = dragRef.current;
-      dragRef.current = null;
-      if (!drag) {
+      if (!drag || drag.pointerId !== event.pointerId) {
         return;
       }
-      event.currentTarget.releasePointerCapture(drag.pointerId);
+      dragRef.current = null;
       justDraggedRef.current = drag.moved;
+      if (!drag.moved) {
+        return;
+      }
       if (shouldReduceMotion) {
         velocityRef.current = 0;
         if (snap) {
@@ -337,8 +348,8 @@ export default function OrbitalImageWheel({
   );
 
   const handleItemActivate = useCallback(
-    (position: number) => {
-      if (justDraggedRef.current) {
+    (position: number, detail: number) => {
+      if (detail > 0 && justDraggedRef.current) {
         justDraggedRef.current = false;
         return;
       }
@@ -373,12 +384,18 @@ export default function OrbitalImageWheel({
     <div
       aria-label="Orbital image wheel"
       className={cn(
-        "relative mx-auto aspect-square max-w-full touch-none select-none",
+        "relative isolate mx-auto aspect-square max-w-full touch-none select-none",
         className,
       )}
       onBlur={handleBlur}
       onFocus={handleFocus}
       onKeyDown={handleKeyDown}
+      onLostPointerCapture={(event) => {
+        if (dragRef.current?.pointerId === event.pointerId) {
+          dragRef.current = null;
+          velocityRef.current = 0;
+        }
+      }}
       onPointerDown={handlePointerDown}
       onPointerEnter={isHoverDevice ? handlePointerEnter : undefined}
       onPointerLeave={isHoverDevice ? handlePointerLeave : undefined}
@@ -399,11 +416,11 @@ export default function OrbitalImageWheel({
             aria-current={isActive ? "true" : undefined}
             aria-label={item.label ?? item.alt}
             className={cn(
-              "absolute top-1/2 left-1/2 flex aspect-square items-center justify-center overflow-hidden rounded-full border-2 border-transparent shadow-md transition-[border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2",
+              "focus-ring state-transition absolute top-1/2 left-1/2 flex aspect-square cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-transparent shadow-md outline-none hover:border-ring",
               isActive && "border-brand shadow-lg",
             )}
             key={item.id}
-            onClick={() => handleItemActivate(position)}
+            onClick={(event) => handleItemActivate(position, event.detail)}
             style={{
               transform: `translate(-50%, -50%) translate(${(x / ITEM_SIZE) * 100}%, ${(y / ITEM_SIZE) * 100}%) rotate(${
                 faceOutward ? angle : 0

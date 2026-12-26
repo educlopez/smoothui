@@ -55,7 +55,7 @@ export interface PopoverContentProps {
 }
 
 const POPUP_CLASS =
-  "w-72 origin-[var(--transform-origin,center)] rounded-md border overlay-surface bg-popover p-4 text-popover-foreground outline-none";
+  "w-72 origin-[var(--transform-origin,center)] rounded-(--sui-panel-radius) border overlay-surface bg-popover p-4 text-popover-foreground outline-none";
 
 const overlayMotion = (shouldReduceMotion: boolean | null) => ({
   animate: shouldReduceMotion
@@ -95,7 +95,7 @@ const renderTrigger = (Trigger: TriggerComponent, trigger: ReactNode) => {
 
 export const PopoverTrigger = PopoverPrimitiveTrigger;
 export const PopoverClose = (
-  props: ComponentProps<typeof PopoverPrimitiveClose>
+  props: ComponentProps<typeof PopoverPrimitiveClose>,
 ) => <PopoverPrimitiveClose {...props} />;
 
 export const PopoverRoot = ({

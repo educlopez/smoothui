@@ -532,10 +532,12 @@ export default function FoldTunnel({
           ref={canvas}
         />
         <ul
+          aria-label={canvasReady || loading ? undefined : "Browse images"}
+          tabIndex={canvasReady || loading ? undefined : 0}
           className={cn(
             canvasReady || loading
               ? "sr-only"
-              : "absolute inset-x-0 top-1/2 flex -translate-y-1/2 snap-x gap-2 overflow-x-auto px-3 py-1",
+              : "focus-ring absolute inset-x-0 top-1/2 flex -translate-y-1/2 snap-x gap-2 overflow-x-auto px-3 py-1 outline-none focus-visible:ring-inset",
           )}
         >
           {items.map(({ src, label: title, href }, index) => {
@@ -587,7 +589,7 @@ export default function FoldTunnel({
             }}
             onKeyDown={handleArrows}
           >
-            <span className="overlay-surface absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-popover px-3 py-1.5 text-popover-foreground text-sm group-focus-visible:block">
+            <span className="overlay-surface absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-popover px-3 py-1.5 text-popover-foreground text-sm group-focus-visible:block">
               {selected.label}
             </span>
           </a>

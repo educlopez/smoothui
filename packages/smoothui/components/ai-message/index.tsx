@@ -15,8 +15,6 @@ const ACTION_STAGGER_MS = 30;
  */
 const ACTION_STYLES = `
 .ai-message-action {
-  opacity: 0;
-  transform: translateX(var(--ai-message-slide)) scale(0.9);
   transition:
     opacity 200ms cubic-bezier(.23, 1, .32, 1),
     transform 200ms cubic-bezier(.23, 1, .32, 1),
@@ -25,10 +23,11 @@ const ACTION_STYLES = `
 }
 .ai-message-action-agent { --ai-message-slide: -6px; }
 .ai-message-action-user { --ai-message-slide: 6px; }
-.ai-message-root:hover .ai-message-action,
-.ai-message-root:focus-within .ai-message-action {
-  opacity: 1;
-  transform: translateX(0) scale(1);
+@media (hover: hover) and (pointer: fine) {
+  .ai-message-root:not(:hover):not(:focus-within) .ai-message-action {
+    opacity: 0;
+    transform: translateX(var(--ai-message-slide)) scale(0.95);
+  }
 }
 .ai-message-pop { animation: ai-message-pop 250ms cubic-bezier(.23, 1, .32, 1); }
 @keyframes ai-message-pop {
@@ -38,8 +37,7 @@ const ACTION_STYLES = `
 }
 @media (prefers-reduced-motion: reduce) {
   .ai-message-action { transition-duration: 0ms; transition-delay: 0ms !important; transform: none; }
-  .ai-message-root:hover .ai-message-action,
-  .ai-message-root:focus-within .ai-message-action { transform: none; }
+  .ai-message-root:not(:hover):not(:focus-within) .ai-message-action { transform: none; }
   .ai-message-pop { animation: none; }
 }
 `;
@@ -168,7 +166,7 @@ const AIMessage = ({
         // `group` ancestor elsewhere on the page cannot reveal every row at once.
         "ai-message-root flex w-full gap-2.5",
         isUser ? "flex-row-reverse" : "flex-row",
-        className
+        className,
       )}
     >
       {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a static, local stylesheet with no interpolation */}
@@ -183,7 +181,7 @@ const AIMessage = ({
             bubble && "rounded-2xl px-3.5 py-2.5",
             bubble && isUser && "rounded-br-md bg-foreground text-background",
             bubble && !isUser && "rounded-bl-md bg-muted text-foreground",
-            !bubble && "text-foreground"
+            !bubble && "text-foreground",
           )}
         >
           {children}
@@ -192,7 +190,7 @@ const AIMessage = ({
         <div
           className={cn(
             "flex items-center gap-1 px-1",
-            isUser ? "flex-row-reverse" : "flex-row"
+            isUser ? "flex-row-reverse" : "flex-row",
           )}
         >
           {/* The timestamp comes first so it stays pinned to the edge the
@@ -220,7 +218,7 @@ const AIMessage = ({
                 className={cn(
                   "ai-message-action",
                   isUser ? "ai-message-action-user" : "ai-message-action-agent",
-                  action.active ? "text-foreground" : "text-muted-foreground"
+                  action.active ? "text-foreground" : "text-muted-foreground",
                 )}
                 key={action.key}
                 onClick={action.onClick}

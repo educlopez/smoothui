@@ -4,6 +4,7 @@ import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment, useEffect, useRef } from "react";
 import { EASE_LINEAR } from "../../lib/animation";
+import { badgeStyles } from "../badge";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 /**
@@ -100,7 +101,7 @@ const AIResponse = ({
     <p
       className={cn(
         "text-pretty text-foreground text-sm leading-relaxed",
-        className
+        className,
       )}
     >
       {tokens.map((token, index) => {
@@ -190,8 +191,10 @@ const AIResponseCitationPill = ({
     animate: { opacity: 1, scale: 1 },
     // No left margin: the marker is already preceded by a space in the text, so
     // adding one here doubles the gap.
-    className:
-      "mr-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-border bg-muted px-1 align-super font-medium text-[10px] text-muted-foreground no-underline",
+    className: cn(
+      badgeStyles("sm"),
+      "mr-0.5 min-w-(--sui-badge-sm) align-super no-underline",
+    ),
     initial:
       isNew && !shouldReduceMotion
         ? { opacity: 0, scale: 0.6 }
@@ -211,9 +214,10 @@ const AIResponseCitationPill = ({
   return (
     <motion.a
       {...shared}
+      aria-label={`${citation.index}: ${citation.title}`}
       className={cn(
         shared.className,
-        "transition-colors hover:border-foreground/30 hover:text-foreground"
+        "transition-colors hover:border-foreground/30 hover:text-foreground",
       )}
       href={citation.url}
       rel="noopener noreferrer"

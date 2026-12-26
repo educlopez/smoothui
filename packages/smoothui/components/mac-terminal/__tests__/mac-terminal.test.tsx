@@ -102,7 +102,10 @@ describe("MacTerminal", () => {
   it("does not start typing until manually activated when autoPlay is false", () => {
     render(<MacTerminal autoPlay={false} lines={lines} />);
 
-    const container = screen.getByRole("button", { name: "Terminal terminal" });
+    const container = screen.getByRole("button", {
+      name: "Run Terminal session",
+    });
+    expect(container.tagName).toBe("BUTTON");
     expect(
       screen.getByText("Click or press Enter to run this session"),
     ).toBeInTheDocument();
@@ -112,7 +115,7 @@ describe("MacTerminal", () => {
     });
     expect(screen.queryByText("pnpm install")).not.toBeInTheDocument();
 
-    fireEvent.keyDown(container, { key: "Enter" });
+    fireEvent.click(container);
     act(() => {
       vi.advanceTimersByTime(10_000);
     });
@@ -154,7 +157,9 @@ describe("MacTerminal", () => {
     const onClose = vi.fn();
     render(<MacTerminal autoPlay={false} lines={lines} onClose={onClose} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Close terminal" }));
+    const close = screen.getByRole("button", { name: "Close terminal" });
+    expect(close.parentElement?.closest('button,[role="button"]')).toBeNull();
+    fireEvent.click(close);
 
     expect(onClose).toHaveBeenCalledTimes(1);
     // The click must not have bubbled up to the container and started the

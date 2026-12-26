@@ -149,22 +149,26 @@ Vite uses the `resolve.alias{:ts}` config for runtime path resolution, while Typ
 
 ## Installing SmoothUI Components
 
+If you don't have a `components.json` yet, run `npx shadcn@latest init` first. The examples use the generated theme and `cn` helper.
+
 ### Using the SmoothUI CLI
 
 <PackageManagerTabs
-  pnpm="pnpm dlx smoothui-cli@latest add siri-orb"
-  npm="npx smoothui-cli@latest add siri-orb"
-  yarn="yarn dlx smoothui-cli@latest add siri-orb"
-  bun="bunx smoothui-cli@latest add siri-orb"
+  pnpm="pnpm dlx smoothui-cli@latest add siri-orb magnetic-button"
+  npm="npx smoothui-cli@latest add siri-orb magnetic-button"
+  yarn="yarn dlx smoothui-cli@latest add siri-orb magnetic-button"
+  bun="bunx smoothui-cli@latest add siri-orb magnetic-button"
 />
+
+With the SmoothUI CLI, [import the generated tokens](/docs/guides/installation#load-the-design-tokens) in your Tailwind stylesheet.
 
 ### Using the shadcn CLI
 
 <PackageManagerTabs
-  pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb"
-  npm="npx shadcn@latest add @smoothui/siri-orb"
-  yarn="yarn dlx shadcn@latest add @smoothui/siri-orb"
-  bun="bunx shadcn@latest add @smoothui/siri-orb"
+  pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  npm="npx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  yarn="yarn dlx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  bun="bunx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
 />
 
 <FeatureCard title="shadcn Configuration" variant="info">
@@ -180,8 +184,8 @@ Here is a complete example of using SmoothUI components in your Vite + React app
 </BodyText>
 
 ```tsx title="src/App.tsx"
-import { SiriOrb } from "@/components/smoothui/ui/SiriOrb";
-import { MagneticButton } from "@/components/smoothui/ui/MagneticButton";
+import SiriOrb from "@/components/smoothui/siri-orb";
+import MagneticButton from "@/components/smoothui/magnetic-button";
 
 const App = () => {
   return (

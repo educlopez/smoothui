@@ -7,7 +7,7 @@ import {
   sceneSrc,
 } from "@docs/examples/shared/demo-fixtures";
 import ScrollableCardStack from "@repo/smoothui/components/scrollable-card-stack";
-import { founder } from "@smoothui/data";
+import { founder, getAvatarUrl } from "@smoothui/data";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
@@ -17,20 +17,20 @@ const CARD_HEIGHT = 150;
 
 const items = [
   {
-    avatar: `${founder.avatar}&tr=w-80,h-80,f-auto`,
+    avatar: founder.avatar,
     handle: "@educalvolpz",
     href: founder.social.twitter,
     id: STACK_SCENES[0],
-    image: sceneSrc(STACK_SCENES[0], "w-600,h-380"),
+    image: sceneSrc(STACK_SCENES[0]),
     imageAlt: sceneAlt(STACK_SCENES[0]),
     name: founder.name,
   },
   ...STACK_CAST.slice(0, 2).map((person, index) => ({
-    avatar: `${person.avatar}?tr=w-80,h-80,f-auto`,
+    avatar: getAvatarUrl(person.avatar),
     handle: person.handle,
     href: `https://example.com/${person.handle.replace("@", "")}`,
     id: STACK_SCENES[index + 1],
-    image: sceneSrc(STACK_SCENES[index + 1], "w-600,h-380"),
+    image: sceneSrc(STACK_SCENES[index + 1]),
     imageAlt: sceneAlt(STACK_SCENES[index + 1]),
     name: person.name,
   })),

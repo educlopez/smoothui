@@ -10,6 +10,7 @@ import { ComponentSchema } from "@docs/components/component-schema";
 import { Contributor } from "@docs/components/contributor";
 import { DocsDiagram } from "@docs/components/docs-diagram";
 import { DocsFooterContent } from "@docs/components/docs-footer";
+import { DocsMain } from "@docs/components/docs-main";
 import { ReadingMarker } from "@docs/components/docs-reading/reading-marker";
 import { DocsStageFigure } from "@docs/components/docs-stage-figure";
 import { DocsStagePanel } from "@docs/components/docs-stage-panel";
@@ -354,9 +355,12 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         PrimitivesGallery: PrimitivesGalleryPage,
         // HTML `ref` attribute conflicts with `forwardRef`
         pre: (preProps) => {
-          const { ref: _ref, ...restProps } = preProps;
+          const { ref: _ref, "aria-label": label, ...restProps } = preProps;
           return (
-            <CodeBlock {...restProps}>
+            <CodeBlock
+              {...restProps}
+              viewportProps={{ "aria-label": restProps.title || label }}
+            >
               <Pre>{restProps.children}</Pre>
             </CodeBlock>
           );
@@ -464,10 +468,15 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
         // them.
         footer={isSplit || isGalleryIndex ? { enabled: false } : undefined}
         full={page.data.full ?? isSplit}
+        slots={{ container: DocsMain }}
         tableOfContent={
           isSplit || isBlocksIndex
             ? { enabled: false }
             : {
+                container: {
+                  "aria-labelledby": "toc-title",
+                  role: "navigation",
+                },
                 footer: footerContent,
                 style: "clerk",
               }

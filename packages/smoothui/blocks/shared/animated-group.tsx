@@ -109,9 +109,12 @@ const reducedContainerVariants: Variants = {
   visible: { opacity: 1, transition: { staggerChildren: 0 } },
 };
 
+// Clear the initial preset's inline styles left by server rendering. Setting
+// opacity alone leaves blur-slide items blurred when motion is reduced.
+const staticItem = { filter: "none", opacity: 1, transform: "none" };
 const reducedItemVariants: Variants = {
-  hidden: { opacity: 1 },
-  visible: { opacity: 1 },
+  hidden: staticItem,
+  visible: { ...staticItem, transition: { duration: 0 } },
 };
 
 const addDefaultVariants = (variants: Variants) => ({
@@ -140,9 +143,9 @@ function AnimatedGroup({
     ? reducedItemVariants
     : (variants?.item ?? selectedVariants.item);
 
-  const MotionComponent = motion.create(as);
+  const MotionComponent = React.useMemo(() => motion.create(as), [as]);
 
-  const MotionChild = motion.create(asChild);
+  const MotionChild = React.useMemo(() => motion.create(asChild), [asChild]);
 
   return (
     <MotionComponent

@@ -248,12 +248,15 @@ export default function ClothDrape({
       {...props}
       type="button"
       className={cn(
-        "focus-ring w-80 max-w-full cursor-grab touch-none text-blue outline-none active:cursor-grabbing",
+        "focus-ring w-80 max-w-full cursor-grab touch-none text-blue outline-none enabled:active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       aria-label={props["aria-label"] ?? `Tug ${print} shirt`}
       onPointerDown={(e) => {
         onPointerDown?.(e);
+        if (e.currentTarget.disabled) {
+          return;
+        }
         if (!e.isPrimary || e.button !== 0 || e.defaultPrevented) {
           return;
         }
@@ -263,6 +266,9 @@ export default function ClothDrape({
       }}
       onPointerMove={(e) => {
         onPointerMove?.(e);
+        if (e.currentTarget.disabled || e.defaultPrevented) {
+          return;
+        }
         if (grab.current.down && e.isPrimary) {
           move(e);
         }

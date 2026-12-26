@@ -2,17 +2,17 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { contrast, linearLuminance } from "../../../test-utils/contrast";
 import { render, screen } from "../../../test-utils/render";
 import Select from "../index";
 
 const MIN_TEXT_CONTRAST = 4.5;
 const THEME_CSS = path.resolve(
   import.meta.dirname,
-  "../../../../../apps/docs/app/smoothui.css"
+  "../../../../../apps/docs/app/smoothui.css",
 );
 
 const BRAND_FILL = /text-white|bg-accent/;
-const OKLCH_VALUE = /oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)/;
 const VAR_REFERENCE = /^var\((--[\w-]+)\)$/;
 
 /** Body of the first top-level rule that starts with `selector {`. */
@@ -35,29 +35,18 @@ const declaredValue = (body: string, token: string): string | undefined =>
     .trim();
 
 /**
- * Relative luminance of an achromatic oklch token: Y equals L cubed. Roles
+ * Relative luminance of subtly tinted OKLCH neutrals. Some roles
  * point at ramp steps (`var(--color-smooth-950)`), so one `var()` hop is
  * followed within the same rule body.
  */
 const neutralLuminance = (body: string, token: string): number => {
   const value = declaredValue(body, token);
   const reference = value?.match(VAR_REFERENCE)?.[1];
-  const match = (reference ? declaredValue(body, reference) : value)?.match(
-    OKLCH_VALUE
-  );
-  if (!match) {
-    throw new Error(`token ${token} is not a plain oklch value`);
+  const resolved = reference ? declaredValue(body, reference) : value;
+  if (!resolved) {
+    throw new Error(`Missing token ${token}`);
   }
-  const [, lightness, chroma] = match;
-  if (Number(chroma) !== 0) {
-    throw new Error(`token ${token} is not achromatic`);
-  }
-  return Number(lightness) ** 3;
-};
-
-const contrast = (a: number, b: number): number => {
-  const [light, dark] = a > b ? [a, b] : [b, a];
-  return (light + 0.05) / (dark + 0.05);
+  return linearLuminance(resolved);
 };
 
 describe("Select option highlight contrast", () => {
@@ -70,7 +59,7 @@ describe("Select option highlight contrast", () => {
           { label: "Apple", value: "apple" },
           { label: "Banana", value: "banana" },
         ]}
-      />
+      />,
     );
     await user.click(screen.getByRole("combobox", { name: "Fruit" }));
     await user.keyboard("{ArrowDown}");
@@ -92,7 +81,7 @@ describe("Select option highlight contrast", () => {
     const body = ruleBody(css, selector);
     const ratio = contrast(
       neutralLuminance(body, "--color-foreground"),
-      neutralLuminance(body, "--color-muted")
+      neutralLuminance(body, "--color-muted"),
     );
     expect(ratio).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
   });

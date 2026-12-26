@@ -227,7 +227,7 @@ export default function TabFolders({
             {selected.length ? (
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
-                className="overlay-surface pointer-events-auto z-20 flex w-max max-w-full items-center gap-2 rounded-xl bg-popover px-2.5 py-0.5 text-popover-foreground text-xs"
+                className="overlay-surface pointer-events-auto z-20 flex w-max max-w-full items-center gap-2 rounded-(--sui-panel-radius) bg-popover px-2.5 py-0.5 text-popover-foreground text-xs"
                 data-tab-selection=""
                 exit={{ opacity: 0, y: reduced ? 0 : -5 }}
                 initial={{ opacity: 0, y: reduced ? 0 : -5 }}

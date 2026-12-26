@@ -111,7 +111,8 @@ export default function AttachmentFill({
                 className={cn(
                   shape,
                   item.thumbnail ? "bg-muted" : "bg-success/18 text-green-ink",
-                  status === "error" && "bg-destructive/15 text-destructive",
+                  status === "error" &&
+                    "bg-destructive/15 text-destructive-ink",
                 )}
                 data-attachment-color=""
                 animate={{
@@ -150,7 +151,7 @@ export default function AttachmentFill({
               ) : null}
               {status === "error" ? (
                 <span
-                  className="absolute inset-x-1 bottom-1 truncate rounded bg-card/90 text-center text-[8px] text-destructive"
+                  className="absolute inset-x-1 bottom-1 truncate rounded bg-card/90 text-center text-[8px] text-destructive-ink"
                   aria-hidden="true"
                 >
                   Failed

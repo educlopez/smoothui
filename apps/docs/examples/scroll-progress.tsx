@@ -88,10 +88,10 @@ export default function ScrollProgressDemo() {
         // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard visitors must be able to scroll the article without a mouse
         tabIndex={0}
       >
-        <article className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-5 sm:px-7">
+        <article className="mx-auto flex max-w-xl flex-col gap-6 px-4 py-5 sm:gap-8 sm:in-[#poster-root]:gap-6 sm:px-7">
           <Image
             alt={GALLERY_ART.goldenHeadland.alt}
-            className="h-40 w-full rounded-xl object-cover sm:h-48"
+            className="h-40 w-full rounded-xl object-cover sm:h-48 sm:in-[#poster-root]:h-44"
             height={240}
             loading="eager"
             src={GALLERY_ART.goldenHeadland.src}
@@ -99,10 +99,10 @@ export default function ScrollProgressDemo() {
           />
           {SECTIONS.map((section) => (
             <section className="flex flex-col gap-2" key={section.id}>
-              <h3 className="font-semibold text-foreground text-lg tracking-tight">
+              <h3 className="font-semibold text-foreground text-lg tracking-tight md:text-xl">
                 {section.heading}
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
+              <p className="text-muted-foreground text-sm leading-relaxed md:text-lg">
                 {section.body}
               </p>
             </section>

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { motion, useMotionValue, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const EASE_IN_OUT = [0.645, 0.045, 0.355, 1] as const;
 const SPRING = { bounce: 0.1, duration: 0.25, type: "spring" } as const;
@@ -92,6 +92,11 @@ export default function GooeyFilterDemo() {
   const [loaderGoo, setLoaderGoo] = useState(true);
   const [badgeGoo, setBadgeGoo] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dismiss = () => {
+    setIsOpen(false);
+    trigger.current?.focus();
+  };
   const badgeX = useMotionValue(0);
   const badgeY = useMotionValue(0);
 
@@ -137,37 +142,18 @@ export default function GooeyFilterDemo() {
         </GooeyFilter>
 
         <div className="absolute inset-0">
-          {FAB_ACTIONS.map(({ Icon, dx, dy, label }) => (
-            <motion.div
-              animate={{
-                opacity: isOpen ? 1 : 0,
-                transform: actionTransform(dx, dy),
-              }}
-              key={label}
-              style={{
-                ...anchorStyle(ACTION_SIZE, "74%"),
-                pointerEvents: isOpen ? "auto" : "none",
-              }}
-              transition={shouldReduceMotion ? INSTANT : SPRING}
-            >
-              <SmoothButton
-                aria-label={label}
-                className="size-full text-white hover:bg-white/15"
-                disabled={!isOpen}
-                shape="pill"
-                size="icon"
-                variant="ghost"
-              >
-                <Icon />
-              </SmoothButton>
-            </motion.div>
-          ))}
           <div style={anchorStyle(FAB_SIZE, "74%")}>
             <SmoothButton
               aria-expanded={isOpen}
               aria-label={isOpen ? "Close actions" : "Open actions"}
-              className="size-full text-white hover:bg-white/15"
+              className="size-full text-brand-action-ink hover:bg-brand-action-ink/10"
               onClick={() => setIsOpen((value) => !value)}
+              onKeyDown={(event) => {
+                if (isOpen && event.key === "Escape") {
+                  dismiss();
+                }
+              }}
+              ref={trigger}
               shape="pill"
               size="icon-lg"
               variant="ghost"
@@ -177,10 +163,43 @@ export default function GooeyFilterDemo() {
                 className="flex"
                 transition={shouldReduceMotion ? INSTANT : SPRING}
               >
-                <Plus className="size-6" />
+                <Plus aria-hidden="true" className="size-6" />
               </motion.span>
             </SmoothButton>
           </div>
+          {FAB_ACTIONS.map(({ Icon, dx, dy, label }) => (
+            <motion.div
+              animate={{
+                opacity: isOpen ? 1 : 0,
+                transform: actionTransform(dx, dy),
+              }}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              key={label}
+              style={{
+                ...anchorStyle(ACTION_SIZE, "74%"),
+                pointerEvents: isOpen ? "auto" : "none",
+              }}
+              transition={shouldReduceMotion ? INSTANT : SPRING}
+            >
+              <SmoothButton
+                aria-label={label}
+                className="size-full text-brand-action-ink hover:bg-brand-action-ink/10"
+                disabled={!isOpen}
+                onClick={dismiss}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    dismiss();
+                  }
+                }}
+                shape="pill"
+                size="icon"
+                variant="ghost"
+              >
+                <Icon aria-hidden="true" />
+              </SmoothButton>
+            </motion.div>
+          ))}
         </div>
       </Panel>
 
@@ -275,15 +294,18 @@ export default function GooeyFilterDemo() {
           />
         </GooeyFilter>
 
-        <div className="pointer-events-none absolute inset-0">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
           <span
-            className="flex items-center justify-center text-white"
+            className="flex items-center justify-center text-brand-action-ink"
             style={anchorStyle(HOST_SIZE, "46%")}
           >
             <Bell className="size-8" strokeWidth={1.75} />
           </span>
           <motion.span
-            className="flex items-center justify-center font-semibold text-[12px] text-white tabular-nums"
+            className="flex items-center justify-center font-semibold text-[12px] text-destructive-fg tabular-nums"
             style={{
               ...anchorStyle(BADGE_SIZE, "46%"),
               marginLeft: BADGE_INSET_X,

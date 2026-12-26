@@ -35,7 +35,7 @@ export default async function ThemesPage({
       ];
     });
     return (
-      <main className="docs-type mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-8">
+      <main className="docs-type mx-auto max-w-7xl px-4 pt-20 pb-24 sm:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-allo-display font-semibold text-4xl tracking-tight">

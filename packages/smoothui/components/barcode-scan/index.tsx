@@ -140,7 +140,7 @@ export default function BarcodeScan({
       aria-label={`Scan ${label} barcode`}
       {...props}
       className={cn(
-        "focus-ring relative isolate inline-flex max-w-full cursor-crosshair items-stretch gap-[.13em] rounded-sm outline-none disabled:cursor-not-allowed",
+        "focus-ring relative isolate inline-flex max-w-full cursor-crosshair items-stretch gap-[.13em] rounded-sm outline-none disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       data-barcode-scan=""
@@ -150,7 +150,7 @@ export default function BarcodeScan({
       }}
       onClick={(event) => {
         onClick?.(event);
-        if (!event.defaultPrevented) {
+        if (!(event.currentTarget.disabled || event.defaultPrevented)) {
           if (event.detail === 0) {
             position.set(CENTER);
           }
@@ -167,7 +167,7 @@ export default function BarcodeScan({
       }}
       onPointerDown={(event) => {
         onPointerDown?.(event);
-        if (!event.defaultPrevented) {
+        if (!(event.currentTarget.disabled || event.defaultPrevented)) {
           track(event);
         }
       }}
@@ -193,7 +193,10 @@ export default function BarcodeScan({
       }}
       onPointerMove={(event) => {
         onPointerMove?.(event);
-        if (!event.defaultPrevented && event.pointerType === "mouse") {
+        if (
+          !(event.currentTarget.disabled || event.defaultPrevented) &&
+          event.pointerType === "mouse"
+        ) {
           track(event);
         }
       }}
@@ -234,7 +237,7 @@ export default function BarcodeScan({
         <ScanBeam
           className="[--color-scan-core:var(--color-brand)] [--color-scan-glow:var(--color-brand)] [--color-scan-mid:var(--color-brand-light)] [--color-scan-tail:var(--color-brand-lighter)]"
           position={position}
-          visible={following || focused || pulse !== null}
+          visible={!props.disabled && (following || focused || pulse !== null)}
         />
         {pulse === null ? null : (
           <ScanFeedback

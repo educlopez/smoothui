@@ -20,6 +20,7 @@ import {
 } from "@repo/smoothui/components/tabs";
 import { toast } from "@repo/smoothui/components/toast";
 import { cn } from "@repo/smoothui-utils";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import {
   ArrowDown,
@@ -605,7 +606,7 @@ const AddCustomerDialog = ({
     const email = String(data.get("email") ?? "").trim();
     const face = NEW_CUSTOMER_FACES[seed % NEW_CUSTOMER_FACES.length];
     onAdd({
-      avatar: `${face.avatar}?tr=w-64,h-64,f-auto`,
+      avatar: getAvatarUrl(face.avatar),
       company,
       country: "Portugal",
       email,

@@ -49,9 +49,9 @@ export interface ContextMenuItemConfig {
 }
 
 const SURFACE_CLASS =
-  "overlay-surface z-50 min-w-32 rounded-md border border-border bg-popover p-1 text-popover-foreground outline-none data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:transition-opacity";
+  "overlay-surface z-50 min-w-32 rounded-(--sui-panel-radius) border border-border bg-popover p-1 text-popover-foreground outline-none data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:transition-opacity";
 const ITEM_CLASS =
-  "flex min-h-9 select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:opacity-50";
+  "flex min-h-(--sui-control-sm) pointer-coarse:min-h-(--sui-control-lg) select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:opacity-50";
 
 function MenuEntries({ items }: { items: ContextMenuItemConfig[] }) {
   return items.map(
@@ -97,7 +97,7 @@ function MenuEntries({ items }: { items: ContextMenuItemConfig[] }) {
         <MenuItem
           className={cn(
             ITEM_CLASS,
-            variant === "destructive" && "text-destructive-ink"
+            variant === "destructive" && "text-destructive-ink",
           )}
           disabled={disabled}
           key={key}
@@ -112,7 +112,7 @@ function MenuEntries({ items }: { items: ContextMenuItemConfig[] }) {
           ) : null}
         </MenuItem>
       );
-    }
+    },
   );
 }
 

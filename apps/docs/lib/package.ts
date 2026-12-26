@@ -25,6 +25,9 @@ const SMOOTHUI_DATA_IMPORT_REGEX = /@\/lib\/smoothui-data/;
 // registry installs files in user projects — raw @repo/* or @smoothui/*
 // specifiers don't resolve outside this monorepo.
 const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
+  // The installer's public folder belongs to their app. Prefix only owned
+  // media literals, leaving the docs free to load them from the same origin.
+  [/(["'`])\/examples\//g, "$1https://smoothui.dev/examples/"],
   [/@repo\/smoothui-utils(?:\/cn)?/g, "@/lib/utils"],
   [/@repo\/shadcn-ui\/lib\/utils/g, "@/lib/utils"],
   [/@repo\/shadcn-ui\/components\/ui\//g, "@/components/ui/"],
@@ -64,6 +67,10 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
   [
     /(?:\.\.\/)+hooks\/use-hover-capable/g,
     "@/components/smoothui/lib/use-hover-capable",
+  ],
+  [
+    /(?:\.\.\/)+hooks\/use-outside-press/g,
+    "@/components/smoothui/lib/use-outside-press",
   ],
   // Blocks import the shared helpers barrel via "../../shared", which would
   // point outside the install dir (components/smoothui/<name>/) in user
@@ -241,6 +248,25 @@ export const getAllPackageNameMapping = cache(
   },
 );
 
+const registryFileType = (
+  name: string,
+): "registry:block" | "registry:component" | "registry:lib" | "registry:ui" => {
+  if (name === "data" || name === "smoothui/lib") {
+    return "registry:lib";
+  }
+  if (name === "smoothui/blocks/shared") {
+    return "registry:component";
+  }
+  // Templates ship as blocks: multi-file, page-level, and installed as a unit.
+  if (
+    name.startsWith("smoothui/blocks/") ||
+    name.startsWith("smoothui/templates/")
+  ) {
+    return "registry:block";
+  }
+  return "registry:ui";
+};
+
 // Use React.cache() for per-request deduplication.
 // Second arg: components.json `style` (e.g. base-nova). Omit / null = Base
 // twin for plain `/r/{name}.json` (product default).
@@ -337,11 +363,6 @@ export const getPackage = cache(
     );
 
     const isData = packageName === "data";
-    const isSharedLib = packageName === "smoothui/blocks/shared";
-    // Templates ship as blocks: multi-file, page-level, and installed as a unit.
-    const isBlock =
-      (packageName.startsWith("smoothui/blocks/") && !isSharedLib) ||
-      packageName.startsWith("smoothui/templates/");
 
     // CSS modules are consumed as a module (`import styles from "./x.module.css"`),
     // so they have to ship as real files next to the component. Only global CSS
@@ -360,14 +381,7 @@ export const getPackage = cache(
         !file.name.endsWith(".module.css"),
     );
 
-    let fileType: RegistryItem["type"] = "registry:ui";
-    if (isData || packageName === "smoothui/lib") {
-      fileType = "registry:lib";
-    } else if (isBlock) {
-      fileType = "registry:block";
-    } else if (isSharedLib) {
-      fileType = "registry:component";
-    }
+    const fileType = registryFileType(packageName);
 
     const files: RegistryItem["files"] = [];
 
@@ -432,17 +446,19 @@ export const getPackage = cache(
     if (packageName === "smoothui/lib") {
       files.push(
         ...(await Promise.all(
-          ["use-fluid-hover.ts", "use-hover-capable.ts"].map(
-            async (hookFile) => ({
-              content: await readFile(
-                join(packageDir, "..", "hooks", hookFile),
-                "utf-8",
-              ),
-              path: hookFile,
-              target: `components/smoothui/lib/${hookFile}`,
-              type: fileType,
-            }),
-          ),
+          [
+            "use-fluid-hover.ts",
+            "use-hover-capable.ts",
+            "use-outside-press.ts",
+          ].map(async (hookFile) => ({
+            content: await readFile(
+              join(packageDir, "..", "hooks", hookFile),
+              "utf-8",
+            ),
+            path: hookFile,
+            target: `components/smoothui/lib/${hookFile}`,
+            type: fileType,
+          })),
         )),
       );
     }
@@ -589,7 +605,8 @@ export const getPackage = cache(
     }
 
     let type: RegistryItem["type"] = fileType;
-    if (wantsUiSdk && dependencyNames.includes("@ui-sdk/react")) {
+    // ResponsiveCombobox uses the SDK even on the default and Radix routes.
+    if (dependencyNames.includes("@ui-sdk/react")) {
       css["@layer ui-sdk"] = {};
       css['@import "@ui-sdk/core/layer.css"'] = {};
     }

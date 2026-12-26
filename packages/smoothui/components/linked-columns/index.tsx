@@ -146,7 +146,7 @@ export default function LinkedColumns({
                   type="button"
                   aria-description={`Shared width: ${picked} pixels. Drag or use Left and Right.`}
                   className={cn(
-                    "focus-ring group absolute inset-y-1 -right-3.5 z-10 w-7 cursor-col-resize touch-none rounded-lg outline-none",
+                    "focus-ring group absolute inset-y-1 -right-3.5 pointer-coarse:-right-5 z-10 pointer-coarse:w-10 w-7 cursor-col-resize touch-none rounded-lg outline-none",
                     holding === index && "z-20",
                   )}
                   onKeyDown={(event) => {

@@ -20,6 +20,7 @@ import { EASE_LINEAR } from "../../lib/animation";
 import type { AIState } from "../ai-core";
 import AILoader from "../ai-loader";
 import AIPromptInput from "../ai-prompt-input";
+import { badgeStyles } from "../badge";
 import { ScanBeam } from "../barcode-scan";
 
 /* -------------------------------------------------------------------------- */
@@ -255,7 +256,7 @@ const EmptyTile = ({
         }
       />
     ) : null}
-    <span className="relative flex flex-col items-center gap-1.5 text-muted-foreground/60">
+    <span className="relative flex flex-col items-center gap-1.5 text-muted-foreground">
       <ImageIcon aria-hidden="true" size={PLACEHOLDER_ICON_SIZE} />
       <span className="text-[11px]">{isQueued ? "Queued" : "Empty"}</span>
     </span>
@@ -578,6 +579,7 @@ const ImageGenerationPanel = ({
 
   const statusMeta = STATUS_META[effectiveStatus];
   const percent = Math.round(clamp01(progress) * PERCENT);
+  const imageCount = `${count} ${count === 1 ? "image" : "images"}`;
 
   /**
    * Only two panel states change the composer: a run the caller can interrupt
@@ -601,11 +603,10 @@ const ImageGenerationPanel = ({
       case "queued":
         return "Request queued.";
       case "generating":
-        return `Generating ${count} images, ${percent} percent.`;
+        return `Generating ${imageCount}, ${percent} percent.`;
       case "done":
-        return `${count} images ready.`;
-      case "error":
-        return error ?? "Generation failed.";
+        return `${imageCount} ready.`;
+      // The visible alert already announces failures.
       default:
         return "";
     }
@@ -649,7 +650,7 @@ const ImageGenerationPanel = ({
         {typing ? (
           <p
             aria-hidden="true"
-            className="pointer-events-none absolute top-px right-px left-px whitespace-pre-wrap break-words px-4 pt-3 text-base text-foreground md:text-sm"
+            className="pointer-events-none absolute top-px right-px left-px whitespace-pre-wrap break-words px-3 pt-2 text-base text-foreground md:pointer-fine:text-sm"
           >
             {draft}
             <motion.span
@@ -677,17 +678,15 @@ const ImageGenerationPanel = ({
       {hasComposerMeta ? (
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
           {presets.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 pointer-coarse:gap-y-[calc(var(--sui-control)-var(--sui-badge))] pointer-coarse:py-2.5">
               {presets.map((preset) => {
                 const active = draft.includes(`, ${preset.label}`);
                 return (
                   <button
                     aria-pressed={active}
                     className={cn(
-                      "cursor-pointer rounded-full border px-2.5 py-1 text-xs transition-colors duration-150 ease-out disabled:cursor-default disabled:opacity-60 motion-reduce:transition-none",
-                      active
-                        ? "border-foreground/25 bg-foreground/10 text-foreground"
-                        : "border-border text-muted-foreground hover:text-foreground",
+                      badgeStyles("md", active ? "default" : "outline"),
+                      "focus-ring state-transition relative cursor-pointer outline-none after:absolute after:inset-x-0 after:top-1/2 after:h-6 pointer-coarse:after:h-(--sui-control) after:-translate-y-1/2 enabled:hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60",
                     )}
                     disabled={isBusy}
                     key={preset.id}
@@ -710,7 +709,7 @@ const ImageGenerationPanel = ({
                     aria-label={`Aspect ratio ${ratio.label}`}
                     aria-pressed={active}
                     className={cn(
-                      "relative cursor-pointer rounded-sm px-2 py-1 text-xs transition-colors duration-150 ease-out disabled:cursor-default disabled:opacity-60 motion-reduce:transition-none",
+                      "focus-ring state-transition relative min-h-(--sui-control-xs) pointer-coarse:min-h-(--sui-control) cursor-pointer rounded-sm px-2 text-xs outline-none disabled:cursor-not-allowed disabled:opacity-60",
                       active ? "text-foreground" : "text-muted-foreground",
                     )}
                     disabled={isBusy}
@@ -721,7 +720,7 @@ const ImageGenerationPanel = ({
                     {active ? (
                       <motion.span
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-sm bg-background shadow-black/10 shadow-xs"
+                        className="absolute inset-0 rounded-sm bg-card shadow-xs"
                         layoutId={`${panelId}-ratio`}
                         transition={
                           shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
@@ -806,7 +805,7 @@ const ImageGenerationPanel = ({
   return (
     <div
       className={cn(
-        "flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-black/5 shadow-sm",
+        "flex w-full flex-col overflow-hidden rounded-(--sui-panel-radius) border border-border bg-card shadow-xs",
         className,
       )}
     >
@@ -841,7 +840,7 @@ const ImageGenerationPanel = ({
               </p>
             </div>
           </div>
-          <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-muted-foreground text-xs">
+          <span className={badgeStyles("md", "outline")}>
             <motion.span
               animate={
                 isBusy && !shouldReduceMotion
@@ -893,12 +892,12 @@ const ImageGenerationPanel = ({
 
       {effectiveStatus === "error" ? (
         <div
-          className="flex items-center justify-between gap-3 border-border border-t bg-destructive/10 px-4 py-2.5 text-destructive text-sm"
+          className="flex items-center justify-between gap-3 border-border border-t bg-destructive/10 px-4 py-2.5 text-destructive-ink text-sm"
           role="alert"
         >
           <span className="flex items-center gap-1.5">
             <AlertCircle aria-hidden="true" size={STATUS_ICON_SIZE} />
-            {error ?? "Something went wrong generating these images."}
+            {error ?? "Image generation failed."}
           </span>
           {onRetry ? (
             <button
@@ -916,15 +915,17 @@ const ImageGenerationPanel = ({
         <>
           <footer className="flex items-center justify-between gap-3 border-border border-t px-4 py-2.5 text-muted-foreground text-xs">
             {isBusy ? (
-              <AILoader
-                label={effectiveStatus === "queued" ? "Queued" : "Rendering"}
-                variant="dots"
-              />
+              <span aria-hidden="true" className="inline-flex">
+                <AILoader
+                  label={effectiveStatus === "queued" ? "Queued" : "Rendering"}
+                  variant="dots"
+                />
+              </span>
             ) : (
               <span>
                 {effectiveStatus === "done"
-                  ? `${count} images · ${activeRatio.replace(/\s/g, "")}`
-                  : `${count} images · ${activeRatio.replace(/\s/g, "")} · ready when you are`}
+                  ? `${imageCount} · ${activeRatio.replace(/\s/g, "")}`
+                  : `${imageCount} · ${activeRatio.replace(/\s/g, "")} · ready when you are`}
               </span>
             )}
             <span className="font-mono tabular-nums">{percent}%</span>

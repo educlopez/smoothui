@@ -20,9 +20,24 @@ import { DARK_SCALE, LIGHT_SCALE } from "./registry-themes";
 
 export const TOKENS_ITEM_NAME = "tokens";
 
+// Raw variables allow Tailwind's h-(--sui-control) syntax to compose with
+// consumer className overrides via tailwind-merge. Not colour utilities.
+const CONTROL_TOKENS = {
+  "sui-action-shadow":
+    "inset 0 1px 0 var(--color-btn-sheen), 0 1px 1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.05)",
+  "sui-badge": "1.25rem",
+  "sui-badge-sm": "1rem",
+  "sui-control": "2.5rem",
+  "sui-control-lg": "2.75rem",
+  "sui-control-sm": "2.25rem",
+  "sui-control-xs": "1.75rem",
+  "sui-panel-radius": "calc(var(--radius, 0.625rem) + 2px)",
+};
+
 /** Same in light and dark, so a single `@theme` entry carries them. */
 const CONSTANT_TOKENS: Record<string, string> = {
   brand: "oklch(0.72 0.2 352.53)",
+  "brand-action-ink": "oklch(0.16 0 0)",
   "brand-light": "oklch(0.78 0.15 352.53)",
   "brand-lighter": "oklch(0.85 0.1 352.53)",
   "brand-secondary": "oklch(0.66 0.21 354.31)",
@@ -149,7 +164,7 @@ export const OVERLAY_SURFACE: Record<string, unknown> = {
   "--input": "oklch(1 0 0 / 0.16)",
   "--muted": "var(--overlay-raised)",
   "--muted-foreground": "oklch(0.82 0 0)",
-  "--overlay": "oklch(0.4 0 0)",
+  "--overlay": "var(--color-smooth-950)",
   "--overlay-fg": "oklch(0.97 0 0)",
   "--overlay-raised": "oklch(0.47 0 0)",
   "--popover": "var(--overlay)",
@@ -157,9 +172,10 @@ export const OVERLAY_SURFACE: Record<string, unknown> = {
   "--ring": "oklch(0.82 0 0)",
   "--secondary": "var(--overlay-raised)",
   "--secondary-foreground": "oklch(0.92 0 0)",
-  "@variant dark": {
-    "--overlay": "oklch(0.29 0 0)",
-    "--overlay-raised": "oklch(0.36 0 0)",
+  // shadcn merges nested selectors, but appends a new @variant on every add.
+  "&:is(.dark *)": {
+    "--overlay": "var(--color-smooth-200)",
+    "--overlay-raised": "var(--color-smooth-300)",
     "box-shadow":
       "inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 1px oklch(0 0 0 / 0.5), 0 16px 32px -8px oklch(0 0 0 / 0.6)",
   },
@@ -233,6 +249,9 @@ const utilityUsageRegex = (name: string): RegExp =>
  * `focus-ring` still pulls the item in.
  */
 export const collectUsedTokens = (content: string): string[] => [
+  ...Object.keys(CONTROL_TOKENS).filter((token) =>
+    content.includes(`--${token})`),
+  ),
   ...TOKENS_BY_SPECIFICITY.filter((token) =>
     tokenUsageRegex(token).test(content),
   ),
@@ -253,7 +272,7 @@ export const getTokensItem = (): RegistryItem => {
   // Tailwind v4 needs the utility registered in `@theme` even when the value
   // itself has to change per mode, hence the indirection through the raw var
   // that `light` and `dark` below define.
-  const light: Record<string, string> = {};
+  const light: Record<string, string> = { ...CONTROL_TOKENS };
   const dark: Record<string, string> = {};
 
   for (const [token, values] of Object.entries(MODE_TOKENS)) {
@@ -262,15 +281,36 @@ export const getTokensItem = (): RegistryItem => {
     dark[token] = values.dark;
   }
 
+  // @theme inline utilities resolve locally, but gradients and SVGs read
+  // --color-* directly. Rebind those aliases inside dark islands on light pages.
+  const nestedDark = Object.fromEntries(
+    [
+      ...Object.keys(MODE_TOKENS),
+      "background",
+      "border",
+      "card",
+      "destructive",
+      "foreground",
+      "muted",
+      "muted-foreground",
+      "popover",
+      "primary",
+    ].map((role) => [`--color-${role}`, `var(--${role})`]),
+  );
+  nestedDark["--color-destructive-hover"] = theme["color-destructive-hover"];
+
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     author: "Eduardo Calvo <edu@smoothui.dev>",
-    css: Object.fromEntries(
-      Object.entries(SHARED_UTILITIES).map(([name, rules]) => [
-        `@utility ${name}`,
-        rules,
-      ]),
-    ) as RegistryItem["css"],
+    css: {
+      ":where(.dark:not(:root))": nestedDark,
+      ...Object.fromEntries(
+        Object.entries(SHARED_UTILITIES).map(([name, rules]) => [
+          `@utility ${name}`,
+          rules,
+        ]),
+      ),
+    } as RegistryItem["css"],
     cssVars: { dark, light, theme },
     description:
       "SmoothUI design tokens and shared utilities: the brand accent, the smooth neutral ramp, the button colour families, the focus ring and the state transition that SmoothUI components and blocks reference. Override the accent by defining --brand.",

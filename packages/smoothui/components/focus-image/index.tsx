@@ -91,7 +91,7 @@ export default function FocusImage({
         {...props}
         type="button"
         className={cn(
-          "focus-ring aspect-[2.28] w-full max-w-xl cursor-zoom-in overflow-hidden rounded-xl outline-none",
+          "focus-ring aspect-[2.28] w-full max-w-xl cursor-zoom-in overflow-hidden rounded-xl outline-none disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
         onClick={show}

@@ -48,22 +48,26 @@ Never hardcode a colour (hex, `rgb()`, `zinc-*`, `emerald-*`…) in a component 
 
 | Need | Use | Notes |
 |---|---|---|
-| Page canvas | `bg-background` | smooth-50 |
-| Raised surface (card, panel) | `bg-card` | white in light, 0.21 in dark |
+| Page canvas | `bg-background` | slightly cool neutral |
+| Raised surface (card, panel) | `bg-card` | white in light, 0.19 in dark |
 | Floating surface (popover, menu, select, combobox, command, preview card, toast, tooltip) | `overlay-surface bg-popover text-popover-foreground` | Inverted grey panel in both modes. The utility re-scopes the roles inside it (muted, accent, border, input, inks) and owns the shadow, so do not add `shadow-*` |
 | Soft neutral wash, selected row, chip | `bg-primary` + `text-primary-foreground` | **Not shadcn's ink.** `primary` is SmoothUI's light grey surface |
 | Quieter surface / hover wash | `bg-muted`, `bg-secondary` | |
 | Body text / secondary text | `text-foreground` / `text-muted-foreground` | |
-| Brand accent | `bg-brand` + `text-on-brand` | White on pink is about 3:1 by brand decision; use it for large or bold text only |
+| Brand accent | `bg-brand` + `text-brand-action-ink` | Use dark ink for small action labels. White `text-on-brand` is reserved for large marks. |
 | Destructive | `bg-destructive` + `text-destructive-fg` | foreground flips to dark ink in dark mode |
 | Status | `bg-success`, `bg-warning`, `bg-info` + matching `-foreground` | for badges, alerts, toasts, status dots |
 | Neutral ramp | `smooth-50` … `smooth-1000` | 50 is lightest in light mode and darkest in dark mode |
 | Divider | `border-border` | decorative, subtle |
-| Form control edge | `border-input` or `border-foreground/25` | the two are equal |
+| Form control edge | `border-input` | distinct from the decorative divider |
 
 Text on any fill needs 4.5:1. The rule of thumb in oklch: white text needs the fill at L ≤ 0.56; above that, use dark ink.
 
 ### Shape and state
+
+- Match the outer border box of a single-line input, selector or action to SmoothButton: `h-(--sui-control)` (40px by default), `size-(--sui-control)` for icons. Use the `-xs`, `-sm`, `-lg` tokens for 28, 36 and 44px. Nested inputs fill the group, not a second fixed height. Avoid local height overrides in examples.
+- Badges use `--sui-badge-sm` (16px) or `--sui-badge` (20px). Use `size="control"` on Badge when it shares the full height of an action row. Menus and panels use `rounded-(--sui-panel-radius)` (12px at the default radius).
+- In a composite control, match each visible part to its primitive. A tag field uses the Input border, surface, radius and shadow, with a minimum height of one control. Use Badge or badgeStyles for the tags inside, not full-size buttons. Let the field grow only when another row is needed. Measure empty, populated and wrapped states separately.
 
 - Radius follows `--radius`: `rounded-sm` … `rounded-3xl` all track the Theme Studio slider. Avoid arbitrary `rounded-[…]`.
 - Focus: add the `focus-ring` utility (3px ring at 80%) to every interactive element, with `outline-none`. Never set `outline-0` / `outline-none` without a replacement. Inside an `overflow-hidden` parent, use an inset ring (`focus-visible:ring-inset`).

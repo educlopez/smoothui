@@ -2,6 +2,7 @@ import { cn } from "@repo/smoothui-utils";
 import { Suspense } from "react";
 import { type EnrichedTweet, enrichTweet, type TweetProps } from "react-tweet";
 import { getTweet, type Tweet } from "react-tweet/api";
+import Avatar from "../avatar";
 
 interface IconProps {
   className?: string;
@@ -53,7 +54,7 @@ export const TweetSkeleton = ({
   <div
     className={cn(
       "flex size-full max-h-max min-w-72 flex-col gap-2 rounded-xl border p-4",
-      className
+      className,
     )}
     {...props}
   >
@@ -75,11 +76,11 @@ export const TweetNotFound = ({
   <div
     className={cn(
       "flex size-full flex-col items-center justify-center gap-2 rounded-lg border p-4",
-      className
+      className,
     )}
     {...props}
   >
-    <h3>Tweet not found</h3>
+    <p role="status">Tweet not found</p>
   </div>
 );
 
@@ -90,24 +91,30 @@ export const TweetHeader = ({
   tweet: EnrichedTweet;
   avatarRounded?: string;
 }) => (
-  <div className="flex items-center gap-2">
-    <a href={tweet.user.url} rel="noreferrer" target="_blank">
-      <img
-        alt={tweet.user.screen_name}
-        className={cn("size-10 object-cover object-center", avatarRounded)}
-        draggable={false}
-        height={40}
-        loading="eager"
+  <div className="flex min-w-0 items-center gap-2">
+    <a
+      aria-label={`View @${tweet.user.screen_name} profile`}
+      className={cn(
+        "focus-ring inline-flex shrink-0 outline-none",
+        avatarRounded,
+      )}
+      href={tweet.user.url}
+      rel="noreferrer"
+      target="_blank"
+    >
+      <Avatar
+        alt={tweet.user.name}
+        className={avatarRounded}
+        fallback={tweet.user.screen_name.slice(0, 1).toUpperCase()}
+        size="lg"
         src={tweet.user.profile_image_url_https}
-        title={`Profile picture of ${tweet.user.name}`}
-        width={40}
       />
     </a>
-    <div>
-      <p className="font-semibold text-foreground text-sm tracking-tighter 2xl:text-base">
+    <div className="min-w-0">
+      <p className="truncate font-semibold text-foreground text-sm tracking-tighter 2xl:text-base">
         {tweet.user.name}
       </p>
-      <p className="text-foreground/60 text-xs 2xl:text-sm">
+      <p className="truncate text-muted-foreground text-xs 2xl:text-sm">
         @{truncate(tweet.user.screen_name, 16)}
       </p>
     </div>
@@ -130,7 +137,7 @@ export const TweetBody = ({ tweet }: { tweet: EnrichedTweet }) => (
             case "mention":
               return (
                 <a
-                  className="ease text-foreground transition-colors duration-200 hover:text-foreground/80"
+                  className="focus-ring state-transition rounded-sm text-foreground underline underline-offset-2 outline-none hover:text-brand-ink"
                   href={entity.href}
                   key={id}
                   rel="noopener noreferrer"
@@ -222,7 +229,7 @@ export const TweetMedia = ({ tweet }: { tweet: EnrichedTweet }) => {
                         alt={tweet.text}
                         className={cn(
                           "w-full rounded-xl border object-cover shadow-sm",
-                          index === 0 && photos.length > 3 && "row-span-2"
+                          index === 0 && photos.length > 3 && "row-span-2",
                         )}
                         draggable={false}
                         height={photo.height}
@@ -260,7 +267,7 @@ const entityList = <T,>(value: T[] | undefined): T[] =>
 // with for...of, including on quoted_tweet. The syndication API omits
 // those arrays (entities can be {}), which throws "entities is not iterable".
 const iterableEntities = (
-  entities: Tweet["entities"] | undefined
+  entities: Tweet["entities"] | undefined,
 ): Tweet["entities"] => ({
   hashtags: entityList(entities?.hashtags),
   symbols: entityList(entities?.symbols),
@@ -296,7 +303,18 @@ export const SmoothTweet = ({
 }) => {
   const enrichedTweet = enrichTweet(withIterableEntities(tweet));
   const userInfo = (
-    <TweetHeader avatarRounded={avatarRounded} tweet={enrichedTweet} />
+    <div className="flex w-full items-center justify-between gap-2">
+      <TweetHeader avatarRounded={avatarRounded} tweet={enrichedTweet} />
+      <a
+        aria-label="Open tweet in new tab"
+        className="focus-ring state-transition grid pointer-coarse:size-10 size-8 shrink-0 place-items-center rounded-full border border-border bg-primary text-primary-foreground opacity-0 pointer-coarse:opacity-100 outline-none hover:bg-muted focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100"
+        href={enrichedTweet.url}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <ExternalLink aria-hidden="true" className="size-4" />
+      </a>
+    </div>
   );
   const content = (
     <div className="flex w-full flex-col gap-4">
@@ -308,8 +326,8 @@ export const SmoothTweet = ({
   return (
     <article
       className={cn(
-        "group !p-6 relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-xl border bg-background lg:gap-8",
-        className
+        "group !p-6 relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-(--sui-panel-radius) border border-border bg-card lg:gap-8",
+        className,
       )}
       data-tweet
       {...props}
@@ -317,16 +335,6 @@ export const SmoothTweet = ({
       {userInfoPosition === "top" && userInfo}
       <TweetBody tweet={enrichedTweet} />
       {content}
-      <button
-        aria-label="Open tweet in new tab"
-        className="absolute right-6 bottom-6 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border bg-primary text-foreground opacity-0 backdrop-blur-sm transition-[opacity,scale] duration-200 ease-out group-hover:opacity-100 motion-safe:hover:scale-110"
-        onClick={() =>
-          window.open(enrichedTweet.url, "_blank", "noopener,noreferrer")
-        }
-        type="button"
-      >
-        <ExternalLink className="h-4 w-4" />
-      </button>
     </article>
   );
 };

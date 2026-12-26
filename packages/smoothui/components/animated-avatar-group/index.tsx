@@ -89,9 +89,7 @@ const AnimatedAvatarGroup = ({
             className="rounded-full object-cover"
             draggable={false}
             height={size}
-            initial={
-              shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
-            }
+            initial={{ opacity: 1, scale: 1 }}
             src={avatar.src}
             style={{
               height: size,

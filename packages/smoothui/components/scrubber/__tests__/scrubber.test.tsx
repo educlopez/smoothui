@@ -48,13 +48,17 @@ describe("Scrubber", () => {
         min={0}
         onValueChange={onValueChange}
         step={0.01}
-      />
+      />,
     );
 
     const track = screen.getByRole("slider");
     mockTrackRect(track);
 
-    fireEvent.pointerDown(track, { clientX: 100, pointerId: 1 });
+    fireEvent.pointerDown(track, {
+      clientX: 100,
+      isPrimary: true,
+      pointerId: 1,
+    });
     expect(onValueChange).toHaveBeenCalledWith(0.5);
 
     fireEvent.pointerMove(track, { clientX: 200, pointerId: 1 });
@@ -67,17 +71,35 @@ describe("Scrubber", () => {
   it("clamps the dragged value to min/max", () => {
     const onValueChange = vi.fn();
     render(
-      <Scrubber max={1} min={0} onValueChange={onValueChange} step={0.01} />
+      <Scrubber max={1} min={0} onValueChange={onValueChange} step={0.01} />,
     );
 
     const track = screen.getByRole("slider");
     mockTrackRect(track);
 
-    fireEvent.pointerDown(track, { clientX: -50, pointerId: 1 });
+    fireEvent.pointerDown(track, {
+      clientX: -50,
+      isPrimary: true,
+      pointerId: 1,
+    });
     expect(onValueChange).toHaveBeenCalledWith(0);
 
     fireEvent.pointerMove(track, { clientX: 999, pointerId: 1 });
     expect(onValueChange).toHaveBeenLastCalledWith(1);
+  });
+
+  it("restores the original value when a touch is cancelled", () => {
+    const onValueChange = vi.fn();
+    render(<Scrubber defaultValue={0.4} onValueChange={onValueChange} />);
+    const track = screen.getByRole("slider");
+    mockTrackRect(track);
+    const touch = { isPrimary: true, pointerId: 1, pointerType: "touch" };
+    fireEvent.pointerDown(track, { ...touch, clientX: 150 });
+    expect(track).toHaveAttribute("aria-valuenow", "0.75");
+    fireEvent.pointerCancel(track, touch);
+    fireEvent.pointerMove(track, { ...touch, clientX: 180 });
+    expect(track).toHaveAttribute("aria-valuenow", "0.4");
+    expect(onValueChange).toHaveBeenLastCalledWith(0.4);
   });
 
   it("ignores pointer move while not dragging", () => {
@@ -100,13 +122,17 @@ describe("Scrubber", () => {
         min={0}
         onValueChange={onValueChange}
         value={0.2}
-      />
+      />,
     );
 
     const track = screen.getByRole("slider");
     mockTrackRect(track);
 
-    fireEvent.pointerDown(track, { clientX: 200, pointerId: 1 });
+    fireEvent.pointerDown(track, {
+      clientX: 200,
+      isPrimary: true,
+      pointerId: 1,
+    });
     expect(onValueChange).toHaveBeenCalledWith(1);
     // Controlled: displayed value stays at the prop value.
     expect(track).toHaveAttribute("aria-valuenow", "0.2");
@@ -121,7 +147,7 @@ describe("Scrubber", () => {
         min={0}
         onValueChange={onValueChange}
         step={1}
-      />
+      />,
     );
 
     const track = screen.getByRole("slider");
@@ -146,7 +172,7 @@ describe("Scrubber", () => {
         max={1}
         min={0}
         onValueChange={onValueChange}
-      />
+      />,
     );
 
     const track = screen.getByRole("slider");
@@ -190,7 +216,7 @@ describe("Scrubber", () => {
 
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <Scrubber decimals={1} defaultValue={0.5} label="Opacity" />
+      <Scrubber decimals={1} defaultValue={0.5} label="Opacity" />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

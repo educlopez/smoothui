@@ -40,7 +40,7 @@ test("preview supports keyboard, copy outcomes and focus restoration", async ({
   await expect(dialog.getByRole("status")).toHaveText("Source URL copied.");
   expect(
     await page.evaluate(() => (window as unknown as { copied: string }).copied),
-  ).toContain("/examples/gallery-art/summit-clouds.webp");
+  ).toBe("https://smoothui.dev/examples/gallery-art/summit-clouds.webp");
   await page.evaluate(() => {
     navigator.clipboard.writeText = () => Promise.reject(new Error("Denied"));
   });
@@ -160,15 +160,16 @@ for (const demo of [
 ]) {
   test(`${demo} renders imported cast imagery`, async ({ page }) => {
     await page.goto(`/preview/${demo}`);
+    const images = page.locator(
+      'img[src*="/examples/people/"], img[src*="/examples/animals/"], img[src*="/examples/avatars/"]',
+    );
     if (demo === "hover-image-list") {
       const row = page.getByRole("button", { name: /Maya Solis/ });
       await row.scrollIntoViewIfNeeded();
       await row.hover({ force: true });
-      await expect
-        .poll(() => page.locator('img[src*="troupe-"]').count())
-        .toBeGreaterThan(0);
+      await expect.poll(() => images.count()).toBeGreaterThan(0);
     }
-    const image = page.locator('img[src*="troupe-"]').first();
+    const image = images.first();
     await expect(image).toBeAttached();
     await expect
       .poll(() =>

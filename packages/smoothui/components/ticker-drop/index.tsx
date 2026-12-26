@@ -2,7 +2,7 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { motion, useReducedMotion } from "motion/react";
-import { type PointerEvent, useRef, useState } from "react";
+import { type MouseEvent, type PointerEvent, useRef, useState } from "react";
 import { DURATION_INSTANT, EASE_OUT } from "../../lib/animation";
 
 export interface TickerSeries {
@@ -66,6 +66,7 @@ export default function TickerDrop({
   const [gesture, setGesture] = useState<Drag | null>(null);
   const [sample, setSample] = useState<number | null>(null);
   const dragging = useRef<Drag | null>(null);
+  const suppressClick = useRef(false);
   const root = useRef<HTMLElement>(null);
   const plot = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -119,12 +120,24 @@ export default function TickerDrop({
     setGesture(null);
   };
   const bindDrag = (id: string, fromPlot: boolean) => ({
+    onClick: (event: MouseEvent<HTMLButtonElement>) => {
+      if (event.detail > 0 && suppressClick.current) {
+        suppressClick.current = false;
+        return;
+      }
+      if (fromPlot) {
+        remove(id);
+      } else {
+        commit(id);
+      }
+    },
     onLostPointerCapture: cancel,
     onPointerCancel: cancel,
     onPointerDown: (event: PointerEvent<HTMLButtonElement>) => {
       if (event.button !== 0 || !event.isPrimary) {
         return;
       }
+      suppressClick.current = false;
       const next = locate(event, {
         fromPlot,
         id,
@@ -146,6 +159,7 @@ export default function TickerDrop({
         Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) >=
         5
       ) {
+        suppressClick.current = true;
         setGesture(locate(event, drag));
       }
     },
@@ -160,6 +174,7 @@ export default function TickerDrop({
         Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) >=
           5
       ) {
+        suppressClick.current = true;
         if (fromPlot && !next.over) {
           remove(id);
           if (!reduced) {
@@ -330,14 +345,9 @@ export default function TickerDrop({
               <button
                 {...bindDrag(item.id, true)}
                 aria-label={`Remove ${item.label}`}
-                className="focus-ring -translate-1/2 absolute z-10 size-7 cursor-grab touch-none rounded-full outline-none active:cursor-grabbing"
+                className="focus-ring -translate-1/2 absolute z-10 pointer-coarse:size-10 size-7 cursor-grab touch-none rounded-full outline-none active:cursor-grabbing"
                 data-ticker-remove={item.id}
                 key={item.id}
-                onClick={(event) => {
-                  if (!event.detail) {
-                    remove(item.id);
-                  }
-                }}
                 style={{
                   left: `${(100 * x) / length}%`,
                   top: `${(100 * scale(last)) / height}%`,
@@ -348,31 +358,33 @@ export default function TickerDrop({
           })}
       </section>
       <ul className="my-3 grid gap-1" aria-live="polite">
-        {visible.map((item) => {
+        {/* Keep the legend's pointer capture until a removal is committed. */}
+        {(gesture?.fromPlot
+          ? series.filter((item) => picked.includes(item.id))
+          : visible
+        ).map((item) => {
           const value = item.values[sample ?? item.values.length - 1];
           return (
             <li
               className={cn(
-                "flex items-center gap-2 rounded-lg bg-muted/50 px-2.5 py-1.5 text-xs",
+                "flex pointer-coarse:min-h-(--sui-control) items-center gap-2 rounded-lg bg-muted/50 px-2.5 py-1.5 text-xs",
                 !picked.includes(item.id) &&
                   "border border-input border-dashed",
               )}
               key={item.id}
             >
               <span
-                className="grid size-5 place-items-center rounded-full bg-card font-semibold"
+                className={cn(
+                  "grid size-5 place-items-center rounded-full bg-card font-semibold",
+                  item.logo && "dark:bg-smooth-1000",
+                )}
                 style={{ color: item.ink }}
               >
                 {picked.includes(item.id) ? (
                   <button
                     {...bindDrag(item.id, true)}
                     aria-label={`Remove ${item.label} from comparison`}
-                    className="focus-ring grid size-full cursor-grab touch-none place-items-center rounded-full outline-none active:cursor-grabbing"
-                    onClick={(event) => {
-                      if (!event.detail) {
-                        remove(item.id);
-                      }
-                    }}
+                    className="focus-ring pointer-coarse:after:-translate-1/2 relative grid size-full cursor-grab touch-none place-items-center rounded-full outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) active:cursor-grabbing"
                     type="button"
                   >
                     <Mark item={item} />
@@ -397,15 +409,13 @@ export default function TickerDrop({
       <div className="flex items-center gap-2 rounded-full bg-muted p-1.5">
         {series.map((item) => (
           <button
-            aria-label={`Add ${item.label}`}
+            aria-label={`Compare ${item.label}`}
             aria-pressed={picked.includes(item.id)}
-            className="focus-ring grid size-10 shrink-0 cursor-grab touch-none place-items-center rounded-full bg-card font-semibold text-sm outline-none active:cursor-grabbing"
+            className={cn(
+              "focus-ring state-transition grid size-10 shrink-0 cursor-grab touch-none place-items-center rounded-full bg-card font-semibold text-sm outline-none active:cursor-grabbing aria-pressed:shadow-[0_0_0_2px_var(--color-muted),0_0_0_3.5px_var(--color-foreground)]",
+              item.logo && "dark:bg-smooth-1000",
+            )}
             key={item.id}
-            onClick={(event) => {
-              if (!event.detail) {
-                commit(item.id);
-              }
-            }}
             {...bindDrag(item.id, picked.includes(item.id))}
             style={{ color: item.ink }}
             type="button"
@@ -433,7 +443,10 @@ export default function TickerDrop({
           transition={
             reduced ? DURATION_INSTANT : { duration: 0.22, ease: EASE_OUT }
           }
-          className="pointer-events-none absolute top-0 left-0 z-10 grid size-11 place-items-center rounded-full border border-border bg-card font-semibold shadow-[0_17px_28px_var(--color-btn-drop),0_3px_6px_var(--color-btn-drop)]"
+          className={cn(
+            "pointer-events-none absolute top-0 left-0 z-10 grid size-11 place-items-center rounded-full border border-border bg-card font-semibold shadow-[0_17px_28px_var(--color-btn-drop),0_3px_6px_var(--color-btn-drop)]",
+            glyph.logo && "dark:bg-smooth-1000",
+          )}
           style={{ color: glyph.ink, x: gesture.x - 22, y: gesture.y - 22 }}
         >
           <Mark item={glyph} />

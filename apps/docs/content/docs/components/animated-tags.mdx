@@ -8,20 +8,19 @@ dependencies:
 installer: animated-tags
 ---
 
-## Features
+## Usage
 
-- Smooth tag animations
-- Interactive hover effects
-- Customizable tag styling
-- Built with Framer Motion
-- Responsive layout
-- Add/remove animations
+Pass the available options as `initialTags`. To control the selection, pass `selectedTags` and update it in `onChange`.
+
+The selection area uses the same frame as Input. Empty and single-row selections take one control height (40 px by default). Tags use the default Badge size (20 px). The field grows when tags wrap.
 
 ## Accessibility
 
+Tags are buttons, not editable text. Press Enter or Space to add or remove a tag. Keyboard focus follows the tag to its new group. On touch screens the hit area extends beyond the visible badge.
+
 ### Reduced Motion
 
-This component respects the `prefers-reduced-motion` media query via `useReducedMotion` from Motion. When reduced motion is preferred, tag add/remove slide and blur animations are disabled, and tags appear/disappear instantly.
+With reduced motion enabled, tags move between groups without a layout animation.
 
 ## Props
 

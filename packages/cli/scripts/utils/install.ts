@@ -23,33 +23,41 @@ import {
   sep,
 } from "node:path";
 import type { ProjectConfig, RegistryItem } from "../types.js";
+import { registryStylesheet } from "./stylesheet.js";
 
-export const transformImports = (content: string, alias: string): string => {
-  // Transform @/components/ui imports to use user's alias
-  // e.g., @/components/ui/button -> {alias}/components/ui/button
-  if (alias === "@") {
-    return content;
-  }
-
-  return content.replace(/@\/components\//g, `${alias}/components/`);
+export const transformImports = (
+  content: string,
+  alias: string,
+  componentPath = "components",
+  aliasRoot = componentPath.startsWith("src/") ? "src" : ".",
+): string => {
+  const path = relative(resolve(aliasRoot), resolve(componentPath))
+    .split(sep)
+    .join("/");
+  const base = path ? `${alias}/${path}` : alias;
+  return content
+    .replaceAll("@/components/smoothui/", `${base}/smoothui/`)
+    .replaceAll("@/lib/smoothui-data", `${base}/lib/smoothui-data`)
+    .replaceAll("@/components/", `${alias}/components/`)
+    .replaceAll("@/lib/", `${alias}/lib/`);
 };
 
 export const fileExists = (filePath: string): boolean => existsSync(filePath);
 
 const throwUnsafeSymlink = (registryPath: string, diskPath: string): never => {
   throw new Error(
-    `Invalid registry file path "${registryPath}": symbolic link is not allowed at ${diskPath}`
+    `Invalid registry file path "${registryPath}": symbolic link is not allowed at ${diskPath}`,
   );
 };
 
 const assertSingleLinkTarget = (
   status: Stats,
   registryPath: string,
-  diskPath: string
+  diskPath: string,
 ): void => {
   if (status.nlink !== 1) {
     throw new Error(
-      `Refused to write registry file "${registryPath}": target with multiple hard links is not allowed at ${diskPath}`
+      `Refused to write registry file "${registryPath}": target with multiple hard links is not allowed at ${diskPath}`,
     );
   }
 };
@@ -71,21 +79,21 @@ const tryLstat = (diskPath: string): Stats | null => {
 const assertDirectoryEntry = (
   status: Stats,
   diskPath: string,
-  registryPath: string
+  registryPath: string,
 ): void => {
   if (status.isSymbolicLink()) {
     throwUnsafeSymlink(registryPath, diskPath);
   }
   if (!status.isDirectory()) {
     throw new Error(
-      `Invalid registry file path "${registryPath}": expected a directory at ${diskPath}`
+      `Invalid registry file path "${registryPath}": expected a directory at ${diskPath}`,
     );
   }
 };
 
 const ensureSafeDirectoryPath = (
   absoluteDirectory: string,
-  registryPath: string
+  registryPath: string,
 ): void => {
   const { root } = parse(absoluteDirectory);
   let currentDirectory = root;
@@ -99,7 +107,7 @@ const ensureSafeDirectoryPath = (
       status = tryLstat(currentDirectory);
       if (status === null) {
         throw new Error(
-          `Unable to create registry target directory at ${currentDirectory}`
+          `Unable to create registry target directory at ${currentDirectory}`,
         );
       }
     }
@@ -110,7 +118,7 @@ const ensureSafeDirectoryPath = (
 const assertCanonicalContainment = (
   targetRoot: string,
   targetDirectory: string,
-  registryPath: string
+  registryPath: string,
 ): void => {
   const canonicalRoot = realpathSync(targetRoot);
   const canonicalDirectory = realpathSync(targetDirectory);
@@ -120,14 +128,14 @@ const assertCanonicalContainment = (
     isAbsolute(canonicalRelativePath)
   ) {
     throw new Error(
-      `Invalid registry file path "${registryPath}": resolved directory escapes the component root`
+      `Invalid registry file path "${registryPath}": resolved directory escapes the component root`,
     );
   }
 };
 
 const assertSafeTargetFile = (
   targetPath: string,
-  registryPath: string
+  registryPath: string,
 ): boolean => {
   const status = tryLstat(targetPath);
   if (status === null) {
@@ -138,7 +146,7 @@ const assertSafeTargetFile = (
   }
   if (!status.isFile()) {
     throw new Error(
-      `Invalid registry file path "${registryPath}": expected a regular file at ${targetPath}`
+      `Invalid registry file path "${registryPath}": expected a regular file at ${targetPath}`,
     );
   }
   assertSingleLinkTarget(status, registryPath, targetPath);
@@ -149,7 +157,7 @@ const assertSafeWriteTarget = (
   targetRoot: string,
   targetDirectory: string,
   targetPath: string,
-  registryPath: string
+  registryPath: string,
 ): boolean => {
   ensureSafeDirectoryPath(targetRoot, registryPath);
   ensureSafeDirectoryPath(targetDirectory, registryPath);
@@ -161,12 +169,12 @@ const assertOpenedTargetIsSafe = (
   descriptor: number,
   targetRoot: string,
   targetPath: string,
-  registryPath: string
+  registryPath: string,
 ): void => {
   const pathStatus = tryLstat(targetPath);
   if (pathStatus === null) {
     throw new Error(
-      `Refused to write registry file "${registryPath}": target changed while opening`
+      `Refused to write registry file "${registryPath}": target changed while opening`,
     );
   }
   if (pathStatus.isSymbolicLink()) {
@@ -174,7 +182,7 @@ const assertOpenedTargetIsSafe = (
   }
   if (!pathStatus.isFile()) {
     throw new Error(
-      `Refused to write registry file "${registryPath}": opened target is not a regular file`
+      `Refused to write registry file "${registryPath}": opened target is not a regular file`,
     );
   }
   assertSingleLinkTarget(pathStatus, registryPath, targetPath);
@@ -186,7 +194,7 @@ const assertOpenedTargetIsSafe = (
     descriptorStatus.ino !== pathStatus.ino
   ) {
     throw new Error(
-      `Refused to write registry file "${registryPath}": target changed while opening`
+      `Refused to write registry file "${registryPath}": target changed while opening`,
     );
   }
 
@@ -198,7 +206,7 @@ const assertOpenedTargetIsSafe = (
     isAbsolute(canonicalRelativePath)
   ) {
     throw new Error(
-      `Refused to write registry file "${registryPath}": opened target escapes the component root`
+      `Refused to write registry file "${registryPath}": opened target escapes the component root`,
     );
   }
 };
@@ -208,7 +216,7 @@ const writeTargetFile = (
   targetPath: string,
   registryPath: string,
   content: string,
-  targetExists: boolean
+  targetExists: boolean,
 ): void => {
   const noFollowFlag =
     typeof constants.O_NOFOLLOW === "number" ? constants.O_NOFOLLOW : 0;
@@ -233,7 +241,7 @@ const writeTargetFile = (
 export const buildInstallCommand = (
   packages: string[],
   packageManager: ProjectConfig["packageManager"],
-  development = false
+  development = false,
 ): [string, ...string[]] => {
   const command = packageManager === "npm" ? "install" : "add";
   const developmentFlag = packageManager === "bun" ? "-d" : "-D";
@@ -246,14 +254,25 @@ export const writeComponent = async (
   item: RegistryItem,
   config: ProjectConfig,
   overwriteAll: boolean,
-  promptOverwrite: (filename: string) => Promise<"overwrite" | "skip" | "all">
+  promptOverwrite: (filename: string) => Promise<"overwrite" | "skip" | "all">,
 ): Promise<{ written: string[]; skipped: string[] }> => {
   const written: string[] = [];
   const skipped: string[] = [];
   let shouldOverwriteAll = overwriteAll;
   const targetRoot = resolve(process.cwd(), config.componentPath);
 
-  for (const file of item.files) {
+  const files = [...(item.files ?? [])];
+  if (item.type === "registry:theme") {
+    const content = registryStylesheet(item);
+    if (content) {
+      files.push({
+        content: `${content}\n`,
+        path: `smoothui/${item.name}.css`,
+        type: "registry:style",
+      });
+    }
+  }
+  for (const file of files) {
     // Use target path if available, strip common prefixes like "components/"
     let filePath = file.target || file.path;
     if (filePath.startsWith("components/")) {
@@ -276,7 +295,7 @@ export const writeComponent = async (
       targetRoot,
       targetDir,
       targetPath,
-      filePath
+      filePath,
     );
 
     // Check if file exists
@@ -294,16 +313,21 @@ export const writeComponent = async (
     }
 
     // Transform and write content
-    const content = transformImports(file.content, config.alias);
+    const content = transformImports(
+      file.content,
+      config.alias,
+      config.componentPath,
+      config.aliasRoot,
+    );
     const targetStillExists = assertSafeWriteTarget(
       targetRoot,
       targetDir,
       targetPath,
-      filePath
+      filePath,
     );
     if (targetStillExists !== targetExists) {
       throw new Error(
-        `Refused to write registry file "${filePath}": target changed during installation`
+        `Refused to write registry file "${filePath}": target changed during installation`,
       );
     }
     writeTargetFile(targetRoot, targetPath, filePath, content, targetExists);
@@ -316,7 +340,7 @@ export const writeComponent = async (
 export const installDependencies = (
   deps: string[],
   devDeps: string[],
-  packageManager: ProjectConfig["packageManager"]
+  packageManager: ProjectConfig["packageManager"],
 ): boolean => {
   let success = true;
 
@@ -349,7 +373,7 @@ export const installDependencies = (
 
 export const getDiff = (
   existingPath: string,
-  newContent: string
+  newContent: string,
 ): string | null => {
   if (!existsSync(existingPath)) {
     return null;

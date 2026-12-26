@@ -32,6 +32,23 @@ describe("FaviconSearch", () => {
 });
 
 describe("FaviconSearch interactions", () => {
+  it("names the search scope separately from its placeholder and result list", () => {
+    const { rerender } = render(<FaviconSearch results={results} />);
+    expect(screen.getByRole("combobox")).toHaveAccessibleName(
+      "Search websites",
+    );
+    rerender(
+      <FaviconSearch
+        aria-label="Find documentation"
+        groupLabel="Results"
+        results={results}
+      />,
+    );
+    expect(screen.getByRole("combobox")).toHaveAccessibleName(
+      "Find documentation",
+    );
+  });
+
   it("opens the panel and highlights the typed substring, forwarding onValueChange", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
@@ -104,7 +121,7 @@ describe("FaviconSearch interactions", () => {
     render(
       <FaviconSearch
         results={[{ id: "z", title: "Zephyr", url: "https://zephyr.dev" }]}
-      />
+      />,
     );
     const input = screen.getByRole("combobox");
 
@@ -123,7 +140,7 @@ describe("FaviconSearch interactions", () => {
   it("renders the empty message when there are no results", async () => {
     const user = userEvent.setup();
     render(
-      <FaviconSearch emptyMessage="Nothing here" results={[]} value="xyz" />
+      <FaviconSearch emptyMessage="Nothing here" results={[]} value="xyz" />,
     );
     const input = screen.getByRole("combobox");
 

@@ -38,7 +38,7 @@ describe.each(twins)("SmoothButton %s hit area", (_name, SmoothButton) => {
       }
       // Reference: the host is positioned so the pseudo-element anchors to it.
       expect(classes.contains("relative")).toBe(true);
-    }
+    },
   );
 
   it.each(SAFE)(
@@ -46,8 +46,12 @@ describe.each(twins)("SmoothButton %s hit area", (_name, SmoothButton) => {
     (size) => {
       const { container } = render(<SmoothButton size={size}>Go</SmoothButton>);
       const button = container.querySelector("button") as HTMLElement;
-      expect(button.className).toMatch(/\b(?:h|size)-1[01]\b/);
+      const dimension = size.startsWith("icon") ? "size" : "h";
+      const suffix = size.endsWith("lg") ? "-lg" : "";
+      expect(
+        button.classList.contains(`${dimension}-(--sui-control${suffix})`),
+      ).toBe(true);
       expect(button.className).not.toContain("pointer-coarse:after:");
-    }
+    },
   );
 });

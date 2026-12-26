@@ -109,12 +109,12 @@ const CountBadge = ({
       return "h-3 w-3";
     }
     if (display.length === 1) {
-      return "h-5 w-5 text-xs";
+      return "size-(--sui-badge) text-xs";
     }
     if (display.length === 2) {
-      return "h-5 min-w-5 px-1 text-xs";
+      return "h-(--sui-badge) min-w-(--sui-badge) px-1 text-xs";
     }
-    return "h-5 min-w-6 px-1 text-xs";
+    return "h-(--sui-badge) min-w-6 px-1 text-xs";
   };
 
   const getBackgroundColor = () => {

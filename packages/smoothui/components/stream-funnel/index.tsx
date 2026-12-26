@@ -190,7 +190,7 @@ export default function StreamFunnel({
   return (
     <div
       className={cn(
-        "overlay-surface w-full max-w-[39rem] rounded-2xl border border-border bg-popover p-4 text-popover-foreground",
+        "overlay-surface w-full max-w-[39rem] rounded-(--sui-panel-radius) border border-border bg-popover p-4 text-popover-foreground",
         className,
       )}
       data-stream-funnel={group.id}
@@ -202,7 +202,7 @@ export default function StreamFunnel({
           {groups.map((item, i) => (
             <button
               aria-pressed={i === chosen}
-              className="focus-ring state-transition min-h-9 rounded-lg px-2 text-muted-foreground text-xs outline-none hover:bg-muted aria-pressed:bg-muted aria-pressed:text-foreground"
+              className="focus-ring state-transition min-h-9 pointer-coarse:min-h-(--sui-control) pointer-coarse:min-w-(--sui-control) rounded-lg px-2 text-muted-foreground text-xs outline-none hover:bg-muted aria-pressed:bg-muted aria-pressed:text-foreground"
               key={item.id}
               onClick={() => setChosen(i)}
               type="button"

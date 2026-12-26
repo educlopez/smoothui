@@ -660,9 +660,13 @@ function GanttChartPlot<T extends object = Record<string, unknown>>({
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
   const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const cancelled = event.type === "pointercancel";
+    if (cancelled || event.pointerType === "touch") {
+      setHover(null);
+    }
     const d = drag.current;
     if (d && d.id === event.pointerId) {
-      suppressClick.current = d.moved;
+      suppressClick.current = d.moved && !cancelled;
       drag.current = null;
       event.currentTarget.releasePointerCapture?.(event.pointerId);
     }

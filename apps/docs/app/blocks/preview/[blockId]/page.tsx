@@ -19,6 +19,8 @@ export const metadata: Metadata = {
 };
 
 const TSX_EXTENSION_REGEX = /\.tsx$/;
+// Full-page heroes already provide a main landmark. Other blocks are fragments.
+const PAGE_HEADERS = new Set(["header-1", "header-2", "header-3", "header-4"]);
 
 interface PageProps {
   params: Promise<{
@@ -39,6 +41,7 @@ export default async function BlockPreviewPage({
   const { blockId } = await params;
   const { poster } = await searchParams;
   const isPoster = poster === "1";
+  const Frame = PAGE_HEADERS.has(blockId) ? "div" : "main";
 
   try {
     const BlockExample = await import(`@docs/examples/${blockId}.tsx`).then(
@@ -71,9 +74,12 @@ export default async function BlockPreviewPage({
         <BlockHeightSync blockId={blockId} />
         {/* Poster capture measures this node. A plain wrapper, so the live
             preview iframe is unchanged. */}
-        <div className="w-full" id="poster-root">
+        <Frame className="w-full" id="poster-root">
+          {!blockId.startsWith("header-") && (
+            <h1 className="sr-only">{blockId.replaceAll("-", " ")} preview</h1>
+          )}
           <BlockExample />
-        </div>
+        </Frame>
       </div>
     );
   } catch {

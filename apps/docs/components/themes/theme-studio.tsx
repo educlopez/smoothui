@@ -1,5 +1,6 @@
 "use client";
 
+import { useCopyToClipboard } from "@docs/hooks/use-copy-to-clipboard";
 import { docsHrefForSlug } from "@docs/lib/docs-href";
 import {
   DARK_SCALE,
@@ -176,15 +177,10 @@ const buildPreviewStyle = (
 };
 
 function useCopy() {
-  const [copied, setCopied] = useState(false);
-
-  async function copy(value: string) {
-    await navigator.clipboard.writeText(value);
-    setCopied(true);
-    setTimeout(() => setCopied(false), COPY_FEEDBACK_DURATION);
-  }
-
-  return { copied, copy };
+  const { copyToClipboard, isCopied, status } = useCopyToClipboard({
+    timeout: COPY_FEEDBACK_DURATION,
+  });
+  return { copied: isCopied, copy: copyToClipboard, status };
 }
 
 // Row-card in the Grid Loader customizer language: bg-smooth-200 pill rows
@@ -256,7 +252,10 @@ function StudioSidebar({
   }
 
   return (
-    <aside className="flex w-full shrink-0 flex-col gap-1.5 overflow-y-auto rounded-xl border bg-smooth-100 p-3 shadow-sm lg:w-64">
+    <aside
+      aria-label="Theme settings"
+      className="flex w-full shrink-0 flex-col gap-1.5 overflow-y-auto rounded-xl border bg-smooth-100 p-3 shadow-sm lg:w-64"
+    >
       <div className="flex items-center justify-between px-1 pb-1">
         <span className="font-semibold text-[15px] text-foreground">
           Playground
@@ -264,7 +263,7 @@ function StudioSidebar({
         <div className="flex items-center gap-0.5">
           <button
             aria-label="Center board"
-            className="cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
+            className="focus-ring state-transition cursor-pointer rounded-md p-1 pointer-coarse:p-3 text-muted-foreground outline-none hover:text-foreground"
             onClick={onCenter}
             title="Center board"
             type="button"
@@ -273,7 +272,7 @@ function StudioSidebar({
           </button>
           <button
             aria-label="Shuffle theme"
-            className="cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
+            className="focus-ring state-transition cursor-pointer rounded-md p-1 pointer-coarse:p-3 text-muted-foreground outline-none hover:text-foreground"
             onClick={handleShuffle}
             title="Shuffle theme"
             type="button"
@@ -283,7 +282,7 @@ function StudioSidebar({
         </div>
       </div>
 
-      <div className="flex min-h-9 items-center gap-2 rounded-lg bg-smooth-200 px-3">
+      <div className="focus-ring-within state-transition flex min-h-9 pointer-coarse:min-h-10 items-center gap-2 rounded-lg bg-smooth-200 px-3">
         <IconMagnifierFill24 className="size-3.5 shrink-0 text-muted-foreground" />
         <input
           aria-label="Search components"
@@ -296,12 +295,12 @@ function StudioSidebar({
       </div>
 
       <PanelRow label="Theme">
-        <div className="flex overflow-hidden rounded-md">
+        <div className="flex pointer-coarse:grid pointer-coarse:grid-cols-3 overflow-hidden rounded-md">
           {THEME_PALETTES.map((entry) => (
             <button
               aria-label={`Select ${entry.label} theme`}
               aria-pressed={entry.name === palette.name}
-              className="size-5 cursor-pointer transition-opacity duration-200"
+              className="focus-ring pointer-coarse:size-10 size-6 cursor-pointer outline-none transition-opacity duration-200 focus-visible:opacity-100! focus-visible:ring-inset motion-reduce:transition-none"
               key={entry.name}
               onClick={() => onPalette(entry)}
               style={{
@@ -320,7 +319,7 @@ function StudioSidebar({
           <button
             aria-pressed={mode === entry}
             className={cn(
-              "state-transition flex h-7 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md font-medium text-[13px] capitalize",
+              "focus-ring state-transition flex h-7 pointer-coarse:h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md font-medium text-[13px] capitalize outline-none",
               mode === entry
                 ? "bg-foreground/10 text-foreground"
                 : "text-muted-foreground",
@@ -344,7 +343,7 @@ function StudioSidebar({
           <button
             aria-pressed={font === option.id}
             className={cn(
-              "state-transition flex h-7 flex-1 cursor-pointer items-center justify-center rounded-md font-medium text-[13px]",
+              "focus-ring state-transition flex h-7 pointer-coarse:h-10 flex-1 cursor-pointer items-center justify-center rounded-md font-medium text-[13px] outline-none",
               font === option.id
                 ? "bg-foreground/10 text-foreground"
                 : "text-muted-foreground",
@@ -364,7 +363,7 @@ function StudioSidebar({
           <button
             aria-pressed={tint === option.id}
             className={cn(
-              "state-transition flex h-7 flex-1 cursor-pointer items-center justify-center rounded-md font-medium text-[13px]",
+              "focus-ring state-transition flex h-7 pointer-coarse:h-10 flex-1 cursor-pointer items-center justify-center rounded-md font-medium text-[13px] outline-none",
               tint === option.id
                 ? "bg-foreground/10 text-foreground"
                 : "text-muted-foreground",
@@ -406,7 +405,8 @@ function StudioSidebar({
         </span>
         <div className="flex flex-col gap-0.5 rounded-lg bg-smooth-200 p-1">
           <button
-            className="flex cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 font-mono text-[13px] text-foreground transition-colors hover:bg-foreground/5"
+            className="focus-ring state-transition flex pointer-coarse:min-h-10 cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 font-mono text-[13px] text-foreground outline-none hover:bg-foreground/5"
+            aria-label={`Copy preset code ${presetCode}`}
             onClick={() => presetCopy.copy(presetCode)}
             type="button"
           >
@@ -418,7 +418,7 @@ function StudioSidebar({
             )}
           </button>
           <button
-            className="flex cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-[13px] text-foreground transition-colors hover:bg-foreground/5"
+            className="focus-ring state-transition flex pointer-coarse:min-h-10 cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-[13px] text-foreground outline-none hover:bg-foreground/5"
             onClick={() =>
               linkCopy.copy(
                 `${window.location.origin}/playground?preset=${presetCode}`,
@@ -462,6 +462,12 @@ function StudioSidebar({
           {cssCopy.copied ? "Copied!" : "Copy CSS variables"}
         </SmoothButton>
       </div>
+      <span className="sr-only" role="status">
+        {presetCopy.status ||
+          linkCopy.status ||
+          commandCopy.status ||
+          cssCopy.status}
+      </span>
     </aside>
   );
 }
@@ -788,12 +794,12 @@ const BOARD_COLUMNS: (typeof DEMO_CARDS)[] = Array.from(
 );
 
 function CopyInstallButton({ slug }: { slug: string }) {
-  const { copied, copy } = useCopy();
+  const { copied, copy, status } = useCopy();
 
   return (
     <button
       aria-label={`Copy install command for ${demoTitle(slug)}`}
-      className="grid size-7 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+      className="focus-ring state-transition grid pointer-coarse:size-10 size-7 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted/70 hover:text-foreground"
       onClick={() => copy(componentInstallCommand(slug))}
       title={componentInstallCommand(slug)}
       type="button"
@@ -803,6 +809,9 @@ function CopyInstallButton({ slug }: { slug: string }) {
       ) : (
         <DuotoneInstallIcon className="size-4" />
       )}
+      <span className="sr-only" role="status">
+        {status}
+      </span>
     </button>
   );
 }
@@ -958,7 +967,7 @@ function PreviewCanvas({
                     <CopyInstallButton slug={slug} />
                     <a
                       aria-label={`Open ${demoTitle(slug)} docs`}
-                      className="grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+                      className="focus-ring state-transition grid pointer-coarse:size-10 size-7 place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted/70 hover:text-foreground"
                       href={docsHrefForSlug(slug) ?? `/docs/components/${slug}`}
                     >
                       <DuotoneExternalIcon className="size-4" />
@@ -1022,7 +1031,7 @@ export function ThemeStudio() {
   );
 
   return (
-    <div className="flex w-full flex-col gap-4 px-3 pt-20 pb-3 lg:h-dvh lg:flex-row lg:items-stretch lg:overflow-hidden lg:pr-0 lg:pb-4 lg:pl-6">
+    <main className="flex w-full flex-col gap-4 px-3 pt-20 pb-3 lg:h-dvh lg:flex-row lg:items-stretch lg:overflow-hidden lg:pr-0 lg:pb-4 lg:pl-6">
       <h1 className="sr-only">SmoothUI Playground</h1>
       <StudioSidebar
         accent={accent}
@@ -1048,6 +1057,6 @@ export function ThemeStudio() {
         query={query}
         state={state}
       />
-    </div>
+    </main>
   );
 }

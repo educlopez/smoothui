@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useOutsidePress } from "../../hooks/use-outside-press";
 import { DURATION_INSTANT, EASE_OUT } from "../../lib/animation";
 
 const TOKEN_PATTERN = /\{\{([\w-]+)\}\}/g;
@@ -106,13 +107,7 @@ const QuoteCard = ({
   testimonial: Testimonial;
 }) => (
   <div
-    className={cn(
-      "rounded-xl border border-foreground/10 bg-background p-4 text-left",
-      // Ambient + direct light rather than one flat drop, so the card reads as
-      // lifted off the paragraph instead of stamped onto it.
-      "shadow-[0_1px_2px_rgb(0_0_0/0.05),0_14px_32px_-14px_rgb(0_0_0/0.28)]",
-      "dark:border-foreground/15 dark:bg-smooth-100 dark:shadow-[0_1px_2px_rgb(0_0_0/0.4),0_14px_32px_-14px_rgb(0_0_0/0.7)]",
-    )}
+    className="overlay-surface rounded-(--sui-panel-radius) border border-border bg-popover p-4 text-left text-popover-foreground"
     id={cardId}
   >
     <div className="flex items-center gap-3">
@@ -216,6 +211,8 @@ const InlineTestimonials = ({
     clearCloseTimer();
     commitOpenId(null);
   }, [clearCloseTimer, commitOpenId]);
+
+  useOutsidePress(containerRef, Boolean(activeOpenId), close);
 
   // A delayed close keeps the card alive while the pointer crosses the gap
   // between the trigger and the card — the usual source of popover flicker.
@@ -383,10 +380,7 @@ const InlineTestimonials = ({
                 // An enriched word, not a chip: the name keeps the prose's size
                 // and colour, and only picks up a face and a hairline rule under
                 // it. Nothing here breaks the line's rhythm.
-                className={cn(
-                  "group mx-[0.12em] inline-flex cursor-pointer items-center gap-[0.32em] rounded-[0.3em] align-middle font-medium text-foreground outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                )}
+                className="group focus-ring relative mx-[0.12em] inline-flex cursor-pointer items-center gap-[0.32em] rounded-sm align-middle font-medium text-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2"
                 key={segment.id}
                 onClick={() => (isOpen ? close() : open(testimonial.id))}
                 onFocus={(event) => handleTriggerFocus(event, testimonial.id)}

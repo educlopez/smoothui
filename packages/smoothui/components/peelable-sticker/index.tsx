@@ -840,12 +840,13 @@ function StickerPiece({
       }
       run();
     };
-    const up = () => {
+    const up = (event?: Event) => {
       const pr = press.current;
       press.current = null;
       stop();
       if (!pr || pr.moved || sim.current.mode === "held") {
-        peeled.current = true;
+        // Only a release may dispatch the click that this flag suppresses.
+        peeled.current = event?.type === "pointerup";
         release();
       }
     };
@@ -972,7 +973,10 @@ function StickerPiece({
         )}
         style={{ transform: flipped ? "rotateY(180deg)" : undefined }}
       >
-        <div className="backface-hidden" ref={refs.front}>
+        <div
+          className={cn("backface-hidden relative", !flipped && "z-10")}
+          ref={refs.front}
+        >
           {children}
         </div>
         <div

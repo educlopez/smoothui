@@ -135,6 +135,9 @@ export default function CiteDeck({ sections, className }: CiteDeckProps) {
       <p className="text-[0.94rem] text-foreground leading-relaxed">
         {sections.map((section, i) => {
           const first = section.sources?.[0];
+          const extra = section.sources?.length
+            ? section.sources.length - 1
+            : 0;
           return (
             <span key={first?.href ?? String(i)}>
               {section.text}{" "}
@@ -142,7 +145,7 @@ export default function CiteDeck({ sections, className }: CiteDeckProps) {
                 <button
                   aria-controls={active === i ? id : undefined}
                   aria-expanded={active === i}
-                  className="focus-ring mx-0.5 inline-flex items-center gap-1 rounded-full bg-muted px-1.5 py-0.5 align-middle font-medium text-foreground text-xs outline-none hover:bg-primary"
+                  className="focus-ring relative mx-0.5 inline-flex items-center gap-1 rounded-full bg-muted px-1.5 py-0.5 align-middle font-medium text-foreground text-xs outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2 hover:bg-primary"
                   data-cite-chip={i}
                   onClick={(event) => show(event, i, true)}
                   onPointerEnter={(event) => {
@@ -153,31 +156,42 @@ export default function CiteDeck({ sections, className }: CiteDeckProps) {
                   onPointerLeave={maybeClose}
                   type="button"
                 >
-                  <span className="grid size-4 place-items-center rounded-sm bg-foreground font-mono text-[0.58rem] text-background">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-4 place-items-center rounded-sm bg-foreground font-mono text-[0.58rem] text-background"
+                  >
                     {first.publisher[0]}
                   </span>
                   {first.publisher}
-                  {section.sources && section.sources.length > 1 ? (
-                    <span className="text-muted-foreground">
-                      +{section.sources.length - 1}
+                  {extra > 0 ? (
+                    <span aria-hidden="true" className="text-muted-foreground">
+                      +{extra}
                     </span>
                   ) : null}
+                  <span className="sr-only">
+                    {`: ${first.title}`}
+                    {extra > 0 &&
+                      `, and ${extra} more ${extra === 1 ? "source" : "sources"}`}
+                  </span>
                 </button>
               ) : null}{" "}
             </span>
           );
         })}
       </p>
-      <button
-        aria-controls={active === -1 ? id : undefined}
-        aria-expanded={active === -1}
-        className="focus-ring mt-4 flex min-h-10 items-center gap-2 rounded-lg px-1 text-muted-foreground text-xs outline-none hover:text-foreground"
-        onClick={(event) => show(event, -1, true)}
-        type="button"
-      >
-        <Files aria-hidden="true" className="size-4" /> {all.length} sources{" "}
-        <ChevronRight aria-hidden="true" className="size-3" />
-      </button>
+      {all.length > 0 && (
+        <button
+          aria-controls={active === -1 ? id : undefined}
+          aria-expanded={active === -1}
+          className="focus-ring mt-4 flex min-h-10 items-center gap-2 rounded-lg px-1 text-muted-foreground text-xs outline-none hover:text-foreground"
+          onClick={(event) => show(event, -1, true)}
+          type="button"
+        >
+          <Files aria-hidden="true" className="size-4" /> {all.length}{" "}
+          {all.length === 1 ? "source" : "sources"}{" "}
+          <ChevronRight aria-hidden="true" className="size-3" />
+        </button>
+      )}
       <AnimatePresence>
         {current ? (
           <motion.div
@@ -192,7 +206,7 @@ export default function CiteDeck({ sections, className }: CiteDeckProps) {
           >
             <div
               className={cn(
-                "pointer-events-auto rounded-2xl border border-input bg-card p-3 text-foreground shadow-lg",
+                "overlay-surface pointer-events-auto rounded-(--sui-panel-radius) border border-border bg-popover p-3 text-popover-foreground",
                 under ? "translate-y-4" : "-translate-y-[calc(100%+0.9rem)]",
               )}
               onPointerEnter={clearTimer}
@@ -214,7 +228,7 @@ export default function CiteDeck({ sections, className }: CiteDeckProps) {
                 ) : null}
               </p>
               <a
-                className="focus-ring mt-2 flex min-w-0 items-center gap-1 rounded-md bg-muted px-2 py-1 font-mono text-[0.65rem] outline-none"
+                className="focus-ring mt-2 flex pointer-coarse:min-h-(--sui-control) min-w-0 items-center gap-1 rounded-md bg-muted px-2 py-1 font-mono text-[0.65rem] outline-none"
                 data-cite-link=""
                 href={current.href}
                 rel="noopener"
@@ -234,19 +248,24 @@ export default function CiteDeck({ sections, className }: CiteDeckProps) {
                 <div className="mt-1 flex items-center gap-1 text-xs tabular-nums">
                   <button
                     aria-label="Previous source"
-                    className="focus-ring grid size-9 place-items-center rounded-md outline-none disabled:opacity-40"
+                    className="focus-ring grid pointer-coarse:size-(--sui-control) size-9 place-items-center rounded-md outline-none disabled:opacity-40"
                     disabled={page === 0}
                     onClick={() => setPage(page - 1)}
                     type="button"
                   >
                     <ChevronLeft aria-hidden="true" className="size-4" />
                   </button>
-                  <span aria-live="polite">
-                    {page + 1}/{sources.length}
+                  <span aria-atomic="true" aria-live="polite">
+                    <span aria-hidden="true">
+                      {page + 1}/{sources.length}
+                    </span>
+                    <span className="sr-only">
+                      {`Source ${page + 1} of ${sources.length}: ${current.publisher}, ${current.title}`}
+                    </span>
                   </span>
                   <button
                     aria-label="Next source"
-                    className="focus-ring grid size-9 place-items-center rounded-md outline-none disabled:opacity-40"
+                    className="focus-ring grid pointer-coarse:size-(--sui-control) size-9 place-items-center rounded-md outline-none disabled:opacity-40"
                     disabled={page === sources.length - 1}
                     onClick={() => setPage(page + 1)}
                     type="button"

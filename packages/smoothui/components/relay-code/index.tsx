@@ -224,7 +224,7 @@ export default function RelayCode({
       {error !== undefined && (
         <p
           aria-hidden="true"
-          className="absolute inset-x-0 top-full mt-2 text-center text-destructive text-xs"
+          className="absolute inset-x-0 top-full mt-2 text-center text-destructive-ink text-xs"
         >
           {error}
         </p>

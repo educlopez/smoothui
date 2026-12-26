@@ -5,6 +5,7 @@ import type {
   WalletMember,
 } from "@repo/smoothui/components/wallet-card";
 import WalletCard from "@repo/smoothui/components/wallet-card";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -67,7 +68,7 @@ const accounts: WalletAccount[] = [
 ];
 
 const members: WalletMember[] = SHARED.map((person) => ({
-  avatar: `${person.avatar}?tr=w-64,h-64,f-auto`,
+  avatar: getAvatarUrl(person.avatar),
   id: person.id,
   name: person.name,
 }));

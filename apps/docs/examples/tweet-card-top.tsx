@@ -16,7 +16,7 @@ export default function TweetCardTopDemo() {
         <ClientTweetCard
           avatarRounded="rounded-full"
           fallback={<TweetSkeleton />}
-          id="2010439383795810775"
+          id="1944804313156419771"
           userInfoPosition="top"
         />
       </div>

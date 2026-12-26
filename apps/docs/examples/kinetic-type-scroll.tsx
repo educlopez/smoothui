@@ -16,7 +16,7 @@ const WORDS = [
 ];
 
 export default function KineticTypeScrollDemo() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
   const [runId, setRunId] = useState(0);
 
   const handleReplay = () => {
@@ -27,40 +27,30 @@ export default function KineticTypeScrollDemo() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-3 px-4 py-6">
       <div className="relative w-full overflow-hidden rounded-2xl border border-foreground/12 bg-background">
-        <div
-          // `relative` is load-bearing: Motion resolves the target's position
-          // by walking `offsetParent` up to the scroll container, so the
-          // container has to *be* an offsetParent. Without it the walk escapes
-          // to the page and every offset is shifted by the panel's distance
-          // down the document — which is why the wave used to run out of range
-          // before it reached the last word.
-          className="relative h-80 overflow-y-auto overscroll-contain"
+        <section
+          aria-label="Kinetic text"
+          className="focus-ring relative h-96 overflow-y-auto overscroll-contain outline-none [overflow-anchor:none] focus-visible:ring-inset"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need to scroll this independently of the page
+          tabIndex={0}
           ref={containerRef}
         >
-          {/* Sized so the phrase sits just below the fold at rest — its first
-              line already peeking in, so the panel never reads as an empty box,
-              but the scroll window still starts at zero rather than halfway
-              through the wave. */}
-          <div className="flex h-12 items-center justify-center px-6" />
-
-          <div className="flex h-48 items-center justify-center px-6">
+          {/* 48px of travel either side of center. Leave 14% of the wave
+              outside each end so the first and last words land on their peaks. */}
+          <div className="box-content h-full px-6 py-12">
             <KineticTypeScroll
-              className="max-w-xl font-semibold text-[2.75rem] text-foreground leading-[1.15] tracking-tight sm:text-6xl"
+              className="mx-auto h-full max-w-xl content-center font-semibold text-4xl text-foreground leading-[1.15] tracking-tight sm:text-6xl"
               container={containerRef}
-              dimRange={[0.4, 1]}
+              dimRange={[0.64, 1]}
               key={runId}
               liftRange={[0, -14]}
+              offset={["start 0.175", "start -0.175"]}
               scaleRange={[0.92, 1.16]}
               trackingRange={[-1, 3]}
               weightRange={[400, 900]}
               words={WORDS}
             />
           </div>
-
-          {/* Tail room: the wave finishes with the phrase parked near the top
-              of the panel, and this holds it there long enough to read. */}
-          <div className="flex h-[340px] items-start justify-center px-6 pt-14" />
-        </div>
+        </section>
       </div>
 
       <DemoOptionsPanel>

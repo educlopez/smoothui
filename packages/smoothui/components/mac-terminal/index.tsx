@@ -2,13 +2,7 @@
 
 import { cn } from "@repo/smoothui-utils";
 import { useReducedMotion } from "motion/react";
-import {
-  type KeyboardEvent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_PROMPT = "~ %";
 const DEFAULT_TITLE = "Terminal";
@@ -18,9 +12,9 @@ const TICK_MS = 40;
 const LOOP_PAUSE_MS = 1500;
 const OUTPUT_DEFAULT_DELAY_MS = 200;
 const INTERSECTION_THRESHOLD = 0.35;
-const KEY_ENTER = "Enter";
-const KEY_SPACE = " ";
 const TRAFFIC_LIGHT_CLASS = "size-3 rounded-full";
+const LIGHT_BUTTON =
+  "focus-ring state-transition relative rounded-full outline-none after:absolute after:top-1/2 after:left-1/2 after:size-6 after:-translate-1/2 pointer-coarse:after:size-(--sui-control)";
 
 export type TerminalLineType =
   | "command"
@@ -82,32 +76,38 @@ interface ThemeStyle {
   title: string;
 }
 
+// A terminal can keep its own theme when the surrounding page changes.
+// The smooth ramp reverses in dark mode, so pair the corresponding stops.
 const THEME_STYLES: Record<"dark" | "light", ThemeStyle> = {
   dark: {
-    body: "bg-zinc-950 text-zinc-100",
-    border: "border-white/10",
-    caret: "bg-emerald-400",
-    chrome: "bg-zinc-900",
-    command: "text-zinc-50",
-    comment: "text-zinc-500",
-    error: "text-red-400",
-    output: "text-zinc-300",
-    prompt: "text-emerald-400",
-    success: "text-emerald-400",
-    title: "text-zinc-400",
+    body: "bg-smooth-1000 text-smooth-100 dark:bg-smooth-50 dark:text-smooth-1000",
+    border: "border-smooth-950 dark:border-smooth-300",
+    caret: "bg-success",
+    chrome: "bg-smooth-1000 dark:bg-smooth-100",
+    command: "text-smooth-50 dark:text-smooth-1000",
+    comment: "text-smooth-600 dark:text-smooth-900",
+    error:
+      "text-[color-mix(in_oklab,var(--color-destructive),var(--color-smooth-50)_25%)] dark:text-destructive-ink",
+    output: "text-smooth-400 dark:text-smooth-950",
+    prompt: "text-success",
+    success: "text-success",
+    title: "text-smooth-600 dark:text-smooth-900",
   },
   light: {
-    body: "bg-white text-zinc-800",
-    border: "border-zinc-200",
-    caret: "bg-indigo-500",
-    chrome: "bg-zinc-100",
-    command: "text-zinc-900",
-    comment: "text-zinc-400",
-    error: "text-red-600",
-    output: "text-zinc-600",
-    prompt: "text-indigo-600",
-    success: "text-emerald-600",
-    title: "text-zinc-500",
+    body: "bg-smooth-50 text-smooth-950 dark:bg-smooth-1000 dark:text-smooth-200",
+    border: "border-smooth-400 dark:border-smooth-950",
+    caret: "bg-info",
+    chrome: "bg-smooth-200 dark:bg-smooth-1000",
+    command: "text-smooth-1000 dark:text-smooth-50",
+    comment: "text-smooth-900 dark:text-smooth-600",
+    error:
+      "text-destructive-ink dark:text-[color-mix(in_oklab,var(--color-destructive),var(--color-smooth-50)_40%)]",
+    output: "text-smooth-900 dark:text-smooth-500",
+    prompt:
+      "text-blue-ink dark:text-[color-mix(in_oklab,var(--color-blue-ink),var(--color-smooth-50)_40%)]",
+    success:
+      "text-green-ink dark:text-[color-mix(in_oklab,var(--color-success),var(--color-smooth-50)_40%)]",
+    title: "text-smooth-900 dark:text-smooth-600",
   },
 };
 
@@ -337,23 +337,6 @@ export default function MacTerminal({
     el.scrollTop = el.scrollHeight;
   }, [completedLines, typingDraft]);
 
-  const handleActivate = useCallback(() => {
-    setHasStarted(true);
-  }, []);
-
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent<HTMLDivElement>) => {
-      if (!isInteractive) {
-        return;
-      }
-      if (event.key === KEY_ENTER || event.key === KEY_SPACE) {
-        event.preventDefault();
-        handleActivate();
-      }
-    },
-    [handleActivate, isInteractive],
-  );
-
   const showIdleHint =
     isInteractive && completedLines.length === 0 && !typingDraft;
 
@@ -361,18 +344,21 @@ export default function MacTerminal({
     <div
       aria-label={`${title} terminal`}
       className={cn(
-        "overflow-hidden rounded-xl border shadow-lg",
+        "relative overflow-hidden rounded-xl border shadow-lg",
         styles.border,
-        isInteractive &&
-          "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2",
         className,
       )}
-      onClick={isInteractive ? handleActivate : undefined}
-      onKeyDown={isInteractive ? handleKeyDown : undefined}
       ref={containerRef}
-      role={isInteractive ? "button" : "group"}
-      tabIndex={isInteractive ? 0 : undefined}
+      role="group"
     >
+      {isInteractive ? (
+        <button
+          aria-label={`Run ${title} session`}
+          className="focus-ring absolute inset-0 cursor-pointer rounded-[inherit] outline-none focus-visible:ring-inset"
+          onClick={() => setHasStarted(true)}
+          type="button"
+        />
+      ) : null}
       <div
         className={cn(
           "flex items-center gap-3 border-b px-4 py-2.5",
@@ -383,14 +369,19 @@ export default function MacTerminal({
         {showTrafficLights ? (
           <div
             aria-hidden={hasLightHandlers ? undefined : "true"}
-            className="flex items-center gap-2"
+            className={cn(
+              "flex items-center gap-2",
+              hasLightHandlers &&
+                "gap-3 pointer-coarse:gap-7 pointer-coarse:py-1",
+            )}
           >
             {onClose ? (
               <button
                 aria-label="Close terminal"
                 className={cn(
                   TRAFFIC_LIGHT_CLASS,
-                  "bg-[#ff5f57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+                  LIGHT_BUTTON,
+                  "bg-destructive",
                 )}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -401,16 +392,13 @@ export default function MacTerminal({
             ) : (
               <span
                 aria-hidden="true"
-                className={cn(TRAFFIC_LIGHT_CLASS, "bg-[#ff5f57]")}
+                className={cn(TRAFFIC_LIGHT_CLASS, "bg-destructive")}
               />
             )}
             {onMinimize ? (
               <button
                 aria-label="Minimize terminal"
-                className={cn(
-                  TRAFFIC_LIGHT_CLASS,
-                  "bg-[#febc2e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
-                )}
+                className={cn(TRAFFIC_LIGHT_CLASS, LIGHT_BUTTON, "bg-warning")}
                 onClick={(event) => {
                   event.stopPropagation();
                   onMinimize();
@@ -420,12 +408,12 @@ export default function MacTerminal({
             ) : (
               <span
                 aria-hidden="true"
-                className={cn(TRAFFIC_LIGHT_CLASS, "bg-[#febc2e]")}
+                className={cn(TRAFFIC_LIGHT_CLASS, "bg-warning")}
               />
             )}
             <span
               aria-hidden="true"
-              className={cn(TRAFFIC_LIGHT_CLASS, "bg-[#28c840]")}
+              className={cn(TRAFFIC_LIGHT_CLASS, "bg-success")}
             />
           </div>
         ) : null}

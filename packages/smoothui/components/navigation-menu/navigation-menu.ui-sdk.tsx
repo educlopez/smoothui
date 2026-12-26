@@ -48,10 +48,10 @@ export type NavigationMenuViewportProps = Omit<
 > & { className?: string };
 
 const TRIGGER_CLASS =
-  "inline-flex h-9 select-none items-center gap-1 rounded-md px-3 font-medium text-sm outline-none transition-colors hover:bg-muted focus-visible:bg-muted data-popup-open:bg-muted";
+  "inline-flex h-9 select-none items-center gap-1 rounded-md px-3 font-medium text-sm focus-ring state-transition outline-none hover:bg-muted focus-visible:bg-muted data-popup-open:bg-muted";
 
 const LINK_CLASS =
-  "block select-none rounded-md p-3 text-sm outline-none transition-colors hover:bg-muted focus-visible:bg-muted";
+  "block select-none rounded-md p-3 text-sm focus-ring state-transition outline-none hover:bg-muted focus-visible:bg-muted";
 
 const CaretDownIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -85,7 +85,7 @@ export const NavigationMenuList = ({
   <NavPrimitiveList
     className={cn(
       "group flex flex-1 list-none items-center justify-center gap-1",
-      className
+      className,
     )}
     data-slot="navigation-menu-list"
     {...props}
@@ -131,7 +131,7 @@ export const NavigationMenuContent = ({
   <NavPrimitiveContent
     className={cn(
       "w-auto p-2 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
-      className
+      className,
     )}
     data-slot="navigation-menu-content"
     {...props}
@@ -157,8 +157,8 @@ export const NavigationMenuViewport = ({
 }: NavigationMenuViewportProps) => (
   <NavPrimitiveViewport
     className={cn(
-      "overlay-surface relative h-[var(--popup-height)] w-[var(--popup-width)] origin-[var(--transform-origin)] overflow-hidden rounded-xl border bg-popover text-popover-foreground transition-[width,height,scale,opacity] duration-200 ease-out data-ending-style:scale-[0.98] data-starting-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
-      className
+      "overlay-surface relative h-[var(--popup-height)] w-[var(--popup-width)] origin-[var(--transform-origin)] overflow-hidden rounded-(--sui-panel-radius) border bg-popover text-popover-foreground transition-[width,height,scale,opacity] duration-200 ease-out data-ending-style:scale-[0.98] data-starting-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
+      className,
     )}
     collisionPadding={collisionPadding}
     data-slot="navigation-menu-viewport"

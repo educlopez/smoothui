@@ -44,7 +44,7 @@ export default function FloatInput({
       <input
         {...inputProps}
         className={cn(
-          "peer focus-ring min-h-12 w-full rounded-lg border border-input bg-card px-3 text-base text-foreground outline-none placeholder:text-transparent focus:placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive md:text-sm",
+          "peer state-transition focus-ring h-(--sui-control) w-full rounded-md border border-input bg-card px-3 text-base text-foreground shadow-xs outline-none placeholder:text-transparent focus:placeholder:text-muted-foreground focus-visible:border-ring disabled:cursor-not-allowed disabled:border-foreground/20 disabled:bg-muted disabled:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:pointer-fine:text-sm dark:aria-invalid:ring-destructive/40",
           icon && "ps-10",
           inputClassName,
         )}
@@ -68,7 +68,7 @@ export default function FloatInput({
       ) : null}
       <label
         className={cn(
-          "pointer-events-none absolute top-0 max-w-[calc(100%-1.5rem)] origin-left -translate-y-1/2 truncate rounded-sm bg-card px-1 text-muted-foreground text-xs transition-[translate,scale,color] duration-200 peer-placeholder-shown:translate-y-[calc(1.5rem-50%)] peer-placeholder-shown:scale-[1.16] peer-focus:-translate-y-1/2 peer-focus:scale-100 peer-focus:text-brand-ink peer-disabled:opacity-60 peer-aria-invalid:text-destructive motion-reduce:transition-none rtl:origin-right",
+          "pointer-events-none absolute top-0 max-w-[calc(100%-1.5rem)] origin-left -translate-y-1/2 truncate rounded-sm bg-card px-1 text-muted-foreground text-xs transition-[translate,scale,color] duration-200 peer-placeholder-shown:translate-y-[calc(var(--sui-control)/2-50%)] peer-placeholder-shown:scale-[1.16] peer-focus:-translate-y-1/2 peer-focus:scale-100 peer-focus:text-brand-ink peer-disabled:bg-muted peer-aria-invalid:text-destructive-ink motion-reduce:transition-none rtl:origin-right",
           icon ? "start-9 max-w-[calc(100%-3rem)]" : "start-2",
           labelClassName,
         )}

@@ -2,13 +2,13 @@
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cn } from "@repo/smoothui-utils";
-import { useReducedMotion } from "motion/react";
 import {
   type ComponentProps,
   createContext,
   useContext,
   useState,
 } from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 import {
   activeTabIndicatorStyle,
   composeIndicatorStyle,
@@ -54,18 +54,20 @@ const listStyles = (variant: TabsVariant) =>
     "relative flex min-w-0",
     variant === "underline" && "w-full gap-1 border-border border-b",
     variant === "pill" && "w-fit gap-1 rounded-full bg-foreground/10 p-1",
-    variant === "segment" && "w-full gap-0 rounded-lg bg-foreground/10 p-1"
+    variant === "segment" && "w-full gap-0 rounded-lg bg-foreground/10 p-1",
   );
 
 const tabStyles = (variant: TabsVariant) =>
   cn(
-    "relative z-10 inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 px-4 py-2.5 font-medium text-sm outline-none",
+    "relative z-10 inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 px-4 font-medium text-sm outline-none",
     "text-muted-foreground transition-colors hover:text-foreground",
     "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "data-disabled:pointer-events-none data-active:text-foreground data-disabled:text-muted-foreground",
-    variant === "underline" && "rounded-t-md",
+    variant === "underline"
+      ? "min-h-(--sui-control) rounded-t-md"
+      : "min-h-[calc(var(--sui-control)-0.5rem)] pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2",
     variant === "pill" && "rounded-full",
-    variant === "segment" && "min-w-0 flex-1 rounded-md"
+    variant === "segment" && "min-w-0 flex-1 rounded-md",
   );
 
 const indicatorStyles = (variant: TabsVariant, reduceMotion: boolean) =>
@@ -78,7 +80,7 @@ const indicatorStyles = (variant: TabsVariant, reduceMotion: boolean) =>
     variant === "pill" &&
       "rounded-full border border-foreground/15 bg-background shadow-sm dark:bg-foreground/15",
     variant === "segment" &&
-      "rounded-md border border-foreground/15 bg-background shadow-sm dark:bg-foreground/15"
+      "rounded-md border border-foreground/15 bg-background shadow-sm dark:bg-foreground/15",
   );
 
 /**
@@ -147,7 +149,7 @@ const TabsPanel = ({
   animated = false,
   ...props
 }: TabsPanelProps) => {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   return (
     <TabsPrimitive.Panel
       className={cn(
@@ -163,7 +165,7 @@ const TabsPanel = ({
           (shouldReduceMotion
             ? "data-starting-style:opacity-0"
             : "transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-starting-style:opacity-0"),
-        className
+        className,
       )}
       data-slot="tabs-panel"
       {...props}
@@ -173,7 +175,7 @@ const TabsPanel = ({
 
 const TabsIndicator = ({ className, style, ...props }: TabsIndicatorProps) => {
   const variant = useContext(TabsVariantContext);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const { box, ref } = useActiveTabIndicatorBox();
   const measured = activeTabIndicatorStyle(variant, box);
 

@@ -4,6 +4,7 @@ import AIPromptInput from "@repo/smoothui/components/ai-prompt-input";
 import AISuggestions, {
   type AISuggestion,
 } from "@repo/smoothui/components/ai-suggestions";
+import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { useState } from "react";
 
 const STARTERS: AISuggestion[] = [
@@ -42,13 +43,16 @@ const Example = () => {
         value={draft}
       />
 
-      <button
-        className="w-fit rounded-full border border-border px-3 py-1.5 text-muted-foreground text-xs transition-colors hover:text-foreground"
+      <SmoothButton
+        className="w-fit"
+        shape="pill"
+        size="xs"
+        variant="outline"
         onClick={() => setShowFollowUps((current) => !current)}
         type="button"
       >
         Swap the set
-      </button>
+      </SmoothButton>
     </div>
   );
 };

@@ -527,7 +527,7 @@ const stackPhotos = [
   .filter((person) => person !== undefined)
   .map((person) => ({
     ...person,
-    src: `${person.src}?tr=w-640,h-800,f-auto`,
+    src: person.src,
   }));
 
 function StudioLogo({
@@ -693,8 +693,8 @@ export function HeroStage() {
 
 function LandingView() {
   const heroUrl = LANDING_HERO_SCENE
-    ? sceneSrc(LANDING_HERO_SCENE.id, "w-1600")
-    : sceneSrc("terracotta-dunes", "w-1600");
+    ? sceneSrc(LANDING_HERO_SCENE.id)
+    : sceneSrc("terracotta-dunes");
 
   return (
     <div className="relative flex h-full min-h-[33rem] flex-col overflow-hidden bg-background sm:min-h-0">
@@ -1325,7 +1325,7 @@ function ExperimentView() {
         alt=""
         className="absolute inset-0 size-full scale-110 object-cover blur-xl hue-rotate-(--landing-art-hue)"
         height={900}
-        src={sceneSrc(EXPERIMENT_SCENE.id, "w-1400")}
+        src={sceneSrc(EXPERIMENT_SCENE.id)}
         width={1400}
       />
       <div className="absolute inset-0 bg-foreground/10" />

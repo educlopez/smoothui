@@ -6,7 +6,7 @@ import type {
   SwapToken,
 } from "@repo/smoothui/components/swap-panel";
 import SwapPanel from "@repo/smoothui/components/swap-panel";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const QUOTE_DELAY_MS = 900;
 const QUOTE_VALIDITY_MS = 20_000;
@@ -23,23 +23,34 @@ const LUMEN: SwapToken = {
   symbol: "LUMEN",
 };
 
+const mockQuote = (amount: number, from: SwapToken): SwapQuote => {
+  const rate = from === NEBU ? MOCK_RATE : 1 / MOCK_RATE;
+  return {
+    expiresAt: Date.now() + QUOTE_VALIDITY_MS,
+    fee: amount * 0.0002,
+    output: amount * rate,
+    priceImpact: 0.004,
+    rate,
+  };
+};
+
 export default function SwapPanelDemo() {
   const [amount, setAmount] = useState("100");
   const [status, setStatus] = useState<SwapStatus>("ready");
-  const [quote, setQuote] = useState<SwapQuote | undefined>({
-    expiresAt: Date.now() + QUOTE_VALIDITY_MS,
-    fee: 0.002,
-    output: 100 * MOCK_RATE,
-    priceImpact: 0.004,
-    rate: MOCK_RATE,
-  });
+  const [quote, setQuote] = useState<SwapQuote | undefined>(() =>
+    mockQuote(100, NEBU),
+  );
   const [error, setError] = useState<string | undefined>();
   const [tokens, setTokens] = useState({ from: NEBU, to: LUMEN });
 
-  const requestQuote = (nextAmount: string) => {
+  const pending = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(pending.current), []);
+
+  const requestQuote = (nextAmount: string, from = tokens.from) => {
+    clearTimeout(pending.current);
     setStatus("quoting");
     setError(undefined);
-    setTimeout(() => {
+    pending.current = setTimeout(() => {
       const parsed = Number.parseFloat(nextAmount);
       if (Number.isNaN(parsed) || parsed <= 0) {
         setStatus("error");
@@ -47,13 +58,7 @@ export default function SwapPanelDemo() {
         setQuote(undefined);
         return;
       }
-      setQuote({
-        expiresAt: Date.now() + QUOTE_VALIDITY_MS,
-        fee: parsed * 0.0002,
-        output: parsed * MOCK_RATE,
-        priceImpact: 0.004,
-        rate: MOCK_RATE,
-      });
+      setQuote(mockQuote(parsed, from));
       setStatus("ready");
     }, QUOTE_DELAY_MS);
   };
@@ -65,12 +70,17 @@ export default function SwapPanelDemo() {
 
   const handleFlip = () => {
     setTokens((prev) => ({ from: prev.to, to: prev.from }));
-    requestQuote(amount);
+    const parsed = Number.parseFloat(amount);
+    if (Number.isFinite(parsed) && parsed > 0) {
+      setQuote(mockQuote(parsed, tokens.to));
+    }
+    requestQuote(amount, tokens.to);
   };
 
   const handleSubmit = () => {
     setStatus("submitting");
-    setTimeout(() => setStatus("ready"), QUOTE_DELAY_MS);
+    clearTimeout(pending.current);
+    pending.current = setTimeout(() => setStatus("ready"), QUOTE_DELAY_MS);
   };
 
   return (

@@ -54,7 +54,7 @@ function PickerFace({
     (x) => 1 - Math.min(0.28, Math.abs(x) * 0.075),
   );
   const opacity = useTransform(offset, (x) =>
-    Math.max(0, 1 - Math.abs(x) ** 1.37 * 0.33),
+    Math.max(0, Math.min(1 - Math.abs(x) * 0.14, 3 - Math.abs(x))),
   );
   return (
     <motion.div

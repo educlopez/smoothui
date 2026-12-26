@@ -270,7 +270,7 @@ export function ComponentFilters() {
             value={query}
             onChange={(event) => setQuery(event.currentTarget.value)}
             placeholder="Search"
-            className="focus-ring state-transition h-10 w-full min-w-0 rounded-lg border border-input bg-card pr-2 pl-8 text-base text-foreground outline-none placeholder:text-muted-foreground md:h-9 md:text-sm"
+            className="focus-ring state-transition h-(--sui-control) w-full min-w-0 rounded-md border border-input bg-card pr-2 pl-8 text-base text-foreground shadow-xs outline-none placeholder:text-muted-foreground md:text-sm"
           />
         </label>
         <Popover>
@@ -281,7 +281,7 @@ export function ComponentFilters() {
                 chips.length ? `Filters, ${chips.length} active` : "Filters"
               }
               title="Filters"
-              className="focus-ring state-transition relative grid size-10 shrink-0 place-items-center rounded-lg border border-input bg-card text-muted-foreground outline-none hover:bg-muted hover:text-foreground data-[state=open]:bg-primary md:size-9"
+              className="focus-ring state-transition relative grid size-(--sui-control) shrink-0 place-items-center rounded-md border border-input bg-card text-muted-foreground shadow-xs outline-none hover:bg-muted hover:text-foreground data-[state=open]:bg-primary"
             >
               <IconSliders2Fill24 aria-hidden="true" size={16} />
               {chips.length > 0 && (
@@ -305,7 +305,7 @@ export function ComponentFilters() {
               type="button"
               aria-label={`Remove ${label} filter`}
               onClick={remove}
-              className="focus-ring state-transition flex min-h-10 items-center gap-1 rounded-lg bg-primary px-2 text-primary-foreground text-xs outline-none hover:bg-muted md:min-h-6"
+              className="focus-ring state-transition flex min-h-(--sui-control) items-center gap-1 rounded-md bg-primary px-2 text-primary-foreground text-xs outline-none hover:bg-muted"
             >
               {label}
               <IconXmarkFill24 aria-hidden="true" size={12} />

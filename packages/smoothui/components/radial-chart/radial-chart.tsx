@@ -7,6 +7,7 @@ import {
   ChartState,
   type ChartStatusProps,
   ChartSummary,
+  chartPointerExit,
   parseAspectRatio,
   useChartDimensions,
   useChartFormat,
@@ -159,6 +160,7 @@ function RadialChartRoot({
   className,
   style,
   children,
+  "aria-label": ariaLabel,
   ...props
 }: RadialChartProps) {
   const messages = useRadialMessages();
@@ -563,7 +565,7 @@ function RadialChartRoot({
   const svgChildren = elements.filter((el) => radialPartOf(el) === "svg");
   const centerChildren = elements.filter((el) => radialPartOf(el) === "center");
   const legendChildren = elements.filter((el) => radialPartOf(el) === "legend");
-  const label = props["aria-label"] ?? messages.chart;
+  const label = ariaLabel ?? messages.chart;
   const revealPath =
     fullCircle && revealProgress >= 1
       ? radialWedgePath(radius * 2, startAngle, startAngle + 360)
@@ -639,7 +641,7 @@ function RadialChartRoot({
                       fill="transparent"
                       onPointerMove={onPointerMove}
                       onPointerDown={onPointerMove}
-                      onPointerLeave={() => setHoveredIndex(null)}
+                      {...chartPointerExit(() => setHoveredIndex(null))}
                     />
                   )}
                 </svg>

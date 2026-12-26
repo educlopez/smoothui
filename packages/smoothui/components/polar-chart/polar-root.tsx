@@ -15,6 +15,7 @@ import {
   type ChartStatus,
   type ChartStatusProps,
   ChartSummary,
+  chartPointerExit,
   flattenChartChildren,
   nextIndexForKey,
   parseAspectRatio,
@@ -238,6 +239,7 @@ export function PolarFrame({
   style,
   children,
   messages: _messages,
+  "aria-label": ariaLabel,
   ...props
 }: Omit<React.ComponentProps<"div">, "onKeyDown" | "onPointerLeave"> &
   PolarA11yProps & {
@@ -269,7 +271,7 @@ export function PolarFrame({
   const after = elements.filter((el) => layerOf(el) === "after");
   const overlay = elements.filter((el) => layerOf(el) === "overlay");
   const svgChildren = elements.filter((el) => layerOf(el) === "svg");
-  const label = props["aria-label"] ?? messages.chart;
+  const label = ariaLabel ?? messages.chart;
   const reducedMotion = useReducedMotion() === true;
   return (
     <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
@@ -303,7 +305,8 @@ export function PolarFrame({
               aria-roledescription={interactive ? messages.chart : undefined}
               tabIndex={interactive && focusable ? 0 : undefined}
               onKeyDown={interactive ? onKeyDown : undefined}
-              onPointerLeave={interactive ? onPointerLeave : undefined}
+              onBlur={interactive ? onPointerLeave : undefined}
+              {...chartPointerExit(interactive ? onPointerLeave : undefined)}
               className={cn(
                 "absolute inset-0 rounded-md",
                 interactive && CHART_FOCUS_RING,

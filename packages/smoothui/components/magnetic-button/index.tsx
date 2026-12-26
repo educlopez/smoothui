@@ -8,7 +8,7 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const magneticButtonVariants = cva(
-  "focus-ring state-transition inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "focus-ring state-transition inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none disabled:ring-1 disabled:ring-foreground/20",
   {
     defaultVariants: {
       size: "default",
@@ -16,23 +16,23 @@ const magneticButtonVariants = cva(
     },
     variants: {
       size: {
-        default: "h-10 px-4 py-2",
-        icon: "h-10 w-10",
-        lg: "h-11 rounded-md px-8",
-        sm: "h-10 rounded-md px-3",
+        default: "h-(--sui-control) px-4",
+        icon: "size-(--sui-control)",
+        lg: "h-(--sui-control-lg) rounded-lg px-6",
+        sm: "relative h-(--sui-control-sm) rounded-md px-3 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2",
       },
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 disabled:hover:bg-primary",
+          "bg-primary text-primary-foreground shadow-(--sui-action-shadow) hover:not-disabled:bg-primary/90",
         destructive:
-          "bg-destructive text-destructive-fg hover:bg-destructive/90 disabled:hover:bg-destructive",
+          "bg-destructive text-destructive-fg shadow-(--sui-action-shadow) hover:not-disabled:bg-destructive/90",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground disabled:hover:bg-transparent disabled:hover:text-inherit",
-        link: "text-foreground underline-offset-4 hover:underline disabled:hover:no-underline",
+          "hover:not-disabled:bg-accent hover:not-disabled:text-accent-foreground",
+        link: "text-foreground underline-offset-4 hover:not-disabled:underline",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground disabled:hover:bg-background disabled:hover:text-inherit",
+          "border border-input bg-card shadow-(--sui-action-shadow) hover:not-disabled:bg-primary",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 disabled:hover:bg-secondary",
+          "bg-secondary text-secondary-foreground shadow-(--sui-action-shadow) hover:not-disabled:bg-secondary/80",
       },
     },
   },

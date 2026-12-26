@@ -30,8 +30,7 @@
     "pack:cli": "pnpm --filter smoothui-cli pack:release",
     "prepare": "husky",
     "verify:capture": "tsx scripts/verify-capture.ts",
-    "verify:cli-package": "pnpm --filter smoothui-cli verify:package -- --pack-json .release/cli-pack.json --artifact-dir .release/artifacts --source-package package.json",
-    "media:upload": "tsx scripts/upload-media.ts"
+    "verify:cli-package": "pnpm --filter smoothui-cli verify:package -- --pack-json .release/cli-pack.json --artifact-dir .release/artifacts --source-package package.json"
   },
   "devDependencies": {
     "@auto-it/first-time-contributor": "^11.3.6",

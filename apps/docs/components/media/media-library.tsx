@@ -31,6 +31,7 @@ function usageLink(demo: string) {
 }
 
 function AssetCard({ asset }: { asset: MediaAsset }) {
+  const sourceUrl = new URL(asset.src, "https://smoothui.dev").href;
   const [feedback, setFeedback] = useState("");
   const [copying, setCopying] = useState(false);
   const attempt = useRef(0);
@@ -86,11 +87,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
               }
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              src={
-                asset.src.includes("ik.imagekit.io")
-                  ? `${asset.src}?tr=w-640,f-auto`
-                  : asset.src
-              }
+              src={asset.src}
               unoptimized={asset.src.startsWith("https://")}
             />
             <span
@@ -160,7 +157,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
           <button
             className={actionClass}
             disabled={copying}
-            onClick={() => copy(asset.src, "Source URL")}
+            onClick={() => copy(sourceUrl, "Source URL")}
             type="button"
           >
             <Copy aria-hidden className="size-4" />
@@ -186,7 +183,7 @@ function AssetCard({ asset }: { asset: MediaAsset }) {
           </a>
         </div>
         <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-3">
-          <p className="select-all break-all font-mono text-xs">{asset.src}</p>
+          <p className="select-all break-all font-mono text-xs">{sourceUrl}</p>
           <p className="select-all break-all font-mono text-muted-foreground text-xs">
             {asset.code}
           </p>

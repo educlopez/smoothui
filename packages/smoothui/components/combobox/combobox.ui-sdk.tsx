@@ -95,7 +95,7 @@ export default function Combobox({
               setLabels((previous) => ({
                 ...previous,
                 ...Object.fromEntries(
-                  next.map((option) => [option.value, option.label])
+                  next.map((option) => [option.value, option.label]),
                 ),
               }));
             },
@@ -103,7 +103,7 @@ export default function Combobox({
               if (active) {
                 setResults([]);
               }
-            }
+            },
           )
           .finally(() => {
             if (active) {
@@ -111,7 +111,7 @@ export default function Combobox({
             }
           });
       },
-      query ? searchDebounce : 0
+      query ? searchDebounce : 0,
     );
     return () => {
       active = false;
@@ -122,7 +122,7 @@ export default function Combobox({
   const entries = onSearch ? results : (options ?? []);
   return (
     <Select
-      defaultValue={defaultValue}
+      defaultValue={defaultValue || undefined}
       disabled={disabled}
       filter={onSearch ? () => true : undefined}
       itemToLabel={(selected) =>
@@ -140,8 +140,8 @@ export default function Combobox({
         aria-label={ariaLabel}
         aria-labelledby={labelledBy}
         className={cn(
-          "state-transition focus-ring flex min-h-11 w-full items-center justify-between gap-2 rounded-md border border-input bg-card px-3 text-base outline-none md:text-sm",
-          className
+          "state-transition focus-ring flex h-(--sui-control) w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-card px-3 text-sm shadow-xs outline-none hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-muted-foreground",
+          className,
         )}
       >
         <SelectValue className="truncate" />
@@ -149,14 +149,14 @@ export default function Combobox({
       </SelectTrigger>
       <SelectContent
         className={cn(
-          "overlay-surface z-50 w-(--anchor-width) max-w-[calc(100vw-1rem)] rounded-lg border border-border bg-popover p-1.5 text-popover-foreground",
-          contentClassName
+          "overlay-surface z-50 w-(--anchor-width) max-w-[calc(100vw-1rem)] rounded-(--sui-panel-radius) border border-border bg-popover p-1.5 text-popover-foreground",
+          contentClassName,
         )}
         sideOffset={6}
       >
         <SelectInput
           aria-label={searchPlaceholder}
-          className="focus-ring h-10 w-full rounded-md bg-muted px-3 text-base outline-none md:text-sm"
+          className="focus-ring h-10 w-full rounded-md bg-muted px-3 text-base outline-none md:pointer-fine:text-sm"
           placeholder={searchPlaceholder}
         />
         {loading ? (
@@ -164,12 +164,14 @@ export default function Combobox({
             Loading options…
           </p>
         ) : (
-          <SelectEmpty className="px-3 py-2 text-sm">{emptyText}</SelectEmpty>
+          <SelectEmpty className="px-3 py-2 text-sm empty:hidden">
+            {emptyText}
+          </SelectEmpty>
         )}
         <SelectList className="max-h-60 overflow-y-auto overscroll-contain">
           {entries.map((option) => (
             <SelectItem
-              className="flex min-h-10 items-center justify-between rounded-sm px-3 text-sm data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:opacity-50"
+              className="flex min-h-(--sui-control) pointer-coarse:min-h-(--sui-control-lg) items-center justify-between rounded-sm px-3 text-sm data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:opacity-50"
               disabled={option.disabled}
               key={option.value}
               label={option.label}

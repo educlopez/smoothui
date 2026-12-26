@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "@repo/badge": "workspace:*",
     "@repo/smooth-button": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

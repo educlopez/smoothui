@@ -13,6 +13,7 @@ import {
   type ChartPatternPreset,
   type ChartStatusProps,
   chartColorVar,
+  chartPointerExit,
   chartRoleOf,
   parseAspectRatio,
   sequentialColor,
@@ -639,7 +640,9 @@ function HeatmapChartPlot({
         svg={
           <g
             transform={`translate(${margin.left},${margin.top})`}
-            onPointerLeave={interactive ? () => setActive(null) : undefined}
+            {...chartPointerExit(
+              interactive ? () => setActive(null) : undefined,
+            )}
           >
             <defs>
               {levelStyles?.map((style, level) =>

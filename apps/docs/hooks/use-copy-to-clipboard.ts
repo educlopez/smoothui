@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function useCopyToClipboard({
   timeout = 2000,
@@ -9,34 +9,36 @@ export function useCopyToClipboard({
   timeout?: number;
   onCopy?: () => void;
 } = {}) {
-  const [isCopied, setIsCopied] = useState(false);
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const copyToClipboard = (value: string) => {
-    if (typeof window === "undefined" || !navigator.clipboard.writeText) {
+  const copyToClipboard = async (value: string) => {
+    if (!value || typeof window === "undefined") {
       return;
     }
-
-    if (!value) {
-      return;
+    let success = false;
+    try {
+      await navigator.clipboard.writeText(value);
+      success = true;
+    } catch {
+      // The API is unavailable in insecure contexts and can reject permission.
     }
-
-    navigator.clipboard.writeText(value).then(
-      () => {
-        setIsCopied(true);
-
-        if (onCopy) {
-          onCopy();
-        }
-
-        setTimeout(() => {
-          setIsCopied(false);
-        }, timeout);
-      },
-      (error) => {
-        console.error(error);
-      }
-    );
+    setResult(success ? "copied" : "failed");
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setResult(null), timeout);
+    if (success) {
+      onCopy?.();
+    }
   };
 
-  return { copyToClipboard, isCopied };
+  const messages = {
+    copied: "Copied to clipboard",
+    failed: "Could not copy. Check clipboard permissions.",
+  };
+  return {
+    copyToClipboard,
+    isCopied: result === "copied",
+    status: result ? messages[result] : "",
+  };
 }

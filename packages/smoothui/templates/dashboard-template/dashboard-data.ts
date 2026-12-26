@@ -1,3 +1,4 @@
+import { getAvatarUrl } from "@smoothui/data";
 import { type Person, somePeople } from "@smoothui/data/people";
 import { landscapes } from "@smoothui/data/scenes";
 
@@ -40,22 +41,18 @@ export const WORKSPACE = {
   plan: "Growth plan",
 } as const;
 
-const avatar = (person: Person, size = 64) =>
-  `${person.avatar}?tr=w-${size},h-${size},f-auto`;
+const avatar = (person: Person, size = 64) => getAvatarUrl(person.avatar, size);
 
 // One viewer, fifteen customers, two teammates: no face appears twice.
 const [VIEWER_PERSON, ...CAST] = somePeople(18, 2);
 
-/**
- * The landscape on the sidebar announcement. The photos live on smoothui.dev,
- * so the URL is absolute and keeps working after you install the template.
- */
+// The registry supplies an absolute URL when it packages the scene collection.
 const ANNOUNCEMENT_SCENE =
   landscapes.find((scene) => scene.id === "alpine-dawn") ?? landscapes[0];
 
 export const ANNOUNCEMENT = {
   alt: ANNOUNCEMENT_SCENE.alt,
-  photo: `https://smoothui.dev${ANNOUNCEMENT_SCENE.src}`,
+  photo: ANNOUNCEMENT_SCENE.src,
 };
 
 export interface Viewer {

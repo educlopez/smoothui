@@ -5,6 +5,10 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId, useState } from "react";
 
+// shadcn rewrites a JSX asChild attribute to render in Base projects.
+// SmoothButton composes links via asChild in all three editions.
+export const linkButtonProps = { asChild: true };
+
 const actionItems = [
   { href: "#login", id: "login", name: "Login", variant: "ghost" },
   { href: "#signup", id: "signup", name: "Sign Up", variant: undefined },
@@ -44,7 +48,12 @@ export const HeroHeader = () => {
   // sit in the bar; on mobile they live inside the menu panel.
   const renderActions = (onNavigate?: () => void) =>
     actionItems.map((action) => (
-      <SmoothButton asChild key={action.id} size="sm" variant={action.variant}>
+      <SmoothButton
+        {...linkButtonProps}
+        key={action.id}
+        size="sm"
+        variant={action.variant}
+      >
         <a href={action.href} onClick={onNavigate}>
           <span>{action.name}</span>
         </a>
@@ -159,7 +168,11 @@ export const HeroHeader = () => {
                   <ul className="flex gap-1">
                     {menuItems.map((item) => (
                       <li key={item.id}>
-                        <SmoothButton asChild size="sm" variant="ghost">
+                        <SmoothButton
+                          {...linkButtonProps}
+                          size="sm"
+                          variant="ghost"
+                        >
                           <a className="text-base" href={item.href}>
                             <span>{item.name}</span>
                           </a>

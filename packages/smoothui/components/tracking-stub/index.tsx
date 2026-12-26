@@ -187,7 +187,7 @@ export default function TrackingStub({
     release(
       g.delta,
       g.loose,
-      Boolean(g.loose || (!cancelled && peel(g.delta).progress >= THRESHOLD)),
+      !cancelled && Boolean(g.loose || peel(g.delta).progress >= THRESHOLD),
       cancelled ? REST : releaseVelocity(g.samples, performance.now()),
     );
   }

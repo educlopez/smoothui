@@ -1,11 +1,35 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { mediaCatalog } from "../apps/docs/lib/media-catalog";
+import { founder, getAvatarUrl } from "../packages/data";
+import { appIcons } from "../packages/data/app-icons";
 import { castAnimals, castPeople } from "../packages/data/cast";
 import { productImages } from "../packages/data/products";
 import { landscapes, sceneById } from "../packages/data/scenes";
 
 describe("curated media catalog", () => {
+  it("serves the cast, avatar crops and application icons from the docs", () => {
+    const sources = [
+      founder.avatar,
+      ...[...castPeople, ...castAnimals, ...appIcons].map(({ src }) => src),
+      ...castPeople.map(({ src }) => getAvatarUrl(src)),
+    ];
+    expect(new Set(sources).size).toBe(sources.length);
+    for (const src of sources) {
+      expect(src.startsWith("/examples/")).toBe(true);
+      const bytes = readFileSync(`apps/docs/public${src}`);
+      if (src.endsWith(".png")) {
+        expect(bytes.subarray(1, 4).toString()).toBe("PNG");
+      } else {
+        expect(bytes.subarray(8, 12).toString()).toBe("WEBP");
+      }
+    }
+    const portrait = castPeople[0].src;
+    expect(getAvatarUrl(portrait, 400)).toBe(portrait);
+    const custom = "https://example.com/examples/people/me.webp?size=80";
+    expect(getAvatarUrl(custom)).toBe(custom);
+  });
+
   it("only exposes unique canonical images, never compatibility aliases", () => {
     expect(new Set(mediaCatalog.map((asset) => asset.id)).size).toBe(
       mediaCatalog.length,

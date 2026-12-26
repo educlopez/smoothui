@@ -11,23 +11,23 @@ export const smoothuiLight: ThemeRegistration = {
     "editor.foreground": "#4c4f69",
     "editor.lineHighlightBackground": "#f5f5f5",
     "editor.selectionBackground": "#e87aa433",
-    "editorLineNumber.activeForeground": "#e87aa4",
-    "editorLineNumber.foreground": "#9ca0b0",
+    "editorLineNumber.activeForeground": "#b0396b",
+    "editorLineNumber.foreground": "#65697b",
   },
   displayName: "SmoothUI Light",
   name: "smoothui-light",
   semanticHighlighting: true,
   semanticTokenColors: {
-    boolean: "#df8e1d",
-    "class:python": "#7287fd",
-    "class.builtin:python": "#8839ef",
-    enumMember: "#df8e1d",
-    "function.decorator:python": "#e87aa4",
-    heading: "#e87aa4",
-    number: "#df8e1d",
-    selfKeyword: "#8839ef",
-    "type.defaultLibrary:go": "#8839ef",
-    "variable.defaultLibrary": "#d66b96",
+    boolean: "#925705",
+    "class:python": "#475cca",
+    "class.builtin:python": "#8036dd",
+    enumMember: "#925705",
+    "function.decorator:python": "#b0396b",
+    heading: "#b0396b",
+    number: "#925705",
+    selfKeyword: "#8036dd",
+    "type.defaultLibrary:go": "#8036dd",
+    "variable.defaultLibrary": "#ab3a69",
   },
   tokenColors: [
     // Base text and variables
@@ -43,22 +43,22 @@ export const smoothuiLight: ThemeRegistration = {
     // Punctuation
     {
       scope: "punctuation",
-      settings: { foreground: "#7c7f93" },
+      settings: { foreground: "#63677a" },
     },
     // Comments
     {
       scope: ["comment", "punctuation.definition.comment"],
-      settings: { fontStyle: "italic", foreground: "#9ca0b0" },
+      settings: { fontStyle: "italic", foreground: "#65697b" },
     },
     // Strings - SmoothUI brand pink
     {
       scope: ["string", "punctuation.definition.string"],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     // Escape characters - lavender
     {
       scope: "constant.character.escape",
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     // Numbers and constants - orange/peach
     {
@@ -72,7 +72,7 @@ export const smoothuiLight: ThemeRegistration = {
         "keyword.other.unit.user-defined",
         "keyword.other.unit.suffix.floating-point",
       ],
-      settings: { foreground: "#df8e1d" },
+      settings: { foreground: "#925705" },
     },
     // Keywords - purple
     {
@@ -86,12 +86,12 @@ export const smoothuiLight: ThemeRegistration = {
         "storage.modifier",
         "punctuation.definition.keyword",
       ],
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // Documentation tags - purple
     {
       scope: "entity.name.tag.documentation",
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // Operators - sky blue
     {
@@ -103,7 +103,7 @@ export const smoothuiLight: ThemeRegistration = {
         "punctuation.definition.tag",
         "punctuation.separator.key-value",
       ],
-      settings: { foreground: "#04a5e5" },
+      settings: { foreground: "#006e99" },
     },
     // Functions - soft blue
     {
@@ -114,7 +114,7 @@ export const smoothuiLight: ThemeRegistration = {
         "support.function.misc",
         "variable.function",
       ],
-      settings: { fontStyle: "italic", foreground: "#1e66f5" },
+      settings: { fontStyle: "italic", foreground: "#1c5cd9" },
     },
     // Classes and structs - lavender
     {
@@ -125,12 +125,12 @@ export const smoothuiLight: ThemeRegistration = {
         "meta.function-call.constructor",
         "entity.name.struct",
       ],
-      settings: { fontStyle: "italic", foreground: "#7287fd" },
+      settings: { fontStyle: "italic", foreground: "#475cca" },
     },
     // Enums
     {
       scope: "entity.name.enum",
-      settings: { fontStyle: "italic", foreground: "#7287fd" },
+      settings: { fontStyle: "italic", foreground: "#475cca" },
     },
     // Enum members - orange
     {
@@ -138,12 +138,12 @@ export const smoothuiLight: ThemeRegistration = {
         "meta.enum variable.other.readwrite",
         "variable.other.enummember",
       ],
-      settings: { foreground: "#df8e1d" },
+      settings: { foreground: "#925705" },
     },
     // Object properties - teal
     {
       scope: "meta.property.object",
-      settings: { foreground: "#179299" },
+      settings: { foreground: "#116e73" },
     },
     // Types - lavender
     {
@@ -153,7 +153,7 @@ export const smoothuiLight: ThemeRegistration = {
         "support.type",
         "entity.name.type",
       ],
-      settings: { fontStyle: "italic", foreground: "#7287fd" },
+      settings: { fontStyle: "italic", foreground: "#475cca" },
     },
     // Decorators and annotations - pink
     {
@@ -164,37 +164,37 @@ export const smoothuiLight: ThemeRegistration = {
         "meta.decorator",
         "punctuation.decorator",
       ],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     // Parameters - darker pink/rose
     {
       scope: ["variable.parameter", "meta.function.parameters"],
-      settings: { fontStyle: "italic", foreground: "#d66b96" },
+      settings: { fontStyle: "italic", foreground: "#ab3a69" },
     },
     // Built-in constants and functions - purple
     {
       scope: ["constant.language", "support.function.builtin"],
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // Attribute documentation
     {
       scope: "entity.other.attribute-name.documentation",
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // Directives - lavender
     {
       scope: ["keyword.control.directive", "punctuation.definition.directive"],
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     // Type parameters - sky blue
     {
       scope: "punctuation.definition.typeparameters",
-      settings: { foreground: "#04a5e5" },
+      settings: { foreground: "#006e99" },
     },
     // Namespaces - lavender
     {
       scope: "entity.name.namespace",
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     // CSS properties - blue
     {
@@ -202,7 +202,7 @@ export const smoothuiLight: ThemeRegistration = {
         "support.type.property-name.css",
         "support.type.property-name.less",
       ],
-      settings: { foreground: "#1e66f5" },
+      settings: { foreground: "#1c5cd9" },
     },
     // this keyword - purple
     {
@@ -210,7 +210,7 @@ export const smoothuiLight: ThemeRegistration = {
         "variable.language.this",
         "variable.language.this punctuation.definition.variable",
       ],
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // Object property
     {
@@ -230,7 +230,7 @@ export const smoothuiLight: ThemeRegistration = {
     // HTML tags - blue
     {
       scope: ["entity.name.tag"],
-      settings: { foreground: "#1e66f5" },
+      settings: { foreground: "#1c5cd9" },
     },
     // HTML entities - purple
     {
@@ -240,12 +240,12 @@ export const smoothuiLight: ThemeRegistration = {
         "constant.character.entity.xml",
         "constant.character.entity.xml punctuation",
       ],
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // HTML/JSX attributes - lavender
     {
       scope: ["entity.other.attribute-name"],
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     // JSX/Vue components - pink
     {
@@ -255,12 +255,12 @@ export const smoothuiLight: ThemeRegistration = {
         "support.class.component.tsx",
         "support.class.component.vue",
       ],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     // Java/TS annotations - pink
     {
       scope: ["punctuation.definition.annotation", "storage.type.annotation"],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     // JS/TS constants
     {
@@ -278,7 +278,7 @@ export const smoothuiLight: ThemeRegistration = {
         "variable.other.jsdoc",
         "comment.block.documentation variable.other",
       ],
-      settings: { foreground: "#d66b96" },
+      settings: { foreground: "#ab3a69" },
     },
     // null/undefined - purple
     {
@@ -289,12 +289,12 @@ export const smoothuiLight: ThemeRegistration = {
         "constant.language.undefined.ts",
         "support.type.builtin.ts",
       ],
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // Generic type parameter - lavender
     {
       scope: "variable.parameter.generic",
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     // Arrow functions - orange
     {
@@ -302,12 +302,12 @@ export const smoothuiLight: ThemeRegistration = {
         "keyword.declaration.function.arrow.js",
         "storage.type.function.arrow.ts",
       ],
-      settings: { foreground: "#df8e1d" },
+      settings: { foreground: "#925705" },
     },
     // TypeScript decorator - blue italic
     {
       scope: "punctuation.decorator.ts",
-      settings: { fontStyle: "italic", foreground: "#1e66f5" },
+      settings: { fontStyle: "italic", foreground: "#1c5cd9" },
     },
     // Expression keywords - purple
     {
@@ -323,7 +323,7 @@ export const smoothuiLight: ThemeRegistration = {
         "keyword.operator.expression.of.ts",
         "keyword.operator.expression.typeof.ts",
       ],
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // Python self - purple
     {
@@ -331,7 +331,7 @@ export const smoothuiLight: ThemeRegistration = {
         "variable.parameter.function.language.special.self.python",
         "variable.language.special.self.python",
       ],
-      settings: { fontStyle: "italic", foreground: "#8839ef" },
+      settings: { fontStyle: "italic", foreground: "#8036dd" },
     },
     // Python decorators - sky blue
     {
@@ -339,12 +339,12 @@ export const smoothuiLight: ThemeRegistration = {
         "support.token.decorator.python",
         "meta.function.decorator.identifier.python",
       ],
-      settings: { foreground: "#04a5e5" },
+      settings: { foreground: "#006e99" },
     },
     // Python function calls - blue
     {
       scope: ["meta.function-call.python"],
-      settings: { foreground: "#1e66f5" },
+      settings: { foreground: "#1c5cd9" },
     },
     // Python decorator names - pink
     {
@@ -352,12 +352,12 @@ export const smoothuiLight: ThemeRegistration = {
         "entity.name.function.decorator.python",
         "punctuation.definition.decorator.python",
       ],
-      settings: { fontStyle: "italic", foreground: "#e87aa4" },
+      settings: { fontStyle: "italic", foreground: "#b0396b" },
     },
     // Python format placeholders - lavender
     {
       scope: "constant.character.format.placeholder.other.python",
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     // Python exceptions and builtins - orange
     {
@@ -365,7 +365,7 @@ export const smoothuiLight: ThemeRegistration = {
         "support.type.exception.python",
         "support.function.builtin.python",
       ],
-      settings: { foreground: "#df8e1d" },
+      settings: { foreground: "#925705" },
     },
     // Markdown headings
     {
@@ -375,7 +375,7 @@ export const smoothuiLight: ThemeRegistration = {
         "markup.heading.atx.1.mdx",
         "markup.heading.atx.1.mdx punctuation.definition.heading.mdx",
       ],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     {
       scope: [
@@ -384,7 +384,7 @@ export const smoothuiLight: ThemeRegistration = {
         "markup.heading.atx.2.mdx",
         "markup.heading.atx.2.mdx punctuation.definition.heading.mdx",
       ],
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     {
       scope: [
@@ -393,7 +393,7 @@ export const smoothuiLight: ThemeRegistration = {
         "markup.heading.atx.3.mdx",
         "markup.heading.atx.3.mdx punctuation.definition.heading.mdx",
       ],
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     {
       scope: [
@@ -402,7 +402,7 @@ export const smoothuiLight: ThemeRegistration = {
         "markup.heading.atx.4.mdx",
         "markup.heading.atx.4.mdx punctuation.definition.heading.mdx",
       ],
-      settings: { foreground: "#1e66f5" },
+      settings: { foreground: "#1c5cd9" },
     },
     {
       scope: [
@@ -411,7 +411,7 @@ export const smoothuiLight: ThemeRegistration = {
         "markup.heading.atx.5.mdx",
         "markup.heading.atx.5.mdx punctuation.definition.heading.mdx",
       ],
-      settings: { foreground: "#04a5e5" },
+      settings: { foreground: "#006e99" },
     },
     {
       scope: [
@@ -420,17 +420,17 @@ export const smoothuiLight: ThemeRegistration = {
         "markup.heading.atx.6.mdx",
         "markup.heading.atx.6.mdx punctuation.definition.heading.mdx",
       ],
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     // Markdown bold - pink
     {
       scope: "markup.bold",
-      settings: { fontStyle: "bold", foreground: "#e87aa4" },
+      settings: { fontStyle: "bold", foreground: "#b0396b" },
     },
     // Markdown italic - pink
     {
       scope: "markup.italic",
-      settings: { fontStyle: "italic", foreground: "#e87aa4" },
+      settings: { fontStyle: "italic", foreground: "#b0396b" },
     },
     // Markdown strikethrough
     {
@@ -440,7 +440,7 @@ export const smoothuiLight: ThemeRegistration = {
     // Markdown links - blue
     {
       scope: ["punctuation.definition.link", "markup.underline.link"],
-      settings: { foreground: "#1e66f5" },
+      settings: { foreground: "#1c5cd9" },
     },
     // Markdown link text - lavender
     {
@@ -451,7 +451,7 @@ export const smoothuiLight: ThemeRegistration = {
         "punctuation.definition.constant.markdown",
         "constant.other.reference.link.markdown",
       ],
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     // Markdown raw/code - pink
     {
@@ -460,12 +460,12 @@ export const smoothuiLight: ThemeRegistration = {
         "markup.inline.raw.string.markdown",
         "markup.raw.block.markdown",
       ],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     // Markdown code block language - sky
     {
       scope: "fenced_code.block.language",
-      settings: { foreground: "#04a5e5" },
+      settings: { foreground: "#006e99" },
     },
     // Markdown code block punctuation
     {
@@ -473,17 +473,17 @@ export const smoothuiLight: ThemeRegistration = {
         "markup.fenced_code.block punctuation.definition",
         "markup.raw support.asciidoc",
       ],
-      settings: { foreground: "#7c7f93" },
+      settings: { foreground: "#63677a" },
     },
     // Markdown quotes - pink
     {
       scope: ["markup.quote", "punctuation.definition.quote.begin"],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     // Markdown separator - teal
     {
       scope: "meta.separator.markdown",
-      settings: { foreground: "#179299" },
+      settings: { foreground: "#116e73" },
     },
     // Markdown list bullets - teal
     {
@@ -491,12 +491,12 @@ export const smoothuiLight: ThemeRegistration = {
         "punctuation.definition.list.begin.markdown",
         "markup.list.bullet",
       ],
-      settings: { foreground: "#179299" },
+      settings: { foreground: "#116e73" },
     },
     // Diff colors
     {
       scope: "markup.changed.diff",
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     {
       scope: [
@@ -505,11 +505,11 @@ export const smoothuiLight: ThemeRegistration = {
         "punctuation.definition.from-file.diff",
         "punctuation.definition.to-file.diff",
       ],
-      settings: { foreground: "#1e66f5" },
+      settings: { foreground: "#1c5cd9" },
     },
     {
       scope: "markup.inserted.diff",
-      settings: { foreground: "#04a5e5" },
+      settings: { foreground: "#006e99" },
     },
     {
       scope: "markup.deleted.diff",
@@ -527,12 +527,12 @@ export const smoothuiLight: ThemeRegistration = {
         "punctuation.support.type.property-name.yaml",
         "support.type.property-name.yaml",
       ],
-      settings: { foreground: "#1e66f5" },
+      settings: { foreground: "#1c5cd9" },
     },
     // JSON/YAML constants - peach
     {
       scope: ["constant.language.json", "constant.language.yaml"],
-      settings: { foreground: "#f5a97f" },
+      settings: { foreground: "#a44b20" },
     },
     // Shell shebang - pink
     {
@@ -542,7 +542,7 @@ export const smoothuiLight: ThemeRegistration = {
         "punctuation.definition.comment.shebang.shell",
         "meta.shebang.shell",
       ],
-      settings: { fontStyle: "italic", foreground: "#e87aa4" },
+      settings: { fontStyle: "italic", foreground: "#b0396b" },
     },
     // Rust storage types - pink
     {
@@ -559,12 +559,12 @@ export const smoothuiLight: ThemeRegistration = {
         "storage.type.function.rust",
         "storage.type.type.rust",
       ],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     // Rust numeric types - pink
     {
       scope: "entity.name.type.numeric.rust",
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     // Rust macros - blue
     {
@@ -573,17 +573,17 @@ export const smoothuiLight: ThemeRegistration = {
         "meta.macro.rust support.function.rust",
         "entity.name.function.macro.rust",
       ],
-      settings: { fontStyle: "italic", foreground: "#1e66f5" },
+      settings: { fontStyle: "italic", foreground: "#1c5cd9" },
     },
     // Rust lifetimes - blue
     {
       scope: ["storage.modifier.lifetime.rust", "entity.name.type.lifetime"],
-      settings: { fontStyle: "italic", foreground: "#1e66f5" },
+      settings: { fontStyle: "italic", foreground: "#1c5cd9" },
     },
     // Rust self - purple
     {
       scope: "variable.language.self.rust",
-      settings: { foreground: "#8839ef" },
+      settings: { foreground: "#8036dd" },
     },
     // Regex
     {
@@ -591,11 +591,11 @@ export const smoothuiLight: ThemeRegistration = {
         "string.regexp punctuation.definition.string.begin",
         "string.regexp punctuation.definition.string.end",
       ],
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     {
       scope: "keyword.control.anchor.regexp",
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     {
       scope: "string.regexp.ts",
@@ -606,23 +606,23 @@ export const smoothuiLight: ThemeRegistration = {
         "punctuation.definition.group.regexp",
         "keyword.other.back-reference.regexp",
       ],
-      settings: { foreground: "#1e66f5" },
+      settings: { foreground: "#1c5cd9" },
     },
     {
       scope: "punctuation.definition.character-class.regexp",
-      settings: { foreground: "#7287fd" },
+      settings: { foreground: "#475cca" },
     },
     {
       scope: "constant.other.character-class.regexp",
-      settings: { foreground: "#e87aa4" },
+      settings: { foreground: "#b0396b" },
     },
     {
       scope: "keyword.operator.quantifier.regexp",
-      settings: { foreground: "#179299" },
+      settings: { foreground: "#116e73" },
     },
     {
       scope: "constant.character.numeric.regexp",
-      settings: { foreground: "#179299" },
+      settings: { foreground: "#116e73" },
     },
   ],
   type: "light",

@@ -67,7 +67,7 @@ export default function RippleMark({
       {...props}
       type="button"
       className={cn(
-        "focus-ring grid aspect-[1.8] w-full max-w-2xl place-items-center overflow-hidden rounded-2xl bg-muted text-foreground outline-none",
+        "focus-ring grid aspect-[1.8] w-full max-w-2xl cursor-pointer place-items-center overflow-hidden rounded-2xl bg-muted text-foreground outline-none disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       aria-label={`Replay ${label}`}

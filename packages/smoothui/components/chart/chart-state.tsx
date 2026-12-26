@@ -30,7 +30,8 @@ const BAR_SHAPES = [
   { height: "h-2/3", id: "g" },
 ];
 const GRID_CELLS = Array.from({ length: 48 }, (_, i) => `cell-${i}`);
-const SKELETON = "animate-pulse rounded-md bg-muted motion-reduce:animate-none";
+const SKELETON =
+  "animate-pulse rounded-md bg-foreground/10 motion-reduce:animate-none";
 
 /** Shapes only, like the plot they stand in for. No text: the live region carries the words. */
 function ChartSkeleton({ shape }: { shape: ChartSkeletonShape }) {
@@ -43,12 +44,9 @@ function ChartSkeleton({ shape }: { shape: ChartSkeletonShape }) {
   }
   if (shape === "grid") {
     return (
-      <div className="grid h-full w-full grid-cols-12 gap-1 p-2">
+      <div className="grid h-full w-full grid-cols-12 grid-rows-4 gap-1 p-2">
         {GRID_CELLS.map((id) => (
-          <div
-            className={cn(SKELETON, "aspect-square w-full rounded-sm")}
-            key={id}
-          />
+          <div className={cn(SKELETON, "min-h-0 rounded-sm")} key={id} />
         ))}
       </div>
     );
@@ -70,7 +68,7 @@ function ChartSkeleton({ shape }: { shape: ChartSkeletonShape }) {
       <div className="flex h-full w-full flex-col justify-between gap-3 px-2 pt-2 pb-6">
         <svg
           aria-hidden="true"
-          className="h-full w-full animate-pulse text-muted motion-reduce:animate-none"
+          className="h-full w-full animate-pulse text-foreground/10 motion-reduce:animate-none"
           preserveAspectRatio="none"
           viewBox="0 0 100 40"
         >

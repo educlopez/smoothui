@@ -138,22 +138,26 @@ React Router v7 projects include `vite-tsconfig-paths{:ts}` by default, which re
 
 ## Installing SmoothUI Components
 
+If you don't have a `components.json` yet, run `npx shadcn@latest init` first. The examples use the generated theme and `cn` helper.
+
 ### Using the SmoothUI CLI
 
 <PackageManagerTabs
-  pnpm="pnpm dlx smoothui-cli@latest add siri-orb"
-  npm="npx smoothui-cli@latest add siri-orb"
-  yarn="yarn dlx smoothui-cli@latest add siri-orb"
-  bun="bunx smoothui-cli@latest add siri-orb"
+  pnpm="pnpm dlx smoothui-cli@latest add siri-orb magnetic-button"
+  npm="npx smoothui-cli@latest add siri-orb magnetic-button"
+  yarn="yarn dlx smoothui-cli@latest add siri-orb magnetic-button"
+  bun="bunx smoothui-cli@latest add siri-orb magnetic-button"
 />
+
+With the SmoothUI CLI, [import the generated tokens](/docs/guides/installation#load-the-design-tokens) in your Tailwind stylesheet.
 
 ### Using the shadcn CLI
 
 <PackageManagerTabs
-  pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb"
-  npm="npx shadcn@latest add @smoothui/siri-orb"
-  yarn="yarn dlx shadcn@latest add @smoothui/siri-orb"
-  bun="bunx shadcn@latest add @smoothui/siri-orb"
+  pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  npm="npx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  yarn="yarn dlx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
+  bun="bunx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button"
 />
 
 <FeatureCard title="shadcn Configuration" variant="info">
@@ -206,7 +210,7 @@ export default ClientOnly;
 
 ```tsx title="app/routes/home.tsx"
 import ClientOnly from "@/components/client-only";
-import { SiriOrb } from "@/components/smoothui/ui/SiriOrb";
+import SiriOrb from "@/components/smoothui/siri-orb";
 
 const Home = () => {
   return (
@@ -232,8 +236,8 @@ Here is a complete example of using SmoothUI components in a Remix / React Route
 </BodyText>
 
 ```tsx title="app/routes/home.tsx"
-import { SiriOrb } from "@/components/smoothui/ui/SiriOrb";
-import { MagneticButton } from "@/components/smoothui/ui/MagneticButton";
+import SiriOrb from "@/components/smoothui/siri-orb";
+import MagneticButton from "@/components/smoothui/magnetic-button";
 
 const Home = () => {
   return (

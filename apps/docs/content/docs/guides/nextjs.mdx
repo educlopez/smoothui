@@ -120,22 +120,26 @@ Follow the prompts to configure your project. This sets up `components.json` and
 
 ## Installing SmoothUI Components
 
+If you don't have a `components.json` yet, run `npx shadcn@latest init` first. The examples use the generated theme and `cn` helper.
+
 ### Using the SmoothUI CLI
 
 <PackageManagerTabs
-  pnpm="pnpm dlx smoothui-cli@latest add siri-orb"
-  npm="npx smoothui-cli@latest add siri-orb"
-  yarn="yarn dlx smoothui-cli@latest add siri-orb"
-  bun="bunx smoothui-cli@latest add siri-orb"
+  pnpm="pnpm dlx smoothui-cli@latest add siri-orb magnetic-button tabs"
+  npm="npx smoothui-cli@latest add siri-orb magnetic-button tabs"
+  yarn="yarn dlx smoothui-cli@latest add siri-orb magnetic-button tabs"
+  bun="bunx smoothui-cli@latest add siri-orb magnetic-button tabs"
 />
+
+With the SmoothUI CLI, [import the generated tokens](/docs/guides/installation#load-the-design-tokens) in your Tailwind stylesheet.
 
 ### Using the shadcn CLI
 
 <PackageManagerTabs
-  pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb"
-  npm="npx shadcn@latest add @smoothui/siri-orb"
-  yarn="yarn dlx shadcn@latest add @smoothui/siri-orb"
-  bun="bunx shadcn@latest add @smoothui/siri-orb"
+  pnpm="pnpm dlx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button @smoothui/tabs"
+  npm="npx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button @smoothui/tabs"
+  yarn="yarn dlx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button @smoothui/tabs"
+  bun="bunx shadcn@latest add @smoothui/siri-orb @smoothui/magnetic-button @smoothui/tabs"
 />
 
 <FeatureCard title="No Extra Configuration" variant="info">
@@ -160,8 +164,8 @@ Next.js App Router uses React Server Components by default. SmoothUI components 
 ### Example: Server Component with SmoothUI
 
 ```tsx title="app/page.tsx"
-import { SiriOrb } from "@/components/smoothui/ui/SiriOrb";
-import { MagneticButton } from "@/components/smoothui/ui/MagneticButton";
+import SiriOrb from "@/components/smoothui/siri-orb";
+import MagneticButton from "@/components/smoothui/magnetic-button";
 
 // This is a Server Component — SmoothUI components hydrate on the client
 export default function Home() {
@@ -178,14 +182,15 @@ export default function Home() {
 ### Example: Passing Server Component Children
 
 ```tsx title="app/page.tsx"
-import { ExpandableCards } from "@/components/smoothui/ui/ExpandableCards";
+import MagneticButton from "@/components/smoothui/magnetic-button";
 
-// Server-fetched data passed to a client component
-export default async function Page() {
-  const items = await fetchItems(); // Runs on the server
+function ButtonLabel() {
+  return <span>Get Started</span>;
+}
 
+export default function Page() {
   return (
-    <ExpandableCards items={items} />
+    <MagneticButton><ButtonLabel /></MagneticButton>
   );
 }
 ```
@@ -209,10 +214,20 @@ The App Router is the recommended approach. Server Components are the default, a
 </BodyText>
 
 ```tsx title="app/dashboard/page.tsx"
-import { AnimatedTabs } from "@/components/smoothui/ui/AnimatedTabs";
+import Tabs, { TabsIndicator, TabsList, TabsPanel, TabsTab } from "@/components/smoothui/tabs";
 
 export default function Dashboard() {
-  return <AnimatedTabs tabs={["Overview", "Analytics", "Settings"]} />;
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList aria-label="Dashboard">
+        <TabsTab value="overview">Overview</TabsTab>
+        <TabsTab value="settings">Settings</TabsTab>
+        <TabsIndicator />
+      </TabsList>
+      <TabsPanel value="overview">Overview</TabsPanel>
+      <TabsPanel value="settings">Settings</TabsPanel>
+    </Tabs>
+  );
 }
 ```
 
@@ -223,10 +238,20 @@ In the Pages Router, every page is a client component by default, so there are n
 </BodyText>
 
 ```tsx title="pages/dashboard.tsx"
-import { AnimatedTabs } from "@/components/smoothui/ui/AnimatedTabs";
+import Tabs, { TabsIndicator, TabsList, TabsPanel, TabsTab } from "@/components/smoothui/tabs";
 
 export default function Dashboard() {
-  return <AnimatedTabs tabs={["Overview", "Analytics", "Settings"]} />;
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList aria-label="Dashboard">
+        <TabsTab value="overview">Overview</TabsTab>
+        <TabsTab value="settings">Settings</TabsTab>
+        <TabsIndicator />
+      </TabsList>
+      <TabsPanel value="overview">Overview</TabsPanel>
+      <TabsPanel value="settings">Settings</TabsPanel>
+    </Tabs>
+  );
 }
 ```
 

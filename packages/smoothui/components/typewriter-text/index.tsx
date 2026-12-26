@@ -36,7 +36,7 @@ const TypewriterText: React.FC<TypewriterTextProps> = ({
 }) => {
   const [displayed, setDisplayed] = useState("");
   const index = useRef(0);
-  const timeout = useRef<NodeJS.Timeout | null>(null);
+  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -69,7 +69,12 @@ const TypewriterText: React.FC<TypewriterTextProps> = ({
     };
   }, [children, speed, loop, shouldReduceMotion]);
 
-  return <span className={className}>{displayed}</span>;
+  return (
+    <span className={className}>
+      <span className="sr-only select-none">{children}</span>
+      <span aria-hidden="true">{displayed}</span>
+    </span>
+  );
 };
 
 export default TypewriterText;

@@ -62,7 +62,7 @@ export function LogoCloudAnimated({
         </motion.div>
         {/* Infinite scrolling logos */}
         <div
-          className="relative overflow-hidden"
+          className="has-focus-visible:mask-none! motion-reduce:mask-none! relative overflow-hidden"
           style={{
             maskImage:
               "linear-gradient(to right, hsl(0 0% 0% / 0), hsl(0 0% 0% / 1) 20%, hsl(0 0% 0% / 1) 80%, hsl(0 0% 0% / 0))",
@@ -76,7 +76,7 @@ export function LogoCloudAnimated({
                 ? { x: 0 }
                 : { x: [0, -SCROLL_DISTANCE_FACTOR * logos.length] }
             }
-            className="flex min-w-full shrink-0 items-center justify-around gap-8"
+            className="has-focus-visible:transform-none! flex min-w-full shrink-0 items-center justify-around gap-8 has-focus-visible:flex-wrap motion-reduce:flex-wrap has-focus-visible:[&>[aria-hidden]]:hidden"
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
@@ -90,128 +90,66 @@ export function LogoCloudAnimated({
                   }
             }
           >
-            {/* First set */}
-            {logos.map((logo, index) => (
-              <motion.a
-                animate={
-                  shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
+            {/* Loop copies remain clickable but never repeat in the tab order or rotor. */}
+            {["primary", "loop", "tail"].map((set) => (
+              <div
+                aria-hidden={set === "primary" ? undefined : true}
+                className={
+                  set === "primary"
+                    ? "contents"
+                    : "contents motion-reduce:hidden"
                 }
-                aria-label={`Visit ${logo.name}`}
-                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-transform hover:scale-105"
-                href={logo.url}
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1 }
-                    : { opacity: 0, scale: 0.8 }
-                }
-                key={`first-${logo.name}`}
-                rel="noopener noreferrer"
-                target="_blank"
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : {
-                        delay: index * STAGGER_DELAY,
-                        duration: 0.4,
+                key={set}
+              >
+                {logos.map((logo, index) => (
+                  <motion.a
+                    animate={
+                      shouldReduceMotion
+                        ? { opacity: 1 }
+                        : { opacity: 1, scale: 1 }
+                    }
+                    aria-label={`Visit ${logo.name}`}
+                    className="focus-ring group flex shrink-0 flex-col items-center justify-center rounded-lg p-6 outline-none transition-transform hover:scale-105 focus-visible:ring-inset"
+                    href={logo.url}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, scale: 0.8 }
+                    }
+                    key={logo.name}
+                    tabIndex={set === "primary" ? undefined : -1}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : {
+                            delay: index * STAGGER_DELAY,
+                            duration: 0.4,
+                          }
+                    }
+                  >
+                    <motion.div
+                      className="mb-2 text-4xl *:fill-foreground"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : {
+                              stiffness: SPRING_STIFFNESS,
+                              type: "spring" as const,
+                            }
                       }
-                }
-              >
-                <motion.div
-                  className="mb-2 text-4xl *:fill-foreground"
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : { stiffness: SPRING_STIFFNESS, type: "spring" as const }
-                  }
-                  whileHover={
-                    shouldReduceMotion
-                      ? {}
-                      : { rotate: HOVER_ROTATE, scale: HOVER_SCALE }
-                  }
-                >
-                  <logo.logo />
-                </motion.div>
-              </motion.a>
-            ))}
-            {/* Second set for seamless loop */}
-            {logos.map((logo, index) => (
-              <motion.a
-                animate={
-                  shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
-                }
-                aria-label={`Visit ${logo.name}`}
-                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-transform hover:scale-105"
-                href={logo.url}
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1 }
-                    : { opacity: 0, scale: 0.8 }
-                }
-                key={`second-${logo.name}`}
-                rel="noopener noreferrer"
-                target="_blank"
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { delay: index * STAGGER_DELAY, duration: 0.4 }
-                }
-              >
-                <motion.div
-                  className="mb-2 text-4xl *:fill-foreground"
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : { stiffness: SPRING_STIFFNESS, type: "spring" as const }
-                  }
-                  whileHover={
-                    shouldReduceMotion
-                      ? {}
-                      : { rotate: HOVER_ROTATE, scale: HOVER_SCALE }
-                  }
-                >
-                  <logo.logo />
-                </motion.div>
-              </motion.a>
-            ))}
-            {/* Third set for even smoother loop */}
-            {logos.map((logo, index) => (
-              <motion.a
-                animate={
-                  shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
-                }
-                aria-label={`Visit ${logo.name}`}
-                className="group flex shrink-0 flex-col items-center justify-center p-6 transition-transform hover:scale-105"
-                href={logo.url}
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1 }
-                    : { opacity: 0, scale: 0.8 }
-                }
-                key={`third-${logo.name}`}
-                rel="noopener noreferrer"
-                target="_blank"
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { delay: index * STAGGER_DELAY, duration: 0.4 }
-                }
-              >
-                <motion.div
-                  className="mb-2 text-4xl *:fill-foreground"
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : { stiffness: SPRING_STIFFNESS, type: "spring" as const }
-                  }
-                  whileHover={
-                    shouldReduceMotion
-                      ? {}
-                      : { rotate: HOVER_ROTATE, scale: HOVER_SCALE }
-                  }
-                >
-                  <logo.logo />
-                </motion.div>
-              </motion.a>
+                      whileHover={
+                        shouldReduceMotion
+                          ? {}
+                          : { rotate: HOVER_ROTATE, scale: HOVER_SCALE }
+                      }
+                    >
+                      <logo.logo />
+                    </motion.div>
+                  </motion.a>
+                ))}
+              </div>
             ))}
           </motion.div>
         </div>

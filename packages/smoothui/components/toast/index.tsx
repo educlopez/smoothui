@@ -174,7 +174,7 @@ export const ToastRoot = ({ className, ...props }: ToastRootProps) => {
   return (
     <ToastPrimitive.Root
       className={cn(
-        "overlay-surface pointer-events-auto relative w-full min-w-0 touch-none select-none rounded-lg border bg-popover p-4 text-popover-foreground outline-none [translate:var(--toast-swipe-movement-x,0px)_var(--toast-swipe-movement-y,0px)]",
+        "overlay-surface pointer-events-auto relative w-full min-w-0 touch-none select-none rounded-(--sui-panel-radius) border bg-popover p-4 text-popover-foreground outline-none [translate:var(--toast-swipe-movement-x,0px)_var(--toast-swipe-movement-y,0px)]",
         className,
       )}
       data-slot="toast"
@@ -220,7 +220,7 @@ export const ToastDescription = ({
 export const ToastAction = ({ className, ...props }: ToastActionProps) => (
   <ToastPrimitive.Action
     className={cn(
-      "focus-ring mt-2 inline-flex h-7 items-center rounded-md border border-input bg-background px-2.5 font-medium text-xs outline-none transition-colors hover:bg-accent focus-visible:border-ring",
+      "focus-ring relative mt-2 inline-flex h-(--sui-control-xs) items-center rounded-sm border border-input bg-card px-2.5 font-medium text-xs outline-none transition-colors pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2 hover:bg-accent focus-visible:border-ring",
       className,
     )}
     data-slot="toast-action"

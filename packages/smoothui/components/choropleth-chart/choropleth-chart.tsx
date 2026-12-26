@@ -21,13 +21,9 @@ import {
 } from "@repo/smoothui/components/chart";
 import { cn } from "@repo/smoothui-utils";
 import { type GeoPermissibleObjects, geoMercator, geoPath } from "d3-geo";
-import {
-  type AnimationPlaybackControls,
-  animate,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { type AnimationPlaybackControls, animate, motion } from "motion/react";
 import * as React from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 import {
   type ChoroplethActive,
   type ChoroplethContextValue,
@@ -210,6 +206,7 @@ function ChoroplethChartPlot({
   className,
   style,
   children,
+  "aria-label": ariaLabel,
   ...props
 }: Omit<ChoroplethChartProps, "messages">) {
   const messages = useChoroplethMessages();
@@ -221,7 +218,7 @@ function ChoroplethChartPlot({
     height,
   });
   const chartMotion = useChartMotion({ revealMs: animationDuration });
-  const reducedMotion = useReducedMotion() === true;
+  const reducedMotion = useHydrationSafeReducedMotion();
   const motionValues = React.useMemo(
     () =>
       reducedMotion && !chartMotion.reduced
@@ -705,7 +702,7 @@ function ChoroplethChartPlot({
 
   const sizeStyle: React.CSSProperties =
     height === undefined ? { aspectRatio } : { height };
-  const label = props["aria-label"] ?? messages.map;
+  const label = ariaLabel ?? messages.map;
   const ready = status === "ready";
 
   return (

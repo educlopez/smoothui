@@ -12,7 +12,7 @@ export const smoothuiDark: ThemeRegistration = {
     "editor.lineHighlightBackground": "#262626",
     "editor.selectionBackground": "#f0a4bc33",
     "editorLineNumber.activeForeground": "#f0a4bc",
-    "editorLineNumber.foreground": "#6c7086",
+    "editorLineNumber.foreground": "#9b9fb6",
   },
   displayName: "SmoothUI Dark",
   name: "smoothui-dark",
@@ -48,7 +48,7 @@ export const smoothuiDark: ThemeRegistration = {
     // Comments
     {
       scope: ["comment", "punctuation.definition.comment"],
-      settings: { fontStyle: "italic", foreground: "#6c7086" },
+      settings: { fontStyle: "italic", foreground: "#9b9fb6" },
     },
     // Strings - SmoothUI brand pink
     {

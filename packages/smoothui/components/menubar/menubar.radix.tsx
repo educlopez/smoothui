@@ -32,19 +32,19 @@ export type MenubarSeparatorProps = Omit<
 > & { className?: string };
 
 const TRIGGER_CLASS =
-  "inline-flex h-8 select-none items-center rounded-md px-2.5 font-medium text-sm outline-none transition-colors hover:bg-muted focus:bg-muted data-[state=open]:bg-muted";
+  "inline-flex h-full select-none items-center rounded-md px-2.5 font-medium text-sm focus-ring state-transition outline-none hover:bg-muted focus:bg-muted data-[state=open]:bg-muted";
 
 const POPUP_CLASS =
-  "z-50 min-w-40 rounded-md border overlay-surface bg-popover p-1 text-popover-foreground";
+  "z-50 min-w-40 rounded-(--sui-panel-radius) border overlay-surface bg-popover p-1 text-popover-foreground";
 
 const ITEM_CLASS =
-  "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground";
+  "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 pointer-coarse:min-h-(--sui-control-lg) text-sm outline-hidden data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground";
 
 export const MenubarRoot = ({ className, ...props }: MenubarRootProps) => (
   <MenubarPrimitive.Root
     className={cn(
-      "inline-flex h-10 items-center gap-0.5 rounded-xl border border-border bg-background/60 p-1 shadow-xs",
-      className
+      "inline-flex h-(--sui-control) items-center gap-0.5 rounded-(--sui-panel-radius) border border-border bg-card p-1 shadow-xs",
+      className,
     )}
     data-slot="menubar"
     {...props}

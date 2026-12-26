@@ -2,10 +2,16 @@
 
 import { Avatar } from "@repo/avatar";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
-import { getAllPeople, getAvatarUrl, getImageKitUrl } from "@smoothui/data";
+import { getAllPeople, getAvatarUrl } from "@smoothui/data";
 import { ArrowDownRight, Star } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { AnimatedGroup, AnimatedText, HeroHeader } from "../../shared";
+import {
+  AnimatedGroup,
+  AnimatedText,
+  HeroHeader,
+  linkButtonProps,
+  ProductPreview,
+} from "../../shared";
 
 interface HeroShowcaseProps {
   buttons?: {
@@ -58,17 +64,17 @@ export function HeroShowcase({
   return (
     <>
       <HeroHeader />
-      <main>
+      <main className="overflow-x-clip">
         <motion.section
           animate={
             shouldReduceMotion
-              ? { opacity: 1 }
+              ? { filter: "none", opacity: 1, scale: 1 }
               : { filter: "blur(0px)", opacity: 1, scale: 1 }
           }
           className="relative overflow-hidden bg-gradient-to-b from-background to-muted"
           initial={
             shouldReduceMotion
-              ? { opacity: 1 }
+              ? { filter: "none", opacity: 1, scale: 1 }
               : { filter: "blur(12px)", opacity: 0, scale: 1.04 }
           }
           transition={
@@ -158,7 +164,7 @@ export function HeroShowcase({
               >
                 {buttons.primary ? (
                   <SmoothButton
-                    asChild
+                    {...linkButtonProps}
                     className="w-full sm:w-auto"
                     variant="candy"
                   >
@@ -166,7 +172,7 @@ export function HeroShowcase({
                   </SmoothButton>
                 ) : null}
                 {buttons.secondary ? (
-                  <SmoothButton asChild variant="outline">
+                  <SmoothButton {...linkButtonProps} variant="outline">
                     <a href={buttons.secondary.url}>
                       {buttons.secondary.text}
                       <ArrowDownRight className="size-4" />
@@ -175,20 +181,8 @@ export function HeroShowcase({
                 ) : null}
               </AnimatedGroup>
             </AnimatedGroup>
-            {/* Imagen completamente estática para que el blend mode funcione perfecto */}
-            <div className="flex">
-              <img
-                alt="app screen"
-                className="h-full w-full rounded-md object-cover"
-                draggable={false}
-                height={1842}
-                src={getImageKitUrl("/images/hero-example_xertaz.png", {
-                  format: "auto",
-                  quality: 85,
-                  width: 1200,
-                })}
-                width={2880}
-              />
+            <div className="self-center overflow-hidden rounded-xl border border-border bg-card shadow-lg">
+              <ProductPreview screen="dashboard" />
             </div>
           </div>
         </motion.section>

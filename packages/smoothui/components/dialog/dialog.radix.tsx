@@ -30,10 +30,10 @@ const BACKDROP_DURATION = 0.2;
 const STAGGER_DELAY = 0.06;
 
 const ACTION_CLASS =
-  "inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex h-(--sui-control) items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 const CANCEL_CLASS =
-  "inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex h-(--sui-control) items-center justify-center rounded-md border border-input bg-card px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -101,7 +101,7 @@ export const DialogFooter = ({
   <div
     className={cn(
       "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-      className
+      className,
     )}
     data-slot="dialog-footer"
     {...props}
@@ -151,7 +151,7 @@ export const AlertDialogFooter = ({
   <div
     className={cn(
       "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-      className
+      className,
     )}
     data-slot="alert-dialog-footer"
     {...props}
@@ -307,7 +307,7 @@ export default function Dialog({
       }
       onOpenChange?.(next);
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange],
   );
 
   // Track mount state for AnimatePresence exit animations
@@ -363,8 +363,8 @@ export default function Dialog({
                       }
                 }
                 className={cn(
-                  "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-lg border bg-background p-6 shadow-lg sm:max-w-lg",
-                  className
+                  "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-(--sui-panel-radius) border bg-card p-6 shadow-lg sm:max-w-lg",
+                  className,
                 )}
                 data-slot="dialog-content"
                 exit={
@@ -464,7 +464,7 @@ export function AlertDialog({
       }
       onOpenChange?.(next);
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange],
   );
 
   const [showContent, setShowContent] = useState(false);
@@ -521,8 +521,8 @@ export function AlertDialog({
                       }
                 }
                 className={cn(
-                  "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-lg border bg-background p-6 shadow-lg sm:max-w-lg",
-                  className
+                  "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-(--sui-panel-radius) border bg-card p-6 shadow-lg sm:max-w-lg",
+                  className,
                 )}
                 data-slot="alert-dialog-content"
                 exit={

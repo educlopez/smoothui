@@ -2,16 +2,11 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { getAllPeople, getAvatarUrl, type Person } from "@smoothui/data";
-import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-const CARDS_PER_VIEW = 3; // Number of cards visible at once
-const CARD_WIDTH = 288;
-const CARD_GAP = 16;
 const AUTOPLAY_INTERVAL = 5000;
-const TRANSITION_TIMEOUT = 1500;
-const AVATAR_SIZE = 160;
-const STAGGER_DELAY = 0.1;
+const AVATAR_SIZE = 80;
 
 interface TeamCarouselProps {
   description?: string;
@@ -27,86 +22,90 @@ export function TeamCarousel({
   members = getAllPeople(),
 }: TeamCarouselProps) {
   const shouldReduceMotion = useReducedMotion();
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(true);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  const updateEdges = useCallback(() => {
+    const row = track.current;
+    if (!row) {
+      return;
+    }
+    const offset = Math.abs(row.scrollLeft);
+    setAtStart(offset < 1);
+    setAtEnd(
+      members.length < 2 || offset + row.clientWidth >= row.scrollWidth - 1,
+    );
+  }, [members.length]);
 
   useEffect(() => {
-    if (!isAutoPlaying || isTransitioning) {
+    const row = track.current;
+    if (!row) {
       return;
     }
+    updateEdges();
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [updateEdges]);
 
+  const advance = useCallback(
+    (direction: number) => {
+      const row = track.current;
+      const card = row?.firstElementChild;
+      if (!(row && card)) {
+        return;
+      }
+      const step = card.getBoundingClientRect().width;
+      const sign = getComputedStyle(row).direction === "rtl" ? -1 : 1;
+      row.scrollBy({
+        behavior: shouldReduceMotion ? "instant" : "smooth",
+        left: direction * sign * step,
+      });
+    },
+    [shouldReduceMotion],
+  );
+
+  useEffect(() => {
+    if (!isAutoPlaying || shouldReduceMotion || (atStart && atEnd)) {
+      return;
+    }
     const interval = setInterval(() => {
-      setCurrentIndex(
-        (prev) => (prev + 1) % (members.length - CARDS_PER_VIEW + 1)
-      );
+      if (atEnd) {
+        track.current?.scrollTo({ behavior: "smooth", left: 0 });
+      } else {
+        advance(1);
+      }
     }, AUTOPLAY_INTERVAL);
-
     return () => clearInterval(interval);
-  }, [members.length, isAutoPlaying, isTransitioning]);
+  }, [advance, atEnd, atStart, isAutoPlaying, shouldReduceMotion]);
 
-  const nextSlide = () => {
-    if (isTransitioning) {
-      return;
-    }
-    const maxIndex = members.length - CARDS_PER_VIEW;
-    if (currentIndex >= maxIndex) {
-      return;
-    }
-
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => Math.min(prev + 1, maxIndex));
-    setIsAutoPlaying(false);
-
-    setTimeout(() => {
-      setIsTransitioning(false);
-      setIsAutoPlaying(true);
-    }, TRANSITION_TIMEOUT);
-  };
-
-  const prevSlide = () => {
-    if (isTransitioning) {
-      return;
-    }
-    if (currentIndex <= 0) {
-      return;
-    }
-
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => Math.max(prev - 1, 0));
-    setIsAutoPlaying(false);
-
-    setTimeout(() => {
-      setIsTransitioning(false);
-      setIsAutoPlaying(true);
-    }, TRANSITION_TIMEOUT);
-  };
+  const stopAutoplay = () => setIsAutoPlaying(false);
 
   return (
     <section className="overflow-hidden py-32">
       <div className="mx-auto max-w-5xl px-8 lg:px-0">
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6 }}
-          viewport={{ once: true }}
-          whileInView={
-            shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
-          }
-        >
+        <div>
           <h2 className="font-medium text-5xl md:text-6xl">
             {title} <br />
             <span className="text-foreground/50">{subtitle}</span>
           </h2>
           <p className="mt-6 max-w-md text-foreground/70">{description}</p>
-        </motion.div>
+        </div>
 
-        <div className="relative">
+        <div
+          className="relative"
+          onFocusCapture={stopAutoplay}
+          onPointerDownCapture={stopAutoplay}
+          onWheelCapture={stopAutoplay}
+        >
           {/* Navigation Buttons */}
-          <div className="mt-4 hidden items-center justify-end gap-4 md:flex">
+          <div className="mt-4 flex items-center justify-end gap-4">
             <SmoothButton
               aria-label="Previous slide"
-              disabled={currentIndex === 0 || isTransitioning}
-              onClick={prevSlide}
+              disabled={atStart}
+              onClick={() => advance(-1)}
               shape="pill"
               size="icon-lg"
               type="button"
@@ -131,11 +130,8 @@ export function TeamCarousel({
             </SmoothButton>
             <SmoothButton
               aria-label="Next slide"
-              disabled={
-                currentIndex >= members.length - CARDS_PER_VIEW ||
-                isTransitioning
-              }
-              onClick={nextSlide}
+              disabled={atEnd}
+              onClick={() => advance(1)}
               shape="pill"
               size="icon-lg"
               type="button"
@@ -161,72 +157,47 @@ export function TeamCarousel({
           </div>
 
           {/* Carousel Content */}
-          <div className="mt-16 [&>div[data-slot=carousel-content]]:overflow-visible">
-            <div className="overflow-hidden" data-slot="carousel-content">
-              <motion.div
-                animate={{ x: `-${currentIndex * (CARD_WIDTH + CARD_GAP)}px` }}
-                className="-ml-4 flex max-w-[min(calc(100vw-4rem),24rem)] select-none"
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { damping: 30, stiffness: 300, type: "spring" as const }
-                }
+          <div
+            className="mt-16 -ml-4 flex select-none snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
+            data-slot="carousel-content"
+            onScroll={updateEdges}
+            ref={track}
+          >
+            {members.map((member) => (
+              <div
+                className="min-w-0 shrink-0 basis-full snap-start pl-4 sm:basis-1/2 lg:basis-1/3"
+                data-slot="carousel-item"
+                key={member.name}
               >
-                {members.map((member, index) => (
-                  <div
-                    className="min-w-0 max-w-72 shrink-0 grow-0 basis-full pl-4"
-                    data-slot="carousel-item"
-                    key={member.name}
-                  >
-                    <motion.div
-                      className="rounded-2xl border border-border bg-background p-7 text-center"
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 1 }
-                          : { opacity: 0, y: 20 }
-                      }
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0 }
-                          : { delay: index * STAGGER_DELAY, duration: 0.5 }
-                      }
-                      viewport={{ once: true }}
-                      whileInView={
-                        shouldReduceMotion
-                          ? { opacity: 1 }
-                          : { opacity: 1, y: 0 }
-                      }
-                    >
-                      <img
-                        alt={member.name}
-                        className="mx-auto size-20 rounded-full border border-border"
-                        draggable={false}
-                        height={80}
-                        src={getAvatarUrl(member.avatar, AVATAR_SIZE)}
-                        width={80}
-                      />
-                      <div className="mt-6 flex flex-col justify-center">
-                        <p className="font-medium text-foreground text-lg">
-                          {member.name}
-                        </p>
-                        <p className="text-muted-foreground text-sm">
-                          {member.role}
-                        </p>
-                      </div>
-                      <div
-                        className="my-6 shrink-0 bg-border bg-linear-to-r from-background via-border to-background data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px"
-                        data-orientation="horizontal"
-                        data-slot="separator-root"
-                        role="none"
-                      />
-                      <p className="text-muted-foreground text-sm">
-                        {member.experience}
-                      </p>
-                    </motion.div>
+                <div className="h-full rounded-2xl border border-border bg-background p-7 text-center">
+                  <img
+                    alt={member.name}
+                    className="mx-auto size-20 rounded-full border border-border object-cover"
+                    draggable={false}
+                    height={AVATAR_SIZE}
+                    src={getAvatarUrl(member.avatar, AVATAR_SIZE)}
+                    width={AVATAR_SIZE}
+                  />
+                  <div className="mt-6 flex flex-col justify-center">
+                    <p className="font-medium text-foreground text-lg">
+                      {member.name}
+                    </p>
+                    <p className="text-muted-foreground text-sm">
+                      {member.role}
+                    </p>
                   </div>
-                ))}
-              </motion.div>
-            </div>
+                  <div
+                    className="my-6 shrink-0 bg-border bg-linear-to-r from-background via-border to-background data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px"
+                    data-orientation="horizontal"
+                    data-slot="separator-root"
+                    role="none"
+                  />
+                  <p className="text-muted-foreground text-sm">
+                    {member.experience}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

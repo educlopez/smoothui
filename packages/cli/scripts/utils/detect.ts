@@ -1,9 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { LOCKFILES, PATH_PATTERNS } from "../constants.js";
 import type { ProjectConfig } from "../types.js";
 
 const PACKAGE_MANAGER_REGEX = /^(npm|pnpm|yarn|bun)@/;
+// Match strings first: alias keys and include globs contain literal /*.
+const JSONC_TOKENS = /"(?:\\.|[^"\\])*"|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*/g;
+const TRAILING_COMMA = /,(?=\s*[}\]])/g;
 
 export const detectPackageManager = (): ProjectConfig["packageManager"] => {
   const cwd = process.cwd();
@@ -45,28 +48,48 @@ export const detectComponentPath = (): string | null => {
   return null;
 };
 
-export const detectAlias = (): string => {
+const projectAlias = (
+  paths: Record<string, unknown>,
+  baseUrl = ".",
+): Pick<ProjectConfig, "alias" | "aliasRoot"> | undefined => {
+  const keys = new Set(["@/*", "~/*", ...Object.keys(paths)]);
+  for (const key of keys) {
+    const targets = paths[key];
+    if (!(key.endsWith("/*") && Array.isArray(targets))) {
+      continue;
+    }
+    const [target] = targets;
+    if (typeof target !== "string" || !target.endsWith("*")) {
+      continue;
+    }
+    const root = relative(process.cwd(), resolve(baseUrl, target.slice(0, -1)));
+    // Never use arbitrary tsconfig targets as installation directories.
+    if (root === "" || root === "src" || root === "app") {
+      return { alias: key.slice(0, -2), aliasRoot: root || "." };
+    }
+  }
+};
+
+const detectProjectAlias = (): Pick<ProjectConfig, "alias" | "aliasRoot"> => {
   const cwd = process.cwd();
-  const configFiles = ["tsconfig.json", "jsconfig.json"];
+  const configFiles = ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"];
 
   for (const configFile of configFiles) {
     const configPath = join(cwd, configFile);
     if (existsSync(configPath)) {
       try {
         const content = readFileSync(configPath, "utf-8");
-        // Remove comments for JSON parsing
-        const cleaned = content.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
+        const cleaned = content
+          .replace(JSONC_TOKENS, (token) =>
+            token.startsWith('"') ? token : "",
+          )
+          .replace(TRAILING_COMMA, "");
         const config = JSON.parse(cleaned);
 
-        const paths = config.compilerOptions?.paths;
-        if (paths) {
-          // Look for common alias patterns
-          for (const [alias, targets] of Object.entries(paths)) {
-            if (alias.endsWith("/*") && Array.isArray(targets)) {
-              // Return the alias prefix (e.g., "@" from "@/*")
-              return alias.slice(0, -2);
-            }
-          }
+        const { paths, baseUrl } = config.compilerOptions ?? {};
+        const mapping = paths && projectAlias(paths, baseUrl);
+        if (mapping) {
+          return mapping;
         }
       } catch {
         // ignore parse errors
@@ -74,11 +97,19 @@ export const detectAlias = (): string => {
     }
   }
 
-  return "@"; // Default alias
+  return { alias: "@" };
 };
 
-export const detectConfig = (): ProjectConfig => ({
-  alias: detectAlias(),
-  componentPath: detectComponentPath() || "components/ui",
-  packageManager: detectPackageManager(),
-});
+export const detectAlias = (): string => detectProjectAlias().alias;
+
+export const detectConfig = (): ProjectConfig => {
+  const mapping = detectProjectAlias();
+  return {
+    ...mapping,
+    componentPath: mapping.aliasRoot
+      ? join(mapping.aliasRoot, "components")
+      : detectComponentPath() ||
+        (existsSync("src") ? "src/components" : "components"),
+    packageManager: detectPackageManager(),
+  };
+};

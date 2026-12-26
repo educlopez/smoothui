@@ -94,7 +94,7 @@ const AnalyticsPanel = () => {
           <motion.span
             className={cn(
               "flex-1 origin-bottom rounded-t-sm",
-              id === PEAK_ID ? "bg-foreground" : "bg-foreground/15"
+              id === PEAK_ID ? "bg-foreground" : "bg-foreground/15",
             )}
             initial={shouldReduceMotion ? { scaleY: 1 } : { scaleY: 0 }}
             key={id}
@@ -131,15 +131,15 @@ export function FeaturesBento() {
               A complete platform with everything you need to ship faster.
             </p>
           </div>
-          <div className="grid auto-rows-[180px] grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="grid auto-rows-[minmax(180px,auto)] grid-cols-2 gap-4 lg:grid-cols-4">
             {features.map((feature, index) => (
               <motion.div
                 className={cn(
-                  "flex flex-col justify-end overflow-hidden rounded-xl border p-6",
+                  "flex flex-col justify-end overflow-hidden rounded-xl border p-6 max-sm:col-span-2",
                   feature.accent
                     ? "bg-foreground/5 ring-1 ring-foreground/10"
                     : "bg-background",
-                  feature.span
+                  feature.span,
                 )}
                 initial={
                   shouldReduceMotion

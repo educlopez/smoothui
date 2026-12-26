@@ -430,6 +430,8 @@ export default function BreakableVinyl({
     let origin = toFrame(wrap, event.clientX, event.clientY);
     let from: [number, number] = [discX.get(), discY.get()];
     const startSlide = slide.current;
+    const startedFree = freeRef.current;
+    const startPosition = from;
     const limit = getDiscLimits(wrap);
     let last = { at: origin, t: performance.now() };
     let speed = 0;
@@ -502,6 +504,21 @@ export default function BreakableVinyl({
         return;
       }
       detach();
+      // An interrupted touch is not a throw, even after a fast drag.
+      if (e?.type === "pointercancel") {
+        setCarried(false);
+        setTop(top);
+        if (startedFree) {
+          discX.set(startPosition[0]);
+          discY.set(startPosition[1]);
+        } else {
+          freeRef.current = false;
+          setFree(false);
+          slide.current = startSlide;
+          placeDisc();
+        }
+        return;
+      }
       const landed = () => {
         setCarried(false);
         if (!(moved && freeRef.current)) {

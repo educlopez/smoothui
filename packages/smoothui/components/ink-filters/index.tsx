@@ -69,7 +69,7 @@ const crossfade = {
 };
 const clear = "inset(0 0 0 0)";
 const pill =
-  "relative z-10 inline-flex min-h-11 max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm sm:px-4";
+  "relative z-10 inline-flex min-h-(--sui-control) max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm sm:px-4";
 const idleOutline =
   "me-2 text-foreground before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:border before:border-input before:content-[''] hover:before:border-foreground/50 motion-safe:before:transition-transform motion-safe:hover:before:[transform:scaleX(1.035)_scaleY(.9)_skewY(3deg)]";
 const filterKey = (value: string) => `filter:${value}`;

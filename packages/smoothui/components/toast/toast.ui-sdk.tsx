@@ -117,7 +117,7 @@ function options(input: ToastOptions): SdkToastOptions<ReactNode> {
 
 function add(input: string | ToastOptions, extra?: ToastOptions) {
   return toastManager(
-    options(typeof input === "string" ? { ...extra, title: input } : input)
+    options(typeof input === "string" ? { ...extra, title: input } : input),
   );
 }
 
@@ -141,12 +141,12 @@ export function useToastManager() {
   const toasts = useSyncExternalStore(
     manager.subscribe,
     manager.toasts,
-    getServerToasts
+    getServerToasts,
   );
   return {
     add: (input: string | ToastOptions, extra?: ToastOptions) =>
       manager(
-        options(typeof input === "string" ? { ...extra, title: input } : input)
+        options(typeof input === "string" ? { ...extra, title: input } : input),
       ),
     close: manager.dismiss,
     promise: manager.promise,
@@ -193,8 +193,8 @@ export function ToastRoot({ className, ...props }: ToastRootProps) {
   return (
     <ToastPrimitive
       className={cn(
-        "overlay-surface pointer-events-auto w-full rounded-lg border border-border bg-popover text-popover-foreground outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity",
-        className
+        "overlay-surface pointer-events-auto w-full rounded-(--sui-panel-radius) border border-border bg-popover text-popover-foreground outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity",
+        className,
       )}
       {...props}
     />
@@ -229,7 +229,7 @@ export function ToastAction({ className, ...props }: ToastActionProps) {
     <ToastActionPrimitive
       className={cn(
         "focus-ring mt-2 rounded-md bg-muted px-2 py-1 text-sm outline-none",
-        className
+        className,
       )}
       {...props}
     />
@@ -241,7 +241,7 @@ export function ToastClose({ className, children, ...props }: ToastCloseProps) {
       aria-label="Dismiss notification"
       className={cn(
         "focus-ring grid size-8 shrink-0 place-items-center rounded-md outline-none hover:bg-muted",
-        className
+        className,
       )}
       {...props}
     >
@@ -256,7 +256,7 @@ export function ToastViewport({ className, maxVisible }: ToastViewportProps) {
     <ToastRegion
       className={cn(
         "pointer-events-none z-50 w-88 max-w-[calc(100vw-2rem)]",
-        className
+        className,
       )}
       maxVisible={maxVisible}
       toaster={manager}

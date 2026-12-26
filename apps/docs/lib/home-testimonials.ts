@@ -15,7 +15,7 @@ export const TESTIMONIAL_CENTERS: { image: string; data: Testimonial }[] = [
         "Love your project Edu! Keep it up — can't wait to see what you cook next",
       tweetUrl: "https://x.com/orcdev/status/2007091382784303330",
     },
-    image: sceneSrc(testimonialPosterLandscapes.first.id, "w-800"),
+    image: sceneSrc(testimonialPosterLandscapes.first.id),
   },
   {
     data: {
@@ -25,7 +25,7 @@ export const TESTIMONIAL_CENTERS: { image: string; data: Testimonial }[] = [
       quote: "Planning to build something crazy with it.",
       tweetUrl: "https://x.com/jaykosai/status/1919079453017231481",
     },
-    image: sceneSrc(testimonialPosterLandscapes.second.id, "w-800"),
+    image: sceneSrc(testimonialPosterLandscapes.second.id),
   },
 ];
 

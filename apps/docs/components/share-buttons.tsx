@@ -1,8 +1,8 @@
 "use client";
 
+import { useCopyToClipboard } from "@docs/hooks/use-copy-to-clipboard";
 import { IconCheckFill24, IconCopy2Fill24 } from "nucleo-core-fill-24";
 import { IconLinkedin, IconXTwitter } from "nucleo-social-media";
-import { useState } from "react";
 
 interface ShareButtonsProps {
   title: string;
@@ -10,23 +10,20 @@ interface ShareButtonsProps {
 }
 
 export function ShareButtons({ url, title }: ShareButtonsProps) {
-  const [copied, setCopied] = useState(false);
+  const { copyToClipboard, isCopied: copied, status } = useCopyToClipboard();
   const fullUrl = `https://smoothui.dev${url}`;
   const encodedUrl = encodeURIComponent(fullUrl);
   const encodedTitle = encodeURIComponent(title);
 
-  const copyToClipboard = async () => {
-    await navigator.clipboard.writeText(fullUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const actionClass =
+    "focus-ring state-transition grid size-8 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground pointer-coarse:size-10";
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-foreground/60 text-sm">Share:</span>
+      <span className="text-muted-foreground text-sm">Share:</span>
       <a
         aria-label="Share on Twitter"
-        className="rounded-md p-2 text-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
+        className={actionClass}
         href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
         rel="noopener noreferrer"
         target="_blank"
@@ -35,7 +32,7 @@ export function ShareButtons({ url, title }: ShareButtonsProps) {
       </a>
       <a
         aria-label="Share on LinkedIn"
-        className="rounded-md p-2 text-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
+        className={actionClass}
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         rel="noopener noreferrer"
         target="_blank"
@@ -44,8 +41,8 @@ export function ShareButtons({ url, title }: ShareButtonsProps) {
       </a>
       <button
         aria-label="Copy link"
-        className="cursor-pointer rounded-md p-2 text-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
-        onClick={copyToClipboard}
+        className={actionClass}
+        onClick={() => copyToClipboard(fullUrl)}
         type="button"
       >
         {copied ? (
@@ -54,6 +51,9 @@ export function ShareButtons({ url, title }: ShareButtonsProps) {
           <IconCopy2Fill24 className="h-4 w-4" />
         )}
       </button>
+      <span className="sr-only" role="status">
+        {status}
+      </span>
     </div>
   );
 }

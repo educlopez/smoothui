@@ -55,7 +55,7 @@ const MorphToggle = ({
   onChange,
   variant = "default",
   icons,
-  size = "md",
+  size = "sm",
   disabled = false,
   label,
   className,
@@ -69,6 +69,8 @@ const MorphToggle = ({
   const [internalChecked, setInternalChecked] = useState(defaultChecked);
   const checked = controlledChecked ?? internalChecked;
   const blocked = disabled || ariaDisabled === true || ariaDisabled === "true";
+  const activeTrack = checked ? "bg-brand" : "bg-foreground/40";
+  const disabledTrack = checked ? "bg-muted-foreground" : "bg-foreground/35";
   const config = SIZES[size];
   const thumbRef = useRef<HTMLSpanElement>(null);
   const deformation = useRef<Animation | null>(null);
@@ -106,8 +108,9 @@ const MorphToggle = ({
       aria-disabled={ariaDisabled}
       aria-label={ariaLabel ?? label}
       className={cn(
-        "focus-ring state-transition relative inline-flex shrink-0 items-center rounded-full p-0.5 outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:min-h-10 pointer-coarse:after:min-w-10 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:content-[''] enabled:cursor-pointer disabled:opacity-50",
-        checked ? "bg-brand" : "bg-muted-foreground/30",
+        "focus-ring state-transition relative inline-flex shrink-0 items-center rounded-full p-0.5 shadow-xs outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:min-h-10 pointer-coarse:after:min-w-10 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:content-['']",
+        blocked ? "cursor-not-allowed" : "cursor-pointer",
+        blocked ? disabledTrack : activeTrack,
         config.track,
         className,
       )}
@@ -135,7 +138,13 @@ const MorphToggle = ({
         )}
       >
         <span
-          className="absolute inset-0 rounded-full border border-border bg-background shadow-sm"
+          className={cn(
+            "absolute inset-0 rounded-full",
+            checked || blocked
+              ? "bg-thumb"
+              : "bg-background dark:bg-foreground",
+            blocked && "shadow-sm",
+          )}
           data-morph-thumb=""
           ref={thumbRef}
         />
@@ -144,7 +153,7 @@ const MorphToggle = ({
             <motion.span
               animate={{ opacity: 1, rotate: 0 }}
               className={cn(
-                "absolute grid place-items-center text-muted-foreground",
+                "absolute grid place-items-center text-brand-action-ink [&_svg]:size-full",
                 config.icon,
               )}
               exit={reduce ? { opacity: 0 } : { opacity: 0, rotate: -35 }}

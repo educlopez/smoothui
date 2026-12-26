@@ -12,6 +12,10 @@ import { Clock, ExternalLink, Play } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type * as React from "react";
 import { isValidElement, type ReactElement } from "react";
+import Badge from "../badge";
+
+// A literal asChild attribute is rewritten to render by the shadcn Base installer.
+const slotProps = { asChild: true };
 
 export interface RichTooltipProps {
   actionHref?: string;
@@ -97,7 +101,7 @@ export default function RichTooltip({
     if (actionHref) {
       return (
         <SmoothButton
-          asChild
+          {...slotProps}
           className={actionClassName}
           shape="pill"
           size="xs"
@@ -143,7 +147,7 @@ export default function RichTooltip({
           animate={
             shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }
           }
-          className="overlay-surface relative rounded-2xl border border-border bg-popover px-4 py-3 text-popover-foreground"
+          className="overlay-surface relative rounded-(--sui-panel-radius) border border-border bg-popover px-4 py-3 text-popover-foreground"
           exit={
             shouldReduceMotion
               ? { opacity: 0, transition: { duration: 0 } }
@@ -179,9 +183,9 @@ export default function RichTooltip({
           {meta || Action ? (
             <div className="mt-4 flex items-center justify-between gap-3">
               {meta ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-popover-foreground text-xs">
-                  <Clock className="h-3.5 w-3.5" /> {meta}
-                </span>
+                <Badge variant="secondary">
+                  <Clock aria-hidden="true" /> {meta}
+                </Badge>
               ) : (
                 <span />
               )}

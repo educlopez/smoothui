@@ -107,10 +107,6 @@ export const DARK_SCALE = {
 
 const WHITE = "oklch(1 0 0)";
 
-// Control boundaries: the same 25% foreground edge as `--color-input` in
-// app/smoothui.css and the `border-foreground/25` form primitives.
-const INPUT = "color-mix(in oklch, var(--foreground) 25%, transparent)";
-
 type Mode = "light" | "dark";
 
 const SCALES = { dark: DARK_SCALE, light: LIGHT_SCALE } as const;
@@ -118,26 +114,30 @@ const SCALES = { dark: DARK_SCALE, light: LIGHT_SCALE } as const;
 // Neutral roles, identical to the `:root` / `.dark` roles in app/smoothui.css.
 // `primary` is SmoothUI's soft neutral surface (the library uses `bg-primary`
 // as a light wash), not shadcn's near-black action colour. Cards and popovers
-// are white in light mode so they lift off the 0.985 canvas.
+// are white in light mode so they lift off the canvas.
 const neutralRoles = (mode: Mode): Record<string, string> => {
   const scale = SCALES[mode];
-  const surface = mode === "light" ? WHITE : scale[100];
+  const light = mode === "light";
+  const surface = light ? WHITE : "oklch(0.19 0.003 255)";
+  const foreground = light
+    ? "oklch(0.194 0.004 255)"
+    : "oklch(0.965 0.002 255)";
   return {
-    background: scale[50],
-    // Dividers are decorative (WCAG-exempt); keep them subtle. Control
-    // boundaries that need 3:1 live in `input`, not here.
-    border: scale[300],
+    background: light ? "oklch(0.98 0.0015 255)" : "oklch(0.148 0.002 255)",
+    border: light ? "oklch(0.924 0.003 255)" : "oklch(0.278 0.004 255)",
     card: surface,
-    "card-foreground": scale[1000],
-    foreground: scale[1000],
-    input: INPUT,
+    "card-foreground": foreground,
+    foreground,
+    input: light ? "oklch(0.84 0.005 255)" : "oklch(0.37 0.006 255)",
     muted: scale[200],
-    "muted-foreground": scale[950],
+    "muted-foreground": light
+      ? "oklch(0.472 0.008 255)"
+      : "oklch(0.7 0.009 255)",
     popover: surface,
-    "popover-foreground": scale[1000],
+    "popover-foreground": foreground,
     primary: scale[100],
     "primary-foreground": scale[950],
-    ring: scale[800],
+    ring: light ? "oklch(0.54 0.2 352.53)" : "oklch(0.72 0.2 352.53)",
     secondary: scale[200],
     "secondary-foreground": scale[900],
   };
@@ -150,7 +150,7 @@ const DESTRUCTIVE = {
 
 const paletteRoles = (
   mode: Mode,
-  palette: ThemePalette
+  palette: ThemePalette,
 ): Record<string, string> => {
   const scale = SCALES[mode];
   return {
@@ -179,6 +179,55 @@ const themeItemName = (paletteName: string): string => `theme-${paletteName}`;
 
 const DEFAULT_THEME_NAME = "theme";
 
+// Only an explicit theme install should change the host's shape and elevation.
+// The shadcn starter otherwise computes 2xl/3xl as 18px/22px at a 10px base.
+const DOCS_GEOMETRY = {
+  "radius-2xl": "calc(var(--radius) + 6px)",
+  "radius-3xl": "calc(var(--radius) + 14px)",
+  "radius-lg": "var(--radius)",
+  "radius-md": "calc(var(--radius) - 2px)",
+  "radius-sm": "calc(var(--radius) - 4px)",
+  "radius-xl": "calc(var(--radius) + 4px)",
+  "shadow-lg": "var(--sui-shadow-lg)",
+  "shadow-md": "var(--sui-shadow-md)",
+  "shadow-sm": "var(--sui-shadow-sm)",
+};
+
+// Tailwind inlines theme values into .shadow-*; defer the mode to runtime.
+const LIGHT_ELEVATION = {
+  "sui-shadow-lg": "0 8px 16px -6px rgb(0 0 0 / 0.12)",
+  "sui-shadow-md":
+    "0 2px 4px -2px rgb(0 0 0 / 0.08), 0 4px 6px -1px rgb(0 0 0 / 0.1)",
+  "sui-shadow-sm":
+    "0 1px 2px -1px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.06)",
+};
+
+const DARK_ELEVATION = {
+  "sui-shadow-lg": "0 8px 16px -8px rgb(0 0 0 / 0.45)",
+  "sui-shadow-md": "0 4px 8px -4px rgb(0 0 0 / 0.4)",
+  "sui-shadow-sm": "0 1px 2px rgb(0 0 0 / 0.28)",
+};
+
+const docsRoles = (mode: Mode): Record<string, string> => {
+  const scale = SCALES[mode];
+  const base = neutralRoles(mode);
+  const brand = "oklch(0.72 0.2 352.53)";
+  return {
+    ...base,
+    accent: brand,
+    "accent-foreground": WHITE,
+    destructive: DESTRUCTIVE[mode],
+    sidebar: scale[100],
+    "sidebar-accent": scale[200],
+    "sidebar-accent-foreground": scale[900],
+    "sidebar-border": base.border,
+    "sidebar-foreground": scale[1000],
+    "sidebar-primary": brand,
+    "sidebar-primary-foreground": scale[1000],
+    "sidebar-ring": brand,
+  };
+};
+
 export const getAllThemeNames = (): string[] => [
   ...THEME_PALETTES.map((palette) => themeItemName(palette.name)),
   DEFAULT_THEME_NAME,
@@ -190,12 +239,14 @@ export const getTheme = (itemName: string): RegistryItem | undefined => {
       $schema: "https://ui.shadcn.com/schema/registry-item.json",
       author: "Eduardo Calvo <edu@smoothui.dev>",
       cssVars: {
-        dark: neutralRoles("dark"),
+        dark: { ...docsRoles("dark"), ...DARK_ELEVATION },
         light: {
-          ...neutralRoles("light"),
+          ...docsRoles("light"),
+          ...LIGHT_ELEVATION,
           radius: "0.625rem",
         },
         theme: {
+          ...DOCS_GEOMETRY,
           "font-sans": "Inter, sans-serif",
         },
       },
@@ -208,7 +259,7 @@ export const getTheme = (itemName: string): RegistryItem | undefined => {
   }
 
   const palette = THEME_PALETTES.find(
-    (entry) => themeItemName(entry.name) === itemName
+    (entry) => themeItemName(entry.name) === itemName,
   );
 
   if (!palette) {
@@ -219,12 +270,14 @@ export const getTheme = (itemName: string): RegistryItem | undefined => {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     author: "Eduardo Calvo <edu@smoothui.dev>",
     cssVars: {
-      dark: paletteRoles("dark", palette),
+      dark: { ...paletteRoles("dark", palette), ...DARK_ELEVATION },
       light: {
         ...paletteRoles("light", palette),
+        ...LIGHT_ELEVATION,
         radius: "0.625rem",
       },
       theme: {
+        ...DOCS_GEOMETRY,
         // SmoothUI brand font; falls back gracefully when Inter isn't loaded.
         "font-sans": "Inter, sans-serif",
       },

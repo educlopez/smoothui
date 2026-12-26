@@ -43,8 +43,10 @@ export interface ProgressProps {
   value: number | null;
 }
 
-export interface ProgressRootProps
-  extends Omit<ComponentProps<"div">, "children"> {
+export interface ProgressRootProps extends Omit<
+  ComponentProps<"div">,
+  "children"
+> {
   children?: ReactNode;
   /** Maximum value (default 100) */
   max?: number;
@@ -155,7 +157,7 @@ export const ProgressTrack = ({
       className={cn(
         "relative w-full min-w-0 overflow-hidden rounded-full bg-foreground/40",
         TRACK_SIZE[size],
-        className
+        className,
       )}
       data-slot="progress-track"
       max={max - min}
@@ -196,7 +198,7 @@ export const ProgressIndicator = ({
       initial = { transform: "translateX(-100%)" };
       transition = loopTransition(
         { duration: INDETERMINATE_DURATION, ease: EASE_IN_OUT },
-        LOOP_REPEAT_DELAY.progress
+        LOOP_REPEAT_DELAY.progress,
       );
     } else {
       // Off screen: rest at the start instead of looping unseen.
@@ -221,7 +223,7 @@ export const ProgressIndicator = ({
         className={cn(
           "block h-full rounded-full bg-brand",
           isLooping && LOOP_CLASS,
-          className
+          className,
         )}
         initial={initial}
         style={{
@@ -300,7 +302,11 @@ export default function Progress({
           {showValue && value !== null ? <ProgressValue /> : null}
         </div>
       ) : null}
-      <ProgressTrack aria-label={label ? undefined : ariaLabel} size={size}>
+      <ProgressTrack
+        aria-label={label || ariaLabel}
+        {...(value === null ? {} : { "aria-valuetext": undefined })}
+        size={size}
+      >
         <ProgressIndicator />
       </ProgressTrack>
     </ProgressRoot>

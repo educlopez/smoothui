@@ -6,7 +6,7 @@ const ICONS = [<Mountain key="m" />, <Waves key="w" />, <TreePine key="t" />];
 
 const tabs: PhototabTab[] = PHOTO_TABS.map((tab, index) => ({
   icon: ICONS[index],
-  image: sceneSrc(tab.scene, "w-600,h-600"),
+  image: sceneSrc(tab.scene),
   name: tab.name,
 }));
 

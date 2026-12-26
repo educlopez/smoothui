@@ -4,19 +4,14 @@ import UserAccountAvatar, {
   type Order,
   type UserData,
 } from "@repo/smoothui/components/user-account-avatar";
-import { getImageKitUrl } from "@smoothui/data";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import { useEffect, useState } from "react";
 
 const [PERSON] = somePeople(1, 7);
 
 const demoUser: UserData = {
-  avatar: getImageKitUrl(`${PERSON.avatar}`, {
-    format: "auto",
-    height: 96,
-    quality: 85,
-    width: 96,
-  }),
+  avatar: getAvatarUrl(PERSON.avatar),
   email: PERSON.email,
   name: PERSON.name,
 };

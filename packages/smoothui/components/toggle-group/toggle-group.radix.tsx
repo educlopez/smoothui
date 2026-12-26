@@ -63,13 +63,13 @@ const ToggleGroupRoot = ({
         className={cn(
           "inline-flex items-center justify-center gap-0.5 rounded-lg bg-foreground/10 p-1",
           "data-[orientation=vertical]:flex-col",
-          className
+          className,
         )}
         data-slot="toggle-group"
         defaultValue={defaultValue as string[] | undefined}
         onValueChange={(next) => {
           (onValueChange as ((groupValue: string[]) => void) | undefined)?.(
-            next
+            next,
           );
         }}
         type="multiple"
@@ -92,13 +92,13 @@ const ToggleGroupRoot = ({
       className={cn(
         "inline-flex items-center justify-center gap-0.5 rounded-lg bg-foreground/10 p-1",
         "data-[orientation=vertical]:flex-col",
-        className
+        className,
       )}
       data-slot="toggle-group"
       defaultValue={singleDefault}
       onValueChange={(next) => {
         (onValueChange as ((groupValue: string[]) => void) | undefined)?.(
-          next ? [next] : []
+          next ? [next] : [],
         );
       }}
       type="single"
@@ -129,13 +129,13 @@ const ToggleGroupItem = ({
       aria-label={ariaLabel}
       asChild
       className={cn(
-        "relative inline-flex h-8 shrink-0 select-none items-center justify-center gap-2 rounded-md border border-transparent px-2.5 font-medium text-sm outline-none",
+        "relative inline-flex h-[calc(var(--sui-control)-0.5rem)] shrink-0 select-none items-center justify-center gap-2 rounded-md border border-transparent px-2.5 font-medium text-sm outline-none",
         "pointer-coarse:after:-translate-1/2 pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-10 pointer-coarse:after:min-w-10 pointer-coarse:after:content-['']",
         "bg-transparent text-muted-foreground shadow-none",
         "state-transition focus-ring hover:bg-muted/80",
         "data-[state=on]:border-border data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm dark:data-[state=on]:bg-foreground/15",
         "disabled:pointer-events-none disabled:border-foreground/25 disabled:bg-foreground/10 disabled:text-muted-foreground",
-        className
+        className,
       )}
       data-slot="toggle-group-item"
       disabled={disabled}

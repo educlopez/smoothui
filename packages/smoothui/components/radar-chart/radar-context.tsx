@@ -56,6 +56,8 @@ export interface RadarContextValue {
   setActiveMetric: (index: number | null) => void;
   /** Asks to make a series active, honouring the hover delay and the click lock. */
   setHoveredIndex: (index: number | null) => void;
+  /** Available horizontal space for labels, including the plot margins. */
+  width?: number;
 }
 
 const RadarContext = React.createContext<RadarContextValue | null>(null);

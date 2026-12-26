@@ -36,7 +36,8 @@ export default function FocusBlurResolve({
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
 
   return (
-    <span aria-label={children} className={className} ref={ref}>
+    <span className={className} ref={ref}>
+      <span className="sr-only">{children}</span>
       <motion.span
         key={shouldReduceMotion ? "static" : "motion"}
         animate={

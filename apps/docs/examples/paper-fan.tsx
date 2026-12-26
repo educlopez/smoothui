@@ -18,7 +18,7 @@ export default function PaperFanDemo() {
       <button
         type="button"
         className="focus-ring inline-grid max-w-full place-items-center rounded-xl outline-none"
-        aria-label="Fold prints"
+        aria-label={value === 0 ? "Unfold prints" : "Fold prints"}
         onClick={() => setValue((current) => (current === 0 ? 114 : 0))}
       >
         <PaperFan images={photos} spread={value} />

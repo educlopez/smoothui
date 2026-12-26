@@ -1,12 +1,12 @@
 "use client";
 import { Icon as BrandMark } from "@docs/components/icon";
-
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@repo/shadcn-ui/components/ui/popover";
 import { cn } from "@repo/shadcn-ui/lib/utils";
+import { getAvatarUrl } from "@smoothui/data";
 import { somePeople } from "@smoothui/data/people";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -72,7 +72,7 @@ interface InteractiveAvatarTutorialProps {
 // A fictional generated identity, separate from the real article author.
 const [tutorialPerson] = somePeople(1, 7);
 const mockUser = {
-  avatar: `${tutorialPerson.avatar}?tr=w-96,h-96,q-85,f-auto`,
+  avatar: getAvatarUrl(tutorialPerson.avatar),
   email: tutorialPerson.email,
   name: tutorialPerson.name,
 };

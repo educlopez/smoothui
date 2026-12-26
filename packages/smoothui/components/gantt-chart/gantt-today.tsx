@@ -81,7 +81,7 @@ function GanttTodayImpl({ label, showDate = true }: GanttTodayProps) {
       aria-pressed={viewMoved ? undefined : revealed}
       onClick={() => (viewMoved ? resetView() : setRevealed(!revealed))}
       className={cn(
-        "absolute top-1/2 z-10 inline-flex h-5 -translate-y-1/2 items-center gap-0.5 whitespace-nowrap rounded-full border px-2 font-medium text-xs tabular-nums outline-none transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
+        "focus-ring state-transition absolute top-1/2 z-10 inline-flex h-5 -translate-y-1/2 cursor-pointer items-center gap-0.5 whitespace-nowrap rounded-full border px-2 font-medium text-xs tabular-nums outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2",
         revealed && !viewMoved
           ? "border-foreground bg-foreground text-background"
           : "border-border bg-card text-foreground hover:bg-muted",

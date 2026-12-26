@@ -40,7 +40,7 @@ describe("registry-style", () => {
         "index.tsx",
         "checkbox.base.tsx",
         "checkbox.radix.tsx",
-      ])
+      ]),
     ).toBe(true);
     expect(isDualPrimitivePackage(["index.tsx"])).toBe(false);
   });
@@ -80,9 +80,14 @@ const OFFICIAL_SHADCN_STYLES = [
 ] as const;
 
 describe("known registry styles", () => {
+  it("accepts shadcn's Tailwind 4 expansion of new-york as Radix", () => {
+    expect(isKnownRegistryStyle("new-york-v4")).toBe(true);
+    expect(resolvePrimitiveStyle("new-york-v4")).toBe("radix");
+  });
+
   it("accepts official base-*, radix-*, default, and new-york styles", () => {
     const served = OFFICIAL_SHADCN_STYLES.filter(
-      (style) => !style.startsWith("aria-")
+      (style) => !style.startsWith("aria-"),
     );
     expect(OFFICIAL_SHADCN_STYLES).toHaveLength(26);
     for (const style of served) {
@@ -92,7 +97,7 @@ describe("known registry styles", () => {
 
   it("maps official Base and Radix styles to the matching twin", () => {
     const served = OFFICIAL_SHADCN_STYLES.filter(
-      (style) => !style.startsWith("aria-")
+      (style) => !style.startsWith("aria-"),
     );
     for (const style of served) {
       const expected = style.startsWith("base-") ? "base" : "radix";
@@ -102,10 +107,10 @@ describe("known registry styles", () => {
 
   it("treats aria-* as React Aria, not as a served twin", () => {
     expect(UNSUPPORTED_ARIA_STYLE_ERROR).toBe(
-      "React Aria styles are not supported yet"
+      "React Aria styles are not supported yet",
     );
     for (const style of OFFICIAL_SHADCN_STYLES.filter((name) =>
-      name.startsWith("aria-")
+      name.startsWith("aria-"),
     )) {
       expect(isAriaStyle(style), style).toBe(true);
       expect(isKnownRegistryStyle(style), style).toBe(false);
@@ -120,7 +125,7 @@ describe("known registry styles", () => {
     expect(KNOWN_REGISTRY_STYLES).not.toContain("aria-nova");
     expect(KNOWN_REGISTRY_STYLES).not.toContain("aria-maia");
     expect(
-      KNOWN_REGISTRY_STYLES.some((style) => style.startsWith("aria-"))
+      KNOWN_REGISTRY_STYLES.some((style) => style.startsWith("aria-")),
     ).toBe(false);
   });
 
@@ -135,37 +140,37 @@ describe("known registry styles", () => {
 describe("registryDependencyUrl", () => {
   it("keeps the flat Base URL when the request has no style", () => {
     expect(registryDependencyUrl("dialog")).toBe(
-      "https://smoothui.dev/r/dialog.json"
+      "https://smoothui.dev/r/dialog.json",
     );
     expect(registryDependencyUrl("dialog", null)).toBe(
-      "https://smoothui.dev/r/dialog.json"
+      "https://smoothui.dev/r/dialog.json",
     );
     expect(registryDependencyUrl("smooth-button", "")).toBe(
-      "https://smoothui.dev/r/smooth-button.json"
+      "https://smoothui.dev/r/smooth-button.json",
     );
   });
 
   it("prefixes component dependencies with the request style", () => {
     expect(registryDependencyUrl("dialog", "radix-nova")).toBe(
-      "https://smoothui.dev/r/radix-nova/dialog.json"
+      "https://smoothui.dev/r/radix-nova/dialog.json",
     );
     expect(registryDependencyUrl("toggle", "new-york")).toBe(
-      "https://smoothui.dev/r/new-york/toggle.json"
+      "https://smoothui.dev/r/new-york/toggle.json",
     );
     expect(registryDependencyUrl("avatar", "base-nova")).toBe(
-      "https://smoothui.dev/r/base-nova/avatar.json"
+      "https://smoothui.dev/r/base-nova/avatar.json",
     );
     expect(registryDependencyUrl("smooth-button", "radix-nova")).toBe(
-      "https://smoothui.dev/r/radix-nova/smooth-button.json"
+      "https://smoothui.dev/r/radix-nova/smooth-button.json",
     );
   });
 
   it("keeps data and tokens on the flat URL even when a style is set", () => {
     expect(registryDependencyUrl("data", "radix-nova")).toBe(
-      "https://smoothui.dev/r/data.json"
+      "https://smoothui.dev/r/data.json",
     );
     expect(registryDependencyUrl("tokens", "new-york")).toBe(
-      "https://smoothui.dev/r/tokens.json"
+      "https://smoothui.dev/r/tokens.json",
     );
   });
 });

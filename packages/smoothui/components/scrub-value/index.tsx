@@ -42,7 +42,6 @@ export default function ScrubValue({
 }: ScrubValueProps) {
   const [current, setCurrent] = useState<number | null>(defaultValue);
   const [badge, setBadge] = useState<{ x: number; y: number; delta: number }>();
-  const [pointer, setPointer] = useState<{ x: number; y: number }>();
   const [pointerFocus, setPointerFocus] = useState(false);
   const surface = useRef<HTMLDivElement>(null);
   const drag = useRef<{
@@ -112,8 +111,7 @@ export default function ScrubValue({
         aria-valuenow={display}
         aria-valuetext={unit ? `${display} ${unit}` : undefined}
         className={cn(
-          "focus-ring relative isolate flex h-11 w-40 max-w-full cursor-ew-resize touch-none select-none items-center gap-1 overflow-hidden rounded-xl border border-border bg-card px-2.5 text-sm outline-none focus-visible:ring-inset aria-disabled:cursor-not-allowed focus-visible:data-[pointer-focus=true]:ring-0",
-          pointer && !disabled && "cursor-none",
+          "group/scrub focus-ring state-transition relative isolate flex h-(--sui-control) w-40 max-w-full cursor-ew-resize touch-none select-none items-center gap-1 overflow-hidden rounded-md border border-input bg-card px-3 text-foreground text-sm shadow-xs outline-none focus-visible:ring-inset aria-disabled:cursor-not-allowed aria-disabled:border-foreground/20 aria-disabled:bg-muted aria-disabled:text-muted-foreground focus-visible:data-[pointer-focus=true]:ring-0",
           className,
         )}
         data-pointer-focus={pointerFocus}
@@ -145,12 +143,10 @@ export default function ScrubValue({
         }}
         onLostPointerCapture={() => {
           if (drag.current) {
-            setPointer(undefined);
             end(true);
           }
         }}
         onPointerCancel={() => {
-          setPointer(undefined);
           end(true);
         }}
         onPointerDown={(event) => {
@@ -176,15 +172,7 @@ export default function ScrubValue({
           };
           event.currentTarget.setPointerCapture(event.pointerId);
         }}
-        onPointerLeave={() => {
-          if (!drag.current) {
-            setPointer(undefined);
-          }
-        }}
         onPointerMove={(event) => {
-          if (!disabled && event.pointerType === "mouse") {
-            setPointer({ x: event.clientX, y: event.clientY });
-          }
           const gesture = drag.current;
           if (gesture?.id !== event.pointerId) {
             return;
@@ -214,16 +202,6 @@ export default function ScrubValue({
           if (drag.current?.id !== event.pointerId) {
             return;
           }
-          const { bottom, left, right, top } =
-            event.currentTarget.getBoundingClientRect();
-          if (
-            event.clientX < left ||
-            event.clientX > right ||
-            event.clientY < top ||
-            event.clientY > bottom
-          ) {
-            setPointer(undefined);
-          }
           end();
         }}
         ref={surface}
@@ -232,17 +210,28 @@ export default function ScrubValue({
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 origin-left bg-foreground/15"
+          className="pointer-events-none absolute inset-0 -z-10 origin-left bg-foreground/15 group-aria-disabled/scrub:opacity-40"
           data-scrub-fill=""
           style={{ transform: `scaleX(${fill})` }}
         />
-        <span className="mr-auto truncate text-foreground" id={labelId}>
+        <span className="truncate" id={labelId}>
           {label}
         </span>
         <span
-          className="shrink-0 font-medium text-foreground tabular-nums"
-          data-scrub-value=""
+          aria-hidden="true"
+          className="flex min-w-0 flex-1 justify-center overflow-hidden"
         >
+          {!disabled && (
+            <span
+              className="flex gap-0.5 opacity-0 transition-opacity group-hover/scrub:opacity-100 motion-reduce:transition-none"
+              data-scrub-cursor=""
+            >
+              <Triangle className="-rotate-90" size={9} strokeWidth={2.5} />
+              <Triangle className="rotate-90" size={9} strokeWidth={2.5} />
+            </span>
+          )}
+        </span>
+        <span className="shrink-0 font-medium tabular-nums" data-scrub-value="">
           {display}
         </span>
         {unit ? (
@@ -252,56 +241,31 @@ export default function ScrubValue({
       {typeof document === "undefined"
         ? null
         : createPortal(
-            <>
-              {pointer && !disabled ? (
-                <span
+            <AnimatePresence>
+              {badge ? (
+                <motion.div
+                  animate={{ opacity: 1 }}
                   aria-hidden="true"
-                  className="dark pointer-events-none fixed top-0 left-0 z-[100] text-foreground"
-                  data-scrub-cursor=""
+                  className="pointer-events-none fixed top-0 left-0 z-[100] text-foreground"
+                  data-scrub-follower=""
+                  exit={{ opacity: 0 }}
+                  initial={reduced ? false : { opacity: 0 }}
                   style={{
-                    transform: `translate3d(${pointer.x}px,${pointer.y}px,0)`,
+                    transform: `translate3d(${badge.x}px,${badge.y}px,0)`,
                   }}
+                  transition={
+                    reduced
+                      ? DURATION_INSTANT
+                      : { duration: DURATION.fast, ease: EASE_OUT }
+                  }
                 >
-                  <span className="absolute flex -translate-x-1/2 -translate-y-1/2 gap-0.5 drop-shadow-sm">
-                    <Triangle
-                      className="-rotate-90"
-                      size={9}
-                      strokeWidth={2.5}
-                    />
-                    <Triangle
-                      className="rotate-90"
-                      size={9}
-                      strokeWidth={2.5}
-                    />
+                  <span className="absolute bottom-4 left-0 min-w-max -translate-x-1/2 rounded-full bg-foreground px-2 py-0.5 font-medium text-background text-xs tabular-nums shadow-sm">
+                    {badge.delta > 0 ? "+" : ""}
+                    {badge.delta}
                   </span>
-                </span>
+                </motion.div>
               ) : null}
-              <AnimatePresence>
-                {badge ? (
-                  <motion.div
-                    animate={{ opacity: 1 }}
-                    aria-hidden="true"
-                    className="dark pointer-events-none fixed top-0 left-0 z-[100] text-foreground"
-                    data-scrub-follower=""
-                    exit={{ opacity: 0 }}
-                    initial={reduced ? false : { opacity: 0 }}
-                    style={{
-                      transform: `translate3d(${badge.x}px,${badge.y}px,0)`,
-                    }}
-                    transition={
-                      reduced
-                        ? DURATION_INSTANT
-                        : { duration: DURATION.fast, ease: EASE_OUT }
-                    }
-                  >
-                    <span className="absolute bottom-4 left-0 min-w-max -translate-x-1/2 rounded-full bg-foreground px-2 py-0.5 font-medium text-background text-xs tabular-nums shadow-sm">
-                      {badge.delta > 0 ? "+" : ""}
-                      {badge.delta}
-                    </span>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-            </>,
+            </AnimatePresence>,
             document.body,
           )}
     </>

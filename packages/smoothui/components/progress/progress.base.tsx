@@ -91,6 +91,7 @@ export const ProgressRoot = ({
     <ProgressPrimitive.Root
       className={cn("flex w-full min-w-0 flex-col gap-2", className)}
       data-slot="progress"
+      locale="en-US"
       max={max}
       min={min}
       value={value}
@@ -108,7 +109,7 @@ export const ProgressTrack = ({
     className={cn(
       "relative w-full min-w-0 overflow-hidden rounded-full bg-foreground/40",
       TRACK_SIZE[size],
-      className
+      className,
     )}
     data-slot="progress-track"
     {...props}
@@ -147,7 +148,7 @@ export const ProgressIndicator = ({
       initial = { transform: "translateX(-100%)" };
       transition = loopTransition(
         { duration: INDETERMINATE_DURATION, ease: EASE_IN_OUT },
-        LOOP_REPEAT_DELAY.progress
+        LOOP_REPEAT_DELAY.progress,
       );
     } else {
       // Off screen: rest at the start instead of looping unseen.
@@ -170,7 +171,7 @@ export const ProgressIndicator = ({
       className={cn(
         "block h-full rounded-full bg-brand",
         isLooping && LOOP_CLASS,
-        className
+        className,
       )}
       data-slot="progress-indicator"
       render={
@@ -226,7 +227,9 @@ export default function Progress({
 
   return (
     <ProgressRoot
-      aria-label={label ? undefined : ariaLabel}
+      aria-label={label || ariaLabel}
+      // VoiceOver already computes a percentage from the range.
+      {...(value === null ? {} : { "aria-valuetext": undefined })}
       className={className}
       max={max}
       min={min}

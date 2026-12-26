@@ -18,10 +18,10 @@ export interface AlertProps extends Omit<ComponentProps<"div">, "title"> {
 
 const VARIANT_CLASS: Record<AlertVariant, string> = {
   destructive:
-    "border-destructive/30 bg-destructive/10 text-destructive dark:border-destructive/40",
+    "border-destructive/30 bg-destructive/10 text-destructive-ink dark:border-destructive/40",
   info: "border-foreground/15 bg-foreground/5 text-foreground",
-  success: "border-success/30 bg-success/10 text-success",
-  warning: "border-warning/30 bg-warning/10 text-warning",
+  success: "border-success/30 bg-success/10 text-green-ink",
+  warning: "border-warning/30 bg-warning/10 text-amber-ink",
 };
 
 /**
@@ -40,7 +40,7 @@ export default function Alert({
       className={cn(
         "relative flex w-full gap-3 rounded-lg border px-4 py-3 text-sm",
         VARIANT_CLASS[variant],
-        className
+        className,
       )}
       data-slot="alert"
       data-variant={variant}
@@ -64,7 +64,7 @@ export default function Alert({
         ) : null}
         {children ? (
           <div
-            className="text-current/80 leading-relaxed [&_a]:underline"
+            className="text-foreground/80 leading-relaxed [&_a]:underline"
             data-slot="alert-description"
           >
             {children}

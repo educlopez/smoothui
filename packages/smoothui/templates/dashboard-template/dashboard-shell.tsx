@@ -500,7 +500,7 @@ const NavPane = ({
                 Dismiss
               </SmoothButton>
               <SmoothButton
-                className="h-auto p-0 font-medium text-brand"
+                className="h-auto p-0 font-medium text-brand-ink"
                 color="accent"
                 onClick={() =>
                   toast("Forecasts", {

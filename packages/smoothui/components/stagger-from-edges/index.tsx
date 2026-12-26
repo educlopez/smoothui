@@ -40,7 +40,8 @@ export default function StaggerFromEdges({
   const lastIndex = characters.length - 1;
 
   return (
-    <span aria-label={children} className={className} ref={ref}>
+    <span className={className} ref={ref}>
+      <span className="sr-only">{children}</span>
       {characters.map((char, index) => {
         // Distance from the nearest edge (0 = edge character, increases toward center)
         const distanceFromEdge = Math.min(index, lastIndex - index);

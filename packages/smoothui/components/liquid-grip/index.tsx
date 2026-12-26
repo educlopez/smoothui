@@ -53,7 +53,7 @@ export default function LiquidGrip({
   return (
     <div className={cn("w-full max-w-sm", className)} data-liquid-grip="">
       <label
-        className="mb-2 block font-medium text-foreground text-sm"
+        className="mb-1.5 block font-medium text-foreground text-sm"
         htmlFor={field}
       >
         {label}
@@ -64,7 +64,7 @@ export default function LiquidGrip({
           aria-describedby={
             cn(hint && `${field}-hint`, props["aria-describedby"]) || undefined
           }
-          className="focus-ring block w-full resize-none rounded-2xl border border-input bg-card p-3 pr-9 pb-6 text-base text-foreground outline-none placeholder:text-muted-foreground md:text-sm"
+          className="state-transition focus-ring block w-full resize-none rounded-md border border-input bg-card px-3 pt-2 pr-9 pb-6 text-base text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring disabled:cursor-not-allowed disabled:border-foreground/20 disabled:bg-muted disabled:text-muted-foreground disabled:placeholder:text-muted-foreground/70 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:pointer-fine:text-sm dark:aria-invalid:ring-destructive/40"
           id={field}
           style={{ ...props.style, height }}
         />
@@ -72,7 +72,8 @@ export default function LiquidGrip({
           aria-controls={field}
           aria-label={`Resize ${label}`}
           data-sui-sound-gesture="slide"
-          className="focus-ring absolute right-0 bottom-0 grid size-11 cursor-ns-resize touch-none place-items-center rounded-br-2xl text-muted-foreground outline-none hover:text-foreground active:text-foreground"
+          className="focus-ring state-transition absolute right-0 bottom-0 grid size-11 cursor-ns-resize touch-none place-items-center rounded-br-md text-muted-foreground outline-none enabled:active:text-foreground enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={props.disabled}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               stop(true);
@@ -86,8 +87,14 @@ export default function LiquidGrip({
           onLostPointerCapture={() => stop(false)}
           onPointerCancel={() => stop(true)}
           onPointerDown={(event) => {
-            if (event.button !== 0 || !event.isPrimary) {
+            if (props.disabled || event.button !== 0 || !event.isPrimary) {
               return;
+            }
+            // WebKit does not focus a button on mouse down. Route Escape to
+            // the grip during a resize without stealing focus on touch.
+            if (event.pointerType === "mouse") {
+              event.preventDefault();
+              event.currentTarget.focus({ preventScroll: true });
             }
             event.currentTarget.setPointerCapture(event.pointerId);
             drag.current = {
@@ -99,7 +106,7 @@ export default function LiquidGrip({
           }}
           onPointerMove={(event) => {
             const gesture = drag.current;
-            if (gesture?.id !== event.pointerId) {
+            if (props.disabled || gesture?.id !== event.pointerId) {
               return;
             }
             const delta = event.clientY - gesture.start;

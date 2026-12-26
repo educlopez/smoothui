@@ -205,6 +205,17 @@ const RansomNote = ({
     // given text + seed + intensity combination.
   }, [text, seed, clampedIntensity, fonts, palette, rotation]);
 
+  // Keep the original stagger and random seed, but wrap at word boundaries.
+  const words: { start: number; letters: RansomNoteScrap[] }[] = [];
+  for (const [index, scrap] of scraps.entries()) {
+    const word = words.at(-1);
+    if (!word || scrap.isWhitespace || word.letters[0].isWhitespace) {
+      words.push({ letters: [scrap], start: index });
+    } else {
+      word.letters.push(scrap);
+    }
+  }
+
   return (
     <div className={cn("relative inline-block", className)}>
       <span className="sr-only">{text}</span>
@@ -212,74 +223,81 @@ const RansomNote = ({
         aria-hidden="true"
         className="flex flex-wrap items-baseline leading-none"
       >
-        {scraps.map((scrap, index) => {
-          const restState: RansomNoteRestState = {
-            opacity: 1,
-            rotate: scrap.rotation,
-            x: 0,
-            y: 0,
-          };
+        {words.map(({ letters, start }) => (
+          <span
+            key={start}
+            className="inline-flex max-w-full flex-wrap items-baseline"
+          >
+            {letters.map((scrap, offset) => {
+              const index = start + offset;
+              const restState: RansomNoteRestState = {
+                opacity: 1,
+                rotate: scrap.rotation,
+                x: 0,
+                y: 0,
+              };
 
-          let initial: TargetAndTransition = restState;
-          let animateState: TargetAndTransition = restState;
-          let transition: RansomNoteTransition = STATIC_TRANSITION;
+              let initial: TargetAndTransition = restState;
+              let animateState: TargetAndTransition = restState;
+              let transition: RansomNoteTransition = STATIC_TRANSITION;
 
-          if (!shouldReduceMotion && animate === "assemble") {
-            initial = {
-              opacity: 0,
-              rotate: scrap.rotation + scrap.entranceRotation,
-              x: scrap.entranceOffsetX,
-              y: scrap.entranceOffsetY,
-            };
-            animateState = restState;
-            transition = {
-              bounce: SPRING_BOUNCE,
-              delay: index * stagger,
-              duration: SPRING_DURATION,
-              type: "spring",
-            };
-          } else if (!shouldReduceMotion && animate === "jitter") {
-            initial = restState;
-            animateState = {
-              rotate: [
-                scrap.rotation - scrap.jitterRotation,
-                scrap.rotation + scrap.jitterRotation,
-              ],
-            };
-            transition = {
-              delay: index * stagger,
-              duration: scrap.jitterDuration,
-              ease: JITTER_EASE,
-              repeat: Number.POSITIVE_INFINITY,
-              repeatType: "mirror",
-            };
-          }
+              if (!shouldReduceMotion && animate === "assemble") {
+                initial = {
+                  opacity: 0,
+                  rotate: scrap.rotation + scrap.entranceRotation,
+                  x: scrap.entranceOffsetX,
+                  y: scrap.entranceOffsetY,
+                };
+                animateState = restState;
+                transition = {
+                  bounce: SPRING_BOUNCE,
+                  delay: index * stagger,
+                  duration: SPRING_DURATION,
+                  type: "spring",
+                };
+              } else if (!shouldReduceMotion && animate === "jitter") {
+                initial = restState;
+                animateState = {
+                  rotate: [
+                    scrap.rotation - scrap.jitterRotation,
+                    scrap.rotation + scrap.jitterRotation,
+                  ],
+                };
+                transition = {
+                  delay: index * stagger,
+                  duration: scrap.jitterDuration,
+                  ease: JITTER_EASE,
+                  repeat: Number.POSITIVE_INFINITY,
+                  repeatType: "mirror",
+                };
+              }
 
-          return (
-            <motion.span
-              animate={animateState}
-              className={cn(
-                "inline-block select-none whitespace-pre",
-                !scrap.isWhitespace &&
-                  "rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10",
-              )}
-              initial={initial}
-              // biome-ignore lint/suspicious/noArrayIndexKey: characters have no stable id
-              key={index}
-              style={{
-                backgroundColor: scrap.backgroundColor,
-                color: scrap.isWhitespace ? undefined : SCRAP_TEXT_COLOR,
-                fontFamily: scrap.fontFamily,
-                fontSize: `${scrap.fontScale}em`,
-                skewX: scrap.skew,
-                transformOrigin: "50% 50%",
-              }}
-              transition={transition}
-            >
-              {scrap.char}
-            </motion.span>
-          );
-        })}
+              return (
+                <motion.span
+                  animate={animateState}
+                  className={cn(
+                    "inline-block select-none whitespace-pre",
+                    !scrap.isWhitespace &&
+                      "rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10",
+                  )}
+                  initial={initial}
+                  key={index}
+                  style={{
+                    backgroundColor: scrap.backgroundColor,
+                    color: scrap.isWhitespace ? undefined : SCRAP_TEXT_COLOR,
+                    fontFamily: scrap.fontFamily,
+                    fontSize: `${scrap.fontScale}em`,
+                    skewX: scrap.skew,
+                    transformOrigin: "50% 50%",
+                  }}
+                  transition={transition}
+                >
+                  {scrap.char}
+                </motion.span>
+              );
+            })}
+          </span>
+        ))}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@repo/smoothui-utils";
 import { getAllPeople, getAvatarUrl, type Person } from "@smoothui/data";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
@@ -41,7 +42,12 @@ export function TeamGrid({
           <p className="mt-6 text-foreground/70 text-lg/8">{description}</p>
         </motion.div>
         <motion.ul
-          className="mx-auto mt-20 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3 xl:grid-cols-4"
+          className={cn(
+            "mx-auto mt-20 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:mx-0 lg:max-w-none",
+            members.length === DEFAULT_MEMBER_COUNT
+              ? "lg:grid-cols-4"
+              : "lg:grid-cols-3 xl:grid-cols-4",
+          )}
           ref={ref}
         >
           {members.map((member, index) => (
@@ -83,7 +89,7 @@ export function TeamGrid({
                 >
                   <img
                     alt={member.name}
-                    className="aspect-14/13 w-full rounded-2xl object-cover outline-1 outline-black/5 -outline-offset-1 transition-[outline-color] duration-300 group-hover:outline-black/10 dark:outline-white/10 dark:group-hover:outline-white/20"
+                    className="state-transition aspect-14/13 w-full rounded-2xl object-cover object-top outline-1 outline-border -outline-offset-1 group-hover:outline-input"
                     draggable={false}
                     height={AVATAR_SIZE}
                     src={getAvatarUrl(member.avatar, AVATAR_SIZE)}

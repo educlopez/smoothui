@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 21, 2026",
     description:
+      "Meter, GitHub Stars Animation, Social Hover Card, and Duration Picker keep the same formatted text on the server and in the browser.",
+    href: "/docs/guides/changelog#stable-locale-formatting",
+    id: "stable-locale-formatting",
+    title: "Stable locale formatting",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 21, 2026",
+    description:
       "Try 20 additional interactive components, including liquid navigation, draggable controls and animated data visualizations.",
     href: "/docs/guides/changelog#recovered-interaction-collection",
     id: "recovered-interaction-collection",

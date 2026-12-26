@@ -144,7 +144,7 @@ export const ChatThread = ({
   // render would make that memo pointless.
   const allTurns = useMemo(
     () => [...turns, ...localTurns],
-    [turns, localTurns]
+    [turns, localTurns],
   );
   const isBusy = phase !== "idle";
   const state: AIState = phase === "streaming" ? "streaming" : "thinking";
@@ -167,7 +167,7 @@ export const ChatThread = ({
           (turn.tool ? turn.tool.args.length + turn.tool.result.length : 0) +
           (turn.diff?.lines.reduce(
             (chars, line) => chars + line.content.length,
-            0
+            0,
           ) ?? 0)
         );
       }, 0) / CHARS_PER_TOKEN;
@@ -180,7 +180,7 @@ export const ChatThread = ({
         (turn.from === "user" && turn.attachments
           ? turn.attachments.length * TOKENS_PER_ATTACHMENT
           : 0),
-      0
+      0,
     );
 
     return [
@@ -198,7 +198,9 @@ export const ChatThread = ({
   const used = breakdown.reduce((total, item) => total + item.tokens, 0);
 
   return (
-    <section className={cn("flex min-w-0 flex-1 flex-col", className)}>
+    <section
+      className={cn("flex min-w-0 flex-1 flex-col overflow-y-auto", className)}
+    >
       <header className="flex items-center gap-3 border-border/60 border-b px-4 py-2.5">
         {/* The only way into the conversation list on a phone, where the sidebar
             has no column of its own. */}
@@ -223,7 +225,7 @@ export const ChatThread = ({
       </header>
 
       <AIConversation
-        className="flex-1 px-4"
+        className="min-h-40 flex-1 px-4"
         contentKey={`${allTurns.length}-${streamed.length}-${phase}`}
       >
         {/* `px-2`, not decoration: the scroller clips at its padding box, and the
@@ -286,6 +288,7 @@ export const ChatThread = ({
       <div className="border-border/60 border-t px-4 py-3">
         <div className="mx-auto w-full max-w-2xl">
           <AIPromptInput
+            aria-label="Ask about the shop"
             attachments={draftAttachments}
             maxLength={2000}
             onAttach={() => {
@@ -293,14 +296,14 @@ export const ChatThread = ({
               // the control does something real instead of miming it.
               setDraftAttachments((current) => {
                 const next = ATTACHABLE_FILES.find(
-                  (file) => !current.some((item) => item.id === file.id)
+                  (file) => !current.some((item) => item.id === file.id),
                 );
                 return next ? [...current, next] : current;
               });
             }}
             onRemoveAttachment={(id) =>
               setDraftAttachments((current) =>
-                current.filter((file) => file.id !== id)
+                current.filter((file) => file.id !== id),
               )
             }
             onStop={stop}
@@ -512,7 +515,7 @@ const ModelPicker = ({
                 "h-auto w-full flex-col items-start rounded-lg px-2 py-1.5 font-normal",
                 option.label === value
                   ? "text-foreground"
-                  : "text-muted-foreground"
+                  : "text-muted-foreground",
               )}
               key={option.id}
               onClick={() => {

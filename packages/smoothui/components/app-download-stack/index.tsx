@@ -49,13 +49,13 @@ const CHECKMARK_TRANSITION_DURATION = 0.3;
  * literal rather than imported from `@smoothui/data` so the component stays
  * self-contained when the registry copies it into someone else's project.
  */
-const ICON_BASE = "https://ik.imagekit.io/16u211libb/smoothui/app-icons";
+const ICON_BASE = "/examples/app-icons";
 
 const defaultApps: AppData[] = [
-  { icon: `${ICON_BASE}/safari.png?tr=w-128`, id: 1, name: "Safari" },
-  { icon: `${ICON_BASE}/photos.png?tr=w-128`, id: 2, name: "Photos" },
-  { icon: `${ICON_BASE}/podcasts.png?tr=w-128`, id: 3, name: "Podcasts" },
-  { icon: `${ICON_BASE}/calendar.png?tr=w-128`, id: 4, name: "Calendar" },
+  { icon: `${ICON_BASE}/safari.png`, id: 1, name: "Safari" },
+  { icon: `${ICON_BASE}/photos.png`, id: 2, name: "Photos" },
+  { icon: `${ICON_BASE}/podcasts.png`, id: 3, name: "Podcasts" },
+  { icon: `${ICON_BASE}/calendar.png`, id: 4, name: "Calendar" },
 ];
 
 export default function AppDownloadStack({
@@ -461,7 +461,7 @@ export default function AppDownloadStack({
               key="download-complete"
               layout={!shouldReduceMotion}
             >
-              <span className="font-semibold text-success" role="status">
+              <span className="font-semibold text-green-ink" role="status">
                 Download complete
               </span>
             </motion.div>

@@ -39,7 +39,6 @@ export default function MicroScaleFade({
       <motion.span
         key={shouldReduceMotion ? "static" : "motion"}
         animate={play ? { opacity: 1, scale: 1 } : undefined}
-        aria-label={children}
         initial={
           shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }
         }

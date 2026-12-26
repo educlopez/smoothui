@@ -22,14 +22,14 @@ import PhotoStack, {
 } from "@repo/smoothui/components/photo-stack";
 import Phototab, { type PhototabTab } from "@repo/smoothui/components/phototab";
 import UserAccountAvatar from "@repo/smoothui/components/user-account-avatar";
-import { getImageKitUrl } from "@smoothui/data";
+import { getAvatarUrl } from "@smoothui/data";
 import { castAnimals, castPeople } from "@smoothui/data/cast";
 import { somePeople } from "@smoothui/data/people";
 import { Mountain, TreePine, Waves } from "lucide-react";
 import { useState } from "react";
 
 const [AVATAR_PERSON] = somePeople(1, 7);
-const SCENE = `${METADATA_SCENE.src}?tr=w-800,f-auto`;
+const SCENE = METADATA_SCENE.src;
 function CounterDemo() {
   const [value, setValue] = useState(128);
   return (
@@ -131,7 +131,7 @@ const PHOTO_TAB_ICONS = [
 function PhototabDemo() {
   const tabs: PhototabTab[] = PHOTO_TABS.map((tab, index) => ({
     icon: PHOTO_TAB_ICONS[index],
-    image: sceneSrc(tab.scene, "w-600,h-600"),
+    image: sceneSrc(tab.scene),
     name: tab.name,
   }));
   return (
@@ -155,7 +155,7 @@ const STACK_PHOTOS: PhotoStackPhoto[] = [
   id: image.id,
   name: image.name,
   role: image.role,
-  src: `${image.src}?tr=w-640,h-800,f-auto`,
+  src: image.src,
 }));
 
 function PhotoStackDemo() {
@@ -168,11 +168,7 @@ function PhotoStackDemo() {
 
 function AvatarDemo() {
   const [user, setUser] = useState({
-    avatar: getImageKitUrl(AVATAR_PERSON.avatar, {
-      format: "auto",
-      height: 96,
-      width: 96,
-    }),
+    avatar: getAvatarUrl(AVATAR_PERSON.avatar),
     email: AVATAR_PERSON.email,
     name: AVATAR_PERSON.name,
   });

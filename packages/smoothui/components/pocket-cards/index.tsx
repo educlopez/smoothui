@@ -3,7 +3,9 @@
 import { cn } from "@repo/smoothui-utils";
 import { ArrowUpRight, Wallet } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { type CSSProperties, useId, useState } from "react";
+import { type CSSProperties, useId, useRef, useState } from "react";
+import { useHoverCapable } from "../../hooks/use-hover-capable";
+import { useOutsidePress } from "../../hooks/use-outside-press";
 import { DURATION_INSTANT, EASE_OUT } from "../../lib/animation";
 
 export interface PocketCard {
@@ -33,6 +35,9 @@ export default function PocketCards({
   const [picked, setPicked] = useState<string | null>(null);
   const [engaged, setEngaged] = useState(false);
   const [focus, setFocus] = useState(false);
+  const wallet = useRef<HTMLElement>(null);
+  const canHover = useHoverCapable();
+  useOutsidePress(wallet, picked !== null, () => setPicked(null));
   const reduced = useReducedMotion();
   const id = useId();
   const expanded = engaged || focus;
@@ -40,11 +45,17 @@ export default function PocketCards({
     ? DURATION_INSTANT
     : { duration: 0.3, ease: EASE_OUT };
   const display = cards.slice(0, 4);
+  // WebKit can hit the next card at its border. Reserve 40px plus that edge.
+  const fan = !canHover && picked === null;
+  const edge = 41;
+  const front = display.length === 4 ? edge * 3 : 88;
   return (
     <section
       aria-label="Wallet"
+      ref={wallet}
       className={cn(
         "relative h-[18rem] w-full max-w-[18rem] overflow-hidden rounded-b-2xl",
+        display.length === 4 && "pointer-coarse:h-82",
         className,
       )}
       onBlur={(event) => {
@@ -59,7 +70,10 @@ export default function PocketCards({
           setEngaged(true);
         }
       }}
-      onPointerLeave={() => {
+      onPointerLeave={(event) => {
+        if (event.pointerType === "touch") {
+          return;
+        }
         setEngaged(false);
         setPicked(null);
       }}
@@ -67,7 +81,10 @@ export default function PocketCards({
       {display.map((card, i) => {
         const selected = picked === card.id;
         const stack = display.length - 1 - i;
-        const y = selected ? 0 : 134 - stack * (expanded ? 25 : 2);
+        const restingY = fan
+          ? front - stack * edge
+          : 134 - stack * (expanded ? 28 : 25);
+        const y = selected ? 0 : restingY;
         return (
           <motion.button
             aria-expanded={selected}
@@ -85,7 +102,11 @@ export default function PocketCards({
                 setPicked(card.id);
               }
             }}
-            onFocus={() => setPicked(card.id)}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible")) {
+                setPicked(card.id);
+              }
+            }}
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse" && expanded) {
                 setPicked(card.id);

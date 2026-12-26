@@ -62,6 +62,6 @@ export function blogCoverImage(url: string) {
   const slug = url.split("/").filter(Boolean).at(-1) ?? url;
   const background = blogArtwork(url)?.src;
   return background
-    ? `${background}?tr=f-png,w-1200,h-630`
+    ? new URL(background, "https://smoothui.dev").href
     : `https://smoothui.dev/og/blog/${encodeURIComponent(slug)}/image.png`;
 }

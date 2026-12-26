@@ -3,6 +3,9 @@
 import * as React from "react";
 import { useChartLocale } from "./chart-format";
 
+// The bundler replaces NODE_ENV; browser-only consumers need no Node types.
+declare const process: { env: { NODE_ENV?: string } };
+
 const warned = new Set<string>();
 /** Logs a development warning once per key. */
 function warnOnceInDevelopment(key: string, message: string): void {

@@ -13,6 +13,9 @@ import {
 } from "react";
 import { DURATION, EASE_OUT, SPRING_DEFAULT } from "../../lib/animation";
 
+// A literal asChild attribute is rewritten to render by the shadcn Base installer.
+const slotProps = { asChild: true };
+
 export interface ContextMenuProps {
   /** The trigger element that opens the context menu on right-click */
   children: React.ReactNode;
@@ -124,8 +127,8 @@ const ContextMenuSubTrigger = ({
 }: ComponentProps<typeof ContextMenuPrimitive.SubTrigger>) => (
   <ContextMenuPrimitive.SubTrigger
     className={cn(
-      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[inset]:pl-8 data-[state=open]:text-accent-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
-      className
+      "flex pointer-coarse:min-h-(--sui-control-lg) cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[inset]:pl-8 data-[state=open]:text-accent-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+      className,
     )}
     data-slot="context-menu-sub-trigger"
     {...props}
@@ -148,7 +151,7 @@ const ContextMenuSubContent = ({
     <AnimatePresence>
       {isOpen ? (
         <ContextMenuPrimitive.SubContent
-          asChild
+          {...slotProps}
           data-slot="context-menu-sub-content"
           forceMount
           key="sub-content"
@@ -157,8 +160,8 @@ const ContextMenuSubContent = ({
           <motion.div
             animate={motionProps.animate}
             className={cn(
-              "overlay-surface z-50 min-w-[8rem] origin-(--radix-context-menu-content-transform-origin) overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground",
-              className
+              "overlay-surface z-50 min-w-[8rem] origin-(--radix-context-menu-content-transform-origin) overflow-hidden rounded-(--sui-panel-radius) border bg-popover p-1 text-popover-foreground",
+              className,
             )}
             exit={motionProps.exit}
             initial={motionProps.initial}
@@ -183,7 +186,7 @@ const ContextMenuContent = ({
   return (
     <ContextMenuPrimitive.Portal forceMount>
       <ContextMenuPrimitive.Content
-        asChild
+        {...slotProps}
         data-slot="context-menu-content"
         forceMount
         {...props}
@@ -191,8 +194,8 @@ const ContextMenuContent = ({
         <motion.div
           animate={motionProps.animate}
           className={cn(
-            "overlay-surface z-50 max-h-(--radix-context-menu-content-available-height) min-w-[8rem] origin-(--radix-context-menu-content-transform-origin) overflow-y-auto overflow-x-hidden rounded-md border bg-popover p-1 text-popover-foreground",
-            className
+            "overlay-surface z-50 max-h-(--radix-context-menu-content-available-height) min-w-[8rem] origin-(--radix-context-menu-content-transform-origin) overflow-y-auto overflow-x-hidden rounded-(--sui-panel-radius) border bg-popover p-1 text-popover-foreground",
+            className,
           )}
           exit={motionProps.exit}
           initial={motionProps.initial}
@@ -214,8 +217,8 @@ const ContextMenuItem = ({
 }) => (
   <ContextMenuPrimitive.Item
     className={cn(
-      "data-[variant=destructive]:*:[svg]:!text-destructive relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[inset]:pl-8 data-[variant=destructive]:text-destructive data-[disabled]:opacity-50 data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
-      className
+      "data-[variant=destructive]:*:[svg]:!text-destructive relative flex pointer-coarse:min-h-(--sui-control-lg) cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[inset]:pl-8 data-[variant=destructive]:text-destructive data-[disabled]:opacity-50 data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+      className,
     )}
     data-slot="context-menu-item"
     data-variant={variant}
@@ -252,7 +255,7 @@ const ContextMenuShortcut = ({
   <span
     className={cn(
       "ml-auto text-muted-foreground text-xs tracking-widest",
-      className
+      className,
     )}
     data-slot="context-menu-shortcut"
     {...props}
@@ -287,7 +290,7 @@ export default function ContextMenu({
           </ContextMenuSubTrigger>
           <ContextMenuSubContent>
             {item.children.map((child, childIndex) =>
-              renderItem(child, childIndex)
+              renderItem(child, childIndex),
             )}
           </ContextMenuSubContent>
         </ContextMenuSub>
@@ -322,7 +325,7 @@ export default function ContextMenu({
 
   return (
     <ContextMenuRoot onOpenChange={setIsOpen}>
-      <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
+      <ContextMenuTrigger {...slotProps}>{children}</ContextMenuTrigger>
       <AnimatePresence>
         {isOpen ? (
           <ContextMenuContent

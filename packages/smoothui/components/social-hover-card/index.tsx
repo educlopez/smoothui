@@ -5,11 +5,16 @@ import { cn } from "@repo/smoothui-utils";
 import { BadgeCheck } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { FocusEvent, KeyboardEvent, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useOutsidePress } from "../../hooks/use-outside-press";
+
+// A literal asChild attribute is rewritten to render by the shadcn Base installer.
+const slotProps = { asChild: true };
 
 const DEFAULT_OPEN_DELAY = 350;
 const DEFAULT_CLOSE_DELAY = 150;
-const CARD_MIN_SPACE_PX = 260;
+const CARD_MIN_SPACE_PX = 300;
+const CARD_GAP_PX = 8;
 const COUNT_UP_DURATION_MS = 600;
 const SPRING_TRANSITION = {
   bounce: 0.1,
@@ -81,7 +86,7 @@ const CountUpValue = ({
     return () => cancelAnimationFrame(frameId);
   }, [value, shouldAnimate]);
 
-  return <span>{display.toLocaleString()}</span>;
+  return <span>{display.toLocaleString("en-US")}</span>;
 };
 
 const StatValue = ({
@@ -112,6 +117,43 @@ const CardSkeleton = () => (
   </div>
 );
 
+const useCardPosition = (
+  isOpen: boolean,
+  placement: SocialHoverCardPlacement,
+) => {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [resolvedPlacement, setResolvedPlacement] = useState<"bottom" | "top">(
+    placement === "top" ? "top" : "bottom",
+  );
+  const [maxHeight, setMaxHeight] = useState<number>();
+
+  useLayoutEffect(() => {
+    const trigger = triggerRef.current;
+    if (!(isOpen && trigger)) {
+      return;
+    }
+    const position = () => {
+      const rect = trigger.getBoundingClientRect();
+      const below = window.innerHeight - rect.bottom;
+      const above = rect.top;
+      const top =
+        placement === "top" ||
+        (placement === "auto" && below < CARD_MIN_SPACE_PX && above > below);
+      setResolvedPlacement(top ? "top" : "bottom");
+      setMaxHeight(Math.max(0, (top ? above : below) - 2 * CARD_GAP_PX));
+    };
+    position();
+    window.addEventListener("resize", position);
+    window.addEventListener("scroll", position, true);
+    return () => {
+      window.removeEventListener("resize", position);
+      window.removeEventListener("scroll", position, true);
+    };
+  }, [isOpen, placement]);
+
+  return { maxHeight, resolvedPlacement, triggerRef };
+};
+
 const SocialHoverCard = ({
   profile,
   trigger,
@@ -127,15 +169,15 @@ const SocialHoverCard = ({
   const [isOpen, setIsOpen] = useState(false);
   const [openedVia, setOpenedVia] = useState<"focus" | "hover">("hover");
   const [isHoverDevice, setIsHoverDevice] = useState(false);
-  const [resolvedPlacement, setResolvedPlacement] = useState<"bottom" | "top">(
-    placement === "top" ? "top" : "bottom"
+  const { maxHeight, resolvedPlacement, triggerRef } = useCardPosition(
+    isOpen,
+    placement,
   );
   const [internalFollowing, setInternalFollowing] = useState(
-    following ?? false
+    following ?? false,
   );
 
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
   const openTimeoutRef = useRef<number | undefined>(undefined);
   const closeTimeoutRef = useRef<number | undefined>(undefined);
 
@@ -156,26 +198,12 @@ const SocialHoverCard = ({
     };
   }, []);
 
-  useEffect(() => {
-    if (!(isOpen && placement === "auto" && triggerRef.current)) {
-      return;
-    }
-    const rect = triggerRef.current.getBoundingClientRect();
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const spaceAbove = rect.top;
-    setResolvedPlacement(
-      spaceBelow < CARD_MIN_SPACE_PX && spaceAbove > spaceBelow
-        ? "top"
-        : "bottom"
-    );
-  }, [isOpen, placement]);
-
   useEffect(
     () => () => {
       window.clearTimeout(openTimeoutRef.current);
       window.clearTimeout(closeTimeoutRef.current);
     },
-    []
+    [],
   );
 
   const clearTimers = () => {
@@ -205,6 +233,8 @@ const SocialHoverCard = ({
       setIsOpen(false);
     }, closeDelay);
   };
+
+  useOutsidePress(wrapperRef, isOpen, () => closeCard(true));
 
   const handleTriggerClick = () => {
     if (isHoverDevice) {
@@ -255,14 +285,19 @@ const SocialHoverCard = ({
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         className={cn(
-          "h-auto rounded p-0 font-medium text-brand text-sm",
-          className
+          "h-auto rounded p-0 font-medium text-brand-ink text-sm",
+          className,
         )}
         color="accent"
         onClick={handleTriggerClick}
-        onFocus={() => openCard("focus")}
+        onFocus={(event) => {
+          if (isHoverDevice || event.currentTarget.matches(":focus-visible")) {
+            openCard("focus");
+          }
+        }}
         onKeyDown={handleTriggerKeyDown}
         ref={triggerRef}
+        size="sm"
         type="button"
         variant="link"
       >
@@ -279,8 +314,10 @@ const SocialHoverCard = ({
                 : undefined
             }
             className={cn(
-              "absolute left-1/2 z-30 w-80 -translate-x-1/2 overflow-hidden rounded-2xl border border-foreground/10 bg-background shadow-xl",
-              resolvedPlacement === "top" ? "bottom-full mb-2" : "top-full mt-2"
+              "overlay-surface absolute left-1/2 z-30 w-80 max-w-[calc(100vw-1rem)] -translate-x-1/2 overflow-y-auto overflow-x-hidden overscroll-contain rounded-(--sui-panel-radius) border border-border bg-popover text-popover-foreground",
+              resolvedPlacement === "top"
+                ? "bottom-full mb-2"
+                : "top-full mt-2",
             )}
             exit={
               shouldReduceMotion
@@ -294,7 +331,7 @@ const SocialHoverCard = ({
             onMouseEnter={() => isHoverDevice && clearTimers()}
             onMouseLeave={() => isHoverDevice && closeCard()}
             role={openedVia === "focus" ? "dialog" : undefined}
-            style={{ transformOrigin }}
+            style={{ maxHeight, transformOrigin }}
             transition={
               shouldReduceMotion ? { duration: 0 } : SPRING_TRANSITION
             }
@@ -306,13 +343,13 @@ const SocialHoverCard = ({
                 {profile.banner ? (
                   <img
                     alt=""
-                    className="h-16 w-full object-cover"
+                    className="h-16 w-full object-cover [@media(max-height:640px)]:h-10"
                     height={64}
                     src={profile.banner}
                     width={320}
                   />
                 ) : (
-                  <div className="h-16 w-full bg-gradient-to-r from-brand/40 to-brand/10" />
+                  <div className="h-16 w-full bg-gradient-to-r from-brand/40 to-brand/10 [@media(max-height:640px)]:h-10" />
                 )}
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-3">
@@ -353,7 +390,7 @@ const SocialHoverCard = ({
                       </div>
                     </div>
                     <SmoothButton
-                      asChild
+                      {...slotProps}
                       color={isFollowing ? "neutral" : "accent"}
                       shape="pill"
                       size="xs"

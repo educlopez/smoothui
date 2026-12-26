@@ -13,7 +13,7 @@ describe("Progress", () => {
 
   it("has no accessibility violations (indeterminate)", async () => {
     const { container } = render(
-      <Progress aria-label="Loading" value={null} />
+      <Progress aria-label="Loading" value={null} />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -22,21 +22,24 @@ describe("Progress", () => {
   it("exposes progressbar semantics", () => {
     render(<Progress label="Uploading" showValue value={40} />);
     const bar = screen.getByRole("progressbar");
+    expect(bar).toHaveAttribute("aria-label", "Uploading");
+    expect(bar).toHaveAccessibleName("Uploading");
     expect(bar).toHaveAttribute("aria-valuenow", "40");
+    expect(bar).not.toHaveAttribute("aria-valuetext");
     expect(screen.getByText("Uploading")).toBeInTheDocument();
   });
 
   it("renders without throwing when indeterminate", () => {
     render(<Progress aria-label="Loading" value={null} />);
     expect(screen.getByRole("progressbar")).not.toHaveAttribute(
-      "aria-valuenow"
+      "aria-valuenow",
     );
   });
 
   it("translates the indicator to the determinate value", () => {
     const { container } = render(<Progress aria-label="Task" value={50} />);
     const indicator = container.querySelector(
-      "[data-slot='progress-indicator']"
+      "[data-slot='progress-indicator']",
     ) as HTMLElement;
     expect(indicator.style.transform).toContain("translateX(-50%)");
   });
@@ -45,7 +48,7 @@ describe("Progress", () => {
 describe("Progress (Radix twin)", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(
-      <RadixProgress label="Uploading" showValue value={40} />
+      <RadixProgress label="Uploading" showValue value={40} />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -55,7 +58,7 @@ describe("Progress (Radix twin)", () => {
     render(<RadixProgress aria-label="Task" value={25} />);
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
-      "25"
+      "25",
     );
   });
 

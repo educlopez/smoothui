@@ -6,9 +6,10 @@ import {
   chartColorVar,
   useInView,
 } from "@repo/smoothui/components/chart";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import * as React from "react";
 import { EASE_LINEAR } from "../../lib/animation";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 import { useChoropleth, withChoroplethLayer } from "./choropleth-context";
 import { useAutoPlayLimit } from "./use-auto-play-limit";
 
@@ -88,7 +89,7 @@ function ChoroplethMarkerImpl({
     motion: m,
     chartId,
   } = chart;
-  const reducedMotion = useReducedMotion() === true;
+  const reducedMotion = useHydrationSafeReducedMotion();
   const ref = React.useRef<SVGGElement>(null);
   const inView = useInView(ref);
   const key = `marker:${label}:${coordinates.join(",")}`;

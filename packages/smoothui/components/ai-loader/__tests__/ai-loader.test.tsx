@@ -29,6 +29,13 @@ describe("AILoader", () => {
 
   it("uses the visible label when one is given", () => {
     render(<AILoader label="Thinking" />);
-    expect(screen.getByRole("status")).toHaveTextContent("Thinking");
+    expect(screen.getByRole("status")).toHaveTextContent(/^Thinking$/);
+  });
+
+  it("keeps the changing timer out of the announced status", () => {
+    render(<AILoader label="Thinking" showElapsed />);
+    const timer = screen.getByRole("timer", { name: "Elapsed time" });
+    expect(screen.getByRole("status")).not.toContainElement(timer);
+    expect(screen.getAllByText("Thinking")).toHaveLength(1);
   });
 });

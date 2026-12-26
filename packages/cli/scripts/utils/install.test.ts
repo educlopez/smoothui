@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProjectConfig, RegistryItem } from "../types.js";
+import { detectAlias, detectConfig, detectPackageManager } from "./detect.js";
 
 const processMocks = vi.hoisted(() => ({ spawnSync: vi.fn() }));
 const filesystemMocks = vi.hoisted(() => ({
@@ -68,6 +69,59 @@ describe("component installation", () => {
     rmSync(testDirectory, { force: true, recursive: true });
   });
 
+  it("detects Bun's text lockfile in a project without packageManager", () => {
+    writeFileSync("bun.lock", "{}");
+    expect(detectPackageManager()).toBe("bun");
+  });
+
+  it("preserves alias wildcards and include globs when parsing JSONC", () => {
+    writeFileSync(
+      "tsconfig.json",
+      '{\n// app\n"compilerOptions":{"paths":{"~/*":["./src/*"],}},\n/* glob */ "include":["src/**/*.tsx"],\n}',
+    );
+    expect(detectAlias()).toBe("~");
+  });
+
+  it("resolves app aliases without duplicating the app directory", async () => {
+    writeFileSync(
+      "tsconfig.json",
+      '{"compilerOptions":{"paths":{"@icons/*":["./icons/*"],"@/*":["./app/*"]}}}',
+    );
+    const app = detectConfig();
+    expect(app.componentPath).toBe("app/components");
+    await writeComponent(
+      component([
+        {
+          content: 'import "@/components/smoothui/lib"; import "@/lib/utils";',
+          path: "example.ts",
+          type: "registry:ui",
+        },
+      ]),
+      app,
+      false,
+      vi.fn(),
+    );
+    expect(readFileSync("app/components/example.ts", "utf8")).toBe(
+      'import "@/components/smoothui/lib"; import "@/lib/utils";',
+    );
+  });
+
+  it("reads a Vite app config and respects a root alias with an existing src", () => {
+    mkdirSync("src/components", { recursive: true });
+    writeFileSync(
+      "tsconfig.json",
+      '{"references":[{"path":"./tsconfig.app.json"}]}',
+    );
+    writeFileSync(
+      "tsconfig.app.json",
+      '{"compilerOptions":{"paths":{"~/*":["./*"]}}}',
+    );
+    expect(detectConfig()).toMatchObject({
+      alias: "~",
+      componentPath: "components",
+    });
+  });
+
   it("uses file targets, strips registry prefixes, and rewrites aliases", async () => {
     const result = await writeComponent(
       component([
@@ -80,7 +134,7 @@ describe("component installation", () => {
       ]),
       config,
       false,
-      vi.fn()
+      vi.fn(),
     );
 
     expect(result).toEqual({
@@ -90,9 +144,59 @@ describe("component installation", () => {
     expect(
       readFileSync(
         join(testDirectory, "src/components/ui/nested/example.ts"),
-        "utf8"
-      )
+        "utf8",
+      ),
     ).toBe('import { cn } from "~/components/ui/utils";');
+  });
+
+  it("writes a CSS-only theme with nested utilities and per-mode variables", async () => {
+    const result = await writeComponent(
+      {
+        css: {
+          "@utility focus-ring": { "&:focus-visible": { "@apply ring-2": {} } },
+        },
+        cssVars: {
+          dark: { ink: "black" },
+          light: { ink: "white" },
+          theme: { "color-ink": "var(--ink)" },
+        },
+        name: "tokens",
+        type: "registry:theme",
+      },
+      config,
+      false,
+      vi.fn(),
+    );
+    expect(result.written).toEqual(["smoothui/tokens.css"]);
+    const css = readFileSync(
+      join(config.componentPath, "smoothui/tokens.css"),
+      "utf8",
+    );
+    expect(css).toContain("@theme inline {\n--color-ink: var(--ink);");
+    expect(css).toContain(":root {\n--ink: white;");
+    expect(css).toContain(".dark {\n--ink: black;");
+    expect(css).toContain(
+      "@utility focus-ring {\n&:focus-visible {\n@apply ring-2;",
+    );
+  });
+
+  it("resolves internal imports under a custom path without moving the host utils", async () => {
+    await writeComponent(
+      component([
+        {
+          content:
+            'import "~/unchanged"; import "@/components/smoothui/lib"; import "@/lib/smoothui-data"; import "@/lib/utils";',
+          path: "example.ts",
+          type: "registry:ui",
+        },
+      ]),
+      config,
+      false,
+      vi.fn(),
+    );
+    expect(readFileSync(join(config.componentPath, "example.ts"), "utf8")).toBe(
+      'import "~/unchanged"; import "~/components/ui/smoothui/lib"; import "~/components/ui/lib/smoothui-data"; import "~/lib/utils";',
+    );
   });
 
   it("supports skip and overwrite-all without prompting for later files", async () => {
@@ -115,7 +219,7 @@ describe("component installation", () => {
       ]),
       config,
       false,
-      promptOverwrite
+      promptOverwrite,
     );
 
     expect(promptOverwrite).toHaveBeenCalledTimes(2);
@@ -141,15 +245,15 @@ describe("component installation", () => {
       ]),
       config,
       false,
-      promptOverwrite
+      promptOverwrite,
     );
 
     expect(promptOverwrite).toHaveBeenCalledTimes(2);
     expect(readFileSync(join(targetRoot, "first.ts"), "utf8")).toBe(
-      "new first"
+      "new first",
     );
     expect(readFileSync(join(targetRoot, "second.ts"), "utf8")).toBe(
-      "new second"
+      "new second",
     );
   });
 
@@ -167,8 +271,8 @@ describe("component installation", () => {
         ]),
         config,
         false,
-        vi.fn()
-      )
+        vi.fn(),
+      ),
     ).rejects.toThrow("Invalid registry file path");
     expect(() => readFileSync(outsidePath, "utf8")).toThrow();
   });
@@ -191,11 +295,11 @@ describe("component installation", () => {
         ]),
         config,
         true,
-        vi.fn()
-      )
+        vi.fn(),
+      ),
     ).rejects.toThrow(SYMBOLIC_LINK_ERROR);
     expect(() =>
-      readFileSync(join(outsideDirectory, "escaped.ts"), "utf8")
+      readFileSync(join(outsideDirectory, "escaped.ts"), "utf8"),
     ).toThrow();
   });
 
@@ -217,8 +321,8 @@ describe("component installation", () => {
         ]),
         config,
         true,
-        vi.fn()
-      )
+        vi.fn(),
+      ),
     ).rejects.toThrow(SYMBOLIC_LINK_ERROR);
     expect(readFileSync(outsidePath, "utf8")).toBe("outside");
   });
@@ -240,8 +344,8 @@ describe("component installation", () => {
         ]),
         config,
         true,
-        vi.fn()
-      )
+        vi.fn(),
+      ),
     ).rejects.toThrow(SYMBOLIC_LINK_ERROR);
     expect(() => readFileSync(outsidePath, "utf8")).toThrow();
   });
@@ -263,11 +367,11 @@ describe("component installation", () => {
         ]),
         missingRootConfig,
         true,
-        vi.fn()
-      )
+        vi.fn(),
+      ),
     ).rejects.toThrow(SYMBOLIC_LINK_ERROR);
     expect(() =>
-      readFileSync(join(outsideDirectory, "components/ui/escaped.ts"), "utf8")
+      readFileSync(join(outsideDirectory, "components/ui/escaped.ts"), "utf8"),
     ).toThrow();
   });
 
@@ -290,8 +394,8 @@ describe("component installation", () => {
         ]),
         config,
         true,
-        vi.fn()
-      )
+        vi.fn(),
+      ),
     ).rejects.toThrow();
     expect(readFileSync(outsidePath, "utf8")).toBe("outside original");
   });
@@ -311,8 +415,8 @@ describe("component installation", () => {
         ]),
         config,
         true,
-        vi.fn()
-      )
+        vi.fn(),
+      ),
     ).rejects.toThrow(HARD_LINK_ERROR);
     expect(readFileSync(outsidePath, "utf8")).toBe("outside original");
   });
@@ -337,8 +441,8 @@ describe("component installation", () => {
         ]),
         config,
         true,
-        vi.fn()
-      )
+        vi.fn(),
+      ),
     ).rejects.toThrow(HARD_LINK_ERROR);
     expect(filesystemMocks.closedDescriptors).toHaveLength(1);
     expect(readFileSync(targetPath, "utf8")).toBe("safe original");
@@ -355,7 +459,7 @@ describe("component installation", () => {
       processMocks.spawnSync.mockReturnValue({ status: 0 });
 
       expect(installDependencies(["motion"], ["vitest"], packageManager)).toBe(
-        true
+        true,
       );
       const [runtimeExecutable, ...runtimeArguments] = runtimeCommand;
       const [developmentExecutable, ...developmentArguments] =
@@ -364,15 +468,15 @@ describe("component installation", () => {
         1,
         runtimeExecutable,
         runtimeArguments,
-        { stdio: "pipe" }
+        { stdio: "pipe" },
       );
       expect(processMocks.spawnSync).toHaveBeenNthCalledWith(
         2,
         developmentExecutable,
         developmentArguments,
-        { stdio: "pipe" }
+        { stdio: "pipe" },
       );
-    }
+    },
   );
 
   it.each(["npm", "pnpm", "yarn", "bun"] as const)(
@@ -383,10 +487,10 @@ describe("component installation", () => {
         .mockReturnValueOnce({ status: 1 });
 
       expect(installDependencies(["motion"], ["vitest"], packageManager)).toBe(
-        false
+        false,
       );
       expect(processMocks.spawnSync).toHaveBeenCalledTimes(2);
-    }
+    },
   );
 
   it.each(["npm", "pnpm", "yarn", "bun"] as const)(
@@ -394,6 +498,6 @@ describe("component installation", () => {
     (packageManager) => {
       expect(installDependencies([], [], packageManager)).toBe(true);
       expect(processMocks.spawnSync).not.toHaveBeenCalled();
-    }
+    },
   );
 });

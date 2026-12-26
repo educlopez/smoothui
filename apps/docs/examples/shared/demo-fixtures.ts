@@ -14,10 +14,7 @@
 import { somePeople } from "@smoothui/data/people";
 import { sceneById } from "@smoothui/data/scenes";
 
-const src = (id: string, tr: string) => {
-  const url = sceneById(id)?.src ?? "";
-  return url.includes("ik.imagekit.io") ? `${url}?tr=${tr},f-auto` : url;
-};
+const src = (id: string) => sceneById(id)?.src ?? "";
 
 /** Alt text always comes from the picture, never written alongside it. */
 export const sceneAlt = (id: string) => sceneById(id)?.alt ?? "";
@@ -73,8 +70,7 @@ export const INVITES: InviteFixture[] = [
 /** One host per event, so the same face hosts the same event in both demos. */
 export const INVITE_HOSTS = somePeople(INVITES.length, 30);
 
-export const inviteImage = (scene: string, width: number, height: number) =>
-  src(scene, `w-${width},h-${height}`);
+export const inviteImage = src;
 
 // ----------------------------------------------------------------- phototab
 

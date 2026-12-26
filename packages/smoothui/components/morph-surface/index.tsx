@@ -2,8 +2,9 @@
 
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cx } from "class-variance-authority";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import React from "react";
+import { useHydrationSafeReducedMotion } from "../../lib/hydration-motion";
 import SiriOrb from "../siri-orb";
 import { useClickOutside } from "./use-click-outside";
 
@@ -33,7 +34,7 @@ export function MorphSurface() {
   const feedbackRef = React.useRef<HTMLTextAreaElement | null>(null);
   const [showFeedback, setShowFeedback] = React.useState(false);
   const [success, setSuccess] = React.useState(false);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
 
   const closeFeedback = React.useCallback(() => {
     setShowFeedback(false);
@@ -69,26 +70,22 @@ export function MorphSurface() {
 
   return (
     <div
-      className="flex items-center justify-center"
+      className="flex max-w-full items-center justify-center"
       style={{
         height: FEEDBACK_HEIGHT,
-        width: FEEDBACK_WIDTH,
+        width: `min(${FEEDBACK_WIDTH}px, calc(100vw - 2rem))`,
       }}
     >
       <motion.div
-        animate={
-          shouldReduceMotion
-            ? {}
-            : {
-                borderRadius: showFeedback
-                  ? FEEDBACK_BORDER_RADIUS
-                  : DOCK_BORDER_RADIUS,
-                height: showFeedback ? FEEDBACK_HEIGHT : DOCK_HEIGHT,
-                width: showFeedback ? FEEDBACK_WIDTH : "auto",
-              }
-        }
+        animate={{
+          borderRadius: showFeedback
+            ? FEEDBACK_BORDER_RADIUS
+            : DOCK_BORDER_RADIUS,
+          height: showFeedback ? FEEDBACK_HEIGHT : DOCK_HEIGHT,
+          width: showFeedback ? FEEDBACK_WIDTH : "auto",
+        }}
         className={cx(
-          "relative bottom-8 z-3 flex flex-col items-center overflow-hidden border bg-background max-sm:bottom-5",
+          "relative bottom-8 z-3 flex max-w-full flex-col items-center overflow-hidden border bg-background max-sm:bottom-5",
         )}
         data-footer
         initial={false}
@@ -117,7 +114,7 @@ export function MorphSurface() {
 
 function Dock() {
   const { showFeedback, openFeedback } = useFooter();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   return (
     <footer className="mt-auto flex h-[44px] select-none items-center justify-center whitespace-nowrap">
       <div className="flex items-center justify-center gap-2 px-3 max-sm:h-10 max-sm:px-2">
@@ -162,6 +159,7 @@ function Dock() {
         <SmoothButton
           className="flex h-fit flex-1 justify-end rounded-full px-2 py-0.5!"
           onClick={openFeedback}
+          size="sm"
           type="button"
           variant="ghost"
         >
@@ -183,7 +181,7 @@ function Feedback({
   onSuccess: () => void;
 }) {
   const { closeFeedback, showFeedback } = useFooter();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydrationSafeReducedMotion();
   const submitRef = React.useRef<HTMLButtonElement>(null);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -208,7 +206,7 @@ function Feedback({
       style={{
         height: FEEDBACK_HEIGHT,
         pointerEvents: showFeedback ? "all" : "none",
-        width: FEEDBACK_WIDTH,
+        width: "100%",
       }}
     >
       <AnimatePresence>
@@ -239,16 +237,21 @@ function Feedback({
                 AI Input
               </p>
               <button
-                className="right-4 mt-1 flex -translate-y-[3px] cursor-pointer select-none items-center justify-center gap-1 rounded-[12px] bg-transparent pr-1 text-center text-foreground"
+                className="focus-ring relative mt-1 flex -translate-y-[3px] cursor-pointer select-none items-center justify-center gap-1 rounded-md bg-transparent pr-1 text-center text-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:h-(--sui-control)"
                 ref={submitRef}
                 type="submit"
               >
-                <Kbd>⌘</Kbd>
-                <Kbd className="w-fit">Enter</Kbd>
+                <span className="pointer-coarse:inline hidden font-medium text-sm">
+                  Send
+                </span>
+                <span className="flex pointer-coarse:hidden gap-1">
+                  <Kbd>⌘</Kbd>
+                  <Kbd className="w-fit">Enter</Kbd>
+                </span>
               </button>
             </div>
             <textarea
-              className="h-full w-full resize-none scroll-py-2 rounded-md bg-primary p-4 outline-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+              className="focus-ring state-transition h-full w-full resize-none scroll-py-2 rounded-md border border-input bg-card px-3 py-2 text-base shadow-xs outline-none placeholder:text-muted-foreground focus-visible:ring-inset md:pointer-fine:text-sm"
               name="message"
               onKeyDown={onKeyDown}
               placeholder="Ask me anything..."

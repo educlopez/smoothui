@@ -2,14 +2,6 @@ import { act } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "../../../test-utils/render";
 
-const reduced = vi.hoisted(() => ({ value: false }));
-
-vi.mock("motion/react", async () => {
-  const actual =
-    await vi.importActual<typeof import("motion/react")>("motion/react");
-  return { ...actual, useReducedMotion: () => reduced.value };
-});
-
 import Skeleton from "../index";
 
 interface Observed {
@@ -54,7 +46,7 @@ const setIntersecting = (target: Element, isIntersecting: boolean) => {
     for (const { callback } of matches) {
       callback(
         [{ isIntersecting, target } as IntersectionObserverEntry],
-        {} as IntersectionObserver
+        {} as IntersectionObserver,
       );
     }
   });
@@ -62,7 +54,6 @@ const setIntersecting = (target: Element, isIntersecting: boolean) => {
 
 beforeEach(() => {
   observed.length = 0;
-  reduced.value = false;
   vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
 });
 
@@ -84,11 +75,15 @@ describe("Skeleton shimmer off screen", () => {
   });
 
   it("renders no loop with reduced motion, even on screen", () => {
-    reduced.value = true;
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      addEventListener: vi.fn(),
+      matches: query === "(prefers-reduced-motion: reduce)",
+      removeEventListener: vi.fn(),
+    }));
     const { container } = render(<Skeleton className="h-4 w-32" />);
     expect(container.querySelector('[data-slot="skeleton"]')).not.toBeNull();
     expect(
-      container.querySelector('[data-slot="skeleton-shimmer"]')
+      container.querySelector('[data-slot="skeleton-shimmer"]'),
     ).toBeNull();
   });
 });

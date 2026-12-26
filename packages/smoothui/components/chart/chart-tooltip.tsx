@@ -203,6 +203,22 @@ function ChartTooltipImpl({
   const panelRef = React.useRef<HTMLDivElement>(null);
   const [obstacles, setObstacles] = React.useState<Box[]>([]);
   const active = activeIndex !== null;
+  const [panelWidth, setPanelWidth] = React.useState(PANEL_WIDTH_ESTIMATE);
+  // A localized range can be wider than the estimate even on the first tap.
+  React.useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!(active && overlay && panel)) {
+      return;
+    }
+    const measure = () => setPanelWidth(panel.offsetWidth);
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      return;
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [active, overlay]);
   // Annotation labels, in overlay coordinates. Read when the tooltip opens or the plot changes, before paint, so the
   // panel never shows over a label first.
   // biome-ignore lint/correctness/useExhaustiveDependencies: the plot size and data move the labels.
@@ -334,7 +350,7 @@ function ChartTooltipImpl({
         marginLeft: margin.left,
         obstacles,
         top: margin.top + topOffset,
-        width: Math.max(PANEL_WIDTH_ESTIMATE, measured?.offsetWidth ?? 0),
+        width: Math.max(PANEL_WIDTH_ESTIMATE, panelWidth),
       })
     : null;
   const panelLeft = placed ? placed.left : margin.left + innerWidth / 2;
@@ -359,10 +375,10 @@ function ChartTooltipImpl({
               className="h-2.5 w-1 shrink-0 rounded-full"
               style={{ backgroundColor: chartColorVar(row.color, i) }}
             />
-            <span className="whitespace-nowrap text-muted-foreground">
+            <span className="wrap-anywhere min-w-0 text-muted-foreground">
               {row.label}
             </span>
-            <span className="ms-auto whitespace-nowrap ps-4 font-medium text-foreground tabular-nums">
+            <span className="wrap-anywhere ms-auto min-w-0 ps-4 text-end font-medium text-foreground tabular-nums">
               {rowValueText(row.value, format.value)}
             </span>
           </li>
@@ -466,7 +482,7 @@ function ChartTooltipImpl({
                   exit={{ opacity: 0 }}
                   transition={transition}
                   className={cn(
-                    "overlay-surface absolute top-0 left-0 z-10 min-w-40 max-w-80 rounded-lg bg-popover px-3 py-2.5 text-popover-foreground",
+                    "overlay-surface absolute top-0 left-0 z-10 min-w-[min(10rem,100%)] max-w-[min(20rem,100%)] rounded-md bg-popover px-3 py-2.5 text-popover-foreground",
                     className,
                   )}
                 >

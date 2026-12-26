@@ -7,7 +7,8 @@ import {
   getTheme,
   LIGHT_SCALE,
 } from "../registry-themes";
-import { getTokensItem } from "../registry-tokens";
+import { collectUsedTokens, getTokensItem } from "../registry-tokens";
+import { getCustomTheme } from "../studio-preset";
 
 const DECLARATION_REGEX = /(--[\w-]+):\s*([^;]+);/g;
 const OKLCH_L_REGEX = /oklch\(([\d.]+)/;
@@ -37,6 +38,59 @@ const declarations = (body: string): Map<string, string> => {
 const root = declarations(blockBody(":root"));
 const dark = declarations(blockBody(".dark"));
 const themeInline = declarations(blockBody("@theme inline"));
+
+const globalCss = readFileSync(
+  join(import.meta.dirname, "../../app/global.css"),
+  "utf8",
+);
+const elevation = (selector: string) => {
+  const start = globalCss.indexOf(`\n${selector} {`);
+  return declarations(globalCss.slice(start, globalCss.indexOf("\n}", start)));
+};
+
+const SPACE = /\s+/g;
+
+describe("installed control geometry", () => {
+  it.each([
+    ["sui-control-xs", "1.75rem"],
+    ["sui-control-sm", "2.25rem"],
+    ["sui-control", "2.5rem"],
+    ["sui-control-lg", "2.75rem"],
+    ["sui-badge-sm", "1rem"],
+    ["sui-badge", "1.25rem"],
+  ])("pins %s in both the docs and the registry", (name, value) => {
+    expect(root.get(`--${name}`)).toBe(value);
+    expect(getTokensItem().cssVars?.light?.[name]).toBe(value);
+    expect(collectUsedTokens(`h-(--${name})`)).toEqual([name]);
+  });
+
+  it("ships the same panel radius and layered action shadow", () => {
+    for (const name of ["sui-action-shadow", "sui-panel-radius"]) {
+      expect(getTokensItem().cssVars?.light?.[name]).toBe(
+        root.get(`--${name}`)?.replace(SPACE, " "),
+      );
+    }
+  });
+
+  it("keeps the light and dark surfaces in sync with the installer", () => {
+    for (const mode of ["light", "dark"] as const) {
+      const source = mode === "light" ? root : dark;
+      const installed = getTheme("theme")?.cssVars?.[mode];
+      for (const role of [
+        "background",
+        "card",
+        "foreground",
+        "muted-foreground",
+        "border",
+        "input",
+      ]) {
+        expect(installed?.[role], `${mode} ${role}`).toBe(
+          source.get(`--color-${role}`),
+        );
+      }
+    }
+  });
+});
 
 const ROLES = [
   "background",
@@ -96,6 +150,62 @@ describe("semantic roles have one value", () => {
 });
 
 describe("installable themes", () => {
+  it("preserves the palette geometry and elevation in a Studio install", () => {
+    const palette = getTheme("theme-candy")?.cssVars;
+    const preset = getCustomTheme(
+      "theme-custom-s1.candy.16.20.mono.warm",
+    )?.cssVars;
+    expect(preset?.light?.radius).toBe("1rem");
+    expect(preset?.theme?.["font-sans"]).not.toBe(
+      palette?.theme?.["font-sans"],
+    );
+    for (const key of [
+      "radius-2xl",
+      "radius-3xl",
+      "shadow-sm",
+      "shadow-md",
+      "shadow-lg",
+    ]) {
+      expect(preset?.theme?.[key]).toBe(palette?.theme?.[key]);
+    }
+  });
+
+  it("resolves raw colour aliases locally inside a nested dark panel", () => {
+    expect(getTokensItem().css?.[":where(.dark:not(:root))"]).toMatchObject({
+      "--color-foreground": "var(--foreground)",
+      "--color-smooth-900": "var(--smooth-900)",
+      "--color-success": "var(--success)",
+    });
+  });
+
+  it("uses the docs radii and resolves elevation in the active mode", () => {
+    const light = elevation(":root");
+    const night = elevation(".dark");
+    for (const name of getAllThemeNames()) {
+      const vars = getTheme(name)?.cssVars;
+      for (const size of ["sm", "md", "lg", "xl", "2xl", "3xl"]) {
+        const key = `radius-${size}`;
+        expect(vars?.theme?.[key], name).toBe(themeInline.get(`--${key}`));
+      }
+      for (const size of ["sm", "md", "lg"]) {
+        const key = `shadow-${size}`;
+        expect(vars?.theme?.[key], name).toBe(`var(--sui-${key})`);
+        expect(vars?.light?.[`sui-${key}`], name).toBe(
+          light.get(`--${key}`)?.replace(SPACE, " "),
+        );
+        expect(vars?.dark?.[`sui-${key}`], name).toBe(
+          night.get(`--${key}`)?.replace(SPACE, " "),
+        );
+      }
+    }
+  });
+
+  it("merges the dark overlay selector instead of appending one at-rule per install", () => {
+    const overlay = getTokensItem().css?.["@utility overlay-surface"];
+    expect(overlay).not.toHaveProperty("@variant dark");
+    expect(overlay).toHaveProperty(["&:is(.dark *)", "--overlay"]);
+  });
+
   it("default theme input matches the docs input token", () => {
     const theme = getTheme("theme");
     // Same mix; the registry names the shadcn variable (`--foreground`).

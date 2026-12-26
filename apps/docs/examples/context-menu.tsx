@@ -3,6 +3,7 @@
 import ContextMenu, {
   type ContextMenuItemConfig,
 } from "@repo/smoothui/components/context-menu";
+import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { FileText } from "lucide-react";
 
 const items: ContextMenuItemConfig[] = [
@@ -16,12 +17,9 @@ const items: ContextMenuItemConfig[] = [
 export default function ContextMenuDemo() {
   return (
     <ContextMenu items={items}>
-      <button
-        className="focus-ring flex min-h-10 items-center gap-2 rounded-lg bg-card px-3 text-foreground text-sm outline-none"
-        type="button"
-      >
+      <SmoothButton type="button" variant="outline">
         <FileText aria-hidden="true" size={16} /> Release notes.md
-      </button>
+      </SmoothButton>
     </ContextMenu>
   );
 }

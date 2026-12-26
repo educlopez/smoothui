@@ -68,7 +68,7 @@ const AIApproval = ({
   return (
     <motion.div
       className={cn(
-        "w-full rounded-xl border border-border bg-background p-3.5",
+        "w-full rounded-(--sui-panel-radius) border border-border bg-card p-3.5",
         className,
       )}
       layout={!shouldReduceMotion}
@@ -89,9 +89,9 @@ const AIApproval = ({
             <motion.div
               animate={{ opacity: 1, scale: 1 }}
               className={cn(
-                "flex items-center gap-2 rounded-lg px-3 py-2 text-sm",
+                "flex min-h-(--sui-control) items-center gap-2 rounded-md px-3 py-2 text-sm",
                 chosen.destructive
-                  ? "bg-destructive/10 text-destructive"
+                  ? "bg-destructive/10 text-destructive-ink"
                   : "bg-foreground text-background",
               )}
               initial={
@@ -131,10 +131,10 @@ const AIApproval = ({
                 <motion.button
                   animate={{ opacity: 1, y: 0 }}
                   className={cn(
-                    "flex w-full cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+                    "focus-ring state-transition flex min-h-(--sui-control) w-full cursor-pointer items-center gap-2 rounded-md border bg-card px-3 py-2 text-left text-sm shadow-xs outline-none",
                     option.destructive
-                      ? "border-destructive/30 text-destructive hover:bg-destructive/10"
-                      : "border-border text-foreground hover:bg-muted",
+                      ? "border-destructive/30 text-destructive-ink hover:bg-destructive/10"
+                      : "border-input text-foreground hover:bg-muted",
                   )}
                   initial={
                     shouldReduceMotion

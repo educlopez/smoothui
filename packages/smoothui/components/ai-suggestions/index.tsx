@@ -92,7 +92,7 @@ const AISuggestions = ({
               }
             >
               <SmoothButton
-                className="h-auto px-3 py-1.5 font-normal"
+                className="max-w-full whitespace-normal text-left font-normal"
                 onClick={() => onSelect?.(suggestion)}
                 shape="pill"
                 size="sm"

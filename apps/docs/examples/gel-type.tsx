@@ -3,7 +3,10 @@
 import { DemoOptionRange, DemoOptionsPanel } from "@docs/examples/demo-options";
 import { ExperimentCanvas } from "@docs/examples/experiment-canvas";
 import GelType, { GEL_TYPE_PALETTE } from "@repo/smoothui/components/gel-type";
-import { useEffect, useRef, useState } from "react";
+import Input from "@repo/smoothui/components/input";
+import { useEffect, useId, useRef, useState } from "react";
+
+export const fullCanvas = true;
 
 const SLOTS = ["First", "Second", "Third", "Fourth"];
 
@@ -44,6 +47,7 @@ function GelColorOption({
 }
 
 export default function GelTypeDemo() {
+  const textId = useId();
   const [text, setText] = useState("GEL");
   const [palette, setPalette] = useState<string[]>(() => [...GEL_TYPE_PALETTE]);
   const [elasticity, setElasticity] = useState(67);
@@ -54,11 +58,12 @@ export default function GelTypeDemo() {
     <ExperimentCanvas
       controls={
         <DemoOptionsPanel>
-          <label className="grid gap-1 px-2 py-1 text-sm">
+          <label htmlFor={textId} className="grid gap-1 px-2 py-1 text-sm">
             Text
-            <input
+            <Input
+              id={textId}
               autoComplete="off"
-              className="focus-ring w-40 rounded-md border border-input bg-card px-2 py-1 text-base uppercase outline-none md:text-sm"
+              className="w-40 uppercase"
               maxLength={8}
               onChange={(event) => setText(event.currentTarget.value)}
               type="text"

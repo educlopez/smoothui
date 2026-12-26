@@ -127,7 +127,9 @@ describe("the eighth interaction batch", () => {
     fireEvent.click(project);
     expect(onPickProject).toHaveBeenCalledOnce();
     expect(view.container.querySelector("[data-composer-body]")).toBe(body);
-    expect(body).toHaveStyle("transform: translateY(32px)");
+    expect(body).toHaveStyle(
+      "transform: translateY(calc(var(--tray-depth) * 1))",
+    );
     const approval = view.getByRole("button", { name: "Request approval" });
     fireEvent.click(approval);
     expect(approval).toHaveAttribute("aria-pressed", "false");

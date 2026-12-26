@@ -1,4 +1,8 @@
 .root {
+  @media (max-height: 28rem) {
+    display: none;
+  }
+
   --blur: 1px;
   --stop: 25%;
   --height: 150px;

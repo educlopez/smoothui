@@ -1,10 +1,6 @@
 "use client";
 
 import VideoModal from "@repo/smoothui/components/video-modal";
-import { natureScene } from "@smoothui/data/scenes";
-
-const SAMPLE_VIDEO_SRC =
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
 
 export default function VideoModalDemo() {
   return (
@@ -13,14 +9,14 @@ export default function VideoModalDemo() {
         captions={[
           {
             label: "English",
-            src: "data:text/vtt,WEBVTT%0A%0A00:00:00.000%20--%3E%2000:00:04.000%0ABigger%2C%20bolder%2C%20blazing%20fast.",
+            src: "data:text/vtt,WEBVTT%0A%0A00:00:00.000%20--%3E%2000:00:08.000%0AComponents%20orbit%20the%20SmoothUI%20logo.",
             srcLang: "en",
           },
         ]}
-        poster={natureScene("summit-clouds").src}
-        src={SAMPLE_VIDEO_SRC}
-        thumbnailAspect="16/9"
-        title="Bigger Blazes — product trailer"
+        poster="/social/cosmos-plate.jpg"
+        src="/social/cosmos-home.mp4"
+        thumbnailAspect="1200/630"
+        title="SmoothUI — Component orbit"
       />
     </div>
   );

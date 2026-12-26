@@ -28,7 +28,7 @@ const FieldLabel = ({ className, ...props }: FieldLabelProps) => (
   <FieldPrimitive.Label
     className={cn(
       "font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:text-muted-foreground",
-      className
+      className,
     )}
     data-slot="field-label"
     {...props}
@@ -45,7 +45,7 @@ const FieldDescription = ({ className, ...props }: FieldDescriptionProps) => (
 
 const FieldError = ({ className, ...props }: FieldErrorProps) => (
   <FieldPrimitive.Error
-    className={cn("text-destructive text-sm", className)}
+    className={cn("text-destructive-ink text-sm", className)}
     data-slot="field-error"
     {...props}
   />
@@ -54,8 +54,8 @@ const FieldError = ({ className, ...props }: FieldErrorProps) => (
 const FieldControl = ({ className, ...props }: FieldControlProps) => (
   <FieldPrimitive.Control
     className={cn(
-      "state-transition focus-ring flex h-9 w-full rounded-md border border-foreground/25 bg-background px-3 text-sm shadow-xs outline-none placeholder:text-muted-foreground/60 focus-visible:border-ring disabled:cursor-not-allowed disabled:border-foreground/20 disabled:bg-muted disabled:text-muted-foreground disabled:placeholder:text-muted-foreground/70 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
-      className
+      "state-transition focus-ring flex h-(--sui-control) w-full rounded-md border border-input bg-card px-3 text-base shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring disabled:cursor-not-allowed disabled:border-foreground/20 disabled:bg-muted disabled:text-muted-foreground disabled:placeholder:text-muted-foreground/70 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:pointer-fine:text-sm dark:aria-invalid:ring-destructive/40",
+      className,
     )}
     data-slot="field-control"
     {...props}

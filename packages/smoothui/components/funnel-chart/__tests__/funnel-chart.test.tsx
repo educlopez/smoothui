@@ -176,6 +176,11 @@ describe("FunnelChart", () => {
     expect(onHoverChange).toHaveBeenLastCalledWith(1);
     expect(live(container)).toContain("Sign-ups");
     const root = stageGroups[1].parentElement as Element;
+    fireEvent.pointerOut(root, { pointerType: "touch" });
+    expect(live(container)).toContain("Sign-ups");
+    fireEvent.pointerCancel(root, { pointerType: "touch" });
+    expect(live(container)).toBe("");
+    fireEvent.pointerEnter(stageGroups[1]);
     fireEvent.pointerLeave(root);
     expect(onHoverChange).toHaveBeenLastCalledWith(null);
     expect(live(container)).toBe("");

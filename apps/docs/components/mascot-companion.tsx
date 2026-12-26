@@ -103,7 +103,7 @@ export function MascotCompanion({
       >
         <Icon className="size-8 shrink-0" />
         <span className="select-none font-allo-wordmark text-2xl text-foreground leading-none sm:text-3xl">
-          Smooth<span className="text-brand">UI</span>
+          Smooth<span className="text-brand-ink">UI</span>
         </span>
       </div>
     );

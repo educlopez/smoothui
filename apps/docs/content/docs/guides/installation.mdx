@@ -25,6 +25,20 @@ Use the SmoothUI CLI to browse and install components, or use the shadcn CLI if 
   bun="bunx smoothui-cli@latest add siri-orb rich-popover float-input"
 />
 
+### Load the design tokens
+
+If the CLI writes `smoothui/tokens.css`, import it once in the stylesheet that
+loads Tailwind. Use the relative path from your stylesheet. For example, from
+`src/app/globals.css` to `src/components/smoothui/tokens.css`:
+
+```css
+@import "tailwindcss";
+@import "../components/smoothui/tokens.css";
+```
+
+Keep your existing shadcn theme and `cn` helper. The shadcn CLI below merges the
+tokens directly, so it doesn't need this import.
+
 ### Interactive Mode
 
 Run `add` without arguments to browse and select multiple components.

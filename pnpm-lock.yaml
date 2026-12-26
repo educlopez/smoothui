@@ -858,9 +858,6 @@ importers:
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../../smoothui-utils
-      lucide-react:
-        specifier: ^0.548.0
-        version: 0.548.0(react@19.2.6)
       motion:
         specifier: ^11.15.0
         version: 11.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -889,9 +886,6 @@ importers:
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../../smoothui-utils
-      lucide-react:
-        specifier: ^0.548.0
-        version: 0.548.0(react@19.2.6)
       motion:
         specifier: ^11.15.0
         version: 11.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -1782,6 +1776,9 @@ importers:
 
   packages/smoothui/components/ai-citation:
     dependencies:
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -2052,6 +2049,9 @@ importers:
       '@repo/ai-core':
         specifier: workspace:*
         version: link:../ai-core
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -2114,6 +2114,9 @@ importers:
 
   packages/smoothui/components/ai-response:
     dependencies:
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -2518,6 +2521,9 @@ importers:
 
   packages/smoothui/components/animated-tags:
     dependencies:
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -2872,6 +2878,9 @@ importers:
 
   packages/smoothui/components/auth-form:
     dependencies:
+      '@repo/input':
+        specifier: workspace:*
+        version: link:../input
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -5594,6 +5603,9 @@ importers:
 
   packages/smoothui/components/favicon-search:
     dependencies:
+      '@repo/input':
+        specifier: workspace:*
+        version: link:../input
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -5777,6 +5789,9 @@ importers:
 
   packages/smoothui/components/file-tree:
     dependencies:
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -6832,6 +6847,9 @@ importers:
       '@repo/ai-prompt-input':
         specifier: workspace:*
         version: link:../ai-prompt-input
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
       '@repo/barcode-scan':
         specifier: workspace:*
         version: link:../barcode-scan
@@ -10156,6 +10174,9 @@ importers:
 
   packages/smoothui/components/product-card:
     dependencies:
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
       '@repo/smooth-button':
         specifier: workspace:*
         version: link:../smooth-button
@@ -10931,6 +10952,9 @@ importers:
       '@radix-ui/react-popover':
         specifier: 1.1.15
         version: 1.1.15(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -13786,6 +13810,9 @@ importers:
 
   packages/smoothui/components/tweet-card:
     dependencies:
+      '@repo/avatar':
+        specifier: workspace:*
+        version: link:../avatar
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
@@ -13929,6 +13956,9 @@ importers:
       '@radix-ui/react-popover':
         specifier: 1.1.15
         version: 1.1.15(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@repo/input':
+        specifier: workspace:*
+        version: link:../input
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils

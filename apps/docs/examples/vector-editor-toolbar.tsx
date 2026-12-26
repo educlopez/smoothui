@@ -1,5 +1,6 @@
 "use client";
 
+import Input from "@repo/smoothui/components/input";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import type { VectorTool } from "@repo/smoothui/components/vector-editor-toolbar";
 import VectorEditorToolbar from "@repo/smoothui/components/vector-editor-toolbar";
@@ -16,6 +17,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -238,6 +240,8 @@ const strokeFor = (shape: Shape) =>
   shape.fill === "none" ? "var(--color-foreground)" : shape.fill;
 
 export default function VectorEditorToolbarDemo() {
+  const strokeId = useId();
+  const radiusId = useId();
   const [activeTool, setActiveTool] = useState("select");
   const [shapes, setShapes] = useState<Shape[]>(SEED_SHAPES);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -555,10 +559,11 @@ export default function VectorEditorToolbarDemo() {
 
   const properties = showProperties ? (
     <div className="flex flex-wrap items-center gap-3 text-xs">
-      <label className="flex items-center gap-2">
-        <span className="text-foreground/60">Stroke</span>
-        <input
-          className="w-14 rounded-md border border-foreground/15 bg-background px-2 py-1 tabular-nums"
+      <label htmlFor={strokeId} className="flex items-center gap-2">
+        <span className="text-muted-foreground">Stroke</span>
+        <Input
+          id={strokeId}
+          className="w-16 px-2 tabular-nums"
           max={MAX_STROKE_WIDTH}
           min={1}
           onChange={(event) =>
@@ -576,10 +581,11 @@ export default function VectorEditorToolbarDemo() {
         />
       </label>
       {showRadius ? (
-        <label className="flex items-center gap-2">
-          <span className="text-foreground/60">Radius</span>
-          <input
-            className="w-14 rounded-md border border-foreground/15 bg-background px-2 py-1 tabular-nums"
+        <label htmlFor={radiusId} className="flex items-center gap-2">
+          <span className="text-muted-foreground">Radius</span>
+          <Input
+            id={radiusId}
+            className="w-16 px-2 tabular-nums"
             max={MAX_CORNER_RADIUS}
             min={0}
             onChange={(event) =>
@@ -598,14 +604,15 @@ export default function VectorEditorToolbarDemo() {
         </label>
       ) : null}
       <span className="h-5 w-px bg-foreground/10" />
-      <div aria-label="Fill" className="flex items-center gap-1" role="group">
+      <fieldset className="flex min-w-0 items-center gap-1">
+        <legend className="sr-only">Fill</legend>
         {FILL_OPTIONS.map((option) => {
           const isActive = activeStyle.fill === option.value;
           return (
             <button
               aria-label={option.label}
               aria-pressed={isActive}
-              className={`flex size-6 cursor-pointer items-center justify-center rounded-md ring-offset-1 ring-offset-background transition-[box-shadow] ease-out ${
+              className={`focus-ring state-transition flex pointer-coarse:size-10 size-6 cursor-pointer items-center justify-center rounded-md outline-none ring-offset-1 ring-offset-background ${
                 isActive ? "ring-2 ring-brand" : "ring-1 ring-foreground/15"
               }`}
               key={option.value}
@@ -623,7 +630,7 @@ export default function VectorEditorToolbarDemo() {
             </button>
           );
         })}
-      </div>
+      </fieldset>
     </div>
   ) : undefined;
 
@@ -723,7 +730,7 @@ export default function VectorEditorToolbarDemo() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-foreground/50 text-xs tabular-nums">
+        <p className="text-muted-foreground text-xs tabular-nums">
           {shapes.length} {shapes.length === 1 ? "shape" : "shapes"} on canvas
         </p>
         <SmoothButton
