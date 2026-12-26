@@ -261,7 +261,8 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.ci-plan.outputs.shards || '{"include":[{"index":1,"total":1}]}') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Release PRs run the entire Chromium suite serially on one runner.
+    timeout-minutes: ${{ matrix.total == 1 && needs.ci-plan.outputs.mode == 'full' && 25 || 15 }}
     permissions:
       contents: read # Required by actions/checkout
     steps:

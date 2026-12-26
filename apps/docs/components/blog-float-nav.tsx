@@ -52,11 +52,12 @@ function ThemeSwitch() {
       onClick={toggleTheme}
       type="button"
     >
-      {resolvedTheme === "dark" ? (
-        <IconSunFill24 size={16} />
-      ) : (
-        <IconMoonFill24 size={16} />
-      )}
+      <IconSunFill24
+        aria-hidden="true"
+        className="hidden dark:block"
+        size={16}
+      />
+      <IconMoonFill24 aria-hidden="true" className="dark:hidden" size={16} />
     </button>
   );
 }
