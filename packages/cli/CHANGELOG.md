@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.4.0](https://github.com/educlopez/smoothui/compare/cli-v1.3.0...cli-v1.4.0) (2026-12-27)
+
+
+### Features
+
+* add dashboard template and charts section ([2c564c4](https://github.com/educlopez/smoothui/commit/2c564c45e7df0f61feaa451bf957913340edf829))
+* dashboard template and Charts section ([05c57bb](https://github.com/educlopez/smoothui/commit/05c57bb6a6237abcfe3cc2a8e475d75f0d34127f))
+* release the updated SmoothUI catalogue, docs, sounds and dashboard ([0815f27](https://github.com/educlopez/smoothui/commit/0815f27127b8f2c95b495c945239306043da7948))
+* unify SmoothUI controls and serve demo media from SmoothUI ([4dcbe29](https://github.com/educlopez/smoothui/commit/4dcbe2911e635f2c46f09b3e665313a04c39e1c6))
+* unify SmoothUI controls and serve first-party media ([#363](https://github.com/educlopez/smoothui/issues/363)) ([589bd6a](https://github.com/educlopez/smoothui/commit/589bd6ab1838c6ec476eb6e97b7981a0a5542984))
+
 ## [1.3.0](https://github.com/educlopez/smoothui/compare/cli-v1.2.2...cli-v1.3.0) (2026-12-14)
 
 
