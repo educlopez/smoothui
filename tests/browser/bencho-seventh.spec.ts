@@ -71,7 +71,6 @@ test("bow slider has a separate ghost target and lands back on the rail", async 
   const samples = page.evaluate(async () => {
     const result: number[] = [];
     for (let frame = 0; frame < 60; frame++) {
-      // biome-ignore lint/performance/noAwaitInLoops: collect consecutive animation frames.
       await new Promise(requestAnimationFrame);
       const knob = document.querySelector("[data-bow-marker]");
       const corner = document
@@ -121,7 +120,6 @@ test("the same document travels through four mounted folder levels", async ({
   await page.mouse.down();
   const route = ["Open Projects", "Studio", "2026", "Invoices"];
   for (const [index, name] of route.entries()) {
-    // biome-ignore lint/performance/noAwaitInLoops: each target opens the next level.
     const node = await center(page.getByRole("button", { exact: true, name }));
     await page.mouse.move(node.x, node.y, { steps: 12 });
     await expect(page.locator("[data-folder-level]")).toHaveCount(index + 1);

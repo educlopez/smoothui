@@ -160,17 +160,27 @@ export const TweetBody = ({ tweet }: { tweet: EnrichedTweet }) => (
   </blockquote>
 );
 
+/** Link-card data the syndication API returns but react-tweet does not type. */
+interface TweetWithCard {
+  card?: {
+    binding_values?: {
+      thumbnail_image_large?: { image_value?: { url?: string } };
+    };
+  };
+}
+
+const getCardThumbnail = (tweet: EnrichedTweet & TweetWithCard) =>
+  tweet.card?.binding_values?.thumbnail_image_large?.image_value?.url;
+
 export const TweetMedia = ({ tweet }: { tweet: EnrichedTweet }) => {
   const hasVideo =
     tweet.video &&
     Array.isArray(tweet.video.variants) &&
     tweet.video.variants.length > 0;
   const hasPhotos = tweet.photos && tweet.photos.length > 0;
-  const hasCardThumbnail =
-    // @ts-expect-error package doesn't have type definitions
-    tweet?.card?.binding_values?.thumbnail_image_large?.image_value.url;
+  const cardThumbnail = getCardThumbnail(tweet);
 
-  if (!(hasVideo || hasPhotos || hasCardThumbnail)) {
+  if (!(hasVideo || hasPhotos || cardThumbnail)) {
     return null;
   }
 
@@ -245,15 +255,12 @@ export const TweetMedia = ({ tweet }: { tweet: EnrichedTweet }) => {
             );
           })()
         : null}
-      {!(hasVideo || hasPhotos) && hasCardThumbnail && (
+      {!(hasVideo || hasPhotos) && cardThumbnail && (
         <img
           alt={tweet.text}
           className="w-full rounded-xl border object-cover shadow-sm"
           draggable={false}
-          src={
-            // @ts-expect-error package doesn't have type definitions
-            tweet.card.binding_values.thumbnail_image_large.image_value.url
-          }
+          src={cardThumbnail}
         />
       )}
     </div>
