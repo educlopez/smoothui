@@ -8,6 +8,7 @@ import {
   motion,
   useAnimation,
   useReducedMotion,
+  type Variants,
 } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EASE_LINEAR } from "../../lib/animation";
@@ -147,8 +148,7 @@ export default function AppDownloadStack({
   ]);
 
   const stackVariants = useMemo(
-    // biome-ignore lint/suspicious/noExplicitAny: Variants type requires flexible return
-    (): Record<string, (i: number) => any> => ({
+    (): Variants => ({
       float: (i: number) =>
         shouldReduceMotion
           ? { y: 0 }

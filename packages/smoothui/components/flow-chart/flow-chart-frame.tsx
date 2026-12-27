@@ -115,7 +115,6 @@ export function FlowChartFrame({
         style={{ ...sizeStyle }}
       >
         {status === "ready" ? (
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: the plot is a keyboard group that announces the active item.
           <div
             aria-describedby={
               [summary ? summaryId : null, interactive ? hintId : null]

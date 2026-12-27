@@ -285,8 +285,7 @@ function cloneChildWithA11y(
   const child = Array.isArray(children) ? children[0] : children;
   if (child && typeof child === "object" && "type" in child) {
     const element = child as React.ReactElement<Record<string, unknown>>;
-    // biome-ignore lint/suspicious/noExplicitAny: cloneElement requires flexible typing
-    return cloneElement(element as any, a11yProps);
+    return cloneElement(element, a11yProps);
   }
   return children;
 }
