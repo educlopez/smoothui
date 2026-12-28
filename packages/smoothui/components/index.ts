@@ -8,6 +8,11 @@ export {
   AccordionTrigger,
   default as Accordion,
 } from "./accordion";
+export {
+  type ActionLiftItem,
+  type ActionLiftProps,
+  default as ActionLift,
+} from "./action-lift";
 export { default as AgentAvatar } from "./agent-avatar";
 export { default as AiApproval } from "./ai-approval";
 export { default as AiArtifact } from "./ai-artifact";
@@ -30,6 +35,10 @@ export { default as AiSuggestions } from "./ai-suggestions";
 export { default as AiTaskList } from "./ai-task-list";
 export { default as AiToolCall } from "./ai-tool-call";
 export { default as Alert } from "./alert";
+export {
+  type AllocationHaloProps,
+  default as AllocationHalo,
+} from "./allocation-halo";
 export {
   type AlloySurfaceProps,
   default as AlloySurface,
@@ -114,6 +123,25 @@ export {
   type ScanBeamProps,
 } from "./barcode-scan";
 // Text animation components (animate-text catalog)
+export { type BloodFlowProps, default as BloodFlow } from "./blood-flow";
+export {
+  type BloodSplatterProps,
+  default as BloodSplatter,
+} from "./blood-splatter";
+export { type BloodTypeProps, default as BloodType } from "./blood-type";
+export { type BloodFieldProps, default as BloodField } from "./blood-field";
+export {
+  type BloodHoldButtonProps,
+  default as BloodHoldButton,
+} from "./blood-hold-button";
+export {
+  type BloodProgressProps,
+  default as BloodProgress,
+} from "./blood-progress";
+export {
+  type BloodTransitionProps,
+  default as BloodTransition,
+} from "./blood-transition";
 export { default as BlurOutUp } from "./blur-out-up";
 export { type BokehFlightProps, default as BokehFlight } from "./bokeh-flight";
 export { default as Book } from "./book";
@@ -129,6 +157,10 @@ export { default as Breadcrumb } from "./breadcrumb";
 export { default as BreakableVinyl } from "./breakable-vinyl";
 export { default as BreakpointIndicator } from "./breakpoint-indicator";
 export { default as ButtonCopy } from "./button-copy";
+export {
+  type CaffeineTraceProps,
+  default as CaffeineTrace,
+} from "./caffeine-trace";
 export { default as Calendar } from "./calendar";
 export {
   Candlestick,
@@ -262,8 +294,17 @@ export {
   type ContactCursorProps,
   default as ContactCursor,
 } from "./contact-cursor";
+export {
+  type ContactProofProps,
+  default as ContactProof,
+} from "./contact-proof";
 export { default as ContentSkeleton } from "./content-skeleton";
 export { default as ContextMenu } from "./context-menu";
+export {
+  type ContourNavItem,
+  type ContourNavProps,
+  default as ContourNav,
+} from "./contour-nav";
 export {
   type CornerTab,
   type CornerTabsProps,
@@ -280,6 +321,7 @@ export {
   type CrystalLoupeProps,
   default as CrystalLoupe,
 } from "./crystal-loupe";
+export { type CurrentCardProps, default as CurrentCard } from "./current-card";
 export { default as CursorFollow } from "./cursor-follow";
 export { default as CursorImageTrail } from "./cursor-image-trail";
 export { default as DepthParallaxWords } from "./depth-parallax-words";
@@ -440,6 +482,10 @@ export { default as GravityLetters } from "./gravity-letters";
 export { default as GravityStars } from "./gravity-stars";
 export { default as GridLoader } from "./grid-loader";
 export {
+  default as HalftoneUpload,
+  type HalftoneUploadProps,
+} from "./halftone-upload";
+export {
   buildHeatmapCalendar,
   default as HeatmapChart,
   HeatmapCells,
@@ -471,6 +517,11 @@ export { default as HoverImageList } from "./hover-image-list";
 export { default as ImageGenerationPanel } from "./image-generation-panel";
 export { default as ImageMetadataPreview } from "./image-metadata-preview";
 export { default as InfiniteSlider } from "./infinite-slider";
+export {
+  default as InkFilters,
+  type InkFilterOption,
+  type InkFiltersProps,
+} from "./ink-filters";
 export {
   default as InkInvertCursor,
   type InkInvertCursorProps,
@@ -505,6 +556,7 @@ export {
   default as LenticularPrint,
   type LenticularPrintProps,
 } from "./lenticular-print";
+export { default as LetterSilt, type LetterSiltProps } from "./letter-silt";
 export { default as LineByLineSlide } from "./line-by-line-slide";
 export {
   default as LineChart,
@@ -662,6 +714,10 @@ export {
 } from "./pendulum-badge";
 export { default as PerCharacterRise } from "./per-character-rise";
 export { default as PerWordCrossfade } from "./per-word-crossfade";
+export {
+  default as PerforatedPass,
+  type PerforatedPassProps,
+} from "./perforated-pass";
 export { default as PerspectiveText3D } from "./perspective-text-3d";
 export { default as PhaseLedger, type PhaseLedgerProps } from "./phase-ledger";
 export { default as PhotoReflow, type PhotoReflowProps } from "./photo-reflow";
@@ -727,6 +783,11 @@ export { default as PrintDrum, type PrintDrumProps } from "./print-drum";
 export { default as PrintStack, type PrintStackProps } from "./print-stack";
 export { default as PrismBeam, type PrismBeamProps } from "./prism-beam";
 export { default as PrismCursor, type PrismCursorProps } from "./prism-cursor";
+export {
+  default as PrismIndex,
+  type PrismIndexItem,
+  type PrismIndexProps,
+} from "./prism-index";
 export {
   default as PrismMosaic,
   type PrismMosaicProps,
@@ -801,11 +862,17 @@ export {
   default as ReactionPicker,
   type ReactionPickerProps,
 } from "./reaction-picker";
+export { default as ReceiptLift, type ReceiptLiftProps } from "./receipt-lift";
 export { default as ReedCursor, type ReedCursorProps } from "./reed-cursor";
 export {
   default as RefractedCompare,
   type RefractedCompareProps,
 } from "./refracted-compare";
+export {
+  default as RefractionControls,
+  type RefractionControlsProps,
+} from "./refraction-controls";
+export { default as RelayCode, type RelayCodeProps } from "./relay-code";
 export type { ResponsiveComboboxProps } from "./responsive-combobox";
 export { default as ResponsiveCombobox } from "./responsive-combobox";
 export { default as RevealText } from "./reveal-text";
@@ -863,6 +930,7 @@ export { default as ScrollImageReveal } from "./scroll-image-reveal";
 export { default as ScrollProgress } from "./scroll-progress";
 export { default as ScrollRevealParagraph } from "./scroll-reveal-paragraph";
 export { default as ScrollableCardStack } from "./scrollable-card-stack";
+export { default as ScrubValue, type ScrubValueProps } from "./scrub-value";
 export { default as Scrubber } from "./scrubber";
 export { default as SdfBlobTransition } from "./sdf-blob-transition";
 export { default as SdfCircleTransition } from "./sdf-circle-transition";
@@ -912,6 +980,7 @@ export {
   useSidebar,
 } from "./sidebar";
 export { default as SignalDunes, type SignalDunesProps } from "./signal-dunes";
+export { default as SignalWires, type SignalWiresProps } from "./signal-wires";
 export { default as SilkLoom, type SilkLoomProps } from "./silk-loom";
 export { default as SiriOrb } from "./siri-orb";
 export { default as Skeleton } from "./skeleton";
@@ -992,6 +1061,7 @@ export { default as SvgDrawOnScroll } from "./svg-draw-on-scroll";
 export { default as SwapPanel } from "./swap-panel";
 export { default as Switch } from "./switch";
 export { default as SwitchboardCard } from "./switchboard-card";
+export { default as TabFolders, type TabFoldersProps } from "./tab-folders";
 export {
   default as Tabs,
   TabsIndicator,
@@ -1007,6 +1077,7 @@ export {
   default as ThermalPrint,
   type ThermalPrintProps,
 } from "./thermal-print";
+export { default as TickerDrop, type TickerDropProps } from "./ticker-drop";
 export { default as TidalGauge, type TidalGaugeProps } from "./tidal-gauge";
 export { default as TiltCard } from "./tilt-card";
 export { default as TimeMachineStack } from "./time-machine-stack";
@@ -1074,6 +1145,15 @@ export {
 export { default as VelvetOrbit, type VelvetOrbitProps } from "./velvet-orbit";
 export { default as VideoAmbient } from "./video-ambient";
 export { default as VideoModal } from "./video-modal";
+export {
+  default as VoiceBloom,
+  type VoiceBloomProps,
+  type VoiceBloomState,
+} from "./voice-bloom";
+export {
+  default as VoucherDrift,
+  type VoucherDriftProps,
+} from "./voucher-drift";
 export { default as WalletCard } from "./wallet-card";
 export { default as WarpedCircleTransition } from "./warped-circle-transition";
 export {
@@ -1091,65 +1171,3 @@ export {
 export { default as WidthSwitch, type WidthSwitchProps } from "./width-switch";
 export { default as WindowLight, type WindowLightProps } from "./window-light";
 export { default as WordRelay, type WordRelayProps } from "./word-relay";
-
-export {
-  type ActionLiftItem,
-  type ActionLiftProps,
-  default as ActionLift,
-} from "./action-lift";
-export {
-  type AllocationHaloProps,
-  default as AllocationHalo,
-} from "./allocation-halo";
-export {
-  type CaffeineTraceProps,
-  default as CaffeineTrace,
-} from "./caffeine-trace";
-export {
-  type ContactProofProps,
-  default as ContactProof,
-} from "./contact-proof";
-export {
-  type ContourNavItem,
-  type ContourNavProps,
-  default as ContourNav,
-} from "./contour-nav";
-export { type CurrentCardProps, default as CurrentCard } from "./current-card";
-export {
-  default as HalftoneUpload,
-  type HalftoneUploadProps,
-} from "./halftone-upload";
-export {
-  default as InkFilters,
-  type InkFilterOption,
-  type InkFiltersProps,
-} from "./ink-filters";
-export { default as LetterSilt, type LetterSiltProps } from "./letter-silt";
-export {
-  default as PerforatedPass,
-  type PerforatedPassProps,
-} from "./perforated-pass";
-export {
-  default as PrismIndex,
-  type PrismIndexItem,
-  type PrismIndexProps,
-} from "./prism-index";
-export { default as ReceiptLift, type ReceiptLiftProps } from "./receipt-lift";
-export {
-  default as RefractionControls,
-  type RefractionControlsProps,
-} from "./refraction-controls";
-export { default as RelayCode, type RelayCodeProps } from "./relay-code";
-export { default as ScrubValue, type ScrubValueProps } from "./scrub-value";
-export { default as SignalWires, type SignalWiresProps } from "./signal-wires";
-export { default as TabFolders, type TabFoldersProps } from "./tab-folders";
-export { default as TickerDrop, type TickerDropProps } from "./ticker-drop";
-export {
-  default as VoiceBloom,
-  type VoiceBloomProps,
-  type VoiceBloomState,
-} from "./voice-bloom";
-export {
-  default as VoucherDrift,
-  type VoucherDriftProps,
-} from "./voucher-drift";

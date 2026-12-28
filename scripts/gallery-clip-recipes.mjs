@@ -1835,3 +1835,27 @@ for (const slug of ["area-chart", "chart", "choropleth-chart"]) {
   recipes.set(slug, { kind: "pointer", ms: 4600, selector: "svg" });
 }
 recipes.set("chart-shader-reveal", { kind: "pointer", ms: 4600 });
+recipes.set("blood-splatter", {
+  kind: "click",
+  minFrames: 2,
+  ms: 3000,
+  selector: "figure",
+});
+recipes.set("blood-hold-button", {
+  dragPath: [{ dx: 0, dy: 0, hold: 1450 }],
+  kind: "drag",
+  ms: 3800,
+  name: "Hold to delete",
+  role: "button",
+});
+recipes.set("blood-progress", { kind: "auto", ms: 6400 });
+recipes.set("blood-field", {
+  kind: "click",
+  minFrames: 2,
+  ms: 3000,
+  name: "Subscribe",
+  role: "button",
+});
+recipes.set("blood-transition", { kind: "auto", posterAtMs: 1850 });
+recipes.set("blood-flow", { kind: "auto", ms: 6800, requireWebgl: true });
+recipes.set("blood-type", { kind: "auto", ms: 6400, requireWebgl: true });

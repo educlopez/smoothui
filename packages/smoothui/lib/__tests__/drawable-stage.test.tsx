@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import BloodFlow from "../../components/blood-flow";
+import BloodSplatter from "../../components/blood-splatter";
+import BloodType from "../../components/blood-type";
 import EchoBasin from "../../components/echo-basin";
 import FacetDrift from "../../components/facet-drift";
 import RimePane from "../../components/rime-pane";
@@ -14,6 +17,9 @@ describe("HTML Canvas fallback", () => {
     vi.restoreAllMocks();
   });
   for (const Component of [
+    BloodFlow,
+    BloodSplatter,
+    BloodType,
     EchoBasin,
     FacetDrift,
     RimePane,
