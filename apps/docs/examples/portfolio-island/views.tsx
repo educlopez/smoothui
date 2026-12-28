@@ -16,7 +16,14 @@ import {
 } from "motion/react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { cn } from "@/lib/utils";
 import { EASE_OUT, LABEL } from "./styles";
 import { Tile } from "./tile";
@@ -33,6 +40,9 @@ const NAV = {
   theme: "Theme",
 };
 const label = (key: keyof typeof NAV) => NAV[key];
+const subscribeToMount = () => () => undefined;
+const isMounted = () => true;
+const isServer = () => false;
 
 export interface NowPlaying {
   albumImageUrl?: string;
@@ -204,8 +214,9 @@ function Sky({ dark }: { dark: boolean }) {
 export function ThemeView() {
   const t = label;
   const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(subscribeToMount, isMounted, isServer);
   const toggle = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  const dark = resolvedTheme === "dark";
+  const dark = mounted && resolvedTheme === "dark";
   const [press, onPress] = usePress();
   return (
     <motion.button

@@ -5,7 +5,7 @@
     "build": "turbo build",
     "build:cli": "pnpm --filter smoothui-cli build",
     "dev": "turbo dev",
-    "lint": "bun lint --no-script --flavor=oxlint . && biome lint .",
+    "lint": "bun lint --no-script --flavor=oxlint . && biome lint . && node scripts/unused-biome-suppressions.ts",
     "check": "pnpm lint && bun fmt --no-script --check --changed=HEAD",
     "fix": "bun fmt --no-script --changed=HEAD",
     "test": "pnpm test:risk && turbo test",
