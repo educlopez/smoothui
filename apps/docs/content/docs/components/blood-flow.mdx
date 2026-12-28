@@ -1,0 +1,32 @@
+---
+title: Blood Flow
+description: Blood pours from the top edge and spills over the elements in its way.
+icon: Droplet
+dependencies:
+  - motion.dev
+installer: blood-flow
+---
+
+## Usage
+
+```tsx
+import BloodFlow from "@/components/smoothui/blood-flow"
+
+<BloodFlow className="min-h-dvh">
+  <article data-blood-edge>Runs catch on the edges of this card.</article>
+</BloodFlow>
+```
+
+Blood catches on the top and bottom edges of buttons, form fields, images, videos and rules. It stops there, spreads along the edge and piles up until one spot gives way. Add `data-blood-edge` to make any other element, such as a card, behave the same. The pointer spreads blood that is still wet. Change `replay` to pour again.
+
+## Rendering
+
+The blood is a particle fluid with pressure, cohesion and wall friction. Needs WebGL2 with float render targets; without them the content renders untouched. The loop stops once everything has run and dried. In browsers with HTML in Canvas the content below bends through the wet film. Very tall areas share a fixed pixel budget, so wrap a section rather than a long page. Resizing the area pours again.
+
+## Accessibility
+
+The layer is hidden from assistive technology and ignores the pointer. With reduced motion the settled flow appears at once.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/blood-flow/index.tsx" name="BloodFlowProps" />

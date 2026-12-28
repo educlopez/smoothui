@@ -1,0 +1,34 @@
+---
+title: Blood Type
+description: Lettering that fills with blood and drips from its own edges.
+icon: Droplet
+dependencies:
+  - motion.dev
+installer: blood-type
+---
+
+## Usage
+
+```tsx
+import BloodType from "@/components/smoothui/blood-type"
+
+<BloodType className="h-96">
+  <h2 data-loupe-layer className="w-fit font-black text-9xl leading-none">
+    Bleed
+  </h2>
+</BloodType>
+```
+
+Leave room below the text for the runs. Press a letter to make it bleed more, or change `replay` to start over. Use text without a background: everything opaque fills with blood.
+
+## Rendering
+
+The runs are a particle fluid with pressure, cohesion and wall friction. Needs WebGL2 with float render targets; without them the content renders untouched. The loop stops once everything has run and dried. HTML in Canvas captures the real lettering, with its font and wrapping. Other browsers paint each single-line element marked with `data-loupe-layer`.
+
+## Accessibility
+
+The heading stays in the page as real text; the layer above it is hidden from assistive technology. With reduced motion the finished lettering appears at once. Pair pressing with a `replay` control if bleeding again matters.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/blood-type/index.tsx" name="BloodTypeProps" />

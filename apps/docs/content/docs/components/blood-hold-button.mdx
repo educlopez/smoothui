@@ -1,0 +1,32 @@
+---
+title: Blood Hold Button
+description: A press-and-hold confirmation that fills with blood and bursts when it commits.
+icon: Hand
+dependencies:
+  - motion.dev
+installer: blood-hold-button
+---
+
+## Usage
+
+```tsx
+import BloodHoldButton from "@/components/smoothui/blood-hold-button"
+
+<BloodHoldButton disabled={deleted} onConfirm={() => setDeleted(true)}>
+  {deleted ? "Project deleted" : "Hold to delete"}
+</BloodHoldButton>
+```
+
+Use it for actions that cannot be undone. Letting go early drains the button and nothing happens. Disable the button in `onConfirm` to keep it full; otherwise it empties and can be used again.
+
+## Rendering
+
+The blood is a particle fluid drawn with WebGL2. The GPU context is created the first time the control needs it. Without WebGL2 float targets, or with reduced motion, the control shows its plain version instead. Leave space around the button, since the runs are drawn outside its box, and avoid one per row in a long list: browsers limit how many GPU contexts a page can hold.
+
+## Accessibility
+
+Hold Enter or Space to confirm from the keyboard. A click from a screen reader or switch starts the hold on its own, and a second one cancels it. The hint is announced with the label and can be translated with `hint`.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/blood-hold-button/index.tsx" name="BloodHoldButtonProps" />

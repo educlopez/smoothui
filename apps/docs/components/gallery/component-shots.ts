@@ -43,6 +43,13 @@ import authForm from "./covers/components/auth-form.webp";
 import backplateComposer from "./covers/components/backplate-composer.webp";
 import barChart from "./covers/components/bar-chart.webp";
 import barcodeScan from "./covers/components/barcode-scan.webp";
+import bloodField from "./covers/components/blood-field.webp";
+import bloodFlow from "./covers/components/blood-flow.webp";
+import bloodHoldButton from "./covers/components/blood-hold-button.webp";
+import bloodProgress from "./covers/components/blood-progress.webp";
+import bloodSplatter from "./covers/components/blood-splatter.webp";
+import bloodTransition from "./covers/components/blood-transition.webp";
+import bloodType from "./covers/components/blood-type.webp";
 import blurOutUp from "./covers/components/blur-out-up.webp";
 import bokehFlight from "./covers/components/bokeh-flight.webp";
 import book from "./covers/components/book.webp";
@@ -423,6 +430,13 @@ export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "backplate-composer": backplateComposer,
   "bar-chart": barChart,
   "barcode-scan": barcodeScan,
+  "blood-field": bloodField,
+  "blood-flow": bloodFlow,
+  "blood-hold-button": bloodHoldButton,
+  "blood-progress": bloodProgress,
+  "blood-splatter": bloodSplatter,
+  "blood-transition": bloodTransition,
+  "blood-type": bloodType,
   "blur-out-up": blurOutUp,
   "bokeh-flight": bokehFlight,
   book,

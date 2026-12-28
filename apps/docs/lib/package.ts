@@ -43,6 +43,8 @@ const WORKSPACE_IMPORT_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
   // Components import shared animation constants via "../../lib/animation";
   // the registry installs that file at components/smoothui/lib/animation.ts.
   [/(?:\.\.\/)+lib\/animation/g, "@/components/smoothui/lib/animation"],
+  [/(?:\.\.\/)+lib\/blood-overlay/g, "@/components/smoothui/lib/blood-overlay"],
+  [/(?:\.\.\/)+lib\/blood-stage/g, "@/components/smoothui/lib/blood-stage"],
   [
     /(?:\.\.\/)+lib\/drawable-stage/g,
     "@/components/smoothui/lib/drawable-stage",

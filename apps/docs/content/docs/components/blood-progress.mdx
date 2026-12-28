@@ -1,0 +1,30 @@
+---
+title: Blood Progress
+description: A progress bar of blood that drips from its leading edge as it advances.
+icon: Loader
+dependencies:
+  - motion.dev
+installer: blood-progress
+---
+
+## Usage
+
+```tsx
+import BloodProgress from "@/components/smoothui/blood-progress"
+
+<BloodProgress label="Uploading" value={64} />
+```
+
+Runs leave the leading edge as the value rises, then dry up. A still bar stops drawing. Leave about 100 pixels free below it.
+
+## Rendering
+
+The blood is a particle fluid drawn with WebGL2. The GPU context is created the first time the control needs it. Without WebGL2 float targets, or with reduced motion, the control shows its plain version instead.
+
+## Accessibility
+
+It is a `progressbar` with the label, minimum, maximum and current value. The percentage is also visible as text.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/blood-progress/index.tsx" name="BloodProgressProps" />
