@@ -1,5 +1,6 @@
 "use client";
 import BloodProgress from "@repo/smoothui/components/blood-progress";
+import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { DemoOptionRange, DemoOptionsPanel } from "./demo-options";
 
@@ -8,8 +9,11 @@ export const fullCanvas = true;
 export default function BloodProgressDemo() {
   const [value, setValue] = useState(0);
   const [taken, setTaken] = useState(false);
+  const reduced = useReducedMotion();
+  // With reduced motion nothing advances alone, so it rests partway.
+  const shown = reduced && !taken ? 70 : value;
   useEffect(() => {
-    if (taken || value >= 100) {
+    if (reduced || taken || value >= 100) {
       return;
     }
     const timer = window.setTimeout(
@@ -17,11 +21,11 @@ export default function BloodProgressDemo() {
       value === 0 ? 300 : 1100,
     );
     return () => window.clearTimeout(timer);
-  }, [taken, value]);
+  }, [reduced, taken, value]);
   return (
     <>
       <div className="grid h-dvh in-[#poster-root]:h-[24rem] w-full place-items-center overflow-hidden px-8">
-        <BloodProgress className="max-w-md" label="Compiling" value={value} />
+        <BloodProgress className="max-w-md" label="Compiling" value={shown} />
       </div>
       <DemoOptionsPanel>
         <DemoOptionRange
@@ -33,7 +37,7 @@ export default function BloodProgressDemo() {
             setValue(event.target.valueAsNumber);
           }}
           unit="%"
-          value={value}
+          value={shown}
         />
       </DemoOptionsPanel>
     </>

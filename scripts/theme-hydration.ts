@@ -49,10 +49,33 @@ const walk = (dir: string, files: string[]) => {
   }
 };
 
-const isResolvedTheme = (node: ts.Node): boolean =>
-  ts.isIdentifier(node) && node.text === "resolvedTheme";
+/** Local names for the value: `const { resolvedTheme: theme } = useTheme()`. */
+const themeNames = (ast: ts.SourceFile) => {
+  const names = new Set(["resolvedTheme"]);
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isBindingElement(node) &&
+      node.propertyName &&
+      ts.isIdentifier(node.propertyName) &&
+      node.propertyName.text === "resolvedTheme" &&
+      ts.isIdentifier(node.name)
+    ) {
+      names.add(node.name.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return names;
+};
 
-const isThemeComparison = (node: ts.Node): node is ts.BinaryExpression => {
+const isResolvedTheme = (node: ts.Node, names: ReadonlySet<string>): boolean =>
+  (ts.isIdentifier(node) && names.has(node.text)) ||
+  (ts.isPropertyAccessExpression(node) && node.name.text === "resolvedTheme");
+
+const isThemeComparison = (
+  node: ts.Node,
+  names: ReadonlySet<string>,
+): node is ts.BinaryExpression => {
   if (!ts.isBinaryExpression(node)) {
     return false;
   }
@@ -65,7 +88,9 @@ const isThemeComparison = (node: ts.Node): node is ts.BinaryExpression => {
   ) {
     return false;
   }
-  return isResolvedTheme(node.left) || isResolvedTheme(node.right);
+  return (
+    isResolvedTheme(node.left, names) || isResolvedTheme(node.right, names)
+  );
 };
 
 const calleeName = (node: ts.CallExpression): string | undefined => {
@@ -98,23 +123,47 @@ const isInsideCallNamed = (node: ts.Node, names: ReadonlySet<string>) => {
   return false;
 };
 
-const isInsideEventHandler = (node: ts.Node) => {
+const ALLOWED_CALLS = new Set(["setTheme", "useEffect", "useLayoutEffect"]);
+
+const isHandlerAttribute = (node: ts.Node) =>
+  ts.isJsxAttribute(node) &&
+  ts.isIdentifier(node.name) &&
+  node.name.text.startsWith("on");
+
+/** True when some call to `name` runs while rendering. */
+const isCalledInRender = (name: string, ast: ts.SourceFile): boolean => {
+  let found = false;
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === name &&
+      !isInsideCallNamed(node, ALLOWED_CALLS) &&
+      !isInsideEventHandler(node, name)
+    ) {
+      found = true;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return found;
+};
+
+const isInsideEventHandler = (node: ts.Node, calling?: string): boolean => {
   let current: ts.Node | undefined = node.parent;
   while (current) {
     if (isFunctionLike(current)) {
       const { parent } = current;
-      if (
-        ts.isJsxExpression(parent) ||
-        (ts.isJsxAttribute(parent) &&
-          ts.isIdentifier(parent.name) &&
-          parent.name.text.startsWith("on"))
-      ) {
+      // Only on* attributes run later. Render props and children do not.
+      if (ts.isJsxExpression(parent) && isHandlerAttribute(parent.parent)) {
         return true;
       }
       if (
         ts.isVariableDeclaration(parent) &&
         ts.isIdentifier(parent.name) &&
-        HANDLER_NAME.test(parent.name.text)
+        HANDLER_NAME.test(parent.name.text) &&
+        (parent.name.text === calling ||
+          !isCalledInRender(parent.name.text, node.getSourceFile()))
       ) {
         return true;
       }
@@ -124,38 +173,94 @@ const isInsideEventHandler = (node: ts.Node) => {
   return false;
 };
 
-const mentionsMounted = (node: ts.Node): boolean => {
-  if (ts.isIdentifier(node) && node.text === "mounted") {
-    return true;
+/** Whether `node` being `value` proves that the component has mounted. */
+const provesMounted = (node: ts.Expression, value: boolean): boolean => {
+  if (ts.isParenthesizedExpression(node)) {
+    return provesMounted(node.expression, value);
   }
-  return node.getChildren().some(mentionsMounted);
-};
-
-const isMountedGated = (node: ts.BinaryExpression) => {
-  let current: ts.Node = node;
-  while (current.parent) {
-    const { parent } = current;
-    if (
-      ts.isBinaryExpression(parent) &&
-      parent.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken &&
-      mentionsMounted(parent.left)
-    ) {
-      return true;
+  if (ts.isIdentifier(node)) {
+    return value && node.text === "mounted";
+  }
+  if (
+    ts.isPrefixUnaryExpression(node) &&
+    node.operator === ts.SyntaxKind.ExclamationToken
+  ) {
+    return provesMounted(node.operand, !value);
+  }
+  if (ts.isBinaryExpression(node)) {
+    const { kind } = node.operatorToken;
+    const and = kind === ts.SyntaxKind.AmpersandAmpersandToken;
+    if (!(and || kind === ts.SyntaxKind.BarBarToken)) {
+      return false;
     }
-    if (
-      ts.isParenthesizedExpression(parent) ||
-      ts.isBinaryExpression(parent) ||
-      ts.isConditionalExpression(parent)
-    ) {
-      current = parent;
-      continue;
-    }
-    break;
+    const left = provesMounted(node.left, value);
+    const right = provesMounted(node.right, value);
+    return and === value ? left || right : left && right;
   }
   return false;
 };
 
-const ALLOWED_CALLS = new Set(["setTheme", "useEffect", "useLayoutEffect"]);
+const leaves = (statement: ts.Statement): boolean =>
+  ts.isReturnStatement(statement) ||
+  ts.isThrowStatement(statement) ||
+  (ts.isBlock(statement) && statement.statements.some(leaves));
+
+/** `if (!mounted) return null;` earlier in the same block. */
+const followsMountedReturn = (node: ts.Node, block: ts.Block) => {
+  for (const statement of block.statements) {
+    if (statement === node) {
+      return false;
+    }
+    if (
+      ts.isIfStatement(statement) &&
+      leaves(statement.thenStatement) &&
+      provesMounted(statement.expression, false)
+    ) {
+      return true;
+    }
+  }
+  return false;
+};
+
+const isMountedGated = (node: ts.Node) => {
+  let current: ts.Node = node;
+  while (current.parent) {
+    const { parent } = current;
+    if (ts.isBinaryExpression(parent) && parent.right === current) {
+      const { kind } = parent.operatorToken;
+      if (
+        (kind === ts.SyntaxKind.AmpersandAmpersandToken &&
+          provesMounted(parent.left, true)) ||
+        (kind === ts.SyntaxKind.BarBarToken &&
+          provesMounted(parent.left, false))
+      ) {
+        return true;
+      }
+    }
+    if (
+      ts.isConditionalExpression(parent) &&
+      ((parent.whenTrue === current && provesMounted(parent.condition, true)) ||
+        (parent.whenFalse === current &&
+          provesMounted(parent.condition, false)))
+    ) {
+      return true;
+    }
+    if (
+      ts.isIfStatement(parent) &&
+      ((parent.thenStatement === current &&
+        provesMounted(parent.expression, true)) ||
+        (parent.elseStatement === current &&
+          provesMounted(parent.expression, false)))
+    ) {
+      return true;
+    }
+    if (ts.isBlock(parent) && followsMountedReturn(current, parent)) {
+      return true;
+    }
+    current = parent;
+  }
+  return false;
+};
 
 export const findUngatedResolvedTheme = (
   file: string,
@@ -169,9 +274,10 @@ export const findUngatedResolvedTheme = (
     ts.ScriptKind.TSX,
   );
   const findings: ThemeHydrationFinding[] = [];
+  const names = themeNames(ast);
 
   const visit = (node: ts.Node) => {
-    if (isThemeComparison(node)) {
+    if (isThemeComparison(node, names)) {
       const allowed =
         isMountedGated(node) ||
         isInsideCallNamed(node, ALLOWED_CALLS) ||

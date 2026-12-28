@@ -43,6 +43,69 @@ describe("Blood interface without a GPU", () => {
     await waitFor(() => expect(confirm).toHaveBeenCalledOnce());
   });
 
+  it("calls the hold off when the button is disabled halfway", async () => {
+    const confirm = vi.fn();
+    const button = (disabled: boolean) => (
+      <BloodHoldButton
+        disabled={disabled}
+        holdSeconds={0.3}
+        onConfirm={confirm}
+      >
+        Delete
+      </BloodHoldButton>
+    );
+    const view = render(button(false));
+    fireEvent.click(view.getByRole("button"), { detail: 0 });
+    view.rerender(button(true));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 500);
+    });
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it("respects a cancelled press and keeps the caller's description", async () => {
+    const confirm = vi.fn();
+    const view = render(
+      <>
+        <p id="warning">This cannot be undone.</p>
+        <BloodHoldButton
+          aria-describedby="warning"
+          holdSeconds={0.2}
+          onConfirm={confirm}
+          onKeyDown={(event) => event.preventDefault()}
+          onPointerDown={(event) => event.preventDefault()}
+        >
+          Delete
+        </BloodHoldButton>
+      </>,
+    );
+    const button = view.getByRole("button");
+    expect(button).toHaveAccessibleDescription(
+      "This cannot be undone. Press and hold to confirm",
+    );
+    fireEvent.pointerDown(button, { button: 0 });
+    fireEvent.keyDown(button, { key: "Enter" });
+    await new Promise((resolve) => {
+      setTimeout(resolve, 400);
+    });
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it("falls back to 100 when the maximum is not a number it can use", () => {
+    const view = render(
+      <BloodProgress
+        label="Upload"
+        max={Number.POSITIVE_INFINITY}
+        value={50}
+      />,
+    );
+    expect(view.getByRole("progressbar")).toHaveAttribute(
+      "aria-valuemax",
+      "100",
+    );
+    expect(view.getByText("50%")).toBeVisible();
+  });
+
   it("reports progress and clamps values out of range", () => {
     const view = render(<BloodProgress label="Upload" max={50} value={80} />);
     const bar = view.getByRole("progressbar", { name: "Upload" });

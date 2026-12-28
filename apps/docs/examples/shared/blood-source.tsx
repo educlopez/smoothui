@@ -11,6 +11,7 @@ test "all rows fit on the pages" (seed: u64, mut random: std.Tape) {
 
 export const BloodSource = ({
   className,
+  children,
   ...props
 }: ComponentPropsWithoutRef<"figure">) => (
   <figure
@@ -20,8 +21,9 @@ export const BloodSource = ({
       className,
     )}
   >
-    <figcaption className="border-border border-b px-4 py-3 font-mono text-muted-foreground text-xs">
+    <figcaption className="flex items-center justify-between border-border border-b px-4 py-3 font-mono text-muted-foreground text-xs">
       main.blood
+      {children}
     </figcaption>
     <pre className="whitespace-pre-wrap p-4 font-mono text-[13px] leading-6">
       <code>{CODE}</code>

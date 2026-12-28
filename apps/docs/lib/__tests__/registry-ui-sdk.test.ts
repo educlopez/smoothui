@@ -107,5 +107,6 @@ describe("UI SDK edition", () => {
     expect(excluded.status).toBe(404);
     expect(coverage.status).toBe(200);
     await expect(coverage.json()).resolves.toEqual(catalogue.coverage);
-  });
+    // Packages the whole catalogue, which no longer fits in five seconds on CI.
+  }, 20_000);
 });

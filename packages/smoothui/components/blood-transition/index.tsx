@@ -44,9 +44,14 @@ export default function BloodTransition({
   ...props
 }: BloodTransitionProps) {
   const [shown, setShown] = useState({ key: transitionKey, node: children });
+  // Follow the current view, so the one that leaves is its latest version.
+  if (shown.key === transitionKey && shown.node !== children) {
+    setShown({ key: transitionKey, node: children });
+  }
   const wanted = useRef({ key: transitionKey, node: children });
   const showing = useRef(transitionKey);
   const running = useRef(false);
+  const swapped = useRef(false);
   const controls = useRef<AnimationPlaybackControls | null>(null);
   const sweep = useMotionValue(0);
   const reduced = useReducedMotion();
@@ -85,7 +90,9 @@ export default function BloodTransition({
   }, []);
   useMotionValueEvent(sweep, "change", (t) => {
     wake();
-    if (t >= 0.5 && t < 1 && showing.current !== wanted.current.key) {
+    // Once per sweep: a later key waits for a curtain of its own.
+    if (t >= 0.5 && t < 1 && !swapped.current) {
+      swapped.current = true;
       swap();
     }
   });
@@ -95,6 +102,7 @@ export default function BloodTransition({
       return;
     }
     running.current = true;
+    swapped.current = false;
     sweep.jump(0);
     controls.current = animate(sweep, 1, {
       duration: Math.max(0.4, seconds.current),

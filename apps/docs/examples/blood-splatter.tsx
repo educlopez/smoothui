@@ -17,7 +17,15 @@ export default function BloodSplatterDemo() {
         linger={linger}
       >
         <div className="grid size-full place-items-center p-6">
-          <BloodSource data-blood-edge="" />
+          <BloodSource data-blood-edge="">
+            <button
+              aria-label="Splatter this button"
+              className="focus-ring -my-2 min-h-10 cursor-pointer rounded-md px-3 text-foreground outline-none hover:bg-muted"
+              type="button"
+            >
+              Splatter
+            </button>
+          </BloodSource>
         </div>
       </BloodSplatter>
       <DemoOptionsPanel>
