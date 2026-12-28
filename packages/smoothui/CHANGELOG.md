@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.7.0](https://github.com/educlopez/smoothui/compare/v4.6.0...v4.7.0) (2026-12-27)
+
+
+### Features
+
+* unify SmoothUI controls and serve demo media from SmoothUI ([4dcbe29](https://github.com/educlopez/smoothui/commit/4dcbe2911e635f2c46f09b3e665313a04c39e1c6))
+* unify SmoothUI controls and serve first-party media ([#363](https://github.com/educlopez/smoothui/issues/363)) ([589bd6a](https://github.com/educlopez/smoothui/commit/589bd6ab1838c6ec476eb6e97b7981a0a5542984))
+
+
+### Code Refactoring
+
+* remove unused suppressions and forced types ([ad50ec8](https://github.com/educlopez/smoothui/commit/ad50ec8d46574546f6dfb05a68fb73f347ad00e9))
+* remove unused suppressions and forced types ([cb26d6d](https://github.com/educlopez/smoothui/commit/cb26d6d90402c81d072b801a0a3d94da1c8f00ce))
+
 ## [4.6.0](https://github.com/educlopez/smoothui/compare/v4.5.0...v4.6.0) (2026-12-21)
 
 
