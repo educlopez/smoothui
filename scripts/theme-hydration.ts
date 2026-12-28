@@ -49,9 +49,22 @@ const walk = (dir: string, files: string[]) => {
   }
 };
 
+interface ThemeAlias {
+  name: string;
+  scope: ts.Node;
+}
+
+const enclosingScope = (node: ts.Node): ts.Node => {
+  let current = node.parent;
+  while (current.parent && !isFunctionLike(current)) {
+    current = current.parent;
+  }
+  return current;
+};
+
 /** Local names for the value: `const { resolvedTheme: theme } = useTheme()`. */
-const themeNames = (ast: ts.SourceFile) => {
-  const names = new Set(["resolvedTheme"]);
+const themeAliases = (ast: ts.SourceFile) => {
+  const aliases: ThemeAlias[] = [];
   const visit = (node: ts.Node) => {
     if (
       ts.isBindingElement(node) &&
@@ -60,21 +73,41 @@ const themeNames = (ast: ts.SourceFile) => {
       node.propertyName.text === "resolvedTheme" &&
       ts.isIdentifier(node.name)
     ) {
-      names.add(node.name.text);
+      aliases.push({ name: node.name.text, scope: enclosingScope(node) });
     }
     ts.forEachChild(node, visit);
   };
   visit(ast);
-  return names;
+  return aliases;
 };
 
-const isResolvedTheme = (node: ts.Node, names: ReadonlySet<string>): boolean =>
-  (ts.isIdentifier(node) && names.has(node.text)) ||
-  (ts.isPropertyAccessExpression(node) && node.name.text === "resolvedTheme");
+const isWithin = (node: ts.Node, scope: ts.Node) => {
+  let current: ts.Node | undefined = node;
+  while (current && current !== scope) {
+    current = current.parent;
+  }
+  return current === scope;
+};
+
+const isResolvedTheme = (
+  node: ts.Node,
+  aliases: readonly ThemeAlias[],
+): boolean => {
+  if (ts.isPropertyAccessExpression(node)) {
+    return node.name.text === "resolvedTheme";
+  }
+  return (
+    ts.isIdentifier(node) &&
+    (node.text === "resolvedTheme" ||
+      aliases.some(
+        ({ name, scope }) => name === node.text && isWithin(node, scope),
+      ))
+  );
+};
 
 const isThemeComparison = (
   node: ts.Node,
-  names: ReadonlySet<string>,
+  aliases: readonly ThemeAlias[],
 ): node is ts.BinaryExpression => {
   if (!ts.isBinaryExpression(node)) {
     return false;
@@ -89,7 +122,7 @@ const isThemeComparison = (
     return false;
   }
   return (
-    isResolvedTheme(node.left, names) || isResolvedTheme(node.right, names)
+    isResolvedTheme(node.left, aliases) || isResolvedTheme(node.right, aliases)
   );
 };
 
@@ -130,26 +163,50 @@ const isHandlerAttribute = (node: ts.Node) =>
   ts.isIdentifier(node.name) &&
   node.name.text.startsWith("on");
 
-/** True when some call to `name` runs while rendering. */
-const isCalledInRender = (name: string, ast: ts.SourceFile): boolean => {
-  let found = false;
-  const visit = (node: ts.Node) => {
-    if (
+const someNode = (
+  ast: ts.SourceFile,
+  matches: (node: ts.Node) => boolean,
+): boolean => {
+  const visit = (node: ts.Node): boolean =>
+    matches(node) || (ts.forEachChild(node, visit) ?? false);
+  return visit(ast);
+};
+
+/** `onClick={name}` */
+const isPassedAsHandler = (name: string, ast: ts.SourceFile) =>
+  someNode(
+    ast,
+    (node) =>
+      ts.isIdentifier(node) &&
+      node.text === name &&
+      ts.isJsxExpression(node.parent) &&
+      isHandlerAttribute(node.parent.parent),
+  );
+
+/**
+ * True when some call to `name` runs while rendering. `visiting` holds the
+ * functions being resolved, so handlers that call each other terminate.
+ */
+const isCalledInRender = (
+  name: string,
+  ast: ts.SourceFile,
+  visiting: ReadonlySet<string>,
+): boolean =>
+  someNode(
+    ast,
+    (node) =>
       ts.isCallExpression(node) &&
       ts.isIdentifier(node.expression) &&
       node.expression.text === name &&
       !isInsideCallNamed(node, ALLOWED_CALLS) &&
-      !isInsideEventHandler(node, name)
-    ) {
-      found = true;
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(ast);
-  return found;
-};
+      !isInsideEventHandler(node, new Set([...visiting, name])),
+  );
 
-const isInsideEventHandler = (node: ts.Node, calling?: string): boolean => {
+const isInsideEventHandler = (
+  node: ts.Node,
+  visiting: ReadonlySet<string> = new Set(),
+): boolean => {
+  const ast = node.getSourceFile();
   let current: ts.Node | undefined = node.parent;
   while (current) {
     if (isFunctionLike(current)) {
@@ -158,14 +215,15 @@ const isInsideEventHandler = (node: ts.Node, calling?: string): boolean => {
       if (ts.isJsxExpression(parent) && isHandlerAttribute(parent.parent)) {
         return true;
       }
-      if (
-        ts.isVariableDeclaration(parent) &&
-        ts.isIdentifier(parent.name) &&
-        HANDLER_NAME.test(parent.name.text) &&
-        (parent.name.text === calling ||
-          !isCalledInRender(parent.name.text, node.getSourceFile()))
-      ) {
-        return true;
+      if (ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name)) {
+        const name = parent.name.text;
+        if (
+          visiting.has(name) ||
+          ((HANDLER_NAME.test(name) || isPassedAsHandler(name, ast)) &&
+            !isCalledInRender(name, ast, visiting))
+        ) {
+          return true;
+        }
       }
     }
     current = current.parent;
@@ -254,6 +312,10 @@ const isMountedGated = (node: ts.Node) => {
     ) {
       return true;
     }
+    // A declaration is hoisted, so it can run before the guards around it.
+    if (ts.isFunctionDeclaration(current)) {
+      return false;
+    }
     if (ts.isBlock(parent) && followsMountedReturn(current, parent)) {
       return true;
     }
@@ -274,10 +336,10 @@ export const findUngatedResolvedTheme = (
     ts.ScriptKind.TSX,
   );
   const findings: ThemeHydrationFinding[] = [];
-  const names = themeNames(ast);
+  const aliases = themeAliases(ast);
 
   const visit = (node: ts.Node) => {
-    if (isThemeComparison(node, names)) {
+    if (isThemeComparison(node, aliases)) {
       const allowed =
         isMountedGated(node) ||
         isInsideCallNamed(node, ALLOWED_CALLS) ||

@@ -1,3 +1,5 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -91,6 +93,31 @@ export const TweetMedia = ({ tweet }) => {
         `export const Note = () => (\n  <div>\n    {/* ${EXPECT_ERROR} */}\n    <Child n="1" />\n  </div>\n);\n`,
       ),
     ).toHaveLength(1);
+  });
+
+  it("finds a doc comment at the end of the file", () => {
+    expect(
+      findTsExpectErrorComments(
+        "fixture.ts",
+        `const x = 1;\n/** ${EXPECT_ERROR} */\n`,
+      ),
+    ).toHaveLength(1);
+  });
+
+  it("scans the shared helpers that ship with components", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "ts-expect-error-"));
+    try {
+      for (const dir of ["components", "lib", "hooks"]) {
+        mkdirSync(path.join(root, dir));
+        writeFileSync(
+          path.join(root, dir, "fixture.ts"),
+          `// ${EXPECT_ERROR}\nexport const x = 1;\n`,
+        );
+      }
+      expect(scanLibraryTsExpectError(root)).toHaveLength(3);
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
   });
 
   it("keeps shipped library source free of ts-expect-error comments", () => {

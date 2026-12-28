@@ -123,6 +123,13 @@ describe("Blood interface without a GPU", () => {
     expect(input).not.toHaveAttribute("aria-describedby");
   });
 
+  it("settles when the child is not equal to itself", () => {
+    const view = render(
+      <BloodTransition transitionKey="a">{Number.NaN}</BloodTransition>,
+    );
+    expect(view.getByText("NaN")).toBeVisible();
+  });
+
   it("changes the view straight away when it cannot draw", () => {
     const view = render(
       <BloodTransition transitionKey="a">First</BloodTransition>,

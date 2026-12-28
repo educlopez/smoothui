@@ -1,6 +1,6 @@
 "use client";
 import BloodProgress from "@repo/smoothui/components/blood-progress";
-import { useReducedMotion } from "motion/react";
+import { useHydrationSafeReducedMotion } from "@repo/smoothui/lib/hydration-motion";
 import { useEffect, useState } from "react";
 import { DemoOptionRange, DemoOptionsPanel } from "./demo-options";
 
@@ -9,7 +9,7 @@ export const fullCanvas = true;
 export default function BloodProgressDemo() {
   const [value, setValue] = useState(0);
   const [taken, setTaken] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = useHydrationSafeReducedMotion();
   // With reduced motion nothing advances alone, so it rests partway.
   const shown = reduced && !taken ? 70 : value;
   useEffect(() => {

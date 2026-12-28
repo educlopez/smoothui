@@ -215,17 +215,20 @@ export const useBloodStage = ({
         }, live.current.linger * 1000);
       }
     };
-    const play = () => {
+    const play = (fresh = true) => {
       if (lost) {
         return;
       }
       latest = now;
-      settling = SETTLE_STEPS;
+      // Coming back from a pause carries on where it was.
+      if (fresh || !settled) {
+        settling = SETTLE_STEPS;
+      }
       if (!frame) {
         frame = requestAnimationFrame(reduced ? settle : tick);
       }
     };
-    wake.current = play;
+    wake.current = () => play(false);
 
     const begin = () => {
       const width = canvas.clientWidth;
