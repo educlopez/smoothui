@@ -92,6 +92,10 @@ overrides:
   # still pulls 7.x; keep the parent pin so an 8.x cannot sneak in.
   "webpack-bundle-analyzer>ws": "7.5.14"
   "ws@>=7.0.0 <7.5.14": "^7.5.14"
+  # GHSA-wp8c-jm64-5g84 is patched only in 8.1.1. hast-util-from-html@2.0.3
+  # and hast-util-raw@9.1.0 still declare parse5@^7.0.0, and there is no
+  # patched 7.x release. Cap below 9 so a later major cannot sneak in.
+  parse5: ">=8.1.1 <9"
 
 # SECURITY: supply-chain hardening (npm-security-best-practices)
 minimumReleaseAge: 2880
