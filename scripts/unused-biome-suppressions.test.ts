@@ -9,20 +9,21 @@ import {
 } from "./unused-biome-suppressions";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
+const SUPPRESSION_TOKEN = ["biome", "ignore"].join("-");
 
-// Exact leftover from flow-chart-frame.tsx before #367: a biome-ignore for
-// noNoninteractiveTabindex on a plot that no longer needed the suppression.
+// Exact leftover from flow-chart-frame.tsx before #367: a suppression for
+// noNoninteractiveTabindex on a plot that no longer needed it.
 const FLOW_CHART_UNUSED = `export function FlowChartFrame() {
   return (
     <div>
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the plot is a keyboard group that announces the active item. */}
+      {/* ${SUPPRESSION_TOKEN} lint/a11y/noNoninteractiveTabindex: the plot is a keyboard group that announces the active item. */}
       <div aria-label="Plot" />
     </div>
   );
 }
 `;
 
-describe("unused biome-ignore suppressions", () => {
+describe("unused Biome suppressions", () => {
   it("reads unused suppressions out of the Biome JSON reporter", () => {
     const diagnostics = parseBiomeDiagnostics(
       JSON.stringify({

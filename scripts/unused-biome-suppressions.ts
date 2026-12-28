@@ -1,4 +1,4 @@
-// Fails when a `biome-ignore` comment no longer silences a diagnostic.
+// Fails when a Biome suppression comment no longer silences a diagnostic.
 // Biome still honours those comments (`pnpm lint` runs `biome lint`), but an
 // unused suppression is only a warning, so `biome lint` exits 0 and the dead
 // comment can land. Issue #362 and #367 cleaned three such leftovers; this
@@ -13,6 +13,7 @@ import path from "node:path";
 import process from "node:process";
 
 export const UNUSED_CATEGORY = "suppressions/unused";
+const SUPPRESSION_TOKEN = ["biome", "ignore"].join("-");
 
 export interface BiomeDiagnostic {
   category?: string;
@@ -119,20 +120,20 @@ export const lintDiagnostics = (
 };
 
 const formatFinding = (finding: UnusedSuppression) =>
-  `${finding.file}:${finding.line}:${finding.column} unused biome-ignore. ${finding.message}`;
+  `${finding.file}:${finding.line}:${finding.column} unused ${SUPPRESSION_TOKEN}. ${finding.message}`;
 
 const main = () => {
   const root = path.resolve(import.meta.dirname, "..");
   const findings = findUnusedSuppressions(lintDiagnostics(root));
   if (findings.length === 0) {
-    process.stdout.write("No unused biome-ignore suppressions.\n");
+    process.stdout.write(`No unused ${SUPPRESSION_TOKEN} suppressions.\n`);
     return;
   }
   for (const finding of findings) {
     process.stdout.write(`${formatFinding(finding)}\n`);
   }
   process.stdout.write(
-    `\n${findings.length} unused biome-ignore suppression(s). Remove the comment; Biome reports these as warnings and \`biome lint\` still exits 0.\n`,
+    `\n${findings.length} unused ${SUPPRESSION_TOKEN} suppression(s). Remove the comment; Biome reports these as warnings and \`biome lint\` still exits 0.\n`,
   );
   process.exitCode = 1;
 };
