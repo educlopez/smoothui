@@ -1,0 +1,104 @@
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  findUngatedResolvedTheme,
+  scanDocsThemeHydration,
+} from "./theme-hydration";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+
+// Theme switcher from apps/docs/components/blog-float-nav.tsx before #365.
+const BLOG_NAV_BEFORE_365 = `"use client";
+import { useTheme } from "next-themes";
+import { IconMoonFill24, IconSunFill24 } from "nucleo-core-fill-24";
+
+function ThemeSwitch() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const toggleTheme = () =>
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  return (
+    <button onClick={toggleTheme} type="button">
+      {resolvedTheme === "dark" ? (
+        <IconSunFill24 size={16} />
+      ) : (
+        <IconMoonFill24 size={16} />
+      )}
+    </button>
+  );
+}
+`;
+
+const GATED_RENDER = `"use client";
+import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => undefined;
+export function Demo() {
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  const dark = mounted && resolvedTheme === "dark";
+  return <span>{dark ? "Dark" : "Light"}</span>;
+}
+`;
+
+describe("theme hydration", () => {
+  it("flags the blog theme icons that #365 replaced with CSS", () => {
+    expect(
+      findUngatedResolvedTheme(
+        "apps/docs/components/blog-float-nav.tsx",
+        BLOG_NAV_BEFORE_365,
+      ),
+    ).toEqual([
+      expect.objectContaining({
+        file: "apps/docs/components/blog-float-nav.tsx",
+        line: 11,
+        text: 'resolvedTheme === "dark"',
+      }),
+    ]);
+  });
+
+  it("allows a mounted gate, a click handler, and an effect", () => {
+    expect(findUngatedResolvedTheme("gated.tsx", GATED_RENDER)).toEqual([]);
+    expect(
+      findUngatedResolvedTheme(
+        "effect.tsx",
+        `import { useEffect } from "react";
+import { useTheme } from "next-themes";
+export function Studio() {
+  const { resolvedTheme } = useTheme();
+  useEffect(() => {
+    if (resolvedTheme === "dark" || resolvedTheme === "light") {
+      return;
+    }
+  }, [resolvedTheme]);
+  return null;
+}
+`,
+      ),
+    ).toEqual([]);
+  });
+
+  it("flags the portfolio island theme tile until it waits for mount", () => {
+    const findings = findUngatedResolvedTheme(
+      "apps/docs/examples/portfolio-island/views.tsx",
+      `import { useTheme } from "next-themes";
+export function ThemeView() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const toggle = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  const dark = resolvedTheme === "dark";
+  return <button aria-pressed={dark} onClick={toggle} type="button" />;
+}
+`,
+    );
+    expect(findings).toEqual([
+      expect.objectContaining({
+        line: 5,
+        text: 'resolvedTheme === "dark"',
+      }),
+    ]);
+  });
+
+  it("keeps docs TSX free of ungated resolvedTheme render comparisons", () => {
+    expect(scanDocsThemeHydration(path.join(ROOT, "apps/docs"))).toEqual([]);
+  });
+});
