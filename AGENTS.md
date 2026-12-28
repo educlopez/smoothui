@@ -28,7 +28,7 @@ Stack: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Motion 12 (
 pnpm install
 pnpm dev                    # all dev servers (docs on :3000)
 pnpm build                  # production builds; CI runs tests separately
-pnpm check / pnpm fix       # Bun lint and format checks / format changed files
+pnpm check / pnpm fix       # Bun lint and format checks / format changed files. `pnpm lint` also fails on unused `biome-ignore` comments.
 pnpm test                   # risk suite + turbo test
 pnpm test:risk              # registry, tokens and docs tests (fast)
 pnpm capture:posters --force --only <slug>
