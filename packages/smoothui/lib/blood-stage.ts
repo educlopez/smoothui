@@ -28,6 +28,8 @@ const FILL_SECONDS = 1.1;
 /** Backing pixels. A large retina window still gets about 1.5 per CSS pixel. */
 const LONGEST_SIDE = 2560;
 const STEP = 1 / 60;
+/** Milliseconds of work per frame while reduced motion skips ahead. */
+const SETTLE_BUDGET = 8;
 /** Reduced motion skips ahead this far, in coarser steps. */
 const SETTLE_STEPS = 200;
 const SETTLE_STEP = 1 / 36;
@@ -106,6 +108,9 @@ export const useBloodStage = ({
     let started = false;
     let points: { x: number; y: number }[] = [];
     let edges: Edge[] = [];
+    let css = { height: 0, width: 0 };
+    let settled: Layers | null = null;
+    let settling = 0;
 
     const measure = () => {
       const box = canvas.getBoundingClientRect();
@@ -173,9 +178,14 @@ export const useBloodStage = ({
         stained = false;
       }
     };
+    /** Reduced motion: work out where it all ends up and show only that. */
     const settle = () => {
-      // Reduced motion: work out where everything ends up and show only that.
-      const all: Layers = { body: [], brush: [], live: [], track: [] };
+      frame = 0;
+      if (lost || live.current.paused) {
+        return;
+      }
+      settled ??= { body: [], brush: [], live: [], track: [] };
+      const all = settled;
       const keep = (layers: Layers) => {
         for (const name of ["body", "track"] as const) {
           for (const value of layers[name]) {
@@ -183,11 +193,18 @@ export const useBloodStage = ({
           }
         }
       };
-      for (let i = 0; i < SETTLE_STEPS && !fluid.idle; i++) {
+      const until = performance.now() + SETTLE_BUDGET;
+      while (settling > 0 && !fluid.idle) {
+        if (performance.now() > until) {
+          frame = requestAnimationFrame(settle);
+          return;
+        }
+        settling -= 1;
         now += SETTLE_STEP;
         keep(fluid.step(SETTLE_STEP, now, edges));
       }
       keep(fluid.stop());
+      settled = null;
       now += FILL_SECONDS;
       render(all);
       window.clearTimeout(timer);
@@ -203,10 +220,9 @@ export const useBloodStage = ({
         return;
       }
       latest = now;
-      if (reduced) {
-        settle();
-      } else if (!frame) {
-        frame = requestAnimationFrame(tick);
+      settling = SETTLE_STEPS;
+      if (!frame) {
+        frame = requestAnimationFrame(reduced ? settle : tick);
       }
     };
     wake.current = play;
@@ -220,6 +236,7 @@ export const useBloodStage = ({
       measure();
       fluid.clear();
       film.clear();
+      settled = null;
       if (mode === "flow") {
         started = true;
         fluid.pour(width, live.current.amount, now);
@@ -282,12 +299,20 @@ export const useBloodStage = ({
         canvas.width = w;
         canvas.height = h;
       }
-      const resized = film.resize();
+      // At the resolution cap, a new size can keep the same backing pixels.
+      const resized =
+        film.resize() || css.width !== width || css.height !== height;
+      css = { height, width };
       if (resized) {
         fluid.clear();
+        film.clear();
         fluid.resize(width, height);
+        settled = null;
+        stained = false;
+        // Lettering starts again once the next capture says where it is.
+        started = false;
       }
-      if (resized && (started || mode === "flow")) {
+      if (resized && mode === "flow") {
         begin();
       } else {
         measure();
@@ -308,6 +333,11 @@ export const useBloodStage = ({
           if (!started) {
             begin();
           }
+        }
+        if ((started || stained) && !(frame || reduced)) {
+          frame = requestAnimationFrame(tick);
+        } else if (reduced && mode === "type") {
+          play();
         }
       },
       () => film.forget(),
@@ -412,7 +442,8 @@ export const useBloodStage = ({
     }
     const seen = new IntersectionObserver((entries) => {
       visible = entries.at(-1)?.isIntersecting ?? true;
-      if (visible && started && !frame && !reduced && busy()) {
+      const active = started || stained || !fluid.idle;
+      if (visible && active && !frame && !reduced && busy()) {
         frame = requestAnimationFrame(tick);
       }
     });

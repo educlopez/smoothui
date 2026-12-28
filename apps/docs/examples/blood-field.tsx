@@ -5,7 +5,7 @@ import { type FormEvent, useState } from "react";
 
 export const fullCanvas = true;
 
-const EMAIL = /^\S+@\S+\.\S+$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function BloodFieldDemo() {
   const [error, setError] = useState<string>();

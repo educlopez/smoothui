@@ -38,7 +38,7 @@ export default function BloodProgress({
   value,
   ...props
 }: BloodProgressProps) {
-  const top = max > 0 ? max : 100;
+  const top = Number.isFinite(max) && max > 0 ? max : 100;
   const current = Number.isFinite(value)
     ? Math.min(top, Math.max(0, value))
     : 0;

@@ -50,6 +50,7 @@ export type BloodHoldButtonProps = Omit<
 };
 
 export default function BloodHoldButton({
+  "aria-describedby": describedBy,
   children,
   className,
   disabled,
@@ -78,7 +79,9 @@ export default function BloodHoldButton({
   const seconds = useRef(holdSeconds);
   const labelClip = useTransform(
     progress,
-    (value) => `inset(0 ${(1 - value) * 100}% 0 0)`,
+    // Reduced motion: the fill appears once, when the hold is confirmed.
+    (value) =>
+      `inset(0 ${(1 - (reduced ? Math.floor(value) : value)) * 100}% 0 0)`,
   );
 
   const painter = useCallback<BloodPainter>(
@@ -138,10 +141,13 @@ export default function BloodHoldButton({
   useEffect(() => {
     const reset = locked.current && !disabled;
     locked.current = disabled;
+    if (disabled) {
+      release();
+    }
     if (reset) {
       drain();
     }
-  }, [disabled, drain]);
+  }, [disabled, drain, release]);
   const press = () => {
     if (disabled || holding.current || committed.current) {
       return;
@@ -176,7 +182,7 @@ export default function BloodHoldButton({
   return (
     <button
       {...props}
-      aria-describedby={hintId}
+      aria-describedby={cn(describedBy, hintId)}
       className={cn(
         "focus-ring state-transition relative isolate inline-flex min-h-11 cursor-pointer touch-none select-none items-center justify-center rounded-full border border-input bg-card px-7 font-medium text-foreground text-sm outline-none disabled:cursor-default",
         className,
@@ -200,7 +206,7 @@ export default function BloodHoldButton({
       }}
       onKeyDown={(event) => {
         onKeyDown?.(event);
-        if (isHoldKey(event)) {
+        if (isHoldKey(event) && !event.defaultPrevented) {
           event.preventDefault();
           if (!event.repeat) {
             press();
@@ -220,7 +226,7 @@ export default function BloodHoldButton({
       }}
       onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
         onPointerDown?.(event);
-        if (event.button === 0) {
+        if (event.button === 0 && !event.defaultPrevented) {
           press();
         }
       }}
@@ -252,7 +258,10 @@ export default function BloodHoldButton({
       <span className="relative z-20">{children}</span>
       <motion.span
         aria-hidden="true"
-        className="absolute inset-0 z-20 inline-flex items-center justify-center px-7 text-on-brand"
+        className={cn(
+          "absolute inset-0 z-20 inline-flex items-center justify-center px-7",
+          ready ? "text-on-brand" : "text-destructive-fg",
+        )}
         style={{ clipPath: labelClip }}
       >
         {children}

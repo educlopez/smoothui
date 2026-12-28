@@ -75,6 +75,24 @@ export const TweetMedia = ({ tweet }) => {
     ).toEqual([]);
   });
 
+  it("ignores JSX text that looks like a comment", () => {
+    expect(
+      findTsExpectErrorComments(
+        "fixture.tsx",
+        `export const Note = () => <div>// ${EXPECT_ERROR} is text</div>;\n`,
+      ),
+    ).toEqual([]);
+  });
+
+  it("finds the directive inside a JSX comment", () => {
+    expect(
+      findTsExpectErrorComments(
+        "fixture.tsx",
+        `export const Note = () => (\n  <div>\n    {/* ${EXPECT_ERROR} */}\n    <Child n="1" />\n  </div>\n);\n`,
+      ),
+    ).toHaveLength(1);
+  });
+
   it("keeps shipped library source free of ts-expect-error comments", () => {
     expect(
       scanLibraryTsExpectError(path.join(ROOT, "packages/smoothui")),

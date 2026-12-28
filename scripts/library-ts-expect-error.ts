@@ -54,13 +54,22 @@ const collectCommentRanges = (source: string, ast: ts.SourceFile) => {
       ranges.push(range);
     }
   };
+  // Every comment sits in front of some token, braces included. JSX text is
+  // the exception: slashes in it are content, not a comment.
   const visit = (node: ts.Node) => {
-    add(ts.getLeadingCommentRanges(source, node.getFullStart()));
-    add(ts.getTrailingCommentRanges(source, node.getEnd()));
-    ts.forEachChild(node, visit);
+    if (ts.isJsxText(node) || ts.isJSDoc(node)) {
+      return;
+    }
+    const children = node.getChildren(ast);
+    if (children.length === 0) {
+      add(ts.getLeadingCommentRanges(source, node.getFullStart()));
+      add(ts.getTrailingCommentRanges(source, node.getFullStart()));
+    }
+    for (const child of children) {
+      visit(child);
+    }
   };
   visit(ast);
-  add(ts.getLeadingCommentRanges(source, ast.endOfFileToken.getFullStart()));
   return ranges;
 };
 

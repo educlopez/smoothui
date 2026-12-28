@@ -43,6 +43,7 @@ const start = (
   canvas: HTMLCanvasElement,
   paint: () => BloodPainter,
   { body = 0.6, linger = 3 }: Options,
+  onLost: () => void,
 ): Engine | null => {
   const film = createFilm(canvas);
   if (!film) {
@@ -57,6 +58,7 @@ const start = (
   let ratio = 0;
   let edges: Edge[] = [];
   let place = { x: 0, y: 0 };
+  let css = { height: 0, width: 0 };
   let runs: { at: number; x: number; y: number }[] = [];
 
   const fit = () => {
@@ -89,7 +91,8 @@ const start = (
         y: Math.round(shift.y * scale),
       },
     );
-    if (resized) {
+    // At the resolution cap, a new size can keep the same backing pixels.
+    if (resized || css.width !== width || css.height !== height) {
       if (shift) {
         fluid.shift(shift.x, shift.y);
         runs = runs.map((run) => ({
@@ -99,10 +102,12 @@ const start = (
         }));
       } else {
         fluid.clear();
+        film.clear();
         runs = [];
       }
       fluid.resize(width, height, height - 14);
     }
+    css = { height, width };
     ratio = scale;
     place = { x, y };
     return true;
@@ -213,6 +218,7 @@ const start = (
   const lose = () => {
     lost = true;
     canvas.style.visibility = "hidden";
+    onLost();
   };
   canvas.addEventListener("webglcontextlost", lose);
   const resize = new ResizeObserver(wake);
@@ -256,6 +262,11 @@ export const useBloodOverlay = (
         canvas.current,
         () => latest.current,
         settings.current,
+        () => {
+          // Back to the plain version of the control.
+          failed.current = true;
+          setReady(false);
+        },
       );
       failed.current = !engine.current;
       setReady(!failed.current);

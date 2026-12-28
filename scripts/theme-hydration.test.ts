@@ -98,6 +98,52 @@ export function ThemeView() {
     ]);
   });
 
+  const inComponent = (body: string) =>
+    findUngatedResolvedTheme("fixture.tsx", `function Demo() {\n${body}\n}\n`)
+      .length;
+
+  it.each([
+    [
+      "an alias",
+      `const { resolvedTheme: theme } = useTheme(); return <i>{theme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a property",
+      `const theme = useTheme(); return <i>{theme.resolvedTheme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a render prop",
+      `return <Render>{() => resolvedTheme === "dark" ? 1 : 2}</Render>;`,
+    ],
+    [
+      "a handler name called while rendering",
+      `const toggleLabel = () => resolvedTheme === "dark" ? 1 : 2; return <i>{toggleLabel()}</i>;`,
+    ],
+    [
+      "a negated guard",
+      `return <i>{!mounted && resolvedTheme === "dark" ? 1 : 2}</i>;`,
+    ],
+  ])("flags %s", (_name, body) => {
+    expect(inComponent(body)).toBe(1);
+  });
+
+  it.each([
+    [
+      "an early return before mount",
+      `if (!mounted) return null; return <i>{resolvedTheme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a mounted branch",
+      `return <i>{mounted ? (resolvedTheme === "dark" ? 1 : 2) : 2}</i>;`,
+    ],
+    [
+      "a handler attribute",
+      `return <button onClick={() => setDark(resolvedTheme === "dark")} />;`,
+    ],
+  ])("allows %s", (_name, body) => {
+    expect(inComponent(body)).toBe(0);
+  });
+
   it("keeps docs TSX free of ungated resolvedTheme render comparisons", () => {
     expect(scanDocsThemeHydration(path.join(ROOT, "apps/docs"))).toEqual([]);
   });
