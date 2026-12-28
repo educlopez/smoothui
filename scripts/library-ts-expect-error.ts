@@ -4,14 +4,20 @@
 //
 //   node scripts/library-ts-expect-error.ts
 
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import ts from "typescript";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const LIBRARY_ROOT = path.join(ROOT, "packages/smoothui");
-const SCAN_DIRS = ["components", "blocks", "templates"] as const;
+const SCAN_DIRS = [
+  "components",
+  "blocks",
+  "templates",
+  "lib",
+  "hooks",
+] as const;
 const SKIP_DIRS = new Set(["__tests__", "dist", "node_modules"]);
 const SOURCE_FILE = /\.tsx?$/;
 const TEST_FILE = /\.(?:test|spec)\.tsx?$/;
@@ -61,7 +67,8 @@ const collectCommentRanges = (source: string, ast: ts.SourceFile) => {
       return;
     }
     const children = node.getChildren(ast);
-    if (children.length === 0) {
+    // Attached JSDoc does not stop a token from being a token.
+    if (children.every(ts.isJSDoc)) {
       add(ts.getLeadingCommentRanges(source, node.getFullStart()));
       add(ts.getTrailingCommentRanges(source, node.getFullStart()));
     }
@@ -106,7 +113,10 @@ export const scanLibraryTsExpectError = (
 ): TsExpectErrorFinding[] => {
   const files: string[] = [];
   for (const dir of SCAN_DIRS) {
-    walk(path.join(root, dir), files);
+    const folder = path.join(root, dir);
+    if (existsSync(folder)) {
+      walk(folder, files);
+    }
   }
   const findings: TsExpectErrorFinding[] = [];
   for (const file of files) {

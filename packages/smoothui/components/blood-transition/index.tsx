@@ -45,7 +45,7 @@ export default function BloodTransition({
 }: BloodTransitionProps) {
   const [shown, setShown] = useState({ key: transitionKey, node: children });
   // Follow the current view, so the one that leaves is its latest version.
-  if (shown.key === transitionKey && shown.node !== children) {
+  if (shown.key === transitionKey && !Object.is(shown.node, children)) {
     setShown({ key: transitionKey, node: children });
   }
   const wanted = useRef({ key: transitionKey, node: children });

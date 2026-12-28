@@ -123,6 +123,10 @@ export function ThemeView() {
       "a negated guard",
       `return <i>{!mounted && resolvedTheme === "dark" ? 1 : 2}</i>;`,
     ],
+    [
+      "a hoisted helper called before the guard",
+      `const label = renderLabel(); if (!mounted) return <i>{label}</i>; function renderLabel() { return resolvedTheme === "dark" ? 1 : 2; } return <i>{label}</i>;`,
+    ],
   ])("flags %s", (_name, body) => {
     expect(inComponent(body)).toBe(1);
   });
@@ -139,6 +143,18 @@ export function ThemeView() {
     [
       "a handler attribute",
       `return <button onClick={() => setDark(resolvedTheme === "dark")} />;`,
+    ],
+    [
+      "a handler reached through a wrapper",
+      `const handleToggle = () => setDark(resolvedTheme === "dark"); const click = () => handleToggle(); return <button onClick={click} />;`,
+    ],
+    [
+      "handlers that call each other",
+      `const handleEven = (n) => n === 0 ? resolvedTheme === "dark" : handleOdd(n - 1); const handleOdd = (n) => n === 0 ? false : handleEven(n - 1); return <button onClick={() => handleEven(2)} />;`,
+    ],
+    [
+      "the same name in another component",
+      `const { resolvedTheme: theme } = useTheme(); return <i>{mounted && theme === "dark"}</i>; } function Badge({ theme }) { return <i>{theme === "dark" ? 1 : 2}</i>;`,
     ],
   ])("allows %s", (_name, body) => {
     expect(inComponent(body)).toBe(0);
