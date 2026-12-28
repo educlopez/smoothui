@@ -1,0 +1,36 @@
+---
+title: Blood Field
+description: A text field whose edge bleeds while it holds an error.
+icon: TextCursorInput
+dependencies:
+  - motion.dev
+installer: blood-field
+---
+
+## Usage
+
+```tsx
+import BloodField from "@/components/smoothui/blood-field"
+
+<BloodField
+  autoComplete="email"
+  error={error}
+  label="Email"
+  name="email"
+  type="email"
+/>
+```
+
+Set `error` to open the wound and clear it to close it. The message sits above the field, so the runs never cover it. Native input props and `ref` go to the input.
+
+## Rendering
+
+The blood is a particle fluid drawn with WebGL2. The GPU context is created the first time the control needs it. Without WebGL2 float targets, or with reduced motion, the control shows its plain version instead. The plain version marks the border instead.
+
+## Accessibility
+
+The error is linked to the input, sets `aria-invalid` and is announced when it appears. Colour is never the only signal.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/blood-field/index.tsx" name="BloodFieldProps" />

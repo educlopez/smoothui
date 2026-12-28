@@ -1,0 +1,166 @@
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  findUngatedResolvedTheme,
+  scanDocsThemeHydration,
+} from "./theme-hydration";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+
+// Theme switcher from apps/docs/components/blog-float-nav.tsx before #365.
+const BLOG_NAV_BEFORE_365 = `"use client";
+import { useTheme } from "next-themes";
+import { IconMoonFill24, IconSunFill24 } from "nucleo-core-fill-24";
+
+function ThemeSwitch() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const toggleTheme = () =>
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  return (
+    <button onClick={toggleTheme} type="button">
+      {resolvedTheme === "dark" ? (
+        <IconSunFill24 size={16} />
+      ) : (
+        <IconMoonFill24 size={16} />
+      )}
+    </button>
+  );
+}
+`;
+
+const GATED_RENDER = `"use client";
+import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => undefined;
+export function Demo() {
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  const dark = mounted && resolvedTheme === "dark";
+  return <span>{dark ? "Dark" : "Light"}</span>;
+}
+`;
+
+describe("theme hydration", () => {
+  it("flags the blog theme icons that #365 replaced with CSS", () => {
+    expect(
+      findUngatedResolvedTheme(
+        "apps/docs/components/blog-float-nav.tsx",
+        BLOG_NAV_BEFORE_365,
+      ),
+    ).toEqual([
+      expect.objectContaining({
+        file: "apps/docs/components/blog-float-nav.tsx",
+        line: 11,
+        text: 'resolvedTheme === "dark"',
+      }),
+    ]);
+  });
+
+  it("allows a mounted gate, a click handler, and an effect", () => {
+    expect(findUngatedResolvedTheme("gated.tsx", GATED_RENDER)).toEqual([]);
+    expect(
+      findUngatedResolvedTheme(
+        "effect.tsx",
+        `import { useEffect } from "react";
+import { useTheme } from "next-themes";
+export function Studio() {
+  const { resolvedTheme } = useTheme();
+  useEffect(() => {
+    if (resolvedTheme === "dark" || resolvedTheme === "light") {
+      return;
+    }
+  }, [resolvedTheme]);
+  return null;
+}
+`,
+      ),
+    ).toEqual([]);
+  });
+
+  it("flags the portfolio island theme tile until it waits for mount", () => {
+    const findings = findUngatedResolvedTheme(
+      "apps/docs/examples/portfolio-island/views.tsx",
+      `import { useTheme } from "next-themes";
+export function ThemeView() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const toggle = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  const dark = resolvedTheme === "dark";
+  return <button aria-pressed={dark} onClick={toggle} type="button" />;
+}
+`,
+    );
+    expect(findings).toEqual([
+      expect.objectContaining({
+        line: 5,
+        text: 'resolvedTheme === "dark"',
+      }),
+    ]);
+  });
+
+  const inComponent = (body: string) =>
+    findUngatedResolvedTheme("fixture.tsx", `function Demo() {\n${body}\n}\n`)
+      .length;
+
+  it.each([
+    [
+      "an alias",
+      `const { resolvedTheme: theme } = useTheme(); return <i>{theme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a property",
+      `const theme = useTheme(); return <i>{theme.resolvedTheme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a render prop",
+      `return <Render>{() => resolvedTheme === "dark" ? 1 : 2}</Render>;`,
+    ],
+    [
+      "a handler name called while rendering",
+      `const toggleLabel = () => resolvedTheme === "dark" ? 1 : 2; return <i>{toggleLabel()}</i>;`,
+    ],
+    [
+      "a negated guard",
+      `return <i>{!mounted && resolvedTheme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a hoisted helper called before the guard",
+      `const label = renderLabel(); if (!mounted) return <i>{label}</i>; function renderLabel() { return resolvedTheme === "dark" ? 1 : 2; } return <i>{label}</i>;`,
+    ],
+  ])("flags %s", (_name, body) => {
+    expect(inComponent(body)).toBe(1);
+  });
+
+  it.each([
+    [
+      "an early return before mount",
+      `if (!mounted) return null; return <i>{resolvedTheme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a mounted branch",
+      `return <i>{mounted ? (resolvedTheme === "dark" ? 1 : 2) : 2}</i>;`,
+    ],
+    [
+      "a handler attribute",
+      `return <button onClick={() => setDark(resolvedTheme === "dark")} />;`,
+    ],
+    [
+      "a handler reached through a wrapper",
+      `const handleToggle = () => setDark(resolvedTheme === "dark"); const click = () => handleToggle(); return <button onClick={click} />;`,
+    ],
+    [
+      "handlers that call each other",
+      `const handleEven = (n) => n === 0 ? resolvedTheme === "dark" : handleOdd(n - 1); const handleOdd = (n) => n === 0 ? false : handleEven(n - 1); return <button onClick={() => handleEven(2)} />;`,
+    ],
+    [
+      "the same name in another component",
+      `const { resolvedTheme: theme } = useTheme(); return <i>{mounted && theme === "dark"}</i>; } function Badge({ theme }) { return <i>{theme === "dark" ? 1 : 2}</i>;`,
+    ],
+  ])("allows %s", (_name, body) => {
+    expect(inComponent(body)).toBe(0);
+  });
+
+  it("keeps docs TSX free of ungated resolvedTheme render comparisons", () => {
+    expect(scanDocsThemeHydration(path.join(ROOT, "apps/docs"))).toEqual([]);
+  });
+});

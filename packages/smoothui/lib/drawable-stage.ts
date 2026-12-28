@@ -192,13 +192,12 @@ function paintMarkedSource(
       const style = getComputedStyle(element);
       ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
       ctx.fillStyle = style.color;
-      ctx.textBaseline = "middle";
-      ctx.fillText(
-        element.textContent ?? "",
-        x,
-        y + rect.height / 2,
-        rect.width,
-      );
+      // CSS centres the font box in the line, not the em square that the
+      // "middle" baseline uses. Large type drifts by several pixels otherwise.
+      const text = element.textContent ?? "";
+      const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } =
+        ctx.measureText(text);
+      ctx.fillText(text, x, y + (rect.height + up - down) / 2, rect.width);
     }
   }
   ctx.restore();
@@ -213,6 +212,7 @@ export function attachDrawableSource(
   upload: (input: HTMLCanvasElement) => void,
   reset: () => void,
   markFallback = false,
+  longestSide = 1920,
 ) {
   const input: SourceCanvas = document.createElement("canvas");
   const ctx: DrawableContext | null = input.getContext("2d");
@@ -266,7 +266,11 @@ export function attachDrawableSource(
     if (!(w && h)) {
       return;
     }
-    const ratio = Math.min(window.devicePixelRatio, 2, 1920 / Math.max(w, h));
+    const ratio = Math.min(
+      window.devicePixelRatio,
+      2,
+      longestSide / Math.max(w, h),
+    );
     const width = Math.max(1, Math.round(w * ratio)),
       height = Math.max(1, Math.round(h * ratio));
     if (width !== output.width || height !== output.height) {

@@ -339,6 +339,33 @@ const captureSlug = async (page: Page, slug: string) => {
     await wait(1000);
     interactiveBounds = await measureSurface(page, "#poster-root canvas");
   }
+  if (rooted && slug === "blood-transition") {
+    // Halfway down, so the still shows the curtain and not just a photo.
+    await wait(120);
+  }
+  if (rooted && slug.startsWith("blood-") && slug !== "blood-transition") {
+    // The still has to show the stain, which needs a press and time to run.
+    if (slug === "blood-splatter") {
+      await page.locator("#poster-root figure").click();
+    }
+    if (slug === "blood-field") {
+      await page.getByRole("button", { name: "Subscribe" }).click();
+    }
+    if (slug === "blood-hold-button") {
+      await page.getByRole("button", { name: "Hold to delete" }).hover();
+      await page.mouse.down();
+      await wait(1400);
+      await page.mouse.up();
+    }
+    // Runs from the controls dry up sooner than a full stain.
+    await wait(
+      slug === "blood-field" || slug === "blood-hold-button" ? 900 : 4600,
+    );
+    interactiveBounds = await measureSurface(
+      page,
+      "#poster-root canvas:not([inert])",
+    );
+  }
   if (rooted && slug === "certificate-stack") {
     await page.locator('[data-certificate-state="settled"]').waitFor();
   }

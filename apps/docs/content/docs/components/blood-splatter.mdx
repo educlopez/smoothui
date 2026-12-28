@@ -1,0 +1,32 @@
+---
+title: Blood Splatter
+description: Every click stains the content with a wet splat that runs, dries and stays.
+icon: Droplet
+dependencies:
+  - motion.dev
+installer: blood-splatter
+---
+
+## Usage
+
+```tsx
+import BloodSplatter from "@/components/smoothui/blood-splatter"
+
+<BloodSplatter className="min-h-dvh" linger={12}>
+  <main>{children}</main>
+</BloodSplatter>
+```
+
+Press and hold to open a pool that grows until its own weight breaks it into runs. Move the pointer through wet blood and it picks some up, then spreads it in a paler, streaked film until it runs dry. Runs catch on buttons, fields, images and anything marked with `data-blood-edge`. Links and buttons inside keep working: the stain is drawn above them and ignores the pointer. Set `linger` to let stains dry up and leave after that many seconds; the default keeps them.
+
+## Rendering
+
+The blood is a particle fluid with pressure, cohesion and wall friction, so drops merge, hang and give way instead of following a path. Needs WebGL2 with float render targets; without them the content renders untouched. The loop stops once everything has run and dried. In browsers with HTML in Canvas the content below bends through the wet film; elsewhere the film is translucent. Resizing the area clears the stains.
+
+## Accessibility
+
+The layer is hidden from assistive technology. Activating a control with Enter or Space stains that control. With reduced motion the finished stain appears at once, without spray or runs, and holding or spreading does nothing.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/blood-splatter/index.tsx" name="BloodSplatterProps" />

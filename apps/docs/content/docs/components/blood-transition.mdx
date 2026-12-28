@@ -1,0 +1,32 @@
+---
+title: Blood Transition
+description: A curtain of blood covers one view and drains away from the next.
+icon: Droplets
+dependencies:
+  - motion.dev
+installer: blood-transition
+---
+
+## Usage
+
+```tsx
+import BloodTransition from "@/components/smoothui/blood-transition"
+
+<BloodTransition className="min-h-dvh" transitionKey={pathname}>
+  {children}
+</BloodTransition>
+```
+
+Change `transitionKey` together with the children. The old view stays until it is fully covered. If the key changes again during a sweep, the latest view wins.
+
+## Rendering
+
+The blood is a particle fluid drawn with WebGL2. The GPU context is created the first time the control needs it. Without WebGL2 float targets, or with reduced motion, the control shows its plain version instead. Here that means an instant change.
+
+## Accessibility
+
+The curtain is hidden from assistive technology and ignores the pointer. The component does not move focus; do that yourself when the change is a navigation.
+
+## Props
+
+<AutoTypeTable path="../../packages/smoothui/components/blood-transition/index.tsx" name="BloodTransitionProps" />
