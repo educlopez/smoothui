@@ -127,6 +127,18 @@ export function ThemeView() {
       "a hoisted helper called before the guard",
       `const label = renderLabel(); if (!mounted) return <i>{label}</i>; function renderLabel() { return resolvedTheme === "dark" ? 1 : 2; } return <i>{label}</i>;`,
     ],
+    [
+      "a render prop that shares its name with a handler elsewhere",
+      `const label = () => resolvedTheme === "dark" ? 1 : 2; return <Render render={label} />; } function Other() { const label = () => null; return <button onClick={label} />;`,
+    ],
+    [
+      "a handler that is also a render prop",
+      `const label = () => resolvedTheme === "dark" ? 1 : 2; return <><Render render={label} /><button onClick={label} /></>;`,
+    ],
+    [
+      "a helper called both before and after the guard",
+      `const early = renderLabel(); if (!mounted) return early; function renderLabel() { return resolvedTheme === "dark" ? 1 : 2; } return <i>{renderLabel()}</i>;`,
+    ],
   ])("flags %s", (_name, body) => {
     expect(inComponent(body)).toBe(1);
   });
@@ -155,6 +167,10 @@ export function ThemeView() {
     [
       "the same name in another component",
       `const { resolvedTheme: theme } = useTheme(); return <i>{mounted && theme === "dark"}</i>; } function Badge({ theme }) { return <i>{theme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a helper only called after the guard",
+      `if (!mounted) return null; function renderLabel() { return resolvedTheme === "dark" ? 1 : 2; } return <i>{renderLabel()}</i>;`,
     ],
   ])("allows %s", (_name, body) => {
     expect(inComponent(body)).toBe(0);
