@@ -371,25 +371,31 @@ export const useBloodStage = ({
         canvas.height = h;
       }
       const before = anchor;
-      anchor = findAnchor();
+      const next = findAnchor();
       // Blood is stuck to the content, so it goes wherever that went.
-      const same = before && before.element === anchor.element;
+      const same = before && before.element === next.element;
       const move = before && {
-        x: same ? anchor.x - before.x : 0,
-        y: same ? anchor.y - before.y : 0,
+        x: same ? next.x - before.x : 0,
+        y: same ? next.y - before.y : 0,
       };
-      const resized = film.resize(move ?? undefined);
-      measure();
-      if (!resized) {
-        return;
-      }
       // Lettering that changed size or wrapped has a new outline to drip from.
       const reflowed =
         mode === "type" &&
         before !== null &&
-        Math.abs(anchor.width - before.width) +
-          Math.abs(anchor.height - before.height) >
+        Math.abs(next.width - before.width) +
+          Math.abs(next.height - before.height) >
           1;
+      // Content can also move inside an area that keeps its size.
+      const slid = move !== null && Math.hypot(move.x, move.y) >= 0.5;
+      const resized = film.resize(move ?? undefined, slid);
+      measure();
+      if (!(resized || reflowed)) {
+        if (!same) {
+          anchor = next;
+        }
+        return;
+      }
+      anchor = next;
       if (move && !reflowed) {
         fluid.shift(move.x, move.y);
         for (const stamps of settled ? [settled.body, settled.track] : []) {

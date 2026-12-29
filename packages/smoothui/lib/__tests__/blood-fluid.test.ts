@@ -116,4 +116,22 @@ describe("blood fluid", () => {
     expect(drops.length).toBeGreaterThan(0);
     expect(Math.min(...drops.map(([x]) => x))).toBeGreaterThan(300);
   });
+
+  it("moves wet wall along however small the resize steps are", () => {
+    const strokes = (step: number) => {
+      const fluid = create();
+      fluid.open({ rate: 60, seconds: 1, spread: 2, x: 300, y: 100 });
+      run(fluid, 2);
+      for (let i = 0; i < 30 / step; i++) {
+        fluid.shift(step, 0);
+        fluid.resize(600, 600);
+      }
+      const { live } = fluid.step(STEP, 3, []);
+      fluid.stop();
+      fluid.spread(330, live[1], 340, live[1], 3);
+      fluid.spread(340, live[1], 350, live[1], 3);
+      return fluid.step(STEP, 3 + STEP, []).brush.length;
+    };
+    expect(strokes(1)).toBe(strokes(30));
+  });
 });

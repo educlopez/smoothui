@@ -522,11 +522,13 @@ export const createFilm = (canvas: HTMLCanvasElement) => {
     },
     /**
      * Reallocate after a size change. With `move`, the blood already on the
-     * wall is copied across, moved by that many CSS pixels.
+     * wall is copied across, moved by that many CSS pixels. `force` moves it
+     * even when the size is the same.
      */
-    resize(move?: { x: number; y: number }) {
+    resize(move?: { x: number; y: number }, force = false) {
       const { clientHeight, clientWidth } = canvas;
       if (
+        !force &&
         canvas.width === width &&
         canvas.height === height &&
         clientWidth === css.width &&

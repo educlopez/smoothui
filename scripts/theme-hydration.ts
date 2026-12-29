@@ -142,67 +142,65 @@ const isFunctionLike = (
   ts.isFunctionExpression(node) ||
   ts.isFunctionDeclaration(node);
 
-const isInsideCallNamed = (node: ts.Node, names: ReadonlySet<string>) => {
-  let current: ts.Node | undefined = node.parent;
-  while (current) {
-    if (ts.isCallExpression(current)) {
-      const name = calleeName(current);
-      if (name && names.has(name)) {
+const EFFECTS = new Set(["useEffect", "useLayoutEffect"]);
+
+/** Inside `setTheme(...)` or an effect callback, which never run in render. */
+const isDeferred = (node: ts.Node) => {
+  let current = node;
+  while (current.parent) {
+    const { parent } = current;
+    if (ts.isCallExpression(parent)) {
+      const name = calleeName(parent);
+      if (name === "setTheme") {
+        return true;
+      }
+      // Dependencies are evaluated while rendering. Only the callback waits.
+      if (
+        name &&
+        EFFECTS.has(name) &&
+        current === parent.arguments[0] &&
+        !ts.isCallExpression(current)
+      ) {
         return true;
       }
     }
-    current = current.parent;
+    current = parent;
   }
   return false;
 };
-
-const ALLOWED_CALLS = new Set(["setTheme", "useEffect", "useLayoutEffect"]);
 
 const isHandlerAttribute = (node: ts.Node) =>
   ts.isJsxAttribute(node) &&
   ts.isIdentifier(node.name) &&
   node.name.text.startsWith("on");
 
-const bindsName = (name: ts.BindingName, text: string): boolean =>
-  ts.isIdentifier(name)
-    ? name.text === text
-    : name.elements.some(
-        (element) =>
-          ts.isBindingElement(element) && bindsName(element.name, text),
-      );
-
-/** What `name` stands for at `from`: the closest declaration in scope. */
-const resolveBinding = (from: ts.Node, name: string): ts.Node | undefined => {
-  let scope: ts.Node | undefined = from.parent;
-  while (scope) {
-    if (isFunctionLike(scope)) {
-      const parameter = scope.parameters.find((each) =>
-        bindsName(each.name, name),
-      );
-      if (parameter) {
-        return parameter;
-      }
-    }
-    if (ts.isBlock(scope) || ts.isSourceFile(scope)) {
-      for (const statement of scope.statements) {
-        if (
-          ts.isFunctionDeclaration(statement) &&
-          statement.name?.text === name
-        ) {
-          return statement;
-        }
-        const found =
-          ts.isVariableStatement(statement) &&
-          statement.declarationList.declarations.find((each) =>
-            bindsName(each.name, name),
-          );
-        if (found) {
-          return found;
-        }
-      }
-    }
-    scope = scope.parent;
+const checkers = new WeakMap<ts.SourceFile, ts.TypeChecker>();
+/** TypeScript's own scoping for one file, without loading anything else. */
+const checkerFor = (ast: ts.SourceFile) => {
+  const known = checkers.get(ast);
+  if (known) {
+    return known;
   }
+  const host: ts.CompilerHost = {
+    fileExists: (name) => name === ast.fileName,
+    getCanonicalFileName: (name) => name,
+    getCurrentDirectory: () => "",
+    getDefaultLibFileName: () => "lib.d.ts",
+    getNewLine: () => "\n",
+    getSourceFile: (name) => (name === ast.fileName ? ast : undefined),
+    readFile: () => undefined,
+    useCaseSensitiveFileNames: () => true,
+    writeFile: () => undefined,
+  };
+  const checker = ts
+    .createProgram({
+      host,
+      options: { jsx: ts.JsxEmit.Preserve, noLib: true, noResolve: true },
+      rootNames: [ast.fileName],
+    })
+    .getTypeChecker();
+  checkers.set(ast, checker);
+  return checker;
 };
 
 /** Every use of a declared name, leaving out other bindings that share it. */
@@ -213,26 +211,42 @@ const usesOf = (
   if (!(name && ts.isIdentifier(name))) {
     return [];
   }
+  const ast = declaration.getSourceFile();
+  const checker = checkerFor(ast);
+  const symbol = checker.getSymbolAtLocation(name);
   const uses: ts.Identifier[] = [];
   const visit = (node: ts.Node) => {
-    if (
-      ts.isIdentifier(node) &&
-      node !== name &&
-      node.text === name.text &&
-      !(
-        ts.isPropertyAccessExpression(node.parent) && node.parent.name === node
-      ) &&
-      !(ts.isPropertyAssignment(node.parent) && node.parent.name === node) &&
-      !ts.isJsxAttribute(node.parent) &&
-      resolveBinding(node, name.text) === declaration
-    ) {
-      uses.push(node);
+    if (ts.isIdentifier(node) && node !== name && node.text === name.text) {
+      const found = ts.isShorthandPropertyAssignment(node.parent)
+        ? checker.getShorthandAssignmentValueSymbol(node.parent)
+        : checker.getSymbolAtLocation(node);
+      if (found && found === symbol) {
+        uses.push(node);
+      }
     }
     ts.forEachChild(node, visit);
   };
-  visit(declaration.getSourceFile());
+  visit(ast);
   return uses;
 };
+
+/** Other files can render it, and this check only sees one file. */
+const isExported = (declaration: ts.FunctionDeclaration) =>
+  (declaration.modifiers ?? []).some(
+    ({ kind }) => kind === ts.SyntaxKind.ExportKeyword,
+  ) ||
+  declaration
+    .getSourceFile()
+    .statements.some(
+      (statement) =>
+        ts.isExportDeclaration(statement) &&
+        statement.exportClause !== undefined &&
+        ts.isNamedExports(statement.exportClause) &&
+        statement.exportClause.elements.some(
+          (each) =>
+            (each.propertyName ?? each.name).text === declaration.name?.text,
+        ),
+    );
 
 /** `onClick={name}` */
 const isPassedAsHandler = (use: ts.Identifier) =>
@@ -249,6 +263,9 @@ const runsInRender = (
   visiting: ReadonlySet<ts.Node>,
 ): boolean => {
   const { parent } = use;
+  if (isMountedGated(use, visiting)) {
+    return false;
+  }
   if (ts.isJsxExpression(parent)) {
     const attribute = parent.parent;
     return !(
@@ -261,7 +278,7 @@ const runsInRender = (
   return (
     ts.isCallExpression(parent) &&
     parent.expression === use &&
-    !isInsideCallNamed(parent, ALLOWED_CALLS) &&
+    !isDeferred(parent) &&
     !isInsideEventHandler(parent, visiting)
   );
 };
@@ -389,13 +406,14 @@ const isMountedGated = (
       const seen = new Set([...visiting, helper]);
       const uses = usesOf(helper).filter((use) => !isWithin(use, helper));
       return (
+        !isExported(helper) &&
         uses.length > 0 &&
         uses.every(
           (use) =>
             visiting.has(helper) ||
             isMountedGated(use, seen) ||
-            isInsideCallNamed(use, ALLOWED_CALLS) ||
-            isInsideEventHandler(use),
+            isDeferred(use) ||
+            isInsideEventHandler(use, seen),
         )
       );
     }
@@ -424,9 +442,7 @@ export const findUngatedResolvedTheme = (
   const visit = (node: ts.Node) => {
     if (isThemeComparison(node, aliases)) {
       const allowed =
-        isMountedGated(node) ||
-        isInsideCallNamed(node, ALLOWED_CALLS) ||
-        isInsideEventHandler(node);
+        isMountedGated(node) || isDeferred(node) || isInsideEventHandler(node);
       if (!allowed) {
         const { line, character } = ast.getLineAndCharacterOfPosition(
           node.getStart(ast),

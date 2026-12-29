@@ -115,7 +115,11 @@ const toInstallTarget = (absolutePath: string) => {
     .split("/");
 
   // Drop the `blocks`/`components` root, then the group folder blocks add.
-  const withoutRoot = segments.slice(1);
+  // `lib` and `hooks` keep theirs: files inside import each other by it.
+  const withoutRoot =
+    segments[0] === "lib" || segments[0] === "hooks"
+      ? segments
+      : segments.slice(1);
   const withoutGroup =
     segments[0] === "blocks" && withoutRoot.length > 2
       ? withoutRoot.slice(1)
@@ -409,7 +413,7 @@ const gatherSourceComponents = async ({
       }
       processedFilePaths.add(resolved.filePath);
       addSourceComponent(stripExtension(helper), resolved.source, {
-        target: `components/smoothui/${relative(SMOOTHUI_ROOT, resolved.filePath).replace(/\\/g, "/")}`,
+        target: toInstallTarget(resolved.filePath),
       });
       await collectRelativeSources({
         addSourceComponent,

@@ -575,6 +575,7 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
       brush = [];
       load = 0;
       wetAt.fill(-99);
+      moved = { x: 0, y: 0 };
       gates = new Map();
     },
     get idle() {
@@ -611,7 +612,8 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
       // Paths that are still wet stay fast, wherever they are now.
       const across = Math.round(moved.x / REACH);
       const down = Math.round(moved.y / REACH);
-      moved = { x: 0, y: 0 };
+      // Keep what is left of a cell, so small steps still add up.
+      moved = { x: moved.x - across * REACH, y: moved.y - down * REACH };
       for (let row = 0; row < old.rows; row++) {
         for (let column = 0; column < old.columns; column++) {
           const x = column + across;
