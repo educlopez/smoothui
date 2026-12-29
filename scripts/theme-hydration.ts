@@ -147,19 +147,25 @@ const EFFECTS = new Set(["useEffect", "useLayoutEffect"]);
 /** Inside `setTheme(...)` or an effect callback, which never run in render. */
 const isDeferred = (node: ts.Node) => {
   let current = node;
+  let callback: ts.Node | undefined;
   while (current.parent) {
     const { parent } = current;
+    if (isFunctionLike(current)) {
+      callback = current;
+    }
     if (ts.isCallExpression(parent)) {
       const name = calleeName(parent);
       if (name === "setTheme") {
         return true;
       }
-      // Dependencies are evaluated while rendering. Only the callback waits.
+      // Dependencies are evaluated while rendering. Only the callback waits,
+      // and a function listed as a dependency, which is created but not run.
       if (
         name &&
         EFFECTS.has(name) &&
-        current === parent.arguments[0] &&
-        !ts.isCallExpression(current)
+        ((current === parent.arguments[0] && !ts.isCallExpression(current)) ||
+          (ts.isArrayLiteralExpression(current) &&
+            callback?.parent === current))
       ) {
         return true;
       }
@@ -203,6 +209,44 @@ const checkerFor = (ast: ts.SourceFile) => {
   return checker;
 };
 
+const verdicts = new WeakMap<ts.Node, boolean>();
+/** Functions whose own answer is still being worked out further up. */
+const assumed = new Set<ts.Node>();
+/** Answers that hold only if everything in `assumed` turns out safe. */
+const provisional = new Set<ts.Node>();
+/**
+ * Works out once whether a function is safe. One that is reached again while
+ * still in progress counts as safe, so cycles end. An unsafe answer is final;
+ * a safe one is only kept when it leaned on nothing unfinished.
+ */
+const settle = (
+  declaration: ts.Node,
+  visiting: ReadonlySet<ts.Node>,
+  work: (seen: ReadonlySet<ts.Node>) => boolean,
+): boolean => {
+  const known = verdicts.get(declaration);
+  if (known !== undefined) {
+    return known;
+  }
+  if (visiting.has(declaration)) {
+    assumed.add(declaration);
+    return true;
+  }
+  if (provisional.has(declaration)) {
+    return true;
+  }
+  const safe = work(new Set([...visiting, declaration]));
+  assumed.delete(declaration);
+  if (!safe || assumed.size === 0) {
+    verdicts.set(declaration, safe);
+    provisional.clear();
+  } else {
+    provisional.add(declaration);
+  }
+  return safe;
+};
+
+const usesByDeclaration = new WeakMap<ts.Node, ts.Identifier[]>();
 /** Every use of a declared name, leaving out other bindings that share it. */
 const usesOf = (
   declaration: ts.FunctionDeclaration | ts.VariableDeclaration,
@@ -210,6 +254,10 @@ const usesOf = (
   const { name } = declaration;
   if (!(name && ts.isIdentifier(name))) {
     return [];
+  }
+  const known = usesByDeclaration.get(declaration);
+  if (known) {
+    return known;
   }
   const ast = declaration.getSourceFile();
   const checker = checkerFor(ast);
@@ -227,6 +275,7 @@ const usesOf = (
     ts.forEachChild(node, visit);
   };
   visit(ast);
+  usesByDeclaration.set(declaration, uses);
   return uses;
 };
 
@@ -296,16 +345,15 @@ const isInsideEventHandler = (
         return true;
       }
       if (ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name)) {
-        if (visiting.has(parent)) {
-          return true;
-        }
-        const uses = usesOf(parent);
-        const seen = new Set([...visiting, parent]);
-        if (
-          (HANDLER_NAME.test(parent.name.text) ||
-            uses.some(isPassedAsHandler)) &&
-          !uses.some((use) => runsInRender(use, seen))
-        ) {
+        const { name } = parent;
+        const safe = settle(parent, visiting, (seen) => {
+          const uses = usesOf(parent);
+          return (
+            (HANDLER_NAME.test(name.text) || uses.some(isPassedAsHandler)) &&
+            !uses.some((use) => runsInRender(use, seen))
+          );
+        });
+        if (safe) {
           return true;
         }
       }
@@ -403,19 +451,19 @@ const isMountedGated = (
     // What counts is that every use of it comes after one.
     if (ts.isFunctionDeclaration(current)) {
       const helper = current;
-      const seen = new Set([...visiting, helper]);
-      const uses = usesOf(helper).filter((use) => !isWithin(use, helper));
-      return (
-        !isExported(helper) &&
-        uses.length > 0 &&
-        uses.every(
-          (use) =>
-            visiting.has(helper) ||
-            isMountedGated(use, seen) ||
-            isDeferred(use) ||
-            isInsideEventHandler(use, seen),
-        )
-      );
+      return settle(helper, visiting, (seen) => {
+        const uses = usesOf(helper).filter((use) => !isWithin(use, helper));
+        return (
+          !isExported(helper) &&
+          uses.length > 0 &&
+          uses.every(
+            (use) =>
+              isMountedGated(use, seen) ||
+              isDeferred(use) ||
+              isInsideEventHandler(use, seen),
+          )
+        );
+      });
     }
     if (ts.isBlock(parent) && followsMountedReturn(current, parent)) {
       return true;

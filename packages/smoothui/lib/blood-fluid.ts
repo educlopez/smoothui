@@ -148,6 +148,8 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
     const cy = Math.min(rows - 1, Math.max(0, Math.floor(y / REACH) + 2));
     return cy * columns + cx;
   };
+  /** Wet wall moves in whole cells, so its grid sits `moved` away from ours. */
+  const wetCell = (x: number, y: number) => cellOf(x - moved.x, y - moved.y);
   const settleInto = (p: Particle) => {
     const r = p.radius * Math.sqrt(p.mass);
     body.push(p.x, p.y, p.x, p.y, r, r, thickness(r), p.moved);
@@ -320,7 +322,7 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
 
   /** Fresh film nearby, 0 to 1. Blood runs fast where blood has already run. */
   const wetness = (x: number, y: number, now: number) =>
-    1 - ramp(3, 9, now - wetAt[cellOf(x, y)]);
+    1 - ramp(3, 9, now - wetAt[wetCell(x, y)]);
 
   const gateKey = (level: number, x: number) =>
     Math.round(level) * 4096 + Math.floor(x / GATE);
@@ -545,7 +547,7 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
     // The wall keeps some of it, so every run ends. Wet wall takes less.
     const dry = 1 - 0.6 * wetness(p.x, p.y, now);
     p.mass = Math.max(0.24, p.mass - (distance / wear) * dry * 1.3);
-    wetAt[cellOf(p.x, p.y)] = now;
+    wetAt[wetCell(p.x, p.y)] = now;
     p.trackX = p.x;
     p.trackY = p.y;
     p.moved = now;
@@ -662,7 +664,7 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
           p.mass = Math.max(0.24, p.mass - hold * 0.05);
         }
       }
-      if (now - wetAt[cellOf(fromX, fromY)] < 5) {
+      if (now - wetAt[wetCell(fromX, fromY)] < 5) {
         touched += 0.2;
       }
       load = Math.min(1, load + touched * 0.085);

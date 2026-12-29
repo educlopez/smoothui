@@ -433,6 +433,16 @@ export const useBloodStage = ({
     size();
     const resize = new ResizeObserver(size);
     resize.observe(canvas);
+    // Without HTML in Canvas nothing is captured, but content still moves.
+    const slides = new MutationObserver(size);
+    slides.observe(content, {
+      attributeFilter: ["class"],
+      attributes: true,
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+    content.addEventListener("load", size, true);
 
     const release = attachDrawableSource(
       content,
@@ -572,6 +582,8 @@ export const useBloodStage = ({
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       resize.disconnect();
+      slides.disconnect();
+      content.removeEventListener("load", size, true);
       seen.disconnect();
       release?.();
       host.removeEventListener("pointermove", drag);

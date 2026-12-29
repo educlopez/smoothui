@@ -118,20 +118,32 @@ describe("blood fluid", () => {
   });
 
   it("moves wet wall along however small the resize steps are", () => {
-    const strokes = (step: number) => {
+    // Strokes drawn at `x` after blood ran down x = 300 and dried there.
+    const strokes = (x: number, before: number, steps: number[], y = 110) => {
       const fluid = create();
+      const slide = (by: number) => {
+        fluid.shift(by, 0);
+        fluid.resize(600, 600);
+      };
+      slide(before);
       fluid.open({ rate: 60, seconds: 1, spread: 2, x: 300, y: 100 });
       run(fluid, 2);
-      for (let i = 0; i < 30 / step; i++) {
-        fluid.shift(step, 0);
-        fluid.resize(600, 600);
-      }
-      const { live } = fluid.step(STEP, 3, []);
       fluid.stop();
-      fluid.spread(330, live[1], 340, live[1], 3);
-      fluid.spread(340, live[1], 350, live[1], 3);
-      return fluid.step(STEP, 3 + STEP, []).brush.length;
+      for (const step of steps) {
+        slide(step);
+      }
+      for (let i = 0; i < 8; i++) {
+        fluid.spread(x, y, x + 1, y, 3);
+      }
+      return fluid.step(STEP, 3, []).brush.length;
     };
-    expect(strokes(1)).toBe(strokes(30));
+    const small = Array.from({ length: 45 }, () => 1);
+    expect(strokes(300, 0, [])).toBeGreaterThan(0);
+    expect(strokes(345, 0, [45])).toBeGreaterThan(0);
+    expect(strokes(345, 0, small)).toBeGreaterThan(0);
+    expect(strokes(300, 0, small)).toBe(0);
+    // Movement from before there was any blood does not count.
+    expect(strokes(288, 0, [1], 77)).toBeGreaterThan(0);
+    expect(strokes(288, 7, [1], 77)).toBeGreaterThan(0);
   });
 });
