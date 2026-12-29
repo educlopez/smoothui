@@ -7,6 +7,7 @@ import {
   EDGE_SELECTOR,
   type Edge,
   type Layers,
+  moveStamps,
 } from "./blood-fluid";
 import { attachDrawableSource } from "./drawable-stage";
 
@@ -37,6 +38,18 @@ const FADE_SECONDS = 2.6;
 /** How long a press lasts before it counts as holding the wound open. */
 const HOLD_SECONDS = 0.22;
 const BODY = { flow: 1.1, splatter: 1, type: 0.75 } as const;
+
+/** Narrowest new strip of top edge worth pouring from. */
+const POUR_STRIP = 24;
+
+/** What the blood is stuck to, so a resize can move it along. */
+interface Anchor {
+  element: Element | null;
+  height: number;
+  width: number;
+  x: number;
+  y: number;
+}
 
 /** Lowest opaque pixel of each lettering column, in CSS pixels. */
 const findDrips = (image: HTMLCanvasElement, width: number, height: number) => {
@@ -108,8 +121,12 @@ export const useBloodStage = ({
     let started = false;
     let points: { x: number; y: number }[] = [];
     let edges: Edge[] = [];
-    let css = { height: 0, width: 0 };
+    let anchor: Anchor | null = null;
+    /** Stretch of the top edge that blood has already come from. */
+    let poured = { left: 0, right: 0 };
     let settled: Layers | null = null;
+    /** Drops still moving when last drawn, for a redraw between steps. */
+    let shown: number[] = [];
     let settling = 0;
 
     const measure = () => {
@@ -127,9 +144,44 @@ export const useBloodStage = ({
         },
       );
     };
+    const lettering = () =>
+      content.querySelector("[data-loupe-layer]") ??
+      content.firstElementChild ??
+      content;
+    const findAnchor = (): Anchor => {
+      const box = canvas.getBoundingClientRect();
+      if (mode === "type") {
+        // The words themselves: their block can be wider than they are.
+        const words = document.createRange();
+        words.selectNodeContents(lettering());
+        const { height, left, top, width } = words.getBoundingClientRect();
+        return {
+          element: null,
+          height,
+          width,
+          x: left - box.left,
+          y: top - box.top,
+        };
+      }
+      for (const element of host.querySelectorAll(EDGE_SELECTOR)) {
+        const { height, left, top, width } = element.getBoundingClientRect();
+        if (width > 0) {
+          return {
+            element,
+            height,
+            width,
+            x: left + width / 2 - box.left,
+            // A pour hangs from the top edge, so it only moves sideways.
+            y: mode === "flow" ? 0 : top - box.top,
+          };
+        }
+      }
+      return { element: null, height: 0, width: 0, x: box.width / 2, y: 0 };
+    };
     const fillAt = () =>
       filledAt < 0 ? 0 : Math.min(1, (now - filledAt) / FILL_SECONDS + 0.001);
     const render = (layers: Layers) => {
+      shown = layers.live;
       stained ||= layers.live.length + layers.body.length > 0;
       film.draw(layers, {
         body,
@@ -230,7 +282,8 @@ export const useBloodStage = ({
     };
     wake.current = () => play(false);
 
-    const begin = () => {
+    /** With `full`, the lettering is full already and only drips again. */
+    const begin = (full = false) => {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       if (!(width && height)) {
@@ -240,21 +293,22 @@ export const useBloodStage = ({
       fluid.clear();
       film.clear();
       settled = null;
+      shown = [];
       if (mode === "flow") {
         started = true;
-        fluid.pour(width, live.current.amount, now);
+        poured = { left: 0, right: width };
+        fluid.pour(0, width, live.current.amount, now);
         play();
       }
       if (mode === "type" && points.length) {
         started = true;
-        filledAt = now;
+        if (!full) {
+          filledAt = now;
+        }
+        const wait = full ? 0.2 : FILL_SECONDS * 0.6;
         // Small type has narrow gaps that full tension would close.
-        const lettering =
-          content.querySelector("[data-loupe-layer]") ??
-          content.firstElementChild ??
-          content;
         const fontSize = Number.parseFloat(
-          getComputedStyle(lettering).fontSize,
+          getComputedStyle(lettering()).fontSize,
         );
         body = Math.min(BODY.type, Math.max(0.2, fontSize / 350));
         // Uneven spacing with a floor, so neighbours do not braid together.
@@ -269,7 +323,7 @@ export const useBloodStage = ({
           }
           const heavy = fluid.between(0, 1) < 0.35;
           fluid.open({
-            delay: FILL_SECONDS * 0.6 + fluid.between(0, 1.8),
+            delay: wait + fluid.between(0, 1.8),
             radius: heavy ? drop : drop * 0.8,
             rate: heavy ? fluid.between(26, 48) : fluid.between(10, 22),
             seconds: heavy ? fluid.between(1.2, 2.8) : fluid.between(0.6, 1.8),
@@ -282,7 +336,25 @@ export const useBloodStage = ({
         play();
       }
     };
-    restart.current = begin;
+    restart.current = () => begin();
+
+    /** A wider area has new top edge on either side. Blood comes from it too. */
+    const pourSides = (width: number) => {
+      const left = Math.max(0, poured.left);
+      const right = Math.min(width, poured.right);
+      poured = { left, right };
+      if (left > POUR_STRIP) {
+        fluid.pour(0, left, live.current.amount, now);
+        poured.left = 0;
+      }
+      if (width - right > POUR_STRIP) {
+        fluid.pour(right, width, live.current.amount, now);
+        poured.right = width;
+      }
+      if (poured.left !== left || poured.right !== right) {
+        play();
+      }
+    };
 
     const size = () => {
       const width = canvas.clientWidth;
@@ -302,28 +374,81 @@ export const useBloodStage = ({
         canvas.width = w;
         canvas.height = h;
       }
-      // At the resolution cap, a new size can keep the same backing pixels.
-      const resized =
-        film.resize() || css.width !== width || css.height !== height;
-      css = { height, width };
-      if (resized) {
+      const before = anchor;
+      const next = findAnchor();
+      // Blood is stuck to the content, so it goes wherever that went.
+      const same = before && before.element === next.element;
+      const move = before && {
+        x: same ? next.x - before.x : 0,
+        y: same ? next.y - before.y : 0,
+      };
+      // Lettering that changed size or wrapped has a new outline to drip from.
+      const reflowed =
+        mode === "type" &&
+        before !== null &&
+        Math.abs(next.width - before.width) +
+          Math.abs(next.height - before.height) >
+          1;
+      // Content can also move inside an area that keeps its size.
+      const slid = move !== null && Math.hypot(move.x, move.y) >= 0.5;
+      const resized = film.resize(move ?? undefined, slid);
+      measure();
+      if (!(resized || reflowed)) {
+        if (!same) {
+          anchor = next;
+        }
+        return;
+      }
+      anchor = next;
+      if (move && !reflowed) {
+        fluid.shift(move.x, move.y);
+        moveStamps(shown, move.x, move.y);
+        for (const stamps of settled ? [settled.body, settled.track] : []) {
+          moveStamps(stamps, move.x, move.y);
+        }
+        if (held) {
+          held.x += move.x;
+          held.y += move.y;
+        }
+        poured = {
+          left: poured.left + move.x,
+          right: poured.right + move.x,
+        };
+      } else {
         fluid.clear();
         film.clear();
-        fluid.resize(width, height);
         settled = null;
-        stained = false;
-        // Lettering starts again once the next capture says where it is.
+        shown = [];
+        // The next capture says where the lettering is now.
         started = false;
       }
-      if (resized && mode === "flow") {
-        begin();
-      } else {
-        measure();
+      cursor = null;
+      fluid.resize(width, height);
+      if (mode === "flow") {
+        if (started) {
+          pourSides(width);
+        } else {
+          begin();
+        }
+      }
+      // A new size blanks the canvas. Paint now rather than flash.
+      if (stained || filledAt >= 0) {
+        render({ body: [], brush: [], live: shown, track: [] });
       }
     };
     size();
     const resize = new ResizeObserver(size);
     resize.observe(canvas);
+    // Without HTML in Canvas nothing is captured, but content still moves.
+    const slides = new MutationObserver(size);
+    slides.observe(content, {
+      attributeFilter: ["class"],
+      attributes: true,
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+    content.addEventListener("load", size, true);
 
     const release = attachDrawableSource(
       content,
@@ -334,7 +459,7 @@ export const useBloodStage = ({
         if (mode === "type") {
           points = findDrips(image, canvas.clientWidth, canvas.clientHeight);
           if (!started) {
-            begin();
+            begin(filledAt >= 0);
           }
         }
         if ((started || stained) && !(frame || reduced)) {
@@ -463,6 +588,8 @@ export const useBloodStage = ({
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       resize.disconnect();
+      slides.disconnect();
+      content.removeEventListener("load", size, true);
       seen.disconnect();
       release?.();
       host.removeEventListener("pointermove", drag);

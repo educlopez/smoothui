@@ -93,4 +93,57 @@ describe("blood fluid", () => {
     expect(Math.max(...loads)).toBeGreaterThan(0.4);
     expect(loads.at(-1)).toBeLessThan(0.2);
   });
+
+  it("keeps falling from the same place when the area is resized", () => {
+    const fluid = create();
+    fluid.open({ rate: 60, seconds: 1, spread: 3, x: 300, y: 100 });
+    run(fluid, 1);
+    const before = rows(fluid.step(STEP, 2, []).live);
+    fluid.shift(-100, 20);
+    fluid.resize(400, 640);
+    const after = rows(fluid.step(STEP, 2 + STEP, []).live);
+    expect(after.length).toBe(before.length);
+    const middle = (values: number[][], at: number) =>
+      values.reduce((sum, row) => sum + row[at], 0) / values.length;
+    expect(middle(after, 2) - middle(before, 2)).toBeCloseTo(-100, -1);
+    expect(middle(after, 3) - middle(before, 3)).toBeCloseTo(20, -1);
+  });
+
+  it("pours only from the stretch of edge it is given", () => {
+    const fluid = create();
+    fluid.pour(400, 600, 1, 1);
+    const drops = run(fluid, 1).flatMap(({ live }) => rows(live));
+    expect(drops.length).toBeGreaterThan(0);
+    expect(Math.min(...drops.map(([x]) => x))).toBeGreaterThan(300);
+  });
+
+  it("moves wet wall along however small the resize steps are", () => {
+    // Strokes drawn at `x` after blood ran down x = 300 and dried there.
+    const strokes = (x: number, before: number, steps: number[], y = 110) => {
+      const fluid = create();
+      const slide = (by: number) => {
+        fluid.shift(by, 0);
+        fluid.resize(600, 600);
+      };
+      slide(before);
+      fluid.open({ rate: 60, seconds: 1, spread: 2, x: 300, y: 100 });
+      run(fluid, 2);
+      fluid.stop();
+      for (const step of steps) {
+        slide(step);
+      }
+      for (let i = 0; i < 8; i++) {
+        fluid.spread(x, y, x + 1, y, 3);
+      }
+      return fluid.step(STEP, 3, []).brush.length;
+    };
+    const small = Array.from({ length: 45 }, () => 1);
+    expect(strokes(300, 0, [])).toBeGreaterThan(0);
+    expect(strokes(345, 0, [45])).toBeGreaterThan(0);
+    expect(strokes(345, 0, small)).toBeGreaterThan(0);
+    expect(strokes(300, 0, small)).toBe(0);
+    // Movement from before there was any blood does not count.
+    expect(strokes(288, 0, [1], 77)).toBeGreaterThan(0);
+    expect(strokes(288, 7, [1], 77)).toBeGreaterThan(0);
+  });
 });

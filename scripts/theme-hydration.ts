@@ -142,71 +142,200 @@ const isFunctionLike = (
   ts.isFunctionExpression(node) ||
   ts.isFunctionDeclaration(node);
 
-const isInsideCallNamed = (node: ts.Node, names: ReadonlySet<string>) => {
-  let current: ts.Node | undefined = node.parent;
-  while (current) {
-    if (ts.isCallExpression(current)) {
-      const name = calleeName(current);
-      if (name && names.has(name)) {
+const EFFECTS = new Set(["useEffect", "useLayoutEffect"]);
+
+/** Inside `setTheme(...)` or an effect callback, which never run in render. */
+const isDeferred = (node: ts.Node) => {
+  let current = node;
+  let callback: ts.Node | undefined;
+  while (current.parent) {
+    const { parent } = current;
+    if (isFunctionLike(current)) {
+      callback = current;
+    }
+    if (ts.isCallExpression(parent)) {
+      const name = calleeName(parent);
+      if (name === "setTheme") {
+        return true;
+      }
+      // Dependencies are evaluated while rendering. Only the callback waits,
+      // and a function listed as a dependency, which is created but not run.
+      if (
+        name &&
+        EFFECTS.has(name) &&
+        ((current === parent.arguments[0] && !ts.isCallExpression(current)) ||
+          (ts.isArrayLiteralExpression(current) &&
+            callback?.parent === current))
+      ) {
         return true;
       }
     }
-    current = current.parent;
+    current = parent;
   }
   return false;
 };
-
-const ALLOWED_CALLS = new Set(["setTheme", "useEffect", "useLayoutEffect"]);
 
 const isHandlerAttribute = (node: ts.Node) =>
   ts.isJsxAttribute(node) &&
   ts.isIdentifier(node.name) &&
   node.name.text.startsWith("on");
 
-const someNode = (
-  ast: ts.SourceFile,
-  matches: (node: ts.Node) => boolean,
-): boolean => {
-  const visit = (node: ts.Node): boolean =>
-    matches(node) || (ts.forEachChild(node, visit) ?? false);
-  return visit(ast);
+const checkers = new WeakMap<ts.SourceFile, ts.TypeChecker>();
+/** TypeScript's own scoping for one file, without loading anything else. */
+const checkerFor = (ast: ts.SourceFile) => {
+  const known = checkers.get(ast);
+  if (known) {
+    return known;
+  }
+  const host: ts.CompilerHost = {
+    fileExists: (name) => name === ast.fileName,
+    getCanonicalFileName: (name) => name,
+    getCurrentDirectory: () => "",
+    getDefaultLibFileName: () => "lib.d.ts",
+    getNewLine: () => "\n",
+    getSourceFile: (name) => (name === ast.fileName ? ast : undefined),
+    readFile: () => undefined,
+    useCaseSensitiveFileNames: () => true,
+    writeFile: () => undefined,
+  };
+  const checker = ts
+    .createProgram({
+      host,
+      options: { jsx: ts.JsxEmit.Preserve, noLib: true, noResolve: true },
+      rootNames: [ast.fileName],
+    })
+    .getTypeChecker();
+  checkers.set(ast, checker);
+  return checker;
 };
 
+const verdicts = new WeakMap<ts.Node, boolean>();
+/** Functions whose own answer is still being worked out further up. */
+const assumed = new Set<ts.Node>();
+/** Answers that hold only if everything in `assumed` turns out safe. */
+const provisional = new Set<ts.Node>();
+/**
+ * Works out once whether a function is safe. One that is reached again while
+ * still in progress counts as safe, so cycles end. An unsafe answer is final;
+ * a safe one is only kept when it leaned on nothing unfinished.
+ */
+const settle = (
+  declaration: ts.Node,
+  visiting: ReadonlySet<ts.Node>,
+  work: (seen: ReadonlySet<ts.Node>) => boolean,
+): boolean => {
+  const known = verdicts.get(declaration);
+  if (known !== undefined) {
+    return known;
+  }
+  if (visiting.has(declaration)) {
+    assumed.add(declaration);
+    return true;
+  }
+  if (provisional.has(declaration)) {
+    return true;
+  }
+  const safe = work(new Set([...visiting, declaration]));
+  assumed.delete(declaration);
+  if (!safe || assumed.size === 0) {
+    verdicts.set(declaration, safe);
+    provisional.clear();
+  } else {
+    provisional.add(declaration);
+  }
+  return safe;
+};
+
+const usesByDeclaration = new WeakMap<ts.Node, ts.Identifier[]>();
+/** Every use of a declared name, leaving out other bindings that share it. */
+const usesOf = (
+  declaration: ts.FunctionDeclaration | ts.VariableDeclaration,
+): ts.Identifier[] => {
+  const { name } = declaration;
+  if (!(name && ts.isIdentifier(name))) {
+    return [];
+  }
+  const known = usesByDeclaration.get(declaration);
+  if (known) {
+    return known;
+  }
+  const ast = declaration.getSourceFile();
+  const checker = checkerFor(ast);
+  const symbol = checker.getSymbolAtLocation(name);
+  const uses: ts.Identifier[] = [];
+  const visit = (node: ts.Node) => {
+    if (ts.isIdentifier(node) && node !== name && node.text === name.text) {
+      const found = ts.isShorthandPropertyAssignment(node.parent)
+        ? checker.getShorthandAssignmentValueSymbol(node.parent)
+        : checker.getSymbolAtLocation(node);
+      if (found && found === symbol) {
+        uses.push(node);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  usesByDeclaration.set(declaration, uses);
+  return uses;
+};
+
+/** Other files can render it, and this check only sees one file. */
+const isExported = (declaration: ts.FunctionDeclaration) =>
+  (declaration.modifiers ?? []).some(
+    ({ kind }) => kind === ts.SyntaxKind.ExportKeyword,
+  ) ||
+  declaration
+    .getSourceFile()
+    .statements.some(
+      (statement) =>
+        ts.isExportDeclaration(statement) &&
+        statement.exportClause !== undefined &&
+        ts.isNamedExports(statement.exportClause) &&
+        statement.exportClause.elements.some(
+          (each) =>
+            (each.propertyName ?? each.name).text === declaration.name?.text,
+        ),
+    );
+
 /** `onClick={name}` */
-const isPassedAsHandler = (name: string, ast: ts.SourceFile) =>
-  someNode(
-    ast,
-    (node) =>
-      ts.isIdentifier(node) &&
-      node.text === name &&
-      ts.isJsxExpression(node.parent) &&
-      isHandlerAttribute(node.parent.parent),
-  );
+const isPassedAsHandler = (use: ts.Identifier) =>
+  ts.isJsxExpression(use.parent) && isHandlerAttribute(use.parent.parent);
 
 /**
- * True when some call to `name` runs while rendering. `visiting` holds the
- * functions being resolved, so handlers that call each other terminate.
+ * True when this use can run the function while rendering: a direct call, or
+ * handing it to a component as a child or as a prop that is not a handler.
+ * `visiting` holds the functions being resolved, so handlers that call each
+ * other terminate.
  */
-const isCalledInRender = (
-  name: string,
-  ast: ts.SourceFile,
-  visiting: ReadonlySet<string>,
-): boolean =>
-  someNode(
-    ast,
-    (node) =>
-      ts.isCallExpression(node) &&
-      ts.isIdentifier(node.expression) &&
-      node.expression.text === name &&
-      !isInsideCallNamed(node, ALLOWED_CALLS) &&
-      !isInsideEventHandler(node, new Set([...visiting, name])),
+const runsInRender = (
+  use: ts.Identifier,
+  visiting: ReadonlySet<ts.Node>,
+): boolean => {
+  const { parent } = use;
+  if (isMountedGated(use, visiting)) {
+    return false;
+  }
+  if (ts.isJsxExpression(parent)) {
+    const attribute = parent.parent;
+    return !(
+      isHandlerAttribute(attribute) ||
+      (ts.isJsxAttribute(attribute) &&
+        ts.isIdentifier(attribute.name) &&
+        HANDLER_NAME.test(attribute.name.text))
+    );
+  }
+  return (
+    ts.isCallExpression(parent) &&
+    parent.expression === use &&
+    !isDeferred(parent) &&
+    !isInsideEventHandler(parent, visiting)
   );
+};
 
 const isInsideEventHandler = (
   node: ts.Node,
-  visiting: ReadonlySet<string> = new Set(),
+  visiting: ReadonlySet<ts.Node> = new Set(),
 ): boolean => {
-  const ast = node.getSourceFile();
   let current: ts.Node | undefined = node.parent;
   while (current) {
     if (isFunctionLike(current)) {
@@ -216,12 +345,15 @@ const isInsideEventHandler = (
         return true;
       }
       if (ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name)) {
-        const name = parent.name.text;
-        if (
-          visiting.has(name) ||
-          ((HANDLER_NAME.test(name) || isPassedAsHandler(name, ast)) &&
-            !isCalledInRender(name, ast, visiting))
-        ) {
+        const { name } = parent;
+        const safe = settle(parent, visiting, (seen) => {
+          const uses = usesOf(parent);
+          return (
+            (HANDLER_NAME.test(name.text) || uses.some(isPassedAsHandler)) &&
+            !uses.some((use) => runsInRender(use, seen))
+          );
+        });
+        if (safe) {
           return true;
         }
       }
@@ -280,7 +412,10 @@ const followsMountedReturn = (node: ts.Node, block: ts.Block) => {
   return false;
 };
 
-const isMountedGated = (node: ts.Node) => {
+const isMountedGated = (
+  node: ts.Node,
+  visiting: ReadonlySet<ts.Node> = new Set(),
+): boolean => {
   let current: ts.Node = node;
   while (current.parent) {
     const { parent } = current;
@@ -313,8 +448,22 @@ const isMountedGated = (node: ts.Node) => {
       return true;
     }
     // A declaration is hoisted, so it can run before the guards around it.
+    // What counts is that every use of it comes after one.
     if (ts.isFunctionDeclaration(current)) {
-      return false;
+      const helper = current;
+      return settle(helper, visiting, (seen) => {
+        const uses = usesOf(helper).filter((use) => !isWithin(use, helper));
+        return (
+          !isExported(helper) &&
+          uses.length > 0 &&
+          uses.every(
+            (use) =>
+              isMountedGated(use, seen) ||
+              isDeferred(use) ||
+              isInsideEventHandler(use, seen),
+          )
+        );
+      });
     }
     if (ts.isBlock(parent) && followsMountedReturn(current, parent)) {
       return true;
@@ -341,9 +490,7 @@ export const findUngatedResolvedTheme = (
   const visit = (node: ts.Node) => {
     if (isThemeComparison(node, aliases)) {
       const allowed =
-        isMountedGated(node) ||
-        isInsideCallNamed(node, ALLOWED_CALLS) ||
-        isInsideEventHandler(node);
+        isMountedGated(node) || isDeferred(node) || isInsideEventHandler(node);
       if (!allowed) {
         const { line, character } = ast.getLineAndCharacterOfPosition(
           node.getStart(ast),

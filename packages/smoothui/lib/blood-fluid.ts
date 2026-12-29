@@ -98,6 +98,15 @@ const grain = (x: number, y: number) => {
   const low = hash(ix, iy + 1) * (1 - fx) + hash(ix + 1, iy + 1) * fx;
   return top * (1 - fy) + low * fy;
 };
+/** Move stamps that have not been drawn yet. */
+export const moveStamps = (stamps: number[], x: number, y: number) => {
+  for (let i = 0; i < stamps.length; i += 8) {
+    stamps[i] += x;
+    stamps[i + 1] += y;
+    stamps[i + 2] += x;
+    stamps[i + 3] += y;
+  }
+};
 const thickness = (radius: number) => Math.min(1.7, 0.35 + radius / 11);
 
 interface FluidOptions {
@@ -128,6 +137,9 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
   /** When each cell last held wet film, so the pointer can pick it up again. */
   let wetAt = new Float32Array(1).fill(-99);
 
+  /** How far everything moved since the grid was last built. */
+  let moved = { x: 0, y: 0 };
+
   /** Blood held on element edges, in short stretches of edge. */
   let gates = new Map<number, { held: number; open: boolean }>();
 
@@ -136,6 +148,8 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
     const cy = Math.min(rows - 1, Math.max(0, Math.floor(y / REACH) + 2));
     return cy * columns + cx;
   };
+  /** Wet wall moves in whole cells, so its grid sits `moved` away from ours. */
+  const wetCell = (x: number, y: number) => cellOf(x - moved.x, y - moved.y);
   const settleInto = (p: Particle) => {
     const r = p.radius * Math.sqrt(p.mass);
     body.push(p.x, p.y, p.x, p.y, r, r, thickness(r), p.moved);
@@ -308,7 +322,7 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
 
   /** Fresh film nearby, 0 to 1. Blood runs fast where blood has already run. */
   const wetness = (x: number, y: number, now: number) =>
-    1 - ramp(3, 9, now - wetAt[cellOf(x, y)]);
+    1 - ramp(3, 9, now - wetAt[wetCell(x, y)]);
 
   const gateKey = (level: number, x: number) =>
     Math.round(level) * 4096 + Math.floor(x / GATE);
@@ -533,7 +547,7 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
     // The wall keeps some of it, so every run ends. Wet wall takes less.
     const dry = 1 - 0.6 * wetness(p.x, p.y, now);
     p.mass = Math.max(0.24, p.mass - (distance / wear) * dry * 1.3);
-    wetAt[cellOf(p.x, p.y)] = now;
+    wetAt[wetCell(p.x, p.y)] = now;
     p.trackX = p.x;
     p.trackY = p.y;
     p.moved = now;
@@ -563,16 +577,18 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
       brush = [];
       load = 0;
       wetAt.fill(-99);
+      moved = { x: 0, y: 0 };
       gates = new Map();
     },
     get idle() {
       return particles.length === 0 && taps.length === 0;
     },
     open,
-    /** Uneven sources along the top edge. */
-    pour(width: number, amount: number, now: number) {
-      body.push(-20, -5, width + 20, -5, 10, 10, 1, now);
-      const count = Math.max(3, Math.round((width / 78) * amount));
+    /** Uneven sources along the top edge, from one x to another. */
+    pour(left: number, right: number, amount: number, now: number) {
+      const width = right - left;
+      body.push(left - 20, -5, right + 20, -5, 10, 10, 1, now);
+      const count = Math.max(1, Math.round((width / 78) * amount));
       for (let i = 0; i < count; i++) {
         const heavy = random() < 0.4;
         open({
@@ -580,7 +596,7 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
           rate: heavy ? between(70, 130) : between(18, 50),
           seconds: heavy ? between(1.2, 2.8) : between(0.5, 1.6),
           spread: heavy ? between(14, 40) : between(4, 14),
-          x: ((i + random()) / count) * width,
+          x: left + ((i + random()) / count) * width,
           y: -3,
         });
       }
@@ -588,12 +604,27 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
     resize(width: number, height: number, bank = Number.POSITIVE_INFINITY) {
       shore = bank;
       wear = Number.isFinite(bank) ? Math.max(120, height * 1.1) : 760;
+      const old = { columns, rows, wetAt };
       columns = Math.ceil(width / REACH) + 5;
       rows = Math.ceil(height / REACH) + 5;
       floor = height + 40;
       heads = new Int32Array(columns * rows);
       next = new Int32Array(MAX_PARTICLES + 1);
       wetAt = new Float32Array(columns * rows).fill(-99);
+      // Paths that are still wet stay fast, wherever they are now.
+      const across = Math.round(moved.x / REACH);
+      const down = Math.round(moved.y / REACH);
+      // Keep what is left of a cell, so small steps still add up.
+      moved = { x: moved.x - across * REACH, y: moved.y - down * REACH };
+      for (let row = 0; row < old.rows; row++) {
+        for (let column = 0; column < old.columns; column++) {
+          const x = column + across;
+          const y = row + down;
+          if (x >= 0 && x < columns && y >= 0 && y < rows) {
+            wetAt[y * columns + x] = old.wetAt[row * old.columns + column];
+          }
+        }
+      }
     },
     /**
      * Drag the pointer along a segment. It nudges the blood it touches, loads
@@ -633,7 +664,7 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
           p.mass = Math.max(0.24, p.mass - hold * 0.05);
         }
       }
-      if (now - wetAt[cellOf(fromX, fromY)] < 5) {
+      if (now - wetAt[wetCell(fromX, fromY)] < 5) {
         touched += 0.2;
       }
       load = Math.min(1, load + touched * 0.085);
@@ -648,8 +679,12 @@ export const createFluid = ({ grip = 1, seed = 7 }: FluidOptions = {}) => {
     /** How easily blood runs from here, 0 to 1. */
     slick: (x: number, y: number) => grain(x / 19, y / 260),
     splat,
-    /** Move everything, for when the canvas grows around it. */
+    /** Move everything, before a `resize` that changes the canvas around it. */
     shift(x: number, y: number) {
+      moved = { x: moved.x + x, y: moved.y + y };
+      for (const stamps of [body, brush, track]) {
+        moveStamps(stamps, x, y);
+      }
       for (const p of particles) {
         p.x += x;
         p.fromX += x;

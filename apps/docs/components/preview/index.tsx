@@ -23,6 +23,7 @@ const TYPOGRAPHY_IMPORT_REGEX =
   /^import\s+["']@\/components\/ui\/smoothui\/typography["'];?\n?/gm;
 const REPO_COMPONENT_IMPORT_REGEX = /@repo\/smoothui\/components\/([^'"`]+)/g;
 const LOCAL_COMPONENT_IMPORT_REGEX = /@\/components\/ui\/smoothui\/([^'"`]+)/g;
+const REPO_HELPER_IMPORT_REGEX = /@repo\/smoothui\/((?:hooks|lib)\/[^'"`]+)/g;
 // Blocks are grouped on disk — `blocks/headers/header-1` — so the capture has to
 // keep the slash. Stopping at the first one resolved every hero to
 // `blocks/headers/index.tsx`, which does not exist, and the source silently came
@@ -43,7 +44,7 @@ const COMPONENT_NAME_MAP: Record<string, string> = {
 
 async function addSharedComponents(
   blockSource: string,
-  sourceComponents: SourceComponent[]
+  sourceComponents: SourceComponent[],
 ) {
   const sharedImportMatch = blockSource.match(SHARED_IMPORT_REGEX);
 
@@ -63,7 +64,7 @@ async function addSharedComponents(
         SMOOTHUI_ROOT,
         "blocks",
         "shared",
-        `${fileName}.tsx`
+        `${fileName}.tsx`,
       );
       try {
         const sharedSource = await readFile(sharedPath, "utf-8");
@@ -72,7 +73,7 @@ async function addSharedComponents(
         // skip if shared component not found
         return null;
       }
-    })
+    }),
   );
 
   for (const entry of sharedEntries) {
@@ -114,7 +115,11 @@ const toInstallTarget = (absolutePath: string) => {
     .split("/");
 
   // Drop the `blocks`/`components` root, then the group folder blocks add.
-  const withoutRoot = segments.slice(1);
+  // `lib` and `hooks` keep theirs: files inside import each other by it.
+  const withoutRoot =
+    segments[0] === "lib" || segments[0] === "hooks"
+      ? segments
+      : segments.slice(1);
   const withoutGroup =
     segments[0] === "blocks" && withoutRoot.length > 2
       ? withoutRoot.slice(1)
@@ -169,7 +174,7 @@ const readFirstExisting = async (filePaths: string[]) => {
     filePaths.map(async (filePath) => ({
       path: filePath,
       source: await readOptionalFile(filePath),
-    }))
+    })),
   );
 
   for (const result of results) {
@@ -189,7 +194,7 @@ const removeExtension = (filePath: string) =>
 
 const resolveRelativeImportPath = async (
   baseDir: string,
-  importSpecifier: string
+  importSpecifier: string,
 ) => {
   const sanitizedSpecifier = stripQueryFromImport(importSpecifier);
   const specifierExtension = extname(sanitizedSpecifier);
@@ -216,7 +221,7 @@ const resolveRelativeImportPath = async (
 
     for (const extension of RELATIVE_SOURCE_EXTENSIONS) {
       candidates.push(
-        resolve(baseDir, join(sanitizedSpecifier, `index${extension}`))
+        resolve(baseDir, join(sanitizedSpecifier, `index${extension}`)),
       );
     }
   }
@@ -225,7 +230,7 @@ const resolveRelativeImportPath = async (
     candidates.map(async (candidate) => ({
       filePath: candidate,
       source: await readOptionalFile(candidate),
-    }))
+    })),
   );
 
   for (const result of candidateResults) {
@@ -252,7 +257,7 @@ const collectRelativeSources = async ({
   addSourceComponent: (
     name: string,
     source: string,
-    options?: { prepend?: boolean; target?: string }
+    options?: { prepend?: boolean; target?: string },
   ) => void;
   processedFilePaths: Set<string>;
 }) => {
@@ -268,8 +273,8 @@ const collectRelativeSources = async ({
 
   const resolvedImports = await Promise.all(
     [...importMatches].map((importSpecifier) =>
-      resolveRelativeImportPath(dirname(filePath), importSpecifier)
-    )
+      resolveRelativeImportPath(dirname(filePath), importSpecifier),
+    ),
   );
 
   const nestedTasks: Promise<void>[] = [];
@@ -297,7 +302,7 @@ const collectRelativeSources = async ({
     const relativePath = relative(baseDir, resolvedPath).replace(/\\/g, "/");
     const displayName = relativePath.startsWith("..")
       ? removeExtension(
-          relative(SMOOTHUI_ROOT, resolvedPath).replace(/\\/g, "/")
+          relative(SMOOTHUI_ROOT, resolvedPath).replace(/\\/g, "/"),
         )
       : `${rootName}/${removeExtension(relativePath)}`;
 
@@ -313,7 +318,7 @@ const collectRelativeSources = async ({
         processedFilePaths,
         rootName,
         source: resolvedSource,
-      })
+      }),
     );
   }
 
@@ -331,7 +336,7 @@ const gatherSourceComponents = async ({
   const addSourceComponent = (
     name: string,
     source: string,
-    options: { prepend?: boolean; target?: string } = {}
+    options: { prepend?: boolean; target?: string } = {},
   ) => {
     if (sourceComponents.some((component) => component.name === name)) {
       return;
@@ -353,7 +358,7 @@ const gatherSourceComponents = async ({
 
   const repoComponentNames = extractImportNames(
     code,
-    REPO_COMPONENT_IMPORT_REGEX
+    REPO_COMPONENT_IMPORT_REGEX,
   ).map(stripExtension);
 
   const repoComponentResults = await Promise.all(
@@ -365,14 +370,14 @@ const gatherSourceComponents = async ({
         "packages",
         "smoothui",
         "components",
-        component
+        component,
       );
       const resolvedSource = await readFirstExisting([
         `${basePath}.tsx`,
         join(basePath, "index.tsx"),
       ]);
       return { component, resolvedSource };
-    })
+    }),
   );
 
   await Promise.all(
@@ -393,7 +398,32 @@ const gatherSourceComponents = async ({
         rootName: component,
         source,
       });
-    })
+    }),
+  );
+
+  // Helpers the demo imports itself, unless a component already brought them.
+  await Promise.all(
+    extractImportNames(code, REPO_HELPER_IMPORT_REGEX).map(async (helper) => {
+      const resolved = await resolveRelativeImportPath(
+        SMOOTHUI_ROOT,
+        `./${helper}`,
+      );
+      if (!resolved || processedFilePaths.has(resolved.filePath)) {
+        return;
+      }
+      processedFilePaths.add(resolved.filePath);
+      addSourceComponent(stripExtension(helper), resolved.source, {
+        target: toInstallTarget(resolved.filePath),
+      });
+      await collectRelativeSources({
+        addSourceComponent,
+        baseDir: dirname(resolved.filePath),
+        filePath: resolved.filePath,
+        processedFilePaths,
+        rootName: helper.split("/")[0],
+        source: resolved.source,
+      });
+    }),
   );
 
   // Matched against the original source, not the rewritten one: `parsedCode` has
@@ -411,11 +441,11 @@ const gatherSourceComponents = async ({
         "smoothui",
         "blocks",
         blockName,
-        "index.tsx"
+        "index.tsx",
       );
       const source = await readOptionalFile(blockPath);
       return { blockName, blockPath, source };
-    })
+    }),
   );
 
   await Promise.all(
@@ -437,12 +467,12 @@ const gatherSourceComponents = async ({
         source,
       });
       await addSharedComponents(source, sourceComponents);
-    })
+    }),
   );
 
   const localComponentNames = extractImportNames(
     parsedCode,
-    LOCAL_COMPONENT_IMPORT_REGEX
+    LOCAL_COMPONENT_IMPORT_REGEX,
   );
 
   const localComponentResults = await Promise.all(
@@ -457,11 +487,11 @@ const gatherSourceComponents = async ({
         "packages",
         "smoothui",
         "components",
-        fileName
+        fileName,
       );
       const source = await readOptionalFile(componentPath);
       return { component, componentPath, source };
-    })
+    }),
   );
 
   await Promise.all(
@@ -481,7 +511,7 @@ const gatherSourceComponents = async ({
         rootName: component,
         source,
       });
-    })
+    }),
   );
 
   if (type === "block" && !sourceComponents.some((s) => s.name === path)) {
@@ -493,7 +523,7 @@ const gatherSourceComponents = async ({
       "smoothui",
       "blocks",
       path,
-      "index.tsx"
+      "index.tsx",
     );
     const blockSource = await readOptionalFile(blockFilePath);
 
@@ -523,11 +553,11 @@ const gatherSourceComponents = async ({
         SMOOTHUI_ROOT,
         "templates",
         templateName,
-        "index.tsx"
+        "index.tsx",
       );
       const source = await readOptionalFile(templatePath);
       return { source, templateName, templatePath };
-    })
+    }),
   );
 
   await Promise.all(
@@ -554,7 +584,7 @@ const gatherSourceComponents = async ({
       // that renders it.
       const composed = extractImportNames(
         [source, ...sourceComponents.map((entry) => entry.source)].join("\n"),
-        REPO_COMPONENT_IMPORT_REGEX
+        REPO_COMPONENT_IMPORT_REGEX,
       ).map(stripExtension);
 
       const composedResults = await Promise.all(
@@ -565,7 +595,7 @@ const gatherSourceComponents = async ({
             join(basePath, "index.tsx"),
           ]);
           return { component, resolved };
-        })
+        }),
       );
 
       for (const { component, resolved } of composedResults) {
@@ -576,14 +606,14 @@ const gatherSourceComponents = async ({
           });
         }
       }
-    })
+    }),
   );
 
   // shadcn primitives last: a block's Button and Card are files the user needs
   // too, and the tree was showing our source while silently dropping theirs.
   const shadcnNames = extractImportNames(
     [code, ...sourceComponents.map((component) => component.source)].join("\n"),
-    SHADCN_UI_IMPORT_REGEX
+    SHADCN_UI_IMPORT_REGEX,
   );
 
   const shadcnResults = await Promise.all(
@@ -591,7 +621,7 @@ const gatherSourceComponents = async ({
       const uiPath = join(SHADCN_UI_ROOT, "components", "ui", `${name}.tsx`);
       const source = await readOptionalFile(uiPath);
       return { name, source, uiPath };
-    })
+    }),
   );
 
   for (const { name, source, uiPath } of shadcnResults) {
@@ -618,11 +648,11 @@ export const loadPreview = async ({
 }: Omit<PreviewProps, "className">) => {
   const code = await readFile(
     join(process.cwd(), "examples", `${path}.tsx`),
-    "utf-8"
+    "utf-8",
   );
 
   const Component = await import(`../../examples/${path}.tsx`).then(
-    (module) => module.default
+    (module) => module.default,
   );
 
   const parsedCode = code
@@ -649,11 +679,11 @@ export const Preview = async ({
 }: PreviewProps) => {
   const code = await readFile(
     join(process.cwd(), "examples", `${path}.tsx`),
-    "utf-8"
+    "utf-8",
   );
 
   const Component = await import(`../../examples/${path}.tsx`).then(
-    (module) => module.default
+    (module) => module.default,
   );
 
   const parsedCode = code

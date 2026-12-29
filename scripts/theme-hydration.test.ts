@@ -127,6 +127,34 @@ export function ThemeView() {
       "a hoisted helper called before the guard",
       `const label = renderLabel(); if (!mounted) return <i>{label}</i>; function renderLabel() { return resolvedTheme === "dark" ? 1 : 2; } return <i>{label}</i>;`,
     ],
+    [
+      "a render prop that shares its name with a handler elsewhere",
+      `const label = () => resolvedTheme === "dark" ? 1 : 2; return <Render render={label} />; } function Other() { const label = () => null; return <button onClick={label} />;`,
+    ],
+    [
+      "a handler that is also a render prop",
+      `const label = () => resolvedTheme === "dark" ? 1 : 2; return <><Render render={label} /><button onClick={label} /></>;`,
+    ],
+    [
+      "a helper called both before and after the guard",
+      `const early = renderLabel(); if (!mounted) return early; function renderLabel() { return resolvedTheme === "dark" ? 1 : 2; } return <i>{renderLabel()}</i>;`,
+    ],
+    [
+      "a call in an effect's dependencies",
+      `function label() { return resolvedTheme === "dark"; } useEffect(() => {}, [label()]); return null;`,
+    ],
+    [
+      "an exported component that this file only renders after mount",
+      `return <i>{mounted && <Badge />}</i>; } export function Badge() { const { resolvedTheme } = useTheme(); return <i>{resolvedTheme === "dark" ? 1 : 2}</i>;`,
+    ],
+    [
+      "a function run on the spot in an effect's dependencies",
+      `useEffect(() => {}, [(() => resolvedTheme === "dark")()]); return null;`,
+    ],
+    [
+      "helpers that call each other before the guard",
+      `const early = first(); if (!mounted) return early; function first() { return resolvedTheme === "dark" ? 1 : second(); } function second() { return first(); } return null;`,
+    ],
   ])("flags %s", (_name, body) => {
     expect(inComponent(body)).toBe(1);
   });
@@ -156,8 +184,44 @@ export function ThemeView() {
       "the same name in another component",
       `const { resolvedTheme: theme } = useTheme(); return <i>{mounted && theme === "dark"}</i>; } function Badge({ theme }) { return <i>{theme === "dark" ? 1 : 2}</i>;`,
     ],
+    [
+      "a helper only called after the guard",
+      `if (!mounted) return null; function renderLabel() { return resolvedTheme === "dark" ? 1 : 2; } return <i>{renderLabel()}</i>;`,
+    ],
+    [
+      "a call inside an effect",
+      `function label() { return resolvedTheme === "dark"; } useEffect(() => { label(); }, []); return null;`,
+    ],
+    [
+      "a render prop used after the guard",
+      `const handleLabel = () => resolvedTheme === "dark" ? 1 : 2; if (!mounted) return null; return <Render render={handleLabel} />;`,
+    ],
+    [
+      "a loop variable that shares the handler's name",
+      `const label = () => setDark(resolvedTheme === "dark"); const items = []; for (const label of renderers) { items.push(<Render render={label} />); } return <button onClick={label}>{items}</button>;`,
+    ],
+    [
+      "a function listed as an effect's dependency",
+      `useEffect(() => {}, [() => resolvedTheme === "dark"]); return null;`,
+    ],
+    [
+      "helpers that call each other after the guard",
+      `if (!mounted) return null; function first() { return resolvedTheme === "dark" ? 1 : second(); } function second() { return first(); } return <i>{second()}</i>;`,
+    ],
   ])("allows %s", (_name, body) => {
     expect(inComponent(body)).toBe(0);
+  });
+
+  it("reads each function once in a deep chain of helpers", () => {
+    const chain = Array.from(
+      { length: 40 },
+      (_, i) => `function f${i + 1}() { return f${i}() || f${i}(); }`,
+    ).join("\n");
+    expect(
+      inComponent(
+        `if (!mounted) return null; function f0() { return resolvedTheme === "dark"; } ${chain} return <i>{f40()}</i>;`,
+      ),
+    ).toBe(0);
   });
 
   it("keeps docs TSX free of ungated resolvedTheme render comparisons", () => {
