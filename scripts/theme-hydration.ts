@@ -16,7 +16,9 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const SCAN_ROOT = path.join(ROOT, "apps/docs");
 const SKIP_DIRS = new Set([
   ".git",
+  ".install-check",
   ".next",
+  ".radix-nova-install-check",
   ".source",
   ".turbo",
   "coverage",

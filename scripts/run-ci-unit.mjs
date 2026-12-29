@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import {
   libraryInventory,
@@ -35,6 +35,29 @@ export const planUnitRun = ({ mode, slugs: rawSlugs = "", files }) => {
   };
 };
 
+/** Another Bun fails every test with errors that never mention the version. */
+export const bunVersionProblem = (running, pinned) =>
+  running === pinned
+    ? null
+    : `Bun ${pinned} is required (.bun-version), but ${running ? `${running} is running` : "no bun is on PATH"}. Install it with: npm install -g bun@${pinned}`;
+
+const assertBunVersion = () => {
+  const pinned = readFileSync(
+    new URL("../.bun-version", import.meta.url),
+    "utf8",
+  ).trim();
+  let running = null;
+  try {
+    running = execFileSync("bun", ["--version"], { encoding: "utf8" }).trim();
+  } catch {
+    // Reported below as missing.
+  }
+  const problem = bunVersionProblem(running, pinned);
+  if (problem) {
+    throw new Error(problem);
+  }
+};
+
 const hasBase = () => {
   try {
     execFileSync("git", ["rev-parse", "--verify", "HEAD^1^{commit}"], {
@@ -47,6 +70,7 @@ const hasBase = () => {
 };
 
 const main = () => {
+  assertBunVersion();
   const [, , target] = process.argv;
   if (target === "risk" || target === "cli") {
     runRiskTests(target === "cli");

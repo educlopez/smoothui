@@ -96,6 +96,7 @@ skills-lock.json
 # Scratch project written by apps/docs/scripts/verify-install.mts
 .install-check/
 apps/docs/.install-check/
+apps/docs/.radix-nova-install-check/
 .release/
 .media-staging/
 
