@@ -163,50 +163,113 @@ const isHandlerAttribute = (node: ts.Node) =>
   ts.isIdentifier(node.name) &&
   node.name.text.startsWith("on");
 
-const someNode = (
-  ast: ts.SourceFile,
-  matches: (node: ts.Node) => boolean,
-): boolean => {
-  const visit = (node: ts.Node): boolean =>
-    matches(node) || (ts.forEachChild(node, visit) ?? false);
-  return visit(ast);
+const bindsName = (name: ts.BindingName, text: string): boolean =>
+  ts.isIdentifier(name)
+    ? name.text === text
+    : name.elements.some(
+        (element) =>
+          ts.isBindingElement(element) && bindsName(element.name, text),
+      );
+
+/** What `name` stands for at `from`: the closest declaration in scope. */
+const resolveBinding = (from: ts.Node, name: string): ts.Node | undefined => {
+  let scope: ts.Node | undefined = from.parent;
+  while (scope) {
+    if (isFunctionLike(scope)) {
+      const parameter = scope.parameters.find((each) =>
+        bindsName(each.name, name),
+      );
+      if (parameter) {
+        return parameter;
+      }
+    }
+    if (ts.isBlock(scope) || ts.isSourceFile(scope)) {
+      for (const statement of scope.statements) {
+        if (
+          ts.isFunctionDeclaration(statement) &&
+          statement.name?.text === name
+        ) {
+          return statement;
+        }
+        const found =
+          ts.isVariableStatement(statement) &&
+          statement.declarationList.declarations.find((each) =>
+            bindsName(each.name, name),
+          );
+        if (found) {
+          return found;
+        }
+      }
+    }
+    scope = scope.parent;
+  }
+};
+
+/** Every use of a declared name, leaving out other bindings that share it. */
+const usesOf = (
+  declaration: ts.FunctionDeclaration | ts.VariableDeclaration,
+): ts.Identifier[] => {
+  const { name } = declaration;
+  if (!(name && ts.isIdentifier(name))) {
+    return [];
+  }
+  const uses: ts.Identifier[] = [];
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isIdentifier(node) &&
+      node !== name &&
+      node.text === name.text &&
+      !(
+        ts.isPropertyAccessExpression(node.parent) && node.parent.name === node
+      ) &&
+      !(ts.isPropertyAssignment(node.parent) && node.parent.name === node) &&
+      !ts.isJsxAttribute(node.parent) &&
+      resolveBinding(node, name.text) === declaration
+    ) {
+      uses.push(node);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(declaration.getSourceFile());
+  return uses;
 };
 
 /** `onClick={name}` */
-const isPassedAsHandler = (name: string, ast: ts.SourceFile) =>
-  someNode(
-    ast,
-    (node) =>
-      ts.isIdentifier(node) &&
-      node.text === name &&
-      ts.isJsxExpression(node.parent) &&
-      isHandlerAttribute(node.parent.parent),
-  );
+const isPassedAsHandler = (use: ts.Identifier) =>
+  ts.isJsxExpression(use.parent) && isHandlerAttribute(use.parent.parent);
 
 /**
- * True when some call to `name` runs while rendering. `visiting` holds the
- * functions being resolved, so handlers that call each other terminate.
+ * True when this use can run the function while rendering: a direct call, or
+ * handing it to a component as a child or as a prop that is not a handler.
+ * `visiting` holds the functions being resolved, so handlers that call each
+ * other terminate.
  */
-const isCalledInRender = (
-  name: string,
-  ast: ts.SourceFile,
-  visiting: ReadonlySet<string>,
-): boolean =>
-  someNode(
-    ast,
-    (node) =>
-      ts.isCallExpression(node) &&
-      ts.isIdentifier(node.expression) &&
-      node.expression.text === name &&
-      !isInsideCallNamed(node, ALLOWED_CALLS) &&
-      !isInsideEventHandler(node, new Set([...visiting, name])),
+const runsInRender = (
+  use: ts.Identifier,
+  visiting: ReadonlySet<ts.Node>,
+): boolean => {
+  const { parent } = use;
+  if (ts.isJsxExpression(parent)) {
+    const attribute = parent.parent;
+    return !(
+      isHandlerAttribute(attribute) ||
+      (ts.isJsxAttribute(attribute) &&
+        ts.isIdentifier(attribute.name) &&
+        HANDLER_NAME.test(attribute.name.text))
+    );
+  }
+  return (
+    ts.isCallExpression(parent) &&
+    parent.expression === use &&
+    !isInsideCallNamed(parent, ALLOWED_CALLS) &&
+    !isInsideEventHandler(parent, visiting)
   );
+};
 
 const isInsideEventHandler = (
   node: ts.Node,
-  visiting: ReadonlySet<string> = new Set(),
+  visiting: ReadonlySet<ts.Node> = new Set(),
 ): boolean => {
-  const ast = node.getSourceFile();
   let current: ts.Node | undefined = node.parent;
   while (current) {
     if (isFunctionLike(current)) {
@@ -216,11 +279,15 @@ const isInsideEventHandler = (
         return true;
       }
       if (ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name)) {
-        const name = parent.name.text;
+        if (visiting.has(parent)) {
+          return true;
+        }
+        const uses = usesOf(parent);
+        const seen = new Set([...visiting, parent]);
         if (
-          visiting.has(name) ||
-          ((HANDLER_NAME.test(name) || isPassedAsHandler(name, ast)) &&
-            !isCalledInRender(name, ast, visiting))
+          (HANDLER_NAME.test(parent.name.text) ||
+            uses.some(isPassedAsHandler)) &&
+          !uses.some((use) => runsInRender(use, seen))
         ) {
           return true;
         }
@@ -280,7 +347,10 @@ const followsMountedReturn = (node: ts.Node, block: ts.Block) => {
   return false;
 };
 
-const isMountedGated = (node: ts.Node) => {
+const isMountedGated = (
+  node: ts.Node,
+  visiting: ReadonlySet<ts.Node> = new Set(),
+): boolean => {
   let current: ts.Node = node;
   while (current.parent) {
     const { parent } = current;
@@ -313,8 +383,21 @@ const isMountedGated = (node: ts.Node) => {
       return true;
     }
     // A declaration is hoisted, so it can run before the guards around it.
+    // What counts is that every use of it comes after one.
     if (ts.isFunctionDeclaration(current)) {
-      return false;
+      const helper = current;
+      const seen = new Set([...visiting, helper]);
+      const uses = usesOf(helper).filter((use) => !isWithin(use, helper));
+      return (
+        uses.length > 0 &&
+        uses.every(
+          (use) =>
+            visiting.has(helper) ||
+            isMountedGated(use, seen) ||
+            isInsideCallNamed(use, ALLOWED_CALLS) ||
+            isInsideEventHandler(use),
+        )
+      );
     }
     if (ts.isBlock(parent) && followsMountedReturn(current, parent)) {
       return true;

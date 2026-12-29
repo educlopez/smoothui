@@ -55,10 +55,9 @@ const start = (
   let now = 1;
   let latest = 1;
   let lost = false;
-  let ratio = 0;
+  let placed = false;
   let edges: Edge[] = [];
   let place = { x: 0, y: 0 };
-  let css = { height: 0, width: 0 };
   let runs: { at: number; x: number; y: number }[] = [];
 
   const fit = () => {
@@ -83,16 +82,8 @@ const start = (
     }
     // A label that changes length resizes the control. The blood belongs to
     // the page, so it stays where it was instead of starting over.
-    const shift =
-      scale === ratio ? { x: place.x - x, y: place.y - y } : undefined;
-    const resized = film.resize(
-      shift && {
-        x: Math.round(shift.x * scale),
-        y: Math.round(shift.y * scale),
-      },
-    );
-    // At the resolution cap, a new size can keep the same backing pixels.
-    if (resized || css.width !== width || css.height !== height) {
+    const shift = placed ? { x: place.x - x, y: place.y - y } : undefined;
+    if (film.resize(shift)) {
       if (shift) {
         fluid.shift(shift.x, shift.y);
         runs = runs.map((run) => ({
@@ -107,8 +98,7 @@ const start = (
       }
       fluid.resize(width, height, height - 14);
     }
-    css = { height, width };
-    ratio = scale;
+    placed = true;
     place = { x, y };
     return true;
   };

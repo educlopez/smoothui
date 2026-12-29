@@ -93,4 +93,27 @@ describe("blood fluid", () => {
     expect(Math.max(...loads)).toBeGreaterThan(0.4);
     expect(loads.at(-1)).toBeLessThan(0.2);
   });
+
+  it("keeps falling from the same place when the area is resized", () => {
+    const fluid = create();
+    fluid.open({ rate: 60, seconds: 1, spread: 3, x: 300, y: 100 });
+    run(fluid, 1);
+    const before = rows(fluid.step(STEP, 2, []).live);
+    fluid.shift(-100, 20);
+    fluid.resize(400, 640);
+    const after = rows(fluid.step(STEP, 2 + STEP, []).live);
+    expect(after.length).toBe(before.length);
+    const middle = (values: number[][], at: number) =>
+      values.reduce((sum, row) => sum + row[at], 0) / values.length;
+    expect(middle(after, 2) - middle(before, 2)).toBeCloseTo(-100, -1);
+    expect(middle(after, 3) - middle(before, 3)).toBeCloseTo(20, -1);
+  });
+
+  it("pours only from the stretch of edge it is given", () => {
+    const fluid = create();
+    fluid.pour(400, 600, 1, 1);
+    const drops = run(fluid, 1).flatMap(({ live }) => rows(live));
+    expect(drops.length).toBeGreaterThan(0);
+    expect(Math.min(...drops.map(([x]) => x))).toBeGreaterThan(300);
+  });
 });

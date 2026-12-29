@@ -361,13 +361,23 @@ export const createFilm = (canvas: HTMLCanvasElement) => {
   };
   let width = 0;
   let height = 0;
+  let css = { height: 0, width: 0 };
   let hasPage = false;
+  // Stains and film keep their own pixels per CSS pixel. Copying them across
+  // a resize is then a plain move, and dragging a window edge cannot blur them.
+  let density = 0;
+  let wall: [number, number] = [0, 0];
+  let rest = { x: 0, y: 0 };
 
   // The widest blur has no detail left, so half the pixels are enough.
-  const sizeOf = (name: Layer): [number, number] =>
-    name === "bulk" || name === "half"
+  const sizeOf = (name: Layer): [number, number] => {
+    if (name === "stain" || name === "film") {
+      return wall;
+    }
+    return name === "bulk" || name === "half"
       ? [Math.ceil(width / 2), Math.ceil(height / 2)]
       : [width, height];
+  };
   const allocate = () => {
     ({ width, height } = canvas);
     for (const name of LAYERS) {
@@ -403,6 +413,7 @@ export const createFilm = (canvas: HTMLCanvasElement) => {
       return;
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, layers[name].frame);
+    gl.viewport(0, 0, ...sizeOf(name));
     activate(stamp);
     gl.uniform1i(u.kind, kind);
     gl.uniform2f(u.stampSize, canvas.clientWidth, canvas.clientHeight);
@@ -418,6 +429,7 @@ export const createFilm = (canvas: HTMLCanvasElement) => {
     }
     gl.bindVertexArray(null);
     gl.disable(gl.BLEND);
+    gl.viewport(0, 0, width, height);
   };
   const screen = (from: Layer, to: Layer | null) => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, to ? layers[to].frame : null);
@@ -509,21 +521,49 @@ export const createFilm = (canvas: HTMLCanvasElement) => {
       hasPage = false;
     },
     /**
-     * Reallocate after a size change. With `keep`, the blood already on the
-     * wall is copied across, moved by that many device pixels.
+     * Reallocate after a size change. With `move`, the blood already on the
+     * wall is copied across, moved by that many CSS pixels.
      */
-    resize(keep?: { x: number; y: number }) {
-      if (canvas.width === width && canvas.height === height) {
+    resize(move?: { x: number; y: number }) {
+      const { clientHeight, clientWidth } = canvas;
+      if (
+        canvas.width === width &&
+        canvas.height === height &&
+        clientWidth === css.width &&
+        clientHeight === css.height
+      ) {
         return false;
       }
-      const old = { height, stain: layers.stain, tracks: layers.film, width };
-      const moving = keep && width > 0;
+      css = { height: clientHeight, width: clientWidth };
+      const old = {
+        density,
+        size: wall,
+        stain: layers.stain,
+        tracks: layers.film,
+      };
+      const moving = move && density > 0;
+      const wanted = canvas.width / clientWidth;
+      // Only resample for a real change of scale, such as another display.
+      if (!moving || Math.abs(Math.log(wanted / density)) > 0.25) {
+        density = wanted;
+      }
+      wall = [
+        Math.max(1, Math.round(clientWidth * density)),
+        Math.max(1, Math.round(clientHeight * density)),
+      ];
       if (moving) {
         layers.stain = target();
         layers.film = target();
       }
       allocate();
       if (moving) {
+        const zoom = density / old.density;
+        const x = move.x * density + rest.x * zoom;
+        const y = move.y * density + rest.y * zoom;
+        const left = Math.round(x);
+        const top = Math.round(y);
+        // Carry the fraction, or many small steps would add up to a drift.
+        rest = { x: x - left, y: y - top };
         for (const [from, to] of [
           [old.stain, layers.stain],
           [old.tracks, layers.film],
@@ -533,14 +573,13 @@ export const createFilm = (canvas: HTMLCanvasElement) => {
           gl.blitFramebuffer(
             0,
             0,
-            old.width,
-            old.height,
-            keep.x,
-            keep.y,
-            keep.x + old.width,
-            keep.y + old.height,
+            ...old.size,
+            left,
+            top,
+            left + Math.round(old.size[0] * zoom),
+            top + Math.round(old.size[1] * zoom),
             gl.COLOR_BUFFER_BIT,
-            gl.NEAREST,
+            zoom === 1 ? gl.NEAREST : gl.LINEAR,
           );
           gl.deleteFramebuffer(from.frame);
           gl.deleteTexture(from.texture);
