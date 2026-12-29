@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.8.0](https://github.com/educlopez/smoothui/compare/v4.7.0...v4.8.0) (2026-12-29)
+
+
+### Features
+
+* add blood component collection ([e8d0892](https://github.com/educlopez/smoothui/commit/e8d089244d1bcc70e1db418f0c0cd79a430eb9f5))
+* add blood component collection ([0a590cf](https://github.com/educlopez/smoothui/commit/0a590cf0ae8fbf5c2f0d4d9583cfd34471e6436b))
+* promote blood components to main ([416a297](https://github.com/educlopez/smoothui/commit/416a297ef8af4b080382aee80d306906204b65fa))
+
+
+### Bug Fixes
+
+* address follow-up review findings on blood and source checks ([9d1457f](https://github.com/educlopez/smoothui/commit/9d1457f02117437cec87bbd53c353a2c0676bbea))
+* address follow-up review findings on blood and source checks ([ea51c31](https://github.com/educlopez/smoothui/commit/ea51c31e0bfd075f3e1dd22118a50fc1891db2c9))
+* address review findings on blood components and source checks ([889e940](https://github.com/educlopez/smoothui/commit/889e94095a370131804e56a4645552e3263e3de4))
+* address review findings on blood components and source checks ([f2dfeed](https://github.com/educlopez/smoothui/commit/f2dfeed5cb01d4cd6b7ff37f70c125ea09eb78fc))
+* keep blood on the page through resizes ([434047f](https://github.com/educlopez/smoothui/commit/434047f06de6214b6313c509c8e73ffee4903418))
+* keep blood on the page through resizes ([3d016ed](https://github.com/educlopez/smoothui/commit/3d016edd3da79292a50dc7027e0ce0e9b2da2979))
+* keep blood on the page through resizes ([cd4277c](https://github.com/educlopez/smoothui/commit/cd4277cf40a1977f8c879a8480820920bb856402))
+* keep moving drops when paused blood is redrawn ([ebe4734](https://github.com/educlopez/smoothui/commit/ebe4734fe745fe3698f21bc7131c1bec81c7c921))
+* keep moving drops when paused blood is redrawn ([464ba1a](https://github.com/educlopez/smoothui/commit/464ba1a97c2740c619684e067a8c0e83b327531c))
+* keep wet wall and stains aligned with moved content ([87973b4](https://github.com/educlopez/smoothui/commit/87973b4f59cee235a3aa9a1bfb959ef6a7985c4c))
+* keep wet wall and stains aligned with moved content ([6b81de5](https://github.com/educlopez/smoothui/commit/6b81de5b0d596123e815186f7188d99db49a461a))
+* move blood with content that keeps its size ([1fa7d34](https://github.com/educlopez/smoothui/commit/1fa7d341a755524fc11f70d37319899d6a194e78))
+* move blood with content that keeps its size ([a5d7b94](https://github.com/educlopez/smoothui/commit/a5d7b94a9defd3d0715fef3563179adffad178c8))
+
 ## [4.7.0](https://github.com/educlopez/smoothui/compare/v4.6.0...v4.7.0) (2026-12-27)
 
 
