@@ -125,6 +125,8 @@ export const useBloodStage = ({
     /** Stretch of the top edge that blood has already come from. */
     let poured = { left: 0, right: 0 };
     let settled: Layers | null = null;
+    /** Drops still moving when last drawn, for a redraw between steps. */
+    let shown: number[] = [];
     let settling = 0;
 
     const measure = () => {
@@ -179,6 +181,7 @@ export const useBloodStage = ({
     const fillAt = () =>
       filledAt < 0 ? 0 : Math.min(1, (now - filledAt) / FILL_SECONDS + 0.001);
     const render = (layers: Layers) => {
+      shown = layers.live;
       stained ||= layers.live.length + layers.body.length > 0;
       film.draw(layers, {
         body,
@@ -290,6 +293,7 @@ export const useBloodStage = ({
       fluid.clear();
       film.clear();
       settled = null;
+      shown = [];
       if (mode === "flow") {
         started = true;
         poured = { left: 0, right: width };
@@ -398,6 +402,7 @@ export const useBloodStage = ({
       anchor = next;
       if (move && !reflowed) {
         fluid.shift(move.x, move.y);
+        moveStamps(shown, move.x, move.y);
         for (const stamps of settled ? [settled.body, settled.track] : []) {
           moveStamps(stamps, move.x, move.y);
         }
@@ -413,6 +418,7 @@ export const useBloodStage = ({
         fluid.clear();
         film.clear();
         settled = null;
+        shown = [];
         // The next capture says where the lettering is now.
         started = false;
       }
@@ -427,7 +433,7 @@ export const useBloodStage = ({
       }
       // A new size blanks the canvas. Paint now rather than flash.
       if (stained || filledAt >= 0) {
-        render({ body: [], brush: [], live: [], track: [] });
+        render({ body: [], brush: [], live: shown, track: [] });
       }
     };
     size();
