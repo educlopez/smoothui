@@ -101,7 +101,7 @@ for (const viewport of [
       const gallery = page.locator("[data-template-showcase]");
       const width = (await gallery.boundingBox())?.width ?? 0;
       const mobile = viewport.width === 390;
-      for (const slug of ["chat", "dashboard"]) {
+      for (const slug of ["chat", "dashboard", "pitches", "workshop"]) {
         const card = gallery.locator(
           `[data-showcase-preview="${slug}-template"]`,
         );

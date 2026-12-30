@@ -1,0 +1,88 @@
+---
+title: Workshop Template
+description: The front desk of a bike repair shop, with open jobs, the conversation with the rider, the job sheet and an assistant that drafts, summarizes and checks that parts fit.
+icon: Wrench
+dependencies: []
+installer: workshop-template
+new: 2026-12-29
+full: true
+---
+
+Everything a mechanic needs to answer a rider, on one screen: who is waiting,
+what they said, and what is on the bike. It works for any business that has jobs
+in progress and customers asking about them. Riders, bikes and assistant answers
+are fictional and scripted.
+
+## Usage
+
+```tsx
+import WorkshopTemplate from "@/components/smoothui/workshop-template";
+
+export default function Page() {
+  // The template fills whatever box you give it. Its panes scroll internally.
+  return (
+    <main className="h-dvh">
+      <WorkshopTemplate />
+    </main>
+  );
+}
+```
+
+Pass your own jobs and send the messages:
+
+```tsx
+<WorkshopTemplate
+  jobs={jobs}
+  onSend={({ jobId, text, attachments }) =>
+    sendMessage(jobId, text, attachments)
+  }
+/>
+```
+
+## What it does
+
+| Part | Behaviour | Built from |
+| --- | --- | --- |
+| Views | All jobs, needs reply, unread, pinned and archived, on a rail that expands. A select on narrow layouts | `sidebar`, `select` |
+| List | Pinned first, then urgent, then waiting. Search, and filters by service, stage and attachments | `dropdown-menu`, `badge`, `avatar` |
+| Thread | A line where the new messages start, and a one-sentence summary when there are several | `ai-prompt-input` |
+| Actions | Pin, mark as urgent, assign, follow up, archive. Each change that matters leaves a line in the timeline | `dropdown-menu`, `toast` |
+| Job sheet | The stage, the limits of the bike, wear with its trend, parts, past visits and contact | `collapsible`, `sparkline` |
+| Assistant | A conversation per job with its own composer. It shows its reasoning and the job sheet lookup, then answers with sources | `ai-conversation`, `ai-message`, `siri-orb`, `ai-prompt-input`, `ai-reasoning`, `ai-tool-call`, `ai-response` |
+| Drafts | The same reply in three tones, one version at a time | `ai-branch` |
+| Parts check | Every part against the limits of the bike, one line each | `ai-task-list` |
+| Next steps | A plan, and one step it adds to the timeline only if you approve it | `ai-approval` |
+
+Two decisions worth keeping when you adapt it:
+
+- **Opening a thread does not mark it as read.** Answering does, or the
+  explicit button. A glance never hides a rider who is still waiting.
+- **The assistant never sends.** A draft goes to the composer, where a person
+  reads it and presses send.
+
+To see the parts check find a conflict, open Chloe Bennett and choose
+**Check the parts**.
+
+## Wiring it to a real backend
+
+1. **`workshop-data.ts`** holds the types and the sample jobs. Replace
+   `JOBS`, or pass `jobs`.
+2. **`use-assistant.ts`**: `ask` picks a scripted answer by keyword and plays the
+   stages of a request. Send the question to your model there, and feed `count`
+   from its stream.
+3. **`index.tsx`**: `append` and `update` are the two places where a job
+   changes. Send those changes to your API.
+
+## Accessibility
+
+Up, Down, Home and End move through the list. Readings out of range are written in words, not only in colour. Assistant answers are revealed
+word by word on screen and announced once, complete. Below 80rem the side panel
+is a modal sheet: focus moves in, Escape closes it and focus returns to its
+button. Every animation honours `prefers-reduced-motion`.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/templates/workshop-template/index.tsx"
+  name="WorkshopTemplateProps"
+/>

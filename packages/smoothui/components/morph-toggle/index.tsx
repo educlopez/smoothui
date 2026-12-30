@@ -153,7 +153,7 @@ const MorphToggle = ({
             <motion.span
               animate={{ opacity: 1, rotate: 0 }}
               className={cn(
-                "absolute grid place-items-center text-brand-action-ink [&_svg]:size-full",
+                "absolute grid place-items-center text-on-brand [&_svg]:size-full",
                 config.icon,
               )}
               exit={reduce ? { opacity: 0 } : { opacity: 0, rotate: -35 }}

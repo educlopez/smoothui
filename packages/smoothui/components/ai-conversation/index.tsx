@@ -52,6 +52,7 @@ const AIConversation = ({
 }: AIConversationProps) => {
   const shouldReduceMotion = useHydrationSafeReducedMotion();
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const lastTopRef = useRef(0);
   const [isPinned, setIsPinned] = useState(true);
 
   const measure = useCallback(() => {
@@ -59,9 +60,16 @@ const AIConversation = ({
     if (!viewport) {
       return;
     }
-    const distance =
-      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
-    setIsPinned(distance <= BOTTOM_THRESHOLD_PX);
+    const { clientHeight, scrollHeight, scrollTop } = viewport;
+    const movedUp = scrollTop < lastTopRef.current;
+    lastTopRef.current = scrollTop;
+    if (scrollHeight - scrollTop - clientHeight <= BOTTOM_THRESHOLD_PX) {
+      setIsPinned(true);
+    } else if (movedUp) {
+      // Only going up lets go of the bottom. Being far from it is not enough:
+      // that is also what our own smooth scroll looks like half way there.
+      setIsPinned(false);
+    }
   }, []);
 
   const scrollToBottom = useCallback((behavior: ScrollBehavior) => {
@@ -80,6 +88,11 @@ const AIConversation = ({
     setIsPinned(true);
   }, []);
 
+  const pinnedRef = useRef(isPinned);
+  useLayoutEffect(() => {
+    pinnedRef.current = isPinned;
+  }, [isPinned]);
+
   // Layout effect, so the jump happens in the same frame the content grew and
   // the reader never sees a flash of the pre-scroll position.
   useLayoutEffect(() => {
@@ -94,8 +107,14 @@ const AIConversation = ({
       return;
     }
     // A resize observer catches content that grows without contentKey changing —
-    // an image finishing loading, a details element opening.
-    const observer = new ResizeObserver(measure);
+    // an image finishing loading, a details element opening. A pinned reader
+    // stays at the bottom; anyone else keeps their place.
+    const observer = new ResizeObserver(() => {
+      if (pinnedRef.current) {
+        viewport.scrollTop = viewport.scrollHeight;
+      }
+      measure();
+    });
     for (const child of Array.from(viewport.children)) {
       observer.observe(child);
     }

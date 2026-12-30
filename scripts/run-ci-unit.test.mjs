@@ -1,13 +1,22 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { assertCoverage } from "./ci/bun-coverage.mjs";
-import { planUnitRun } from "./run-ci-unit.mjs";
+import { bunVersionProblem, planUnitRun } from "./run-ci-unit.mjs";
 
 const rootGuard = "__tests__/catalogue.test.ts";
 const componentGuard = "components/__tests__/exports.test.ts";
 const colocated = "templates/dashboard/__tests__/dashboard.test.tsx";
 const unrelated = "components/banner/__tests__/banner.test.tsx";
 const files = [rootGuard, componentGuard, colocated, unrelated];
+
+test("a different or missing Bun is named along with the one to install", () => {
+  assert.equal(bunVersionProblem("1.5.0", "1.5.0"), null);
+  assert.equal(
+    bunVersionProblem("1.3.11", "1.5.0"),
+    "Bun 1.5.0 is required (.bun-version), but 1.3.11 is running. Install it with: npm install -g bun@1.5.0",
+  );
+  assert.ok(bunVersionProblem(null, "1.5.0").includes("no bun is on PATH"));
+});
 
 test("affected mode runs package guards and colocated tests explicitly", () => {
   const affected = planUnitRun({ files, mode: "affected", slugs: "dashboard" });

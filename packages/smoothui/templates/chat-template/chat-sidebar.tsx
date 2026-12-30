@@ -1,5 +1,7 @@
 "use client";
 
+import type { DropdownMenuItemConfig } from "@repo/smoothui/components/dropdown-menu";
+import DropdownMenu from "@repo/smoothui/components/dropdown-menu";
 import SiriOrb from "@repo/smoothui/components/siri-orb";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
@@ -29,7 +31,9 @@ export interface ChatSidebarProps {
   collapsed?: boolean;
   conversations: ChatConversation[];
   onNewChat: () => void;
+  onOpenSettings?: () => void;
   onSelect: (id: string) => void;
+  onSignOut?: () => void;
   onToggleCollapsed?: () => void;
 }
 
@@ -39,7 +43,9 @@ export const ChatSidebar = ({
   collapsed = false,
   conversations,
   onNewChat,
+  onOpenSettings,
   onSelect,
+  onSignOut,
   onToggleCollapsed,
 }: ChatSidebarProps) => {
   const [query, setQuery] = useState("");
@@ -94,7 +100,11 @@ export const ChatSidebar = ({
           }}
         />
         <div className="mt-auto">
-          <AccountMenu align="rail" />
+          <AccountMenu
+            align="rail"
+            onOpenSettings={onOpenSettings}
+            onSignOut={onSignOut}
+          />
         </div>
       </aside>
     );
@@ -164,7 +174,7 @@ export const ChatSidebar = ({
 
         {groups.map(([group, items]) => (
           <div className="mb-3" key={group}>
-            <p className="px-2 pt-1 pb-1.5 font-medium text-[0.7rem] text-muted-foreground uppercase tracking-wide">
+            <p className="px-2 pt-1 pb-1.5 font-medium text-muted-foreground text-xs">
               {group}
             </p>
             <ul className="flex flex-col gap-0.5">
@@ -177,7 +187,7 @@ export const ChatSidebar = ({
                     className={cn(
                       "h-auto w-full justify-start truncate rounded-lg px-2 py-2 text-left font-normal text-sm",
                       conversation.id === activeId
-                        ? "bg-background text-foreground shadow-black/5 shadow-xs"
+                        ? "bg-foreground/10 text-foreground"
                         : "text-muted-foreground",
                     )}
                     onClick={() => onSelect(conversation.id)}
@@ -194,7 +204,11 @@ export const ChatSidebar = ({
       </nav>
 
       <div className="border-border/60 border-t pt-3">
-        <AccountMenu align="pane" />
+        <AccountMenu
+          align="pane"
+          onOpenSettings={onOpenSettings}
+          onSignOut={onSignOut}
+        />
       </div>
     </aside>
   );
@@ -222,67 +236,80 @@ const RailButton = ({
   </SmoothButton>
 );
 
+interface AccountMenuProps {
+  align: "pane" | "rail";
+  onOpenSettings?: () => void;
+  onSignOut?: () => void;
+}
+
 /**
  * The account menu, with the theme switch inside it.
  *
  * It flips the `dark` class on the document root rather than shipping a theme
  * provider: that is the one contract every Tailwind setup already has, so the
  * control works the moment the template is installed instead of after wiring.
+ * Settings and Sign out appear once you pass their handlers, so the menu never
+ * shows an item that does nothing.
  */
-const AccountMenu = ({ align }: { align: "pane" | "rail" }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const AccountMenu = ({
+  align,
+  onOpenSettings,
+  onSignOut,
+}: AccountMenuProps) => {
   const [isDark, setIsDark] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
+    const root = document.documentElement;
+    const read = () => setIsDark(root.classList.contains("dark"));
+    read();
+    // Something else on the page can flip the class too; keep the label true.
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const onPointerDown = (event: PointerEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isOpen]);
-
-  const toggleTheme = () => {
-    const next = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", next);
-    setIsDark(next);
-  };
+  const items: DropdownMenuItemConfig[] = [
+    {
+      icon: isDark ? (
+        <Sun aria-hidden="true" size={14} />
+      ) : (
+        <Moon aria-hidden="true" size={14} />
+      ),
+      key: "theme",
+      label: isDark ? "Light mode" : "Dark mode",
+      onSelect: () => document.documentElement.classList.toggle("dark"),
+    },
+  ];
+  if (onOpenSettings) {
+    items.push({
+      icon: <Settings aria-hidden="true" size={14} />,
+      key: "settings",
+      label: "Settings",
+      onSelect: onOpenSettings,
+    });
+  }
+  if (onSignOut) {
+    items.push({
+      icon: <LogOut aria-hidden="true" size={14} />,
+      key: "sign-out",
+      label: "Sign out",
+      onSelect: onSignOut,
+    });
+  }
 
   return (
-    <div className="relative" ref={containerRef}>
+    <DropdownMenu align="start" className="w-52" items={items}>
       <SmoothButton
-        aria-expanded={isOpen}
-        aria-haspopup="menu"
+        aria-label={`Account menu for ${USER.name}`}
         className={cn(
           "h-auto w-full gap-2 rounded-xl text-left font-normal",
           align === "pane" ? "justify-start p-1.5" : "justify-center p-1",
         )}
-        onClick={() => setIsOpen((open) => !open)}
         type="button"
         variant="ghost"
       >
         <img
-          alt={USER.name}
+          alt=""
           className="size-7 shrink-0 rounded-full object-cover"
           height={28}
           src={USER_AVATAR}
@@ -297,56 +324,8 @@ const AccountMenu = ({ align }: { align: "pane" | "rail" }) => {
           </span>
         )}
       </SmoothButton>
-
-      {isOpen ? (
-        <div
-          className="absolute bottom-full left-0 z-10 mb-2 w-52 origin-bottom-left overflow-hidden rounded-xl border border-border/60 bg-background p-1 shadow-black/10 shadow-lg"
-          role="menu"
-        >
-          <MenuItem
-            icon={
-              isDark ? (
-                <Sun aria-hidden="true" size={14} />
-              ) : (
-                <Moon aria-hidden="true" size={14} />
-              )
-            }
-            label={isDark ? "Light mode" : "Dark mode"}
-            onClick={toggleTheme}
-          />
-          <MenuItem
-            icon={<Settings aria-hidden="true" size={14} />}
-            label="Settings"
-          />
-          <MenuItem
-            icon={<LogOut aria-hidden="true" size={14} />}
-            label="Sign out"
-          />
-        </div>
-      ) : null}
-    </div>
+    </DropdownMenu>
   );
 };
-
-const MenuItem = ({
-  icon,
-  label,
-  onClick,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  onClick?: () => void;
-}) => (
-  <SmoothButton
-    className="h-auto w-full justify-start gap-2 rounded-lg px-2 py-1.5 text-left font-normal text-muted-foreground text-sm"
-    onClick={onClick}
-    role="menuitem"
-    type="button"
-    variant="ghost"
-  >
-    {icon}
-    {label}
-  </SmoothButton>
-);
 
 export default ChatSidebar;

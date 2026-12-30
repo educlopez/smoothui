@@ -142,22 +142,22 @@ export const SettingsScreen = ({
             </TabsList>
           </div>
 
-          <TabsPanel className="pt-8" value="details">
+          <TabsPanel className="pt-8 text-foreground" value="details">
             <DetailsSettings />
           </TabsPanel>
-          <TabsPanel className="pt-8" value="password">
+          <TabsPanel className="pt-8 text-foreground" value="password">
             <PasswordSettings onSignOut={onSignOut} />
           </TabsPanel>
-          <TabsPanel className="pt-8" value="team">
+          <TabsPanel className="pt-8 text-foreground" value="team">
             <TeamSettings />
           </TabsPanel>
-          <TabsPanel className="pt-8" value="plan">
+          <TabsPanel className="pt-8 text-foreground" value="plan">
             <PlanSettings />
           </TabsPanel>
-          <TabsPanel className="pt-8" value="notifications">
+          <TabsPanel className="pt-8 text-foreground" value="notifications">
             <NotificationSettings />
           </TabsPanel>
-          <TabsPanel className="pt-8" value="workspace">
+          <TabsPanel className="pt-8 text-foreground" value="workspace">
             <WorkspaceSettings />
           </TabsPanel>
         </TabsRoot>
@@ -215,7 +215,14 @@ const DetailsSettings = () => {
   };
 
   return (
-    <form onReset={() => setBio(VIEWER.bio)} onSubmit={save}>
+    <form
+      onReset={() => {
+        // The browser resets the plain inputs; these two are controlled.
+        setBio(VIEWER.bio);
+        setTimezone(VIEWER.timezone);
+      }}
+      onSubmit={save}
+    >
       <Section
         description="Update your photo and personal details here."
         title="Personal info"
@@ -765,7 +772,7 @@ const WorkspaceSettings = () => {
 
   return (
     <div className="flex flex-col gap-12">
-      <form onSubmit={save}>
+      <form onReset={() => setCurrency("usd")} onSubmit={save}>
         <Section
           description="Shown on invoices, emails and the sign-in screen."
           title="Workspace"

@@ -25,9 +25,16 @@ export type ChatTurn =
       timestamp: string;
     }
   | {
-      approval?: { options: AIApprovalOption[]; question: string };
+      approval?: {
+        options: AIApprovalOption[];
+        question: string;
+        /** What the assistant answers to each option, by option id. */
+        replies: Record<string, string>;
+      };
       artifact?: { code: string; language: string; title: string };
       citations?: AIResponseCitation[];
+      /** The approval option that was chosen, once there is one. */
+      decision?: string;
       diff?: { lines: AIDiffLine[]; title: string };
       from: "assistant";
       id: string;
@@ -87,7 +94,7 @@ const RETIRE_FLAVOUR: ChatTurn[] = [
       { id: "g2", label: "What replaces rocky road?" },
       { id: "g3", label: "Show the margin per scoop" },
     ],
-    text: "Mint chip is up 12% on last summer, and the whole gain sits on weekends [1]. Rocky road is the one to retire — down 6% year on year, lowest margin per scoop of the classics, and it does not recover in any store [2].",
+    text: "Mint chip is up 12% on last summer, and the whole gain sits on weekends[1]. Rocky road is the one to retire — down 6% year on year, lowest margin per scoop of the classics, and it does not recover in any store[2].",
     timestamp: "14:32",
     tool: {
       args: '{ "flavours": ["mint-chip", "rocky-road"], "years": 3 }',
@@ -117,15 +124,21 @@ const SHIP_PRICE_CHANGE: ChatTurn[] = [
         { destructive: true, id: "discard", label: "Discard the change" },
       ],
       question: "This updates live prices in 14 stores. Apply now?",
+      replies: {
+        discard: "Discarded. Live prices stay as they were.",
+        pilot:
+          "Published to the two pilot stores. The other 12 keep the current prices.",
+        ship: "Published to all 14 stores.",
+      },
     },
     diff: {
       lines: [
-        { content: "  scoops:", kind: "context", number: 12 },
-        { content: "-   single: 3.90", kind: "removed", number: 13 },
-        { content: "+   single: 4.20", kind: "added", number: 13 },
-        { content: "    double: 6.40", kind: "context", number: 14 },
-        { content: "-   kids: 2.60", kind: "removed", number: 15 },
-        { content: "+   kids: 2.80", kind: "added", number: 15 },
+        { content: "scoops:", kind: "context", number: 12 },
+        { content: "  single: 3.90", kind: "removed", number: 13 },
+        { content: "  single: 4.20", kind: "added", number: 13 },
+        { content: "  double: 6.40", kind: "context", number: 14 },
+        { content: "  kids: 2.60", kind: "removed", number: 15 },
+        { content: "  kids: 2.80", kind: "added", number: 15 },
       ],
       title: "config/pricing.yaml",
     },
@@ -149,7 +162,6 @@ const SHIP_PRICE_CHANGE: ChatTurn[] = [
         {
           id: "t4",
           label: "Publish to stores",
-          note: "14 stores",
           status: "pending",
         },
       ],
@@ -244,7 +256,7 @@ export const SIMULATED_REPLY = {
     { id: "sim-g1", label: "Break it down by store" },
     { id: "sim-g2", label: "Compare with last summer" },
   ] satisfies AISuggestion[],
-  text: "Weekday afternoons are the soft spot: footfall holds but the average ticket drops about 18% after 3pm [1]. A two-scoop weekday offer is the cheapest lever you have before Q4.",
+  text: "Weekday afternoons are the soft spot: footfall holds but the average ticket drops about 18% after 3pm[1]. A two-scoop weekday offer is the cheapest lever you have before Q4.",
   tool: {
     args: '{ "week": 30, "stores": "all" }',
     name: "query_operations",
@@ -261,9 +273,9 @@ export const ATTACHABLE_FILES: AIPromptAttachment[] = [
 ];
 
 export const MODELS = [
-  { id: "opus-5", label: "Opus 5", note: "Best for planning" },
-  { id: "sonnet-5", label: "Sonnet 5", note: "Fast, everyday work" },
-  { id: "haiku-4-5", label: "Haiku 4.5", note: "Cheapest" },
+  { id: "opus-5-6", label: "Opus 5.6" },
+  { id: "sonnet-5-6", label: "Sonnet 5.6" },
+  { id: "haiku-5-5", label: "Haiku 5.5" },
 ] as const;
 
 export const CONTEXT_LIMIT = 200_000;

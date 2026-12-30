@@ -146,7 +146,7 @@ export default function GooeyFilterDemo() {
             <SmoothButton
               aria-expanded={isOpen}
               aria-label={isOpen ? "Close actions" : "Open actions"}
-              className="size-full text-brand-action-ink hover:bg-brand-action-ink/10"
+              className="size-full text-on-brand hover:bg-on-brand/10"
               onClick={() => setIsOpen((value) => !value)}
               onKeyDown={(event) => {
                 if (isOpen && event.key === "Escape") {
@@ -184,7 +184,7 @@ export default function GooeyFilterDemo() {
             >
               <SmoothButton
                 aria-label={label}
-                className="size-full text-brand-action-ink hover:bg-brand-action-ink/10"
+                className="size-full text-on-brand hover:bg-on-brand/10"
                 disabled={!isOpen}
                 onClick={dismiss}
                 onKeyDown={(event) => {
@@ -299,7 +299,7 @@ export default function GooeyFilterDemo() {
           className="pointer-events-none absolute inset-0"
         >
           <span
-            className="flex items-center justify-center text-brand-action-ink"
+            className="flex items-center justify-center text-on-brand"
             style={anchorStyle(HOST_SIZE, "46%")}
           >
             <Bell className="size-8" strokeWidth={1.75} />

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Keep the settings from the CodeRabbit dashboard for anything not set here.
+inheritance: true
+reviews:
+  auto_review:
+    enabled: true
+    # `main` is the default branch and is always reviewed. Reviewing `develop`
+    # too surfaces findings in the feature PR, not at release time.
+    base_branches:
+      - "^develop$"

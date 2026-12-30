@@ -67,9 +67,10 @@ describe("DashboardTemplate shell navigation", () => {
       within(sidebar).getByRole("button", { name: "Collapse sidebar" }),
     );
     expect(within(sidebar).queryByText("Workspace")).not.toBeInTheDocument();
+    // The palette stays reachable by pointer from the rail.
     expect(
-      within(sidebar).queryByRole("button", { name: "Search" }),
-    ).not.toBeInTheDocument();
+      within(sidebar).getByRole("button", { name: "Search" }),
+    ).toBeInTheDocument();
     expect(
       within(sidebar).queryByText("Revenue forecasts"),
     ).not.toBeInTheDocument();
