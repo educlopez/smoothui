@@ -149,13 +149,13 @@ export function PricingSimple() {
                 value={[isAnnual ? "annually" : "monthly"]}
               >
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-brand-action-ink dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
                   value="monthly"
                 >
                   Monthly
                 </ToggleGroupItem>
                 <ToggleGroupItem
-                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-brand-action-ink dark:data-pressed:bg-brand"
+                  className="w-24 rounded-full data-pressed:bg-brand data-pressed:text-on-brand dark:data-pressed:bg-brand"
                   value="annually"
                 >
                   Annually

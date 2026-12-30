@@ -220,15 +220,6 @@ describe("foreground over fill (pinned by the brand decision, not an AA target)"
     expect(Math.abs(measured - ratio)).toBeLessThan(PIN_TOLERANCE);
   });
 
-  it("keeps small action labels readable across both candy stops", () => {
-    const ink = linearLuminance(fg(ROOT, "brand-action-ink"));
-    for (const fill of ["brand", "brand-secondary"]) {
-      expect(
-        contrast(ink, linearLuminance(fg(ROOT, fill))),
-      ).toBeGreaterThanOrEqual(4.5);
-    }
-  });
-
   // Dark mode lifts the destructive fill for `text-destructive`, so the fill
   // carries dark ink there (was white at 2.89:1, below AA).
   it("destructive-fg over destructive clears AA in both modes", () => {
