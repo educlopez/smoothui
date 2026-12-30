@@ -179,6 +179,52 @@ describe("AgentCharacterPicker", () => {
     expect(screen.getByRole("radio", { name: "Mochi" })).toBeChecked();
   });
 
+  it("keeps an accepted reset when a later one is cancelled, and the focus", async () => {
+    let cancel = false;
+    const view = (size: number) => (
+      <form onReset={(event) => cancel && event.preventDefault()}>
+        <AgentCharacterPicker
+          defaultValue="mochi"
+          options={OPTIONS}
+          size={size}
+        />
+      </form>
+    );
+    const { container, rerender } = render(view(64));
+    const misty = screen.getByRole("radio", { name: "Misty" });
+    fireEvent.click(misty);
+    misty.focus();
+    container.querySelector("form")?.reset();
+    cancel = true;
+    await resetForm(container);
+    rerender(view(48));
+    expect(screen.getByRole("radio", { name: "Mochi" })).toBeChecked();
+    expect(misty).toHaveFocus();
+  });
+
+  it("follows a reset inside a shadow root", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const shadow = host.attachShadow({ mode: "open" });
+    const container = shadow.appendChild(document.createElement("div"));
+    const view = (size: number) => (
+      <form>
+        <AgentCharacterPicker
+          defaultValue="mochi"
+          options={OPTIONS}
+          size={size}
+        />
+      </form>
+    );
+    const { rerender } = render(view(64), { container });
+    const radio = (value: string) =>
+      container.querySelector(`[value="${value}"]`) as HTMLInputElement;
+    fireEvent.click(radio("misty"));
+    await resetForm(container);
+    rerender(view(48));
+    expect(radio("mochi").checked).toBe(true);
+    host.remove();
+  });
+
   it("submits with a form it sits outside of", () => {
     const { container } = render(
       <>

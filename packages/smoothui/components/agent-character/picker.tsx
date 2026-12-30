@@ -52,7 +52,7 @@ export const AgentCharacterPicker = ({
 }: AgentCharacterPickerProps) => {
   const fallbackName = useId();
   const [internal, setInternal] = useState<string | null>(defaultValue ?? null);
-  const [resets, setResets] = useState(0);
+  const [, setResets] = useState(0);
   const selected = value === undefined ? internal : value;
   const ref = useRef<HTMLFieldSetElement>(null);
   const latestDefault = useRef(defaultValue);
@@ -62,8 +62,8 @@ export const AgentCharacterPicker = ({
   }, [defaultValue]);
 
   useEffect(() => {
-    let timer = 0;
-    // Listening on the document covers a form that mounts after the picker.
+    // Listening on the root covers a form that mounts after the picker.
+    const root = ref.current?.getRootNode();
     const handleReset = (event: Event) => {
       const owner = ref.current?.form;
       if (!owner || event.target !== owner) {
@@ -71,20 +71,16 @@ export const AgentCharacterPicker = ({
       }
       // A task, not a microtask: on a real click, microtasks run between
       // listeners, before a later one has had the chance to cancel the reset.
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
+      setTimeout(() => {
         if (!event.defaultPrevented) {
           setInternal(latestDefault.current ?? null);
-          // The browser moved the radios on its own; new ones match the state.
+          // The browser moved the radios on its own; rendering puts them back.
           setResets((count) => count + 1);
         }
       });
     };
-    document.addEventListener("reset", handleReset, true);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("reset", handleReset, true);
-    };
+    root?.addEventListener("reset", handleReset, true);
+    return () => root?.removeEventListener("reset", handleReset, true);
   }, []);
 
   return (
@@ -109,7 +105,6 @@ export const AgentCharacterPicker = ({
             checked={selected === optionValue}
             className="absolute inset-0 size-full cursor-[inherit] appearance-none opacity-0"
             form={form}
-            key={resets}
             name={name ?? fallbackName}
             onChange={() => {
               setInternal(optionValue);
