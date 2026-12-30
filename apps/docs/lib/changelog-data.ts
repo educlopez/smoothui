@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 30, 2026",
     description:
+      "A soft gummy character for every AI agent, picked from its name, with four states and a picker for forms.",
+    href: "/docs/guides/changelog#agent-characters",
+    id: "agent-characters",
+    title: "Agent characters",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 30, 2026",
+    description:
       "Meet the maker of SmoothUI, find every blog post, and see an up-to-date list of other projects in the footer.",
     href: "/docs/guides/changelog#author-page-and-project-links",
     id: "author-page-and-project-links",

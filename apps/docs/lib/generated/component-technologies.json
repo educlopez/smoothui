@@ -1,6 +1,7 @@
 {
   "action-lift": ["motion"],
   "agent-avatar": [],
+  "agent-character": [],
   "ai-approval": ["motion"],
   "ai-artifact": ["motion"],
   "ai-branch": ["motion"],

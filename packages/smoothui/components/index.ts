@@ -14,6 +14,16 @@ export {
   default as ActionLift,
 } from "./action-lift";
 export { default as AgentAvatar } from "./agent-avatar";
+export {
+  AGENT_CHARACTER_ACCESSORIES,
+  AGENT_CHARACTER_BODIES,
+  AGENT_CHARACTER_PALETTES,
+  AgentCharacterPicker,
+  type AgentCharacterPickerProps,
+  type AgentCharacterProps,
+  default as AgentCharacter,
+  getAgentCharacter,
+} from "./agent-character";
 export { default as AiApproval } from "./ai-approval";
 export { default as AiArtifact } from "./ai-artifact";
 export { default as AiBranch } from "./ai-branch";

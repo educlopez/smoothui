@@ -1,0 +1,43 @@
+{
+  "name": "@repo/agent-character",
+  "description": "Soft gummy characters for AI agents, picked from a name and drawn in SVG.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/smoothui-utils": "workspace:*",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "ai",
+    "tags": [
+      "avatar",
+      "character",
+      "ai-agent",
+      "generative",
+      "svg",
+      "deterministic",
+      "picker",
+      "animated"
+    ],
+    "complexity": "moderate",
+    "animationType": "keyframes",
+    "useCases": [
+      "Give every AI agent a recognisable face from its name",
+      "Let people choose a character when they create an agent",
+      "Show whether an agent is thinking, speaking or asleep"
+    ],
+    "compositionHints": [
+      "Pass it to the avatar prop of ai-message",
+      "Place the picker under a name field in an agent form"
+    ],
+    "hasReducedMotion": true
+  }
+}

@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 
 import actionLift from "./covers/components/action-lift.webp";
 import agentAvatar from "./covers/components/agent-avatar.webp";
+import agentCharacter from "./covers/components/agent-character.webp";
 import aiApproval from "./covers/components/ai-approval.webp";
 import aiArtifact from "./covers/components/ai-artifact.webp";
 import aiBranch from "./covers/components/ai-branch.webp";
@@ -389,6 +390,7 @@ import wordRelay from "./covers/components/word-relay.webp";
 export const COMPONENT_SHOTS: Record<string, StaticImageData> = {
   "action-lift": actionLift,
   "agent-avatar": agentAvatar,
+  "agent-character": agentCharacter,
   "ai-approval": aiApproval,
   "ai-artifact": aiArtifact,
   "ai-branch": aiBranch,

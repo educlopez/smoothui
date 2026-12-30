@@ -1,0 +1,92 @@
+---
+title: Agent Character
+description: Soft gummy characters for AI agents. Each name gets its own body, colours and accessory, with eyes that follow the pointer.
+icon: Smile
+dependencies: ["motion"]
+installer: agent-character
+---
+
+## Features
+
+- The same name always gets the same character
+- 12 bodies, 10 palettes and 7 accessory options that combine freely
+- Idle, thinking, speaking and sleeping states
+- Drawn in SVG, sharp at any size, with a simpler version at 28px and below
+- A keyboard-ready picker for agent forms
+
+## Usage
+
+Pass the agent's name. It picks the body, the colours and the accessory.
+
+```tsx title="agent.tsx"
+"use client";
+
+import AgentCharacter from "@/components/smoothui/agent-character";
+
+export const Agent = ({ name, busy }: { name: string; busy: boolean }) => (
+  <AgentCharacter seed={name} size={96} state={busy ? "thinking" : "idle"} />
+);
+```
+
+Set any part yourself and the name still decides the rest.
+
+```tsx title="agent.tsx"
+<AgentCharacter accessory="wings" palette="violet" seed="Lila" />
+```
+
+### Picker
+
+`AgentCharacterPicker` is a radio group. It works controlled or uncontrolled, and submits with a form when it has a `name`.
+
+```tsx title="new-agent.tsx"
+"use client";
+
+import { AgentCharacterPicker } from "@/components/smoothui/agent-character";
+
+const characters = [
+  { label: "Mochi", value: "mochi", body: "pebble", palette: "coral", accessory: "none" },
+  { label: "Misty", value: "misty", body: "egg", palette: "ocean", accessory: "scarf" },
+] as const;
+
+export const CharacterField = () => (
+  <AgentCharacterPicker defaultValue="mochi" name="character" options={characters} />
+);
+```
+
+Use `getAgentCharacter(name)` when you need to store the result. The name "SmoothUI" is reserved for the SmoothUI cup, and no other name lands on it.
+
+### Long lists
+
+Turn motion off where many characters share the screen.
+
+```tsx title="agent-list.tsx"
+<AgentCharacter animated={false} seed={agent.name} size={24} />
+```
+
+## Accessibility
+
+### Reduced Motion
+
+With `prefers-reduced-motion`, breathing, blinking, accessories and gaze stop. The eyes and mouth still show the state.
+
+### Labelling
+
+The character is an image named after its `seed`. Pass `aria-label` to describe the state, or `aria-hidden` when the name is already written next to it.
+
+### Keyboard
+
+The picker uses native radio inputs: Tab enters the group and the arrow keys change the selection.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/agent-character/character.tsx"
+  name="AgentCharacterProps"
+/>
+
+### AgentCharacterPicker
+
+<AutoTypeTable
+  path="../../packages/smoothui/components/agent-character/picker.tsx"
+  name="AgentCharacterPickerProps"
+/>
