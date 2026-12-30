@@ -13,6 +13,7 @@ import { Hero } from "@docs/components/landing/hero";
 import { SkillsSection } from "@docs/components/landing/skills-section";
 import { SoundPreview } from "@docs/components/landing/sound-preview";
 import { WhatTheySay } from "@docs/components/landing/what-they-say";
+import { getProjects } from "@docs/lib/projects";
 import type { Metadata } from "next";
 import { type ReactNode, Suspense } from "react";
 
@@ -53,7 +54,9 @@ function SectionSkeleton({ minHeight = "400px" }: { minHeight?: string }) {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getProjects();
+
   return (
     <>
       <FaqSchema />
@@ -95,7 +98,7 @@ export default function Home() {
       <LandingBand>
         <FAQ />
       </LandingBand>
-      <Footer landing showOssBadge />
+      <Footer landing projects={projects} showOssBadge />
     </>
   );
 }
