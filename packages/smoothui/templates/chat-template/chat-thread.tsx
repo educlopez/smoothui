@@ -1,6 +1,8 @@
 "use client";
 
-import AIApproval from "@repo/smoothui/components/ai-approval";
+import AIApproval, {
+  type AIApprovalOption,
+} from "@repo/smoothui/components/ai-approval";
 import AIArtifact from "@repo/smoothui/components/ai-artifact";
 import AIContextMeter from "@repo/smoothui/components/ai-context-meter";
 import AIConversation from "@repo/smoothui/components/ai-conversation";
@@ -15,12 +17,16 @@ import AIReasoning from "@repo/smoothui/components/ai-reasoning";
 import AIResponse from "@repo/smoothui/components/ai-response";
 import AISources from "@repo/smoothui/components/ai-sources";
 import AISuggestions from "@repo/smoothui/components/ai-suggestions";
-import AITaskList from "@repo/smoothui/components/ai-task-list";
+import AITaskList, {
+  type AITask,
+} from "@repo/smoothui/components/ai-task-list";
 import AIToolCall from "@repo/smoothui/components/ai-tool-call";
+import type { DropdownMenuItemConfig } from "@repo/smoothui/components/dropdown-menu";
+import DropdownMenu from "@repo/smoothui/components/dropdown-menu";
 import SiriOrb from "@repo/smoothui/components/siri-orb";
 import SmoothButton from "@repo/smoothui/components/smooth-button";
 import { cn } from "@repo/smoothui-utils";
-import { ChevronDown, PanelLeftOpen, Paperclip } from "lucide-react";
+import { Check, ChevronDown, PanelLeftOpen, Paperclip } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ATTACHABLE_FILES,
@@ -49,17 +55,38 @@ export interface ChatThreadProps {
   className?: string;
   /** Opens the conversation list on narrow screens, where it has no column. */
   onOpenSidebar?: () => void;
+  /** The transcript belongs to the parent; the thread only asks to change it. */
+  onTurnsChange: (update: (turns: ChatTurn[]) => ChatTurn[]) => void;
   title: string;
   turns: ChatTurn[];
 }
 
+type AssistantTurn = Extract<ChatTurn, { from: "assistant" }>;
+
+const nextId = (turns: ChatTurn[]) => `live-${turns.length}`;
+
+/** The scripted reply as a finished turn, or the part shown before a stop. */
+const replyTurn = (turns: ChatTurn[], partial?: string): AssistantTurn => ({
+  from: "assistant",
+  id: nextId(turns),
+  reasoning: SIMULATED_REPLY.reasoning,
+  text: partial ?? SIMULATED_REPLY.text,
+  timestamp: formatClock(new Date()),
+  tool: { ...SIMULATED_REPLY.tool },
+  ...(partial === undefined
+    ? { suggestions: [...SIMULATED_REPLY.suggestions] }
+    : {}),
+  citations: [...SIMULATED_REPLY.citations],
+  sources: [...SIMULATED_REPLY.sources],
+});
+
 export const ChatThread = ({
   className,
   onOpenSidebar,
+  onTurnsChange,
   title,
   turns,
 }: ChatThreadProps) => {
-  const [localTurns, setLocalTurns] = useState<ChatTurn[]>([]);
   const [phase, setPhase] = useState<LivePhase>("idle");
   const [streamed, setStreamed] = useState("");
   const [draftAttachments, setDraftAttachments] = useState<
@@ -75,7 +102,24 @@ export const ChatThread = ({
     timers.current = [];
   }, []);
 
-  useEffect(() => clearTimers, [clearTimers]);
+  // Leaving mid-answer lets it finish in the background, so coming back shows a
+  // reply instead of a question nobody answered.
+  const live = useRef({ onTurnsChange, phase });
+  useEffect(() => {
+    live.current = { onTurnsChange, phase };
+  });
+  useEffect(
+    () => () => {
+      clearTimers();
+      if (live.current.phase !== "idle") {
+        live.current.onTurnsChange((current) => [
+          ...current,
+          replyTurn(current),
+        ]);
+      }
+    },
+    [clearTimers],
+  );
 
   useEffect(() => {
     if (phase !== "streaming") {
@@ -89,19 +133,9 @@ export const ChatThread = ({
       if (index >= words.length) {
         clearInterval(interval);
         setPhase("idle");
-        setLocalTurns((current) => [
+        live.current.onTurnsChange((current) => [
           ...current,
-          {
-            citations: [...SIMULATED_REPLY.citations],
-            from: "assistant",
-            id: `live-a-${current.length}`,
-            reasoning: SIMULATED_REPLY.reasoning,
-            sources: [...SIMULATED_REPLY.sources],
-            suggestions: [...SIMULATED_REPLY.suggestions],
-            text: SIMULATED_REPLY.text,
-            timestamp: formatClock(new Date()),
-            tool: { ...SIMULATED_REPLY.tool },
-          },
+          replyTurn(current),
         ]);
         setStreamed("");
       }
@@ -109,44 +143,68 @@ export const ChatThread = ({
     return () => clearInterval(interval);
   }, [phase]);
 
-  const send = (value: string) => {
-    const draft = value.trim();
-    if (!draft || phase !== "idle") {
-      return;
-    }
-
+  const answer = () => {
     clearTimers();
-    const attachments = draftAttachments;
-    setDraftAttachments([]);
-    setLocalTurns((current) => [
-      ...current,
-      {
-        attachments: attachments.length > 0 ? attachments : undefined,
-        from: "user",
-        id: `live-u-${current.length}`,
-        text: draft,
-        timestamp: formatClock(new Date()),
-      },
-    ]);
     setPhase("thinking");
     // Stand-ins for a request's stages. No model runs here.
     timers.current.push(setTimeout(() => setPhase("tool"), THINK_MS));
     timers.current.push(setTimeout(() => setPhase("streaming"), TOOL_MS));
   };
 
+  const send = (value: string) => {
+    const draft = value.trim();
+    if (!draft || phase !== "idle") {
+      return;
+    }
+
+    const attachments = draftAttachments;
+    setDraftAttachments([]);
+    onTurnsChange((current) => [
+      ...current,
+      {
+        attachments: attachments.length > 0 ? attachments : undefined,
+        from: "user",
+        id: nextId(current),
+        text: draft,
+        timestamp: formatClock(new Date()),
+      },
+    ]);
+    answer();
+  };
+
+  /** Drops the answer and asks again. */
+  const retry = (id: string) => {
+    onTurnsChange((current) => current.filter((turn) => turn.id !== id));
+    answer();
+  };
+
+  /** Records the choice in the transcript, with the assistant's answer to it. */
+  const decide = (turn: AssistantTurn, option: AIApprovalOption) =>
+    onTurnsChange((current) => [
+      ...current.map((item) =>
+        item.id === turn.id ? { ...turn, decision: option.id } : item,
+      ),
+      {
+        from: "assistant",
+        id: nextId(current),
+        text: turn.approval?.replies[option.id] ?? "Done.",
+        timestamp: formatClock(new Date()),
+      },
+    ]);
+
   const stop = () => {
     clearTimers();
+    // What was already on screen stays in the transcript.
+    if (streamed) {
+      onTurnsChange((current) => [...current, replyTurn(current, streamed)]);
+    }
     setPhase("idle");
     setStreamed("");
   };
 
-  // Memoised because the token breakdown below depends on it; a fresh array each
-  // render would make that memo pointless.
-  const allTurns = useMemo(
-    () => [...turns, ...localTurns],
-    [turns, localTurns],
-  );
   const isBusy = phase !== "idle";
+  const previousTurn = turns.at(-2);
+  const lastTurn = turns.at(-1);
   const state: AIState = phase === "streaming" ? "streaming" : "thinking";
   // Derived from what is actually on screen, so an empty chat reads as empty
   // instead of inheriting a fixture's 67k. A fixed number here was a lie the
@@ -155,7 +213,7 @@ export const ChatThread = ({
     // Everything the model would actually have been sent, not just the prose:
     // a reasoning trace and an artifact's source are the bulk of a real turn.
     const transcript =
-      allTurns.reduce((total, turn) => {
+      turns.reduce((total, turn) => {
         if (turn.from === "user") {
           return total + turn.text.length;
         }
@@ -171,7 +229,7 @@ export const ChatThread = ({
           ) ?? 0)
         );
       }, 0) / CHARS_PER_TOKEN;
-    const retrieved = allTurns.reduce(
+    const retrieved = turns.reduce(
       (total, turn) =>
         total +
         (turn.from === "assistant" && turn.sources
@@ -193,7 +251,7 @@ export const ChatThread = ({
         ? [{ label: "Retrieved files", tokens: retrieved }]
         : []),
     ];
-  }, [allTurns, streamed]);
+  }, [turns, streamed]);
 
   const used = breakdown.reduce((total, item) => total + item.tokens, 0);
 
@@ -226,27 +284,44 @@ export const ChatThread = ({
 
       <AIConversation
         className="min-h-40 flex-1 px-4"
-        contentKey={`${allTurns.length}-${streamed.length}-${phase}`}
+        contentKey={`${turns.length}-${streamed.length}-${phase}`}
       >
         {/* `px-2`, not decoration: the scroller clips at its padding box, and the
               orb avatar sat flush against that edge — its glow extends past its
               own 26px box, so the left of it was being shaved off. */}
         <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col gap-5 px-2 py-5">
-          {allTurns.length === 0 && (
+          {turns.length === 0 && (
             <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
               <SiriOrb size="64px" state="idle" />
               <p className="text-muted-foreground text-sm">
                 Ask about sales, stores or staffing.
               </p>
               <AISuggestions
+                className="[&_ul]:justify-center"
                 onSelect={(suggestion) => send(suggestion.label)}
                 suggestions={STARTER_SUGGESTIONS}
               />
             </div>
           )}
 
-          {allTurns.map((turn) => (
-            <ChatTurnView key={turn.id} onSuggestion={send} turn={turn} />
+          {turns.map((turn) => (
+            <ChatTurnView
+              key={turn.id}
+              onDecide={decide}
+              // Only the last answer, and only one given here: replaying a
+              // finished transcript has nothing to retry against.
+              onRetry={
+                !isBusy &&
+                turn.id === lastTurn?.id &&
+                turn.id.startsWith("live-") &&
+                turn.text !== undefined &&
+                previousTurn?.from === "user"
+                  ? retry
+                  : undefined
+              }
+              onSuggestion={send}
+              turn={turn}
+            />
           ))}
 
           {isBusy && (
@@ -330,9 +405,13 @@ export const ChatThread = ({
  * components slot in as one more branch here.
  */
 const ChatTurnView = ({
+  onDecide,
+  onRetry,
   onSuggestion,
   turn,
 }: {
+  onDecide: (turn: AssistantTurn, option: AIApprovalOption) => void;
+  onRetry?: (id: string) => void;
   onSuggestion: (value: string) => void;
   turn: ChatTurn;
 }) => {
@@ -367,9 +446,7 @@ const ChatTurnView = ({
         bubble={false}
         copyText={turn.text}
         from="assistant"
-        onRetry={() => {
-          // A replayed transcript has nothing to retry against.
-        }}
+        onRetry={onRetry ? () => onRetry(turn.id) : undefined}
         onVote={() => {
           // Demo only — no telemetry leaves the page.
         }}
@@ -393,7 +470,10 @@ const ChatTurnView = ({
           ) : null}
 
           {turn.tasks ? (
-            <AITaskList label={turn.tasks.label} tasks={turn.tasks.tasks} />
+            <AITaskList
+              label={turn.tasks.label}
+              tasks={settleTasks(turn.tasks.tasks, turn)}
+            />
           ) : null}
 
           {turn.diff ? (
@@ -421,16 +501,17 @@ const ChatTurnView = ({
 
       {turn.approval ? (
         <AIApproval
-          onDecide={() => {
-            // Demo only.
-          }}
+          className="sm:ml-9 sm:w-auto"
+          onDecide={(option) => onDecide(turn, option)}
           options={turn.approval.options}
           question={turn.approval.question}
+          resolvedId={turn.decision}
         />
       ) : null}
 
       {turn.suggestions ? (
         <AISuggestions
+          className="sm:pl-9"
           label="Follow-ups"
           onSelect={(suggestion) => onSuggestion(suggestion.label)}
           suggestions={turn.suggestions}
@@ -438,6 +519,22 @@ const ChatTurnView = ({
       ) : null}
     </div>
   );
+};
+
+/** A decision finishes the plan. Discarding it leaves the last step undone. */
+const settleTasks = (tasks: AITask[], turn: AssistantTurn): AITask[] => {
+  const option = turn.approval?.options.find(
+    (item) => item.id === turn.decision,
+  );
+  if (!option) {
+    return tasks;
+  }
+  return tasks.map((task) => {
+    const isOpen =
+      task.status === "running" ||
+      (task.status === "pending" && !option.destructive);
+    return isOpen ? { ...task, status: "done" as const } : task;
+  });
 };
 
 const KIB = 1024;
@@ -452,12 +549,6 @@ const formatBytes = (size?: number) => {
     : `${Math.round(size / KIB)} KB`;
 };
 
-/**
- * Model picker for the composer.
- *
- * Small enough to keep local: the template should not drag a popover library in
- * for one menu, and the pattern is the same one the sidebar's account menu uses.
- */
 const ModelPicker = ({
   onSelect,
   value,
@@ -465,76 +556,31 @@ const ModelPicker = ({
   onSelect: (label: string) => void;
   value: string;
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-    const onPointerDown = (event: PointerEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isOpen]);
+  const items: DropdownMenuItemConfig[] = MODELS.map((option) => ({
+    icon:
+      option.label === value ? (
+        <Check aria-label="Selected" size={16} />
+      ) : (
+        <span aria-hidden="true" className="block size-4" />
+      ),
+    key: option.id,
+    label: option.label,
+    onSelect: () => onSelect(option.label),
+  }));
 
   return (
-    <div className="relative" ref={containerRef}>
+    <DropdownMenu align="start" items={items}>
       <SmoothButton
-        aria-expanded={isOpen}
-        aria-haspopup="menu"
-        className="h-auto gap-1 px-2 py-1.5 font-normal text-muted-foreground text-xs"
-        onClick={() => setIsOpen((open) => !open)}
+        aria-label={`Model: ${value}`}
+        className="font-normal text-muted-foreground"
+        size="xs"
         type="button"
         variant="ghost"
       >
         {value}
         <ChevronDown aria-hidden="true" size={12} />
       </SmoothButton>
-
-      {isOpen ? (
-        <div
-          className="absolute bottom-full left-0 z-10 mb-2 w-52 overflow-hidden rounded-xl border border-border/60 bg-background p-1 shadow-black/10 shadow-lg"
-          role="menu"
-        >
-          {MODELS.map((option) => (
-            <SmoothButton
-              className={cn(
-                "h-auto w-full flex-col items-start rounded-lg px-2 py-1.5 font-normal",
-                option.label === value
-                  ? "text-foreground"
-                  : "text-muted-foreground",
-              )}
-              key={option.id}
-              onClick={() => {
-                onSelect(option.label);
-                setIsOpen(false);
-              }}
-              role="menuitem"
-              type="button"
-              variant="ghost"
-            >
-              <span className="text-sm">{option.label}</span>
-              <span className="text-muted-foreground text-xs">
-                {option.note}
-              </span>
-            </SmoothButton>
-          ))}
-        </div>
-      ) : null}
-    </div>
+    </DropdownMenu>
   );
 };
 
