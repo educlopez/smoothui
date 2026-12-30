@@ -73,6 +73,9 @@ const watch = (element: HTMLElement) => {
     document.documentElement.addEventListener("pointerleave", handleLeave);
   }
   watchers.set(element, { x: 0, y: 0 });
+  if (pointer) {
+    wake();
+  }
   return () => {
     watchers.delete(element);
     element.style.removeProperty("--agent-gaze-x");

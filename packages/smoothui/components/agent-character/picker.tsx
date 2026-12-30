@@ -1,7 +1,13 @@
 "use client";
 
 import { cn } from "@repo/smoothui-utils";
-import { type ComponentPropsWithoutRef, useId, useState } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import AgentCharacter from "./character";
 import type { AgentCharacterConfig } from "./characters";
 
@@ -35,6 +41,7 @@ export type AgentCharacterPickerProps = Omit<
 export const AgentCharacterPicker = ({
   className,
   defaultValue,
+  form,
   label = "Character",
   name,
   onValueChange,
@@ -46,6 +53,16 @@ export const AgentCharacterPicker = ({
   const fallbackName = useId();
   const [internal, setInternal] = useState<string | null>(defaultValue ?? null);
   const selected = value === undefined ? internal : value;
+  const ref = useRef<HTMLFieldSetElement>(null);
+
+  // A form reset restores the native radios, so the state has to follow.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `form` changes which form owns the fieldset
+  useEffect(() => {
+    const owner = ref.current?.form;
+    const handleReset = () => setInternal(defaultValue ?? null);
+    owner?.addEventListener("reset", handleReset);
+    return () => owner?.removeEventListener("reset", handleReset);
+  }, [defaultValue, form]);
 
   return (
     <fieldset
@@ -54,6 +71,8 @@ export const AgentCharacterPicker = ({
         className,
       )}
       data-slot="agent-character-picker"
+      form={form}
+      ref={ref}
       {...props}
     >
       <legend className="sr-only">{label}</legend>
@@ -66,6 +85,7 @@ export const AgentCharacterPicker = ({
             aria-label={optionLabel}
             checked={selected === optionValue}
             className="absolute inset-0 size-full cursor-[inherit] appearance-none opacity-0"
+            form={form}
             name={name ?? fallbackName}
             onChange={() => {
               setInternal(optionValue);

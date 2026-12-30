@@ -99,12 +99,15 @@ const STATES: AgentCharacterState[] = [
 
 const toOptions = (values: readonly string[]) =>
   values.map((value) => ({
-    label: value.charAt(0).toUpperCase() + value.slice(1).replace("-", " "),
+    label:
+      value === "smoothui"
+        ? "SmoothUI"
+        : value.charAt(0).toUpperCase() + value.slice(1).replace("-", " "),
     value,
   }));
 
-const BODY_OPTIONS = toOptions(AGENT_CHARACTER_BODIES);
-const PALETTE_OPTIONS = toOptions(AGENT_CHARACTER_PALETTES);
+const BODY_OPTIONS = toOptions(["smoothui", ...AGENT_CHARACTER_BODIES]);
+const PALETTE_OPTIONS = toOptions(["smoothui", ...AGENT_CHARACTER_PALETTES]);
 const ACCESSORY_OPTIONS = toOptions(AGENT_CHARACTER_ACCESSORIES);
 const STATE_OPTIONS = toOptions(STATES);
 
@@ -183,12 +186,13 @@ const AgentCharacterDemo = () => {
           value={look.palette}
         />
         <DemoOptionSelect
+          disabled={look.body === "smoothui"}
           label="Accessory"
           onValueChange={(value) =>
             customize({ accessory: value as AgentCharacterAccessory })
           }
           options={ACCESSORY_OPTIONS}
-          value={look.accessory}
+          value={look.body === "smoothui" ? "none" : look.accessory}
         />
       </DemoOptionsPanel>
     </div>

@@ -30,13 +30,13 @@ ${part("tail")} { transform-origin: 66% 69%; }
 ${part("straw")} { transform-origin: 59% 25%; }
 ${part("look")} { transform: translate(var(--agent-gaze-x, 0%), var(--agent-gaze-y, 0%)); }
 ${part("asleep")}, ${part("mouth")} { opacity: 0; }
-${part("awake")}, ${part("asleep")}, ${part("mouth")}, ${part("glow")} { transition: opacity 0.2s ${ENTER}; }
 ${state("thinking", "look")} { transform: translate(0%, -5%); }
 ${state("speaking", "mouth")}, ${state("sleeping", "asleep")} { opacity: 1; }
 ${state("sleeping", "awake")} { opacity: 0; }
 ${state("sleeping", "glow")} { opacity: 0.45; }
 ${state("sleeping", "look")} { transform: translate(0%, 2.5%); }
 @media (prefers-reduced-motion: no-preference) {
+${ROOT}[data-motion="on"] :is([data-part="awake"], [data-part="asleep"], [data-part="mouth"], [data-part="glow"]) { transition: opacity 0.2s ${ENTER}; }
 ${ROOT}[data-motion="on"] [data-part] { animation-delay: var(--agent-phase, 0s); will-change: transform; }
 ${ROOT}[data-motion="on"] [data-part="pop"][data-changed] { animation: agent-pop 0.4s ${ENTER}; }
 ${ROOT}[data-motion="on"] [data-part="squash"] { animation: agent-breathe 3.6s ${MOVE} var(--agent-phase, 0s) infinite; }

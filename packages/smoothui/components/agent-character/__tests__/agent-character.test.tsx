@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { render } from "../../../test-utils/render";
@@ -102,6 +102,42 @@ describe("AgentCharacterPicker", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
     expect(onValueChange).toHaveBeenCalledWith("misty");
     expect(screen.getByRole("radio", { name: "Misty" })).toBeChecked();
+  });
+
+  it("returns to the default when its form resets", () => {
+    const { container, rerender } = render(
+      <form>
+        <AgentCharacterPicker defaultValue="mochi" options={OPTIONS} />
+      </form>,
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
+    act(() => container.querySelector("form")?.reset());
+    rerender(
+      <form>
+        <AgentCharacterPicker
+          defaultValue="mochi"
+          options={OPTIONS}
+          size={48}
+        />
+      </form>,
+    );
+    expect(screen.getByRole("radio", { name: "Mochi" })).toBeChecked();
+  });
+
+  it("submits with a form it sits outside of", () => {
+    const { container } = render(
+      <>
+        <form id="agent" />
+        <AgentCharacterPicker
+          defaultValue="misty"
+          form="agent"
+          name="character"
+          options={OPTIONS}
+        />
+      </>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    expect(new FormData(form).get("character")).toBe("misty");
   });
 
   it("follows a controlled value", () => {
