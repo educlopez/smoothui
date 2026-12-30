@@ -1,5 +1,26 @@
 # Changelog
 
+## [4.10.0](https://github.com/educlopez/smoothui/compare/v4.9.0...v4.10.0) (2026-12-30)
+
+
+### Features
+
+* **agent-character:** add gummy characters for AI agents ([ea1ab0d](https://github.com/educlopez/smoothui/commit/ea1ab0d7528f1f9de2173a74db87856818c4ad93))
+* promote the author page to main ([ea5ac15](https://github.com/educlopez/smoothui/commit/ea5ac156c3f959e124a2b26fafdf8dd90cb8729e))
+
+
+### Bug Fixes
+
+* **agent-character:** follow form resets, form ids and reduced motion ([6bd6543](https://github.com/educlopez/smoothui/commit/6bd6543227af7cd07e88d1c194160bfa17b3030d))
+* **agent-character:** honour resets cancelled after a real click ([275fc03](https://github.com/educlopez/smoothui/commit/275fc03b1035f8535edfb358ffc7dc0dc24ac875))
+* **agent-character:** keep the selection when a form reset is cancelled ([1699d03](https://github.com/educlopez/smoothui/commit/1699d03a71c0d057483f84a9ec5a92d08cc0490d))
+* **agent-character:** reset the picker to the latest default of its current form ([de02cb1](https://github.com/educlopez/smoothui/commit/de02cb12581eec2e5e1a8217004e06b1d62e911f))
+* **agent-character:** simplify how the picker follows form resets ([f25c392](https://github.com/educlopez/smoothui/commit/f25c3928ac1902ed4fcb20acd039542d0048bf15))
+* **site:** bound the footer project list to five seconds ([3311f41](https://github.com/educlopez/smoothui/commit/3311f411fcd9f75f6ffeaa6234e3b757cfed4ea1))
+* **social-hover-card:** fit the card to the space below its wrapper ([ad5fe8c](https://github.com/educlopez/smoothui/commit/ad5fe8c674b994d76f8cf36ac435d258b259229a))
+* **social-hover-card:** keep the card inside short viewports ([06a0cf4](https://github.com/educlopez/smoothui/commit/06a0cf44146fa6e03563d5dea63e826a85dc945b))
+* **social-hover-card:** keep the card inside short viewports ([fd6d932](https://github.com/educlopez/smoothui/commit/fd6d932fc137e1c8c7d2569b4dc1275e9a59bffd))
+
 ## [4.9.0](https://github.com/educlopez/smoothui/compare/v4.8.0...v4.9.0) (2026-12-30)
 
 
