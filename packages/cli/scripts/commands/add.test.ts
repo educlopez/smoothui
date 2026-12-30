@@ -76,9 +76,18 @@ const tree = (
   component,
 });
 
+const setTerminal = (isTTY: boolean) => {
+  Object.defineProperty(process.stdin, "isTTY", {
+    configurable: true,
+    value: isTTY,
+  });
+};
+const originalTerminal = process.stdin.isTTY;
+
 describe("add command", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    setTerminal(true);
     vi.spyOn(console, "log").mockImplementation(() => undefined);
     mocks.detectConfig.mockReturnValue({
       alias: "@",
@@ -92,7 +101,65 @@ describe("add command", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    setTerminal(originalTerminal);
   });
+
+  it("installs without asking with --yes, even without a terminal", async () => {
+    setTerminal(false);
+    const dialog = item("dialog");
+    mocks.resolveTree.mockResolvedValue(tree(dialog));
+
+    await add(["dialog"], { yes: true });
+
+    expect(mocks.confirm).not.toHaveBeenCalled();
+    expect(mocks.writeComponent).toHaveBeenCalledTimes(1);
+    expect(mocks.success).toHaveBeenCalled();
+  });
+
+  it("keeps existing files with --yes unless --force is set", async () => {
+    mocks.resolveTree.mockResolvedValue(tree(item("dialog")));
+    mocks.writeComponent.mockImplementation(
+      async (
+        _item: RegistryItem,
+        _config: unknown,
+        overwriteAll: boolean,
+        promptOverwrite: (name: string) => Promise<string>,
+      ) => {
+        const action = overwriteAll
+          ? "overwrite"
+          : await promptOverwrite("index.tsx");
+        return action === "skip"
+          ? { skipped: ["index.tsx"], written: [] }
+          : { skipped: [], written: ["index.tsx"] };
+      },
+    );
+
+    await add(["dialog"], { yes: true });
+    expect(mocks.select).not.toHaveBeenCalled();
+    expect(mocks.done).toHaveBeenCalledWith(
+      "Skipped: index.tsx (already exists, use --force to overwrite)",
+    );
+
+    await add(["dialog"], { force: true, yes: true });
+    expect(mocks.done).toHaveBeenCalledWith("Written: components/ui/index.tsx");
+  });
+
+  it.each([
+    [["dialog"], {}, "--yes"],
+    [["dialog"], { force: true }, "--yes"],
+    [[], { yes: true }, "Name them"],
+  ])(
+    "fails before doing anything when nobody can answer (%j, %j)",
+    async (names, options, message) => {
+      setTerminal(false);
+
+      await expect(add(names, options)).rejects.toThrow(message);
+
+      expect(mocks.resolveTree).not.toHaveBeenCalled();
+      expect(mocks.getAvailableComponents).not.toHaveBeenCalled();
+      expect(mocks.writeComponent).not.toHaveBeenCalled();
+    },
+  );
 
   it("stops cleanly when the interactive picker is cancelled", async () => {
     mocks.getAvailableComponents.mockResolvedValue(["dialog"]);
