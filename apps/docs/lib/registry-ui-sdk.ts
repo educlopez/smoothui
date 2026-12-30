@@ -1,4 +1,8 @@
-import { getAllPackageNameMapping, getPackage } from "./package";
+import {
+  getAllPackageNameMapping,
+  getPackage,
+  isLibFilePackage,
+} from "./package";
 import { UI_SDK_REGISTRY_STYLE } from "./registry-style";
 
 type Item = Awaited<ReturnType<typeof getPackage>>;
@@ -44,7 +48,7 @@ export async function createUiSdkRegistry() {
 
   async function resolve(
     name: string,
-    ancestors: readonly string[] = []
+    ancestors: readonly string[] = [],
   ): Promise<SdkResolution> {
     const packageName = mapping.get(name);
     if (!packageName || ancestors.includes(name)) {
@@ -91,13 +95,17 @@ export async function createUiSdkRegistry() {
     };
   }
 
-  return { names: [...mapping.keys()].sort(), resolve };
+  return {
+    isListed: (name: string) => !isLibFilePackage(mapping.get(name) ?? ""),
+    names: [...mapping.keys()].sort(),
+    resolve,
+  };
 }
 
 export async function getUiSdkCatalogue() {
-  const { names, resolve } = await createUiSdkRegistry();
+  const { isListed, names, resolve } = await createUiSdkRegistry();
   const entries = await Promise.all(
-    names.map(async (name) => {
+    names.filter(isListed).map(async (name) => {
       const result = await resolve(name);
       return result.status === "unavailable"
         ? { name, ...result }
@@ -107,7 +115,7 @@ export async function getUiSdkCatalogue() {
             title: result.item.title,
             type: result.item.type,
           };
-    })
+    }),
   );
   return {
     coverage: { edition: UI_SDK_REGISTRY_STYLE, items: entries },
@@ -117,7 +125,7 @@ export async function getUiSdkCatalogue() {
       items: entries.flatMap((entry) =>
         entry.status === "unavailable"
           ? []
-          : [{ name: entry.name, title: entry.title, type: entry.type }]
+          : [{ name: entry.name, title: entry.title, type: entry.type }],
       ),
       name: "smoothui-sdk",
     },
