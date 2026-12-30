@@ -24,10 +24,11 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: "Dec 30, 2026",
-    description: "Meet the maker of SmoothUI and find every blog post.",
-    href: "/docs/guides/changelog#author-page",
-    id: "author-page",
-    title: "Author page",
+    description:
+      "Meet the maker of SmoothUI, find every blog post, and see an up-to-date list of other projects in the footer.",
+    href: "/docs/guides/changelog#author-page-and-project-links",
+    id: "author-page-and-project-links",
+    title: "Author page and project links",
     version: "December 2026",
   },
   {

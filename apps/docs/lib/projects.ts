@@ -11,6 +11,7 @@ export interface Project {
 
 const SOURCE = "https://educalvolopez.com/projects.json";
 const SELF = "https://smoothui.dev";
+const TIMEOUT_MS = 5000;
 
 /** Used when the list cannot be read. A copy from 2026-12-30. */
 export const FALLBACK_PROJECTS: Project[] = [
@@ -89,7 +90,6 @@ const isProject = (value: unknown): value is Project => {
 async function load(): Promise<Project[]> {
   const response = await fetch(SOURCE, {
     next: { revalidate: 86_400 },
-    signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) {
     throw new Error(`projects.json answered ${response.status}`);
@@ -104,11 +104,26 @@ async function load(): Promise<Project[]> {
   return projects;
 }
 
-/** Every project but this one. Never throws: the footer always has a list. */
+/**
+ * Every project but this one. Never throws: the footer always has a list.
+ *
+ * The time limit is a timer, not a fetch `signal`: Next drops the signal when
+ * it refreshes stale data, so a stalled source would hold the page.
+ */
 export async function getProjects(): Promise<Project[]> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new Error("projects.json took too long")),
+      TIMEOUT_MS,
+    );
+  });
   try {
-    return (await load()).filter(({ url }) => originOf(url) !== SELF);
+    const projects = await Promise.race([load(), timeout]);
+    return projects.filter(({ url }) => originOf(url) !== SELF);
   } catch {
     return FALLBACK_PROJECTS;
+  } finally {
+    clearTimeout(timer);
   }
 }
