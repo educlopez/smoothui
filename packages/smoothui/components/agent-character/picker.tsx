@@ -52,29 +52,40 @@ export const AgentCharacterPicker = ({
 }: AgentCharacterPickerProps) => {
   const fallbackName = useId();
   const [internal, setInternal] = useState<string | null>(defaultValue ?? null);
+  const [resets, setResets] = useState(0);
   const selected = value === undefined ? internal : value;
   const ref = useRef<HTMLFieldSetElement>(null);
+  const latestDefault = useRef(defaultValue);
 
-  // A form reset restores the native radios, so the state has to follow.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `form` changes which form owns the fieldset
   useEffect(() => {
-    const owner = ref.current?.form;
+    latestDefault.current = defaultValue;
+  }, [defaultValue]);
+
+  useEffect(() => {
     let timer = 0;
-    // A task, not a microtask: on a real click, microtasks run between
-    // listeners, before a later one has had the chance to cancel the reset.
+    // Listening on the document covers a form that mounts after the picker.
     const handleReset = (event: Event) => {
+      const owner = ref.current?.form;
+      if (!owner || event.target !== owner) {
+        return;
+      }
+      // A task, not a microtask: on a real click, microtasks run between
+      // listeners, before a later one has had the chance to cancel the reset.
+      window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         if (!event.defaultPrevented) {
-          setInternal(defaultValue ?? null);
+          setInternal(latestDefault.current ?? null);
+          // The browser moved the radios on its own; new ones match the state.
+          setResets((count) => count + 1);
         }
       });
     };
-    owner?.addEventListener("reset", handleReset);
+    document.addEventListener("reset", handleReset, true);
     return () => {
       window.clearTimeout(timer);
-      owner?.removeEventListener("reset", handleReset);
+      document.removeEventListener("reset", handleReset, true);
     };
-  }, [defaultValue, form]);
+  }, []);
 
   return (
     <fieldset
@@ -98,6 +109,7 @@ export const AgentCharacterPicker = ({
             checked={selected === optionValue}
             className="absolute inset-0 size-full cursor-[inherit] appearance-none opacity-0"
             form={form}
+            key={resets}
             name={name ?? fallbackName}
             onChange={() => {
               setInternal(optionValue);

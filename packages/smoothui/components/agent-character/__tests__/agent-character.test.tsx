@@ -141,6 +141,44 @@ describe("AgentCharacterPicker", () => {
     expect(screen.getByRole("radio", { name: "Misty" })).toBeChecked();
   });
 
+  it("resets to the latest default, in the state and in the form data", async () => {
+    const view = (defaultValue: string) => (
+      <form>
+        <AgentCharacterPicker
+          defaultValue={defaultValue}
+          name="character"
+          options={OPTIONS}
+        />
+      </form>
+    );
+    const { container, rerender } = render(view("mochi"));
+    fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
+    rerender(view("misty"));
+    await resetForm(container);
+    const form = container.querySelector("form") as HTMLFormElement;
+    expect(screen.getByRole("radio", { name: "Misty" })).toBeChecked();
+    expect(new FormData(form).get("character")).toBe("misty");
+  });
+
+  it("follows a form that mounts after the picker", async () => {
+    const view = (withForm: boolean) => (
+      <>
+        <AgentCharacterPicker
+          defaultValue="mochi"
+          form="agent"
+          options={OPTIONS}
+        />
+        {withForm ? <form id="agent" /> : null}
+      </>
+    );
+    const { container, rerender } = render(view(false));
+    rerender(view(true));
+    fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
+    await resetForm(container);
+    rerender(view(true));
+    expect(screen.getByRole("radio", { name: "Mochi" })).toBeChecked();
+  });
+
   it("submits with a form it sits outside of", () => {
     const { container } = render(
       <>
