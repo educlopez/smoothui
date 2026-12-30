@@ -75,7 +75,14 @@ describe("ChatTemplate transcript", () => {
             group: "Today",
             id: "new-1",
             title: "Existing",
-            turns: [{ from: "user", id: "old", text: "Already here" }],
+            turns: [
+              {
+                from: "user",
+                id: "old",
+                text: "Already here",
+                timestamp: "09:00",
+              },
+            ],
           },
         ]}
       />,
