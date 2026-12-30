@@ -5,7 +5,7 @@
 export const PRIMITIVE_COUNT = 47;
 
 /** Documented components, one per page under /docs/components. */
-export const COMPONENT_COUNT = 352;
+export const COMPONENT_COUNT = 353;
 
 /** Charts, one per page under /docs/charts. */
 export const CHART_COUNT = 29;

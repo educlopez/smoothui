@@ -121,19 +121,20 @@ const useCardPosition = (
   isOpen: boolean,
   placement: SocialHoverCardPlacement,
 ) => {
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  // The card hangs from the wrapper, which can be taller than the trigger.
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const [resolvedPlacement, setResolvedPlacement] = useState<"bottom" | "top">(
     placement === "top" ? "top" : "bottom",
   );
   const [maxHeight, setMaxHeight] = useState<number>();
 
   useLayoutEffect(() => {
-    const trigger = triggerRef.current;
-    if (!(isOpen && trigger)) {
+    const wrapper = wrapperRef.current;
+    if (!(isOpen && wrapper)) {
       return;
     }
     const position = () => {
-      const rect = trigger.getBoundingClientRect();
+      const rect = wrapper.getBoundingClientRect();
       const below = window.innerHeight - rect.bottom;
       const above = rect.top;
       const top =
@@ -151,7 +152,7 @@ const useCardPosition = (
     };
   }, [isOpen, placement]);
 
-  return { maxHeight, resolvedPlacement, triggerRef };
+  return { maxHeight, resolvedPlacement, wrapperRef };
 };
 
 const SocialHoverCard = ({
@@ -169,7 +170,7 @@ const SocialHoverCard = ({
   const [isOpen, setIsOpen] = useState(false);
   const [openedVia, setOpenedVia] = useState<"focus" | "hover">("hover");
   const [isHoverDevice, setIsHoverDevice] = useState(false);
-  const { maxHeight, resolvedPlacement, triggerRef } = useCardPosition(
+  const { maxHeight, resolvedPlacement, wrapperRef } = useCardPosition(
     isOpen,
     placement,
   );
@@ -177,7 +178,7 @@ const SocialHoverCard = ({
     following ?? false,
   );
 
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const openTimeoutRef = useRef<number | undefined>(undefined);
   const closeTimeoutRef = useRef<number | undefined>(undefined);
 

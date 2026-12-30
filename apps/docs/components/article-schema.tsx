@@ -1,16 +1,7 @@
+import { authorSchema } from "@docs/lib/author";
 import { blogCoverImage } from "@docs/lib/blog-cover";
 
 const BASE_URL = "https://smoothui.dev";
-
-// Every post is written by the same person. Frontmatter carries a short
-// display name ("Eduardo Calvo"); the schema uses the full name and a URL so
-// search engines can tie the posts to one author entity.
-const AUTHOR = {
-  "@type": "Person",
-  name: "Eduardo Calvo López",
-  sameAs: ["https://twitter.com/educalvolpz", "https://github.com/educlopez"],
-  url: "https://educalvolopez.com",
-} as const;
 
 interface ArticleSchemaProps {
   date: string;
@@ -31,7 +22,7 @@ export function ArticleSchema({
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    author: AUTHOR,
+    author: authorSchema,
     dateModified: dateModified ?? date,
     datePublished: date,
     description,

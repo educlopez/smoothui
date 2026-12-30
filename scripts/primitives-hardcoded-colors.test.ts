@@ -43,6 +43,10 @@ const LIBRARY_ALLOWLIST: Record<string, string> = {
     "Third-party brand wordmark SVGs preserving official brand colours",
   "components/agent-avatar/index.tsx":
     "2D canvas dark backdrop fill for generative pixel-avatar renderer",
+  "components/agent-character/characters.ts":
+    "Illustrated character palettes: artwork that must look the same in both themes",
+  "components/agent-character/parts.tsx":
+    "Illustrated character highlights and SmoothUI cup relief, part of the same artwork",
 
   // Dark scrim overlays on top of photography/video where white ink is required in all themes
   "components/apple-invites/index.tsx":

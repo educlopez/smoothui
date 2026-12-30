@@ -64,6 +64,74 @@ test("dashboard artwork and implementation keep both docs route aliases", () => 
   assert.equal(result.unit, "observe");
 });
 
+test("a new docs page samples the build without narrowing unit tests", () => {
+  const result = plan([
+    "apps/docs/app/author/eduardo-calvo-lopez/page.tsx",
+    "apps/docs/app/sitemap.ts",
+    "apps/docs/components/landing/footer.tsx",
+    "apps/docs/content/docs/guides/changelog.mdx",
+    "apps/docs/lib/author.ts",
+    "apps/docs/public/author/eduardo-calvo-lopez.webp",
+  ]);
+  assert.equal(result.docs, "sample");
+  assert.equal(result.unit, "full");
+  assert.deepEqual(result.slugs, ["changelog"]);
+});
+
+test("a browser spec does not widen the build it ships with", () => {
+  const spec = "tests/browser/seo-growth.spec.ts";
+  assert.equal(plan([spec, "apps/docs/app/blog/page.tsx"]).docs, "sample");
+  assert.equal(plan([spec]).docs, "skip");
+  assert.equal(plan(["tests/browser/helpers.ts"]).docs, "full");
+});
+
+test("new components and blocks are prerendered in the sample", () => {
+  const result = plan([
+    "packages/smoothui/components/index.ts",
+    "packages/smoothui/components/not-yet-mapped/index.tsx",
+    "packages/smoothui/blocks/faqs/faq-4/index.tsx",
+    "packages/smoothui/blocks/faqs/index.ts",
+    "packages/smoothui/templates/chat-template/index.tsx",
+  ]);
+  assert.equal(result.docs, "sample");
+  assert.equal(result.unit, "full");
+  assert.deepEqual(result.slugs, [
+    "chat",
+    "chat-template",
+    "faq-4",
+    "faqs",
+    "not-yet-mapped",
+  ]);
+});
+
+test("a category index page is sampled by its directory name", () => {
+  const result = plan(["apps/docs/content/docs/guides/index.mdx"]);
+  assert.equal(result.docs, "sample");
+  assert.deepEqual(result.slugs, ["guides"]);
+});
+
+test("registry, config and shared library inputs build every docs page", () => {
+  for (const file of [
+    "apps/docs/app/layout.tsx",
+    "apps/docs/app/r/[name]/route.ts",
+    "apps/docs/app/smoothui.css",
+    "apps/docs/lib/ci-static-params.ts",
+    "apps/docs/lib/package.ts",
+    "apps/docs/lib/registry-tokens.ts",
+    "apps/docs/lib/source.ts",
+    "apps/docs/next.config.ts",
+    "apps/docs/scripts/verify-registry.mts",
+    "packages/data/index.ts",
+    "packages/shadcn-ui/components/ui/button.tsx",
+    "packages/smoothui/blocks/index.ts",
+    "packages/smoothui/blocks/shared/logo-marquee.tsx",
+    "packages/smoothui/lib/animation.ts",
+  ]) {
+    const result = plan([file, "apps/docs/app/blog/page.tsx"]);
+    assert.equal(result.docs, "full", file);
+  }
+});
+
 test("cross-cutting inputs keep full coverage", () => {
   for (const file of [
     "apps/docs/app/global.css",
@@ -78,9 +146,40 @@ test("cross-cutting inputs keep full coverage", () => {
   assert.equal(plan(["pnpm-lock.yaml"]).cli, "run");
 });
 
-test("release, nightly, manual, integration pushes and ci:full are always full", () => {
+test("PRs to main are planned from their own diff", () => {
+  const options = { baseRef: "main" };
+  const text = plan(["apps/docs/content/blog/new-post.mdx"], options);
+  assert.equal(text.docs, "sample");
+  assert.equal(text.cli, "skip");
+  assert.deepEqual(text.slugs, ["new-post"]);
+  assert.equal(plan(["pnpm-lock.yaml"], options).docs, "full");
+});
+
+test("generated release PRs only verify what they publish", () => {
+  const release = (name) =>
+    plan(
+      [
+        ".release-please-manifest.json",
+        `packages/${name}/CHANGELOG.md`,
+        `packages/${name}/package.json`,
+      ],
+      {
+        baseRef: "main",
+        versionBump: (file) => file.endsWith("/package.json"),
+      },
+    );
+  const library = release("smoothui");
+  assert.deepEqual(
+    [library.docs, library.cli, library.unit],
+    ["skip", "skip", "skip"],
+  );
+  const cli = release("cli");
+  assert.deepEqual([cli.docs, cli.cli, cli.unit], ["skip", "run", "skip"]);
+});
+
+test("nightly, manual, integration pushes and ci:full are always full", () => {
   for (const options of [
-    { baseRef: "main" },
+    { baseRef: "release" },
     { event: "schedule" },
     { event: "workflow_dispatch" },
     { event: "push" },
@@ -132,7 +231,8 @@ test("production and non-integration builds return the original complete params"
   for (const env of [
     {},
     { ...sampleEnv, VERCEL: "1" },
-    { ...sampleEnv, GITHUB_BASE_REF: "main" },
+    { ...sampleEnv, GITHUB_BASE_REF: "release" },
+    { ...sampleEnv, GITHUB_EVENT_NAME: "push" },
     { ...sampleEnv, SMOOTHUI_CI_PRERENDER: "full" },
   ]) {
     assert.equal(
@@ -149,7 +249,7 @@ test("only sampled Actions PR builds can delegate type checking", () => {
   for (const env of [
     { ...optedIn, VERCEL: "1" },
     { ...optedIn, GITHUB_ACTIONS: "false" },
-    { ...optedIn, GITHUB_BASE_REF: "main" },
+    { ...optedIn, GITHUB_BASE_REF: "release" },
     { ...optedIn, GITHUB_EVENT_NAME: "workflow_dispatch" },
     { ...optedIn, SMOOTHUI_CI_PRERENDER: "full" },
   ]) {

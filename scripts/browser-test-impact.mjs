@@ -8,7 +8,15 @@ export const internalDocs = [
   /^docs\/contributing\/media-provenance\/[^/]+\.(?:json|md|txt)$/,
 ];
 
+// Release PRs are generated: they only touch these and a manifest version.
+export const releaseNotes = [
+  ".release-please-manifest.json",
+  "packages/cli/CHANGELOG.md",
+  "packages/smoothui/CHANGELOG.md",
+];
+
 export const unrelatedPaths = [
+  ...releaseNotes,
   "AGENTS.md",
   "CONTRIBUTING.md",
   "README.md",
@@ -44,6 +52,28 @@ export const dashboardPaths = [
 
 export const impactRules = [
   {
+    // Changelog entries are written twice: in the guide and in the popover.
+    paths: [
+      "apps/docs/content/docs/guides/",
+      "apps/docs/lib/changelog-data.ts",
+    ],
+    specs: [
+      "tests/browser/design-accessibility.spec.ts",
+      "tests/browser/docs-index-layout.spec.ts",
+      "tests/browser/seo-growth.spec.ts",
+    ],
+  },
+  {
+    paths: ["apps/docs/content/blog/"],
+    specs: [
+      "tests/browser/blog-cover-artwork.spec.ts",
+      "tests/browser/design-accessibility.spec.ts",
+      "tests/browser/docs-index-layout.spec.ts",
+      "tests/browser/generated-demo-media.spec.ts",
+      "tests/browser/seo-growth.spec.ts",
+    ],
+  },
+  {
     paths: dashboardPaths,
     specs: [
       "tests/browser/dashboard-template.spec.ts",
@@ -54,8 +84,6 @@ export const impactRules = [
     "cite-deck",
     "flow-hint",
     "phase-ledger",
-    "pocket-cards",
-    "ratio-frame",
     "soft-dock",
     "spectral-pass",
     "transfer-dial",
@@ -66,7 +94,6 @@ export const impactRules = [
     "bow-slider",
     "folder-cascade",
     "hinged-photo",
-    "liquid-grip",
     "notched-option",
     "ripple-mesh",
     "route-matrix",
@@ -77,26 +104,22 @@ export const impactRules = [
     "invoice-pleat",
     "measure-lens",
     "photo-reflow",
-    "pixel-cascade",
-    "stretch-stepper",
   ]),
   ...componentGroup("bencho-week-and-seats", ["seat-sightline", "week-rail"]),
   ...componentGroup("generated-demo-media", [
     "animated-avatar-group",
     "animated-list",
-    "social-hover-card",
   ]),
-  ...componentGroup("legacy-priority", [
-    "orbital-image-wheel",
-    "perspective-text-3d",
-    "wallet-card",
-  ]),
+  ...componentGroup("legacy-priority", ["perspective-text-3d"]),
   ...componentGroup("sector-and-cinder", [
     "cinder-card",
     "dust-away",
     "sector-scan",
   ]),
-  component("backplate-composer", ["backplate-composer"]),
+  component("backplate-composer", [
+    "backplate-composer",
+    "mobile-interactions",
+  ]),
   component("barcode-scan", ["barcode-scan", "landing-playground"]),
   component("detent-dial", ["bencho-next-ten", "detent-dial-orbit"]),
   component("dialog", ["interactive-components", "landing-playground"]),
@@ -106,13 +129,37 @@ export const impactRules = [
     ["interactive-components"],
     ["apps/docs/examples/genie-popover.tsx"],
   ),
-  component("field-passport", ["field-passport"]),
+  component("field-passport", ["field-passport", "landing-playground"]),
   component("number-flow", [
     "installer-copy",
     "landing-playground",
     "number-flow-proportions",
     "sounds",
   ]),
-  component("scrollable-card-stack", ["stack-landscapes", "stack-pagination"]),
+  component("scrollable-card-stack", [
+    "mobile-interactions",
+    "stack-landscapes",
+    "stack-pagination",
+  ]),
   component("word-relay", ["word-relay"]),
+  component("pocket-cards", ["bencho-next-ten", "mobile-interactions"]),
+  component("ratio-frame", ["bencho-next-ten", "mobile-interactions"]),
+  component("liquid-grip", ["bencho-seventh", "custom-interactions"]),
+  component("pixel-cascade", [
+    "bencho-sixth",
+    "custom-interactions",
+    "design-accessibility",
+  ]),
+  component("stretch-stepper", ["bencho-sixth", "custom-interactions"]),
+  component("social-hover-card", [
+    "custom-interactions",
+    "generated-demo-media",
+    "mobile-interactions",
+  ]),
+  component("orbital-image-wheel", ["custom-interactions", "legacy-priority"]),
+  component("wallet-card", [
+    "generated-demo-media",
+    "legacy-priority",
+    "mobile-interactions",
+  ]),
 ];

@@ -8,6 +8,7 @@ import {
   unrelatedPaths,
 } from "./browser-test-impact.mjs";
 
+const fullShards = 4;
 const browserDir = "tests/browser";
 const specName = /^[a-z0-9-]+\.spec\.ts$/;
 
@@ -22,13 +23,49 @@ const matches = (file, path) =>
 
 const fullPlan = (reason) => ({ mode: "full", reason, specs: [] });
 
-export const selectSpecs = ({ files, knownSpecs }) => {
+export const isIntegrationPR = ({ baseRef, event }) =>
+  event === "pull_request" && (baseRef === "develop" || baseRef === "main");
+
+// True only when `version` is the single difference in a package manifest.
+export const isVersionBump = (file, cwd) => {
+  if (!file.endsWith("/package.json")) {
+    return false;
+  }
+  try {
+    const [before, after] = ["HEAD^1", "HEAD"].map((ref) =>
+      JSON.parse(
+        execFileSync("git", ["show", `${ref}:${file}`], {
+          cwd,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "ignore"],
+        }),
+      ),
+    );
+    return (
+      before.version !== after.version &&
+      JSON.stringify({ ...before, version: after.version }) ===
+        JSON.stringify(after)
+    );
+  } catch {
+    return false;
+  }
+};
+
+export const selectSpecs = ({
+  files,
+  knownSpecs,
+  versionBump = isVersionBump,
+}) => {
   const available = new Set(knownSpecs);
   const selected = new Set();
 
   for (const file of files) {
     if (available.has(file)) {
       selected.add(file);
+      continue;
+    }
+
+    if (versionBump(file)) {
       continue;
     }
 
@@ -87,13 +124,13 @@ export const planBrowserRuns = ({
   event,
   forceFull,
   selection = "affected",
-  shardFull = false,
   timedTrial = false,
   readDiff = changedFiles,
   knownSpecs,
+  versionBump,
 }) => {
-  const integrationPR = event === "pull_request" && baseRef === "develop";
-  let proposed = fullPlan("Not a pull request to develop");
+  const integrationPR = isIntegrationPR({ baseRef, event });
+  let proposed = fullPlan("Not a pull request to develop or main");
   const allowSelection = selection === "affected" || selection === "observe";
   if (integrationPR) {
     if (!allowSelection) {
@@ -102,7 +139,11 @@ export const planBrowserRuns = ({
       proposed = fullPlan("ci:full label");
     } else {
       try {
-        proposed = selectSpecs({ files: readDiff(), knownSpecs });
+        proposed = selectSpecs({
+          files: readDiff(),
+          knownSpecs,
+          versionBump,
+        });
       } catch {
         proposed = fullPlan("Could not read the PR merge diff");
       }
@@ -116,8 +157,8 @@ export const planBrowserRuns = ({
   const shardCount =
     actual.mode === "full" &&
     ((timedTrial && event === "workflow_dispatch") ||
-      (shardFull && integrationPR && !forceFull && allowSelection))
-      ? 2
+      (integrationPR && !forceFull && allowSelection))
+      ? fullShards
       : 1;
   return {
     actual,
@@ -150,7 +191,6 @@ const main = () => {
     forceFull: process.env.CI_FULL === "true",
     knownSpecs: readSpecs(),
     selection: process.env.BROWSER_TEST_SELECTION || undefined,
-    shardFull: process.env.BROWSER_FULL_SHARDS === "2",
     timedTrial: process.env.BROWSER_TIMED_TRIAL === "true",
   });
   const lines = [

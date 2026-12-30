@@ -956,6 +956,21 @@ export const recipes = new Map([
     "wave-shift",
     { ...click(/^Switch coastline$/), mode: "example", poster: 0 },
   ],
+  [
+    "agent-character",
+    {
+      kind: "click",
+      ms: 4200,
+      name: "Lila",
+      role: "radio",
+      thenClicks: [
+        { delay: 750, name: "Misty", role: "radio" },
+        { delay: 750, name: "Crumb", role: "radio" },
+        { delay: 750, name: "SmoothUI", role: "radio" },
+      ],
+      zoom: 0.72,
+    },
+  ],
   ["ai-orb-face", { ...click(/^Play agent turn$/), ms: 3900, poster: 0 }],
   ["pagination", click(/^Go to next page$/)],
   ["button-copy", click(/^Copy install command$/i)],
