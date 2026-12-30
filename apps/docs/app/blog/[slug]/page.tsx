@@ -3,6 +3,7 @@ import { blogHeadings } from "@docs/components/brand-mdx";
 import { PostCover } from "@docs/components/post-cover";
 import { RelatedPosts } from "@docs/components/related-posts";
 import { ShareButtons } from "@docs/components/share-buttons";
+import { author } from "@docs/lib/author";
 import { blogSource, formatDate, getReadingTime } from "@docs/lib/blog-source";
 import { sampleStaticParams } from "@docs/lib/ci-static-params";
 import { createMetadata } from "@docs/lib/metadata";
@@ -105,9 +106,13 @@ export default async function BlogPostPage({ params }: PageProps) {
                     src="/examples/portraits/edu-calvo.webp"
                     width={32}
                   />
-                  <span className="font-medium text-foreground">
+                  <Link
+                    className="focus-ring state-transition rounded-sm font-medium text-foreground outline-none hover:text-brand-ink"
+                    href={author.path}
+                    rel="author"
+                  >
                     {post.data.author as string}
-                  </span>
+                  </Link>
                 </div>
               ) : null}
               <span>·</span>
