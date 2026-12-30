@@ -35,9 +35,14 @@ import {
   Search,
   SearchX,
 } from "lucide-react";
-import { type FormEvent, useMemo, useState } from "react";
 import {
-  CUSTOMERS,
+  type Dispatch,
+  type FormEvent,
+  type SetStateAction,
+  useMemo,
+  useState,
+} from "react";
+import {
   type Customer,
   type CustomerStatus,
   formatCurrency,
@@ -87,8 +92,15 @@ const compare = (a: Customer, b: Customer, key: SortKey) => {
   return a.company.localeCompare(b.company);
 };
 
-export const CustomersScreen = () => {
-  const [customers, setCustomers] = useState<Customer[]>(CUSTOMERS);
+export interface CustomersScreenProps {
+  customers: Customer[];
+  onCustomersChange: Dispatch<SetStateAction<Customer[]>>;
+}
+
+export const CustomersScreen = ({
+  customers,
+  onCustomersChange,
+}: CustomersScreenProps) => {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<string>("all");
   const [plan, setPlan] = useState<string>("all");
@@ -128,6 +140,8 @@ export const CustomersScreen = () => {
     currentPage * PAGE_SIZE,
   );
 
+  // Rows hidden by a filter stay out of the count and out of the export.
+  const selectedCount = filtered.filter((row) => selected.has(row.id)).length;
   const pageIds = rows.map((row) => row.id);
   const selectedOnPage = pageIds.filter((id) => selected.has(id)).length;
   const allOnPage = rows.length > 0 && selectedOnPage === rows.length;
@@ -173,7 +187,7 @@ export const CustomersScreen = () => {
   };
 
   const cancel = (customer: Customer) => {
-    setCustomers((current) =>
+    onCustomersChange((current) =>
       current.map((row) =>
         row.id === customer.id ? { ...row, mrr: 0, status: "canceled" } : row,
       ),
@@ -222,7 +236,7 @@ export const CustomersScreen = () => {
   ];
 
   const addCustomer = (customer: Customer) => {
-    setCustomers((current) => [customer, ...current]);
+    onCustomersChange((current) => [customer, ...current]);
     setIsAddOpen(false);
     setSort({ direction: "descending", key: "joined" });
     resetPage();
@@ -329,16 +343,16 @@ export const CustomersScreen = () => {
           </Count>
         </div>
 
-        {selected.size > 0 ? (
+        {selectedCount > 0 ? (
           <div className="flex items-center gap-3 border-border border-b bg-primary px-4 py-2 text-primary-foreground text-sm">
             <span aria-live="polite" className="font-medium">
-              {selected.size} selected
+              {selectedCount} selected
             </span>
             <SmoothButton
               className="ml-auto"
               onClick={() =>
                 toast.success("Export ready", {
-                  description: `${selected.size} customers in customers.csv.`,
+                  description: `${selectedCount} ${selectedCount === 1 ? "customer" : "customers"} in customers.csv.`,
                 })
               }
               size="sm"

@@ -267,8 +267,8 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
                       </span>
                     </span>
                     <p className="min-w-0 flex-1 text-sm">
-                      <span className="font-medium">{item.who}</span>{" "}
-                      <span className="text-muted-foreground">
+                      <span className="block font-medium">{item.who}</span>
+                      <span className="block text-pretty text-muted-foreground">
                         {item.detail}
                       </span>
                     </p>
