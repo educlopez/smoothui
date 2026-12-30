@@ -1,3 +1,4 @@
+import { authorSchema } from "@docs/lib/author";
 import { COMPONENT_COUNT } from "@docs/lib/generated/counts";
 
 export const smoothUISchema = {
@@ -7,11 +8,7 @@ export const smoothUISchema = {
       "@id": "https://smoothui.dev/#organization",
       "@type": "Organization",
       description: `Beautiful animated React components with smooth Motion and GSAP animations. Drop-in shadcn/ui compatible, fully customizable. ${COMPONENT_COUNT} free components with Tailwind CSS for modern UIs.`,
-      founder: {
-        "@type": "Person",
-        name: "Eduardo Calvo",
-        sameAs: ["https://twitter.com/educalvolpz"],
-      },
+      founder: authorSchema,
       logo: {
         "@type": "ImageObject",
         url: "https://smoothui.dev/logo-smoothui.svg",

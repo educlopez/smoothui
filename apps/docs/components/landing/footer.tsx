@@ -9,6 +9,7 @@ import { ReactLogo } from "@docs/components/landing/logos/react-logo";
 import { ShadcnLogo } from "@docs/components/landing/logos/shadcn-logo";
 import { TailwindLogo } from "@docs/components/landing/logos/tailwind-logo";
 import { MascotCompanion } from "@docs/components/mascot-companion";
+import { author } from "@docs/lib/author";
 import { FALLBACK_PROJECTS, type Project } from "@docs/lib/projects";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import Image from "next/image";
@@ -412,14 +413,12 @@ export function FooterBody({
       >
         <p className="text-muted-foreground text-sm">
           &copy; {new Date().getFullYear()} SmoothUI. Built by{" "}
-          <a
+          <Link
             className="text-foreground underline underline-offset-4 transition-colors hover:decoration-brand"
-            href="https://x.com/educalvolpz"
-            rel="noopener noreferrer"
-            target="_blank"
+            href={author.path}
           >
             Eduardo Calvo
-          </a>
+          </Link>
           .
         </p>
 
