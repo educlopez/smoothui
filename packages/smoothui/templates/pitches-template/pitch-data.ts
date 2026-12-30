@@ -53,7 +53,8 @@ export interface Pitch {
   /** The opening picture. Without one, the row shows the author. */
   cover?: string;
   id: string;
-  messages: PitchMessage[];
+  /** Oldest first. The first one is the pitch itself, so there is always one. */
+  messages: [PitchMessage, ...PitchMessage[]];
   /** Newest first: the list sorts by this, and undo puts a row back by it. */
   order: number;
   status: PitchStatus;

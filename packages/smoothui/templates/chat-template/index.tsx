@@ -45,17 +45,26 @@ export interface ChatTemplateProps {
  */
 const ChatTemplate = ({
   className,
-  conversations: initialConversations = CONVERSATIONS,
+  conversations: providedConversations = CONVERSATIONS,
   defaultConversationId,
   onOpenSettings,
   onSignOut,
 }: ChatTemplateProps) => {
   // Transcripts live here, not in the thread, so what was sent is still there
-  // after visiting another conversation.
-  const [conversations, setConversations] = useState(initialConversations);
+  // after visiting another conversation. Only the chats written in are kept:
+  // the rest come straight from the prop, so late or refreshed data shows up.
+  const [written, setWritten] = useState<ChatConversation[]>([]);
+  const conversations = [
+    ...written.filter(
+      ({ id }) => !providedConversations.some((provided) => provided.id === id),
+    ),
+    ...providedConversations.map(
+      (provided) => written.find(({ id }) => id === provided.id) ?? provided,
+    ),
+  ];
   const newChats = useRef(0);
   const [activeId, setActiveId] = useState(
-    defaultConversationId ?? initialConversations[0]?.id ?? "new-0",
+    defaultConversationId ?? providedConversations[0]?.id ?? "new-0",
   );
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   // Narrow screens have no column for the list, so it arrives as a drawer.
@@ -98,13 +107,19 @@ const ChatTemplate = ({
   };
 
   const setTurns = (id: string, update: (turns: ChatTurn[]) => ChatTurn[]) =>
-    setConversations((current) => {
+    setWritten((current) => {
       if (current.some((conversation) => conversation.id === id)) {
         return current.map((conversation) =>
           conversation.id === id
             ? { ...conversation, turns: update(conversation.turns) }
             : conversation,
         );
+      }
+      const provided = providedConversations.find(
+        (conversation) => conversation.id === id,
+      );
+      if (provided) {
+        return [...current, { ...provided, turns: update(provided.turns) }];
       }
       const turns = update([]);
       return turns.length === 0

@@ -780,7 +780,7 @@ export const NO_FILTERS: JobFilters = {
 };
 
 /** The last thing somebody said, skipping timeline events. */
-export const latestMessage = (thread: Job): JobMessage =>
+export const latestMessage = (thread: Job): JobMessage | undefined =>
   thread.messages.filter((message) => message.from !== "event").at(-1) ??
   thread.messages[0];
 

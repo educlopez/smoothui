@@ -314,15 +314,15 @@ export const JobList = ({
                             />
                           ) : null}
                           <span className="ml-auto shrink-0 text-muted-foreground text-xs tabular-nums">
-                            {latest.time.replace("Today, ", "")}
+                            {latest?.time.replace("Today, ", "")}
                           </span>
                         </span>
                         <span className="mt-0.5 flex items-center gap-1.5 text-muted-foreground text-sm">
                           <span className="min-w-0 flex-1 truncate">
-                            {latest.from === "shop" ? "You: " : null}
-                            {latest.text}
+                            {latest?.from === "shop" ? "You: " : null}
+                            {latest?.text}
                           </span>
-                          {latest.attachments?.length ? (
+                          {latest?.attachments?.length ? (
                             <Paperclip
                               aria-label="Has attachment"
                               className="shrink-0"

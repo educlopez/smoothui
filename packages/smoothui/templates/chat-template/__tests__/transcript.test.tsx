@@ -53,6 +53,19 @@ describe("ChatTemplate transcript", () => {
     expect(transcript()).toHaveTextContent(REPLY);
   });
 
+  it("shows conversations that arrive after mounting", async () => {
+    const user = setup();
+    const { rerender } = render(<ChatTemplate conversations={[]} />);
+    await ask(user, "Sent before loading");
+    await answer();
+    rerender(<ChatTemplate />);
+
+    expect(
+      screen.getByRole("button", { name: "Stage the price change" }),
+    ).toBeInTheDocument();
+    expect(transcript()).toHaveTextContent("Sent before loading");
+  });
+
   it("finishes an answer left half way", async () => {
     const user = setup();
     render(<ChatTemplate />);

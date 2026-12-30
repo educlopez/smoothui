@@ -91,7 +91,10 @@ export interface WorkshopTemplateProps {
   className?: string;
   /** Which job is open first. Defaults to the most urgent one. */
   defaultJobId?: string;
-  /** Swap in your own jobs. The shape is `Job`. */
+  /**
+   * Swap in your own jobs. The shape is `Job`. Read once, on mount: change the
+   * template's `key` to load another set.
+   */
   jobs?: Job[];
   /** Called when a job is opened. */
   onOpenJob?: (id: string) => void;

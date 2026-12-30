@@ -63,7 +63,10 @@ export interface PitchesTemplateProps {
   onOpenPitch?: (id: string) => void;
   /** Called with every reply and every new message. */
   onSend?: (message: PitchOutgoing) => void;
-  /** Swap in your own pitches. The shape is `Pitch`. */
+  /**
+   * Swap in your own pitches. The shape is `Pitch`. Read once, on mount: change
+   * the template's `key` to load another set.
+   */
   pitches?: Pitch[];
 }
 

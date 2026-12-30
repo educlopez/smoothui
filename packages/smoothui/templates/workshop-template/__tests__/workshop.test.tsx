@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { render, screen, within } from "../../../test-utils/render";
 import WorkshopTemplate from "..";
+import { JOBS } from "../workshop-data";
 
 vi.mock("motion/react", async (load) =>
   (await import("./motion-mock")).mockMotion(load as never),
@@ -33,6 +34,13 @@ describe("WorkshopTemplate", () => {
       "linh-nguyen",
       "ren-okada",
     ]);
+  });
+
+  it("lists and opens a job without messages", async () => {
+    const user = userEvent.setup();
+    render(<WorkshopTemplate jobs={[{ ...JOBS[0], messages: [] }]} />);
+    await user.click(row(new RegExp(JOBS[0].name)));
+    expect(pane()).toBeInTheDocument();
   });
 
   it("keeps a thread unread until it is answered", async () => {
