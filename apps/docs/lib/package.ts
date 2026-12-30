@@ -18,7 +18,10 @@ import { collectUsedTokens, TOKENS_ITEM_NAME } from "./registry-tokens";
 // Regex patterns for detecting imports (hoisted for performance)
 const SHADCN_IMPORT_REGEX = /@\/components\/ui\/([a-z-]+)/g;
 const RELATIVE_IMPORT_REGEX = /from\s+["']\.\.\/([a-z-]+)["']/g;
-const SMOOTHUI_IMPORT_REGEX = /@\/components\/smoothui\/([a-z0-9-]+)/g;
+const SMOOTHUI_IMPORT_REGEX =
+  /@\/components\/smoothui\/(lib\/[a-z0-9-]+|[a-z0-9-]+)/g;
+const SIBLING_FROM_REGEX = /from\s+["']\.\/([a-z0-9-]+)["']/g;
+const TS_EXTENSION_REGEX = /\.ts$/;
 const SMOOTHUI_DATA_IMPORT_REGEX = /@\/lib\/smoothui-data/;
 
 // Workspace import specifiers must be rewritten to the paths where the
@@ -86,6 +89,100 @@ const rewriteWorkspaceImports = (content: string): string => {
     rewritten = rewritten.replace(pattern, replacement);
   }
   return rewritten;
+};
+
+/** Shared hooks that install beside the lib helpers. */
+const LIB_HOOK_FILES = [
+  "use-fluid-hover.ts",
+  "use-hover-capable.ts",
+  "use-outside-press.ts",
+] as const;
+
+/** Registry name prefix of the items that carry one lib file each. */
+const LIB_FILE_ITEM_PREFIX = "lib-";
+const LIB_FILE_PACKAGE_PREFIX = `smoothui/lib/${LIB_FILE_ITEM_PREFIX}`;
+
+/**
+ * One-file lib items exist to be pulled in as dependencies. The public
+ * listings leave them out so they do not bury the components.
+ */
+export const isLibFilePackage = (packageName: string): boolean =>
+  packageName.startsWith(LIB_FILE_PACKAGE_PREFIX);
+
+const smoothuiRoot = () =>
+  join(process.cwd(), "..", "..", "packages", "smoothui");
+
+/**
+ * Virtual package names, one per shared lib file. A component depends on the
+ * files it imports instead of installing the whole `lib` folder.
+ */
+const getLibFilePackageNames = async (): Promise<string[]> => {
+  const entries = await readdir(join(smoothuiRoot(), "lib"), {
+    withFileTypes: true,
+  });
+  return [
+    ...entries
+      .filter((entry) => entry.isFile() && TS_EXTENSION_REGEX.test(entry.name))
+      .map((entry) => entry.name),
+    ...LIB_HOOK_FILES,
+  ].map(
+    (file) =>
+      `${LIB_FILE_PACKAGE_PREFIX}${file.replace(TS_EXTENSION_REGEX, "")}`,
+  );
+};
+
+/** `lib/springs` (import path) → `lib-springs` (registry item). */
+const importedItemName = (importPath: string): string =>
+  importPath.startsWith("lib/")
+    ? `${LIB_FILE_ITEM_PREFIX}${importPath.slice("lib/".length)}`
+    : importPath;
+
+const getLibFileItem = async (
+  packageName: string,
+  style?: string | null,
+): Promise<RegistryItem> => {
+  const itemName = packageName.slice("smoothui/lib/".length);
+  const file = `${itemName.slice(LIB_FILE_ITEM_PREFIX.length)}.ts`;
+  const isHook = (LIB_HOOK_FILES as readonly string[]).includes(file);
+  const [source, manifest] = await Promise.all([
+    readFile(join(smoothuiRoot(), isHook ? "hooks" : "lib", file), "utf-8"),
+    readFile(join(smoothuiRoot(), "lib", "package.json"), "utf-8"),
+  ]);
+  // Siblings are separate items here, so they are imported by alias.
+  const content = rewriteWorkspaceImports(source).replace(
+    SIBLING_FROM_REGEX,
+    'from "@/components/smoothui/lib/$1"',
+  );
+  const registryDependencies = new Set<string>();
+  for (const [, importPath] of content.matchAll(SMOOTHUI_IMPORT_REGEX)) {
+    registryDependencies.add(
+      registryDependencyUrl(importedItemName(importPath), style),
+    );
+  }
+  if (collectUsedTokens(content).length > 0) {
+    registryDependencies.add(registryDependencyUrl(TOKENS_ITEM_NAME, style));
+  }
+
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    author: "Eduardo Calvo <edu@smoothui.dev>",
+    dependencies: Object.keys(JSON.parse(manifest).dependencies ?? {}).filter(
+      (dep) => content.includes(`from "${dep}`),
+    ),
+    description: `Shared ${file} helper for SmoothUI components`,
+    files: [
+      {
+        content,
+        path: file,
+        target: `components/smoothui/lib/${file}`,
+        type: "registry:lib",
+      },
+    ],
+    name: itemName,
+    registryDependencies: Array.from(registryDependencies),
+    title: toTitleCase(itemName),
+    type: "registry:lib",
+  };
 };
 
 const toTitleCase = (name: string): string =>
@@ -186,8 +283,12 @@ export const getAllPackageNames = async (): Promise<string[]> => {
 
   // Get nested packages in smoothui
   let smoothuiPackages: string[] = [];
+  let libFilePackages: string[] = [];
   try {
-    smoothuiPackages = await getAllPackagePaths();
+    [smoothuiPackages, libFilePackages] = await Promise.all([
+      getAllPackagePaths(),
+      getLibFilePackageNames(),
+    ]);
   } catch {
     // smoothui directory might not exist
   }
@@ -196,6 +297,7 @@ export const getAllPackageNames = async (): Promise<string[]> => {
   return [
     ...topLevelPackageNames,
     ...smoothuiPackages.map((path) => join("smoothui", path)),
+    ...libFilePackages,
   ];
 };
 
@@ -274,6 +376,10 @@ const registryFileType = (
 // twin for plain `/r/{name}.json` (product default).
 export const getPackage = cache(
   async (packageName: string, style?: string | null) => {
+    if (isLibFilePackage(packageName)) {
+      return getLibFileItem(packageName, style);
+    }
+
     const packageDir = join(process.cwd(), "..", "..", "packages", packageName);
     const packagePath = join(packageDir, "package.json");
     const packageJson = JSON.parse(await readFile(packagePath, "utf-8"));
@@ -448,11 +554,7 @@ export const getPackage = cache(
     if (packageName === "smoothui/lib") {
       files.push(
         ...(await Promise.all(
-          [
-            "use-fluid-hover.ts",
-            "use-hover-capable.ts",
-            "use-outside-press.ts",
-          ].map(async (hookFile) => ({
+          LIB_HOOK_FILES.map(async (hookFile) => ({
             content: await readFile(
               join(packageDir, "..", "hooks", hookFile),
               "utf-8",
@@ -518,8 +620,9 @@ export const getPackage = cache(
     // Add cross-item imports detected in the rewritten content
     // (@/components/smoothui/<name> covers components and the shared barrel)
     for (const match of allContent.matchAll(SMOOTHUI_IMPORT_REGEX)) {
-      const [, name] = match;
-      if (name && name !== actualPackageName) {
+      const [, importPath] = match;
+      const name = importedItemName(importPath);
+      if (name !== actualPackageName) {
         registryDependencies.add(registryDependencyUrl(name, dependencyStyle));
       }
     }

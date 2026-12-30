@@ -1,4 +1,8 @@
-import { getAllPackageNames, getPackage } from "@docs/lib/package";
+import {
+  getAllPackageNames,
+  getPackage,
+  isLibFilePackage,
+} from "@docs/lib/package";
 import { getSkill } from "@docs/lib/registry-skill";
 import { getAllThemeNames, getTheme } from "@docs/lib/registry-themes";
 import { NextResponse } from "next/server";
@@ -15,7 +19,9 @@ export const GET = async () => {
     name: "smoothui",
   };
 
-  const allPackageNames = await getAllPackageNames();
+  const allPackageNames = (await getAllPackageNames()).filter(
+    (name) => !isLibFilePackage(name),
+  );
 
   const resolvedPackages = await Promise.all(
     allPackageNames.map(async (name) => {
@@ -35,7 +41,7 @@ export const GET = async () => {
         // skip packages that fail
         return null;
       }
-    })
+    }),
   );
 
   for (const pkg of resolvedPackages) {

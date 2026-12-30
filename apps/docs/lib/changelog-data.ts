@@ -16,6 +16,15 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "Dec 30, 2026",
     description:
+      "Components now install only the shared files they use, instead of the whole lib folder.",
+    href: "/docs/guides/changelog#lighter-installs",
+    id: "lighter-installs",
+    title: "Lighter installs",
+    version: "December 2026",
+  },
+  {
+    date: "Dec 30, 2026",
+    description:
       "A soft gummy character for every AI agent, picked from its name, with four states and a picker for forms.",
     href: "/docs/guides/changelog#agent-characters",
     id: "agent-characters",
