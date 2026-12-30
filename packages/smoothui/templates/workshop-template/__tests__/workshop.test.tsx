@@ -38,9 +38,17 @@ describe("WorkshopTemplate", () => {
 
   it("lists and opens a job without messages", async () => {
     const user = userEvent.setup();
-    render(<WorkshopTemplate jobs={[{ ...JOBS[0], messages: [] }]} />);
-    await user.click(row(new RegExp(JOBS[0].name)));
-    expect(pane()).toBeInTheDocument();
+    const [empty, other] = JOBS;
+    render(
+      <WorkshopTemplate
+        defaultJobId={other.id}
+        jobs={[{ ...empty, messages: [] }, other]}
+      />,
+    );
+    await user.click(row(new RegExp(empty.name)));
+    expect(
+      within(pane()).getByRole("textbox", { name: `Reply to ${empty.name}` }),
+    ).toBeInTheDocument();
   });
 
   it("keeps a thread unread until it is answered", async () => {

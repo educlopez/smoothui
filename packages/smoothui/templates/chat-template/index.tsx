@@ -102,8 +102,12 @@ const ChatTemplate = ({
 
   /** A fresh id each time. The chat joins the list with its first message. */
   const startChat = () => {
-    newChats.current += 1;
-    open(`new-${newChats.current}`);
+    let id: string;
+    do {
+      newChats.current += 1;
+      id = `new-${newChats.current}`;
+    } while (conversations.some((conversation) => conversation.id === id));
+    open(id);
   };
 
   const setTurns = (id: string, update: (turns: ChatTurn[]) => ChatTurn[]) =>

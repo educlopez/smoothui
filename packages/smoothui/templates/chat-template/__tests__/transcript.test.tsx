@@ -66,6 +66,24 @@ describe("ChatTemplate transcript", () => {
     expect(transcript()).toHaveTextContent("Sent before loading");
   });
 
+  it("starts an empty chat when a conversation already uses the next id", async () => {
+    const user = setup();
+    render(
+      <ChatTemplate
+        conversations={[
+          {
+            group: "Today",
+            id: "new-1",
+            title: "Existing",
+            turns: [{ from: "user", id: "old", text: "Already here" }],
+          },
+        ]}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "New chat" }));
+    expect(transcript()).not.toHaveTextContent("Already here");
+  });
+
   it("finishes an answer left half way", async () => {
     const user = setup();
     render(<ChatTemplate />);
