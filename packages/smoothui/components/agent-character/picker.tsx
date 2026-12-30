@@ -59,7 +59,13 @@ export const AgentCharacterPicker = ({
   // biome-ignore lint/correctness/useExhaustiveDependencies: `form` changes which form owns the fieldset
   useEffect(() => {
     const owner = ref.current?.form;
-    const handleReset = () => setInternal(defaultValue ?? null);
+    // Wait for the other listeners: any of them can cancel the reset.
+    const handleReset = (event: Event) =>
+      queueMicrotask(() => {
+        if (!event.defaultPrevented) {
+          setInternal(defaultValue ?? null);
+        }
+      });
     owner?.addEventListener("reset", handleReset);
     return () => owner?.removeEventListener("reset", handleReset);
   }, [defaultValue, form]);

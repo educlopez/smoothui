@@ -104,14 +104,14 @@ describe("AgentCharacterPicker", () => {
     expect(screen.getByRole("radio", { name: "Misty" })).toBeChecked();
   });
 
-  it("returns to the default when its form resets", () => {
+  it("returns to the default when its form resets", async () => {
     const { container, rerender } = render(
       <form>
         <AgentCharacterPicker defaultValue="mochi" options={OPTIONS} />
       </form>,
     );
     fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
-    act(() => container.querySelector("form")?.reset());
+    await act(async () => container.querySelector("form")?.reset());
     rerender(
       <form>
         <AgentCharacterPicker
@@ -122,6 +122,17 @@ describe("AgentCharacterPicker", () => {
       </form>,
     );
     expect(screen.getByRole("radio", { name: "Mochi" })).toBeChecked();
+  });
+
+  it("keeps the selection when the form cancels the reset", async () => {
+    const { container } = render(
+      <form onReset={(event) => event.preventDefault()}>
+        <AgentCharacterPicker defaultValue="mochi" options={OPTIONS} />
+      </form>,
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
+    await act(async () => container.querySelector("form")?.reset());
+    expect(screen.getByRole("radio", { name: "Misty" })).toBeChecked();
   });
 
   it("submits with a form it sits outside of", () => {
