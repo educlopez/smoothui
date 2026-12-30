@@ -88,6 +88,12 @@ describe("AgentCharacter", () => {
   });
 });
 
+const resetForm = (container: HTMLElement) =>
+  act(async () => {
+    container.querySelector("form")?.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+
 describe("AgentCharacterPicker", () => {
   it("has no accessibility violations", async () => {
     const { container } = render(<AgentCharacterPicker options={OPTIONS} />);
@@ -111,7 +117,7 @@ describe("AgentCharacterPicker", () => {
       </form>,
     );
     fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
-    await act(async () => container.querySelector("form")?.reset());
+    await resetForm(container);
     rerender(
       <form>
         <AgentCharacterPicker
@@ -131,7 +137,7 @@ describe("AgentCharacterPicker", () => {
       </form>,
     );
     fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
-    await act(async () => container.querySelector("form")?.reset());
+    await resetForm(container);
     expect(screen.getByRole("radio", { name: "Misty" })).toBeChecked();
   });
 
