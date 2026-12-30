@@ -1,3 +1,4 @@
+import { author } from "@docs/lib/author";
 import { blogSource } from "@docs/lib/blog-source";
 import { getLastModified } from "@docs/lib/last-modified";
 import { source } from "@docs/lib/source";
@@ -125,6 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: url("/playground"),
     },
     { changeFrequency: "monthly", priority: 0.6, url: url("/sounds") },
+    { changeFrequency: "monthly", priority: 0.6, url: url(author.path) },
     ...blogSource.getPages().map(
       (post) =>
         ({
