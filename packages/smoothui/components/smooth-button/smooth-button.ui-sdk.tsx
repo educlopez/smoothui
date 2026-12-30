@@ -42,7 +42,7 @@ const smoothButtonVariants = cva(
     variants: {
       color: {
         accent:
-          "[--btn-fg:var(--color-brand-action-ink)] [--btn-hover:var(--color-brand-secondary)] [--btn-text:var(--color-brand-ink)] [--btn:var(--color-brand)]",
+          "[--btn-fg:var(--color-on-brand)] [--btn-hover:var(--color-brand-secondary)] [--btn-text:var(--color-brand-ink)] [--btn:var(--color-brand)]",
         amber:
           "[--btn-fg:var(--color-amber-fg)] [--btn-hover:var(--color-amber-hover)] [--btn-text:var(--color-amber-ink)] [--btn:var(--color-amber)]",
         blue: "[--btn-fg:var(--color-blue-fg)] [--btn-hover:var(--color-blue-hover)] [--btn-text:var(--color-blue-ink)] [--btn:var(--color-blue)]",
@@ -71,7 +71,7 @@ const smoothButtonVariants = cva(
       },
       variant: {
         candy:
-          "border-[0.5px] border-on-brand/25 bg-gradient-to-b from-[var(--btn,var(--color-brand))] to-[var(--btn-hover,var(--color-brand-secondary))] text-[var(--btn-fg,var(--color-brand-action-ink))] shadow-(--sui-action-shadow) hover:from-[var(--btn-hover,var(--color-brand-secondary))] hover:to-[var(--btn-hover,var(--color-brand-secondary))] [&_svg]:drop-shadow-sm",
+          "border-[0.5px] border-on-brand/25 bg-gradient-to-b from-[var(--btn,var(--color-brand))] to-[var(--btn-hover,var(--color-brand-secondary))] text-[var(--btn-fg,var(--color-on-brand))] shadow-(--sui-action-shadow) hover:from-[var(--btn-hover,var(--color-brand-secondary))] hover:to-[var(--btn-hover,var(--color-brand-secondary))] [&_svg]:drop-shadow-sm",
         // --- legacy (ignore `color`) ---
         default:
           "bg-primary text-primary-foreground shadow-(--sui-action-shadow) hover:bg-primary/90",

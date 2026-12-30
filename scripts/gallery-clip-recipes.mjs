@@ -59,6 +59,31 @@ export const recipes = new Map([
     },
   ],
   [
+    "template-pitches-template",
+    {
+      frameMs: 60,
+      kind: "click",
+      minDelta: 0.001,
+      ms: 5200,
+      name: "Reply",
+      thenClicks: [
+        { delay: 700, name: "Write with AI" },
+        { delay: 800, name: "Commission it" },
+      ],
+    },
+  ],
+  [
+    "template-workshop-template",
+    {
+      frameMs: 60,
+      kind: "click",
+      minDelta: 0.001,
+      ms: 6200,
+      name: "Catch up",
+      thenClicks: [{ delay: 2400, name: "Draft a reply" }],
+    },
+  ],
+  [
     "template-dashboard-template",
     {
       frameMs: 60,

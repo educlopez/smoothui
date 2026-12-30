@@ -228,6 +228,46 @@ const mappingsAreCompatible = (
   return true;
 };
 
+interface InstalledItem {
+  files: string[];
+  mappings: Map<string, PathMapping>;
+  name: string;
+  registryDependencies: string[];
+}
+
+const JSON_SUFFIX = /\.json$/;
+
+/** Item paths and registry URLs both end in the slug. */
+const registrySlug = (path: string): string =>
+  path.slice(path.lastIndexOf("/") + 1).replace(JSON_SUFFIX, "");
+
+/**
+ * Typechecking an item also typechecks the registry items it imports, so their
+ * npm dependencies must resolve in the same group. The item's own versions win.
+ */
+const withRegistryMappings = (
+  slug: string,
+  installed: Map<string, InstalledItem>,
+): Map<string, PathMapping> => {
+  const mappings = new Map<string, PathMapping>();
+  const seen = new Set<string>();
+  const queue = [slug];
+  for (const current of queue) {
+    const item = installed.get(current);
+    if (!item || seen.has(current)) {
+      continue;
+    }
+    seen.add(current);
+    for (const [pattern, mapping] of item.mappings) {
+      if (!mappings.has(pattern)) {
+        mappings.set(pattern, mapping);
+      }
+    }
+    queue.push(...item.registryDependencies);
+  }
+  return mappings;
+};
+
 const assignTypecheckGroup = (
   groups: TypecheckGroup[],
   item: string,
@@ -259,6 +299,7 @@ const main = async () => {
   let items = 0;
   const skipped: string[] = [];
   const typecheckGroups: TypecheckGroup[] = [];
+  const installed = new Map<string, InstalledItem>();
   const sdkMappings = new Map<string, PathMapping>();
   const typeMappings = new Map<string, PathMapping>();
 
@@ -361,7 +402,27 @@ const main = async () => {
           }
         }
       }
-      assignTypecheckGroup(typecheckGroups, name, itemFiles, itemMappings);
+      const slug = registrySlug(name);
+      if (installed.has(slug)) {
+        throw new Error(`Two registry items share the slug "${slug}"`);
+      }
+      installed.set(slug, {
+        files: itemFiles,
+        mappings: itemMappings,
+        name,
+        registryDependencies: (item.registryDependencies ?? []).map(
+          registrySlug,
+        ),
+      });
+    }
+
+    for (const [slug, { files, name }] of installed) {
+      assignTypecheckGroup(
+        typecheckGroups,
+        name,
+        files,
+        withRegistryMappings(slug, installed),
+      );
     }
 
     // shadcn's own components arrive through registryDependencies and are not in

@@ -1,0 +1,84 @@
+---
+title: Pitches Template
+description: A pitch desk for a magazine, with a filterable list of stories, a reading pane with the brief and inline replies, bulk actions with undo, thread summaries and replies written with AI.
+icon: Newspaper
+dependencies: []
+installer: pitches-template
+new: 2026-12-29
+full: true
+---
+
+Writers send ideas and an editor decides. The list and the open pitch sit side by
+side when there is room and take turns when there is not. The authors, stories
+and fees are fictional, and every action changes local state, so you can try it
+the moment it is installed.
+
+## Usage
+
+```tsx
+import PitchesTemplate from "@/components/smoothui/pitches-template";
+
+export default function Page() {
+  // The template fills whatever box you give it. Its panes scroll internally.
+  return (
+    <main className="h-dvh">
+      <PitchesTemplate />
+    </main>
+  );
+}
+```
+
+Pass your own submissions and listen for what the person does:
+
+```tsx
+<PitchesTemplate
+  pitches={pitches}
+  onOpenPitch={(id) => router.push(`/pitches/${id}`)}
+  onSend={(message) => sendMail(message)}
+/>
+```
+
+`onSend` receives replies and new messages. A reply carries the
+`pitchId` it answers.
+
+## What it does
+
+| Part | Behaviour | Built from |
+| --- | --- | --- |
+| List | Status tabs with counts, search across authors, titles, sections and text, a cover, timing and unread marks | `tabs`, `input`, `avatar`, `badge` |
+| Selection | A bar takes the place of the tabs: archive, move or delete several at once | `checkbox`, `dropdown-menu` |
+| Undo | Archive and delete can be undone for 8 seconds, and rows return to their place | `toast` |
+| Pitch | The brief (section, words, fee and filing date), the whole thread, a reply to one or to everyone, a draft kept per pitch | `textarea`, `smooth-button` |
+| Summary | Long threads fold into three sentences that cite each message, with the points still open | `ai-loader`, `ai-response`, `ai-task-list` |
+| Write with AI | Pick a suggestion or describe the reply, and it is written in the field for you to edit. Undo brings back what you had | `ai-suggestions`, `ai-prompt-input` |
+| Write | Several recipients, Cc and Bcc, addresses checked next to the field, attachments | `dialog`, `input` |
+
+The layout follows its container, not the window: from 56rem wide it shows two
+panes, below that one. You can place it inside your own shell with a sidebar.
+
+## Wiring it to a real backend
+
+1. **`pitch-data.ts`** holds the types and the sample pitches. Replace
+   `PITCHES`, or pass `pitches`.
+2. **`index.tsx`**: `remove` and `move` are where archive, delete and status
+   changes go to your API.
+3. **`pitch-assistant.tsx`**: `useStream` plays scripted text. Feed it from your
+   model instead. The script cannot follow free instructions, so any
+   instruction plays the first reply. A pitch without `assistant` data
+   shows no AI controls.
+4. **`attachments.tsx`** keeps file names only. Upload the files from `pick`.
+
+## Accessibility
+
+Up, Down, Home and End move through the list. Each row is one button that opens
+the pitch, and its checkbox and quick actions are named after the title. On a narrow layout, focus moves to the pitch's heading and
+returns to its row when you go back. After an archive or a delete, focus goes to
+the next row. <kbd>⌘</kbd><kbd>Enter</kbd> or <kbd>Ctrl</kbd><kbd>Enter</kbd>
+sends a reply. Every animation honours `prefers-reduced-motion`.
+
+## Props
+
+<AutoTypeTable
+  path="../../packages/smoothui/templates/pitches-template/index.tsx"
+  name="PitchesTemplateProps"
+/>

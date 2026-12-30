@@ -21,11 +21,11 @@
   },
   "cta-2": {
     "desktop": {
-      "height": 1108,
+      "height": 1190,
       "width": 2400
     },
     "mobile": {
-      "height": 1550,
+      "height": 1560,
       "width": 780
     }
   },
@@ -175,13 +175,13 @@
       "width": 2400
     },
     "mobile": {
-      "height": 1412,
+      "height": 1488,
       "width": 780
     }
   },
   "header-3": {
     "desktop": {
-      "height": 1634,
+      "height": 1168,
       "width": 2400
     },
     "mobile": {
@@ -252,6 +252,16 @@
   "logo-cloud-4": {
     "desktop": {
       "height": 1412,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "pitches-template": {
+    "desktop": {
+      "height": 1800,
       "width": 2400
     },
     "mobile": {
@@ -362,6 +372,16 @@
   "testimonials-4": {
     "desktop": {
       "height": 1324,
+      "width": 2400
+    },
+    "mobile": {
+      "height": 1560,
+      "width": 780
+    }
+  },
+  "workshop-template": {
+    "desktop": {
+      "height": 1800,
       "width": 2400
     },
     "mobile": {

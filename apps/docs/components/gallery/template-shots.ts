@@ -4,6 +4,10 @@ import chatDesktop from "./shots/chat-template-desktop.webp";
 import chatMobile from "./shots/chat-template-mobile.webp";
 import dashboardDesktop from "./shots/dashboard-template-desktop.webp";
 import dashboardMobile from "./shots/dashboard-template-mobile.webp";
+import pitchesDesktop from "./shots/pitches-template-desktop.webp";
+import pitchesMobile from "./shots/pitches-template-mobile.webp";
+import workshopDesktop from "./shots/workshop-template-desktop.webp";
+import workshopMobile from "./shots/workshop-template-mobile.webp";
 
 export interface TemplateShot {
   alt: string;
@@ -51,6 +55,32 @@ export const TEMPLATE_SHOTS: Record<string, TemplateShot[]> = {
       alt: "Dashboard template overview on a phone, with the navigation behind a header button",
       caption: "The same overview at 360px",
       image: dashboardMobile,
+      narrow: true,
+    },
+  ],
+  "pitches-template": [
+    {
+      alt: "Pitches template on a desktop viewport, with the list of story pitches and one open with its brief",
+      caption: "List and open pitch side by side on a desktop viewport",
+      image: pitchesDesktop,
+    },
+    {
+      alt: "Pitches template on a phone, showing the list of pitches",
+      caption: "The list on its own at 360px",
+      image: pitchesMobile,
+      narrow: true,
+    },
+  ],
+  "workshop-template": [
+    {
+      alt: "Workshop template on a desktop viewport, with the job list, a conversation and the assistant drafting a reply",
+      caption: "Jobs, conversation and assistant on a desktop viewport",
+      image: workshopDesktop,
+    },
+    {
+      alt: "Workshop template on a phone, showing the job list",
+      caption: "The job list on its own at 360px",
+      image: workshopMobile,
       narrow: true,
     },
   ],

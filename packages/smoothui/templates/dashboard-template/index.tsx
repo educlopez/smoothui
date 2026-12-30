@@ -3,12 +3,14 @@
 import Toaster from "@repo/smoothui/components/toast";
 import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { type Dispatch, type SetStateAction, useState } from "react";
 import { DURATION_INSTANT, EASE_OUT } from "../../lib/animation";
 import { CredentialsScreen, ForgotPasswordScreen } from "./auth-screens";
 import { CustomersScreen } from "./customers-screen";
 import {
   type AppScreen,
+  CUSTOMERS,
+  type Customer,
   type DashboardScreen,
   isAuthScreen,
 } from "./dashboard-data";
@@ -48,6 +50,9 @@ const DashboardTemplate = ({
   const [internalScreen, setInternalScreen] =
     useState<DashboardScreen>(defaultScreen);
   const screen = screenProp ?? internalScreen;
+  // Held here, above the screens, so a customer added or canceled is still
+  // there after visiting another screen.
+  const [customers, setCustomers] = useState<Customer[]>(CUSTOMERS);
   const shouldReduceMotion = useReducedMotion();
 
   // Always update internal state, then tell the listener: a consumer that only
@@ -98,11 +103,17 @@ const DashboardTemplate = ({
               transition={transition}
             >
               <DashboardShell
+                customerCount={customers.length}
                 onNavigate={navigate}
                 onSignOut={() => navigate("sign-in")}
                 screen={screen}
               >
-                <AppScreenView navigate={navigate} screen={screen} />
+                <AppScreenView
+                  customers={customers}
+                  navigate={navigate}
+                  onCustomersChange={setCustomers}
+                  screen={screen}
+                />
               </DashboardShell>
             </motion.div>
           )}
@@ -113,15 +124,24 @@ const DashboardTemplate = ({
 };
 
 const AppScreenView = ({
+  customers,
   navigate,
+  onCustomersChange,
   screen,
 }: {
+  customers: Customer[];
   navigate: (screen: DashboardScreen) => void;
+  onCustomersChange: Dispatch<SetStateAction<Customer[]>>;
   screen: AppScreen;
 }) => {
   switch (screen) {
     case "customers":
-      return <CustomersScreen />;
+      return (
+        <CustomersScreen
+          customers={customers}
+          onCustomersChange={onCustomersChange}
+        />
+      );
     case "profile":
       return <ProfileScreen onNavigate={navigate} />;
     case "settings":

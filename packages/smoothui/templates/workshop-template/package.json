@@ -1,0 +1,71 @@
+{
+  "name": "@repo/workshop-template",
+  "description": "The front desk of a repair shop: open jobs, the conversation with the rider, the job sheet and an assistant that checks whether parts fit.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/ai-approval": "workspace:*",
+    "@repo/ai-branch": "workspace:*",
+    "@repo/ai-conversation": "workspace:*",
+    "@repo/ai-loader": "workspace:*",
+    "@repo/ai-message": "workspace:*",
+    "@repo/ai-prompt-input": "workspace:*",
+    "@repo/ai-reasoning": "workspace:*",
+    "@repo/ai-response": "workspace:*",
+    "@repo/ai-suggestions": "workspace:*",
+    "@repo/ai-task-list": "workspace:*",
+    "@repo/ai-tool-call": "workspace:*",
+    "@repo/avatar": "workspace:*",
+    "@repo/badge": "workspace:*",
+    "@repo/collapsible": "workspace:*",
+    "@repo/combobox": "workspace:*",
+    "@repo/dialog": "workspace:*",
+    "@repo/dropdown-menu": "workspace:*",
+    "@repo/empty": "workspace:*",
+    "@repo/input": "workspace:*",
+    "@repo/select": "workspace:*",
+    "@repo/sidebar": "workspace:*",
+    "@repo/siri-orb": "workspace:*",
+    "@repo/smooth-button": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "@repo/sparkline": "workspace:*",
+    "@repo/tabs": "workspace:*",
+    "@repo/textarea": "workspace:*",
+    "@repo/toast": "workspace:*",
+    "@smoothui/data": "workspace:*",
+    "lucide-react": "^0.545.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "layout",
+    "tags": [
+      "template",
+      "repair",
+      "service-desk",
+      "messages",
+      "ai",
+      "jobs"
+    ],
+    "complexity": "complex",
+    "animationType": "spring",
+    "useCases": [
+      "Starting point for a repair shop, a studio or any service desk with jobs in progress",
+      "Job list, conversation and job sheet side by side",
+      "Assistant that drafts into the composer and never sends by itself"
+    ],
+    "compositionHints": [
+      "Pass your jobs through the jobs prop",
+      "Replace the script in use-assistant.ts with your model's stream",
+      "Give the wrapper a fixed height: the template fills its container"
+    ],
+    "hasReducedMotion": true
+  }
+}
