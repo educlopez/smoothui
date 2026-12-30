@@ -14,6 +14,14 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 30, 2026",
+    description: "Meet the maker of SmoothUI and find every blog post.",
+    href: "/docs/guides/changelog#author-page",
+    id: "author-page",
+    title: "Author page",
+    version: "December 2026",
+  },
+  {
     date: "Dec 28, 2026",
     description:
       "Seven components with one particle fluid: splatter, flow, lettering, a hold button, progress, a form field, and a view transition.",
