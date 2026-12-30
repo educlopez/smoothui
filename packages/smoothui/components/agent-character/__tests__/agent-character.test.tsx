@@ -1,0 +1,112 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
+import { render } from "../../../test-utils/render";
+import AgentCharacter, {
+  AGENT_CHARACTER_ACCESSORIES,
+  AGENT_CHARACTER_BODIES,
+  AgentCharacterPicker,
+  getAgentCharacter,
+} from "../index";
+
+const OPTIONS = [
+  { label: "Mochi", value: "mochi" },
+  { label: "Misty", value: "misty" },
+];
+
+const names = Array.from({ length: 4000 }, (_, index) => `agent-${index}`);
+
+describe("getAgentCharacter", () => {
+  it("gives a name the same character, ignoring case and outer spaces", () => {
+    expect(getAgentCharacter(" Claude ")).toEqual(getAgentCharacter("claude"));
+  });
+
+  it("reaches every body and accessory", () => {
+    const looks = names.map(getAgentCharacter);
+    expect(new Set(looks.map((look) => look.body)).size).toBe(
+      AGENT_CHARACTER_BODIES.length,
+    );
+    expect(new Set(looks.map((look) => look.accessory)).size).toBe(
+      AGENT_CHARACTER_ACCESSORIES.length,
+    );
+  });
+
+  it("reserves the cup for SmoothUI", () => {
+    expect(getAgentCharacter("SmoothUI").body).toBe("smoothui");
+    expect(
+      names.some((name) => getAgentCharacter(name).body === "smoothui"),
+    ).toBe(false);
+  });
+});
+
+describe("AgentCharacter", () => {
+  it("has no accessibility violations", async () => {
+    const { container } = render(<AgentCharacter seed="Claude" />);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("is an image named after the seed", () => {
+    render(<AgentCharacter seed="Claude" state="thinking" />);
+    const image = screen.getByRole("img", { name: "Claude" });
+    expect(image).toHaveAttribute("data-state", "thinking");
+  });
+
+  it("draws every combination with finite geometry", () => {
+    for (const body of AGENT_CHARACTER_BODIES) {
+      for (const accessory of AGENT_CHARACTER_ACCESSORIES) {
+        const { container, unmount } = render(
+          <AgentCharacter accessory={accessory} body={body} seed="x" />,
+        );
+        expect(container.innerHTML).not.toMatch(/NaN|Infinity/);
+        unmount();
+      }
+    }
+  });
+
+  it("does not repeat ids between two characters", () => {
+    const { container } = render(
+      <>
+        <AgentCharacter accessory="wings" seed="a" />
+        <AgentCharacter accessory="wings" seed="a" />
+      </>,
+    );
+    const ids = [...container.querySelectorAll("[id]")].map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("drops the glow at small sizes", () => {
+    const { container } = render(<AgentCharacter seed="a" size={24} />);
+    expect(container.querySelector('[data-part="glow"]')).toBeNull();
+  });
+
+  it("pops on change, not on first paint", () => {
+    const { container, rerender } = render(<AgentCharacter seed="Claude" />);
+    const pop = () => container.querySelector('[data-part="pop"]');
+    expect(pop()).not.toHaveAttribute("data-changed");
+    rerender(<AgentCharacter seed="SmoothUI" />);
+    expect(pop()).toHaveAttribute("data-changed");
+  });
+});
+
+describe("AgentCharacterPicker", () => {
+  it("has no accessibility violations", async () => {
+    const { container } = render(<AgentCharacterPicker options={OPTIONS} />);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("keeps its own selection when the consumer only listens", () => {
+    const onValueChange = vi.fn();
+    render(
+      <AgentCharacterPicker onValueChange={onValueChange} options={OPTIONS} />,
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
+    expect(onValueChange).toHaveBeenCalledWith("misty");
+    expect(screen.getByRole("radio", { name: "Misty" })).toBeChecked();
+  });
+
+  it("follows a controlled value", () => {
+    render(<AgentCharacterPicker options={OPTIONS} value="mochi" />);
+    fireEvent.click(screen.getByRole("radio", { name: "Misty" }));
+    expect(screen.getByRole("radio", { name: "Mochi" })).toBeChecked();
+  });
+});

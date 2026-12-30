@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 30, 2026",
+    description:
+      "A soft gummy character for every AI agent, picked from its name, with four states and a picker for forms.",
+    href: "/docs/guides/changelog#agent-characters",
+    id: "agent-characters",
+    title: "Agent characters",
+    version: "December 2026",
+  },
+  {
     date: "Dec 29, 2026",
     description:
       "Two new templates, a magazine's pitch desk and a repair shop's front desk, plus fixes to the chat and dashboard templates.",
