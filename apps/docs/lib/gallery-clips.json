@@ -406,6 +406,8 @@
   "tabs",
   "template-chat-template",
   "template-dashboard-template",
+  "template-pitches-template",
+  "template-workshop-template",
   "text-morph",
   "textarea",
   "theme-base",

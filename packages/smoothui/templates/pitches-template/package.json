@@ -1,0 +1,60 @@
+{
+  "name": "@repo/pitches-template",
+  "description": "A magazine's pitch desk: a filterable list of story pitches, a reading pane with the brief and inline replies, bulk actions with undo and replies written with AI.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/ai-loader": "workspace:*",
+    "@repo/ai-prompt-input": "workspace:*",
+    "@repo/ai-response": "workspace:*",
+    "@repo/ai-suggestions": "workspace:*",
+    "@repo/ai-task-list": "workspace:*",
+    "@repo/avatar": "workspace:*",
+    "@repo/badge": "workspace:*",
+    "@repo/checkbox": "workspace:*",
+    "@repo/dialog": "workspace:*",
+    "@repo/dropdown-menu": "workspace:*",
+    "@repo/empty": "workspace:*",
+    "@repo/input": "workspace:*",
+    "@repo/smooth-button": "workspace:*",
+    "@repo/smoothui-utils": "workspace:*",
+    "@repo/tabs": "workspace:*",
+    "@repo/textarea": "workspace:*",
+    "@repo/toast": "workspace:*",
+    "@smoothui/data": "workspace:*",
+    "lucide-react": "^0.545.0",
+    "motion": "^12.23.25",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "smoothui": {
+    "category": "layout",
+    "tags": [
+      "template",
+      "editorial",
+      "magazine",
+      "submissions",
+      "ai",
+      "messages"
+    ],
+    "complexity": "complex",
+    "animationType": "spring",
+    "useCases": [
+      "Starting point for an editorial desk or any queue of submissions",
+      "List and detail layout that becomes one pane on a phone",
+      "Bulk archive, move and delete with undo"
+    ],
+    "compositionHints": [
+      "Pass your submissions through the pitches prop",
+      "Send replies and new messages from onSend",
+      "Give the wrapper a fixed height: the template fills its container"
+    ],
+    "hasReducedMotion": true
+  }
+}
