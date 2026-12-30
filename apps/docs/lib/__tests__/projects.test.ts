@@ -11,11 +11,16 @@ describe("getProjects", () => {
 
   it("uses the built-in list when the source never answers", async () => {
     vi.useFakeTimers();
-    globalThis.fetch = (() =>
-      new Promise<Response>(() => undefined)) as unknown as typeof fetch;
+    let signal: AbortSignal | null | undefined;
+    globalThis.fetch = ((_: string, init: RequestInit) => {
+      ({ signal } = init);
+      return new Promise<Response>(() => undefined);
+    }) as unknown as typeof fetch;
     const result = getProjects();
+    expect(signal?.aborted).toBe(false);
     vi.advanceTimersByTime(5000);
     expect(await result).toEqual(FALLBACK_PROJECTS);
+    expect(signal?.aborted).toBe(true);
   });
 
   it("lists the source's projects without this site", async () => {

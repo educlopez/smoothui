@@ -87,9 +87,10 @@ const isProject = (value: unknown): value is Project => {
   );
 };
 
-async function load(): Promise<Project[]> {
+async function load(signal: AbortSignal): Promise<Project[]> {
   const response = await fetch(SOURCE, {
     next: { revalidate: 86_400 },
+    signal,
   });
   if (!response.ok) {
     throw new Error(`projects.json answered ${response.status}`);
@@ -107,19 +108,21 @@ async function load(): Promise<Project[]> {
 /**
  * Every project but this one. Never throws: the footer always has a list.
  *
- * The time limit is a timer, not a fetch `signal`: Next drops the signal when
- * it refreshes stale data, so a stalled source would hold the page.
+ * The time limit is a timer, not only a fetch `signal`: Next drops the signal
+ * when it refreshes stale data, so a stalled source would hold the page. The
+ * signal still closes the request when Next keeps it.
  */
 export async function getProjects(): Promise<Project[]> {
+  const request = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(
-      () => reject(new Error("projects.json took too long")),
-      TIMEOUT_MS,
-    );
+    timer = setTimeout(() => {
+      reject(new Error("projects.json took too long"));
+      request.abort();
+    }, TIMEOUT_MS);
   });
   try {
-    const projects = await Promise.race([load(), timeout]);
+    const projects = await Promise.race([load(request.signal), timeout]);
     return projects.filter(({ url }) => originOf(url) !== SELF);
   } catch {
     return FALLBACK_PROJECTS;

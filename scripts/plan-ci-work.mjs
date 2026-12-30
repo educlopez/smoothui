@@ -29,8 +29,12 @@ const sampleInput =
   /^(?:apps\/docs\/content\/(?:docs|blog)\/(?:[a-z0-9-]+\/)*|apps\/docs\/examples\/(?:canvas\/)?)([a-z0-9-]+)\.(?:mdx|tsx)$/;
 // Chromium runs these itself; no build or unit test reads them.
 const browserSpec = /^tests\/browser\/[a-z0-9-]+\.spec\.ts$/;
+const blockInput =
+  /^packages\/smoothui\/blocks\/(?!shared\/)([a-z0-9-]+)\/(?:([a-z0-9-]+)\/)?[^/]/;
+const templateSuffix = /-template$/;
+const indexPage = /^apps\/docs\/content\/docs\/([a-z0-9-]+)\/index\.mdx$/;
 const packageInput =
-  /^packages\/smoothui\/(?:components|blocks|templates)\/(?:([a-z0-9-]+)\/.+|index\.ts)$/;
+  /^packages\/smoothui\/(?:components|templates)\/(?:([a-z0-9-]+)\/.+|index\.ts)$/;
 // Inputs that shape every prerendered page or registry payload. Everything else
 // in the docs app is sampled on PRs; pushes to develop and main build it all.
 const fullDocsInputs = [
@@ -63,13 +67,23 @@ const canSampleDocs = (file) =>
   isDashboard(file) ||
   mappedComponent(file) !== null ||
   packageInput.test(file) ||
+  blockInput.test(file) ||
   (file.startsWith("apps/docs/") &&
     !fullDocsInputs.some((rule) => rule.test(file)));
 const previewSlugs = (file) => {
   if (isDashboard(file)) {
     return ["dashboard", "dashboard-template"];
   }
-  return [packageInput.exec(file)?.[1] || sampleInput.exec(file)?.[1]];
+  const block = blockInput.exec(file);
+  if (block) {
+    // The category names the docs page; the folder names the preview.
+    return block.slice(1);
+  }
+  const slug = (indexPage.exec(file) ??
+    packageInput.exec(file) ??
+    sampleInput.exec(file))?.[1];
+  // Template folders carry a suffix that their docs page does not.
+  return [slug, slug?.replace(templateSuffix, "")];
 };
 
 const fullPlan = (reason) => ({
