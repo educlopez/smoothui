@@ -92,8 +92,14 @@ for (const theme of ["light", "dark"] as const) {
       await expect(card).toBeVisible();
       for (const height of [580, 440]) {
         await page.setViewportSize({ width: 752, height });
+        // Layout position, so the entrance scale cannot hide an overflow.
         await expect
-          .poll(() => card.evaluate((el) => el.getBoundingClientRect().bottom))
+          .poll(() =>
+            card.evaluate((el: HTMLElement) => {
+              const anchor = el.offsetParent?.getBoundingClientRect().top ?? 0;
+              return anchor + el.offsetTop + el.offsetHeight;
+            }),
+          )
           .toBeLessThanOrEqual(height - 8);
       }
       await page.keyboard.press("Escape");

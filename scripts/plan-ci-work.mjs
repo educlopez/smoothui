@@ -6,14 +6,16 @@ import {
   internalDocs,
   unrelatedPaths,
 } from "./browser-test-impact.mjs";
-import { changedFiles } from "./select-browser-tests.mjs";
+import {
+  changedFiles,
+  isIntegrationPR,
+  isVersionBump,
+} from "./select-browser-tests.mjs";
 
 const cliPrefixes = unrelatedPaths.filter((path) =>
-  path.startsWith("packages/cli/"),
+  path.startsWith("packages/cli/scripts/"),
 );
-const prose = unrelatedPaths.filter(
-  (path) => !path.startsWith("packages/cli/"),
-);
+const prose = unrelatedPaths.filter((path) => !cliPrefixes.includes(path));
 const webPrefixes = [
   "apps/docs/",
   "packages/data/",
@@ -25,11 +27,27 @@ const componentInput =
   /^packages\/smoothui\/components\/([a-z0-9-]+)\/(?:[^/]+\/)*[^/]+\.(?:tsx?|css)$/;
 const sampleInput =
   /^(?:apps\/docs\/content\/(?:docs|blog)\/(?:[a-z0-9-]+\/)*|apps\/docs\/examples\/(?:canvas\/)?)([a-z0-9-]+)\.(?:mdx|tsx)$/;
+// Chromium runs these itself; no build or unit test reads them.
+const browserSpec = /^tests\/browser\/[a-z0-9-]+\.spec\.ts$/;
+const packageInput =
+  /^packages\/smoothui\/(?:components|blocks|templates)\/(?:([a-z0-9-]+)\/.+|index\.ts)$/;
+// Inputs that shape every prerendered page or registry payload. Everything else
+// in the docs app is sampled on PRs; pushes to develop and main build it all.
+const fullDocsInputs = [
+  /\.css$/,
+  /^apps\/docs\/[^/]+$/,
+  /^apps\/docs\/scripts\//,
+  /^apps\/docs\/app\/(?:r|api)\//,
+  /^apps\/docs\/app\/(?:layout|provider)\.tsx$/,
+  /^apps\/docs\/lib\/(?:ci-static-params|install-edition|legacy-registry|package|registry-[a-z-]+|source)\.ts$/,
+];
 const mappedComponents = new Set(impactRules.map(({ paths }) => paths[0]));
 
 const isProse = (file) =>
   prose.includes(file) || internalDocs.some((rule) => rule.test(file));
-const isCli = (file) => cliPrefixes.some((prefix) => file.startsWith(prefix));
+const isCli = (file) =>
+  file === "packages/cli/package.json" ||
+  cliPrefixes.some((prefix) => file.startsWith(prefix));
 const isWeb = (file) => webPrefixes.some((prefix) => file.startsWith(prefix));
 const isDashboard = (file) =>
   dashboardPaths.some((path) =>
@@ -41,11 +59,17 @@ const mappedComponent = (file) => {
     ? slug
     : null;
 };
+const canSampleDocs = (file) =>
+  isDashboard(file) ||
+  mappedComponent(file) !== null ||
+  packageInput.test(file) ||
+  (file.startsWith("apps/docs/") &&
+    !fullDocsInputs.some((rule) => rule.test(file)));
 const previewSlugs = (file) => {
   if (isDashboard(file)) {
     return ["dashboard", "dashboard-template"];
   }
-  return [mappedComponent(file) || sampleInput.exec(file)?.[1]];
+  return [packageInput.exec(file)?.[1] || sampleInput.exec(file)?.[1]];
 };
 
 const fullPlan = (reason) => ({
@@ -63,21 +87,32 @@ export const planCiWork = ({
   readDiff = changedFiles,
   sampleBuild = true,
   affectedUnits = false,
+  versionBump = isVersionBump,
 }) => {
-  if (event !== "pull_request" || baseRef !== "develop" || forceFull) {
-    return fullPlan("Full verification outside ordinary develop PRs");
+  if (!isIntegrationPR({ baseRef, event }) || forceFull) {
+    return fullPlan("Full verification outside ordinary PRs");
   }
 
   let files;
   try {
-    files = readDiff().filter((file) => !isProse(file));
+    files = readDiff().filter(
+      (file) =>
+        !(
+          isProse(file) ||
+          browserSpec.test(file) ||
+          // A released CLI is still packed and smoke-tested.
+          (!isCli(file) && versionBump(file))
+        ),
+    );
   } catch {
     return fullPlan("Could not read the PR merge diff");
   }
   if (files.some((file) => !(isCli(file) || isWeb(file)))) {
     return fullPlan("Shared or unclassified input");
   }
-  if (files.some((file) => file.endsWith("/package.json"))) {
+  if (
+    files.some((file) => file.endsWith("/package.json") && !versionBump(file))
+  ) {
     return fullPlan("Package manifest changed");
   }
 
@@ -87,7 +122,8 @@ export const planCiWork = ({
     webFiles.length > 0 &&
     !files.some(isCli) &&
     webFiles.every((file) => mappedComponent(file) || isDashboard(file));
-  const docsMode = sampleBuild && slugs.every(Boolean) ? "sample" : "full";
+  const docsMode =
+    sampleBuild && webFiles.every(canSampleDocs) ? "sample" : "full";
   const unitMode = affectedUnits ? "affected" : "observe";
   const workspaceMode = unitCandidate ? unitMode : "full";
   return {
@@ -95,7 +131,7 @@ export const planCiWork = ({
     docs: webFiles.length === 0 ? "skip" : docsMode,
     reason:
       files.length === 0
-        ? "Internal documentation only or no changes"
+        ? "Internal documentation, browser specs only or no changes"
         : "Classified PR inputs",
     slugs: [...new Set(slugs.filter(Boolean))].sort(),
     unit: webFiles.length === 0 ? "skip" : workspaceMode,

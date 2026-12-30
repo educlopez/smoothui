@@ -4,22 +4,21 @@ The `Plan CI` job compares the tested PR merge commit against its
 first parent. Its summary shows what the selector would run and what CI
 actually runs. Both existing Chromium check names stay unchanged.
 
-- Only PRs to `develop` use the no-impact fast path: repository prose, Markdown
+- PRs to `develop` and `main` use the no-impact fast path: repository prose, Markdown
   directly under `docs/contributing/`, flat media provenance records (`.md`,
   `.json`, `.txt`), and the listed CLI internals can skip both browser jobs.
   Other checks still run, including tests that read media provenance fixtures.
 - A change confined to a mapped component and its demos runs only the related
   specs by default. Several components share a spec file, so a change can
-  still run neighboring cases in that file. Public docs under
-  `apps/docs/content/`, unknown paths, shared inputs, and unavailable diffs
+  still run neighboring cases in that file. Guides and blog posts run the
+  specs that render them. Other docs under `apps/docs/content/`, unknown paths, shared inputs, and unavailable diffs
   keep full coverage unless a path is explicitly mapped.
-- Full Chromium defaults to one serial runner. An experiment can split full
-  Chromium on ordinary PRs to `develop` across two runners with one worker
-  each. They must both pass the existing Chromium gate.
+- Full Chromium on PRs to `develop` or `main` is split across four runners
+  with one worker each. All of them must pass the existing Chromium gate.
   Affected subsets can use two workers on one runner, except the landing
-  spec. The repeat job and full runs outside PRs to `develop` stay serial.
+  spec. The repeat job and full runs outside pull requests stay serial.
 - Each smoke shard uploads aggregate test durations per file, including
-  retries. In the two-runner trial, whole specs are assigned longest-first
+  retries. In split runs, whole specs are assigned longest-first
   to the currently lighter runner using the checked-in timing baseline.
   New specs get the median observed duration. Each shard checks its
   exact case inventory against Playwright before running. Compare the
@@ -34,8 +33,16 @@ just the spec named after it. Leave cross-cutting paths unmapped. Verify with
 
 The optional repository Actions variable `BROWSER_TEST_SELECTION` can set
 `observe` to report partial selections without applying them, or `full` to
-disable selection and parallelism. `BROWSER_FULL_SHARDS=2` opts eligible PRs
-into the two-runner experiment; leave it unset until hosted validation passes.
-Run a single trial without changing repository variables with
+disable selection and parallelism. Try the split suite on any branch with
 `gh workflow run test.yml --ref <branch> -f balanced_chromium=true`.
 The nightly full run happens from the default branch and stays serial.
+
+## Docs build
+
+`scripts/plan-ci-work.mjs` picks the docs build for the same PR diff. PRs to
+`develop` and `main` prerender a sample of the static routes, plus the pages
+they change. Global CSS, app config, the registry and shared packages still
+prerender every page, and so do pushes to both branches. `ci:full` forces it.
+
+A generated release PR, where a manifest only changes its `version`, skips the
+docs build and Chromium. A CLI release still packs and smoke-tests the CLI.

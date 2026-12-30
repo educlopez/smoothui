@@ -12,7 +12,7 @@ const sentinels = new Set([
 const isSampledPrBuild = (env: NodeJS.ProcessEnv) =>
   env.GITHUB_ACTIONS === "true" &&
   env.GITHUB_EVENT_NAME === "pull_request" &&
-  env.GITHUB_BASE_REF === "develop" &&
+  (env.GITHUB_BASE_REF === "develop" || env.GITHUB_BASE_REF === "main") &&
   env.SMOOTHUI_CI_PRERENDER === "sample" &&
   !env.VERCEL;
 

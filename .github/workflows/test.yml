@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       balanced_chromium:
-        description: Run the full Chromium suite on two runners balanced by measured spec time
+        description: Run the full Chromium suite on four runners balanced by measured spec time
         type: boolean
         default: false
   schedule:
@@ -248,7 +248,6 @@ jobs:
         id: plan
         env:
           BROWSER_TEST_SELECTION: ${{ vars.BROWSER_TEST_SELECTION }}
-          BROWSER_FULL_SHARDS: ${{ vars.BROWSER_FULL_SHARDS }}
           BROWSER_TIMED_TRIAL: ${{ inputs.balanced_chromium }}
           CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
         run: node scripts/select-browser-tests.mjs
@@ -261,7 +260,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.ci-plan.outputs.shards || '{"include":[{"index":1,"total":1}]}') }}
     runs-on: ubuntu-24.04
-    # Release PRs run the entire Chromium suite serially on one runner.
+    # Nightly, manual and ci:full runs keep the whole suite serial on one runner.
     timeout-minutes: ${{ matrix.total == 1 && needs.ci-plan.outputs.mode == 'full' && 25 || 15 }}
     permissions:
       contents: read # Required by actions/checkout
@@ -302,8 +301,7 @@ jobs:
           if [[ "$MODE" == "full" ]]; then
             case "$SHARD" in
               1/1) pnpm test:browser --workers="$WORKERS" ;;
-              1/2|2/2) node scripts/ci/run-timed-chromium-shard.mjs "$SHARD" ;;
-              *) exit 1 ;;
+              *) node scripts/ci/run-timed-chromium-shard.mjs "$SHARD" ;;
             esac
           else
             read -r -a specs <<< "$SPECS"

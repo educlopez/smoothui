@@ -121,6 +121,7 @@ const useCardPosition = (
   isOpen: boolean,
   placement: SocialHoverCardPlacement,
 ) => {
+  // The card hangs from the wrapper, which can be taller than the trigger.
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [resolvedPlacement, setResolvedPlacement] = useState<"bottom" | "top">(
     placement === "top" ? "top" : "bottom",
@@ -128,13 +129,12 @@ const useCardPosition = (
   const [maxHeight, setMaxHeight] = useState<number>();
 
   useLayoutEffect(() => {
-    // The card hangs from the wrapper, whose line box can end below the trigger.
-    const anchor = wrapperRef.current;
-    if (!(isOpen && anchor)) {
+    const wrapper = wrapperRef.current;
+    if (!(isOpen && wrapper)) {
       return;
     }
     const position = () => {
-      const rect = anchor.getBoundingClientRect();
+      const rect = wrapper.getBoundingClientRect();
       const below = window.innerHeight - rect.bottom;
       const above = rect.top;
       const top =
