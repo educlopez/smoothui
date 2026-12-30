@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const safeFile = /^[\w./-]+\.(?:[cm]?[jt]sx?)$/;
+const shardName = /^([1-9])\/([2-9])$/;
 const traversal = /(?:^|\/)\.\.(?:\/|$)/;
 
 export const collectCases = ({ suites }) => {
@@ -34,14 +35,16 @@ export const collectCases = ({ suites }) => {
   return files;
 };
 
-export const balanceFiles = (files, timings) => {
+export const balanceFiles = (files, timings, total) => {
   const weights = [...files.keys()]
     .map((file) => timings[file])
     .filter((weight) => Number.isFinite(weight) && weight > 0)
     .sort((a, b) => a - b);
   const fallback = weights[Math.floor(weights.length / 2)] ?? 15_000;
-  const shardA = { files: [], milliseconds: 0 };
-  const shardB = { files: [], milliseconds: 0 };
+  const shards = Array.from({ length: total }, () => ({
+    files: [],
+    milliseconds: 0,
+  }));
   const weighted = [...files.keys()]
     .map((file) => ({
       file,
@@ -55,11 +58,13 @@ export const balanceFiles = (files, timings) => {
         b.milliseconds - a.milliseconds || a.file.localeCompare(b.file, "en"),
     );
   for (const { file, milliseconds } of weighted) {
-    const target = shardA.milliseconds <= shardB.milliseconds ? shardA : shardB;
+    const target = shards.reduce((lightest, shard) =>
+      shard.milliseconds < lightest.milliseconds ? shard : lightest,
+    );
     target.files.push(file);
     target.milliseconds += milliseconds;
   }
-  return [shardA, shardB];
+  return shards;
 };
 
 export const verifyShardCases = (allCases, shardFiles, selected) => {
@@ -96,8 +101,9 @@ const inventory = (...args) =>
 
 const main = () => {
   const [, , shard, verifyOnly] = process.argv;
-  if (!(shard === "1/2" || shard === "2/2")) {
-    throw new Error("Expected Chromium shard 1/2 or 2/2");
+  const [index, total] = (shardName.exec(shard) ?? []).slice(1).map(Number);
+  if (!(index <= total)) {
+    throw new Error("Expected a Chromium shard such as 1/4");
   }
   const timings = JSON.parse(
     readFileSync(
@@ -106,9 +112,8 @@ const main = () => {
     ),
   );
   const allCases = inventory();
-  const shards = balanceFiles(allCases, timings.specMilliseconds);
-  const index = shard === "1/2" ? 0 : 1;
-  const current = shards[index];
+  const shards = balanceFiles(allCases, timings.specMilliseconds, total);
+  const current = shards[index - 1];
   const directory = mkdtempSync(join(tmpdir(), "smoothui-chromium-shard-"));
   try {
     const list = join(directory, "tests.txt");
@@ -119,12 +124,12 @@ const main = () => {
       current.files,
       inventory(...selection),
     );
-    const total = [...allCases.values()].reduce(
+    const caseCount = [...allCases.values()].reduce(
       (sum, items) => sum + items.length,
       0,
     );
     process.stdout.write(
-      `Chromium timed shard ${shard}: ${count}/${total} cases in ${current.files.length}/${allCases.size} specs; estimated ${Math.round(current.milliseconds / 1000)} s.\n`,
+      `Chromium timed shard ${shard}: ${count}/${caseCount} cases in ${current.files.length}/${allCases.size} specs; estimated ${Math.round(current.milliseconds / 1000)} s.\n`,
     );
     if (verifyOnly !== "--verify-only") {
       execFileSync("pnpm", [...playwright, "--workers=1", ...selection], {
