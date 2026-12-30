@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.9.0](https://github.com/educlopez/smoothui/compare/v4.8.0...v4.9.0) (2026-12-30)
+
+
+### Features
+
+* add Pitches and Workshop templates and white brand button labels ([de5da01](https://github.com/educlopez/smoothui/commit/de5da01dc3b5fcbc3a0c916ecd8b180072904477))
+* promote Pitches and Workshop templates to main ([05899a2](https://github.com/educlopez/smoothui/commit/05899a2f0edfd0e0703cb4e8e03a845630656d82))
+* **smooth-button:** use white labels and icons on brand buttons ([7104f80](https://github.com/educlopez/smoothui/commit/7104f806ac07f7b7ade3af6c750b3d8f63c200a0))
+* **templates:** add Pitches and Workshop templates ([216d0a3](https://github.com/educlopez/smoothui/commit/216d0a3b2588b65d310b32e6ed46818ca17d6e5d))
+
+
+### Bug Fixes
+
+* **chat-template:** keep messages across conversations and wire dead actions ([7a1065c](https://github.com/educlopez/smoothui/commit/7a1065c31acc3bde03afc5b18a787ea129ff0358))
+* **chat-template:** never reuse a conversation id for a new chat ([22cd3a1](https://github.com/educlopez/smoothui/commit/22cd3a1397c302c84c53050b6124cef886fb9dd9))
+* **dashboard-template:** keep customer changes and restore settings on cancel ([db83604](https://github.com/educlopez/smoothui/commit/db8360463e530dba9eb5ea03438092ae00afbbf9))
+* **templates:** show late conversations and allow jobs without messages ([bcbd933](https://github.com/educlopez/smoothui/commit/bcbd9332f253648d1d5286f136b1ece71c374589))
+
 ## [4.8.0](https://github.com/educlopez/smoothui/compare/v4.7.0...v4.8.0) (2026-12-29)
 
 
