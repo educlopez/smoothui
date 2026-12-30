@@ -20,7 +20,28 @@ import {
 interface AddOptions {
   force?: boolean;
   path?: string;
+  yes?: boolean;
 }
+
+/**
+ * A prompt nobody can answer ends the process with exit code 0 and nothing
+ * installed, so CI jobs and agents have to fail before the first one.
+ */
+const assertCanRun = (componentNames: string[], yes: boolean) => {
+  if (process.stdin.isTTY) {
+    return;
+  }
+  if (componentNames.length === 0) {
+    throw new Error(
+      "No terminal to pick components in. Name them: add <component> --yes",
+    );
+  }
+  if (!yes) {
+    throw new Error(
+      "No terminal to confirm in. Run the command again with --yes to install without asking.",
+    );
+  }
+};
 
 const installPackages = (
   { dependencies, devDependencies }: ReturnType<typeof collectNpmDeps>,
@@ -63,6 +84,9 @@ export async function add(
   options: AddOptions,
 ): Promise<void> {
   header();
+
+  const yes = options.yes ?? false;
+  assertCanRun(componentNames, yes);
 
   // Detect project configuration
   const config = detectConfig();
@@ -155,9 +179,7 @@ export async function add(
       ? `Install ${totalComponents} component${totalComponents > 1 ? "s" : ""} + ${totalDeps} npm package${totalDeps > 1 ? "s" : ""}?`
       : `Install ${totalComponents} component${totalComponents > 1 ? "s" : ""}?`;
 
-  const confirmed = await confirm({
-    message: confirmMessage,
-  });
+  const confirmed = yes || (await confirm({ message: confirmMessage }));
 
   if (isCancel(confirmed) || !confirmed) {
     done("Installation cancelled.");
@@ -175,6 +197,10 @@ export async function add(
       config,
       overwriteAll,
       async (filename) => {
+        if (yes) {
+          return "skip";
+        }
+
         const action = await select({
           message: `File exists: ${filename}`,
           options: [
@@ -201,7 +227,11 @@ export async function add(
     }
 
     for (const file of skipped) {
-      done(`Skipped: ${file}`);
+      done(
+        yes
+          ? `Skipped: ${file} (already exists, use --force to overwrite)`
+          : `Skipped: ${file}`,
+      );
     }
     if (item.type === "registry:theme") {
       for (const file of [...written, ...skipped]) {

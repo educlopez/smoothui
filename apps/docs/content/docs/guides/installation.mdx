@@ -50,6 +50,19 @@ Run `add` without arguments to browse and select multiple components.
   bun="bunx smoothui-cli@latest add"
 />
 
+### CI and Coding Agents
+
+Pass `--yes` to install without the confirmation prompt.
+
+<PackageManagerTabs
+  pnpm="pnpm dlx smoothui-cli@latest add siri-orb --yes"
+  npm="npx smoothui-cli@latest add siri-orb --yes"
+  yarn="yarn dlx smoothui-cli@latest add siri-orb --yes"
+  bun="bunx smoothui-cli@latest add siri-orb --yes"
+/>
+
+Files that already exist are kept. Add `--force` to overwrite them. Without a terminal, `add` needs `--yes` and at least one component name, or it exits with an error.
+
 ### List Available Components
 
 <PackageManagerTabs

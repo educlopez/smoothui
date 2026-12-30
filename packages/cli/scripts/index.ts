@@ -16,7 +16,10 @@ function printHelp(): void {
   console.log("Options:");
   console.log("  --path <path>         Custom component install path");
   console.log(
-    "  --force               Overwrite existing files without asking"
+    "  --force               Overwrite existing files without asking",
+  );
+  console.log(
+    "  --yes, -y             Install without asking, keeping existing files",
   );
   console.log("  --json                Output as JSON (list command)");
   console.log("  --help                Show this help message");
@@ -45,6 +48,7 @@ async function main(): Promise<void> {
       const componentArgs: string[] = [];
       let path: string | undefined;
       let force = false;
+      let yes = false;
 
       for (let i = 1; i < args.length; i++) {
         const arg = args[i];
@@ -53,12 +57,14 @@ async function main(): Promise<void> {
           i++;
         } else if (arg === "--force" || arg === "-f") {
           force = true;
+        } else if (arg === "--yes" || arg === "-y") {
+          yes = true;
         } else if (!arg.startsWith("-")) {
           componentArgs.push(arg);
         }
       }
 
-      await add(componentArgs, { force, path });
+      await add(componentArgs, { force, path, yes });
       return;
     }
 
