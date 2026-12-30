@@ -10,6 +10,7 @@ import { ShadcnLogo } from "@docs/components/landing/logos/shadcn-logo";
 import { TailwindLogo } from "@docs/components/landing/logos/tailwind-logo";
 import { MascotCompanion } from "@docs/components/mascot-companion";
 import { author } from "@docs/lib/author";
+import { FALLBACK_PROJECTS, type Project } from "@docs/lib/projects";
 import { cn } from "@repo/shadcn-ui/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -62,24 +63,14 @@ const developColumn: FooterColumn = {
   title: "Develop",
 };
 
-const connectColumn: FooterColumn = {
-  links: [
-    {
-      external: true,
-      href: "https://wingtics.com",
-      label: "wingtics.com",
-    },
-    { external: true, href: "https://sparkbites.dev", label: "sparkbites.dev" },
-    { external: true, href: "https://codevator.dev", label: "codevator.dev" },
-    { external: true, href: "https://thegridcn.com", label: "thegridcn.com" },
-    {
-      external: true,
-      href: "https://ui-craft.smoothui.dev",
-      label: "ui-craft",
-    },
-  ],
+const connectColumn = (projects: Project[]): FooterColumn => ({
+  links: projects.map(({ name, url }) => ({
+    external: true,
+    href: url,
+    label: name,
+  })),
   title: "By the maker",
-};
+});
 
 const techStack = [
   { className: "size-4", icon: ReactLogo, name: "React" },
@@ -244,8 +235,11 @@ function LinkColumn({ column }: { column: FooterColumn }) {
 export default function Footer({
   showOssBadge = false,
   landing = false,
+  projects = FALLBACK_PROJECTS,
 }: {
   landing?: boolean;
+  /** From `getProjects()`; client pages such as not-found use the copy. */
+  projects?: Project[];
   showOssBadge?: boolean;
 } = {}) {
   const bandRef = useRef<HTMLDivElement>(null);
@@ -287,6 +281,7 @@ export default function Footer({
           <FooterBody
             compact
             landing
+            projects={projects}
             showMark={false}
             showOssBadge={showOssBadge}
           />
@@ -300,7 +295,11 @@ export default function Footer({
             showPhoto={showPhoto}
           />
           <div className="relative z-10 pt-16 pb-10 sm:pt-20 sm:pb-12">
-            <FooterBody showMark={false} showOssBadge={showOssBadge} />
+            <FooterBody
+              projects={projects}
+              showMark={false}
+              showOssBadge={showOssBadge}
+            />
           </div>
         </>
       )}
@@ -317,11 +316,13 @@ export default function Footer({
 export function FooterBody({
   compact = false,
   landing = false,
+  projects = FALLBACK_PROJECTS,
   showMark = true,
   showOssBadge = false,
 }: {
   compact?: boolean;
   landing?: boolean;
+  projects?: Project[];
   showMark?: boolean;
   showOssBadge?: boolean;
 } = {}) {
@@ -370,7 +371,7 @@ export function FooterBody({
             <LinkColumn column={navigateColumn} />
             <LinkColumn column={developColumn} />
             <div>
-              <LinkColumn column={connectColumn} />
+              <LinkColumn column={connectColumn(projects)} />
               <div className="mt-5 flex items-center gap-3">
                 <a
                   className="text-muted-foreground transition-colors duration-200 hover:text-foreground hover:underline hover:decoration-brand hover:underline-offset-4"
