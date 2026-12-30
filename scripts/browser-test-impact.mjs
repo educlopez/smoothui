@@ -8,7 +8,15 @@ export const internalDocs = [
   /^docs\/contributing\/media-provenance\/[^/]+\.(?:json|md|txt)$/,
 ];
 
+// Release PRs are generated: they only touch these and a manifest version.
+export const releaseNotes = [
+  ".release-please-manifest.json",
+  "packages/cli/CHANGELOG.md",
+  "packages/smoothui/CHANGELOG.md",
+];
+
 export const unrelatedPaths = [
+  ...releaseNotes,
   "AGENTS.md",
   "CONTRIBUTING.md",
   "README.md",
@@ -43,6 +51,28 @@ export const dashboardPaths = [
 ];
 
 export const impactRules = [
+  {
+    // Changelog entries are written twice: in the guide and in the popover.
+    paths: [
+      "apps/docs/content/docs/guides/",
+      "apps/docs/lib/changelog-data.ts",
+    ],
+    specs: [
+      "tests/browser/design-accessibility.spec.ts",
+      "tests/browser/docs-index-layout.spec.ts",
+      "tests/browser/seo-growth.spec.ts",
+    ],
+  },
+  {
+    paths: ["apps/docs/content/blog/"],
+    specs: [
+      "tests/browser/blog-cover-artwork.spec.ts",
+      "tests/browser/design-accessibility.spec.ts",
+      "tests/browser/docs-index-layout.spec.ts",
+      "tests/browser/generated-demo-media.spec.ts",
+      "tests/browser/seo-growth.spec.ts",
+    ],
+  },
   {
     paths: dashboardPaths,
     specs: [
