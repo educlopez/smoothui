@@ -89,11 +89,25 @@ test("new components and blocks are prerendered in the sample", () => {
   const result = plan([
     "packages/smoothui/components/index.ts",
     "packages/smoothui/components/not-yet-mapped/index.tsx",
-    "packages/smoothui/blocks/faq-4/index.tsx",
+    "packages/smoothui/blocks/faqs/faq-4/index.tsx",
+    "packages/smoothui/blocks/faqs/index.ts",
+    "packages/smoothui/templates/chat-template/index.tsx",
   ]);
   assert.equal(result.docs, "sample");
   assert.equal(result.unit, "full");
-  assert.deepEqual(result.slugs, ["faq-4", "not-yet-mapped"]);
+  assert.deepEqual(result.slugs, [
+    "chat",
+    "chat-template",
+    "faq-4",
+    "faqs",
+    "not-yet-mapped",
+  ]);
+});
+
+test("a category index page is sampled by its directory name", () => {
+  const result = plan(["apps/docs/content/docs/guides/index.mdx"]);
+  assert.equal(result.docs, "sample");
+  assert.deepEqual(result.slugs, ["guides"]);
 });
 
 test("registry, config and shared library inputs build every docs page", () => {
@@ -109,6 +123,8 @@ test("registry, config and shared library inputs build every docs page", () => {
     "apps/docs/scripts/verify-registry.mts",
     "packages/data/index.ts",
     "packages/shadcn-ui/components/ui/button.tsx",
+    "packages/smoothui/blocks/index.ts",
+    "packages/smoothui/blocks/shared/logo-marquee.tsx",
     "packages/smoothui/lib/animation.ts",
   ]) {
     const result = plan([file, "apps/docs/app/blog/page.tsx"]);

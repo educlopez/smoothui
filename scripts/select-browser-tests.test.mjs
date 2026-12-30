@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import {
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   renameSync,
   rmSync,
   writeFileSync,
@@ -24,6 +25,7 @@ import {
 } from "./select-browser-tests.mjs";
 
 const knownSpecs = readSpecs();
+const componentFolder = /^packages\/smoothui\/components\/([a-z0-9-]+)\/$/;
 
 const planFor = (files, options = {}) =>
   planBrowserRuns({
@@ -40,6 +42,26 @@ test("all mapped and repeat specs exist", () => {
     ...impactRules.flatMap((rule) => rule.specs),
   ]) {
     assert.ok(knownSpecs.includes(spec), `Missing ${spec}`);
+  }
+});
+
+test("a mapped component lists every spec that opens it", () => {
+  const roles = /getByRole\(\s*"[a-z]+"|haspopup="[a-z]+"/g;
+  const sources = knownSpecs.map((spec) => ({
+    source: readFileSync(spec, "utf8").replace(roles, ""),
+    spec,
+  }));
+  for (const { paths, specs } of impactRules) {
+    const slug = componentFolder.exec(paths[0])?.[1];
+    if (!slug) {
+      continue;
+    }
+    const mention = new RegExp(`["'\`/]${slug}["'\`?#/]`);
+    for (const { source, spec } of sources) {
+      if (mention.test(source)) {
+        assert.ok(specs.includes(spec), `${slug} is missing ${spec}`);
+      }
+    }
   }
 });
 
@@ -68,6 +90,7 @@ test("an isolated component runs only its related specs by default", () => {
   assert.equal(plan.actual.mode, "affected");
   assert.deepEqual(plan.actual.specs, [
     "tests/browser/bencho-next-ten.spec.ts",
+    "tests/browser/mobile-interactions.spec.ts",
   ]);
   assert.deepEqual(plan.repeat, []);
 });
