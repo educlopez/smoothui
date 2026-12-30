@@ -17,7 +17,7 @@ export const BLOCK_COUNT = 35;
 export const BLOCK_CATEGORY_COUNT = 10;
 
 /** Full templates, one per page under /docs/templates. */
-export const TEMPLATE_COUNT = 2;
+export const TEMPLATE_COUNT = 4;
 
 /** Primitives + components + charts — marketing total for “pieces you can install”. */
 export const UI_COUNT = PRIMITIVE_COUNT + COMPONENT_COUNT + CHART_COUNT;

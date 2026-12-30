@@ -55,15 +55,12 @@ import { DURATION_INSTANT, SPRING_DEFAULT } from "../../lib/animation";
 import {
   ANNOUNCEMENT,
   type AppScreen,
-  CUSTOMERS,
   VIEWER,
   WORKSPACE,
 } from "./dashboard-data";
 import { SmoothUILogo } from "./smoothui-logo";
 
 interface NavItem {
-  /** A count shown at the end of the row. */
-  count?: number;
   icon: ReactNode;
   id: AppScreen;
   label: string;
@@ -78,7 +75,6 @@ const NAV_GROUPS: { items: NavItem[]; label: string }[] = [
         label: "Overview",
       },
       {
-        count: CUSTOMERS.length,
         icon: <Users aria-hidden="true" />,
         id: "customers",
         label: "Customers",
@@ -121,7 +117,13 @@ const useDocumentTheme = () => {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
+    const root = document.documentElement;
+    const read = () => setIsDark(root.classList.contains("dark"));
+    read();
+    // Something else on the page can flip the class too; keep the label true.
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
   const toggle = () => {
@@ -135,6 +137,8 @@ const useDocumentTheme = () => {
 
 export interface DashboardShellProps {
   children: ReactNode;
+  /** Shown at the end of the Customers row. */
+  customerCount: number;
   onNavigate: (screen: AppScreen) => void;
   onSignOut: () => void;
   screen: AppScreen;
@@ -142,6 +146,7 @@ export interface DashboardShellProps {
 
 export const DashboardShell = ({
   children,
+  customerCount,
   onNavigate,
   onSignOut,
   screen,
@@ -213,6 +218,7 @@ export const DashboardShell = ({
   const pane = (onClose?: () => void) => (
     <NavPane
       accountItems={accountItems}
+      customerCount={customerCount}
       onClose={onClose}
       onDismissNews={() => setShowNews(false)}
       onNavigate={go}
@@ -339,6 +345,7 @@ const Wordmark = ({ hideName = false }: { hideName?: boolean }) => (
 
 interface NavPaneProps {
   accountItems: DropdownMenuItemConfig[];
+  customerCount: number;
   /** Present in the drawer, where the header button closes it. */
   onClose?: () => void;
   onDismissNews: () => void;
@@ -350,6 +357,7 @@ interface NavPaneProps {
 
 const NavPane = ({
   accountItems,
+  customerCount,
   onClose,
   onDismissNews,
   onNavigate,
@@ -397,17 +405,29 @@ const NavPane = ({
           )}
         </div>
 
-        {collapsed ? null : (
+        {collapsed ? (
           <SmoothButton
             aria-keyshortcuts="Meta+K Control+K"
-            className="h-10 w-full justify-start gap-2 bg-card px-3 font-normal text-muted-foreground"
+            aria-label="Search"
+            className="self-center text-muted-foreground"
             onClick={onOpenSearch}
+            size="icon"
+            type="button"
+            variant="ghost"
+          >
+            <Search aria-hidden="true" />
+          </SmoothButton>
+        ) : (
+          <SmoothButton
+            aria-keyshortcuts="Meta+K Control+K"
+            className="h-10 w-full bg-card px-3 font-normal text-muted-foreground [&>span]:w-full [&>span]:justify-start"
+            onClick={onOpenSearch}
+            suffix={<Kbd className="ml-auto">⌘K</Kbd>}
             type="button"
             variant="outline"
           >
             <Search aria-hidden="true" size={16} />
-            <span className="flex-1 text-left">Search</span>
-            <Kbd>⌘K</Kbd>
+            Search
           </SmoothButton>
         )}
       </SidebarHeader>
@@ -431,14 +451,14 @@ const NavPane = ({
                   >
                     {item.label}
                   </SidebarMenuButton>
-                  {item.count === undefined || collapsed ? null : (
+                  {item.id !== "customers" || collapsed ? null : (
                     <Badge
                       aria-hidden="true"
                       className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 bg-card tabular-nums"
                       size="sm"
                       variant="outline"
                     >
-                      {item.count}
+                      {customerCount}
                     </Badge>
                   )}
                 </SidebarMenuItem>
@@ -487,7 +507,7 @@ const NavPane = ({
               src={ANNOUNCEMENT.photo}
               width={240}
             />
-            <p className="mt-1 text-pretty text-muted-foreground text-sm">
+            <p className="mt-3 text-pretty text-muted-foreground text-sm">
               See next quarter's MRR from today's trials and renewals.
             </p>
             <div className="mt-3 flex gap-3 text-sm">

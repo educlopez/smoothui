@@ -54,7 +54,7 @@ Never hardcode a colour (hex, `rgb()`, `zinc-*`, `emerald-*`…) in a component 
 | Soft neutral wash, selected row, chip | `bg-primary` + `text-primary-foreground` | **Not shadcn's ink.** `primary` is SmoothUI's light grey surface |
 | Quieter surface / hover wash | `bg-muted`, `bg-secondary` | |
 | Body text / secondary text | `text-foreground` / `text-muted-foreground` | |
-| Brand accent | `bg-brand` + `text-brand-action-ink` | Use dark ink for small action labels. White `text-on-brand` is reserved for large marks. |
+| Brand accent | `bg-brand` + `text-on-brand` | White labels and icons on pink are about 2.7:1, a brand decision below AA. Keep the label short and at medium weight. |
 | Destructive | `bg-destructive` + `text-destructive-fg` | foreground flips to dark ink in dark mode |
 | Status | `bg-success`, `bg-warning`, `bg-info` + matching `-foreground` | for badges, alerts, toasts, status dots |
 | Neutral ramp | `smooth-50` … `smooth-1000` | 50 is lightest in light mode and darkest in dark mode |

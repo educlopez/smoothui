@@ -3,11 +3,22 @@
 import { cn } from "@repo/smoothui-utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { type ChatConversation, CONVERSATIONS } from "./chat-data";
+import {
+  type ChatConversation,
+  type ChatTurn,
+  CONVERSATIONS,
+} from "./chat-data";
 import ChatSidebar from "./chat-sidebar";
 import ChatThread from "./chat-thread";
 
-const NEW_CHAT_ID = "__new__";
+const TITLE_LENGTH = 40;
+
+const titleFrom = (turn: ChatTurn): string => {
+  const text = turn.text ?? "New chat";
+  return text.length > TITLE_LENGTH
+    ? `${text.slice(0, TITLE_LENGTH).trimEnd()}…`
+    : text;
+};
 
 /** No overshoot: a drawer that bounces past its edge reads as a bug. */
 const DRAWER_SPRING = { bounce: 0, duration: 0.3, type: "spring" as const };
@@ -19,6 +30,10 @@ export interface ChatTemplateProps {
   conversations?: ChatConversation[];
   /** Which conversation opens first. Defaults to the newest one. */
   defaultConversationId?: string;
+  /** Adds a Settings item to the account menu. */
+  onOpenSettings?: () => void;
+  /** Adds a Sign out item to the account menu. */
+  onSignOut?: () => void;
 }
 
 /**
@@ -30,11 +45,26 @@ export interface ChatTemplateProps {
  */
 const ChatTemplate = ({
   className,
-  conversations = CONVERSATIONS,
+  conversations: providedConversations = CONVERSATIONS,
   defaultConversationId,
+  onOpenSettings,
+  onSignOut,
 }: ChatTemplateProps) => {
+  // Transcripts live here, not in the thread, so what was sent is still there
+  // after visiting another conversation. Only the chats written in are kept:
+  // the rest come straight from the prop, so late or refreshed data shows up.
+  const [written, setWritten] = useState<ChatConversation[]>([]);
+  const conversations = [
+    ...written.filter(
+      ({ id }) => !providedConversations.some((provided) => provided.id === id),
+    ),
+    ...providedConversations.map(
+      (provided) => written.find(({ id }) => id === provided.id) ?? provided,
+    ),
+  ];
+  const newChats = useRef(0);
   const [activeId, setActiveId] = useState(
-    defaultConversationId ?? conversations[0]?.id ?? NEW_CHAT_ID,
+    defaultConversationId ?? providedConversations[0]?.id ?? "new-0",
   );
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   // Narrow screens have no column for the list, so it arrives as a drawer.
@@ -70,6 +100,40 @@ const ChatTemplate = ({
     setIsDrawerOpen(false);
   };
 
+  /** A fresh id each time. The chat joins the list with its first message. */
+  const startChat = () => {
+    let id: string;
+    do {
+      newChats.current += 1;
+      id = `new-${newChats.current}`;
+    } while (conversations.some((conversation) => conversation.id === id));
+    open(id);
+  };
+
+  const setTurns = (id: string, update: (turns: ChatTurn[]) => ChatTurn[]) =>
+    setWritten((current) => {
+      if (current.some((conversation) => conversation.id === id)) {
+        return current.map((conversation) =>
+          conversation.id === id
+            ? { ...conversation, turns: update(conversation.turns) }
+            : conversation,
+        );
+      }
+      const provided = providedConversations.find(
+        (conversation) => conversation.id === id,
+      );
+      if (provided) {
+        return [...current, { ...provided, turns: update(provided.turns) }];
+      }
+      const turns = update([]);
+      return turns.length === 0
+        ? current
+        : [
+            { group: "Today", id, title: titleFrom(turns[0]), turns },
+            ...current,
+          ];
+    });
+
   const active = conversations.find(
     (conversation) => conversation.id === activeId,
   );
@@ -88,8 +152,10 @@ const ChatTemplate = ({
         className="hidden md:flex"
         collapsed={!isSidebarOpen}
         conversations={conversations}
-        onNewChat={() => open(NEW_CHAT_ID)}
+        onNewChat={startChat}
+        onOpenSettings={onOpenSettings}
         onSelect={open}
+        onSignOut={onSignOut}
         onToggleCollapsed={() => setIsSidebarOpen((isOpen) => !isOpen)}
       />
 
@@ -142,8 +208,10 @@ const ChatTemplate = ({
                 className="h-full bg-background shadow-black/10 shadow-xl"
                 collapsed={false}
                 conversations={conversations}
-                onNewChat={() => open(NEW_CHAT_ID)}
+                onNewChat={startChat}
+                onOpenSettings={onOpenSettings}
                 onSelect={open}
+                onSignOut={onSignOut}
                 onToggleCollapsed={() => setIsDrawerOpen(false)}
               />
             </motion.div>
@@ -157,6 +225,7 @@ const ChatTemplate = ({
         <ChatThread
           key={activeId}
           onOpenSidebar={() => setIsDrawerOpen(true)}
+          onTurnsChange={(update) => setTurns(activeId, update)}
           title={active?.title ?? "New chat"}
           turns={active?.turns ?? []}
         />

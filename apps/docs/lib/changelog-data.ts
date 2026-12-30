@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 29, 2026",
+    description:
+      "Two new templates, a magazine's pitch desk and a repair shop's front desk, plus fixes to the chat and dashboard templates.",
+    href: "/docs/guides/changelog#pitches-and-workshop-templates",
+    id: "pitches-and-workshop-templates",
+    title: "Pitches and Workshop templates",
+    version: "December 2026",
+  },
+  {
     date: "Dec 28, 2026",
     description:
       "Seven components with one particle fluid: splatter, flow, lettering, a hold button, progress, a form field, and a view transition.",

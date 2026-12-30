@@ -14745,12 +14745,21 @@ importers:
       '@repo/ai-tool-call':
         specifier: workspace:*
         version: link:../../components/ai-tool-call
+      '@repo/dropdown-menu':
+        specifier: workspace:*
+        version: link:../../components/dropdown-menu
       '@repo/siri-orb':
         specifier: workspace:*
         version: link:../../components/siri-orb
+      '@repo/smooth-button':
+        specifier: workspace:*
+        version: link:../../components/smooth-button
       '@repo/smoothui-utils':
         specifier: workspace:*
         version: link:../../../smoothui-utils
+      '@smoothui/data':
+        specifier: workspace:*
+        version: link:../../../data
       lucide-react:
         specifier: ^0.545.0
         version: 0.545.0(react@19.2.6)
@@ -14869,6 +14878,203 @@ importers:
       '@repo/toggle-group':
         specifier: workspace:*
         version: link:../../components/toggle-group
+      '@smoothui/data':
+        specifier: workspace:*
+        version: link:../../../data
+      lucide-react:
+        specifier: ^0.545.0
+        version: 0.545.0(react@19.2.6)
+      motion:
+        specifier: ^12.23.25
+        version: 12.38.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      react:
+        specifier: ^19.2.1
+        version: 19.2.6
+      react-dom:
+        specifier: ^19.2.1
+        version: 19.2.6(react@19.2.6)
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../../../typescript-config
+      '@types/react':
+        specifier: ^19.2.7
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.3(@types/react@19.2.14)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/smoothui/templates/pitches-template:
+    dependencies:
+      '@repo/ai-loader':
+        specifier: workspace:*
+        version: link:../../components/ai-loader
+      '@repo/ai-prompt-input':
+        specifier: workspace:*
+        version: link:../../components/ai-prompt-input
+      '@repo/ai-response':
+        specifier: workspace:*
+        version: link:../../components/ai-response
+      '@repo/ai-suggestions':
+        specifier: workspace:*
+        version: link:../../components/ai-suggestions
+      '@repo/ai-task-list':
+        specifier: workspace:*
+        version: link:../../components/ai-task-list
+      '@repo/avatar':
+        specifier: workspace:*
+        version: link:../../components/avatar
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../../components/badge
+      '@repo/checkbox':
+        specifier: workspace:*
+        version: link:../../components/checkbox
+      '@repo/dialog':
+        specifier: workspace:*
+        version: link:../../components/dialog
+      '@repo/dropdown-menu':
+        specifier: workspace:*
+        version: link:../../components/dropdown-menu
+      '@repo/empty':
+        specifier: workspace:*
+        version: link:../../components/empty
+      '@repo/input':
+        specifier: workspace:*
+        version: link:../../components/input
+      '@repo/smooth-button':
+        specifier: workspace:*
+        version: link:../../components/smooth-button
+      '@repo/smoothui-utils':
+        specifier: workspace:*
+        version: link:../../../smoothui-utils
+      '@repo/tabs':
+        specifier: workspace:*
+        version: link:../../components/tabs
+      '@repo/textarea':
+        specifier: workspace:*
+        version: link:../../components/textarea
+      '@repo/toast':
+        specifier: workspace:*
+        version: link:../../components/toast
+      '@smoothui/data':
+        specifier: workspace:*
+        version: link:../../../data
+      lucide-react:
+        specifier: ^0.545.0
+        version: 0.545.0(react@19.2.6)
+      motion:
+        specifier: ^12.23.25
+        version: 12.38.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      react:
+        specifier: ^19.2.1
+        version: 19.2.6
+      react-dom:
+        specifier: ^19.2.1
+        version: 19.2.6(react@19.2.6)
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../../../typescript-config
+      '@types/react':
+        specifier: ^19.2.7
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.3(@types/react@19.2.14)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/smoothui/templates/workshop-template:
+    dependencies:
+      '@repo/ai-approval':
+        specifier: workspace:*
+        version: link:../../components/ai-approval
+      '@repo/ai-branch':
+        specifier: workspace:*
+        version: link:../../components/ai-branch
+      '@repo/ai-conversation':
+        specifier: workspace:*
+        version: link:../../components/ai-conversation
+      '@repo/ai-loader':
+        specifier: workspace:*
+        version: link:../../components/ai-loader
+      '@repo/ai-message':
+        specifier: workspace:*
+        version: link:../../components/ai-message
+      '@repo/ai-prompt-input':
+        specifier: workspace:*
+        version: link:../../components/ai-prompt-input
+      '@repo/ai-reasoning':
+        specifier: workspace:*
+        version: link:../../components/ai-reasoning
+      '@repo/ai-response':
+        specifier: workspace:*
+        version: link:../../components/ai-response
+      '@repo/ai-suggestions':
+        specifier: workspace:*
+        version: link:../../components/ai-suggestions
+      '@repo/ai-task-list':
+        specifier: workspace:*
+        version: link:../../components/ai-task-list
+      '@repo/ai-tool-call':
+        specifier: workspace:*
+        version: link:../../components/ai-tool-call
+      '@repo/avatar':
+        specifier: workspace:*
+        version: link:../../components/avatar
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../../components/badge
+      '@repo/collapsible':
+        specifier: workspace:*
+        version: link:../../components/collapsible
+      '@repo/combobox':
+        specifier: workspace:*
+        version: link:../../components/combobox
+      '@repo/dialog':
+        specifier: workspace:*
+        version: link:../../components/dialog
+      '@repo/dropdown-menu':
+        specifier: workspace:*
+        version: link:../../components/dropdown-menu
+      '@repo/empty':
+        specifier: workspace:*
+        version: link:../../components/empty
+      '@repo/input':
+        specifier: workspace:*
+        version: link:../../components/input
+      '@repo/select':
+        specifier: workspace:*
+        version: link:../../components/select
+      '@repo/sidebar':
+        specifier: workspace:*
+        version: link:../../components/sidebar
+      '@repo/siri-orb':
+        specifier: workspace:*
+        version: link:../../components/siri-orb
+      '@repo/smooth-button':
+        specifier: workspace:*
+        version: link:../../components/smooth-button
+      '@repo/smoothui-utils':
+        specifier: workspace:*
+        version: link:../../../smoothui-utils
+      '@repo/sparkline':
+        specifier: workspace:*
+        version: link:../../components/sparkline
+      '@repo/tabs':
+        specifier: workspace:*
+        version: link:../../components/tabs
+      '@repo/textarea':
+        specifier: workspace:*
+        version: link:../../components/textarea
+      '@repo/toast':
+        specifier: workspace:*
+        version: link:../../components/toast
       '@smoothui/data':
         specifier: workspace:*
         version: link:../../../data

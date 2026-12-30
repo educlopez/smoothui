@@ -54,7 +54,7 @@ describe.each(twins)("SmoothButton %s tokens", (_name, SmoothButton) => {
     );
     const classes = classesOf(getByRole("button"));
     expect(classes).toContain("border-on-brand/25");
-    expect(classes).toContain("var(--color-brand-action-ink)");
+    expect(classes).toContain("var(--color-on-brand)");
   });
 
   it.each(COLORS)("the %s color axis carries no literal colour", (color) => {
@@ -74,7 +74,7 @@ describe.each(twins)("SmoothButton %s tokens", (_name, SmoothButton) => {
     );
     expect(
       classesOf(accent.container.querySelector("button") as HTMLElement),
-    ).toContain("[--btn-fg:var(--color-brand-action-ink)]");
+    ).toContain("[--btn-fg:var(--color-on-brand)]");
     const destructive = render(
       <SmoothButton color="destructive" variant="solid">
         D

@@ -450,7 +450,7 @@ export const ForgotPasswordScreen = ({
 
             {error ? (
               <p
-                className="mb-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-destructive text-sm"
+                className="mb-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-destructive-ink text-sm"
                 role="alert"
               >
                 {error}
