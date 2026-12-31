@@ -41,7 +41,12 @@ npx smoothui-cli add siri-orb --path src/components/ui
 
 # Force overwrite existing files
 npx smoothui-cli add siri-orb --force
+
+# Install without asking, for CI and coding agents
+npx smoothui-cli add siri-orb --yes
 ```
+
+`--yes` keeps the files that already exist. Add `--force` to overwrite them. Without a terminal and without `--yes`, the command exits with an error and installs nothing.
 
 ## Features
 
