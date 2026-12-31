@@ -81,10 +81,12 @@ try {
     existsSync(join(project, "node_modules/clsx/package.json")),
     "The dependency was not installed",
   );
-  const { dependencies } = JSON.parse(
-    readFileSync(join(project, "package.json"), "utf8"),
+  // npm saves a caret by itself, so only the installed version shows a lost ^:
+  // the range resolves to a newer release than its lower bound.
+  const { version } = JSON.parse(
+    readFileSync(join(project, "node_modules/clsx/package.json"), "utf8"),
   );
-  assert.match(dependencies.clsx, /^\^2\./, "The version range was changed");
+  assert.notEqual(version, "2.1.0", "The ^ in the version range was lost");
 } finally {
   server.close();
   rmSync(project, { force: true, maxRetries: 3, recursive: true });
