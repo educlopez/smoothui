@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.0](https://github.com/educlopez/smoothui/compare/cli-v1.4.0...cli-v1.5.0) (2026-12-31)
+
+
+### Features
+
+* **cli:** add --yes and fail when nobody can confirm ([8caa314](https://github.com/educlopez/smoothui/commit/8caa3147b0f45340f2243512426f3f3b2a2b9df9))
+* **cli:** add --yes and fail when nobody can confirm ([4c2b9a5](https://github.com/educlopez/smoothui/commit/4c2b9a5dd7975b4c24bcc9e421139578699f454d))
+* promote the CLI --yes option to main ([d35d693](https://github.com/educlopez/smoothui/commit/d35d69316a19f58ea91fdee3a8291acb2ff0c6e8))
+
 ## [1.4.0](https://github.com/educlopez/smoothui/compare/cli-v1.3.0...cli-v1.4.0) (2026-12-27)
 
 
