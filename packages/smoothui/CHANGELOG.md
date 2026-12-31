@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.11.0](https://github.com/educlopez/smoothui/compare/v4.10.0...v4.11.0) (2026-12-31)
+
+
+### Features
+
+* **docs:** newest-first catalogues, one site menu and a quieter focus ring ([59b5b88](https://github.com/educlopez/smoothui/commit/59b5b88ef9fd2f7ebf0a97f57b038279a1fcbb19))
+* promote newest-first catalogues and the shared site menu to main ([d040040](https://github.com/educlopez/smoothui/commit/d040040641113b99afee38112ff04b879970852e))
+
 ## [4.10.0](https://github.com/educlopez/smoothui/compare/v4.9.0...v4.10.0) (2026-12-30)
 
 
