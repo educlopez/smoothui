@@ -493,6 +493,39 @@ describe("component installation", () => {
     },
   );
 
+  describe("on Windows", () => {
+    const { platform } = process;
+
+    beforeEach(() => {
+      vi.stubEnv("ComSpec", "cmd.exe");
+      Object.defineProperty(process, "platform", { value: "win32" });
+    });
+
+    afterEach(() => {
+      Object.defineProperty(process, "platform", { value: platform });
+      vi.unstubAllEnvs();
+    });
+
+    it("starts the package manager through cmd.exe with quoted arguments", () => {
+      processMocks.spawnSync.mockReturnValue({ status: 0 });
+
+      expect(installDependencies(["motion@^12.0.0"], [], "npm")).toBe(true);
+      expect(processMocks.spawnSync).toHaveBeenCalledWith(
+        "cmd.exe",
+        ["/d", "/s", "/c", '"npm "install" "motion@^12.0.0""'],
+        { stdio: "pipe", windowsVerbatimArguments: true },
+      );
+    });
+
+    it.each(["motion & calc", 'motion" & calc "', "%PATH%", "motion\ncalc"])(
+      "refuses to pass %j to cmd.exe",
+      (name) => {
+        expect(installDependencies([name], [], "npm")).toBe(false);
+        expect(processMocks.spawnSync).not.toHaveBeenCalled();
+      },
+    );
+  });
+
   it.each(["npm", "pnpm", "yarn", "bun"] as const)(
     "does not spawn %s when dependency lists are empty",
     (packageManager) => {

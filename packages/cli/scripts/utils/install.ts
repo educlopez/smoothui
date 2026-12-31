@@ -25,6 +25,8 @@ import {
 import type { ProjectConfig, RegistryItem } from "../types.js";
 import { registryStylesheet } from "./stylesheet.js";
 
+const WINDOWS_SAFE_ARGUMENT = /^[\w@/.:~^<>=*|+ -]+$/;
+
 export const transformImports = (
   content: string,
   alias: string,
@@ -337,6 +339,25 @@ export const writeComponent = async (
   return { skipped, written };
 };
 
+// Windows package managers are .cmd files, which only start through cmd.exe.
+// Package names come from the registry, so reject anything cmd.exe could read
+// as syntax and quote the rest: a bare ^ in a version range would be dropped.
+const runInstallCommand = (cmd: string, args: string[]): boolean => {
+  if (process.platform !== "win32") {
+    return spawnSync(cmd, args, { stdio: "pipe" }).status === 0;
+  }
+  if (!args.every((argument) => WINDOWS_SAFE_ARGUMENT.test(argument))) {
+    return false;
+  }
+  const line = [cmd, ...args.map((argument) => `"${argument}"`)].join(" ");
+  const result = spawnSync(
+    process.env.ComSpec ?? "cmd.exe",
+    ["/d", "/s", "/c", `"${line}"`],
+    { stdio: "pipe", windowsVerbatimArguments: true },
+  );
+  return result.status === 0;
+};
+
 export const installDependencies = (
   deps: string[],
   devDeps: string[],
@@ -347,11 +368,7 @@ export const installDependencies = (
   // Install regular dependencies
   if (deps.length > 0) {
     const [cmd, ...args] = buildInstallCommand(deps, packageManager);
-    const result = spawnSync(cmd, args, {
-      stdio: "pipe",
-    });
-
-    if (result.status !== 0) {
+    if (!runInstallCommand(cmd, args)) {
       success = false;
     }
   }
@@ -359,11 +376,7 @@ export const installDependencies = (
   // Install dev dependencies
   if (devDeps.length > 0) {
     const [cmd, ...args] = buildInstallCommand(devDeps, packageManager, true);
-    const result = spawnSync(cmd, args, {
-      stdio: "pipe",
-    });
-
-    if (result.status !== 0) {
+    if (!runInstallCommand(cmd, args)) {
       success = false;
     }
   }
