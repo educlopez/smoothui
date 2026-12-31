@@ -1,10 +1,14 @@
+import { addedDate, byNewest, isRecent } from "@docs/lib/catalogue-dates";
 import { source } from "@docs/lib/source";
 
 export interface TemplateMeta {
+  /** ISO date the template was published. */
+  added: string;
   description: string;
   href: string;
   /** Registry name, and the id of its isolated preview route. */
   installer: string;
+  isNew: boolean;
   slug: string;
   title: string;
 }
@@ -31,13 +35,20 @@ export const getTemplates = (): TemplateMeta[] => {
     }
 
     templates.push({
+      added: addedDate(`templates/${slug}`),
       description: page.data.description ?? "",
       href: page.url,
       installer,
+      isNew: isRecent(`templates/${slug}`),
       slug,
       title: page.data.title,
     });
   }
 
-  return templates.sort((a, b) => a.title.localeCompare(b.title));
+  return templates.sort((a, b) =>
+    byNewest(
+      { key: `templates/${a.slug}`, title: a.title },
+      { key: `templates/${b.slug}`, title: b.title },
+    ),
+  );
 };

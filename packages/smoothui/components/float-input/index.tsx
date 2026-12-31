@@ -44,7 +44,7 @@ export default function FloatInput({
       <input
         {...inputProps}
         className={cn(
-          "peer state-transition focus-ring h-(--sui-control) w-full rounded-md border border-input bg-card px-3 text-base text-foreground shadow-xs outline-none placeholder:text-transparent focus:placeholder:text-muted-foreground focus-visible:border-ring disabled:cursor-not-allowed disabled:border-foreground/20 disabled:bg-muted disabled:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:pointer-fine:text-sm dark:aria-invalid:ring-destructive/40",
+          "peer state-transition focus-ring h-(--sui-control) w-full rounded-md border border-input bg-card px-3 text-base text-foreground shadow-xs outline-none placeholder:text-transparent focus:placeholder:text-muted-foreground focus-visible:border-transparent disabled:cursor-not-allowed disabled:border-foreground/20 disabled:bg-muted disabled:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:pointer-fine:text-sm dark:aria-invalid:ring-destructive/40",
           icon && "ps-10",
           inputClassName,
         )}

@@ -1,0 +1,110 @@
+/* The docs menu floats, so the columns beside it own the full height. At the
+   top of the page they leave room for the logo and the search. */
+#nd-notebook-layout {
+  --docs-menu-row: 3.5rem;
+}
+
+#nd-notebook-layout [data-sidebar-placeholder] {
+  top: 0;
+  height: 100dvh;
+  margin-top: calc(-1 * var(--docs-menu-row));
+}
+
+#nd-notebook-layout #nd-sidebar {
+  padding-top: var(--docs-menu-row);
+}
+
+#nd-notebook-layout #nd-toc {
+  top: 0;
+  height: 100dvh;
+  padding-top: calc(var(--docs-menu-row) + 3rem);
+  margin-top: calc(-1 * var(--docs-menu-row));
+}
+
+/* The fade under the menu belongs to the article, not to its neighbours. */
+@media (width >= 48rem) {
+  #nd-notebook-layout .docs-header-veil {
+    right: 0;
+    left: var(--fd-sidebar-col);
+    width: auto;
+  }
+}
+
+/* Pages with a breadcrumb row bring their own fade. */
+#nd-notebook-layout:has(.split-reading) .docs-header-veil {
+  display: none;
+}
+
+@media (width >= 64rem) {
+  #nd-notebook-layout:has(.reading-veil-top) .docs-header-veil {
+    display: none;
+  }
+}
+
+/* Below xl the table of contents is a bar under the menu. It takes over the
+   fade, without the rule that used to close the old header. */
+@media (width < 80rem) {
+  #nd-notebook-layout [data-toc-popover] header {
+    background-color: var(--docs-page-surface);
+    border-bottom-color: transparent;
+  }
+
+  #nd-notebook-layout:has([data-toc-popover]) .docs-header-veil {
+    --stop: 100% !important;
+
+    height: var(--docs-menu-row);
+    background: var(--docs-page-surface) !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .docs-stage-tools {
+    transition: translate 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* From xl the folded menu clears both sides, so the columns take the corners
+   it left. The room changes at once and the content slides over it. */
+@media (width >= 80rem) {
+  #nd-notebook-layout:not(:has(#nd-page[data-full="true"])) .docs-header-veil {
+    right: 240px;
+  }
+
+  [data-docs-menu-folded="true"] .docs-stage-tools {
+    translate: 0 -3.5rem;
+  }
+
+  [data-docs-menu-folded="true"]
+    #nd-notebook-layout
+    #nd-sidebar[data-collapsed="false"] {
+    padding-top: 0;
+  }
+
+  [data-docs-menu-folded="true"] #nd-notebook-layout #nd-toc {
+    padding-top: 1.5rem;
+  }
+}
+
+@media (width >= 80rem) and (prefers-reduced-motion: no-preference) {
+  [data-docs-menu-folded="true"] #nd-toc > *,
+  [data-docs-menu-folded="true"] #nd-sidebar[data-collapsed="false"] > * {
+    animation: docs-column-rise 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-docs-menu-folded="false"] #nd-toc > *,
+  [data-docs-menu-folded="false"] #nd-sidebar[data-collapsed="false"] > * {
+    animation: docs-column-drop 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes docs-column-rise {
+  from {
+    transform: translateY(3.5rem);
+  }
+}
+
+@keyframes docs-column-drop {
+  from {
+    transform: translateY(-3.5rem);
+  }
+}

@@ -353,7 +353,7 @@ export default function BowSlider({
         className={cn(
           "focus-ring pointer-events-none absolute inset-x-1 top-[calc(50%-22px)] h-11 rounded-full",
           !pointerMode &&
-            "peer-focus-visible:ring-3 peer-focus-visible:ring-ring/80",
+            "peer-focus-visible:ring-2 peer-focus-visible:ring-ring",
         )}
       />
     </div>

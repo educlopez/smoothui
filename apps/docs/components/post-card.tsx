@@ -27,7 +27,7 @@ export function ReadLink() {
   return (
     <span
       aria-hidden="true"
-      className="state-transition flex items-center gap-1 font-medium text-brand-ink text-sm group-hover:text-foreground"
+      className="state-transition flex items-center gap-1 font-medium text-muted-foreground text-sm group-hover:text-foreground"
     >
       Read
       <IconChevronRightFill24
@@ -65,7 +65,7 @@ export function PostCard({
           >
             {formatDate(post.data.date as string)}
           </time>
-          <h2 className="state-transition font-semibold text-foreground group-hover:text-brand-ink">
+          <h2 className="state-transition font-semibold text-foreground group-hover:underline group-hover:decoration-border group-hover:underline-offset-4">
             {post.data.title}
           </h2>
           <p className="text-muted-foreground text-sm">

@@ -115,7 +115,7 @@ export const FooterMinimal = ({
             {socialLinks.map((social) => (
               <motion.a
                 aria-label={social.label}
-                className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
+                className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-foreground"
                 href={social.href}
                 key={social.label}
                 rel="noopener noreferrer"

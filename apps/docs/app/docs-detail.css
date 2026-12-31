@@ -79,10 +79,11 @@ div.reading-veil {
   width: auto;
 }
 
-.reading-veil-top[data-side="top"] {
-  inset-block: 0 auto;
+div.reading-veil-top[data-side="top"] {
+  /* Reaches up behind the floating menu, which has no surface of its own. */
+  inset-block: -3.5rem auto;
   z-index: -1;
-  height: calc(100% + 1.125rem);
+  height: calc(100% + 4.625rem);
 }
 
 .reading-veil-bottom[data-side="bottom"] {
@@ -165,7 +166,7 @@ div.reading-veil {
 }
 
 :root[data-custom-accent] {
-  --color-brand-ink: oklch(from var(--color-brand) 0.5 min(c, 0.2) h);
+  --color-brand-ink: oklch(from var(--color-brand) 0.54 min(c, 0.22) h);
 }
 
 :root.dark[data-custom-accent] {
@@ -391,12 +392,12 @@ div.reading-veil {
 }
 
 .docs-catalogue-card:focus-within .docs-card-arrow {
-  color: var(--color-brand-ink);
+  color: var(--color-foreground);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .docs-catalogue-card:hover .docs-card-arrow {
-    color: var(--color-brand-ink);
+    color: var(--color-foreground);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -509,33 +510,6 @@ div.reading-veil {
 
 .docs-change-badge > span {
   text-box: trim-both cap alphabetic;
-}
-
-/* Keep the notebook section switcher available below the list on small screens. */
-.docs-sidebar > div:has(> [data-component-filters]) {
-  display: contents;
-}
-.docs-sidebar > div > [data-component-filters] {
-  width: 100%;
-}
-.docs-sidebar
-  > div:has(> [data-component-filters])
-  > button[aria-haspopup="dialog"] {
-  order: 10;
-  width: calc(100% - 2rem);
-  margin: 0.75rem 1rem;
-}
-.docs-sidebar
-  > div:has(> [data-component-filters])
-  > button[aria-haspopup="dialog"]
-  p
-  + p {
-  display: none;
-}
-.docs-sidebar
-  > div:has(> [data-component-filters])
-  > button:not([aria-haspopup]) {
-  margin: 0.5rem 1rem 0 auto;
 }
 
 .docs-sidebar [data-radix-scroll-area-viewport] > div {

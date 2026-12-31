@@ -79,7 +79,7 @@ export default async function BlogPage() {
                   <span aria-hidden="true">·</span>
                   <span>{featuredReadingTime} min read</span>
                 </div>
-                <h2 className="state-transition text-balance font-semibold text-foreground text-lg group-hover:text-brand-ink md:text-xl">
+                <h2 className="state-transition text-balance font-semibold text-foreground text-lg group-hover:underline group-hover:decoration-border group-hover:underline-offset-4 md:text-xl">
                   {featured.data.title}
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed">

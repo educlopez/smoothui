@@ -144,7 +144,7 @@ export function FooterComplex({
                 </p>
                 <NewsletterForm
                   buttonText={newsletter.buttonText}
-                  inputClassName="h-auto rounded-lg border-border bg-background px-4 py-2 shadow-none placeholder:text-foreground/50 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20"
+                  inputClassName="h-auto rounded-lg border-border bg-background px-4 py-2 shadow-none placeholder:text-foreground/50 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring"
                   onSubscribe={onSubscribe}
                   placeholder={newsletter.placeholder}
                 />
@@ -155,7 +155,7 @@ export function FooterComplex({
                 {social.twitter ? (
                   <motion.a
                     aria-label="Twitter"
-                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-foreground"
                     href={social.twitter}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -175,7 +175,7 @@ export function FooterComplex({
                 ) : null}
                 {social.linkedin ? (
                   <motion.a
-                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-foreground"
                     href={social.linkedin}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -195,7 +195,7 @@ export function FooterComplex({
                 ) : null}
                 {social.github ? (
                   <motion.a
-                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-foreground"
                     href={social.github}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -215,7 +215,7 @@ export function FooterComplex({
                 ) : null}
                 {social.discord ? (
                   <motion.a
-                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-foreground"
                     href={social.discord}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -235,7 +235,7 @@ export function FooterComplex({
                 ) : null}
                 {social.youtube ? (
                   <motion.a
-                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
+                    className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-foreground"
                     href={social.youtube}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -284,7 +284,7 @@ export function FooterComplex({
                   {links.product.map((link) => (
                     <li key={link.name}>
                       <a
-                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-foreground"
                         href={link.url}
                       >
                         {link.name}
@@ -320,7 +320,7 @@ export function FooterComplex({
                   {links.company.map((link) => (
                     <li key={link.name}>
                       <a
-                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-foreground"
                         href={link.url}
                       >
                         {link.name}
@@ -356,7 +356,7 @@ export function FooterComplex({
                   {links.support.map((link) => (
                     <li key={link.name}>
                       <a
-                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-foreground"
                         href={link.url}
                       >
                         {link.name}
@@ -392,7 +392,7 @@ export function FooterComplex({
                   {links.legal.map((link) => (
                     <li key={link.name}>
                       <a
-                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-foreground"
                         href={link.url}
                       >
                         {link.name}

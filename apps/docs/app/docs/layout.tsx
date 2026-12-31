@@ -1,6 +1,6 @@
+import { SITE_PAGES } from "@docs/lib/site-links";
 import {
   ComponentBrowser,
-  ComponentFilters,
   ComponentSeparator,
 } from "@docs/components/component-browser";
 import { DocsFloatNav } from "@docs/components/docs-float-nav";
@@ -52,13 +52,18 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
       <DocsLayout
         tree={tree}
         {...options}
+        // Small screens have no site menu, so the drawer carries the rest.
+        links={SITE_PAGES.map(({ href, icon: Icon, title }) => ({
+          icon: <Icon aria-hidden="true" />,
+          text: title,
+          url: href,
+        }))}
         containerProps={{
           className: "docs-type",
           style: { "--fd-layout-width": "100%" } as React.CSSProperties,
         }}
         nav={{ ...options.nav, mode: "top" }}
         sidebar={{
-          banner: <ComponentFilters key="component-filters" />,
           className: "docs-sidebar",
           // Collapsible so component and block pages can start with it closed and
           // reach it as an overlay — the stage there is worth more than a permanent
@@ -72,7 +77,7 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
         }}
         slots={{
           ...options.slots,
-          // Custom header: section tabs + right-side search/changelog in one row.
+          // Custom header: site menu + right-side search/changelog in one row.
           header: DocsHeader,
         }}
         tabMode="navbar"

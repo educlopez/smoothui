@@ -106,7 +106,7 @@ export default function LenticularPrint({
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] peer-focus-visible:ring-3 peer-focus-visible:ring-ring peer-focus-visible:ring-inset"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-inset"
       />
     </span>
   );

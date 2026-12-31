@@ -144,7 +144,7 @@ export function FaqCategorized({
             >
               {categories.map((category) => (
                 <TabsTab
-                  className="px-4 py-3 text-muted-foreground hover:text-foreground data-[state=active]:text-brand-ink data-active:text-brand-ink"
+                  className="px-4 py-3 text-muted-foreground hover:text-foreground data-[state=active]:text-foreground data-active:text-foreground"
                   key={category.name}
                   value={category.name}
                 >

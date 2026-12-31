@@ -85,8 +85,8 @@ export default function Checkbox({
       aria-labelledby={ariaLabelledBy}
       checked={indeterminate ? "indeterminate" : checked}
       className={cn(
-        "peer state-transition focus-ring size-4 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-foreground/40 bg-background p-0 shadow-xs outline-none focus-visible:border-ring disabled:cursor-not-allowed disabled:border-foreground/30 disabled:bg-muted aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-checked:border-foreground data-indeterminate:border-foreground data-checked:bg-foreground data-indeterminate:bg-foreground data-unchecked:bg-background data-checked:text-background data-indeterminate:text-background disabled:data-checked:border-muted-foreground disabled:data-indeterminate:border-muted-foreground disabled:data-checked:bg-muted-foreground disabled:data-indeterminate:bg-muted-foreground dark:data-unchecked:bg-foreground/10 dark:aria-invalid:ring-destructive/40",
-        className
+        "peer state-transition focus-ring size-4 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-foreground/40 bg-background p-0 shadow-xs outline-none focus-visible:border-transparent disabled:cursor-not-allowed disabled:border-foreground/30 disabled:bg-muted aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-checked:border-foreground data-indeterminate:border-foreground data-checked:bg-foreground data-indeterminate:bg-foreground data-unchecked:bg-background data-checked:text-background data-indeterminate:text-background disabled:data-checked:border-muted-foreground disabled:data-indeterminate:border-muted-foreground disabled:data-checked:bg-muted-foreground disabled:data-indeterminate:bg-muted-foreground dark:data-unchecked:bg-foreground/10 dark:aria-invalid:ring-destructive/40",
+        className,
       )}
       data-slot="checkbox"
       disabled={disabled}

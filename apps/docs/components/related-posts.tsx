@@ -37,7 +37,7 @@ export function RelatedPosts({ currentSlug, limit = 3 }: RelatedPostsProps) {
             >
               {formatDate(post.data.date as string)}
             </time>
-            <h3 className="mt-1 font-medium text-foreground text-sm group-hover:text-brand-ink">
+            <h3 className="mt-1 font-medium text-foreground text-sm group-hover:underline group-hover:decoration-border group-hover:underline-offset-4">
               {post.data.title}
             </h3>
           </Link>

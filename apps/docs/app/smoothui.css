@@ -159,7 +159,7 @@
      destructive) are too light to be text on white. These darker tones carry
      the same hue at 4.5:1 or more on the canvas, white and the soft 12% tint.
      Use them for coloured TEXT; keep the fill tokens for backgrounds. */
-  --color-brand-ink: oklch(0.54 0.2 352.53);
+  --color-brand-ink: oklch(0.57 0.22 354);
   --color-amber-ink: oklch(0.5 0.12 75);
   --color-green-ink: oklch(0.5 0.14 152);
   --color-blue-ink: oklch(0.5 0.2 256);
@@ -205,7 +205,7 @@
   --color-border: oklch(0.924 0.003 255);
   --color-input: oklch(0.84 0.005 255);
   --color-sidebar-border: var(--color-border);
-  --color-ring: var(--color-brand-ink);
+  --color-ring: oklch(0.6 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --sidebar-accent: var(--color-smooth-200);
   /* Semantic roles, one value each (see the @theme inline note above).
@@ -306,7 +306,7 @@
   --color-secondary-foreground: var(--color-smooth-900);
   --color-muted: var(--color-smooth-200);
   --color-muted-foreground: oklch(0.7 0.009 255);
-  --color-ring: var(--color-brand-ink);
+  --color-ring: oklch(0.65 0 0);
   --color-sidebar: var(--color-smooth-100);
   --color-sidebar-foreground: var(--color-smooth-1000);
   --color-fd-card: var(--color-card);
@@ -320,17 +320,33 @@
 /* Shared primitive utilities. Mirrored in apps/docs/lib/registry-tokens.ts so
    installs get the same definitions. */
 
-/* Use the text-safe brand ink for focus rather than the lighter fill. */
+/* Keyboard focus: a thin neutral ring, 3:1 against every surface. A text field
+   matches :focus-visible on click too, so it only darkens its edge by 1px;
+   :where() keeps a consumer's own focus-visible:ring-* able to win. */
 @utility focus-ring {
   &:focus-visible {
-    @apply ring-[3px] ring-ring/80;
+    @apply ring-2 ring-ring;
+  }
+  &:where(
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      textarea
+    ):focus-visible {
+    @apply ring-1 ring-ring;
   }
 }
 
 /* Same ring for wrappers whose focusable child is nested (slider thumb). */
 @utility focus-ring-within {
   &:has(:focus-visible) {
-    @apply ring-[3px] ring-ring/80;
+    @apply ring-2 ring-ring;
+  }
+  &:has(
+    :where(
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      textarea
+    ):focus-visible
+  ) {
+    @apply ring-1 ring-ring;
   }
 }
 

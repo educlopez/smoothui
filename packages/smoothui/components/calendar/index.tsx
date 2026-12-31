@@ -33,7 +33,7 @@ const CalendarDayButton = ({
         "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col items-center justify-center gap-1 rounded-md p-0 font-normal text-sm leading-none",
         "hover:bg-foreground/10",
         "group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10",
-        "group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50",
+        "group-data-[focused=true]/day:ring-2 group-data-[focused=true]/day:ring-ring",
         // Use foreground fill — primary can be near-invisible in dark themes
         "data-[selected-single=true]:bg-foreground data-[selected-single=true]:text-background",
         "data-[range-start=true]:rounded-l-md data-[range-start=true]:bg-foreground data-[range-start=true]:text-background",

@@ -1,19 +1,14 @@
 import type { Folder, Node, Root } from "fumadocs-core/page-tree";
 import { createElement } from "react";
+import { isRecentDate } from "./catalogue-dates";
 import addedManifest from "./generated/component-added.json";
 import type { source } from "./source";
-
-const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
  * The legacy date-based decoration is used outside the component catalogue.
  * Component badges come from the versioned catalogue release baseline.
  */
 const ADDED_DATES = addedManifest.added as Record<string, string>;
-
-function isNew(date: Date): boolean {
-  return Date.now() - date.getTime() < SEVEN_DAYS_MS;
-}
 
 /**
  * An explicit `new:` in frontmatter always wins, so a component can be badged
@@ -85,7 +80,7 @@ export function decorateNewPages(tree: Root, src: typeof source): Root {
     }
     const data = page.data as { new?: Date };
     const added = resolveAddedDate(data.new, page.slugs.join("/"));
-    if (added && isNew(added)) {
+    if (added && isRecentDate(added)) {
       newUrls.add(page.url);
     }
   }

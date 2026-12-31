@@ -177,7 +177,7 @@ export const FooterMega = ({
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <a
-                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-brand-ink"
+                        className="focus-ring state-transition rounded-sm text-muted-foreground text-sm outline-none hover:text-foreground"
                         href={link.href}
                       >
                         {link.label}
@@ -203,7 +203,7 @@ export const FooterMega = ({
             <NewsletterForm
               buttonText={newsletter.buttonText}
               className="flex-col gap-3 sm:flex-row"
-              inputClassName="h-auto rounded-lg border-border bg-background px-4 py-2.5 shadow-none placeholder:text-foreground/50 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20"
+              inputClassName="h-auto rounded-lg border-border bg-background px-4 py-2.5 shadow-none placeholder:text-foreground/50 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring"
               onSubscribe={onSubscribe}
               placeholder={newsletter.placeholder}
             />
@@ -221,7 +221,7 @@ export const FooterMega = ({
             {socialLinks.map((social) => (
               <motion.a
                 aria-label={social.label}
-                className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-brand-ink"
+                className="focus-ring state-transition pointer-coarse:after:-translate-1/2 relative rounded-sm text-muted-foreground outline-none pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-(--sui-control) hover:text-foreground"
                 href={social.href}
                 key={social.label}
                 rel="noopener noreferrer"

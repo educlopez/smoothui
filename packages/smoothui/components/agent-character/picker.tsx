@@ -97,7 +97,7 @@ export const AgentCharacterPicker = ({
       <legend className="sr-only">{label}</legend>
       {options.map(({ label: optionLabel, value: optionValue, ...look }) => (
         <label
-          className="state-transition relative grid min-h-10 cursor-pointer place-items-center rounded-xl p-1 hover:bg-foreground/5 has-disabled:cursor-not-allowed has-checked:bg-brand/15 has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-[3px] has-focus-visible:ring-ring/80 has-checked:ring-inset"
+          className="state-transition relative grid min-h-10 cursor-pointer place-items-center rounded-xl p-1 hover:bg-foreground/5 has-disabled:cursor-not-allowed has-checked:bg-brand/15 has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-2 has-focus-visible:ring-ring has-checked:ring-inset"
           key={optionValue}
         >
           <input

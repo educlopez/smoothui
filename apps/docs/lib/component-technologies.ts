@@ -10,4 +10,3 @@ export type Technology = (typeof technologies)[number]["id"];
 const bySlug: Record<string, readonly string[]> = inventory;
 export const usesTechnology = (slug: string, id: string) =>
   bySlug[slug]?.includes(id) ?? false;
-export const technologyPath = (id: Technology) => `/docs/technologies/${id}`;

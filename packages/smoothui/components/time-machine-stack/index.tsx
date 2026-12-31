@@ -255,7 +255,7 @@ export default function TimeMachineStack({
           frontItem ? `${listboxId}-${frontItem.id}` : undefined
         }
         aria-label="Time machine stack"
-        className="relative min-h-[14rem] w-full flex-1 touch-none select-none rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="relative min-h-[14rem] w-full flex-1 touch-none select-none rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         id={listboxId}
         onKeyDown={handleKeyDown}
         onPointerCancel={handlePointerCancel}

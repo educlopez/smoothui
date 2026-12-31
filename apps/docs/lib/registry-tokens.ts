@@ -75,7 +75,7 @@ const MODE_TOKENS: Record<string, { dark: string; light: string }> = {
   // Text-role inks: coloured text that clears 4.5:1 (fills are too light).
   "brand-ink": {
     dark: "oklch(0.72 0.2 352.53)",
-    light: "oklch(0.54 0.2 352.53)",
+    light: "oklch(0.57 0.22 354)",
   },
   // Chart series palette (chart-1 is the brand pink). Mirrors smoothui.css.
   "chart-1": {
@@ -187,15 +187,20 @@ export const OVERLAY_SURFACE: Record<string, unknown> = {
 /**
  * Shared utilities this item ships in its `css` field, so a single installed
  * primitive carries them too. Mirrors the `@utility` blocks in smoothui.css.
- * `focus-ring` is the 3px ring at 80% (3:1 non-text contrast);
+ * `focus-ring` is a thin neutral ring (3:1 non-text contrast), 1px on text
+ * fields because those show it on click too;
  * `state-transition` is the shared control transition.
  */
 export const SHARED_UTILITIES: Record<string, Record<string, unknown>> = {
   "focus-ring": {
-    "&:focus-visible": { "@apply ring-[3px] ring-ring/80": {} },
+    "&:focus-visible": { "@apply ring-2 ring-ring": {} },
+    '&:where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus-visible':
+      { "@apply ring-1 ring-ring": {} },
   },
   "focus-ring-within": {
-    "&:has(:focus-visible)": { "@apply ring-[3px] ring-ring/80": {} },
+    "&:has(:focus-visible)": { "@apply ring-2 ring-ring": {} },
+    '&:has(:where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus-visible)':
+      { "@apply ring-1 ring-ring": {} },
   },
   "overlay-surface": OVERLAY_SURFACE,
   "state-transition": {

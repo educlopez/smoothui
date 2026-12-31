@@ -4,6 +4,14 @@ const BLOCKS_CARD = /^Blocks/;
 const BLOCK_PREVIEW_LINK = /^\/docs\/blocks\/.+#.+$/;
 const LIVE_PREVIEW_LINK = /^\/blocks\/preview\/[a-z0-9-]+$/;
 const LIVE_PREVIEW = /^Open live preview of /;
+const NEW_TOGGLE = /^New \d+$/;
+const TECHNOLOGY_QUERY = /\/docs\/components\?tech=gsap$/;
+const FOOTER_BLOCKS = /\/docs\/blocks\?category=Footer$/;
+const BACKGROUNDS = /category=Backgrounds$/;
+const ALL_BLOCKS = /\/docs\/blocks$/;
+const FILE_TREE = /\/docs\/components\/file-tree$/;
+const FOLDED = /is-scrolled/;
+const NEW_QUERY = /[?&]new=1/;
 const comparison = 'a[href="/blog/best-react-animation-libraries"]';
 
 for (const viewport of [
@@ -83,8 +91,20 @@ for (const viewport of [
       expect(galleryBox?.width).toBeCloseTo(titleBox?.width ?? 0, 0);
       const firstPreview = await previews.first().boundingBox();
       expect(firstPreview?.width ?? 0).toBeGreaterThan(
-        (galleryBox?.width ?? 0) * (viewport.width === 390 ? 0.95 : 0.45),
+        (galleryBox?.width ?? 0) * (viewport.width === 390 ? 0.95 : 0.3),
       );
+      const dates = await previews
+        .locator("time")
+        .evaluateAll((items) =>
+          items.map((item) => Date.parse(item.getAttribute("datetime") ?? "")),
+        );
+      expect(dates).toEqual([...dates].sort((a, b) => b - a));
+      await gallery
+        .getByRole("button", { exact: true, name: "Pricing" })
+        .click();
+      await expect(previews).toHaveCount(3);
+      await gallery.getByRole("button", { exact: true, name: "All" }).click();
+      await expect(previews).toHaveCount(35);
       await expect
         .poll(async () => {
           const grid = await gallery.boundingBox();
@@ -127,6 +147,167 @@ for (const viewport of [
     });
   });
 }
+
+test("components list newest first and filter to the new ones", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await page.goto("/docs/components");
+  const cards = page.locator("[data-catalogue-preview]");
+  await expect(cards.first().locator('[data-change="New"]')).toBeVisible();
+  const total = await cards.count();
+  await page.getByRole("button", { name: NEW_TOGGLE }).click();
+  await expect(page).toHaveURL(NEW_QUERY);
+  await expect.poll(() => cards.count()).toBeLessThan(total);
+  await expect(cards.locator('[data-change="New"]')).toHaveCount(
+    await cards.count(),
+  );
+  await page.getByRole("button", { name: "Sort by: Newest" }).click();
+  await page.getByRole("menuitemradio", { name: "Name" }).click();
+  await expect(
+    page.getByRole("button", { name: "Sort by: Name" }),
+  ).toBeVisible();
+  const titles = await cards.getByRole("link").allTextContents();
+  expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)));
+});
+
+test("technology tabs filter the components without leaving the page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await page.goto("/docs/components");
+  const cards = page.locator("[data-catalogue-preview]");
+  await expect(cards.first()).toBeVisible();
+  const total = await cards.count();
+  const tabs = page.getByRole("navigation", { name: "Filter by technology" });
+  await tabs.getByRole("button", { exact: true, name: "GSAP" }).click();
+  await expect(page).toHaveURL(TECHNOLOGY_QUERY);
+  await expect.poll(() => cards.count()).toBeLessThan(total);
+  await expect(cards.first()).toBeVisible();
+  await tabs.getByRole("button", { exact: true, name: "All" }).click();
+  await expect(cards).toHaveCount(total);
+});
+
+test("the docs share the landing menu and its panels open above the page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await page.goto("/docs/components");
+  const menu = page.locator("#nd-subnav .site-menu");
+  await expect(
+    menu.getByRole("button", { name: "Components" }),
+  ).toHaveAttribute("data-current", "true");
+  await menu.getByRole("button", { name: "Blocks" }).click();
+  const link = menu.getByRole("link", { name: "Footer" });
+  await expect(link).toBeVisible();
+  const heading = menu.getByText("Blocks", { exact: true }).last();
+  await expect
+    .poll(() =>
+      heading.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const top = document.elementFromPoint(
+          box.x + box.width / 2,
+          box.y + box.height / 2,
+        );
+        return element === top;
+      }),
+    )
+    .toBe(true);
+  await link.click();
+  await expect(page).toHaveURL(FOOTER_BLOCKS);
+});
+
+test("the menu opens the catalogues already filtered", async ({ page }) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await page.goto("/docs/components");
+  const menu = page.locator("#nd-subnav .site-menu");
+  const cards = page.locator("[data-catalogue-preview]");
+  const total = await cards.count();
+  // Hover opens the panel; the click that follows must leave it open.
+  const components = menu.getByRole("button", { name: "Components" });
+  // Retried: a pointer that arrives before hydration opens nothing.
+  await expect(async () => {
+    await page.mouse.move(700, 700);
+    await components.hover();
+    await expect(components).toHaveAttribute("data-state", "open", {
+      timeout: 1000,
+    });
+  }).toPass();
+  await components.click();
+  await expect(components).toHaveAttribute("data-state", "open");
+  await menu.getByRole("link", { name: "Backgrounds" }).click();
+  await expect(page).toHaveURL(BACKGROUNDS);
+  await expect.poll(() => cards.count()).toBeLessThan(total);
+
+  await menu.getByRole("button", { name: "Blocks" }).click();
+  await menu.getByRole("link", { name: "Pricing" }).click();
+  const types = page.getByRole("navigation", { name: "Block categories" });
+  await expect(types.getByRole("button", { name: "Pricing" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await types.getByRole("button", { exact: true, name: "All" }).click();
+  await expect(page).toHaveURL(ALL_BLOCKS);
+});
+
+test("the sidebar opens only the group of the current page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await page.goto("/docs/components/dock");
+  const sidebar = page.locator("#nd-sidebar");
+  const group = (name: string) => sidebar.getByRole("button", { name });
+  const link = (name: string) =>
+    sidebar.getByRole("link", { exact: true, name });
+  await expect(group("Navigation")).toHaveAttribute("aria-expanded", "true");
+  await expect(link("Dock")).toBeVisible();
+  await expect(group("Interface")).toHaveAttribute("aria-expanded", "false");
+  await expect(link("File Tree")).toHaveCount(0);
+  await expect(
+    sidebar.locator('a[href="/docs/components/file-tree"]'),
+  ).toBeAttached();
+
+  await group("Interface").click();
+  await link("File Tree").click();
+  await expect(page).toHaveURL(FILE_TREE);
+  await expect(link("File Tree")).toHaveAttribute("aria-current", "page");
+  await expect(link("Dock")).toBeVisible();
+});
+
+test("the menu folds on scroll and the columns take the freed corners", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await page.goto("/docs/components/dock");
+  const menu = page.locator("#nd-subnav .site-menu");
+  const row = page.locator("[data-reading-row]");
+  const list = page.locator("#nd-sidebar [data-radix-scroll-area-viewport]");
+  const top = async () => (await list.boundingBox())?.y ?? -1;
+  await expect(row).toHaveAttribute("data-reading-row", "visible");
+  await expect.poll(top).toBeGreaterThanOrEqual(56);
+
+  await page.mouse.move(600, 500);
+  // Retried: a scroll that arrives before hydration has no direction.
+  await expect(async () => {
+    await page.mouse.wheel(0, 700);
+    await expect(row).toHaveAttribute("data-reading-row", "hidden", {
+      timeout: 1000,
+    });
+  }).toPass();
+  await expect(menu).toHaveClass(FOLDED);
+  await expect.poll(top).toBeLessThan(24);
+  const sidebar = await page
+    .locator("[data-sidebar-placeholder]")
+    .boundingBox();
+  expect(sidebar?.y).toBe(0);
+  expect(sidebar?.height).toBe(900);
+
+  await page.mouse.wheel(0, -200);
+  await expect(row).toHaveAttribute("data-reading-row", "visible");
+  await page.mouse.wheel(0, -10_000);
+  await expect(menu).not.toHaveClass(FOLDED);
+  await expect.poll(top).toBeGreaterThanOrEqual(56);
+});
 
 test("the refreshed guide keeps search and package manager controls usable", async ({
   page,

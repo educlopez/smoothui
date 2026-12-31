@@ -3,8 +3,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 /**
- * Records when each component doc first appeared, so the sidebar can badge new
- * components without anyone remembering to write a date in frontmatter.
+ * Records when each catalogue entry first appeared. The galleries list newest
+ * first and limit the New badge to recent entries, both from these dates.
  *
  * Git is the source of truth, but it is read *here* and committed as JSON rather
  * than read at build time: Vercel shallow-clones, so `git log` on a build machine
@@ -12,21 +12,17 @@ import { join, relative } from "node:path";
  */
 
 interface AddedManifest {
-  /** Docs slug (`components/ai-tool-call`) → ISO date the page first appeared. */
+  /** Entry (`components/dock`, `blocks/header-1`) → ISO date it first appeared. */
   added: Record<string, string>;
   generatedAt: string;
   updated: Record<string, string>;
 }
 
 const REPO_ROOT = join(import.meta.dirname, "..");
-const DOCS_CONTENT_DIR = join(
-  REPO_ROOT,
-  "apps",
-  "docs",
-  "content",
-  "docs",
-  "components",
-);
+const DOCS_CONTENT_DIR = join(REPO_ROOT, "apps", "docs", "content", "docs");
+/** Sections whose pages are catalogue entries. Blocks are listed separately. */
+const SECTIONS = ["components", "charts", "primitives", "templates"] as const;
+const BLOCKS_DIR = join(REPO_ROOT, "packages", "smoothui", "blocks");
 const OUTPUT_PATH = join(
   REPO_ROOT,
   "apps",
@@ -60,14 +56,32 @@ const MDX_EXTENSION = /\.mdx$/;
 const git = (args: string[]): string =>
   execFileSync("git", args, { cwd: REPO_ROOT, encoding: "utf-8" }).trim();
 
-const toSlug = (docPath: string): string =>
-  `components/${docPath.split("/").at(-1)?.replace(MDX_EXTENSION, "")}`;
+interface Entry {
+  path: string;
+  slug: string;
+}
 
-const getDocPaths = (): string[] =>
-  readdirSync(DOCS_CONTENT_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".mdx"))
-    .map((entry) => join(DOCS_CONTENT_DIR, entry.name))
-    .sort();
+const getSectionEntries = (section: string): Entry[] =>
+  readdirSync(join(DOCS_CONTENT_DIR, section))
+    .filter((name) => name.endsWith(".mdx") && name !== "index.mdx")
+    .sort()
+    .map((name) => ({
+      path: join(DOCS_CONTENT_DIR, section, name),
+      slug: `${section}/${name.replace(MDX_EXTENSION, "")}`,
+    }));
+
+/** Several blocks share one docs page, so their own source files are dated. */
+const getBlockEntries = (): Entry[] =>
+  readdirSync(BLOCKS_DIR, { withFileTypes: true })
+    .filter((group) => group.isDirectory())
+    .flatMap((group) =>
+      readdirSync(join(BLOCKS_DIR, group.name)).map((name) => ({
+        path: join(BLOCKS_DIR, group.name, name, "index.tsx"),
+        slug: `blocks/${name}`,
+      })),
+    )
+    .filter(({ path }) => existsSync(path))
+    .sort((a, b) => a.slug.localeCompare(b.slug, "en"));
 
 /**
  * The date the file was first added, following renames.
@@ -209,7 +223,10 @@ const main = (): void => {
     process.exit(1);
   }
 
-  const docPaths = getDocPaths();
+  const entries = [
+    ...SECTIONS.flatMap(getSectionEntries),
+    ...getBlockEntries(),
+  ];
   const previous = readPreviousManifest();
   const added: Record<string, string> = {};
   const untracked: string[] = [];
@@ -218,8 +235,7 @@ const main = (): void => {
 
   // Only ask git about entries that could still change. Everything else is
   // carried over, which is what keeps this fast enough for a commit hook.
-  const needsResolving = docPaths.filter((docPath) => {
-    const slug = toSlug(docPath);
+  const needsResolving = entries.filter(({ slug }) => {
     const existing = previous[slug];
     return !(existing && isSettled(existing, nowMs));
   });
@@ -227,15 +243,15 @@ const main = (): void => {
   const stagedRenames =
     needsResolving.length > 0 ? getStagedRenames() : new Map<string, string>();
 
-  for (const docPath of docPaths) {
-    const slug = toSlug(docPath);
+  for (const entry of entries) {
+    const { path, slug } = entry;
 
-    if (!needsResolving.includes(docPath)) {
+    if (!needsResolving.includes(entry)) {
       added[slug] = previous[slug] as string;
       continue;
     }
 
-    const date = getAddedDate(docPath, stagedRenames);
+    const date = getAddedDate(path, stagedRenames);
     if (date) {
       added[slug] = date;
       continue;
@@ -248,10 +264,10 @@ const main = (): void => {
     untracked.push(slug);
   }
 
-  const missingRatio = docPaths.length ? untracked.length / docPaths.length : 0;
+  const missingRatio = entries.length ? untracked.length / entries.length : 0;
   if (missingRatio > MISSING_DATE_RATIO_LIMIT) {
     process.stderr.write(
-      `Refusing to write: ${untracked.length} of ${docPaths.length} docs have no add commit.\nThat usually means truncated git history rather than a very productive afternoon.\n`,
+      `Refusing to write: ${untracked.length} of ${entries.length} entries have no add commit.\nThat usually means truncated git history rather than a very productive afternoon.\n`,
     );
     process.exit(1);
   }

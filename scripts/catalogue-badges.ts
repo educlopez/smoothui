@@ -5,6 +5,7 @@ import {
   type CatalogueBaseline,
   createCatalogueBadges,
 } from "../apps/docs/lib/catalogue-badges/model";
+import { isRecent } from "../apps/docs/lib/catalogue-dates";
 import { COMPONENT_RENAMES } from "../apps/docs/lib/legacy-registry";
 
 const root = resolve(import.meta.dirname, "..");
@@ -164,7 +165,12 @@ function main() {
   const baseline = JSON.parse(
     readFileSync(resolve(root, baselineFile), "utf8"),
   ) as CatalogueBaseline;
-  const badge = createCatalogueBadges(baseline, updates, COMPONENT_RENAMES);
+  const badge = createCatalogueBadges(
+    baseline,
+    updates,
+    COMPONENT_RENAMES,
+    (slug) => isRecent(`components/${slug}`),
+  );
   for (const slug of current) {
     const state = badge(slug);
     if (state) {
