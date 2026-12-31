@@ -1,6 +1,7 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
+import type { Change } from "@docs/lib/component-filters";
 import Image from "next/image";
 import {
   createContext,
@@ -12,6 +13,7 @@ import {
   useState,
 } from "react";
 import {
+  CATALOGUE_ACTION_CLASS,
   CATALOGUE_PREVIEW_SIZES,
   CataloguePreviewSurface,
 } from "./catalogue-preview-card";
@@ -55,7 +57,7 @@ export function MotionPreviewProvider({ children }: { children: ReactNode }) {
       cancelPending(slug);
       setActive((current) => (current?.slug === slug ? null : current));
     },
-    [cancelPending]
+    [cancelPending],
   );
 
   useEffect(() => {
@@ -96,7 +98,7 @@ export function MotionPreviewProvider({ children }: { children: ReactNode }) {
       timer: setTimeout(() => {
         pending.current = null;
         setActive((current) =>
-          current?.mode === "manual" ? current : { mode: "hover", slug }
+          current?.mode === "manual" ? current : { mode: "hover", slug },
         );
       }, HOVER_DELAY_MS),
     };
@@ -105,14 +107,14 @@ export function MotionPreviewProvider({ children }: { children: ReactNode }) {
   const leave = (slug: string) => {
     cancelPending(slug);
     setActive((current) =>
-      current?.slug === slug && current.mode === "hover" ? null : current
+      current?.slug === slug && current.mode === "hover" ? null : current,
     );
   };
 
   const toggle = (slug: string) => {
     cancelPending();
     setActive((current) =>
-      current?.slug === slug ? null : { mode: "manual", slug }
+      current?.slug === slug ? null : { mode: "manual", slug },
     );
   };
 
@@ -124,14 +126,18 @@ export function MotionPreviewProvider({ children }: { children: ReactNode }) {
 }
 
 interface MotionPreviewCardProps {
+  change?: Change;
   href: string;
+  meta?: string;
   priority?: boolean;
   slug: string;
   title: string;
 }
 
 export function MotionPreviewCard({
+  change,
   href,
+  meta,
   priority = false,
   slug,
   title,
@@ -164,7 +170,7 @@ export function MotionPreviewCard({
       action={
         <button
           aria-label={`${playing ? "Stop" : "Play"} ${title} preview`}
-          className="focus-ring state-transition grid size-10 place-items-center rounded-full bg-card text-foreground outline-none hover:bg-secondary"
+          className={CATALOGUE_ACTION_CLASS}
           onClick={() => playback?.toggle(slug)}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
@@ -181,8 +187,10 @@ export function MotionPreviewCard({
           )}
         </button>
       }
+      change={change}
       data-motion-preview={slug}
       href={href}
+      meta={meta}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") {
           playback?.enter(slug);

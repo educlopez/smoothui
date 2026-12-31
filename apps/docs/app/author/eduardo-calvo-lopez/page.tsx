@@ -50,7 +50,7 @@ export default function AuthorPage() {
               {author.links.map((link) => (
                 <li key={link.href}>
                   <a
-                    className="focus-ring state-transition inline-flex min-h-10 items-center gap-1 rounded-sm font-medium text-foreground text-sm outline-none hover:text-brand-ink"
+                    className="focus-ring state-transition inline-flex min-h-10 items-center gap-1 rounded-sm font-medium text-foreground text-sm outline-none hover:underline hover:decoration-border hover:underline-offset-4"
                     href={link.href}
                     rel="me noopener"
                     target="_blank"

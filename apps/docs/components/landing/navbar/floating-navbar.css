@@ -12,7 +12,7 @@
 .nav-side,
 .menu-list,
 .viewport-position,
-.viewport {
+.site-menu .viewport {
   pointer-events: auto;
 }
 
@@ -99,66 +99,51 @@
   transition: rotate 150ms;
 }
 
-.trigger[data-state="open"] .nav-caret {
+.site-menu .trigger[data-state="open"] .nav-caret {
   rotate: 180deg;
 }
 
-.trigger,
-.link {
+.site-menu .trigger {
   min-height: var(--portfolio-float-control-height);
   @apply cursor-pointer rounded-sm border border-transparent px-3 py-1.5 text-sm leading-none font-medium text-foreground/90 outline-0 transition-colors duration-150;
 }
 
 .menu-list .trigger:hover,
-.menu-list .link:hover,
 .menu-list .trigger[data-state="open"] {
   color: var(--color-foreground);
   background-color: var(--portfolio-float-selected);
 }
 
-.trigger {
+/* Where the visitor is. Quieter than hover, so an open menu still stands out. */
+.menu-list .trigger[data-current]:not(:hover, [data-state="open"]) {
+  color: var(--color-foreground);
+  background-color: color-mix(
+    in oklch,
+    var(--portfolio-float-selected) 55%,
+    transparent
+  );
+}
+
+.site-menu .trigger {
   @apply flex items-center justify-between gap-2;
 }
 
-.link {
-  @apply block text-sm leading-none;
-}
-
-.content {
+.site-menu .content {
   @apply absolute top-0 left-0 w-auto;
 }
 
-.indicator {
-  @apply z-1 flex h-2 items-center justify-center overflow-hidden;
-}
-
-.viewport {
+.site-menu .viewport {
   width: var(--radix-navigation-menu-viewport-width);
   height: var(--radix-navigation-menu-viewport-height);
   @apply relative mt-1.5 overflow-hidden ring-1 ring-border transition-[width,height] duration-200;
 }
 
-.viewport[data-state="open"] {
+.site-menu .viewport[data-state="open"] {
   animation: scaleIn 200ms ease;
 }
 
-.viewport[data-state="closed"] {
+.site-menu .viewport[data-state="closed"] {
   animation: scaleOut 200ms ease;
-}
-
-.list {
-  @apply m-0 grid list-none gap-2 p-5;
-}
-
-.list.one {
-  grid-template-columns: 0.75fr 1fr;
-  width: 500px;
-}
-
-.list.two {
-  grid-template-rows: repeat(3, 1fr);
-  grid-auto-flow: column;
-  width: 400px;
 }
 
 /* Enhanced submenu styles */
@@ -180,14 +165,6 @@
 
 .submenu-nav {
   @apply flex min-w-0 flex-col;
-}
-
-.submenu-header {
-  @apply border-border/10 border-b pb-4;
-}
-
-.callout-compact {
-  @apply from-brand to-brand-secondary flex flex-col justify-center rounded-lg bg-gradient-to-r p-4 outline-none;
 }
 
 .submenu-items {
@@ -231,12 +208,8 @@
   color: var(--color-muted-foreground);
 }
 
-.submenu-preview {
-  @apply bg-muted/20 border-border/10 flex flex-1 items-center justify-center border-l p-6;
-}
-
 /* Enhanced list item styles */
-.navbar-menu
+.site-menu
   .motion-study:is(
     [data-scene="tiles"],
     [data-scene="tag"],
@@ -250,14 +223,10 @@
   --midnight: color-mix(in oklch, var(--gray) 65%, var(--ink));
 }
 
-.navbar-menu .motion-study[data-scene="type"] {
+.site-menu .motion-study[data-scene="type"] {
   --denim: var(--white);
   --hide: var(--sheet);
   --midnight: var(--edge);
-}
-
-.enhanced-list-item {
-  @apply w-full;
 }
 
 .enhanced-list-item-link {
@@ -289,74 +258,6 @@
   @apply text-muted-foreground mt-0.5 line-clamp-1 text-xs leading-tight font-normal;
 }
 
-.nav-feature {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  justify-content: flex-end;
-  min-height: 100%;
-  padding: 16px;
-  background:
-    linear-gradient(
-      160deg,
-      color-mix(in oklch, var(--color-brand) 16%, transparent),
-      transparent 55%
-    ),
-    var(--color-muted);
-  border-radius: 12px;
-}
-
-.nav-feature-title {
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--color-foreground);
-}
-
-.nav-feature-text {
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--color-muted-foreground);
-}
-
-.nav-feature-go {
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-foreground);
-}
-
-.list-item-link {
-  @apply block cursor-pointer rounded-md border border-transparent p-3 text-sm leading-none font-medium outline-0 transition-colors;
-}
-
-.list-item-link:hover {
-  @apply bg-primary border-border border;
-}
-
-.list-item-heading {
-  @apply text-foreground text-sm leading-tight font-medium;
-}
-
-.list-item-text {
-  @apply text-foreground/70 text-sm leading-tight font-medium;
-}
-
-.callout {
-  @apply from-brand to-brand-secondary flex h-full w-full flex-col justify-end rounded-lg bg-gradient-to-r p-6 outline-none;
-}
-
-.callout-heading {
-  @apply mb-2 text-lg leading-tight font-medium text-white;
-}
-
-.callout-text {
-  @apply text-sm leading-tight text-white opacity-60 mix-blend-plus-lighter;
-}
-
 .viewport-position {
   position: absolute;
   top: 100%;
@@ -385,24 +286,24 @@
   }
 }
 
-.content {
+.site-menu .content {
   animation-duration: 250ms;
   animation-timing-function: ease;
 }
 
-.content[data-motion="from-start"] {
+.site-menu .content[data-motion="from-start"] {
   animation-name: enterFromLeft;
 }
 
-.content[data-motion="from-end"] {
+.site-menu .content[data-motion="from-end"] {
   animation-name: enterFromRight;
 }
 
-.content[data-motion="to-start"] {
+.site-menu .content[data-motion="to-start"] {
   animation-name: exitToLeft;
 }
 
-.content[data-motion="to-end"] {
+.site-menu .content[data-motion="to-end"] {
   animation-name: exitToRight;
 }
 
@@ -457,7 +358,7 @@
 }
 
 .mobile-navbar-section {
-  @apply px-2 py-4;
+  @apply px-1 py-3;
 }
 
 .mobile-navbar-section-title {
@@ -465,11 +366,11 @@
 }
 
 .mobile-navbar-links {
-  @apply flex flex-col space-y-1;
+  @apply grid grid-cols-2 gap-x-2;
 }
 
 .mobile-navbar-link {
-  @apply text-foreground hover:bg-muted/50 flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors;
+  @apply focus-ring text-foreground hover:bg-muted/50 flex min-h-10 min-w-0 items-center gap-3 rounded-md px-3 py-2 text-sm outline-none transition-colors;
 }
 
 .mobile-navbar-footer {
@@ -485,10 +386,6 @@
   .submenu-nav {
     @apply min-w-0 p-4;
   }
-
-  .submenu-preview {
-    @apply hidden; /* Hide preview on mobile */
-  }
 }
 
 @media (min-width: 768px) and (max-width: 900px) {
@@ -502,15 +399,11 @@
   .enhanced-submenu {
     @apply min-w-[500px];
   }
-
-  .submenu-preview {
-    @apply p-4;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .viewport,
-  .content,
+  .site-menu .viewport,
+  .site-menu .content,
   .nav-side,
   .nav-slot {
     transition: none !important;
@@ -519,15 +412,7 @@
 }
 
 /* Keyboard focus. The resting rules above drop the outline, so every
-   focusable navbar element gets the shared 3px ring back on :focus-visible.
-   The callouts sit on the brand gradient, so they use an offset ring. */
-.trigger:focus-visible,
-.link:focus-visible,
-.list-item-link:focus-visible {
-  @apply ring-[3px] ring-ring/80;
-}
-
-.callout:focus-visible,
-.callout-compact:focus-visible {
-  @apply ring-[3px] ring-ring/80 ring-offset-2 ring-offset-background;
+   focusable menu element gets the shared 3px ring back on :focus-visible. */
+.site-menu .trigger:focus-visible {
+  @apply ring-2 ring-ring;
 }

@@ -800,7 +800,7 @@ test("component docs share Allo roles and use a single fluid sidebar highlight",
   await expect(highlight).toHaveCount(0);
 });
 
-test("component docs footer and sidebar follow the selected accent", async ({
+test("the selected accent colours the footer underline, not the text", async ({
   page,
 }) => {
   await page.setViewportSize({ height: 900, width: 1440 });
@@ -809,23 +809,28 @@ test("component docs footer and sidebar follow the selected accent", async ({
   const footerLink = page
     .locator(".split-reading")
     .getByRole("link", { exact: true, name: "wingtics.com" });
-  await footerLink.hover();
-  const initial = await footerLink.evaluate((el) => getComputedStyle(el).color);
+  const active = page
+    .locator("#nd-sidebar")
+    .getByRole("link", { exact: true, name: "Breakable Vinyl" });
+  const style = (property: "color" | "textDecorationColor") =>
+    footerLink.evaluate((el, name) => getComputedStyle(el)[name], property);
+  const ink = await active.evaluate((el) => getComputedStyle(el).color);
+  // Hovered on every try: the page can still shift under a pointer at rest.
+  const hovered = (property: "color" | "textDecorationColor") =>
+    expect.poll(async () => {
+      await page.mouse.move(0, 0);
+      await footerLink.hover();
+      await page.waitForTimeout(200);
+      return style(property);
+    });
+  await hovered("color").toBe(ink);
+  const underline = await style("textDecorationColor");
+
   const nav = page.getByRole("navigation", { name: "Floating Navigation" });
   await nav.getByRole("button", { name: "Open color settings" }).click();
   await nav.getByRole("button", { exact: true, name: "Orange" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-custom-accent", "");
-  const active = page
-    .locator("#nd-sidebar")
-    .getByRole("link", { exact: true, name: "Breakable Vinyl" });
-  await footerLink.hover();
-  await expect
-    .poll(async () => {
-      const ink = await active.evaluate((el) => getComputedStyle(el).color);
-      return (
-        ink !== initial &&
-        ink === (await footerLink.evaluate((el) => getComputedStyle(el).color))
-      );
-    })
-    .toBe(true);
+  await hovered("textDecorationColor").not.toBe(underline);
+  await hovered("color").toBe(ink);
+  await expect(active).toHaveCSS("color", ink);
 });

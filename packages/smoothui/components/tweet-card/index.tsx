@@ -137,7 +137,7 @@ export const TweetBody = ({ tweet }: { tweet: EnrichedTweet }) => (
             case "mention":
               return (
                 <a
-                  className="focus-ring state-transition rounded-sm text-foreground underline underline-offset-2 outline-none hover:text-brand-ink"
+                  className="focus-ring state-transition rounded-sm text-foreground underline underline-offset-2 outline-none hover:decoration-2"
                   href={entity.href}
                   key={id}
                   rel="noopener noreferrer"

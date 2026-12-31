@@ -633,7 +633,7 @@ export function HeroStage() {
                 <button
                   aria-controls="hero-panel"
                   aria-selected={selected}
-                  className="group flex cursor-pointer items-center justify-center px-2 outline-none [&:focus-visible>span]:ring-[3px] [&:focus-visible>span]:ring-ring/80"
+                  className="group flex cursor-pointer items-center justify-center px-2 outline-none [&:focus-visible>span]:ring-2 [&:focus-visible>span]:ring-ring"
                   disabled={!(ready || selected)}
                   id={`hero-tab-${item.id}`}
                   key={item.id}
@@ -1287,7 +1287,7 @@ function DashboardView() {
                 {stackPhotos.slice(0, 3).map((person) => (
                   <img
                     alt=""
-                    className="size-8 rounded-full object-cover ring-2 ring-card"
+                    className="size-8 rounded-full object-cover ring-[3px] ring-card"
                     height={64}
                     key={person.id}
                     src={person.src}

@@ -490,11 +490,55 @@ jobs:
           npm install --prefix "$SMOKE_DIRECTORY" --ignore-scripts --no-audit --no-fund "$TARBALL"
           "$SMOKE_DIRECTORY/node_modules/.bin/smoothui" --help | grep -F "Usage: npx smoothui <command> [options]"
           test "$("$SMOKE_DIRECTORY/node_modules/.bin/smoothui" --version)" = "$CLI_VERSION"
+          cp "$TARBALL" "$RUNNER_TEMP/smoothui-cli.tgz"
+
+      - name: Upload the packed CLI
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smoothui-cli-tarball
+          path: ${{ runner.temp }}/smoothui-cli.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  # Package managers start differently on Windows, and unit tests mock them.
+  cli-windows:
+    name: Install with the CLI on Windows
+    needs: cli-build
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - name: Download the packed CLI
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: smoothui-cli-tarball
+          path: cli-artifact
+
+      - name: Add a component and its dependency to a clean project
+        shell: bash
+        # This is the tarball the previous job verified.
+        # zizmor: ignore[adhoc-packages]
+        run: |
+          set -euo pipefail
+          npm install --prefix cli-smoke --ignore-scripts --no-audit --no-fund ./cli-artifact/smoothui-cli.tgz
+          node packages/cli/scripts/smoke-install.mjs cli-smoke
 
   build:
     name: Build
     if: always()
-    needs: [lockfile-audit, ci-plan, docs-build, cli-build, typecheck]
+    needs:
+      [lockfile-audit, ci-plan, docs-build, cli-build, cli-windows, typecheck]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -507,6 +551,7 @@ jobs:
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           CLI_MODE: ${{ needs.ci-plan.outputs.cli }}
           CLI_RESULT: ${{ needs.cli-build.result }}
+          CLI_WINDOWS_RESULT: ${{ needs.cli-windows.result }}
         run: |
           set -euo pipefail
           if [[ "$AUDIT" != "success" || "$PLAN" != "success" ]]; then
@@ -521,7 +566,7 @@ jobs:
             skip:skipped|full:success|sample:success) ;;
             *) echo "::error::Unexpected docs build result ($DOCS_MODE:$DOCS_RESULT)"; exit 1 ;;
           esac
-          case "$CLI_MODE:$CLI_RESULT" in
-            skip:skipped|run:success) ;;
-            *) echo "::error::Unexpected CLI build result ($CLI_MODE:$CLI_RESULT)"; exit 1 ;;
+          case "$CLI_MODE:$CLI_RESULT:$CLI_WINDOWS_RESULT" in
+            skip:skipped:skipped|run:success:success) ;;
+            *) echo "::error::Unexpected CLI result ($CLI_MODE:$CLI_RESULT, Windows $CLI_WINDOWS_RESULT)"; exit 1 ;;
           esac

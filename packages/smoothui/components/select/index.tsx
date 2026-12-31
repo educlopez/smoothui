@@ -530,7 +530,7 @@ export default function Select({
           aria-labelledby={ariaLabelledBy}
           aria-required={required || undefined}
           className={cn(
-            "state-transition focus-ring flex w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-card px-3 text-sm shadow-xs outline-none focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text-muted-foreground",
+            "state-transition focus-ring flex w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-card px-3 text-sm shadow-xs outline-none focus-visible:border-transparent disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text-muted-foreground",
             size === "default" ? "h-(--sui-control)" : "h-(--sui-control-sm)",
             className,
           )}

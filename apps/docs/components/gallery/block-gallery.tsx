@@ -1,77 +1,91 @@
 "use client";
 
-import type { BlockCategoryMeta } from "@docs/lib/blocks-gallery";
-import Image, { type StaticImageData } from "next/image";
+import type { BlockMeta } from "@docs/lib/blocks-gallery";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
+import { type CatalogueColumns, CatalogueGrid } from "./catalogue-grid";
+import {
+  CatalogueTabs,
+  CatalogueToolbar,
+  DensityToggle,
+} from "./catalogue-toolbar";
+import { ShowcasePreviewCard } from "./showcase-preview-card";
 
-import ctaCover from "./covers/cta.webp";
-import faqsCover from "./covers/faqs.webp";
-import featuresCover from "./covers/features.webp";
-import footerCover from "./covers/footer.webp";
-import heroCover from "./covers/hero.webp";
-import logoCloudsCover from "./covers/logo-clouds.webp";
-import pricingCover from "./covers/pricing.webp";
-import statsCover from "./covers/stats.webp";
-import teamCover from "./covers/team-sections.webp";
-import testimonialCover from "./covers/testimonial.webp";
-import { DocsCatalogueTile } from "./docs-catalogue-tile";
-import { MasonryGrid } from "./masonry-grid";
-
-export interface BlockGalleryProps {
-  categories: BlockCategoryMeta[];
+interface BlockGalleryProps {
+  blocks: BlockMeta[];
 }
 
 /**
- * Cover art, one per category.
- *
- * Stills rather than live demos: a block is a full-width page section, and
- * scaling one into a card column squashed it past the point of telling you
- * anything. A screenshot is cropped to what the block actually looks like, and
- * each keeps its own proportions — a logo cloud is a strip, a hero is most of a
- * page — which is what gives the masonry its rhythm.
+ * The blocks index. The type filter lives in the URL, so the menu can link to
+ * one. The fallback is the whole list: reading the URL waits for the browser,
+ * and this way every card is still in the server-rendered HTML.
  */
-const COVERS: Record<string, StaticImageData> = {
-  cta: ctaCover,
-  faqs: faqsCover,
-  features: featuresCover,
-  footer: footerCover,
-  hero: heroCover,
-  "logo-clouds": logoCloudsCover,
-  pricing: pricingCover,
-  stats: statsCover,
-  "team-sections": teamCover,
-  testimonial: testimonialCover,
-};
+export const BlockGallery = ({ blocks }: BlockGalleryProps) => (
+  <Suspense fallback={<BlockList blocks={blocks} category={null} />}>
+    <FilteredBlocks blocks={blocks} />
+  </Suspense>
+);
 
-/**
- * The blocks index: one card per category, led by a real block from it.
- */
-export const BlockGallery = ({ categories }: BlockGalleryProps) => {
-  const tiles = categories.map((category) => {
-    const cover = COVERS[category.slug];
+function FilteredBlocks({ blocks }: BlockGalleryProps) {
+  const pathname = usePathname();
+  const requested = useSearchParams().get("category");
+  const known = blocks.some(({ category }) => category === requested);
+  return (
+    <BlockList
+      blocks={blocks}
+      category={known ? requested : null}
+      onCategoryChange={(next) =>
+        window.history.replaceState(
+          null,
+          "",
+          next
+            ? `${pathname}?${new URLSearchParams({ category: next })}`
+            : pathname,
+        )
+      }
+    />
+  );
+}
 
-    return {
-      key: category.slug,
-      node: (
-        <DocsCatalogueTile
-          href={category.href}
-          label={`${category.title}, ${category.count} blocks`}
-          title={category.title}
-        >
-          {cover ? (
-            <Image
-              alt=""
-              className="w-full"
-              placeholder="blur"
-              sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
-              src={cover}
-            />
-          ) : null}
-        </DocsCatalogueTile>
-      ),
-    };
-  });
+const ignore = () => undefined;
+
+function BlockList({
+  blocks,
+  category,
+  onCategoryChange = ignore,
+}: BlockGalleryProps & {
+  category: string | null;
+  onCategoryChange?: (category: string | null) => void;
+}) {
+  const [columns, setColumns] = useState<CatalogueColumns>(3);
+  const categories = Array.from(
+    new Set(blocks.map((block) => block.category)),
+  ).sort();
+  const visible = blocks.filter(
+    (block) => !category || block.category === category,
+  );
 
   return (
-    <MasonryGrid className="not-prose" gap={8} maxColumns={3} tiles={tiles} />
+    <div className="not-prose space-y-4" data-block-showcase="">
+      <CatalogueToolbar>
+        <CatalogueTabs
+          active={category}
+          label="Block categories"
+          onChange={onCategoryChange}
+          tabs={[
+            { id: null, label: "All" },
+            ...categories.map((name) => ({ id: name, label: name })),
+          ]}
+        />
+        <DensityToggle onChange={setColumns} value={columns} />
+      </CatalogueToolbar>
+      <CatalogueGrid columns={columns}>
+        {visible.map(({ slug, ...block }) => (
+          <li className="min-w-0" key={slug}>
+            <ShowcasePreviewCard {...block} id={slug} />
+          </li>
+        ))}
+      </CatalogueGrid>
+    </div>
   );
-};
+}

@@ -59,7 +59,7 @@ const STEPPER_CLASS =
   "flex h-full w-(--sui-control) shrink-0 items-center justify-center border border-input bg-card text-foreground outline-none state-transition hover:bg-muted focus-visible:z-10 focus-ring disabled:pointer-events-none disabled:opacity-50";
 
 const INPUT_CLASS =
-  "h-full w-[7ch] min-w-0 border border-input bg-card px-2 text-center font-medium text-base md:pointer-fine:text-sm tabular-nums outline-none state-transition focus-visible:z-10 focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [appearance:textfield]";
+  "h-full w-[7ch] min-w-0 border border-input bg-card px-2 text-center font-medium text-base md:pointer-fine:text-sm tabular-nums outline-none state-transition focus-visible:z-10 focus-visible:border-transparent focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [appearance:textfield]";
 
 const MinusIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg

@@ -73,7 +73,7 @@ const tabStyles = (variant: TabsVariant) =>
   cn(
     "relative z-10 inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 px-4 font-medium text-sm outline-none",
     "text-muted-foreground transition-colors hover:text-foreground",
-    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "focus-visible:ring-2 focus-visible:ring-ring",
     "aria-selected:text-foreground data-disabled:pointer-events-none data-disabled:text-muted-foreground",
     variant === "underline"
       ? "min-h-(--sui-control) rounded-t-md"
@@ -180,7 +180,7 @@ const TabsPanel = ({
     <TabsPrimitivePanel
       className={cn(
         "min-w-0 pt-4 text-muted-foreground text-sm leading-relaxed outline-none",
-        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:ring-2 focus-visible:ring-ring",
         // The outgoing panel leaves the layout the moment it starts to exit;
         // until then it sits in the flow next to the incoming one for a frame.
         "data-ending-style:hidden",

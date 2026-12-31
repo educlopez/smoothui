@@ -154,7 +154,7 @@ export const PitchList = ({
                   the pitch without nesting buttons inside a button. */}
               <button
                 aria-current={isActive ? "true" : undefined}
-                className="after:state-transition min-w-0 flex-1 text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-[3px] focus-visible:after:ring-ring/80 focus-visible:after:ring-inset"
+                className="after:state-transition min-w-0 flex-1 text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
                 data-pitch={pitch.id}
                 onClick={() => onOpen(pitch.id)}
                 onKeyDown={moveFocus}

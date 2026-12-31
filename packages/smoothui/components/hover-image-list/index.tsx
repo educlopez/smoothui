@@ -180,7 +180,7 @@ const HoverImageList = ({
           const content = (
             <>
               <span className="grid gap-1">
-                <span className="font-medium text-foreground text-lg group-hover:text-brand-ink">
+                <span className="font-medium text-foreground text-lg group-hover:underline group-hover:decoration-border group-hover:underline-offset-4">
                   {item.title}
                 </span>
                 {item.meta ? (

@@ -82,7 +82,7 @@ function InputOTPSlot({
       aria-hidden="true"
       className={cn(
         "state-transition relative grid h-(--sui-control) w-(--sui-control) min-w-5 shrink place-items-center overflow-hidden rounded-md border border-input bg-card font-medium font-mono text-base text-foreground shadow-xs",
-        isActive && "z-10 border-ring ring-3 ring-ring/80",
+        isActive && "z-10 border-ring ring-2 ring-ring",
         char && "bg-primary text-primary-foreground",
         "group-has-[[aria-invalid=true]]/otp:border-destructive group-has-disabled/otp:border-foreground/20 group-has-disabled/otp:bg-muted group-has-disabled/otp:text-muted-foreground group-has-[[aria-invalid=true]]/otp:ring-destructive/20 dark:group-has-[[aria-invalid=true]]/otp:ring-destructive/40",
         className,

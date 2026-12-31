@@ -220,7 +220,7 @@ export const ToastDescription = ({
 export const ToastAction = ({ className, ...props }: ToastActionProps) => (
   <ToastPrimitive.Action
     className={cn(
-      "focus-ring relative mt-2 inline-flex h-(--sui-control-xs) items-center rounded-sm border border-input bg-card px-2.5 font-medium text-xs outline-none transition-colors pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2 hover:bg-accent focus-visible:border-ring",
+      "focus-ring relative mt-2 inline-flex h-(--sui-control-xs) items-center rounded-sm border border-input bg-card px-2.5 font-medium text-xs outline-none transition-colors pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-(--sui-control) pointer-coarse:after:-translate-y-1/2 hover:bg-accent focus-visible:border-transparent",
       className,
     )}
     data-slot="toast-action"

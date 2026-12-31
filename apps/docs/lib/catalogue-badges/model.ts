@@ -11,6 +11,7 @@ export function createCatalogueBadges(
   baseline: CatalogueBaseline,
   ledger: UpdateLedger,
   renames: readonly (readonly [string, string])[] = [],
+  isRecent: (slug: string) => boolean = () => true,
 ) {
   const aliases = new Map(renames);
   const canonical = (slug: string) => {
@@ -36,7 +37,7 @@ export function createCatalogueBadges(
 
   return (slug: string): "New" | "Updated" | undefined => {
     const key = canonical(slug);
-    if (!existing.has(key)) {
+    if (!existing.has(key) && isRecent(key)) {
       return "New";
     }
     return updated.has(key) ? "Updated" : undefined;

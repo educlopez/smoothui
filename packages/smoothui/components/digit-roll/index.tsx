@@ -462,7 +462,7 @@ const DigitRoll = ({
       <motion.div
         animate={shakeControls}
         className={cn(
-          "state-transition relative h-(--sui-control) items-center overflow-hidden rounded-md border border-input bg-card text-foreground shadow-xs has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/80",
+          "state-transition relative h-(--sui-control) items-center overflow-hidden rounded-md border border-input bg-card text-foreground shadow-xs has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring",
           stepper ? "grid grid-cols-[auto_1fr_auto]" : "flex",
           isInvalid && "border-destructive",
           disabled &&

@@ -45,7 +45,7 @@ export type OTPFieldRootProps = ComponentProps<"fieldset"> & {
 export type OTPFieldInputProps = ComponentProps<"input">;
 
 const SLOT_CLASS =
-  "m-0 h-(--sui-control) w-(--sui-control) min-w-0 shrink rounded-md shadow-xs border border-input bg-card text-center font-medium text-base md:pointer-fine:text-sm tabular-nums outline-none state-transition placeholder:text-muted-foreground focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
+  "m-0 h-(--sui-control) w-(--sui-control) min-w-0 shrink rounded-md shadow-xs border border-input bg-card text-center font-medium text-base md:pointer-fine:text-sm tabular-nums outline-none state-transition placeholder:text-muted-foreground focus-visible:border-transparent focus-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
 
 const DIGIT_ONLY = /^\d*$/;
 

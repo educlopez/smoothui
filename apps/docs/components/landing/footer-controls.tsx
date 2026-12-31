@@ -40,7 +40,7 @@ export function FooterControls() {
               checked={id === (mounted ? (theme ?? "system") : "system")}
               onChange={() => setTheme(id)}
             />
-            <span className="state-transition relative grid pointer-coarse:size-10 size-6 place-items-center rounded-full text-muted-foreground/75 hover:text-foreground peer-checked:z-10 peer-checked:bg-card peer-checked:text-foreground peer-checked:shadow-sm peer-checked:ring-1 peer-checked:ring-input peer-focus-visible:z-20 peer-focus-visible:ring-3 peer-focus-visible:ring-ring/80">
+            <span className="state-transition relative grid pointer-coarse:size-10 size-6 place-items-center rounded-full text-muted-foreground/75 hover:text-foreground peer-checked:z-10 peer-checked:bg-card peer-checked:text-foreground peer-checked:shadow-sm peer-checked:ring-1 peer-checked:ring-input peer-focus-visible:z-20 peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
               <Icon aria-hidden size={15} />
             </span>
           </label>

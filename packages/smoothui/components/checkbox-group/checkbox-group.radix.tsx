@@ -51,7 +51,7 @@ export interface CheckboxGroupItemProps {
 }
 
 const CHECKBOX_CLASS =
-  "peer size-4 shrink-0 rounded-[4px] border border-foreground/40 shadow-xs outline-none state-transition focus-visible:border-ring focus-ring disabled:cursor-not-allowed disabled:border-foreground/30 disabled:bg-muted aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=checked]:border-foreground data-[state=indeterminate]:border-foreground data-[state=checked]:bg-foreground data-[state=indeterminate]:bg-foreground data-[state=unchecked]:bg-background data-[state=checked]:text-background data-[state=indeterminate]:text-background disabled:data-[state=checked]:border-muted-foreground disabled:data-[state=indeterminate]:border-muted-foreground disabled:data-[state=checked]:bg-muted-foreground disabled:data-[state=indeterminate]:bg-muted-foreground dark:data-[state=unchecked]:bg-foreground/10 dark:aria-invalid:ring-destructive/40";
+  "peer size-4 shrink-0 rounded-[4px] border border-foreground/40 shadow-xs outline-none state-transition focus-visible:border-transparent focus-ring disabled:cursor-not-allowed disabled:border-foreground/30 disabled:bg-muted aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=checked]:border-foreground data-[state=indeterminate]:border-foreground data-[state=checked]:bg-foreground data-[state=indeterminate]:bg-foreground data-[state=unchecked]:bg-background data-[state=checked]:text-background data-[state=indeterminate]:text-background disabled:data-[state=checked]:border-muted-foreground disabled:data-[state=indeterminate]:border-muted-foreground disabled:data-[state=checked]:bg-muted-foreground disabled:data-[state=indeterminate]:bg-muted-foreground dark:data-[state=unchecked]:bg-foreground/10 dark:aria-invalid:ring-destructive/40";
 
 const CheckmarkPath = motion.path;
 const MotionSvg = motion.svg;
@@ -64,7 +64,7 @@ interface CheckboxGroupContextValue {
 }
 
 const CheckboxGroupContext = createContext<CheckboxGroupContextValue | null>(
-  null
+  null,
 );
 
 const CheckboxGlyph = ({
@@ -180,12 +180,12 @@ export function CheckboxGroup({
       }
       onValueChange?.(next);
     },
-    [isControlled, onValueChange]
+    [isControlled, onValueChange],
   );
 
   const contextValue = useMemo(
     () => ({ allValues, disabled, setValue, value }),
-    [allValues, disabled, setValue, value]
+    [allValues, disabled, setValue, value],
   );
 
   return (
@@ -220,7 +220,7 @@ export function CheckboxGroupItem({
   const disabled = ctx.disabled || itemDisabled;
 
   const selectedCount = ctx.allValues.filter((v) =>
-    ctx.value.includes(v)
+    ctx.value.includes(v),
   ).length;
   const allSelected =
     ctx.allValues.length > 0 && selectedCount === ctx.allValues.length;
@@ -257,7 +257,7 @@ export function CheckboxGroupItem({
     }
     if (next) {
       ctx.setValue(
-        ctx.value.includes(itemValue) ? ctx.value : [...ctx.value, itemValue]
+        ctx.value.includes(itemValue) ? ctx.value : [...ctx.value, itemValue],
       );
     } else {
       ctx.setValue(ctx.value.filter((v) => v !== itemValue));

@@ -75,7 +75,7 @@ export function FaqSearchable({
     return faqs.filter(
       (faq) =>
         faq.question.toLowerCase().includes(query) ||
-        faq.answer.toLowerCase().includes(query)
+        faq.answer.toLowerCase().includes(query),
     );
   }, [faqs, searchQuery]);
 
@@ -116,7 +116,7 @@ export function FaqSearchable({
             </FieldLabel>
             <Input
               aria-label="Search frequently asked questions"
-              className="h-auto rounded-xl border-border bg-background py-4 pr-4 pl-12 text-base text-foreground shadow-none placeholder:text-foreground/40 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20"
+              className="h-auto rounded-xl border-border bg-background py-4 pr-4 pl-12 text-base text-foreground shadow-none placeholder:text-foreground/40 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring"
               onChange={(e) => {
                 setSearchQuery(e.target.value);
               }}

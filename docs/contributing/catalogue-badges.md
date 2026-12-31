@@ -3,12 +3,18 @@
 The badges and their catalogue filters use one source of truth in
 [`apps/docs/lib/catalogue-badges`](../../apps/docs/lib/catalogue-badges).
 The website does not query GitHub, read Git history or use a timer to compute them.
+Add dates come from the committed
+[`component-added.json`](../../apps/docs/lib/generated/component-added.json).
 
 ## Ordinary PRs and releases
 
 - **New is automatic.** A documented component absent from the catalogue before
-  the current featured release is New. No date, PR label or manual entry is needed.
+  the current featured release is New while it is within 14 days of the latest
+  addition to the catalogue. No PR label or manual entry is needed.
   Keep a component's existing alias when renaming it so its history follows it.
+- **Dates are generated.** Run `pnpm calculate-new` when you add a component,
+  chart, block, primitive or template, and commit the manifest. The galleries
+  list newest first from it, and `pnpm test:risk` fails if an entry is missing.
 - **Updated is opt-in.** For a visible redesign or meaningful behavior change to
   existing components, add an update entry in that same PR:
 

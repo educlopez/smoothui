@@ -73,7 +73,7 @@ export default function DitherImageDemo() {
         <span
           aria-hidden="true"
           style={{ left: `clamp(22px, ${split}%, 100% - 22px)` }}
-          className="pointer-events-none absolute top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-foreground shadow-sm group-has-focus-visible/dither:ring-[3px] group-has-focus-visible/dither:ring-ring/80"
+          className="pointer-events-none absolute top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-foreground shadow-sm group-has-focus-visible/dither:ring-2 group-has-focus-visible/dither:ring-ring"
         >
           <ChevronsLeftRight size={17} />
         </span>

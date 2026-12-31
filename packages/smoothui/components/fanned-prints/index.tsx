@@ -61,7 +61,7 @@ export default function FannedPrints({
               className={cn(
                 "-translate-1/2 absolute top-1/2 aspect-[.8] rounded-xl border border-border bg-card p-1 shadow-md sm:p-1.5",
                 focus === image.src &&
-                  "ring-[3px] ring-ring/80 ring-offset-2 ring-offset-background",
+                  "ring-2 ring-ring ring-offset-2 ring-offset-background",
               )}
               initial={false}
               key={image.src}

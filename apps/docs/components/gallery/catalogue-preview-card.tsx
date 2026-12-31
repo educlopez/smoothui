@@ -1,70 +1,80 @@
-import { ChangeBadge } from "@docs/components/component-browser";
+import { CatalogueBadge } from "@docs/components/component-browser";
+import type { Change } from "@docs/lib/component-filters";
 import type { GalleryComponentMeta } from "@docs/lib/gallery";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import styles from "./catalogue-preview-card.module.css";
 
-export const CATALOGUE_PREVIEW_FRAME = {
-  chrome: 0,
-  height: 900,
-  width: 1200,
-} as const;
-
 export const CATALOGUE_PREVIEW_SIZES =
-  "(min-width: 1280px) 420px, (min-width: 768px) 50vw, 100vw";
+  "(min-width: 1280px) 480px, (min-width: 768px) 50vw, 100vw";
+
+/** Concentric with the card: its radius minus 4px of padding and 1px of border. */
+export const CATALOGUE_FRAME_RADIUS = "rounded-[calc(var(--radius-3xl)-5px)]";
+
+/** Icon button that sits over the corner of the preview. */
+export const CATALOGUE_ACTION_CLASS =
+  "focus-ring state-transition grid size-10 place-items-center rounded-full bg-card text-foreground outline-none hover:bg-secondary";
 
 interface CataloguePreviewSurfaceProps extends ComponentPropsWithRef<"article"> {
   action?: ReactNode;
-  hasPoster?: boolean;
+  change?: Change;
   href?: string;
-  planned?: boolean;
+  /** Short text at the end of the footer: a category or a date. */
+  meta?: ReactNode;
   title: string;
 }
 
-const TITLE_CLASS =
-  "absolute bottom-2.5 left-2.5 flex min-h-10 max-w-[calc(100%-72px)] items-center rounded-full bg-card px-3.5 text-foreground text-sm";
+/** The one card every catalogue uses: components, charts, blocks, templates. */
 export function CataloguePreviewSurface({
   action,
+  change,
   children,
-  hasPoster = true,
   href,
-  planned = false,
+  meta,
   title,
   ...surfaceProps
 }: CataloguePreviewSurfaceProps) {
-  const titleClass = `${TITLE_CLASS} ${hasPoster ? styles.reveal : ""}`;
-
   return (
     <article
       {...surfaceProps}
-      className={`${styles.card} relative isolate aspect-[4/3] overflow-hidden rounded-2xl bg-muted`}
+      className={`${styles.card} relative isolate rounded-3xl border border-border bg-card p-1`}
       data-catalogue-preview=""
     >
-      {children}
-      <ChangeBadge href={href} card />
-      {href ? (
-        <Link
-          aria-label={`View ${title}`}
-          className="focus-ring absolute inset-0 z-10 rounded-[inherit] outline-none focus-visible:ring-inset"
-          href={href}
-        >
-          <span className={titleClass}>
-            <span className="truncate">{title}</span>
+      <div
+        className={`relative aspect-[4/3] overflow-hidden bg-muted ${CATALOGUE_FRAME_RADIUS}`}
+      >
+        {children}
+        {change ? (
+          <CatalogueBadge
+            change={change}
+            className="absolute top-2.5 left-2.5 z-10"
+          />
+        ) : null}
+      </div>
+      <div className="flex min-h-10 items-center gap-3 px-2.5 text-sm">
+        {href ? (
+          <Link
+            className="min-w-0 truncate font-medium text-foreground outline-none after:absolute after:-inset-px after:z-10 after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-ring"
+            href={href}
+            prefetch={false}
+          >
+            {title}
+          </Link>
+        ) : (
+          <span className="min-w-0 truncate font-medium text-muted-foreground">
+            {title}
           </span>
-        </Link>
-      ) : (
-        <div className={titleClass}>
-          <span className="truncate">{title}</span>
-          {planned ? (
-            <span className="ml-2 shrink-0 text-muted-foreground text-xs">
-              Soon
-            </span>
-          ) : null}
-        </div>
-      )}
+        )}
+        {meta ? (
+          <span className="ml-auto shrink-0 text-muted-foreground text-xs">
+            {meta}
+          </span>
+        ) : null}
+      </div>
+      {/* Last in the DOM so the entry itself is the card's first tab stop. */}
       {action ? (
-        <div className={`${styles.reveal} absolute right-2.5 bottom-2.5 z-20`}>
+        <div className={`${styles.reveal} absolute right-3.5 bottom-13.5 z-20`}>
           {action}
         </div>
       ) : null}
@@ -73,10 +83,12 @@ export function CataloguePreviewSurface({
 }
 
 export function CataloguePosterCard({
+  change,
   component,
   priority = false,
   shot,
 }: {
+  change?: Change;
   component: GalleryComponentMeta;
   priority?: boolean;
   shot?: StaticImageData;
@@ -85,13 +97,13 @@ export function CataloguePosterCard({
 
   return (
     <CataloguePreviewSurface
-      hasPoster={Boolean(shot) && !planned}
+      change={change}
       href={planned ? undefined : component.href}
-      planned={planned}
+      meta={planned ? "Soon" : component.category}
       title={component.title}
     >
       {shot && !planned ? (
-        <div className="pointer-events-none absolute inset-x-4 top-3 bottom-11 grid place-items-center">
+        <div className="pointer-events-none absolute inset-4 grid place-items-center">
           <Image
             alt=""
             className="h-auto max-h-full max-w-full object-contain"

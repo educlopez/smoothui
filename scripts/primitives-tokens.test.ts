@@ -47,11 +47,15 @@ const cssUtilityRules = (name: string): string[] => {
   }
   const end = css.indexOf("\n}\n", start);
   const body = css.slice(css.indexOf("{", start) + 1, end);
-  return body
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .split(/(?<=[{;])/)
-    .map((part) => squash(part.replace(/[;{}]/g, "")))
-    .filter((part) => part !== "");
+  return (
+    body
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .split(/(?<=[{;])/)
+      .map((part) => squash(part.replace(/[;{}]/g, "")))
+      // The formatter wraps long selectors; the registry keeps them on one line.
+      .map((part) => part.replace(/\( /g, "(").replace(/ \)/g, ")"))
+      .filter((part) => part !== "")
+  );
 };
 
 const ROOT = ruleBody(":root");

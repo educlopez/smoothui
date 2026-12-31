@@ -57,7 +57,7 @@ const SliderRoot = ({ className, ...props }: SliderRootProps) => (
       // Group dims fill/thumb when disabled — avoid root opacity on a faint track
       "group/slider relative flex w-full touch-none select-none items-center",
       "data-disabled:cursor-not-allowed",
-      className
+      className,
     )}
     data-slot="slider"
     {...props}
@@ -78,7 +78,7 @@ const SliderTrack = ({ className, ...props }: SliderTrackProps) => (
       // Track must read on transparent dark stages — `input` (15% fg) vanishes;
       // Prefer a stronger fg tint so empty track stays visible on frame-box.
       "relative h-1.5 w-full grow rounded-full bg-foreground/40 group-data-disabled/slider:bg-muted-foreground/55",
-      className
+      className,
     )}
     data-slot="slider-track"
     {...props}
@@ -89,7 +89,7 @@ const SliderIndicator = ({ className, ...props }: SliderIndicatorProps) => (
   <SliderPrimitiveIndicator
     className={cn(
       "h-full rounded-full bg-brand group-data-disabled/slider:bg-muted-foreground",
-      className
+      className,
     )}
     data-slot="slider-indicator"
     {...props}
@@ -99,8 +99,8 @@ const SliderIndicator = ({ className, ...props }: SliderIndicatorProps) => (
 const SliderThumb = ({ className, ...props }: SliderThumbProps) => (
   <SliderPrimitiveThumb
     className={cn(
-      "focus-ring-within block size-4 rounded-full border-2 border-brand bg-thumb shadow-sm outline-none data-disabled:pointer-events-none group-data-disabled/slider:border-muted-foreground group-data-disabled/slider:bg-muted-foreground",
-      className
+      "focus-ring focus-ring-within block size-4 rounded-full border-2 border-brand bg-thumb shadow-sm outline-none data-disabled:pointer-events-none group-data-disabled/slider:border-muted-foreground group-data-disabled/slider:bg-muted-foreground",
+      className,
     )}
     data-slot="slider-thumb"
     {...props}

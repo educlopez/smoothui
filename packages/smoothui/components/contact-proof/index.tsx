@@ -176,7 +176,7 @@ export default function ContactProof({
           <div
             className={cn(
               "relative isolate aspect-[2/1] min-h-40 w-full min-w-0 rounded-xl border border-border bg-muted/70",
-              over && "ring-2 ring-ring/60",
+              over && "ring-2 ring-ring",
             )}
             data-contact-drop=""
             ref={destination}

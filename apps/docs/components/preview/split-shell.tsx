@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadingRow } from "@docs/components/preview/reading-row";
 import { BlurMagic } from "@docs/components/blurmagic/blurmagic";
 import {
   DemoSyncProvider,
@@ -248,26 +249,30 @@ export const SplitPreviewShell = ({
         {/* The crumb and the pane switch follow the scroll: on a page this long
             you should never have to scroll back up to change what you are
             reading, or to find your way out. */}
-        <div
-          className={cn(
-            "not-prose sticky top-14 z-10 flex items-center justify-start gap-3 py-3 lg:justify-between",
-            pane === "info" ? "mb-6" : "mb-3 bg-background",
-          )}
+        <ReadingRow
+          className={
+            pane === "info"
+              ? "mb-6"
+              : "mb-3 bg-background shadow-[0_-3.5rem_0_var(--color-background)]"
+          }
+          contentClassName="justify-start gap-3 lg:justify-between"
+          pinned={pane !== "info"}
+          veil={
+            pane === "info" ? (
+              <BlurMagic
+                background="var(--reading-surface)"
+                blur="6px"
+                className="reading-veil reading-veil-top"
+                side="top"
+                stop="84%"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, var(--reading-surface) 84%, transparent)",
+                }}
+              />
+            ) : null
+          }
         >
-          {pane === "info" && (
-            <BlurMagic
-              background="var(--reading-surface)"
-              blur="6px"
-              className="reading-veil reading-veil-top"
-              side="top"
-              stop="72%"
-              style={{
-                background:
-                  "linear-gradient(to bottom, var(--reading-surface) 72%, transparent)",
-              }}
-            />
-          )}
-
           <div className="hidden lg:block">{nav}</div>
           <fieldset className="docs-mode-switch">
             <legend className="sr-only">Component detail view</legend>
@@ -284,7 +289,7 @@ export const SplitPreviewShell = ({
               onClick={() => selectPane("source")}
             />
           </fieldset>
-        </div>
+        </ReadingRow>
 
         {/* Keyed on the pane, no `AnimatePresence`: waiting for an exit
             animation means the incoming pane never mounts if the frame loop is
@@ -384,20 +389,18 @@ export const SplitPreviewShell = ({
       <div
         className={cn(
           "not-prose relative w-full",
-          // Pinned under the navbar and exactly as tall as what is left of the
-          // viewport, so the stage never scrolls out from under the component.
-          "lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:self-start",
-          // Measured, not guessed: the docs main area is 56px top / 32px sides at
-          // md+, and the navbar bottom sits at 56px.
-          // Cancels the docs page's own padding — 56px top, 32px sides at md+ —
-          // so the stage reaches the header and bleeds off the right edge instead
-          // of floating inside the article's gutter.
-          "lg:-mt-14 lg:-mr-8",
+          // As tall as the viewport and pinned to its top: the menu floats over
+          // the stage, so the stage never scrolls out from under the component.
+          "lg:sticky lg:top-0 lg:h-dvh lg:self-start",
+          // Cancels the docs page's own padding (56px top, 32px sides at md+) and
+          // the 56px header row, so the stage bleeds off the top and right edges
+          // instead of floating inside the article's gutter.
+          "lg:-mt-28 lg:-mr-8",
           // The reading column stays pinned to the end because it contains the
           // footer, so its container runs to the bottom of the page. The stage
-          // has no such tail: it was releasing 24px early, exactly the article's
+          // has no such tail: it was releasing 32px early, exactly the article's
           // bottom padding. Reclaiming it makes both sides behave the same.
-          "lg:-mb-6",
+          "lg:-mb-8",
           isInfoHidden ? "lg:w-full" : "lg:w-[46%] xl:w-[50%]",
         )}
       >
@@ -405,7 +408,7 @@ export const SplitPreviewShell = ({
             this looks like SmoothUI and not like a second design. On a phone the
             column sits mid-article, where a radius keeps it from bleeding into the
             prose; on desktop it runs edge to edge. */}
-        <div className="preview-measure-stage frame-box relative mb-20 flex h-[calc(100dvh-11rem)] max-h-[36rem] items-center justify-center overflow-hidden rounded-xl lg:mb-0 lg:h-full lg:max-h-none lg:rounded-none">
+        <div className="preview-measure-stage frame-box relative mb-20 flex h-[calc(100dvh-11rem)] max-h-[36rem] items-center justify-center overflow-hidden rounded-xl lg:mb-0 lg:h-full lg:max-h-none lg:rounded-none lg:pt-14">
           {/* Sized with `max-width`, not `width`: as a flex item the stage's used
               width comes from the layout, so an inline `width` was ignored while a
               `max-width` constrains it — which is what makes the switcher real.
@@ -434,7 +437,7 @@ export const SplitPreviewShell = ({
                 data-preview-guides={viewport}
               >
                 <div className="preview-measure-ruler">
-                  <span className="rounded-sm bg-card px-1.5 py-0.5 text-brand-ink text-xs tabular-nums leading-none">
+                  <span className="rounded-sm bg-card px-1.5 py-0.5 text-muted-foreground text-xs tabular-nums leading-none">
                     {VIEWPORT_WIDTH[viewport].replace("px", " px")}
                   </span>
                 </div>
@@ -454,7 +457,7 @@ export const SplitPreviewShell = ({
           {/* Desktop only: on a phone the stage is the width of the screen, so a
               viewport switcher is meaningless and the rest is chrome over the one
               thing you came to see. */}
-          <div className="overlay-surface portfolio-float-surface absolute top-3 right-3 z-10 hidden items-center gap-1 rounded-lg border border-border bg-popover p-[var(--portfolio-float-padding)] text-popover-foreground lg:flex">
+          <div className="docs-stage-tools overlay-surface portfolio-float-surface absolute top-17 right-3 z-10 hidden items-center gap-1 rounded-lg border border-border bg-popover p-[var(--portfolio-float-padding)] text-popover-foreground lg:flex">
             <ToggleGroup
               aria-label="Preview viewport"
               className="flex gap-1"

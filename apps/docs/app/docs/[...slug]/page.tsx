@@ -1,3 +1,4 @@
+import { ReadingRow } from "@docs/components/preview/reading-row";
 import { BlurMagic } from "@docs/components/blurmagic/blurmagic";
 import { BodyText } from "@docs/components/body-text";
 import { brandify } from "@docs/components/brand-mark";
@@ -552,26 +553,30 @@ export default async function Page(props: PageProps<"/docs/[...slug]">) {
                     that is only collapsed on wide screens; on a phone the navbar
                     already carries the drawer toggle, and showing both would
                     offer the same sidebar twice. */}
-                <div className="reading-gutters not-prose sticky top-14 z-10 mb-6 hidden items-center py-3 lg:-mt-14 lg:flex">
-                  {/* The module only blurs; painting the page colour under the
-                      mask is what makes the text dissolve instead of staying
-                      legible-but-smudged. */}
-                  <BlurMagic
-                    background="var(--docs-page-surface)"
-                    blur="6px"
-                    className="reading-veil reading-veil-top"
-                    side="top"
-                    stop="72%"
-                    style={{
-                      background:
-                        "linear-gradient(to bottom, var(--docs-page-surface) 72%, transparent)",
-                    }}
-                  />
+                {/* The module only blurs; painting the page colour under the
+                    mask is what makes the text dissolve instead of staying
+                    legible-but-smudged. */}
+                <ReadingRow
+                  className="reading-gutters mb-6 hidden lg:-mt-14 lg:block"
+                  veil={
+                    <BlurMagic
+                      background="var(--docs-page-surface)"
+                      blur="6px"
+                      className="reading-veil reading-veil-top"
+                      side="top"
+                      stop="84%"
+                      style={{
+                        background:
+                          "linear-gradient(to bottom, var(--docs-page-surface) 84%, transparent)",
+                      }}
+                    />
+                  }
+                >
                   <DocsBreadcrumb
                     section={sectionNav.title}
                     title={page.data.title}
                   />
-                </div>
+                </ReadingRow>
               </>
             ) : null}
             {/* A template page carries its own header — name, actions and the

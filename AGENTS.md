@@ -55,6 +55,7 @@ Never hardcode a colour (hex, `rgb()`, `zinc-*`, `emerald-*`…) in a component 
 | Quieter surface / hover wash | `bg-muted`, `bg-secondary` | |
 | Body text / secondary text | `text-foreground` / `text-muted-foreground` | |
 | Brand accent | `bg-brand` + `text-on-brand` | White labels and icons on pink are about 2.7:1, a brand decision below AA. Keep the label short and at medium weight. |
+| Pink text | `text-brand-ink` | Only for a short accent that carries meaning. The current page, links and hovers use `text-foreground`; the wordmark uses `text-brand`. |
 | Destructive | `bg-destructive` + `text-destructive-fg` | foreground flips to dark ink in dark mode |
 | Status | `bg-success`, `bg-warning`, `bg-info` + matching `-foreground` | for badges, alerts, toasts, status dots |
 | Neutral ramp | `smooth-50` … `smooth-1000` | 50 is lightest in light mode and darkest in dark mode |
@@ -70,7 +71,7 @@ Text on any fill needs 4.5:1. The rule of thumb in oklch: white text needs the f
 - In a composite control, match each visible part to its primitive. A tag field uses the Input border, surface, radius and shadow, with a minimum height of one control. Use Badge or badgeStyles for the tags inside, not full-size buttons. Let the field grow only when another row is needed. Measure empty, populated and wrapped states separately.
 
 - Radius follows `--radius`: `rounded-sm` … `rounded-3xl` all track the Theme Studio slider. Avoid arbitrary `rounded-[…]`.
-- Focus: add the `focus-ring` utility (3px ring at 80%) to every interactive element, with `outline-none`. Never set `outline-0` / `outline-none` without a replacement. Inside an `overflow-hidden` parent, use an inset ring (`focus-visible:ring-inset`).
+- Focus: add the `focus-ring` utility (a thin neutral ring, 1px on text fields) to every interactive element, with `outline-none`. Never a pink ring. Never set `outline-0` / `outline-none` without a replacement. Inside an `overflow-hidden` parent, use an inset ring (`focus-visible:ring-inset`).
 - Transitions on controls: the `state-transition` utility, not `transition-all`.
 - Hidden-but-mounted interactive UI (opacity 0, off-screen) gets `inert`.
 
@@ -129,7 +130,8 @@ Each component in `packages/smoothui/components/<name>/`:
 3. Add the example `apps/docs/examples/<name>.tsx` (default export `<Name>Demo`).
 4. Add the doc `apps/docs/content/docs/components/<name>.mdx` (frontmatter: `title`, `description`, `icon`, `dependencies`, `installer`; `AutoTypeTable` for props; Usage and Accessibility sections).
 5. Register it in `apps/docs/content/docs/components/meta.json`, alphabetically.
-6. Capture the poster (see below) and check it in the dev server.
+6. Run `pnpm calculate-new` and commit `component-added.json`: the galleries sort by it.
+7. Capture the poster (see below) and check it in the dev server.
 
 ## Registry
 
@@ -166,9 +168,10 @@ The `Check Weakening` workflow fails a PR when a line it adds switches a check o
 ## Git
 
 - Integration branch is `develop`; `main` receives `develop` at release time.
-- Catalogue badges are release-scoped. **New** is automatic; **Updated** requires an explicit `pnpm catalogue:badges mark <id> <slug...>` entry in the component PR. Do not mark fixes or reset badges on small releases. Only rotate the baseline for an explicitly featured catalogue release to `main`. See [Catalogue release badges](docs/contributing/catalogue-badges.md).
+- Catalogue badges are release-scoped. **New** is automatic for the last 14 days of additions; **Updated** requires an explicit `pnpm catalogue:badges mark <id> <slug...>` entry in the component PR. Do not mark fixes or reset badges on small releases. Only rotate the baseline for an explicitly featured catalogue release to `main`. See [Catalogue release badges](docs/contributing/catalogue-badges.md).
 - Conventional Commits in English (`feat:`, `fix:`, `docs:`…).
 - `main` requires an up-to-date branch (`gh pr update-branch <n>`) and every review thread resolved. CodeRabbit reviews PRs to `develop` and `main` (`.coderabbit.yaml`), so answer or resolve its threads before merging.
+- Merging the `smoothui-cli` release PR does not publish it. The `Publish smoothui-cli` job waits for approval of the `npm-cli` environment. An agent may approve it only when the maintainer has already said yes to publishing that version. npm can take several minutes to serve it.
 
 ## Website changelog
 

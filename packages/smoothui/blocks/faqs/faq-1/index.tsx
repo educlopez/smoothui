@@ -163,7 +163,7 @@ export function FaqsGrid({
                 className={cn(
                   "focus-ring state-transition relative min-h-10 cursor-pointer rounded-t-lg px-4 py-2 font-medium text-sm outline-none",
                   activeTab === index
-                    ? "bg-background text-brand-ink"
+                    ? "bg-background text-foreground"
                     : "border-transparent text-muted-foreground hover:border-border/50 hover:text-foreground",
                 )}
                 key={category.id}

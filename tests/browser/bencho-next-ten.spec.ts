@@ -13,6 +13,8 @@ test("Bencho next batch preserves preview, commit and anchored surfaces", async 
 }) => {
   test.setTimeout(98_000);
   page.setDefaultTimeout(4000);
+  // The dev server compiles the preview route on its first visit.
+  page.setDefaultNavigationTimeout(30_000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const open = async (slug: string) => {

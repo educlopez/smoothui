@@ -13,7 +13,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const COMPONENTS = path.join(ROOT, "packages/smoothui/components");
 const css = readFileSync(path.join(ROOT, "apps/docs/app/smoothui.css"), "utf8");
 
-/** Every file that carried the 3px focus recipe when the utility was introduced. */
+/** Every file that carried its own focus recipe when the utility was introduced. */
 const RING_CONSUMERS = [
   "checkbox-group/checkbox-group.base.tsx",
   "checkbox-group/checkbox-group.radix.tsx",
@@ -57,6 +57,8 @@ const RING_WITHIN_CONSUMERS = ["slider/slider.base.tsx"] as const;
 
 const LITERAL_RECIPE = /focus-visible:ring-\[3px\]/;
 const WITHIN_RECIPE = /has-\[:focus-visible\]:ring-\[3px\]/;
+/** Ring colour with its alpha; a bare `ring-ring` is solid. */
+const RING_ALPHA = /ring-ring(?:\/(\d+))?/;
 
 const read = (file: string) =>
   readFileSync(path.join(COMPONENTS, file), "utf8");
@@ -85,11 +87,17 @@ describe("shared focus ring utility", () => {
   });
 
   it("keeps the registry definition in step with the css definition", () => {
-    const registry = JSON.stringify(SHARED_UTILITIES["focus-ring"]);
-    const alpha = utilityBlock("focus-ring").match(/ring-ring\/(\d+)/)?.[1];
-    expect(alpha).toBeDefined();
-    expect(registry).toContain(`ring-ring/${alpha}`);
-    expect(registry).toContain("ring-[3px]");
+    for (const name of ["focus-ring", "focus-ring-within"]) {
+      const registry = JSON.stringify(SHARED_UTILITIES[name]);
+      const applied = Array.from(
+        utilityBlock(name).matchAll(/@apply ([^;]+);/g),
+        ([, classes]) => classes,
+      );
+      expect(applied).toEqual(["ring-2 ring-ring", "ring-1 ring-ring"]);
+      for (const classes of applied) {
+        expect(registry).toContain(`@apply ${classes}`);
+      }
+    }
   });
 
   it.each(RING_CONSUMERS)(
@@ -153,8 +161,9 @@ const blendedContrast = (body: string, alpha: number): number => {
 };
 
 describe("focus ring contrast over the page background", () => {
-  const alpha =
-    Number(utilityBlock("focus-ring").match(/ring-ring\/(\d+)/)?.[1]) / 100;
+  const alphaOf = (name: string) =>
+    Number(utilityBlock(name).match(RING_ALPHA)?.[1] ?? 100) / 100;
+  const alpha = alphaOf("focus-ring");
 
   it.each([
     [":root", "light"],
@@ -165,15 +174,13 @@ describe("focus ring contrast over the page background", () => {
     expect(ratio).toBeGreaterThanOrEqual(MIN_NON_TEXT_CONTRAST);
   });
 
-  it("would fail at the old 50% alpha, so the raise is what fixes it", () => {
+  it("would fail at 50% alpha, so the ring has to stay solid", () => {
     const light = ruleBody(":root");
     const old = blendedContrast(light, 0.5);
     expect(old).toBeLessThan(MIN_NON_TEXT_CONTRAST);
   });
 
   it("applies the same alpha to the within form", () => {
-    expect(utilityBlock("focus-ring-within")).toContain(
-      `ring-ring/${Math.round(alpha * 100)}`,
-    );
+    expect(alphaOf("focus-ring-within")).toBe(alpha);
   });
 });

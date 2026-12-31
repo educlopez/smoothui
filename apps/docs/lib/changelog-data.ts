@@ -14,6 +14,15 @@ export const formatChangelogVersion = (version: string) =>
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "Dec 31, 2026",
+    description:
+      "Every catalogue lists the latest additions first, with a filter for what is new.",
+    href: "/docs/guides/changelog#newest-first",
+    id: "newest-first",
+    title: "Newest first",
+    version: "December 2026",
+  },
+  {
     date: "Dec 30, 2026",
     description:
       "Components now install only the shared files they use, instead of the whole lib folder.",

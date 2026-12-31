@@ -67,8 +67,8 @@ export const ScrollAreaViewport = ({
 }: ScrollAreaViewportProps) => (
   <ScrollAreaPrimitive.Viewport
     className={cn(
-      "size-full overscroll-contain rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-      className
+      "size-full overscroll-contain rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      className,
     )}
     data-slot="scroll-area-viewport"
     {...props}
@@ -96,7 +96,7 @@ export const ScrollAreaScrollbar = ({
       "group/scrollbar pointer-events-none z-10 m-px flex touch-none select-none opacity-0 transition-opacity duration-150 data-hovering:pointer-events-auto data-scrolling:pointer-events-auto data-hovering:opacity-100 data-scrolling:opacity-100 data-scrolling:duration-0 motion-reduce:transition-none",
       orientation === "vertical" && "w-2.5 flex-col p-px",
       orientation === "horizontal" && "h-2.5 flex-row p-px",
-      className
+      className,
     )}
     data-slot="scroll-area-scrollbar"
     orientation={orientation}
@@ -113,7 +113,7 @@ export const ScrollAreaThumb = ({
       "relative flex-1 rounded-full bg-foreground/20 transition-[background-color,width,height] duration-160 ease-in-out before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-11 before:min-w-11 before:-translate-x-1/2 before:-translate-y-1/2 group-hover/scrollbar:bg-foreground/35 group-active/scrollbar:bg-foreground/45",
       "[[data-orientation=vertical]_&]:mx-auto [[data-orientation=vertical]_&]:my-1 [[data-orientation=vertical]_&]:w-1 [[data-orientation=vertical]_&]:-translate-x-0.5 [[data-orientation=vertical]_&]:group-hover/scrollbar:w-1.5",
       "[[data-orientation=horizontal]_&]:mx-1 [[data-orientation=horizontal]_&]:my-auto [[data-orientation=horizontal]_&]:h-1 [[data-orientation=horizontal]_&]:-translate-y-0.5 [[data-orientation=horizontal]_&]:group-hover/scrollbar:h-1.5",
-      className
+      className,
     )}
     data-slot="scroll-area-thumb"
     {...props}
