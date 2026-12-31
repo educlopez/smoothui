@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/educlopez/smoothui/compare/cli-v1.5.1...cli-v1.6.0) (2026-12-31)
+
+
+### Features
+
+* promote newest-first catalogues and the shared site menu to main ([d040040](https://github.com/educlopez/smoothui/commit/d040040641113b99afee38112ff04b879970852e))
+
 ## [1.5.1](https://github.com/educlopez/smoothui/compare/cli-v1.5.0...cli-v1.5.1) (2026-12-31)
 
 
