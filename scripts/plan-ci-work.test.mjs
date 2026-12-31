@@ -11,6 +11,8 @@ const plan = (files, options = {}) =>
     baseRef: "develop",
     event: "pull_request",
     readDiff: () => files,
+    // The default reads the checkout's own diff, which fails on release PRs.
+    versionBump: () => false,
     ...options,
   });
 
