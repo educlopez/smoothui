@@ -81,6 +81,10 @@ try {
     existsSync(join(project, "node_modules/clsx/package.json")),
     "The dependency was not installed",
   );
+  const { dependencies } = JSON.parse(
+    readFileSync(join(project, "package.json"), "utf8"),
+  );
+  assert.ok(dependencies?.clsx, "The dependency was not saved");
   // npm saves a caret by itself, so only the installed version shows a lost ^:
   // the range resolves to a newer release than its lower bound.
   const { version } = JSON.parse(
