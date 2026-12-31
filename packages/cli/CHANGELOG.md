@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.1](https://github.com/educlopez/smoothui/compare/cli-v1.5.0...cli-v1.5.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **cli:** install dependencies on Windows ([9978319](https://github.com/educlopez/smoothui/commit/997831918aa5b7f27c4622680a8050d8dbfa8e70))
+* **cli:** install dependencies on Windows ([eec9cb3](https://github.com/educlopez/smoothui/commit/eec9cb3fc66264c5a6c181d4dc0c7f0dddd9c859))
+* promote the Windows CLI install fix to main ([33758fb](https://github.com/educlopez/smoothui/commit/33758fb2dbda385bb492115de582370d97e360fb))
+
 ## [1.5.0](https://github.com/educlopez/smoothui/compare/cli-v1.4.0...cli-v1.5.0) (2026-12-31)
 
 
