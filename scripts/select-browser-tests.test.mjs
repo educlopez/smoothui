@@ -77,6 +77,7 @@ test("unions component, demo and changed spec matches without duplicates", () =>
   assert.deepEqual(actual.specs, [
     "tests/browser/bencho-next-ten.spec.ts",
     "tests/browser/detent-dial-orbit.spec.ts",
+    "tests/browser/docs-index-layout.spec.ts",
     ...repeatSpecs,
   ]);
   assert.deepEqual(repeat, repeatSpecs);

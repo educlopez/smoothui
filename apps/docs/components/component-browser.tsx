@@ -12,7 +12,9 @@ import { IconChevronDownFill24 } from "nucleo-core-fill-24";
 import { createContext, type ReactNode, use, useMemo, useState } from "react";
 
 interface SidebarGroups {
-  collapsed: Set<string>;
+  /** The group the visitor opened last, the only one that fades in. */
+  lastOpened: string | null;
+  open: Set<string | undefined>;
   sectionByUrl: Map<string, string>;
   toggle: (name: string) => void;
 }
@@ -35,12 +37,21 @@ export function ComponentBrowser({
   children: ReactNode;
 }) {
   const path = usePathname();
-  const [collapsed, setCollapsed] = useState(() => new Set<string>());
   const sectionByUrl = useMemo(() => {
     const sections = new Map(entries.map((e) => [prefix + e.slug, e.category]));
     sections.set("/docs/components", "Guide");
     return sections;
   }, [entries]);
+  // Groups start folded, except the one that holds the current page. Moving to
+  // another page opens its group and leaves the visitor's own choices alone.
+  const section = sectionByUrl.get(path);
+  const [open, setOpen] = useState(() => new Set(["Guide", section]));
+  const [lastOpened, setLastOpened] = useState<string | null>(null);
+  const [lastSection, setLastSection] = useState(section);
+  if (section !== lastSection) {
+    setLastSection(section);
+    setOpen(new Set([...open, section]));
+  }
   const active = path === "/docs/components" || path.startsWith(prefix);
   const changes = useMemo(
     () =>
@@ -55,20 +66,21 @@ export function ComponentBrowser({
     () =>
       active
         ? {
-            collapsed,
+            lastOpened,
+            open,
             sectionByUrl,
             toggle(name: string) {
-              setCollapsed((previous) => {
-                const next = new Set(previous);
-                if (!next.delete(name)) {
-                  next.add(name);
-                }
-                return next;
-              });
+              const next = new Set(open);
+              const wasOpen = next.delete(name);
+              if (!wasOpen) {
+                next.add(name);
+              }
+              setOpen(next);
+              setLastOpened(wasOpen ? null : name);
             },
           }
         : null,
-    [active, collapsed, sectionByUrl],
+    [active, lastOpened, open, sectionByUrl],
   );
   return (
     <Changes value={changes}>
@@ -92,7 +104,7 @@ export function ComponentSeparator({ item }: { item: PageTree.Separator }) {
     >
       {groups ? (
         <button
-          aria-expanded={!groups.collapsed.has(name)}
+          aria-expanded={groups.open.has(name)}
           className="focus-ring state-transition -mx-2 flex min-h-10 flex-1 items-center gap-2 rounded-lg px-2 text-start uppercase tracking-[inherit] outline-none hover:text-foreground md:min-h-7"
           onClick={() => groups.toggle(name)}
           type="button"
@@ -104,7 +116,7 @@ export function ComponentSeparator({ item }: { item: PageTree.Separator }) {
             size={12}
             className={cn(
               "ms-auto size-3 text-muted-foreground/75 motion-safe:transition-transform",
-              groups.collapsed.has(name) && "-rotate-90",
+              !groups.open.has(name) && "-rotate-90",
             )}
           />
         </button>

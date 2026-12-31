@@ -123,7 +123,7 @@ export const impactRules = [
   component("barcode-scan", ["barcode-scan", "landing-playground"]),
   component("detent-dial", ["bencho-next-ten", "detent-dial-orbit"]),
   component("dialog", ["interactive-components", "landing-playground"]),
-  component("dock", ["docs-mobile"]),
+  component("dock", ["docs-index-layout", "docs-mobile"]),
   component(
     "dropdown-menu",
     ["interactive-components"],

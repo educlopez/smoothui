@@ -41,9 +41,9 @@ export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
   const depth = useFolderDepth();
   const groups = useSidebarGroups();
   const section = groups?.sectionByUrl.get(item.url);
-  if (section && groups?.collapsed.has(section)) {
-    return null;
-  }
+  // Folded links stay in the HTML, so crawlers still reach every component.
+  const folded = Boolean(section && !groups?.open.has(section));
+  const fadesIn = Boolean(section && groups?.lastOpened === section);
   const active = isActivePath(item.url, pathname);
   const style = { paddingInlineStart: getItemOffset(depth) };
   // Matches separator `[&_svg]:size-4` + `gap-2` so text lines up under
@@ -70,8 +70,13 @@ export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
     <SidebarItem
       active={active}
       aria-current={active ? "page" : undefined}
-      className={itemClassName}
+      className={cn(
+        itemClassName,
+        fadesIn &&
+          "transition-[color,background-color,opacity] motion-safe:starting:opacity-0",
+      )}
       external={item.external}
+      hidden={folded}
       href={item.url}
       style={style}
     >

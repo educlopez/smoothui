@@ -9,6 +9,7 @@ const TECHNOLOGY_QUERY = /\/docs\/components\?tech=gsap$/;
 const FOOTER_BLOCKS = /\/docs\/blocks\?category=Footer$/;
 const BACKGROUNDS = /category=Backgrounds$/;
 const ALL_BLOCKS = /\/docs\/blocks$/;
+const FILE_TREE = /\/docs\/components\/file-tree$/;
 const FOLDED = /is-scrolled/;
 const NEW_QUERY = /[?&]new=1/;
 const comparison = 'a[href="/blog/best-react-animation-libraries"]';
@@ -247,6 +248,30 @@ test("the menu opens the catalogues already filtered", async ({ page }) => {
   );
   await types.getByRole("button", { exact: true, name: "All" }).click();
   await expect(page).toHaveURL(ALL_BLOCKS);
+});
+
+test("the sidebar opens only the group of the current page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await page.goto("/docs/components/dock");
+  const sidebar = page.locator("#nd-sidebar");
+  const group = (name: string) => sidebar.getByRole("button", { name });
+  const link = (name: string) =>
+    sidebar.getByRole("link", { exact: true, name });
+  await expect(group("Navigation")).toHaveAttribute("aria-expanded", "true");
+  await expect(link("Dock")).toBeVisible();
+  await expect(group("Interface")).toHaveAttribute("aria-expanded", "false");
+  await expect(link("File Tree")).toHaveCount(0);
+  await expect(
+    sidebar.locator('a[href="/docs/components/file-tree"]'),
+  ).toBeAttached();
+
+  await group("Interface").click();
+  await link("File Tree").click();
+  await expect(page).toHaveURL(FILE_TREE);
+  await expect(link("File Tree")).toHaveAttribute("aria-current", "page");
+  await expect(link("Dock")).toBeVisible();
 });
 
 test("the menu folds on scroll and the columns take the freed corners", async ({
