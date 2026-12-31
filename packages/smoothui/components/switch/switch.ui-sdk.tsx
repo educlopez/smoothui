@@ -79,11 +79,11 @@ export default function Switch({
       aria-labelledby={ariaLabelledBy}
       checked={isOn}
       className={cn(
-        "peer state-transition focus-ring inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent shadow-xs outline-none focus-visible:border-ring disabled:cursor-not-allowed",
+        "peer state-transition focus-ring inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent shadow-xs outline-none focus-visible:border-transparent disabled:cursor-not-allowed",
         // Avoid root opacity — translucent tracks vanish on dark stages
         disabled && (isOn ? "bg-muted-foreground" : "bg-foreground/35"),
         !disabled && (isOn ? "bg-brand" : "bg-foreground/40"),
-        className
+        className,
       )}
       data-slot="switch"
       disabled={disabled}
@@ -111,7 +111,7 @@ export default function Switch({
               isOn || disabled
                 ? "bg-thumb"
                 : "bg-background dark:bg-foreground",
-              disabled && "shadow-sm"
+              disabled && "shadow-sm",
             )}
             transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
           />

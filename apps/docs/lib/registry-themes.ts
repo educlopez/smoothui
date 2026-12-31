@@ -137,7 +137,7 @@ const neutralRoles = (mode: Mode): Record<string, string> => {
     "popover-foreground": foreground,
     primary: scale[100],
     "primary-foreground": scale[950],
-    ring: light ? "oklch(0.54 0.2 352.53)" : "oklch(0.72 0.2 352.53)",
+    ring: light ? "oklch(0.6 0 0)" : "oklch(0.65 0 0)",
     secondary: scale[200],
     "secondary-foreground": scale[900],
   };

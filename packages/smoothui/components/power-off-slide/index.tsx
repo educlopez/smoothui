@@ -102,7 +102,7 @@ export default function PowerOffSlide({
         className={cn(
           "relative h-14 w-56 overflow-hidden rounded-full",
           isPoweringOff &&
-            "has-focus-visible:ring-[3px] has-focus-visible:ring-ring/80",
+            "has-focus-visible:ring-2 has-focus-visible:ring-ring",
         )}
       >
         <motion.span

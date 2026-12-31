@@ -124,7 +124,7 @@ export default function DetentPicker({
     <div
       {...props}
       className={cn(
-        "relative h-48 w-44 select-none overflow-hidden rounded-xl focus-within:ring-ring/80 has-focus-visible:ring-[3px]",
+        "relative h-48 w-44 select-none overflow-hidden rounded-xl focus-within:ring-ring has-focus-visible:ring-2",
         className,
       )}
     >

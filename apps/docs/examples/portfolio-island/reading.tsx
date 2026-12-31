@@ -21,7 +21,7 @@ export function ReadingPill({
   return (
     <motion.button
       aria-label={`${text} ${percent}%`}
-      className="flex items-center gap-2 rounded-xs py-1 pr-3 pl-1 outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="flex items-center gap-2 rounded-xs py-1 pr-3 pl-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
       data-sound="tap-soft"
       onClick={onOpen}
       type="button"

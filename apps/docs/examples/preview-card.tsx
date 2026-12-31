@@ -8,7 +8,7 @@ const FeaturesDemo = () => (
       side="bottom"
       trigger={
         <a
-          className="font-medium text-sm underline decoration-dotted underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="font-medium text-sm underline decoration-dotted underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           href="https://smoothui.dev"
         >
           @smoothui

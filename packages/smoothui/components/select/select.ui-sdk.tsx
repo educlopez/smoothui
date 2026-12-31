@@ -77,7 +77,7 @@ export default function Select({
         aria-label={ariaLabel}
         aria-labelledby={labelledBy}
         className={cn(
-          "state-transition focus-ring inline-flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-card px-3 text-foreground text-sm shadow-xs outline-none hover:bg-muted focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-muted-foreground",
+          "state-transition focus-ring inline-flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-card px-3 text-foreground text-sm shadow-xs outline-none hover:bg-muted focus-visible:border-transparent disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-muted-foreground",
           size === "sm" ? "h-(--sui-control-sm)" : "h-(--sui-control)",
           className,
         )}

@@ -108,7 +108,7 @@ export const ToolbarSeparator = ({
 export const ToolbarInput = ({ className, ...props }: ToolbarInputProps) => (
   <ToolbarPrimitiveInput
     className={cn(
-      "focus-ring h-[calc(var(--sui-control)-0.5rem-2px)] min-w-24 rounded-md border border-input bg-card px-2 text-sm outline-none focus-visible:border-ring disabled:opacity-50",
+      "focus-ring h-[calc(var(--sui-control)-0.5rem-2px)] min-w-24 rounded-md border border-input bg-card px-2 text-sm outline-none focus-visible:border-transparent disabled:opacity-50",
       className,
     )}
     data-slot="toolbar-input"

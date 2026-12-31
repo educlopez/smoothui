@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     width={32}
                   />
                   <Link
-                    className="focus-ring state-transition rounded-sm font-medium text-foreground outline-none hover:text-brand-ink"
+                    className="focus-ring state-transition rounded-sm font-medium text-foreground outline-none hover:underline hover:decoration-border hover:underline-offset-4"
                     href={author.path}
                     rel="author"
                   >

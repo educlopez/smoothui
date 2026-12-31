@@ -23,7 +23,7 @@ const LABEL = "min-w-0 truncate text-foreground/65";
 const INPUT_AREA =
   "absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-default";
 const INPUT_FOCUS =
-  "focus-ring outline-none has-focus-visible:ring-inset has-focus-visible:ring-ring/80 has-focus-visible:ring-[3px]";
+  "focus-ring outline-none has-focus-visible:ring-inset has-focus-visible:ring-ring has-focus-visible:ring-2";
 
 interface OptionsSize {
   closedHeight: number;

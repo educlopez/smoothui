@@ -91,8 +91,8 @@ export const ScrollAreaViewport = ({
 }: ScrollAreaViewportProps) => (
   <ScrollAreaPrimitive.Viewport
     className={cn(
-      "size-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-      className
+      "size-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      className,
     )}
     data-slot="scroll-area-viewport"
     {...props}
@@ -124,7 +124,7 @@ export const ScrollAreaScrollbar = ({
         "group/scrollbar pointer-events-none z-20 flex touch-none select-none opacity-0 transition-opacity delay-160 duration-120 ease-out data-[visible]:pointer-events-auto data-[visible]:opacity-100 data-[visible]:delay-0 data-[visible]:duration-160",
         orientation === "vertical" && "h-full w-2.5",
         orientation === "horizontal" && "h-2.5 w-full flex-col",
-        className
+        className,
       )}
       data-slot="scroll-area-scrollbar"
       data-visible={visible ? "" : undefined}
@@ -143,7 +143,7 @@ export const ScrollAreaThumb = ({
       "relative flex-1 rounded-full bg-foreground/20 transition-[background-color,width,height] duration-160 ease-in-out before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-11 before:min-w-11 before:-translate-x-1/2 before:-translate-y-1/2 group-hover/scrollbar:bg-foreground/35 group-active/scrollbar:bg-foreground/45",
       "[[data-orientation=vertical]_&]:mx-auto [[data-orientation=vertical]_&]:my-1 [[data-orientation=vertical]_&]:w-1 [[data-orientation=vertical]_&]:-translate-x-0.5 [[data-orientation=vertical]_&]:group-hover/scrollbar:w-1.5",
       "[[data-orientation=horizontal]_&]:mx-1 [[data-orientation=horizontal]_&]:my-auto [[data-orientation=horizontal]_&]:h-1 [[data-orientation=horizontal]_&]:-translate-y-0.5 [[data-orientation=horizontal]_&]:group-hover/scrollbar:h-1.5",
-      className
+      className,
     )}
     data-slot="scroll-area-thumb"
     {...props}
@@ -194,7 +194,7 @@ export default function ScrollArea({
         clearTimeout(scrollTimerRef.current);
       }
     },
-    []
+    [],
   );
 
   const handleScroll = () => {
@@ -204,7 +204,7 @@ export default function ScrollArea({
     }
     scrollTimerRef.current = setTimeout(
       () => setScrolling(false),
-      SCROLL_LINGER_MS
+      SCROLL_LINGER_MS,
     );
   };
 
@@ -223,7 +223,7 @@ export default function ScrollArea({
             horizontal && !vertical && "overflow-x-auto",
             vertical && horizontal && "overflow-auto",
             scrollFadeClass(scrollFade),
-            viewportClassName
+            viewportClassName,
           )}
           data-slot="scroll-area-viewport"
           // Scrollable viewport must be keyboard-focusable (ARIA APG).

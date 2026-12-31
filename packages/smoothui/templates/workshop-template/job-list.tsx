@@ -278,7 +278,7 @@ export const JobList = ({
                     <button
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
-                        "state-transition flex w-full gap-3 rounded-lg p-3 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/80 focus-visible:ring-inset",
+                        "state-transition flex w-full gap-3 rounded-lg p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                         isActive
                           ? "bg-foreground/[0.07]"
                           : "hover:bg-foreground/[0.03]",

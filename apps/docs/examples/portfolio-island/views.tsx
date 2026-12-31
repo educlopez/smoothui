@@ -54,7 +54,7 @@ export interface NowPlaying {
 
 /** The theme and sound views; tapping flips them back. */
 const TOGGLE =
-  "relative flex items-center gap-3 overflow-hidden rounded-xs py-1.5 pr-3 pl-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand";
+  "relative flex items-center gap-3 overflow-hidden rounded-xs py-1.5 pr-3 pl-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /** A spring for things that flip: quick, with a small overshoot. */
 const FLIP: Transition = { bounce: 0.35, type: "spring", visualDuration: 0.45 };
