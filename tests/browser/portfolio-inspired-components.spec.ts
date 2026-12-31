@@ -815,16 +815,22 @@ test("the selected accent colours the footer underline, not the text", async ({
   const style = (property: "color" | "textDecorationColor") =>
     footerLink.evaluate((el, name) => getComputedStyle(el)[name], property);
   const ink = await active.evaluate((el) => getComputedStyle(el).color);
-  await footerLink.hover();
-  await expect.poll(() => style("color")).toBe(ink);
+  // Hovered on every try: the page can still shift under a pointer at rest.
+  const hovered = (property: "color" | "textDecorationColor") =>
+    expect.poll(async () => {
+      await page.mouse.move(0, 0);
+      await footerLink.hover();
+      await page.waitForTimeout(200);
+      return style(property);
+    });
+  await hovered("color").toBe(ink);
   const underline = await style("textDecorationColor");
 
   const nav = page.getByRole("navigation", { name: "Floating Navigation" });
   await nav.getByRole("button", { name: "Open color settings" }).click();
   await nav.getByRole("button", { exact: true, name: "Orange" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-custom-accent", "");
-  await footerLink.hover();
-  await expect.poll(() => style("textDecorationColor")).not.toBe(underline);
-  await expect.poll(() => style("color")).toBe(ink);
+  await hovered("textDecorationColor").not.toBe(underline);
+  await hovered("color").toBe(ink);
   await expect(active).toHaveCSS("color", ink);
 });
