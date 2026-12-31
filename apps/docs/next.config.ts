@@ -10,6 +10,11 @@ import {
 const withMDX = createMDX();
 
 const config: NextConfig = {
+  experimental: {
+    // Vercel restores this cache between builds, and it served stylesheets
+    // from an older commit (PR 410 preview, Next 16.4.6).
+    turbopackFileSystemCacheForBuild: false,
+  },
   headers() {
     return [
       {
