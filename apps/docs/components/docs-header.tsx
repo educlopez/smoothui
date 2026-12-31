@@ -1,128 +1,129 @@
 "use client";
 
+import { BlurMagic } from "@docs/components/blurmagic/blurmagic";
 import { ChangelogPopover } from "@docs/components/changelog-popover";
+import { FloatingSiteMenu } from "@docs/components/landing/navbar/site-menu";
+import { useScrolled } from "@docs/components/landing/navbar/use-scrolled";
+import Logo from "@docs/components/logo";
 import { cn } from "@repo/shadcn-ui/lib/utils";
-import { usePathname } from "fumadocs-core/framework";
-import Link from "fumadocs-core/link";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { useNotebookLayout } from "fumadocs-ui/layouts/notebook";
-import { isLayoutTabActive, type LayoutTab } from "fumadocs-ui/layouts/shared";
-import { Languages, Search, Sidebar } from "lucide-react";
-import { type ComponentProps, useEffect, useMemo, useRef } from "react";
+import { Search, Sidebar } from "lucide-react";
+import { type ComponentProps, useEffect, useRef } from "react";
 
 /**
- * Single-row docs header: logo + section tabs + right actions (search, then
- * changelog furthest right among the pair). Drops fumadocs' second tabs strip.
+ * The landing's floating menu, with the docs' own search and changelog at the
+ * end. It has no bar or rule: the page fades out underneath. Below `lg` the
+ * menu does not fit, so a compact bar carries the logo, search and the drawer.
  */
-export function DocsHeader(props: ComponentProps<"header">) {
-  const {
-    slots,
-    isNavTransparent,
-    props: { tabMode, nav, tabs, sidebar },
-  } = useNotebookLayout();
-  const { open } = slots.sidebar?.useSidebar?.() ?? {};
-  const navMode = nav?.mode ?? "auto";
-  const sidebarCollapsible = sidebar.collapsible ?? true;
-  const showLayoutTabs = tabMode === "navbar" && tabs.length > 0;
-
-  if (nav?.component) {
-    return nav.component;
-  }
+export function DocsHeader({ className, ...props }: ComponentProps<"header">) {
+  const { slots } = useNotebookLayout();
+  const scrolled = useScrolled();
+  useFoldedFlag(scrolled);
 
   return (
     <header
       id="nd-subnav"
-      data-transparent={isNavTransparent && !open}
       {...props}
       className={cn(
-        "sticky top-(--fd-docs-row-1) z-10 flex flex-col backdrop-blur-sm transition-colors [grid-area:header] layout:[--fd-header-height:--spacing(14)] data-[transparent=false]:bg-fd-background/80",
-        props.className
+        "pointer-events-none sticky top-(--fd-docs-row-1) z-30 h-14 [grid-area:header] layout:[--fd-header-height:--spacing(14)]",
+        className,
       )}
     >
-      <div
-        className="relative flex h-14 gap-2 border-b px-4 md:px-6"
-        data-header-body=""
-      >
-        <div
-          className={cn(
-            "relative z-10 flex shrink-0 items-center",
-            navMode === "auto" &&
-              "hidden max-md:flex has-data-[collapsed=true]:md:flex"
-          )}
-        >
-          {sidebarCollapsible && slots.sidebar && navMode === "auto" ? (
-            <slots.sidebar.collapseTrigger
+      <BlurMagic
+        background="var(--docs-page-surface)"
+        blur="6px"
+        className="docs-header-veil"
+        height="5.5rem"
+        side="top"
+        stop="60%"
+        style={{
+          background:
+            "linear-gradient(to bottom, var(--docs-page-surface) 60%, transparent)",
+        }}
+      />
+
+      <div className="max-lg:hidden">
+        <FloatingSiteMenu
+          className="w-[calc(100%-3rem)]! max-w-none!"
+          end={
+            <div className="flex items-center gap-1">
+              {/* The menu needs the room between lg and xl. */}
+              <div className="max-xl:hidden">
+                <DocsSearchTrigger />
+              </div>
+              <div className="xl:hidden">
+                <DocsSearchTrigger compact />
+              </div>
+              <ChangelogPopover />
+            </div>
+          }
+          foldedEnd={
+            <div className="flex items-center gap-0.5">
+              <DocsSearchTrigger className="size-8 rounded-sm" compact />
+              <ChangelogPopover />
+            </div>
+          }
+          scrolled={scrolled}
+        />
+      </div>
+
+      <div className="overlay-surface portfolio-float-surface pointer-events-auto absolute inset-x-4 top-2 flex items-center justify-between rounded-lg border border-border bg-popover py-0.5 pr-1 pl-3 text-popover-foreground lg:hidden">
+        <a href="/">
+          <Logo />
+        </a>
+        <div className="flex items-center">
+          <DocsSearchTrigger compact />
+          <ChangelogPopover />
+          {slots.sidebar ? (
+            <slots.sidebar.trigger
               className={cn(
-                buttonVariants({ color: "ghost", size: "icon-sm" }),
-                "-ms-1.5 text-fd-muted-foreground data-[collapsed=false]:hidden max-md:hidden"
+                buttonVariants({
+                  className: "p-2 text-muted-foreground md:hidden",
+                  color: "ghost",
+                  size: "icon-sm",
+                }),
               )}
             >
               <Sidebar />
-            </slots.sidebar.collapseTrigger>
+            </slots.sidebar.trigger>
           ) : null}
-          {slots.navTitle ? (
-            <slots.navTitle
-              className={cn(
-                "inline-flex items-center gap-2.5 font-semibold",
-                navMode === "auto" && "md:hidden"
-              )}
-            />
-          ) : null}
-          {nav?.children}
-        </div>
-
-        {showLayoutTabs ? (
-          <DocsHeaderTabs
-            className="pointer-events-none absolute inset-x-0 top-0 bottom-0 z-0 mx-auto hidden max-w-fit items-center justify-center lg:flex"
-            tabs={tabs}
-          />
-        ) : null}
-
-        <div className="relative z-10 ms-auto flex shrink-0 items-center justify-end md:gap-2">
-          <div className="flex items-center md:hidden">
-            <DocsSearchTrigger compact />
-            <ChangelogPopover />
-            {slots.sidebar ? (
-              <slots.sidebar.trigger
-                className={cn(
-                  buttonVariants({
-                    className: "-me-1.5 p-2",
-                    color: "ghost",
-                    size: "icon-sm",
-                  })
-                )}
-              >
-                <Sidebar />
-              </slots.sidebar.trigger>
-            ) : null}
-          </div>
-          <div className="flex items-center gap-2 max-md:hidden">
-            {slots.languageSelect ? (
-              <slots.languageSelect.root>
-                <Languages className="size-4.5 text-fd-muted-foreground" />
-              </slots.languageSelect.root>
-            ) : null}
-            <DocsSearchTrigger />
-            {slots.themeSwitch ? <slots.themeSwitch /> : null}
-            {sidebarCollapsible && slots.sidebar && navMode === "top" ? (
-              <slots.sidebar.collapseTrigger
-                className={cn(
-                  buttonVariants({ color: "secondary", size: "icon-sm" }),
-                  "-me-1.5 rounded-full text-fd-muted-foreground"
-                )}
-              >
-                <Sidebar />
-              </slots.sidebar.collapseTrigger>
-            ) : null}
-          </div>
         </div>
       </div>
     </header>
   );
 }
 
-const DocsSearchTrigger = ({ compact = false }: { compact?: boolean }) => {
+/**
+ * Tells the columns beside the menu that the corners are free, so the sidebar,
+ * the table of contents and the stage tools move up (docs-columns.css). It is
+ * only "false" after a first fold, which keeps the way back from animating on
+ * load.
+ */
+function useFoldedFlag(folded: boolean) {
+  useEffect(() => {
+    const { dataset } = document.documentElement;
+    if (folded || dataset.docsMenuFolded) {
+      dataset.docsMenuFolded = String(folded);
+    }
+  }, [folded]);
+
+  useEffect(
+    () => () => {
+      delete document.documentElement.dataset.docsMenuFolded;
+    },
+    [],
+  );
+}
+
+const DocsSearchTrigger = ({
+  className,
+  compact = false,
+}: {
+  className?: string;
+  compact?: boolean;
+}) => {
   const { enabled, hotKey, open, setOpenSearch } = useSearchContext();
   const button = useRef<HTMLButtonElement>(null);
   const openedHere = useRef(false);
@@ -134,7 +135,7 @@ const DocsSearchTrigger = ({ compact = false }: { compact?: boolean }) => {
 
     openedHere.current = false;
     const frame = requestAnimationFrame(() =>
-      button.current?.focus({ preventScroll: true })
+      button.current?.focus({ preventScroll: true }),
     );
     return () => cancelAnimationFrame(frame);
   }, [open]);
@@ -152,7 +153,8 @@ const DocsSearchTrigger = ({ compact = false }: { compact?: boolean }) => {
         "focus-ring state-transition flex cursor-pointer items-center gap-2 rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground",
         compact
           ? "size-10 justify-center"
-          : "docs-layout-search docs-panel min-h-8 w-44 px-2 text-xs"
+          : "docs-layout-search docs-panel min-h-8 w-44 px-2 text-xs",
+        className,
       )}
       data-search={compact ? "" : undefined}
       data-search-full={compact ? undefined : ""}
@@ -180,58 +182,5 @@ const DocsSearchTrigger = ({ compact = false }: { compact?: boolean }) => {
         </>
       )}
     </button>
-  );
-};
-
-const DocsHeaderTabs = ({
-  tabs,
-  className,
-  ...props
-}: {
-  tabs: LayoutTab[];
-} & ComponentProps<"div">) => {
-  const pathname = usePathname();
-  const selectedIdx = useMemo(
-    () =>
-      tabs.reduce(
-        (found, option, index) =>
-          isLayoutTabActive(option, pathname) ? index : found,
-        -1
-      ),
-    [tabs, pathname]
-  );
-
-  return (
-    <div
-      className={cn("flex flex-row items-center gap-1.5", className)}
-      data-header-tabs=""
-      {...props}
-    >
-      {tabs.map((option, i) => {
-        const {
-          title,
-          url,
-          unlisted,
-          props: { className: tabClassName, ...rest } = {},
-        } = option;
-        const isSelected = selectedIdx === i;
-        return (
-          <Link
-            aria-current={isSelected ? "page" : undefined}
-            className={cn(
-              "docs-global-section focus-ring state-transition pointer-events-auto inline-flex min-h-8 items-center text-nowrap rounded-md px-2.5 font-medium text-fd-muted-foreground text-sm outline-none hover:text-fd-accent-foreground",
-              unlisted && !isSelected && "hidden",
-              isSelected && "text-fd-primary",
-              tabClassName
-            )}
-            href={url}
-            key={url}
-            {...rest}
-          >
-            {title}
-          </Link>
-        );
-      })}
-    </div>
   );
 };

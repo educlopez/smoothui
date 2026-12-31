@@ -8,7 +8,7 @@ import {
   SidebarItem,
   useFolderDepth,
 } from "fumadocs-ui/components/sidebar/base";
-import { ChangeBadge, useComponentFilter } from "./component-browser";
+import { ChangeBadge, useSidebarGroups } from "./component-browser";
 
 /**
  * Mirror fumadocs-ui notebook `itemVariants` — custom `sidebar.components.Item`
@@ -39,12 +39,9 @@ const isActivePath = (href: string, pathname: string): boolean =>
 export const DocsSidebarItem = ({ item }: { item: PageTree.Item }) => {
   const pathname = usePathname();
   const depth = useFolderDepth();
-  const filter = useComponentFilter();
-  const section = filter?.sectionByUrl.get(item.url);
-  if (section && !filter?.filtered && filter?.collapsed.has(section)) {
-    return null;
-  }
-  if (filter?.filtered && !filter.visible.has(item.url)) {
+  const groups = useSidebarGroups();
+  const section = groups?.sectionByUrl.get(item.url);
+  if (section && groups?.collapsed.has(section)) {
     return null;
   }
   const active = isActivePath(item.url, pathname);

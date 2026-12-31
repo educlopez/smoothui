@@ -59,7 +59,9 @@
   --shadow-lg: 0 8px 16px -6px rgb(0 0 0 / 0.12);
   --shadow-custom: var(--shadow-sm);
   --lines-page: url("/lines-b.png");
-  --color-fd-primary: var(--color-brand-ink);
+  /* The current page reads in ink. The pink stays for the brand and for what
+     is new. */
+  --color-fd-primary: var(--color-foreground);
   --color-fd-secondary: var(--color-smooth-50);
   /* Fumadocs chrome reads the SmoothUI roles, so docs and components share one
      neutral system. The roles flip per mode, so no .dark copy is needed. */
@@ -72,7 +74,7 @@
   --color-fd-card-foreground: var(--color-card-foreground);
   --color-fd-border: var(--color-border);
   --color-fd-ring: var(--color-ring);
-  --color-fd-primary-foreground: var(--color-on-brand);
+  --color-fd-primary-foreground: var(--color-background);
   --color-fd-secondary-foreground: var(--color-secondary-foreground);
   --color-fd-accent: color-mix(
     in oklch,
@@ -96,8 +98,6 @@
   --shadow-lg: 0 8px 16px -8px rgb(0 0 0 / 0.45);
   --shadow-custom: var(--shadow-sm);
   --lines-page: url("/lines-w.png");
-  /* fd-primary is the light brand pink in dark mode: pair it with dark ink. */
-  --color-fd-primary-foreground: var(--color-background);
 }
 
 /* Site chrome. */
@@ -597,13 +597,7 @@ html[data-split-docs] #nd-toc-popover {
   }
 }
 
-/* Top nav: pure white (card) instead of the muted canvas gray. The inner
-   tabs row already carries its own border-b, so no border here. */
-#nd-subnav {
-  background-color: var(--color-card);
-}
-
-/* Sidebar shares its surface with the top nav and the reading column. */
+/* Sidebar shares its surface with the reading column. */
 #nd-sidebar {
   background-color: var(--color-card);
 }
@@ -656,19 +650,6 @@ html[data-split-docs] #nd-toc-popover {
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
-  }
-}
-
-/* The navbar's sidebar collapse trigger, desktop only.
-   The catalogue already has two ways in that read better: the breadcrumb on
-   component, block and index pages, and the pointer reaching the left edge. A
-   third control in the navbar meant the same sidebar was offered twice, and it
-   was the one nobody used. The phone button stays — there it is the only way in,
-   and it lives in a `md:hidden` container so this rule leaves it alone. */
-@media (min-width: 768px) {
-  #nd-subnav [aria-label="Collapse Sidebar"],
-  #nd-subnav [aria-label="Expand Sidebar"] {
-    display: none;
   }
 }
 

@@ -18,6 +18,18 @@ describe("catalogue release badges", () => {
     expect(badge("dock")).toBeUndefined();
   });
 
+  it("drops New once an entry stops being recent", () => {
+    const badge = createCatalogueBadges(
+      beforeRelease,
+      { "meadow-polish": ["meadow-type"] },
+      [],
+      (slug) => slug === "piers",
+    );
+    expect(badge("piers")).toBe("New");
+    expect(badge("meadow-type")).toBe("Updated");
+    expect(badge("harbour")).toBeUndefined();
+  });
+
   it("accumulates small releases and keeps New ahead of Updated", () => {
     const first = createCatalogueBadges(beforeRelease, {
       "flex-lens": ["flex-reel"],

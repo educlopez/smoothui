@@ -27,7 +27,7 @@ export interface CatalogueEntry {
   slug: string;
   title: string;
 }
-export const views = ["Apple", "New", "Updated"];
+export const views = ["AI", "Apple", "New", "Updated"];
 export function matchesView(item: CatalogueEntry, view: string | null) {
   if (!view) {
     return true;
@@ -35,20 +35,15 @@ export function matchesView(item: CatalogueEntry, view: string | null) {
   if (view === "Apple") {
     return appleComponents.has(item.slug);
   }
+  if (view === "AI") {
+    return item.category.startsWith("AI ·");
+  }
   return item.category === view || item.change === view;
 }
 const spaces = /[\s-]+/g;
-export function searchEntries(
-  items: CatalogueEntry[],
-  view: string,
-  query: string,
-) {
-  const key = query.toLowerCase().replace(spaces, "");
-  return items.filter(
-    (item) =>
-      matchesView(item, view) &&
-      [item.title, item.slug, item.category].some((v) =>
-        v.toLowerCase().replace(spaces, "").includes(key),
-      ),
-  );
+const searchKey = (value: string) => value.toLowerCase().replace(spaces, "");
+/** Ignores case, spaces and hyphens, so "dynamicisland" finds Dynamic Island. */
+export function matchesQuery(fields: string[], query: string) {
+  const key = searchKey(query);
+  return fields.some((field) => searchKey(field).includes(key));
 }

@@ -1,6 +1,7 @@
 import chartsMeta from "@docs/content/docs/charts/meta.json";
 import componentsMeta from "@docs/content/docs/components/meta.json";
 import primitivesMeta from "@docs/content/docs/primitives/meta.json";
+import { byNewest } from "@docs/lib/catalogue-dates";
 import { getBundleSize } from "@docs/lib/bundle-size";
 import {
   PRIMITIVE_CATEGORY_ORDER,
@@ -82,6 +83,16 @@ export const getPrimitiveCategories = (): string[] => [
   ...PRIMITIVE_CATEGORY_ORDER,
 ];
 
+const dateKey = ({ href, title }: GalleryComponentMeta) => ({
+  key: href.replace("/docs/", ""),
+  title,
+});
+
+export const newestFirst = (
+  items: GalleryComponentMeta[],
+): GalleryComponentMeta[] =>
+  [...items].sort((a, b) => byNewest(dateKey(a), dateKey(b)));
+
 const getGalleryForSection = (
   sectionPrefix: "charts/" | "components/" | "primitives/",
   pages: readonly string[],
@@ -117,8 +128,7 @@ const getGalleryForSection = (
     });
   }
 
-  items.sort((a, b) => a.title.localeCompare(b.title));
-  return items;
+  return newestFirst(items);
 };
 
 /**
@@ -172,5 +182,5 @@ export const getGalleryPrimitives = (): GalleryComponentMeta[] => {
       : item;
   });
 
-  return [...merged, ...planned].sort((a, b) => a.title.localeCompare(b.title));
+  return [...merged, ...planned.sort((a, b) => a.title.localeCompare(b.title))];
 };

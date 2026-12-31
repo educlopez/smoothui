@@ -12,6 +12,7 @@ import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
 import "./global.css";
 import "./docs-detail.css";
+import "./docs-columns.css";
 import "./portfolio-floats.css";
 import { allo } from "./fonts";
 import { smoothUISchema } from "./utils/schema";

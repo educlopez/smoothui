@@ -1,7 +1,11 @@
 import posters from "@docs/lib/showcase-posters.json";
-import { ExternalLink } from "lucide-react";
+import { cn } from "@repo/smoothui-utils";
 import Image from "next/image";
-import Link from "next/link";
+import { IconArrowUpRightFill24 } from "nucleo-core-fill-24";
+import {
+  CATALOGUE_ACTION_CLASS,
+  CataloguePreviewSurface,
+} from "./catalogue-preview-card";
 
 interface Dimensions {
   height: number;
@@ -11,50 +15,61 @@ const shots: Partial<
   Record<string, { desktop: Dimensions; mobile: Dimensions }>
 > = posters;
 
+/** Taller than this and the sheet runs off the bottom of the frame. */
+const TALL_RATIO = 1.5;
+const isTall = ({ height, width }: Dimensions) => width / height < TALL_RATIO;
+
+const addedFormat = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  timeZone: "UTC",
+  year: "numeric",
+});
+
 interface ShowcasePreviewCardProps {
-  description?: string;
+  /** ISO date the entry was published. */
+  added: string;
   href: string;
   id: string;
+  isNew: boolean;
   title: string;
 }
 
+/** Catalogue card for blocks and templates, with a link to the live page. */
 export function ShowcasePreviewCard({
-  description,
+  added,
   href,
   id,
+  isNew,
   title,
 }: ShowcasePreviewCardProps) {
   const shot = shots[id];
   return (
-    <article data-showcase-preview={id}>
-      <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-1">
-        <div className="min-w-0">
-          <Link
-            className="focus-ring inline-flex min-h-10 items-center rounded-sm font-medium text-base text-foreground outline-none hover:underline"
-            href={href}
-            prefetch={false}
-          >
-            {title}
-          </Link>
-          {description ? (
-            <p className="m-0 max-w-prose text-muted-foreground text-sm">
-              {description}
-            </p>
-          ) : null}
-        </div>
+    <CataloguePreviewSurface
+      action={
         <a
           aria-label={`Open live preview of ${title} (new tab)`}
-          className="focus-ring state-transition inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md bg-secondary px-3 font-medium text-foreground text-sm outline-none hover:bg-muted"
+          className={CATALOGUE_ACTION_CLASS}
           href={`/blocks/preview/${id}`}
           rel="noopener"
           target="_blank"
         >
-          Live preview
-          <ExternalLink aria-hidden="true" size={16} />
+          <IconArrowUpRightFill24 aria-hidden="true" size={16} />
         </a>
-      </div>
+      }
+      change={isNew ? "New" : undefined}
+      data-showcase-preview={id}
+      href={href}
+      meta={<time dateTime={added}>{addedFormat.format(new Date(added))}</time>}
+      title={title}
+    >
       {shot ? (
-        <picture className="block overflow-hidden rounded-xl border border-border bg-background">
+        <picture
+          className={cn(
+            "pointer-events-none absolute inset-0 flex items-center px-5",
+            isTall(shot.mobile) && "max-sm:items-start max-sm:pt-11",
+            isTall(shot.desktop) && "sm:items-start sm:pt-11",
+          )}
+        >
           <source
             height={shot.mobile.height}
             media="(max-width: 639px)"
@@ -63,7 +78,7 @@ export function ShowcasePreviewCard({
           />
           <Image
             alt=""
-            className="block h-auto w-full"
+            className="h-auto w-full rounded-lg border border-border bg-background"
             height={shot.desktop.height}
             src={`/showcase/${id}-desktop.webp`}
             unoptimized
@@ -71,6 +86,6 @@ export function ShowcasePreviewCard({
           />
         </picture>
       ) : null}
-    </article>
+    </CataloguePreviewSurface>
   );
 }

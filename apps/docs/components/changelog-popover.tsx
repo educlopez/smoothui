@@ -117,7 +117,7 @@ export function ChangelogPopover() {
         <button
           aria-label="Changelog"
           className={buttonVariants({
-            className: "relative text-fd-muted-foreground",
+            className: "relative text-muted-foreground",
             color: "ghost",
             size: "icon-sm",
           })}
@@ -157,7 +157,7 @@ export function ChangelogPopover() {
               >
                 <div className="flex items-center gap-2">
                   {versionLabel !== entry.version && (
-                    <span className="rounded-sm bg-background px-1.5 py-0.5 font-mono text-[11px] text-[var(--brand-ink)]">
+                    <span className="rounded-sm bg-background px-1.5 py-0.5 font-mono text-[11px] text-foreground">
                       {versionLabel}
                     </span>
                   )}
