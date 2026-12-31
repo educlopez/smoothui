@@ -169,6 +169,7 @@ The `Check Weakening` workflow fails a PR when a line it adds switches a check o
 - Catalogue badges are release-scoped. **New** is automatic; **Updated** requires an explicit `pnpm catalogue:badges mark <id> <slug...>` entry in the component PR. Do not mark fixes or reset badges on small releases. Only rotate the baseline for an explicitly featured catalogue release to `main`. See [Catalogue release badges](docs/contributing/catalogue-badges.md).
 - Conventional Commits in English (`feat:`, `fix:`, `docs:`…).
 - `main` requires an up-to-date branch (`gh pr update-branch <n>`) and every review thread resolved. CodeRabbit reviews PRs to `develop` and `main` (`.coderabbit.yaml`), so answer or resolve its threads before merging.
+- Merging the `smoothui-cli` release PR does not publish it. The `Publish smoothui-cli` job waits for approval of the `npm-cli` environment. An agent may approve it only when the maintainer has already said yes to publishing that version. npm can take several minutes to serve it.
 
 ## Website changelog
 
